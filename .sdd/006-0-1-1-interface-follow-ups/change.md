@@ -1,0 +1,28 @@
+---
+id: "CHG-006"
+title: "0.1.1 interface follow-ups"
+kind: "brownfield"
+profile: "lite"
+status: active
+phase: 00-ideation
+phases:
+  00-ideation: { status: approved, approved_hash: "sha256:22a1c4140315d00f54f4cbbe05cfe7260339f892f88726b25acab9e17f0c68ff", approved_at: 2026-11-22, approved_by: "Jerome LACUBE" }
+  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+implementation: { status: not-started }
+stopped: null
+owners: []
+defects: []
+waivers: []
+---
+# CHG-006 — 0.1.1 interface follow-ups
+
+## Index
+- `00-ideation/` — ideation (gate G1)
+- `10-spec/` — specification (gate G2)
+- `20-plan/` — plan (gate G3; implementers start at `20-plan/handoff.md`)
+
+## Gate log
+| Date | Gate | Decision | Words of approver | Waivers | Usage |
+|---|---|---|---|---|---|
+| 2026-11-22 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
