@@ -1,0 +1,159 @@
+{
+  "change": "CHG-007",
+  "generated_at": "2026-11-22T14:35:57.206Z",
+  "nodes": [
+    {
+      "id": "C007-DEC-001",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-001-enforcement-level.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:b010b4a7ce4c134bb13b6df72c84afcea21de2720b689accc5f655292359aac6",
+      "status": "accepted"
+    },
+    {
+      "id": "C007-DEC-002",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-002-check-form.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:3e95e1228d422d3d900e1c2187da4a01c7aa775b53417796c022bb6bd1277df4",
+      "status": "accepted"
+    },
+    {
+      "id": "C007-DEC-003",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-003-exceptions-non-ui.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:4f3df6a5329d7dde4fc0f69270f84db83fc9ef57646c02f7f460156941b85dd7",
+      "status": "accepted"
+    },
+    {
+      "id": "C007-DEC-004",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-004-scope.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:e3ba68f44c706afcbf2753e709b87f4cc95cdbc95d21dbf97070a40addb30530",
+      "status": "accepted"
+    },
+    {
+      "id": "C007-DEC-005",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-005-release-and-proof.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:0a7c205ec45a69013802ddfbc5dec3e0af969af5c8d04cb2ac9c21aceaa63003",
+      "status": "accepted"
+    },
+    {
+      "id": "C007-OA-001",
+      "type": "OA",
+      "file": "00-ideation/options/OA-001-enforcement-level.md",
+      "line": 1,
+      "title": "Enforcement level of earliest-tangible planning",
+      "content_hash": "sha256:b4d307b03c04d065198547f90f168d42e2badbddd010df2469c69799deef2e69",
+      "status": "draft"
+    },
+    {
+      "id": "C007-OA-002",
+      "type": "OA",
+      "file": "00-ideation/options/OA-002-check-form.md",
+      "line": 1,
+      "title": "Granularity and form of the tangible check",
+      "content_hash": "sha256:c13629fa48cf374f8e4fccf14c6c7d98eb512f01116ebe6fce1e03d09e383b11",
+      "status": "draft"
+    },
+    {
+      "id": "C007-OA-003",
+      "type": "OA",
+      "file": "00-ideation/options/OA-003-exceptions-non-ui.md",
+      "line": 1,
+      "title": "Exceptions and tangible checks for non-UI work",
+      "content_hash": "sha256:d15effe82bd9e04b8d19ff1992f076372acd954bf280a1d8c7dadef7fb2f8eeb",
+      "status": "draft"
+    },
+    {
+      "id": "C007-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-demoable-increments.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:af5d0aee2675f444879fe16cdf2f5e9c5169118dec1f2894a7ebc9afd610b20f",
+      "status": "draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C007-DEC-001",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DEC-001",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DEC-001",
+      "to": "C007-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DEC-002",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DEC-002",
+      "to": "C007-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DEC-003",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DEC-004",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DEC-005",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-OA-001",
+      "to": "C007-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-OA-001",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-OA-002",
+      "to": "C007-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-OA-002",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-OA-003",
+      "to": "C007-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-OA-003",
+      "to": "C007-OA-002",
+      "relation": "references"
+    }
+  ]
+}

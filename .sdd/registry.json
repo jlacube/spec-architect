@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-11-22T13:07:53Z",
+  "generated_at": "2026-11-22T15:25:12Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3630,6 +3630,47 @@
         "status": "not-started",
         "tasks": {
           "total": 1,
+          "done": 0,
+          "blocked": 0,
+          "in_progress": 0
+        },
+        "last_report": null
+      },
+      "defects": [],
+      "waivers": []
+    },
+    {
+      "id": "CHG-007",
+      "slug": "007-earliest-testable-planning",
+      "title": "Earliest-testable planning",
+      "kind": "brownfield",
+      "profile": "full",
+      "status": "active",
+      "phase": "00-ideation",
+      "phases": {
+        "00-ideation": {
+          "status": "approved",
+          "approved_hash": "sha256:29979e8af098123d85fce74c47ca189ea1106395950356a003842c988dcb8e7d",
+          "approved_at": "2026-11-22",
+          "approved_by": "Jerome LACUBE"
+        },
+        "10-spec": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "20-plan": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        }
+      },
+      "implementation": {
+        "status": "not-started",
+        "tasks": {
+          "total": 0,
           "done": 0,
           "blocked": 0,
           "in_progress": 0
