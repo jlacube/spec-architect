@@ -7752,7 +7752,10 @@ function fullMarked(frontmatter2) {
   return frontmatter2?.[ARCHIVE_TASK_KEY] === true;
 }
 function liteMarked(value2) {
-  return typeof value2 === "string" && value2.replace(/[*`]/g, "").trim().toLowerCase() === "true";
+  if (typeof value2 !== "string") return false;
+  let v = value2.trim();
+  while (v.length >= 2 && "*_`".includes(v[0]) && v[0] === v[v.length - 1]) v = v.slice(1, -1).trim();
+  return v.toLowerCase() === "true";
 }
 
 // src/lint/spec.ts
