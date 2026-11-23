@@ -119,7 +119,7 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
 ## Tasks
 
 ### C006-T-001 — Lite archive-task marker rule in `liteMarked`, with its tests and the rebuilt bundle
-- **Status:** todo
+- **Status:** done
 - **Milestone:** 1 — Marker rule
 - **Depends on:** none
 - **Implements:** C006-REQ-101, C006-NFR-001
@@ -158,6 +158,9 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
   - [ ] `npm run typecheck` exits 0 on the committed tree
   - [ ] `tests/integration/cap09/archive-fixture.ts` is unchanged by this task
   - [ ] Source, helper, tests, bundle and baseline are in one commit, and the byte check exits 0
+- **Completed at:** 2026-11-23
+- **Commit:** a607915
+- **Notes:** liteMarked applies C006-REQ-101; C006-TS-101 to 104 (78 rows), R1, R2, C005-TS-131, typecheck and byte check pass; DOD-G-03 baseline of 26 findings in docs/chg006-evidence.md
 
 ### C006-T-002 — Full archive-task marker value tests and the marker-value parameter of the archive fixture
 - **Status:** todo
