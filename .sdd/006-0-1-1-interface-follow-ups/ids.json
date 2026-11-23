@@ -1,6 +1,6 @@
 {
   "change": "CHG-006",
-  "allocated": { "US": 103, "REQ": 110, "NFR": 1, "TS": 129, "DOD": 5, "T": 8, "TC": 19, "RISK": 12 },
+  "allocated": { "US": 103, "REQ": 110, "NFR": 1, "TS": 129, "DOD": 5, "T": 10, "TC": 29, "RISK": 16 },
   "blocks": [],
   "tombstones": [
     { "id": "C006-TS-118", "reason": "critic CR-17: tested the target generator, not C006-REQ-107; dropped, G-4 check is the source-skill text assertion C006-TS-117", "date": "2026-11-23" }

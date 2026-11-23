@@ -2,273 +2,273 @@
 artifact: critic-report
 change: CHG-006
 phase: 20-plan
-reviewed_ids: [C006-T-001, C006-T-002, C006-T-003, C006-T-004, C006-T-005, C006-T-006, C006-T-007, C006-T-008, C006-REQ-101, C006-NFR-001, C006-TS-101, C006-TS-102, C006-TS-103, C006-TS-104, C006-TS-117, C006-TC-019, C006-DOD-001, C006-DOD-003, C006-DOD-004, DOD-G-02, DOD-G-03, DOD-G-06, DOD-G-07, C006-RISK-001, C006-RISK-003, C006-RISK-004, C006-RISK-009]
+reviewed_ids: [C006-T-005, C006-T-007, C006-T-008, C006-T-009, C006-T-010, C006-TC-015, C006-TC-016, C006-TC-020, C006-TC-021, C006-TC-022, C006-TC-023, C006-TC-024, C006-TC-025, C006-TC-026, C006-TC-027, C006-TC-028, C006-TC-029, C006-RISK-001, C006-RISK-002, C006-RISK-004, C006-RISK-009, C006-RISK-010, C006-RISK-013, C006-RISK-014, C006-RISK-015, C006-RISK-016, C006-REQ-106, C006-REQ-108, C006-REQ-109, C006-REQ-110, C006-NFR-001, C006-AC-106.1, C006-AC-108.1, C006-AC-109.1, C006-AC-110.1, C006-TS-115, C006-TS-116, C006-TS-120, C006-TS-121, C006-TS-122, C006-TS-123, C006-TS-124, C006-TS-125, C006-TS-126, C006-TS-127, C006-TS-128, C006-TS-129, C006-DOD-001, C006-DOD-003, C006-DOD-004, DOD-G-03, DOD-G-06, DOD-G-07, C005-COMP-004, C005-COMP-005, C005-COMP-011]
 ---
 # Critic report — CHG-006 20-plan
 
-**Focused re-review (step 7, 2026-11-23).** This pass reviews the fixes for CR-19 … CR-25 and everything they touched:
-Strategy rules 1, 4 and 5; Verification and Done when of C006-T-001 … C006-T-006; the preconditions and steps 2-3 of
-C006-T-007; steps 4-6 of C006-T-008; the Test mapping environment and total; C006-RISK-003 and C006-RISK-004; the
-hand-off (Rules, reading order item 6, Reporting protocol, Definition of change done); and `evidence/impact.md` (H5, H7,
-order paragraph). The first-review text of CR-19 … CR-25 is kept below, and each Status gives the re-review result. New
-findings start at CR-26. The `reviewed_ids` list holds the reviewed set.
+**Focused re-review of the revision for goal G-6 (step 7, 2026-11-23).** It covers the IDs that the revision added or
+changed and the IDs linked to them (`reviewed_ids`), Strategy rules 1 to 7, the milestones, the work breakdown with the
+critical path, rollout, observability, the notes under the Test mapping table, `handoff.md`, and `evidence/impact.md`
+§ "Revision D-001". C006-T-001 to C006-T-004 and C006-T-006 were checked for one thing only: that their text is unchanged.
 
-I re-ran these myself. `sdd lint 006 --phase 20-plan --json`: 0 errors, 0 warnings, 0 info, now with the plan rules
-running. `change.md:11` reads "  20-plan: { status: draft, approved_hash: null, approved_at: null, approved_by: null }", so
-`planStarted` is true (`src/lint/spec-facts.ts:76`). `sdd trace 006`: TR-01 … TR-05 at 100 %, TR-06 7/7, TR-07 8/8,
-TR-08 18/18, "TR-11 Task DAG acyclic, dependencies resolve: yes", and 3 open items (the ideation §10 markers).
-`sdd lint --quiet` on the workspace: 26 error findings, 13 in each of `.sdd/003-opencode-release/10-spec/spec.md` and
-`.sdd/004-cost-and-token-efficiency/10-spec/spec.md`. The LINT-REG-001 finding quoted in CR-21 is gone. To judge the new
-rules I read `src/archive/apply.ts`, `src/archive/plan.ts:399-407`, `src/lint/engine.ts`, `scripts/check.mjs`,
-`scripts/check/coverage.mjs` and `package.json`, plus the living entries C005-REQ-112, C005-REQ-117, C001-REQ-701 and
-C001-REQ-908.
+**Check of the fixes (step 7 run again, 2026-11-23).** Only CR-41 to CR-46 against the present text, and new problems that
+those edits bring in: C006-T-005, C006-T-009, C006-T-010, C006-RISK-013 to C006-RISK-016, Strategy rule 2, Rollout,
+`handoff.md`, and lines 415 to 460 of `evidence/impact.md`. The new findings are CR-47 and CR-48. Everything else is from
+the first run; its line numbers are those of the text before the edits (in `plan.md` the same text now stands up to ten
+lines further down). Line numbers in the Status lines of CR-41 to CR-46 and in CR-47 and CR-48 are of the present text.
 
-*First review (kept for reference).* Step 7 review of the lite plan (`20-plan/plan.md`, `20-plan/handoff.md`,
-`20-plan/evidence/impact.md`) against the approved spec (`10-spec/spec.md`, `10-spec/dod.md`, G2 2026-11-23), ideation
-§4.2 and §5, the constitution and the accepted lite plan form of CHG-005
-(`.sdd/_archive/005-0-1-1-fixes/20-plan/plan.md`). Repository code and fixtures were read only to confirm claims; the
-list of files is in the section "Checked, not findings (first review)". Finding IDs continue after the spec report's
-CR-18, as CHG-005 did.
+**Read.** `git diff HEAD` of `20-plan/`, `change.md` and `ids.json`; `10-spec/spec.md` (Context, C006-REQ-106 to
+C006-REQ-110, C006-TS-115, C006-TS-116, C006-TS-120 to C006-TS-129, coverage table, C006-NFR-001, Interfaces,
+Architecture notes) and `10-spec/dod.md`; ideation §4 to §10; `20-plan/questions-log.md`; the constitution. Code and
+tests, only to confirm claims: `src/cli/commands.ts`, `src/workspace/upgrade.ts`, `src/workspace/templates.ts`,
+`src/workspace/change.ts`, `src/model/graph.ts`, `src/model/frontmatter.ts`, `src/io/paths.ts`, `src/tracking/task.ts`,
+`src/gate/gate.ts`, `src/gate/critic-parse.ts`, `scripts/test.mjs`, `tsconfig.json`, the lite scaffold,
+`tests/integration/cli/helpers.ts`, `template.test.ts` and `frontend.test.ts`, `tests/integration/cap01/TS-125.test.ts`,
+`tests/integration/chg005/archived-fixture.ts` and `handoff-section.ts`, the untracked `C006-TS-115.test.ts` and
+`C006-TS-116.test.ts`. Nothing was run but `sdd` and `git`.
+
+**Tools.** `sdd lint 006 --phase 20-plan --json` and `sdd lint 006 --json`: 0 errors, 0 warnings, 0 info, with the plan
+rules running (status `in-revision`). `sdd trace 006`: TR-01 to TR-05 100%, TR-06 10/10, TR-07 10/10, TR-08 28/28, TR-11
+"yes", 4 open items (the ideation §10 markers). Both run again for the check of the fixes, with the same results.
+`git diff --stat 148613d HEAD -- src plugins tests scripts` is empty.
+
+**Numbering.** New findings start at CR-41, the next number that is free in all three reports of this change.
 
 ## Summary
-Open findings after the re-review:
+Open findings, current state:
 
 | blocker | major | minor |
 |---|---|---|
-| 1 | 0 | 5 |
+| 0 | 0 | 2 |
 
-| Prior finding | Severity | Re-review status |
+| Finding | Severity | Status |
 |---|---|---|
-| CR-19 | major | resolved; a residual gap in the new route is CR-30 |
-| CR-20 | minor | resolved |
-| CR-21 | minor | resolved; the two rules added with the fix raise CR-26, CR-27, CR-28 and CR-31 |
-| CR-22 | minor | resolved |
-| CR-23 | minor | resolved; the rewritten paragraph raises CR-29 |
-| CR-24 | minor | resolved |
-| CR-25 | minor | resolved |
+| CR-19 | major | resolved before the G3 approval of 2026-11-23 |
+| CR-20, CR-21, CR-22, CR-23, CR-24, CR-25 | minor | resolved before the G3 approval of 2026-11-23 |
+| CR-26 | blocker | resolved in the approved text (checked now) |
+| CR-27, CR-28, CR-29, CR-30, CR-31 | minor | resolved in the approved text (checked now) |
+| CR-41, CR-42, CR-43, CR-44, CR-45, CR-46 | minor | resolved in the present text (check of the fixes) |
+| CR-47, CR-48 | minor | open |
+
+**Result.** The plan implements C006-REQ-106 and C006-REQ-108 to C006-REQ-110 inside ideation §5 and can be executed as
+written. No blocker or major finding is open. CR-41 to CR-46 are resolved; the failure routes of CR-42 can be executed,
+and the note of CR-46 can be recorded as described, with one choice left open (CR-48). CR-47 and CR-48 are one clause
+each; neither changes a requirement, a task cut, the code change or the scope, and neither needs an answer from P-01, so
+neither stands in the way of G3.
 
 ## Findings
 
-### CR-19 — No task before C006-T-007 runs the type check, so a strict-mode error in `liteMarked` or in a new test file first fails in R8, after six tasks are `done`; C006-T-007 has no route for a failed R8
-- **Severity:** major
-- **Refs:** C006-T-001, C006-T-002, C006-T-003, C006-T-004, C006-T-005, C006-T-006, C006-T-007, C006-DOD-001
-- **Evidence:** (first review) T-001 verified with test runs only, "  - `npm run build`" / "  - `node scripts/test.mjs C006-TS-101 C006-TS-102 C006-TS-103 C006-TS-104`", and the same in every task. "// Transpiles tests/**/*.test.ts with esbuild into build/tests/ and runs them with `node --test`" — `scripts/test.mjs:1`; ""include": ["src/**/*.ts", "tests/**/*.ts", "scripts/generate/**/*.ts", "scripts/release/**/*.ts"]" — `tsconfig.json:20`; "typecheck: { title: "typecheck (tsc)", …" — `scripts/check.mjs:26`. T-007 had no branch for a failure.
-- **Why it matters:** a strict-mode error passed every per-task run and first failed in the clean checkout of C006-T-007, when C006-T-001 … C006-T-006 were already `done`, and C006-T-007 gave no instruction for that case.
-- **Suggested fix:** add `npm run typecheck` before the commit of C006-T-001 … C006-T-006, and a failed-R8 route to C006-T-007.
-- **Status:** resolved (re-review). `npm run typecheck` is `"typecheck": "tsc -p tsconfig.json --noEmit",` (`package.json:13`), the same command as the check step. It now runs before the commit in the Steps, Verification and Done when of every task: C006-T-001 `20-plan/plan.md:143`, `:151`, `:157`; C006-T-002 `:180`, `:185`, `:189`; C006-T-003 `:212`, `:217`, `:221`; C006-T-004 `:243`, `:248`, `:253`; C006-T-005 `:273`, `:278`, `:282`; C006-T-006 `:304`, `:310`, `:315`. Strategy rule 4 gives the reason (`:45-47`), and the hand-off repeats it (`20-plan/handoff.md:33-34`). C006-T-007 step 3 routes a failed R8 step (`:334`), Strategy rule 1 states the exception for the fix commit (`:28-29`), and the hand-off repeats the route (`handoff.md:65-69`). A residual gap in that route is CR-30.
-
-### CR-20 — The coverage evidence of C006-DOD-003 needs Node 22, but the plan allows Node 20, on which the coverage step is skipped and counts as passed
+### CR-41 — C006-T-010 needs the two uncommitted files of C006-T-005, which depends on C006-T-010, but has no precondition on them and no route when one is missing
 - **Severity:** minor
-- **Refs:** C006-DOD-003, C006-T-007, C006-TC-001
-- **Evidence:** (first review) "Environment **check**: Node.js 20 or later on REF-WIN"; "      // F-7: on Node 20 neither the coverage mode nor the threshold check runs; the step counts as passed." — `scripts/check.mjs:52`.
-- **Why it matters:** on Node 20, `npm run check` exits 0 with "SKIP coverage", so C006-DOD-003 has no figures.
-- **Suggested fix:** require Node 22 for R8, record `node --version`, and add a done-check that the coverage step passed, not skipped.
-- **Status:** resolved (re-review). The precondition reads "Node.js 22 on REF-WIN for the run of step 2 (C006-DOD-003)." (`:330`). Step 2 checks `node --version` and gives the reason (`:333`). The done-check reads "  - [ ] The summary of that run prints `PASS` for the coverage step with line and branch figures, not `SKIP`, and the Node version is recorded" (`:343`). The environment note names Node 22 for R8 (`:405-407`), and the hand-off repeats it (`handoff.md:35-36`). `coverageSkip` returns null for every major version other than 20 (`scripts/check/coverage.mjs:29`), so the coverage step measures on REF-WIN's v22.13.0.
+- **Refs:** C006-T-010, C006-T-005, C006-TC-015, C006-TC-016, C006-RISK-015
+- **Evidence:** the need: "  3. Run `node scripts/test.mjs C006-TS-12` and then `node scripts/test.mjs C006-TS-116`, both on the unchanged code." — `20-plan/plan.md:437`; "and all 98 cases of R10 and the two rows of C006-TS-116 pass on the rebuilt bundle" — `:450`. The preconditions name only C006-T-009, a clean `src/cli/commands.ts` and bundle, and disk space: "- **Preconditions:** C006-T-009 done; `git status --porcelain -- src/cli/commands.ts plugins/architect/scripts/sdd.mjs` prints nothing" — `:433`. The order: "- **Depends on:** C006-T-001, C006-T-010" — `:320` (C006-T-005). The rule for a missing file stands only there: "when the files are in the working tree, read them against 1 and 2 and go to 3; a missing file is written again by them" — `:332`. The state: "?? tests/integration/chg006/C006-TS-115.test.ts" and "?? tests/integration/chg006/C006-TS-116.test.ts" (`git status --porcelain`). The runner stops only when no filter at all matches: "if (entries.length === 0) {" — `scripts/test.mjs:41`.
+- **Why it matters:** C006-T-010 has a hidden dependency on untracked files of a task that comes after it. They are in the working tree today, but `git clean`, `git stash -u` or a worktree for the implementer removes them, and C006-RISK-015 covers only their being committed by another task. Then step 3 prints "no test files match" with exit code 1, which looks like the expected failure of both rows; R9 in step 4 runs without both files and reports nothing, because its other filters match; and the done-check cannot be met, while the steps that write the files again belong to a task that cannot start. This is the one place where a task can be blocked by its own order.
+- **Suggested fix:** in the preconditions of C006-T-010: "`C006-TS-115.test.ts` and `C006-TS-116.test.ts` are in the working tree, uncommitted; a missing one is written first by steps 1 and 2 of C006-T-005 and stays uncommitted". In step 3, say that C006-TS-116 runs two cases and both fail, so an empty run does not count.
+- **Status:** resolved: "a missing one is written first by steps 1 and 2 of C006-T-005, which need no result of C006-T-009 or of this task" (`20-plan/plan.md:438`; true, neither file imports the helper of C006-T-009), "a run that selects no file does not count as their failure" (`:442`), and the same rule in C006-T-009 (`:405`), C006-RISK-015 (`:618`) and `handoff.md:37-38`
 
-### CR-21 — DOD-G-03 evidence has no baseline, and it is taken before the archive, although `dod.md` applies it to `.sdd/` after the change
+### CR-42 — Step 4 of C006-T-010 calls every row that still fails "a departure of unchanged code": a fault in the new call, a stale bundle, D-001 itself and the workspace-lint test of R9 have no route
 - **Severity:** minor
-- **Refs:** C006-T-007, C006-T-008, DOD-G-03
-- **Evidence:** (first review) "DOD-G-03 (`node plugins/architect/scripts/sdd.mjs lint` shows no new error-severity finding)" in C006-T-007; "- **DOD-G-03** — applies to this repository's `.sdd/` after the change." — `10-spec/dod.md:27`; the workspace then printed 27 error findings, among them "error LINT-REG-001 .sdd/registry.json — changes[5].implementation.tasks.total: stored `1`, expected `8`".
-- **Why it matters:** "no new" could not be decided without a recorded starting list, and the post-archive state was never checked.
-- **Suggested fix:** record a baseline at the start of C006-T-001 and compare the post-archive lint with it in C006-T-008, with a done-check.
-- **Status:** resolved as asked (re-review). The baseline is recorded before the first edit (`:140`; target `:136`; done-check `:154`). The comparison runs after the archive (`:368-369`), its result goes into the DOD-G-03 entry (`:370`), and a done-check covers it (`:378`). Strategy rule 5 (`:52-54`) and the hand-off (`handoff.md:74-76`) agree. The two rules added with the fix are judged in the section "Judgement on the planner's rules (a) and (b)": CR-26, CR-27, CR-28 and CR-31.
+- **Refs:** C006-T-010, C006-RISK-013, C006-REQ-106, C006-REQ-108, C006-TS-116, C006-TS-120
+- **Evidence:** "A row that still fails, with its workspace compared against the scenario text first, is a departure of unchanged code: restore the two files" and "C006-REQ-106 for C006-TS-116, C006-REQ-108 for an existing test of R9 or R5 that the fix breaks) and set this task `blocked`." — `20-plan/plan.md:438`. The code that C006-TS-116 and C006-TS-120 exercise is the call just changed: "  - modify `src/cli/commands.ts` › `changeProfile()`: its call of the upgrade (Strategy rule 6)" — `:430`. The open defect: "{ id: D-001, ref: C006-REQ-106, summary: "sdd change profile <NNN> full ignores .sdd/_templates/ overrides: both rows of C006-TS-116 fail" — `change.md:16`; the route of the ideation: "| the fix is larger than §5 allows; reopen D-001 with the test result |" — `00-ideation/ideation.md:192`. R9 runs "cap01/TS-125 cap01/TS-126 C005-TS-149 cli/frontend C006-TS-115 C006-TS-116" — `20-plan/plan.md:443`; that frontend file also lints the live workspace: "test("lint on a copy of this repository's workspace: every change whose current phase is approved has no error or warning that its gates did not waive"" — `tests/integration/cli/frontend.test.ts:172`.
+- **Why it matters:** read by the word, a wrong folder in the one new call (for example the workspace root in place of its `.sdd` folder) or a forgotten `npm run build` is reported as a departure of unchanged code, reverted, and sent to P-01 as a scope question. For C006-TS-116 the step opens a second defect on the same requirement for the symptom of D-001, which is still open then; Strategy rule 7 and C006-T-007 speak of closing D-001 only. And the workspace-lint test fails when an approved phase of any change gets a finding (today `sdd lint 006` and `sdd lint 007` have none); that is no break by the fix, and the step does not say what to do, the gap that CR-30 closed for C006-T-007.
+- **Suggested fix:** put the own edit first: "First check the edit against Strategy rule 6 and that the bundle was built after it; correct it and run step 4 again." Then the departure route as it stands, with two changes: for C006-TS-116 open no second defect (D-001 stays open and the output goes to the conductor, ideation §10), and an existing test that fails at HEAD too, or that names a finding in `.sdd/`, is reported to the conductor and fixed in no CHG-006 commit, as in C006-T-007 step 3.
+- **Status:** resolved: four routes, the first that applies (`20-plan/plan.md:444-447`), own work first ("that is no departure, and no defect is opened", `:444`), no second defect for D-001 (`:446`; Strategy rule 2, `:41-42`), and one closing rule for the last three (`:448`). All can be executed: `sdd defect add` takes the defined ID C006-DOD-001 of an active change (`src/cli/commands.ts:279`), the restored files let a test run as at HEAD, the restart at step 1 meets its preconditions, and `blocked` to `in-progress` is allowed (`src/tracking/task.ts:18`). C006-RISK-013 and `handoff.md:34-36` agree
 
-### CR-22 — Four figures of the plan do not match their sources: the one-implementer duration, the case count, the R1 file count and the tests-first failure list
+### CR-43 — `impact.md` tells the implementer that other first-run counts are a stale bundle or a changed fixture to report; C006-T-010 step 3 has a third case and goes on
 - **Severity:** minor
-- **Refs:** C006-T-001, C006-T-002, C006-TC-001, C006-TC-003
-- **Evidence:** (first review) "about 4½ working days"; "In all, 140 cases"; "The 18 consumers of the archive fixture (R1)"; the tests-first list with four rows per file.
-- **Why it matters:** the duration feeds P-01's estimates, the case count bounds C006-RISK-004, and the failure list is the tests-first record.
-- **Suggested fix:** 5 days; 141 cases; 17 test files; five rows per file.
-- **Status:** resolved (re-review). The plan now reads "one implementer working in hand-off order needs about 5 working days (two M and six S tasks)." (`:99`), "In all, 141 cases: the 140 Examples rows and single scenarios of C006-TS-101 to C006-TS-117" (`:412`), "  - [ ] The 17 test files of R1, the consumers of the archive fixture, pass unchanged" (`:188`), and "Expected failures, by E-01, five rows per file" (`:141`). C006-RISK-003 (`:427`), C006-RISK-004 (`:428`) and H5 and H7 of `evidence/impact.md` (`:108`, `:110`) follow.
+- **Refs:** C006-T-010, C006-RISK-014
+- **Evidence:** "An implementer who sees other counts on the first run before the fix has a stale bundle or a changed fixture, not a" / "result: report it. After the fix and `npm run build`, all 98 and the two rows of `C006-TS-116` must pass." — `20-plan/evidence/impact.md:420-421`. Against: "when the row and its workspace match the scenario text, the table was wrong for it: name the row and the cause in the commit message and go on to step 4, which decides." — `20-plan/plan.md:437`. The method of the table: "below is read from the code against the text of the scenario; it is inference unless an entry says it was run, and" / "none was." — `20-plan/evidence/impact.md:332-333`. The hand-off sends the implementer to that section first: "For C006-T-009, C006-T-010 and C006-T-005 read its section "Revision D-001" / "(2026-11-23)" first" — `20-plan/handoff.md:16-17`.
+- **Why it matters:** two files of the same phase give two instructions for the same event, and the one read first is the stricter: it says that the table cannot be wrong, although it was read and not run. An implementer who follows it stops and reports where the task lets him go on.
+- **Suggested fix:** end the sentence of `impact.md` with "or the table, which was not run, is wrong for that row: C006-T-010, step 3, says what to do".
+- **Status:** resolved: "or the" / "table, which was not run, is wrong for that row: C006-T-010, step 3, says what to do" (`20-plan/evidence/impact.md:420-421`); step 3 now asks for the report before the edit of step 4 (`20-plan/plan.md:442`), as C006-RISK-014 and `handoff.md:39-41` do. One clause of step 3 was left behind: CR-47
 
-### CR-23 — `impact.md` says R1 and R2 fail first, which contradicts the spec and the done-check of C006-T-001; the hand-off sends the implementer to that file
+### CR-44 — H17 shows the byte order mark itself (U+FEFF, invisible) where it asks for an escape, so the escape that three places of the plan point to is written nowhere
 - **Severity:** minor
-- **Refs:** C006-T-001, C006-REQ-101, C006-RISK-001
-- **Evidence:** (first review) "Order for the implementer: R1, R2 and the new `tests/integration/chg006/` files fail first on a stale bundle (R1 and the" — `20-plan/evidence/impact.md:89` (old text).
-- **Why it matters:** a real R1 or R2 failure would have looked expected.
-- **Suggested fix:** state that R1 and R2 pass before and after C006-T-001 and only the new rows fail first.
-- **Status:** resolved (re-review). The paragraph now reads "Order for the implementer: R1 to R7 pass before and after the change of `liteMarked` with no test edited, because no existing" and "failure in R1 or R2 is therefore a real fault (a stale bundle, a fixture edit, C006-RISK-001), not an expected failure:" (`evidence/impact.md:89`, `:91`). The new last sentence of the paragraph raises CR-29.
+- **Refs:** C006-T-009, C006-T-010, C006-TC-024, C006-TS-124
+- **Evidence:** "so the row joins with `"\r\n"` and prefixes" … "as an escape (the character itself must not stand in a source file; inference)" — `20-plan/evidence/impact.md:456`; between these two parts stands a pair of double quotes in backticks whose only content is the character U+FEFF (a search for that code point in the change folder finds this line only). The references: "a text given as lines and ending (LF, CRLF, after a byte order mark written as an escape; H17)" — `20-plan/plan.md:402`; "C006-TS-124 and C006-TS-125 hold the CRLF and byte-order-mark rows (H17" — `:436`; "row 13 after a byte order mark, written as an escape; H17" — `:553`.
+- **Why it matters:** on screen the instruction reads as an empty string. An implementer who copies it gets either nothing, and then row 13 of C006-TS-124 is a shorter row 1, passes after the fix and tests no byte order mark, or the raw character in a test file, which the same sentence forbids. C006-RISK-014 names this fault ("a CRLF or byte order mark that the writer drops").
+- **Suggested fix:** write the escape out in H17 (a backslash, `u`, `FEFF`), and in step 1 of C006-T-009 too. A check that costs one line: the row asserts that the first three bytes of the override it wrote are EF BB BF.
+- **Status:** resolved: the six characters of the escape stand in H17 (`20-plan/evidence/impact.md:457`) and in step 1 of C006-T-009, with the assertion on the bytes EF BB BF (`20-plan/plan.md:407`); a search for the character itself in the change folder finds nothing
 
-### CR-24 — The hand-off sends E-nn lookups only to the baseline survey (E-01 … E-45), but the plan cites E-65, which is in the spec evidence
+### CR-45 — C006-T-005 claims the committed bundle of C006-T-010 and blames that commit for a failure, but no step or command of it compares the bundle
 - **Severity:** minor
-- **Refs:** C006-T-001, C006-REQ-101
-- **Evidence:** (first review) item 6 named only `00-ideation/evidence/baseline-survey.md`; E-65 is at `10-spec/evidence/spec-evidence.md:168`.
-- **Why it matters:** the implementer of C006-T-001 could not find E-65 by the reading order.
-- **Suggested fix:** add the spec evidence (E-46 … E-70) and say where E-71 … E-103 are.
-- **Status:** resolved (re-review). Item 6 now names "E-01 to E-45 in `.sdd/006-0-1-1-interface-follow-ups/00-ideation/evidence/baseline-survey.md`, E-46 to" / "E-70 in `.sdd/006-0-1-1-interface-follow-ups/10-spec/evidence/spec-evidence.md`, and E-71 to E-103 in the" — `handoff.md:19-20`.
+- **Refs:** C006-T-005, C006-T-010, C006-RISK-001, C006-REQ-106
+- **Evidence:** "- **Preconditions:** C006-T-001 and C006-T-010 done (this task runs on the committed bundle of C006-T-010)." — `20-plan/plan.md:331`; "passes on the committed bundle of C006-T-010" — `:343`; "A failing row of C006-TS-116 that passed in step 4 of C006-T-010 means that the commit of that task differs from what it tested: reopen C006-T-010" — `:335`; Verification has the two test files, R5 and the typecheck only — `:339-341`. C006-T-009 has the check: "`npm run build`, then `git diff --exit-code -- plugins/architect/scripts/sdd.mjs` exits 0, so the tests run the committed code." — `:400`.
+- **Why it matters:** the tests run the bundle of the working tree. An interrupted coverage run or a build for another change in between (C006-RISK-001) gives a pass or a failure that says nothing about the commit, and step 3 then reopens the wrong task. The `done` report of this task is the signal to close D-001 (Strategy rule 7). R8 in a clean checkout catches it later, hence minor.
+- **Suggested fix:** give C006-T-005 the precondition sentence of C006-T-009, and the same two commands as the first line of its Verification.
+- **Status:** resolved: the build and the comparison are in the preconditions, with a route for each way they can fail (`20-plan/plan.md:335`), in step 3 before a failing row is read (`:339`) and first in Verification (`:343`); `handoff.md:79-80` says so too
 
-### CR-25 — The plan was linted while `20-plan` is `not-started`, so no plan rule ran; the first real plan lint will be the gate's own (owner: conductor)
+### CR-46 — C006-RISK-016 is rated below the ideation rows it merges and leaves out their one medium case, and its release note has no one to carry it out of the archived plan
 - **Severity:** minor
-- **Refs:** C006-T-001, C006-TC-001, C006-RISK-001
-- **Evidence:** (first review) "  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }" — `change.md:11` (old text); "      if (!c.spec.planStarted) continue;" — `src/lint/rules/task-001.ts:34`.
-- **Why it matters:** "0 errors" checked nothing for `20-plan`.
-- **Suggested fix:** set `20-plan` to `draft`, run `sdd status --write`, and rerun lint and trace.
-- **Status:** resolved (re-review). `change.md:11` now reads `status: draft`. My rerun of lint (0/0/0 with plan rules) and trace (TR-06 … TR-08 at 100 %, TR-11 acyclic) is reported in the introduction.
+- **Refs:** C006-RISK-016, C006-T-010, C006-T-008
+- **Evidence:** "installed 0.1.1 CLIs ignore overrides until the next release (ideation §9 rows 5 to 8) | medium | low |" — `20-plan/plan.md:609`. The rows: "An override of `stories.md` with another `id` or none can leave the capability undefined, and an `id` that is already defined gives a duplicate; the next lint reports them as TR-12 and TR-13 errors (E-123, E-127, E-128) | low | low, medium for the exception (the lint blocks the next gate until the file is corrected)" — `00-ideation/ideation.md:181`; "| Installed 0.1.1 CLIs ignore overrides at the upgrade until the next release (D-001) | high |" — `:184`. The mitigation: "the release note of the next release names the change (Rollout)" — `20-plan/plan.md:609`; "For that release's notes: a repository that overrides a full template which the upgrade reads" — `:145`. No artifact of CHG-003 or CHG-004 mentions CHG-006 (a search of both folders for `CHG-006` and `C006-` finds nothing), and the newest entry of `CHANGELOG.md` is "## 0.1.1" — `CHANGELOG.md:7`.
+- **Why it matters:** P-01 accepted the rows at G1 with their ratings; the plan's register, which P-01 sees at G3, shows a lower one and drops the case that blocks a gate. The release note is the only mitigation that acts before a user meets the new refusal (ERR-CLI-016, "Internal error"), and after the archive it lies in a closed plan that the author of the next release has no pointer to. CHG-006 has no release of its own, so a CHANGELOG edit is outside ideation §5; a pointer is not.
+- **Suggested fix:** rate C006-RISK-016 as the highest of its rows (likelihood high, impact medium) or keep row 5's exception as its own sentence with impact medium. For the note: name a carrier, for example "at the archive the conductor records it as an open item of the change that makes the next release", and in C006-T-008 step 6 a line that the final report names it.
+- **Status:** resolved: rated high and medium, with the TR-12 and TR-13 case in the risk and in its trigger (`20-plan/plan.md:619`); the conductor carries the note (`:149-152`), and the final report of C006-T-008 names it and reminds the conductor (`handoff.md:95-97`). It can be executed: `00-ideation` is `not-started` in both changes (`change.md:9` of each), so no approval goes stale, and each ideation has the table "## 11. Open questions" with an owner column (`00-ideation/ideation.md:49-51` of each). Which of the two is left open: CR-48
+
+### CR-47 — C006-T-010 step 3 still says that `impact.md` names two causes for other counts; since the CR-43 edit it names three
+- **Severity:** minor
+- **Refs:** C006-T-010, C006-RISK-014
+- **Evidence:** "when the row and its workspace match the scenario text, the table was wrong for it, a third cause beside the two that `evidence/impact.md` names after the table." — `20-plan/plan.md:442`. Against: "An implementer who sees other counts on the first run before the fix has a stale bundle or a changed fixture, or the" / "table, which was not run, is wrong for that row" — `20-plan/evidence/impact.md:420-421`.
+- **Why it matters:** the pointer does not match its target. The instruction is the same in both files, so nothing goes wrong; a reader who checks it looks for a fourth cause or takes one of the two files for the older one.
+- **Suggested fix:** in step 3: "the table was wrong for it, the third cause that `evidence/impact.md` names after the table".
+- **Status:** open
+
+### CR-48 — The carrier of the release note is "the change that makes the next release", which no artifact settles, so at the archive the conductor cannot tell where to record it
+- **Severity:** minor
+- **Refs:** C006-RISK-016, C006-T-008
+- **Evidence:** "when C006-T-008 reports the archive, the conductor records the note, with a link to this section in the archive, as an" / "open question in the `00-ideation` of the change that makes the next release, CHG-003 or CHG-004 (both not started at" — `20-plan/plan.md:150-151`. Open elsewhere: "it ships with the next planned release (CHG-003, CHG-004 or a joint one)" — `.sdd/007-earliest-testable-planning/00-ideation/decisions/DEC-005-release-and-proof.md:16`. The scope of CHG-004 names no release (`.sdd/004-cost-and-token-efficiency/change.md:29-37`). Where both changes keep such items today: "Carried from CHG-005 (P-01, 2026-11-17, Q-opencode-01" — `.sdd/003-opencode-release/change.md:32`, under "## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)" — `:29`.
+- **Why it matters:** the step runs when C006-T-008 reports, and CHG-007 comes before either candidate, so the choice is likely still open then. A note recorded only in the change that releases second reaches users after they can meet the refusal, the case that the mitigation of C006-RISK-016 exists for. The other parts of the step can be executed (Status of CR-46).
+- **Suggested fix:** one clause: "in both changes while it is not settled which releases first, as a deferred item owned by the conductor". The Inherited scope section of `change.md` serves as well: the ideation starts from it, and it stays outside every approval hash.
+- **Status:** open
+
+## Plan-specific checks of the brief
+1. **No task blocked by its own order.** The Depends on fields, the work breakdown graph and the ordered list of the
+   hand-off agree: C006-T-009, C006-T-010, C006-T-005, C006-T-007, C006-T-008 (TR-11 "yes"). Closing D-001 between
+   C006-T-005 and C006-T-007 blocks neither: no precondition before C006-T-007 asks for it, and C006-T-007 and C006-T-008
+   do. `blocked` to `in-progress` is an allowed transition (`src/tracking/task.ts:18`). The one conditional gap was CR-41,
+   now resolved.
+2. **No red-test commit on the branch.** The commit of C006-T-009 holds 31 cases that pass on the unchanged code; the
+   commit of C006-T-010 holds the fix, the bundle and the eight files; the commit of C006-T-005 follows the fix; the
+   failure route of C006-T-010 commits nothing. A revert of C006-T-010 is paired with one of C006-T-005, and the guard
+   files then run with the helper of C006-T-009. A revert of C006-T-009 alone would leave the eight files without their
+   helper, but git reports it as a conflict in `upgrade-fixture.ts`, which C006-T-010 changes.
+3. **Report lines of C006-T-005.** Status, Completed at and Notes are context lines of the diff, unchanged; no Commit line
+   was added.
+4. **Done tasks.** The diff has no hunk inside C006-T-001, C006-T-002, C006-T-003, C006-T-004 or C006-T-006, nor in
+   C006-TC-001 to C006-TC-014 and C006-TC-017 to C006-TC-019. `sdd gate show` lists those five tasks as modified since the
+   G3 approval because of their report lines only (`git diff a6674d9 HEAD` of `plan.md`). `evidence/impact.md` has 288
+   added lines and no deleted one.
+5. **C006-TC-024 and C006-TC-025, split on line feeds only: sound.** The rule follows from the spec: the upgrade writes LF
+   line endings (C006-REQ-109, Rationale; C001-NFR-404), and the rows of both scenarios list whole lines. A carriage
+   return or a byte order mark left in the written file then fails the row, which is what rows 12 and 13 of C006-TS-124
+   and row 2 of C006-TS-125 are for. By the code as read they pass: `toLines` removes both for the template and for the
+   lite file (`src/model/frontmatter.ts:18`).
+6. **C006-TC-028, "holds no" asserted before the run: sound.** Of the three facts of the Given this is the one whose
+   failure would go unseen: if the change held the two new IDs of the scenario (`C001-REQ-909`, `C001-CAP-09`), rows 4 to
+   6, 8 and 9 would be accepted for the reason of row 3. The other two facts, that the scaffold defines `C001-REQ-101` and
+   only references `C001-CAP-01`, hold today (`plugins/architect/templates/lite/10-spec/spec.md:21`, `:27`), and the
+   comparison treats a defined and a referenced ID alike (`src/workspace/upgrade.ts:170`), so a drift there would change
+   the form of a row and no result.
+
+## Rubric
+Applied to the reviewed set only. The ideation, stories, requirements, NFR and acceptance rubrics do not apply to a plan.
+
+| Rubric | Item | Result |
+|---|---|---|
+| plan | P1 Every requirement covered by a task | pass: TR-06 10/10; C006-REQ-106 by C006-T-005, C006-REQ-108 by C006-T-009 and C006-T-010, C006-REQ-109 and C006-REQ-110 by C006-T-010 |
+| plan | P2 Each task has targets, verification and done-checks | CR-47 (a pointer in a step); CR-41, CR-42 and CR-45 resolved |
+| plan | P3 Dependency graph acyclic, milestones coherent | pass: the stated graph is acyclic, and the exit criteria of the four milestones match their tasks; the hidden dependency of CR-41 is now a precondition with its route |
+| plan | P4 Every scenario maps to a planned test | pass: TR-08 28/28; each row of C006-TC-020 to C006-TC-029 gives the Given, the Examples rows and the Then of its scenario |
+| plan | P5 Risks cover the hotspots touched | pass: H13 to H22 have C006-RISK-001, -002, -004, -014, and the Refs of every changed risk equal the Risk refs of the tasks; CR-43, CR-44 and the rating part of CR-46 resolved |
+| plan | P6 Rollout and rollback stated | CR-48 (which change carries the release note); rollback of the code change stated and consistent with rule 7 |
+| plan | P7 ADRs for every remaining technical decision | pass: Strategy rule 6 decides who supplies the folder, with the rejected alternative and its reason; a lite plan has no ADR file |
+| DoD (plan evidence steps) | O2 Evidence types fit the statements | pass: C006-T-007 step 4 names the new scenarios for C006-DOD-001 and DOD-G-07 |
+| DoD (plan evidence steps) | O3 Global items referenced | pass: DOD-G-01 to DOD-G-07 in C006-T-007 and C006-T-008; DOD-G-06 with ten ADDED requirements, as `10-spec/dod.md:35-38` |
+
+## Why no further findings
+Two findings in the check of the fixes; by rubric section:
+
+- **Plan.** Every edit was read against its finding, against the other places that state the same fact (Strategy rule 2,
+  C006-RISK-013 to C006-RISK-016, `handoff.md` rules and reporting protocol, the Test mapping notes) and against the code
+  that a route relies on. Apart from CR-47 they agree. The four routes of step 4 leave no failing case without one: the
+  last is "Any other case", and a case that is D-001 cannot fall into it, since the first route that applies decides. The
+  edits touch no target, dependency, estimate, count or Verified by field.
+- **DoD.** No edit changes an evidence step. A defect opened by the second route of step 4 is against C006-DOD-001 and
+  holds DOD-G-07 until it is closed, as C006-T-007 step 3 has it.
+
+## Checked, not findings
+- **Report before the fix (check of the fixes).** Step 3 of C006-T-010 asks for a report on every differing count, a
+  corrected fixture included, and gives `blocked` as the channel. That stops the run each time and costs time only:
+  `impact.md` asks for the same, the report needs no approval, and step 3 says who resumes the task.
+- **Scope.** The code change is one call in `changeProfile` (Strategy rule 6), inside ideation §5; `ctx.root` is in scope,
+  `changeNew` passes the same folder (`src/cli/commands.ts:413`), and `upgradeToFull` takes the option already
+  (`src/workspace/upgrade.ts:175`). The folder equals the parent of the change folder for every branch that returns it, and
+  an archived change is refused before the call. The component statuses follow the rule of the spec
+  (`10-spec/spec.md:996-999`).
+- **First-run table.** I worked the ten scenarios through the code: 15, 0, 0, 1, 13, 2, 1, 13, 9 and 1 rows fail first,
+  55 of 98, and 43 pass. C006-TS-127 and C006-TS-129 fail because the run exits 0 today; row 7 of C006-TS-128 passes
+  because the shipped file never holds the ID.
+- **Figures.** 98 cases; 239 in all (140 + 98 + 1); 295 processes (97 × 3 + 4); critical path 5½ days (1 + 1 + 2 + ½ + ½ +
+  ½), one implementer 8 days (one L, three M, six S), remaining chain 4½ days. All match their tasks.
+- **Filters.** `C006-TS-12` selects C006-TS-120 to C006-TS-129 only; `cli/frontend` selects one file.
+- **Impact facts spot-checked.** 24 files, 646 insertions and 9 deletions since `0be4891`; 14 commits; 20 files in
+  `tests/integration/chg006/`; one caller of `upgradeToFull`; no test with files under `.sdd/_templates/full/` that runs the
+  upgrade, C006-TS-116 apart.
+- **Junction rows.** The confinement resolves links on both sides (`src/workspace/templates.ts:65-67`,
+  `src/io/paths.ts:332-337`), and the test root is a real path (`tests/integration/cli/helpers.ts:48`), so row 15 of
+  C006-TS-120 is used and row 3 of C006-TS-122 is not.
+- **Final implementation commit.** With rule 7 the conductor's own `.sdd/` commits come between C006-T-005 and C006-T-007,
+  so "the head commit" of C006-T-007 step 1 and "the commit of the last of" the tasks can differ. Either meets the Method
+  of C006-NFR-001, as the first review found.
+
+## Earlier findings
+CR-19 to CR-25 are from the first review, CR-26 to CR-31 from the first re-review, both of 2026-11-23. Their full text, the
+evidence of CR-19 to CR-25, the judgement on rules (a) and (b) and the earlier notes are in the report at commit `a6674d9`
+(the G3 approval). Line numbers inside the evidence below are those of the text reviewed then; those in a Status line are
+of the text before the CR-41 to CR-46 edits (the same text of `plan.md` now stands ten lines further down).
+
+| Finding | Title (short) | Status |
+|---|---|---|
+| CR-19 | no type check before C006-T-007, and no route for a failed R8 | resolved |
+| CR-20 | coverage figures need Node 22 | resolved |
+| CR-21 | DOD-G-03 without a baseline | resolved |
+| CR-22 | four figures not matching their sources | resolved |
+| CR-23 | `impact.md` said that R1 and R2 fail first | resolved |
+| CR-24 | reading order without E-46 to E-103 | resolved |
+| CR-25 | plan linted while `20-plan` was `not-started` | resolved |
 
 ### CR-26 — Rule (a) of C006-T-008 narrows DOD-G-03: neither `dod.md` nor the constitution states it, so P-01 must adopt it
-- **Severity:** blocker (an open blocking question, Q-dod-01; P-01's answer resolves it, and no plan edit is needed if P-01 adopts the rule)
+- **Severity:** blocker
 - **Refs:** C006-T-008, C006-T-001, DOD-G-03
-- **Evidence:** "DOD-G-03 fails when such a finding lies in a path that CHG-006 writes (`.sdd/_archive/006-0-1-1-interface-follow-ups/`, `.sdd/_living/CAP-0-1-1-fixes.md`, `.sdd/_constitution/glossary.md`), has code LINT-TASK-005 (the rule that C006-REQ-101 changes), or comes from a CHG-006 commit; a finding brought in by a commit of another change is listed with that commit and does not count." — `20-plan/plan.md:369`. The global item: "| DOD-G-03 | No new error-severity finding from `sdd lint` on this repository's `.sdd/` | command-output |" — `.sdd/_constitution/constitution.md:59`. The spec: "- **DOD-G-03** — applies to this repository's `.sdd/` after the change." — `10-spec/dod.md:27`. CHG-005 applied the item with no exemption: "  2. DOD-G-03: `node plugins/architect/scripts/sdd.mjs lint` shows no new error-severity finding." — `.sdd/_archive/005-0-1-1-fixes/20-plan/plan.md:1056`. The workspace today holds 26 error findings of other changes, for example "error TR-12 .sdd/004-cost-and-token-efficiency/10-spec/spec.md:21 [C004-CAP-01] — C004-CAP-01 is neither defined nor tombstoned." (`sdd lint --quiet`).
-- **Why it matters:** read literally, a finding that is absent from the baseline and present after the archive is a new error-severity finding on `.sdd/`, whichever commit brought it. `dod.md` applies the item to the whole `.sdd/` and says nothing about who caused a finding. Rule (a) exempts one class of findings, those brought in by another change's commit, so it changes when a global DoD item passes. The rule fits the purpose of a change's DoD: CHG-006 answers for what CHG-006 does. Read literally, the item would make CHG-006's archive wait on drafts of CHG-003, CHG-004 or CHG-007 that CHG-006 may not edit. Still, a plan cannot narrow an approved DoD item on its own. The global DoD is P-01's (G0, `constitution.md:111-112`), and this reading becomes the precedent for every later change in this shared workspace.
-- **Suggested fix:** P-01 answers Q-dod-01 (returned with this report). If P-01 adopts the reading (recommended), log the answer in the `20-plan` questions log and cite it in C006-T-008 step 5; no spec revision is needed. If P-01 wants the reading to hold for every change, the constitution's DOD-G-03 can state it at a G0 amendment. Fix CR-27 in either case.
-- **Status:** open
+- **Evidence:** "a finding brought in by a commit of another change is listed with that commit and does not count." — `20-plan/plan.md:369`; "| DOD-G-03 | No new error-severity finding from `sdd lint` on this repository's `.sdd/` | command-output |" — `.sdd/_constitution/constitution.md:59`.
+- **Why it matters:** the rule changed when a global DoD item passes; the plan could not decide that alone.
+- **Suggested fix:** P-01 answers Q-dod-01; cite the answer in C006-T-008 step 5.
+- **Status:** resolved (checked now): P-01 answered "Only CHG-006's findings (Recommended)" (`20-plan/questions-log.md:21`), and step 5 cites it, "read as P-01 answered Q-dod-01" (`20-plan/plan.md:509`); this revision does not touch the rule
 
-### CR-27 — Rule (a)'s path list leaves out `registry.json` and `SDD.md`, which `sdd archive` regenerates and the post-archive lint reads, but includes the archived folder, which that lint never reads; and the commit test runs before C006-T-008 commits
+### CR-27 — Rule (a)'s path list leaves out `registry.json` and `SDD.md`, and the commit test runs before C006-T-008 commits
 - **Severity:** minor
 - **Refs:** C006-T-008, DOD-G-03
-- **Evidence:** the path list "(`.sdd/_archive/006-0-1-1-interface-follow-ups/`, `.sdd/_living/CAP-0-1-1-fixes.md`, `.sdd/_constitution/glossary.md`)" and "List every finding absent from the baseline with the commit that last changed its path (`git log -1 -- <path>`)." — `20-plan/plan.md:369`. The commit comes one step later: "commit the archive and the evidence in one commit whose message starts with C006-T-008." — `:370`. The archive writes both root files: "// to `.sdd/_archive/` and regenerates registry.json and the SDD.md status block." — `src/archive/apply.ts:2`; "  ops.push({ file: ".sdd/registry.json, .sdd/SDD.md", op: "regenerate", id: change });" — `src/archive/plan.ts:407`. The lint of step 4 has no change argument: "// Scope (C001-REQ-701): a named change; or every non-archived change plus the workspace root files" / "// (SDD.md, registry.json, _living/) when none is named; optionally restricted to one phase, where" — `src/lint/engine.ts:4-5`. Gate commits of other changes write the same two files: "which commits only the change folder," / "`.sdd/SDD.md` and `.sdd/registry.json`" — `constitution.md:92-93`.
-- **Why it matters:** at step 5 the archive is not yet committed. For `registry.json` and `SDD.md`, `git log -1` therefore names the last commit that wrote them, often a gate commit of another change. A finding there caused by the archive would be listed as brought in by another change and would not count. This workspace already held a LINT-REG-001 error on `registry.json` at the first review (CR-21). The opposite gap: the first listed path can never yield a finding, because `sdd lint` with no change named skips archived changes. After the move, no lint checks CHG-006's own folder, although its last edits (C006-T-007's report, C006-T-008's `in-progress`) were made just before. The mapping "reading a baseline path under `.sdd/006-0-1-1-interface-follow-ups/` as the same path under `.sdd/_archive/`" never applies.
-- **Suggested fix:** take the CHG-006 path set from the operations that `sdd archive 006 --dry-run` lists in step 3 (they include `.sdd/registry.json, .sdd/SDD.md`). Count every new finding in those paths, and apply the `git log` test only to the other paths. Either drop the archived folder from the list, or add `node plugins/architect/scripts/sdd.mjs lint 006 --json` after the archive: the lint selects an archived change by its number (`src/lint/engine.ts:125`).
-- **Status:** open
+- **Evidence:** "List every finding absent from the baseline with the commit that last changed its path (`git log -1 -- <path>`)." — `20-plan/plan.md:369`; "  ops.push({ file: ".sdd/registry.json, .sdd/SDD.md", op: "regenerate", id: change });" — `src/archive/plan.ts:407`.
+- **Why it matters:** a finding that the archive caused in a root file would have been listed as another change's.
+- **Suggested fix:** take the path set from the dry-run and apply the `git log` test to other paths only.
+- **Status:** resolved (checked now): step 3 keeps "the archive path set of step 5, which includes `.sdd/registry.json`, `.sdd/SDD.md`" (`20-plan/plan.md:507`), and step 5 counts every finding in it whatever `git log` prints (`:510`)
 
 ### CR-28 — Rule (b) leaves an uncommitted archive in the working tree while P-01 decides, and does not say how CHG-006 ends under either option
 - **Severity:** minor
 - **Refs:** C006-T-008, DOD-G-03, DOD-G-07
-- **Evidence:** "On a failure, commit nothing and report the finding to the conductor, since no task or defect can be set on an archived change (C005-REQ-112); P-01 decides between undoing the uncommitted archive with git and a fix in a new change." — `20-plan/plan.md:369`. The done-check: "  - [ ] DOD-G-03 has its evidence in `docs/chg006-evidence.md`: the post-archive lint compared with the baseline, and no new error-severity finding that counts by step 5" — `:378`. The archive also sets `change.md` to archived and regenerates the root files: "    writes.push([changeMd, setTopLevel(readFileSync(changeMd, "utf8"), "status", "archived")]);" — `src/archive/plan.ts:402`; "  writeStatus(join(root, ".sdd"));" — `src/archive/apply.ts:26`. The only waiver record is a gate option: "usage: '<NNN> <phase> --note "<text>" [--waive <item>]… [--by <name>] [--usage "<text>"] [--commit]'" — `src/cli/commands.ts:566`. Gate commits: `constitution.md:92-93`, quoted in CR-27.
-- **Why it matters:** (1) If P-01 chooses "a fix in a new change", CHG-006 is archived with a global DoD item unmet and the done-check of C006-T-008 unchecked. That is a waiver in substance. But `gate approve … --waive` cannot run on an archived change, and the plan does not say where P-01's decision is recorded. (2) While P-01 decides, the working tree holds the moved folder (its `change.md` set to `archived`), the living and glossary edits, and the regenerated `registry.json` and `SDD.md`. A `gate approve … --commit` of another change made during that time commits those two files, so another change's commit records CHG-006 as archived. A later undo would then have to revert part of that commit. (3) "undoing … with git" names no paths. Restoring the change folder from HEAD keeps the task report fields only if they were committed, which the plan does not require.
-- **Suggested fix:** in step 5, on a failure: run no other writing `sdd` command and no gate commit until P-01 decides. For the undo, move `.sdd/_archive/006-0-1-1-interface-follow-ups/` back (it holds the report fields), set its `change.md` status back to `active`, restore every other path that the dry-run of step 3 listed from HEAD, and run `sdd status --write`. CHG-006 is then active again, and Strategy rule 2 or the reopen route of C006-T-007 step 3 applies. For a fix in a new change, write P-01's words into the DOD-G-03 entry of `docs/chg006-evidence.md` before the C006-T-008 commit. Alternative: rehearse the archive and the lint in a temporary `git worktree` of the head commit before step 4. A failure then leaves the real workspace untouched. This needs the task reports committed, as CHG-005 did ("85750b0 CHG-005: C005-T-022 reported done").
-- **Status:** open
+- **Evidence:** "P-01 decides between undoing the uncommitted archive with git and a fix in a new change." — `20-plan/plan.md:369`.
+- **Why it matters:** a gate commit of another change could have recorded CHG-006 as archived, and P-01's choice had no record.
+- **Suggested fix:** undo at once, hold other gate commits, and state where P-01's choice is recorded.
+- **Status:** resolved (checked now): the undo with its paths and checks (`20-plan/plan.md:512`), the record of P-01's choice (`:513`) and the hold on gate commits (`:507`)
 
-### CR-29 — The rewritten order paragraph of `impact.md` says that only the marker rows fail first, but C006-TS-117 also fails until C006-T-006 changes the skill
+### CR-29 — The rewritten order paragraph of `impact.md` says that only the marker rows fail first, but C006-TS-117 also fails until C006-T-006
 - **Severity:** minor
 - **Refs:** C006-TS-117, C006-T-006
-- **Evidence:** "investigate it, and do not edit a test row. Only the new `tests/integration/chg006/` rows fail first, on the old rule at" — `20-plan/evidence/impact.md:92`; "(`**true*`, `` `true ``, `tr*ue`, ``tr`ue``, `*tr*ue*`). Every other new row passes before and after. R8 runs last." — `:95`. Against: "Run both: C006-TS-117 fails on the current sentence; the added row is expected to pass (C005-REQ-126)." — `20-plan/plan.md:302`; "  Then a line of the file contains "numbered from 1 per log file"" — `10-spec/spec.md:560`; and the skill today: "- Rounds are numbered from 1 per phase; the date is today's date." — `plugins/architect/skills/interview-protocol/SKILL.md:89`. The hand-off sends every implementer to the paragraph: "4. `.sdd/006-0-1-1-interface-follow-ups/20-plan/evidence/impact.md`: regression set R1 to R8, hotspots H1 to H12," — `handoff.md:15`.
-- **Why it matters:** the sentence is false for the one tests-first case outside the marker rule. The task step of C006-T-006 is right, so the risk is small. But this is the paragraph that CR-23 corrected to set the implementer's expectations, and it should not overstate them again.
-- **Suggested fix:** "Every other new row passes before and after, except C006-TS-117, which fails until C006-T-006 changes line 89 of the skill."
-- **Status:** open
+- **Evidence:** "Every other new row passes before and after." — `20-plan/evidence/impact.md:95`.
+- **Why it matters:** the paragraph sets the implementer's expectations.
+- **Suggested fix:** name C006-TS-117 as the exception.
+- **Status:** resolved (checked now): "The 21 are 20 marker rows and one skill-text scenario" (`20-plan/evidence/impact.md:93`)
 
-### CR-30 — C006-T-007 step 3 finds the owner of an R8 failure only through the last CHG-006 commit of the failing file; a failure in a file that no CHG-006 task changed, or in a step that names no file, has no route
+### CR-30 — C006-T-007 step 3 has no route for an R8 failure that no CHG-006 task owns
 - **Severity:** minor
 - **Refs:** C006-T-007, C006-NFR-001, DOD-G-02
-- **Evidence:** "Find the owning task, the CHG-006 task whose commit last changed the failing file (`git log -- <path>`)." — `20-plan/plan.md:334`. X is the head of `main`: "the head commit when it starts, that is the commit of the last of C006-T-001 to C006-T-006." — `:50`. Other changes commit between CHG-006 commits (`git log --oneline`): "3f72832 CHG-004: seed speed and performance analysis (P-01 decision 2026-11-22)" and "96e3621 CHG-007: G1 (ideation) approved by Jerome LACUBE" lie between "b897028 CHG-006: G1 (ideation) approved by Jerome LACUBE" and "0be4891 CHG-006: G2 (spec) approved by Jerome LACUBE". R8 runs ten steps ("steps: typecheck, validate, build, tests, fixtures, encoding, structure, targets, tarball, coverage" — `evidence/impact.md:87`), and the coverage step fails on a figure, not on a file: "// line coverage; exits 1 below 85.00% lines or 75.00% branches." — `scripts/check/coverage.mjs:6`.
-- **Why it matters:** a test or check failure caused by another change's commit, or a coverage figure below the threshold, names no CHG-006 owner. The step then leaves C006-T-007 `blocked` without saying who acts next. An implementer may also pick the last CHG-006 task that touched a shared file (the bundle, for example) and fix another change's fault in a CHG-006 commit.
-- **Suggested fix:** add to step 3: "If no CHG-006 task changed the failing file, or the failing step names no file (the coverage figures), keep this task `blocked` and report the output to the conductor; do not fix it in a CHG-006 commit."
-- **Status:** open
+- **Evidence:** "Find the owning task, the CHG-006 task whose commit last changed the failing file (`git log -- <path>`)." — `20-plan/plan.md:334`.
+- **Why it matters:** a fault of another change could have been fixed in a CHG-006 commit.
+- **Suggested fix:** keep the task `blocked`, report to the conductor, fix nothing.
+- **Status:** resolved (checked now): "When there is no owning task, because no CHG-006 commit changed the failing file" … "fix nothing in a CHG-006 commit." (`20-plan/plan.md:473`)
 
-### CR-31 — C006-T-008 cites C005-REQ-112 for "no task or defect can be set on an archived change"; that rule is C005-REQ-117 (and C001-REQ-908 for `defect add`)
+### CR-31 — C006-T-008 cites C005-REQ-112 for "no task or defect can be set on an archived change"; that rule is C005-REQ-117
 - **Severity:** minor
 - **Refs:** C006-T-008
-- **Evidence:** "since no task or defect can be set on an archived change (C005-REQ-112)" — `20-plan/plan.md:369`; "it keeps that status in the archive, since no task can be set on an archived change (C005-REQ-112)." — `:365`. C005-REQ-112 is the archive precondition: "- **Statement:** IF `sdd archive <change>` is requested while gate G3 is not approved, a task without the archive-task marker has a status other than `done` or `dropped`, or a defect is open, THEN THE sdd CLI SHALL refuse with error `ERR-CLI-009` listing every unmet precondition." — `.sdd/_living/CAP-tracking-archive.md:277`. The write refusal is "### C005-REQ-117 — Writing subcommands refuse an archived change" — `.sdd/_living/CAP-0-1-1-fixes.md:814`; for defects, "- **Statement:** IF the `--ref` value of `sdd defect add` is not an ID defined in a non-archived change, THEN THE sdd CLI SHALL refuse with error `ERR-CLI-008`." — `.sdd/_living/CAP-tracking-archive.md:192`.
-- **Why it matters:** rule (b) rests on this claim. An implementer or P-01 who checks it at the cited ID finds a different rule.
-- **Suggested fix:** cite C005-REQ-117 and C001-REQ-908 at `:365` and `:369`. Keep C005-REQ-112 at `:359`, where it is correct ("its own status does not block the archive").
-- **Status:** open
+- **Evidence:** "since no task or defect can be set on an archived change (C005-REQ-112)" — `20-plan/plan.md:369`.
+- **Why it matters:** the reader found another rule at the cited ID.
+- **Suggested fix:** cite C005-REQ-117 and C001-REQ-908.
+- **Status:** resolved (checked now): "since a writing subcommand refuses an archived change (C005-REQ-117)" (`20-plan/plan.md:505`) and "(C005-REQ-117, C001-REQ-908)" (`:512`)
 
-## Judgement on the planner's rules (a) and (b)
-
-**Rule (a)** is the counting rule for DOD-G-03 (`20-plan/plan.md:369`). It departs from the letter of DOD-G-03
-(`constitution.md:59`) and of `10-spec/dod.md:27`, which apply the item to the whole `.sdd/` and say nothing about who
-caused a finding. It agrees with their purpose. It needs P-01's decision, because it changes when a global DoD item passes
-and sets the reading for later changes. Recommended answer: adopt it, logged in `20-plan` and cited by C006-T-008, with
-the path set of CR-27. See question Q-dod-01 and finding CR-26.
-
-**Rule (b)** covers a failed comparison: commit nothing and let P-01 choose between a git undo and a fix in a new change
-(`:369`). It does not depart from `dod.md` or the global DoD. Neither says what follows a DoD failure after the archive.
-The plan's rollback already sends post-archive fixes to a new change ("After the archive, a fix goes into a new change."
-— `:108`). The choice goes to P-01, who owns DoD waivers ("a result below the floor needs a P-01 waiver at the gate" —
-`constitution.md:57`). P-01 does not need to decide anything now. If P-01 later chooses "a fix in a new change", CHG-006
-closes with DOD-G-03 unmet, which is a waiver in substance. The plan must therefore say where that choice is recorded and
-how the undo is done (CR-28). The requirement it cites is wrong (CR-31).
-
-## Rubric
-Applied to the reviewed set only (frontmatter `reviewed_ids`).
-
-| Rubric | Item | Result |
-|---|---|---|
-| plan | P1 Every requirement covered by a task | pass: `sdd trace 006` TR-06 7/7 and TR-07 8/8. C006-REQ-101 stays implemented by C006-T-001 and C006-T-008, and C006-NFR-001 by C006-T-001 and C006-T-007 |
-| plan | P2 Each task has targets, verification and done-checks | CR-26, CR-27, CR-28, CR-30, CR-31. Every reviewed task keeps Targets, Verification and Done when. The typecheck appears in all three for C006-T-001 … C006-T-006 (CR-19), the Node 22 check in C006-T-007 (CR-20), and the baseline and comparison in C006-T-001 and C006-T-008 (CR-21) |
-| plan | P3 Dependency graph acyclic, milestones coherent | pass: TR-11 "yes". The duration of 5 days for one implementer matches 2 × M + 6 × S, and the critical path stays 3 days. Milestone 3's exit criterion matches C006-T-007 and C006-T-008 |
-| plan | P4 Every scenario maps to a planned test | pass: TR-08 18/18. The 141 cases equal the TC rows (140 Examples rows and single scenarios, plus C006-TC-019) |
-| plan | P5 Risks cover the hotspots touched | CR-29 (tests-first expectations in `impact.md`). C006-RISK-003 and C006-RISK-004 carry the corrected figures (17 test files and one helper; 141 workspaces) |
-| plan | P6 Rollout and rollback stated | CR-28 (rollback after a failed post-archive comparison). Task-level rollback is unchanged and stated (`:106-108`) |
-| plan | P7 ADRs for every remaining technical decision | pass: rule (a) reads a DoD item and is not a technical decision with alternatives for an ADR. It goes to P-01 as Q-dod-01 (CR-26) |
-| DoD (plan evidence steps) | O2 Evidence types fit the statements | CR-26 (what counts for DOD-G-03). C006-DOD-003's coverage-report now requires a measured run (PASS, not SKIP), and C006-DOD-004's command-output records both outputs: pass |
-| DoD (plan evidence steps) | O3 Global items referenced | pass: DOD-G-01, DOD-G-02, DOD-G-04, DOD-G-05 and DOD-G-07 have evidence in C006-T-007 step 4, and DOD-G-03 and DOD-G-06 in C006-T-008 steps 5-6 |
-
-## Checked, not findings (re-review)
-- **Typecheck command.** `npm run typecheck` runs `tsc -p tsconfig.json --noEmit` (`package.json:13`), the same command
-  as the check step (`scripts/check.mjs:26`), so a task that passes it before its commit will not fail that step of R8 for
-  a reason that the task introduced.
-- **Coverage done-check wording.** The summary line prints only "PASS  coverage (C001-NFR-502)"
-  (`scripts/check.mjs:87`), and the figures come from `scripts/check/coverage.mjs` in the step's output (its header,
-  `:5-6`). The done-check at `:343` asks for both: a PASS, not a SKIP, and figures. Its meaning is clear, so this is not a
-  finding.
-- **Other SKIP-able step.** `claude plugin validate` also reports SKIP and counts as passed, when neither
-  `CLAUDE_CODE_EXECPATH` nor a `claude` on PATH resolves (`scripts/check.mjs:21`, `:32`, `:84`). The done-check of
-  C006-T-007 rules out SKIP for coverage only. Residual, not a finding: the conductor may widen it to "no step prints SKIP".
-- **"Commit once per task".** `handoff.md:26` reads "- Commit once per task with the task ID in the message.", but a
-  reopened task makes a further commit (`plan.md:28-29`, `:334`). The hand-off states that exception in its own Reporting
-  protocol (`:65-69`), and the constitution's rule is "one task per commit" (`constitution.md:104`), which a second commit
-  of the same task meets. Not a finding.
-- **Bundle of the baseline.** The baseline lint runs the bundle at HEAD (old rule), and the post-archive lint runs the
-  rebuilt bundle. The LINT-TASK-005 clause of rule (a) catches that rule change in any change's plan, as it should.
-- **Comparison key.** Code, path and ID merge repeated findings into one key, such as the six LINT-COV-002 findings at
-  `.sdd/003-opencode-release/10-spec/spec.md:47 [C003-REQ-101]`. Under rule (a) this matters only for other changes'
-  paths, where such findings do not count. Not a finding.
-- **Cross-change links.** A grep of `.sdd/` outside the change for `006-0-1-1-interface-follow-ups` and `C006-` finds
-  only `registry.json:3603`, so the archive move breaks no link in another change.
-- **Commit practice for report fields.** CHG-005 committed each task report in a conductor commit ("85750b0 CHG-005:
-  C005-T-022 reported done", "f8af30b CHG-005: C005-T-023 in progress (archive preview: 49 operations)"). If CHG-006
-  follows that practice, a git undo under rule (b) keeps the reports. The plan does not say so (CR-28).
-
-## Checked, not findings (first review)
-Code and fixtures read in the first review: `src/model/archive-task.ts`, `src/archive/plan.ts`, `src/cli/commands.ts`,
-`src/gate/gate.ts`, `src/gate/stale.ts`, `src/lint/spec-facts.ts`, `src/lint/rules/task-001.ts`, `task-004.ts`,
-`task-005.ts`, `hand-002.ts`, `roll-001.ts`, `src/trace/matrix.ts`, `src/trace/write.ts`, `src/workspace/change.ts`,
-`src/workspace/upgrade.ts`, `scripts/test.mjs`, `scripts/check.mjs`, `scripts/check/coverage.mjs`, `scripts/build.mjs`,
-`tsconfig.json`, `package.json`, `tests/integration/cap09/archive-fixture.ts`, `tests/integration/chg005/archive-cases.ts`,
-`lite-fixture.ts`, `lint-fixture.ts`, `report-placement.ts`, `prephase-fixture.ts`, `plugin-text.ts`,
-`C005-TS-111/139/140/144/148/170/171.test.ts`, `tests/integration/cli/helpers.ts`, `template.test.ts`,
-`tests/integration/cap01/TS-125.test.ts` and `plugins/architect/skills/interview-protocol/SKILL.md:84-123`.
-
-- **C006-TS-105 and C006-TS-106 on change 004: acceptable test data.** The archive fixture fixes the number:
-  "".sdd/004-x/change.md": changeMd({" / "nnn: "004"," (`tests/integration/cap09/archive-fixture.ts:96-97`). Ideation
-  §5 allows only "at most a marker-value parameter" (`00-ideation/ideation.md:99`), so a number parameter would leave the
-  scope. C006-REQ-102 is about the value of `archive_task`, not the change number. The renaming is uniform (folder, task
-  IDs, the ERR-CLI-009 text). It follows the archived precedent "the scenarios name change 003 for the full profile; the
-  fixture uses change 004, and the IDs follow it" (`tests/integration/chg005/archive-cases.ts:1-2`, C005-TS-134 …
-  C005-TS-140), and the plan records it (`20-plan/plan.md:415-416`). Residual, no finding: the full task file's title
-  comes from `taskMd`, not "Archive CHG-003 into living specs". No behaviour depends on it.
-- **C006-TS-108 approval recorded by `plan-approval.ts`: acceptable test data.** `sdd gate approve` stores the
-  approval through `recordApproval` (`src/gate/gate.ts:159`) and sets `approved_hash: record.hash` in `change.md`
-  (`:162`). The helper writes the same two records with the same function, as `liteChange()` does
-  (`tests/integration/chg005/lite-fixture.ts:107-128`). `stale check` compares `approved_hash` with `phaseHash`
-  (`src/gate/stale.ts:30-33`), so the precondition state is the same. What `gate approve` adds is its refusal checks
-  (`src/gate/gate.ts:129-143`) and a Gate log row. The scenario does not test them, and on the scenario's minimal section
-  ("### C004-T-002 — CSV download" with Status and Done when only) LINT-TASK-004 would refuse it without `--waive`
-  (`src/lint/rules/task-004.ts:10`, `:55`). "Built from the final implementation commit" holds, because the in-process
-  hash is the `src/` of that commit and the bundle is rebuilt from it (C006-NFR-001). A stale bundle would make the
-  "equal" rows fail, which is fail safe. The step under test, `sdd hash` and `sdd stale check` run through the bundle.
-  The precedent is C005-TS-167 ("approved with the sdd CLI 0.1.1"), built on `liteChange()`. The plan records it at
-  `20-plan/plan.md:416-420`.
-- **Scope and non-goals.** Only C006-T-001 changes `src/` (`src/model/archive-task.ts:1-4`, `:16-19`, as cited). The
-  new helpers `plan-lines.ts` and `plan-approval.ts` are under `tests/integration/chg006/`. The archive fixture gets only
-  the optional marker value (C006-T-002) and is unchanged by C006-T-001 (`20-plan/plan.md:137`, `:158`). C005-TS-111 gets
-  one row. The skill changes line 89 in place and keeps line 121 "Count rounds per phase" (both read). `src/gate/hash.ts`
-  stays unchanged (`20-plan/plan.md:206`, `:222`), and no task is a release task.
-- **Bundle discipline (C005-RISK-002 pattern).** C006-T-001 builds before its tests-first run, rebuilds before the
-  green run, commits source, helper, tests and bundle together, and runs the byte check after the commit
-  (`20-plan/plan.md:141-144`). `npm run build` writes one tracked file, `plugins/architect/scripts/sdd.mjs`; the MCP
-  bundle and the notices go to `build/npm/` (`scripts/build.mjs:22-23`, `:72`, `:79`).
-- **Code claims confirmed.** The archive preconditions read only the `20-plan` status, with no hash
-  (`src/archive/plan.ts:124-125`), so rewriting a task section after `archiveCase()` needs no new approval (Strategy
-  rule 3). The lookup is by folder name (`src/cli/commands.ts:236-242`), as the L4 rows assume. `defect add --ref
-  C006-DOD-002` is accepted because the DoD row is a graph node (`src/cli/commands.ts:279`; `sdd trace 006 --json`).
-  `change new --profile lite` writes the lite scaffold (`src/workspace/change.ts:82`), and `change profile … full` reads
-  overrides (`src/workspace/upgrade.ts:120`). Every substring filter of R1 … R7 matches an existing test file (glob). This
-  matters because `scripts/test.mjs:38-44` stops only when no filter matches at all.
-- **Tests-first expectations.** Under `src/model/archive-task.ts:18`, five rows each of C006-TS-101 and C006-TS-103
-  fail today (the three underscore rows and the two with an underscore inside asterisks), and five rows each of
-  C006-TS-102 and C006-TS-104 fail (`**true*`, `` `true ``, `tr*ue`, `` tr`ue ``, `*tr*ue*`). Every other row of those
-  four scenarios passes before and after.
-- **Final implementation commit X.** Strategy rule 5 equates "the head commit when it starts" with "the commit of the
-  last of C006-T-001 to C006-T-006" (`20-plan/plan.md:50`). Other changes commit to `main` between CHG-006 commits, so
-  the two can differ. Either reading meets the Method of C006-NFR-001, because C006-T-007 reports the commit it checked
-  (`:337`). No finding.
-- **Spec report CR-18.** The approved statement now names the opening heading (`10-spec/spec.md:159`), and
-  `plan-lines.ts` writes level-3 full-ID headings. `10-spec/90-critic-report.md:184` still says `open`, which is
-  bookkeeping for the conductor.
-
-## Verdict
-**needs-clarification.** CR-19 … CR-25 are resolved. One blocker remains, CR-26: rule (a) narrows the global DOD-G-03,
-and P-01 resolves it by answering Q-dod-01. If P-01 adopts the rule, the plan needs no edit for CR-26. CR-27 … CR-31 are
-minor and do not block G3. Fix CR-27 together with the answer, since the adopted rule counts by its path set.
+## Outside the reviewed set, for the conductor (no findings)
+1. The Severity field of CR-26 held text after the word "blocker" in the last report. `sdd gate show` compares the whole
+   value (`src/gate/critic-parse.ts:40`, `src/gate/gate.ts:142`), so it listed "0 blocker" while CR-26 was still open there.
+   This report uses the plain word only.
+2. CR-39 and CR-40 of the spec report are still `open` there, but the approved `10-spec/spec.md` has both edits (`:153`,
+   `:269`).

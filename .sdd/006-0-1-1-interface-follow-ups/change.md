@@ -4,11 +4,11 @@ title: "0.1.1 interface follow-ups"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:da348984aa25207593f2f61b20f3203f128ac24e564c10f93d776718698bda32", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:8e4d981f1bbaaf45f7a7f1e33c7f9c7b12e7dc12ee1f3b7d36adeb153ceedeb0", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
-  20-plan: { status: stale, approved_hash: "sha256:cbe0dd979b481196c29d39f949d7215130fcb589d88354c9ef912528a857a42e", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:f8f244baef77b9d30fd7755d5776fa911580e0a440ae170d9d1feab89e4c4ff2", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -35,3 +35,5 @@ waivers:
 | 2026-11-23 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 | 2026-11-23 | G2 (spec) | **Revise** | "G1 re-approved 2026-11-23 for D-001: specify G-6 (sdd change profile <NNN> full honours .sdd/_templates/ overrides)" | none | unavailable |
 | 2026-11-23 | G2 (spec) | **Approved with waivers** | "Waive TR-06 and TR-08 (Recommended)" | TR-06, TR-08 | unavailable |
+| 2026-11-23 | G3 (plan) | **Revise** | "G2 re-approved 2026-11-23 for D-001: plan the G-6 code change, its tasks and test cases (C006-REQ-108 to C006-REQ-110, C006-TS-120 to C006-TS-129)" | none | unavailable |
+| 2026-11-23 | G3 (plan) | **Approved** | "Approve" | none | unavailable |

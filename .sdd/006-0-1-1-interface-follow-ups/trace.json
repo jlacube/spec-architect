@@ -1,6 +1,6 @@
 {
   "change": "CHG-006",
-  "generated_at": "2026-11-23T09:51:35.833Z",
+  "generated_at": "2026-11-23T20:15:22.258Z",
   "nodes": [
     {
       "id": "C006-AC-101.1",
@@ -222,23 +222,23 @@
       "id": "C006-RISK-001",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 450,
-      "title": "The bundle is out of step with `src/`: the change of `liteMarked` is committed without the rebuilt bundle, spawning tests run before the build (archive rows fail or pass on old code while lint rows run `src/`), or a coverage run stopped mid-way leaves a source-mapped bundle in the tree (H1, H2; C005-RISK-002 pattern; ideation §9 row 2)",
-      "content_hash": "sha256:8d55d43d445caca4705362ca3b6fb8bb4146002380cc8046e2b3d4da1255e56b"
+      "line": 604,
+      "title": "The bundle is out of step with `src/`: the change of `liteMarked` or of `changeProfile` is committed without the rebuilt bundle, spawning tests run before the build (archive rows fail or pass on old code while lint rows run `src/`, and all rows of C006-TS-116 and C006-TS-120 to C006-TS-129 run old code), or a coverage run stopped mid-way leaves a source-mapped bundle in the tree (H1, H2, H13; C005-RISK-002 pattern; ideation §9 row 2)",
+      "content_hash": "sha256:3993144389222308687ff4bb34fd129abea1dea94d3f52b2c016c63bfe7fa3e3"
     },
     {
       "id": "C006-RISK-002",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 451,
-      "title": "A merge or rebase with CHG-003, CHG-004 or CHG-007, which may change `src/` too, conflicts in the bundle (H3)",
-      "content_hash": "sha256:5d72d6ee83512c1aa83b37b3e4521e93cf80de83ed3bd516d7e42070b53c7ef1"
+      "line": 605,
+      "title": "A merge or rebase with CHG-003, CHG-004 or CHG-007, which may change `src/` too, conflicts in the bundle or in `src/cli/commands.ts`, the file with the most commits among those the upgrade can change (H3, H22)",
+      "content_hash": "sha256:096c282982b17204310de8e771e800846f65d1fb6459365e7863b55a81f029e3"
     },
     {
       "id": "C006-RISK-003",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 452,
+      "line": 606,
       "title": "The marker-value parameter changes what the archive fixture writes for its 18 importers, the 17 test files of R1 and the helper `tests/integration/chg005/archive-cases.ts` (H5)",
       "content_hash": "sha256:50b7db2d26c5944ca60c4f6c53e77816f62292b9a65b56a9f01564afd0e0b7f7"
     },
@@ -246,15 +246,15 @@
       "id": "C006-RISK-004",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 453,
-      "title": "About 141 temporary workspaces per run, and builders that throw before the test's `try`, leave folders under `%TEMP%` and fill C: (H7; P-01's incident of 2026-10-22)",
-      "content_hash": "sha256:947a2309fba84ee7960d611fcad382d74d3919e782b692f0d17c915b33664020"
+      "line": 607,
+      "title": "About 239 temporary workspaces per run, and about 300 further bundle processes for the 98 new upgrade cases, and builders that throw before the test's `try`, leave folders under `%TEMP%`, fill C: and lengthen the test run (H7, H14; P-01's incident of 2026-10-22)",
+      "content_hash": "sha256:386e3850f1c2aefb3c7f79d64307e4350f322d1c3b04b11bc2d66eaac092541d"
     },
     {
       "id": "C006-RISK-005",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 454,
+      "line": 608,
       "title": "The assumption Q-hashlf-01 of ideation §10 fails: after `sdd task set` at the end of a plan without a final line terminator, the approval hash changes",
       "content_hash": "sha256:df49b0f75543d16a86a0b52f6cb1c31f14d1dc587edf3a04dd565ea22ca49971"
     },
@@ -262,7 +262,7 @@
       "id": "C006-RISK-006",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 455,
+      "line": 609,
       "title": "A rewritten plan is compared with the approval of the default plan of `liteChange()` (H4), so the hash rows fail for the fixture, not for the code",
       "content_hash": "sha256:8eb5a3e2df6717e1c98867ee438dc6c83487c114efb4d53434dfa6daa147fd18"
     },
@@ -270,7 +270,7 @@
       "id": "C006-RISK-007",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 456,
+      "line": 610,
       "title": "Lint rows on the copied full fixture run with a stale registry after the lite rewrite (H9), so findings of other codes appear",
       "content_hash": "sha256:584c3581c36c0499e7cf6ad3ba8982354204de207ba0f1e8e6ff496a26096b8f"
     },
@@ -278,7 +278,7 @@
       "id": "C006-RISK-008",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 457,
+      "line": 611,
       "title": "With two folders of one number, a registry rebuild or a registry read before the lookup behaves in a way not yet run (H10, E-101), so a row fails for another reason than rule L4",
       "content_hash": "sha256:f3ed9f73d41c7bfdafbe8124dacb66f8e0295fb56abe8d8ea670fe678ae017e8"
     },
@@ -286,23 +286,23 @@
       "id": "C006-RISK-009",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 458,
-      "title": "A test of code that stays as it is (C006-REQ-102, C006-REQ-104 to C006-REQ-106, C005-REQ-126) fails, so the code departs from the spec, and the scope allows no `src/` change other than `liteMarked` (ideation §5)",
-      "content_hash": "sha256:c555b6b17a42e941afcb3cb7e8627e59d872f5ff563c7756f54433354e0e86f2"
+      "line": 612,
+      "title": "A test of code that stays as it is (C006-REQ-102, C006-REQ-104 to C006-REQ-106, C006-REQ-108 in the rows without an override, C005-REQ-126) fails, so the code departs from the spec, and the scope allows no `src/` change other than `liteMarked` and the upgrade's override folder (ideation §5)",
+      "content_hash": "sha256:ae50b0947628cce024a860b120416957b87a08e99d4388adffed9b88aca3a362"
     },
     {
       "id": "C006-RISK-010",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 459,
+      "line": 613,
       "title": "The skill edit moves a pinned line, or the rebuilt bundle gains a plugin-path form that C005-TS-131 rejects (H11, H12)",
-      "content_hash": "sha256:bbe5b11472532d08af67b57535c384b2d784849da9b4da6ed365f26404b77857"
+      "content_hash": "sha256:b0dbc72b4a654ef21429d0f94af44a46b0a6a6d8ed7c97d65907a75816f97ad9"
     },
     {
       "id": "C006-RISK-011",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 460,
+      "line": 614,
       "title": "The rule of C006-REQ-101 unmarks a value that 0.1.1 counts as marked (a stray `*` or backtick) in a plan outside this repository (ideation §9 row 1, §10 row 3)",
       "content_hash": "sha256:0c8b61b5d74e24d7d0c67513c570370b27db66295560268d7fbf55a8fb26c081"
     },
@@ -310,15 +310,47 @@
       "id": "C006-RISK-012",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 461,
+      "line": 615,
       "title": "Installed 0.1.1 CLIs keep the old marker rule until the next release (ideation §9 row 4)",
       "content_hash": "sha256:e97751e98a308fe7bfb20705cfb047224d8be6e832c9bcdd94c6ef0d777ab0c5"
+    },
+    {
+      "id": "C006-RISK-013",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 616,
+      "title": "The assumption D-001 of ideation §10 fails: with the override folder supplied, C006-TS-116 or a row of C006-REQ-109 or C006-REQ-110 that rests on code read but not run still fails (`evidence/impact.md`, \"Rows whose pass after the fix rests on code read, not run\"), or an upgrade without overrides writes other files than today, so the fix is larger than ideation §5 allows",
+      "content_hash": "sha256:e50c4e39a15973bfd491ed0ea491606c9ecb5aaeedd9688450bfaffc58047564"
+    },
+    {
+      "id": "C006-RISK-014",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 617,
+      "title": "A fixture of the upgrade scenarios differs from its row, so the row passes or fails for another reason: a link that Windows does not make, an override under the folder name of the change instead of the template's, a CRLF or byte order mark that the writer drops, a snapshot that lists folders, a lite plan rewritten from scratch (H15 to H21)",
+      "content_hash": "sha256:313a84a0e36a5cf93d3cfa8a37fe65a6d65bbfa93230844be979af429edc511d"
+    },
+    {
+      "id": "C006-RISK-015",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 618,
+      "title": "Until C006-T-010 is committed, C006-TS-116, and during its steps 2 to 4 the new files too, fail in the working tree: `npm run check` of another change run there is red, and a commit with all files would take the two uncommitted files of C006-T-005; `git clean`, `git stash -u` or a separate worktree loses those two files, which C006-T-010 runs",
+      "content_hash": "sha256:a07c29900282dc99f743b8b13386658b5c66ef354765bb0b129b06923519c0f5"
+    },
+    {
+      "id": "C006-RISK-016",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 619,
+      "title": "Overrides now show at the upgrade: one that brings or takes away an ID is refused with ERR-CLI-016 \"Internal error\", one without frontmatter, title or `status:` line gives a file without them, and one with `{{DATE}}`, `{{KIND}}`, `{{TITLE}}` or `{{NAME}}` renders an empty or slug value; an override of `stories.md` with another `id` or none can leave the capability undefined, and an `id` that is already defined gives a duplicate, which the next lint reports as TR-12 and TR-13 errors that block the next gate until the file is corrected; installed 0.1.1 CLIs ignore overrides until the next release (ideation §9 rows 5 to 8, at the highest likelihood and impact among them: high in row 8, medium in the exception of row 5)",
+      "content_hash": "sha256:d897e5d19ce3777c81bd8f1a3d948a074a10b066a5c746dd807f971ae21da315"
     },
     {
       "id": "C006-T-001",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 121,
+      "line": 174,
       "title": "Lite archive-task marker rule in `liteMarked`, with its tests and the rebuilt bundle",
       "content_hash": "sha256:fffc599b8f8df632d5762ca04fcc08a8fc96a8525937953d88112be0af16ab6d"
     },
@@ -326,7 +358,7 @@
       "id": "C006-T-002",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 165,
+      "line": 218,
       "title": "Full archive-task marker value tests and the marker-value parameter of the archive fixture",
       "content_hash": "sha256:6b032be90b1a0383cd00a5e85891a30d960c34f6cf6c93dd5dbbad7abb537dcc"
     },
@@ -334,7 +366,7 @@
       "id": "C006-T-003",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 199,
+      "line": 252,
       "title": "Lite plan hash tests: report fields at the end of a file and in other forms",
       "content_hash": "sha256:6a20bf0cd1e05cebd715224143c63538e9780f226de0aefb5e60d746f2c04c78"
     },
@@ -342,7 +374,7 @@
       "id": "C006-T-004",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 234,
+      "line": 287,
       "title": "Lookup rule L4 tests: one number carried by more than one folder",
       "content_hash": "sha256:1c1b63fdf08ddb5b766a85e46ee26ca2e2304a2e02865dda456a6dfb698cdcae"
     },
@@ -350,15 +382,15 @@
       "id": "C006-T-005",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 268,
+      "line": 321,
       "title": "Version key tests through a template override",
-      "content_hash": "sha256:b0a2b7ab7f221aa3dd6827eefb1a22a7867434d035250bffede2e17d222cb301"
+      "content_hash": "sha256:be5fe4de2f9abc18faf71b87b5e3414052bebeefe1027e2026bc098fa8733f1d"
     },
     {
       "id": "C006-T-006",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 299,
+      "line": 354,
       "title": "Round numbering per log file in the interview-protocol skill, and the full G2 row of C005-TS-111",
       "content_hash": "sha256:de9897e0e946e807a6e1617baa55591cc0c3d0bfc96953962865ff586db550f3"
     },
@@ -366,23 +398,39 @@
       "id": "C006-T-007",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 335,
+      "line": 466,
       "title": "R8 on the final implementation commit and DoD evidence",
-      "content_hash": "sha256:3b85dec3e0fb1a89ef09013b326e7dae773e720a7cf502cbe47f8af8e9f35b79"
+      "content_hash": "sha256:7a6c5244cf70360d752616db490f8f07c9c052a769c66465a2c1341ab501c685"
     },
     {
       "id": "C006-T-008",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 366,
+      "line": 497,
       "title": "Archive CHG-006 into living specs",
-      "content_hash": "sha256:329a21712ad704cff70d966d4e595b065e41ceb8c5f6d57ac36feec9da5f20f8"
+      "content_hash": "sha256:a41d42248af9e3f371702177b56a3ad1cb05f884b830bf7acbb6710e9cc55735"
+    },
+    {
+      "id": "C006-T-009",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 390,
+      "title": "Upgrade test fixture, and the guard tests of an upgrade that uses shipped templates",
+      "content_hash": "sha256:69393d998a994f61cd59650dafa526b5b78885a7a1ba4456e83e1ea221d71e86"
+    },
+    {
+      "id": "C006-T-010",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 421,
+      "title": "Override folder of the workspace at the upgrade to full, with its tests and the rebuilt bundle",
+      "content_hash": "sha256:70365d680299f8f690a92e7501384774963ec4cd0e76fec851497d8ea18e2a7e"
     },
     {
       "id": "C006-TC-001",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 409,
+      "line": 540,
       "title": "C006-TS-101",
       "content_hash": "sha256:a4086401bbd2525323a6917fde32d884bcc66638aa962823d9dead521ce3eacc"
     },
@@ -390,7 +438,7 @@
       "id": "C006-TC-002",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 410,
+      "line": 541,
       "title": "C006-TS-102",
       "content_hash": "sha256:4a8ce51fdc9b2f751a2ae9d0222b62979b8280f41639d89c83c0f4d08715d53d"
     },
@@ -398,7 +446,7 @@
       "id": "C006-TC-003",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 411,
+      "line": 542,
       "title": "C006-TS-103",
       "content_hash": "sha256:d18560b34e11b039ced535cb59561ec99c8c7ea8807874b36afd6ba1efbcaaf1"
     },
@@ -406,7 +454,7 @@
       "id": "C006-TC-004",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 412,
+      "line": 543,
       "title": "C006-TS-104",
       "content_hash": "sha256:13938e0c55aa4d7eedbfe2afb38d65d7fd054507c7b3a8bcf91c372600b6c8e1"
     },
@@ -414,7 +462,7 @@
       "id": "C006-TC-005",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 413,
+      "line": 544,
       "title": "C006-TS-105",
       "content_hash": "sha256:62662d8e90c4b2698a72249fe71fb2fba45b6b90312c4e7d4e4ed5852c86425e"
     },
@@ -422,7 +470,7 @@
       "id": "C006-TC-006",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 414,
+      "line": 545,
       "title": "C006-TS-106",
       "content_hash": "sha256:0e6dc5fc42cb6713eb3a8e850587beca3549b7405cf9c61f2905053e03c44abf"
     },
@@ -430,7 +478,7 @@
       "id": "C006-TC-007",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 415,
+      "line": 546,
       "title": "C006-TS-107",
       "content_hash": "sha256:a4839e5fcf354b618059f74bad3dbd7413d41c1bd7a62fcfdb8e6737ae9f3d9b"
     },
@@ -438,7 +486,7 @@
       "id": "C006-TC-008",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 416,
+      "line": 547,
       "title": "C006-TS-108",
       "content_hash": "sha256:305a22ca7a57815563e63475d28a12c3bcfeda5ac0cde396b05cd6c9bef0c8aa"
     },
@@ -446,7 +494,7 @@
       "id": "C006-TC-009",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 417,
+      "line": 548,
       "title": "C006-TS-109",
       "content_hash": "sha256:9684229060149a7187f4dedda59ba3bd7fa006eb6aaaef8ff58413ce9be8c4ed"
     },
@@ -454,7 +502,7 @@
       "id": "C006-TC-010",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 418,
+      "line": 549,
       "title": "C006-TS-110",
       "content_hash": "sha256:ae75d5bece820dcc26a498d9fd2e0cbc14fed6555e2b77b622ffc1fac71b2b26"
     },
@@ -462,7 +510,7 @@
       "id": "C006-TC-011",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 419,
+      "line": 550,
       "title": "C006-TS-111",
       "content_hash": "sha256:6c4fbd03984b5c63860aafb6f56ebc42d1d2a8e1c2186e11d8c77e46911d5333"
     },
@@ -470,7 +518,7 @@
       "id": "C006-TC-012",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 420,
+      "line": 551,
       "title": "C006-TS-112",
       "content_hash": "sha256:028db1e9d2624b53d0d3e345b0153109b582d8619bb613ebe93c18b4d995f4b7"
     },
@@ -478,7 +526,7 @@
       "id": "C006-TC-013",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 421,
+      "line": 552,
       "title": "C006-TS-113",
       "content_hash": "sha256:86cd4566d9e0e630e7d18f3b9c38d7c611720cc5b185f41ac13a59f96e1b2cfd"
     },
@@ -486,7 +534,7 @@
       "id": "C006-TC-014",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 422,
+      "line": 553,
       "title": "C006-TS-114",
       "content_hash": "sha256:912984fe1752323312ba4ce9cdc1a70a5bbaacd0a54de4c8d7f003b5bc34d6cf"
     },
@@ -494,23 +542,23 @@
       "id": "C006-TC-015",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 423,
+      "line": 554,
       "title": "C006-TS-115",
-      "content_hash": "sha256:aec9efa815a652e88f4c321b387badd7bd0a1a11513d34907418969b903c601b"
+      "content_hash": "sha256:e73f0f2166dafd441af6c99dddbfe43646faa7cb091ba676ca853372a4f036c9"
     },
     {
       "id": "C006-TC-016",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 424,
+      "line": 555,
       "title": "C006-TS-116",
-      "content_hash": "sha256:e91e792404572260bed16d388a1bef7c3eab546dce2b56fddaf1cd3a642cd327"
+      "content_hash": "sha256:44fc45fd033c99e99710996998fc42dff1f82c03ff09695de778f2cc86291592"
     },
     {
       "id": "C006-TC-017",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 425,
+      "line": 556,
       "title": "C006-TS-117",
       "content_hash": "sha256:982af49ca8736c56e7cdbda4dbdcd7dea14f8073d304b99c920c874ef08205cf"
     },
@@ -518,7 +566,7 @@
       "id": "C006-TC-018",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 426,
+      "line": 557,
       "title": "C006-TS-119",
       "content_hash": "sha256:5b6746e5f6d32162d0e6f6dd56e039d119df25a7ade8ecec089c938930caf7c2"
     },
@@ -526,9 +574,89 @@
       "id": "C006-TC-019",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 427,
+      "line": 558,
       "title": "C005-TS-111",
       "content_hash": "sha256:07bb38029d32f925c9565c995442bd42bd7a2084fbcb9ab2cfb0f9076b1fff52"
+    },
+    {
+      "id": "C006-TC-020",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 559,
+      "title": "C006-TS-120",
+      "content_hash": "sha256:ecec5d6b1a8c2c2ef04934993af8094f81ddb3141eea0292cae8ae75d54419fb"
+    },
+    {
+      "id": "C006-TC-021",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 560,
+      "title": "C006-TS-121",
+      "content_hash": "sha256:f6773116d0b183df8423917c133b4aab90fdede39dddd13916bf975b581ae712"
+    },
+    {
+      "id": "C006-TC-022",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 561,
+      "title": "C006-TS-122",
+      "content_hash": "sha256:28b6602dbc11b01975dba84e2c0ef0eb7a87f87b44e65a599c309c718e40ae65"
+    },
+    {
+      "id": "C006-TC-023",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 562,
+      "title": "C006-TS-123",
+      "content_hash": "sha256:77b9bc2be8be28c18a49ea508046122c91d2110b18b7cd0947e7314bc8579465"
+    },
+    {
+      "id": "C006-TC-024",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 563,
+      "title": "C006-TS-124",
+      "content_hash": "sha256:3b1c30f77ade194f2b604b8f253fb6a0cb6d8f258007f6885984166df3d951b8"
+    },
+    {
+      "id": "C006-TC-025",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 564,
+      "title": "C006-TS-125",
+      "content_hash": "sha256:083b584b83b8a6f063315ed283e3e066939b5c5e722e16224f9bb42c40028805"
+    },
+    {
+      "id": "C006-TC-026",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 565,
+      "title": "C006-TS-126",
+      "content_hash": "sha256:2cc0ec3b32ec07ec885f5171014a8e099cc2e83e496ed804f050c12baa5ef116"
+    },
+    {
+      "id": "C006-TC-027",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 566,
+      "title": "C006-TS-127",
+      "content_hash": "sha256:0b5fe48392c1009f9fc4eb01c089910deabc93c5fb0fc2d1b2a6f82e22371cfe"
+    },
+    {
+      "id": "C006-TC-028",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 567,
+      "title": "C006-TS-128",
+      "content_hash": "sha256:f68ee27e41e03abb1aa541bd8d3625b2cc5a8fd4a21b758c87d5b7ac4d686fe3"
+    },
+    {
+      "id": "C006-TC-029",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 568,
+      "title": "C006-TS-129",
+      "content_hash": "sha256:5ec3d6c45d6b5206418a81529c3659ce55b8cb41edebff27ed13827d7e0407b0"
     },
     {
       "id": "C006-TS-101",
@@ -1431,6 +1559,26 @@
       "relation": "references"
     },
     {
+      "from": "C006-RISK-001",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-001",
+      "to": "C006-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-001",
+      "to": "C006-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-001",
+      "to": "C006-TS-129",
+      "relation": "references"
+    },
+    {
       "from": "C006-RISK-002",
       "to": "C006-T-001",
       "relation": "references"
@@ -1438,6 +1586,11 @@
     {
       "from": "C006-RISK-002",
       "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-002",
+      "to": "C006-T-010",
       "relation": "references"
     },
     {
@@ -1483,6 +1636,16 @@
     {
       "from": "C006-RISK-004",
       "to": "C006-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-004",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-004",
+      "to": "C006-T-010",
       "relation": "references"
     },
     {
@@ -1562,6 +1725,11 @@
     },
     {
       "from": "C006-RISK-009",
+      "to": "C006-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-009",
       "to": "C006-T-002",
       "relation": "references"
     },
@@ -1583,6 +1751,16 @@
     {
       "from": "C006-RISK-009",
       "to": "C006-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-009",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-009",
+      "to": "C006-T-010",
       "relation": "references"
     },
     {
@@ -1611,6 +1789,16 @@
       "relation": "references"
     },
     {
+      "from": "C006-RISK-009",
+      "to": "C006-TS-121",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-009",
+      "to": "C006-TS-122",
+      "relation": "references"
+    },
+    {
       "from": "C006-RISK-010",
       "to": "C006-T-001",
       "relation": "references"
@@ -1618,6 +1806,11 @@
     {
       "from": "C006-RISK-010",
       "to": "C006-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-010",
+      "to": "C006-T-010",
       "relation": "references"
     },
     {
@@ -1643,6 +1836,111 @@
     {
       "from": "C006-RISK-012",
       "to": "C006-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-TS-121",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-013",
+      "to": "C006-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-014",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-014",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-015",
+      "to": "C006-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-015",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-015",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-015",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-015",
+      "to": "C006-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-016",
+      "to": "C006-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-016",
+      "to": "C006-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-016",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-016",
+      "to": "C006-TS-125",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-016",
+      "to": "C006-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C006-RISK-016",
+      "to": "C006-TS-129",
       "relation": "references"
     },
     {
@@ -2132,6 +2430,11 @@
     },
     {
       "from": "C006-T-005",
+      "to": "C006-RISK-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-005",
       "to": "C006-RISK-004",
       "relation": "mitigates"
     },
@@ -2147,12 +2450,32 @@
     },
     {
       "from": "C006-T-005",
+      "to": "C006-RISK-013",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-005",
+      "to": "C006-RISK-015",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-005",
       "to": "C006-T-001",
       "relation": "depends-on"
     },
     {
       "from": "C006-T-005",
       "to": "C006-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-005",
+      "to": "C006-T-010",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C006-T-005",
+      "to": "C006-T-010",
       "relation": "references"
     },
     {
@@ -2297,6 +2620,21 @@
     },
     {
       "from": "C006-T-007",
+      "to": "C006-AC-108.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-AC-109.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-AC-110.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C006-T-007",
       "to": "C006-DOD-001",
       "relation": "references"
     },
@@ -2352,6 +2690,16 @@
     },
     {
       "from": "C006-T-007",
+      "to": "C006-RISK-015",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-RISK-015",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-007",
       "to": "C006-T-001",
       "relation": "references"
     },
@@ -2388,6 +2736,26 @@
     {
       "from": "C006-T-007",
       "to": "C006-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-T-009",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-T-010",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-T-010",
       "relation": "references"
     },
     {
@@ -2487,6 +2855,56 @@
     },
     {
       "from": "C006-T-007",
+      "to": "C006-TC-020",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-021",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-022",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-023",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-024",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-025",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-026",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-027",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-028",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TC-029",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
       "to": "C006-TS-101",
       "relation": "references"
     },
@@ -2568,6 +2986,11 @@
     {
       "from": "C006-T-007",
       "to": "C006-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-116",
       "relation": "verified-by"
     },
     {
@@ -2588,6 +3011,66 @@
     {
       "from": "C006-T-007",
       "to": "C006-TS-119",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-120",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-121",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-122",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-123",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-124",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-125",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-126",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-127",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-128",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-007",
+      "to": "C006-TS-129",
       "relation": "verified-by"
     },
     {
@@ -2612,7 +3095,7 @@
     },
     {
       "from": "C006-T-008",
-      "to": "C006-REQ-107",
+      "to": "C006-REQ-110",
       "relation": "references"
     },
     {
@@ -2648,6 +3131,396 @@
     {
       "from": "C006-T-008",
       "to": "C006-TS-101",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-AC-108.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-RISK-004",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-RISK-004",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-RISK-009",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-RISK-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-RISK-013",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-RISK-014",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-RISK-015",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-T-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TC-021",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TC-022",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TS-121",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TS-121",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TS-122",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-009",
+      "to": "C006-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-AC-108.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-AC-109.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-AC-110.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-NFR-001",
+      "relation": "implements"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-REQ-109",
+      "relation": "implements"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-REQ-110",
+      "relation": "implements"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-001",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-002",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-004",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-004",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-009",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-010",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-013",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-013",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-014",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-014",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-015",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-015",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-RISK-016",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-T-009",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-020",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-023",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-024",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-025",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-026",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-027",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-028",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TC-029",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-120",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-123",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-123",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-124",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-124",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-125",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-125",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-126",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-126",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-127",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-128",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C006-T-010",
+      "to": "C006-TS-129",
       "relation": "verified-by"
     },
     {
@@ -2842,12 +3715,32 @@
     },
     {
       "from": "C006-TC-015",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-015",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-015",
       "to": "C006-TS-115",
       "relation": "references"
     },
     {
       "from": "C006-TC-016",
       "to": "C006-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-016",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-016",
+      "to": "C006-T-010",
       "relation": "references"
     },
     {
@@ -2883,6 +3776,181 @@
     {
       "from": "C006-TC-019",
       "to": "C006-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-020",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-020",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-020",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-020",
+      "to": "C006-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-021",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-021",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-021",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-021",
+      "to": "C006-TC-020",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-021",
+      "to": "C006-TS-121",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-022",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-022",
+      "to": "C006-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-022",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-022",
+      "to": "C006-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-023",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-023",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-023",
+      "to": "C006-TS-123",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-024",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-024",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-024",
+      "to": "C006-TS-124",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-025",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-025",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-025",
+      "to": "C006-TS-125",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-026",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-026",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-026",
+      "to": "C006-TS-126",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-027",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-027",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-027",
+      "to": "C006-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-028",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-028",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-028",
+      "to": "C006-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-029",
+      "to": "C006-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-029",
+      "to": "C006-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-029",
+      "to": "C006-TC-027",
+      "relation": "references"
+    },
+    {
+      "from": "C006-TC-029",
+      "to": "C006-TS-129",
       "relation": "references"
     },
     {

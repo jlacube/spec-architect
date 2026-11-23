@@ -312,3 +312,292 @@ Commit of every entry: `0be4891`. Every entry carries `ripwire failed: exit 127`
   - layer: grep (Read) · confidence: medium
   - commit: 0be4891 · pattern: none
   - disclosures: ripwire failed: exit 127; reasoned by reading the code, no row was run
+
+## Revision D-001 (2026-11-23)
+
+Added when `20-plan` was reopened for the second `src/` change of this change: `sdd change profile <NNN> full` honours
+`.sdd/_templates/full/` overrides (C006-REQ-108 to C006-REQ-110; scenarios C006-TS-120 to C006-TS-129; defect `D-001`). The
+sections above are not rewritten; the dated notes below correct them. Entries continue at E-151 (the highest number used in
+this change was E-150, in `../00-ideation/evidence/baseline-survey.md`). The code facts of that survey (section "Revision
+D-001", Answers 1 to 4, E-108 to E-150) are used by reference and not repeated; this section adds what planning needs.
+
+**Method.** Commit surveyed: `9d9522e` (HEAD). `git diff --stat 148613d HEAD -- src plugins tests scripts` prints nothing
+(E-161), so every line number of E-108 to E-150 still holds, and the survey was re-read at the call sites that matter. Since
+`0be4891` (the commit of the section above) 14 commits landed (E-160): the code of the first `src/` change, the tests of the
+tasks one to four and six, the full row of `C005-TS-111`, the skill line, two gate rows. Layers: ripwire absent
+(`ripwire --version` exit 127, command not found), so every entry carries `ripwire failed: exit 127`. Serena (layer 2) answered
+`find_referencing_symbols` for `upgradeToFull` and `resolveTemplate` (raw lines 0-based, converted here). Grep, Glob and Read
+answered for tests, templates, bundle and Markdown (layer 4, matches read). LSP and ast-grep not used (Serena answered; no
+syntactic-shape question). No test was run, no build was run, no source file was edited. Every "fails first" and "passes
+first" below is read from the code against the text of the scenario; it is inference unless an entry says it was run, and
+none was.
+
+### Dated notes: statements of the present file that no longer hold (2026-11-23)
+
+Originals stay as written; the right column is the present state.
+
+| # | Original (place in this file) | Present state |
+|---|---|---|
+| N1 | Scope paragraph: "Commit: `0be4891` (HEAD)"; "no entry of either file has drifted" since `3f72832` | HEAD is `9d9522e`; `git diff --stat 0be4891 HEAD` lists 24 files (E-160). Drifted entries: E-71 (the body of `liteMarked` was rewritten by `a607915`), E-78 (bundle lines: the function stays at 7754, its uses are now at 7974 and 11612, E-159), E-94 (commit counts of the bundle and of `archive-fixture.ts` grew). The survey entries E-01 to E-45 and E-46 to E-70 are not re-checked here |
+| N2 | "Changed symbol. One function, `liteMarked`" (Blast radius); "Targets" in the scope paragraph | the change now has a second `src/` target: the template options that `upgradeToFull` receives (E-151 to E-153). `liteMarked` is done and committed |
+| N3 | "Hash and lookup code stay unchanged (`src/cli/commands.ts` lookup, …)" | the lookup code of `src/cli/commands.ts` stays; the file itself may now change at line 428 (E-151). `src/workspace/upgrade.ts` is a possible target (E-152); `src/workspace/templates.ts` stays (resolution and confinement, ideation §4.2 item 6) |
+| N4 | R5: "`renderTemplate`, `createChange`, `planUpgrade` are not changed; the new tests add rows beside them" | `renderTemplate`, `createChange`, `resolveTemplate` stay; `changeProfile` or `upgradeToFull` changes, and `planUpgrade` receives other options (E-151 to E-153). R5 stays in the set and R9 and R10 are added below |
+| N5 | "Order for the implementer": "Of the new tests, 21 cases fail first and 120 pass on the first run (141 in all, H7)" | historical: the marker rows and the skill row now pass on the committed code; `C006-TS-115` 3 of 3 pass and `C006-TS-116` 2 of 2 fail per `D-001` (E-174, E-175; not re-run here). The first-run counts of the 98 new cases are in the table below |
+| N6 | H5 and H6 (fixture edit, fixture cannot write the spec's lines), H4 (approval of a rewritten plan) | resolved by the first `src/` change: `archive-fixture.ts` has its optional marker-value parameter (9 changed lines), `tests/integration/chg006/plan-lines.ts` and `plan-approval.ts` exist (E-160). None of the three bears on the upgrade tests |
+| N7 | H7: "141 workspaces", "49 archive rows spawn two bundle processes" | with the 98 cases of `C006-TS-120` to `C006-TS-129` the temporary workspaces are 239 (the two rows of `C006-TS-116` are inside the 140); each new case spawns the bundle at least three times (H14) |
+| N8 | Fixture reuse paragraph: "The folder `tests/integration/chg006/` does not exist yet (glob: no file)" | it holds 20 files: 18 scenario files (`C006-TS-101` to `C006-TS-117`, `C006-TS-119`; `C006-TS-115` and `C006-TS-116` untracked) and 2 helpers (E-160, E-174) |
+| N9 | Scope paragraph: "Scenarios are those of `../10-spec/spec.md` (`C006-TS-101` … `C006-TS-117` and `C006-TS-119`)" | the set also holds `C006-TS-120` to `C006-TS-129`, 98 cases (E-177) |
+| N10 | R8 and H1 describe one rebuilt bundle | the bundle is rebuilt a second time: the commit of the code that gives the upgrade the override folder must carry the rebuilt `plugins/architect/scripts/sdd.mjs` (H13); `C006-NFR-001` covers it ("for the code changes of G-1 and G-6") |
+| N11 | Plan text (not this file): Strategy rule 1 "`C006-T-001` is the only task that changes `src/`", and `C006-T-005` "unchanged: `src/workspace/upgrade.ts`", "no `src/` change" | not true after `D-001`; for the plan author to revise (survey § Revision D-001, Answer 3 lists these places). Listed here because the impact decides the order of rows below |
+
+### Blast radius of the upgrade change (second `src/` change)
+
+Facts of the survey, by reference: path of the command (E-108 to E-114), callers (E-109, E-115, E-116), the bundle (E-148,
+E-149), what the upgrade takes from a template (E-118 to E-120), refusal and rollback (E-121 to E-125), confinement
+(E-126). Re-read at HEAD:
+
+- **Direct callers of `upgradeToFull`: 1**, `changeProfile()` at `src/cli/commands.ts:428` (Serena: this reference and the
+  import at line 13; E-151). **`planUpgrade`: 1** (`src/workspace/upgrade.ts:177`, not exported). **`resolveTemplate`: 3** in
+  `src/` (`change.ts:76`, `upgrade.ts:120`, `template-cmd.ts:26`) plus the unit test (E-156). None of the three changes in
+  behaviour.
+- **Entry points that reach the upgrade: 1** command row (`change profile`, bundle line 14290, E-159), with `sdd change profile
+  <NNN> full` the only form that reaches `upgradeToFull`; plus one in-process path, the `COMMANDS` loop of
+  `tests/integration/cli/frontend.test.ts:157` (E-158). No hook, agent, skill, MCP tool or script calls it (E-149).
+- **Effect by behaviour.** For a repository with no `.sdd/_templates/full/` files, none (inference, E-152: `resolveTemplate`
+  tries the override folder first and falls through to the shipped folder when no file is there, `templates.ts:144-148`). For a
+  repository with overrides of any of the 14 read paths: the frontmatter lines and the first `# ` line of those files (survey
+  Answer 2). The other 32 of the 46 shipped full templates stay unread (E-166).
+- **New refusal path.** An override can now reach the comparison of `upgradeToFull` (E-153): ERR-CLI-016, exit 3, rollback
+  (C006-REQ-110). Both are existing code (E-121); no code of the refusal changes.
+- **Bundle consumers** of the rebuilt `sdd.mjs`: the table "What else reads the bundle" above applies unchanged (E-81 to E-87),
+  and the bundle text that changes is, by reading, the `changeProfile` call or the default of `upgradeToFull` (E-159;
+  inference until the diff exists).
+- **Churn.** `src/workspace/upgrade.ts` has one commit (`5873bae`); `src/workspace/templates.ts` three; `src/cli/commands.ts`
+  many (latest `5a82bd5`, E-176). CHG-003, CHG-004 and CHG-007 are open and may touch `src/cli/commands.ts`: a conflict there
+  is resolved by rebuilding the bundle (H3).
+
+**Facts that bear on where the override folder is supplied** (no choice made; for the plan author):
+
+1. The only call site, `commands.ts:428`, has `ctx.root` in scope, and `changeNew` passes `join(ctx.root, ".sdd")` to
+   `createChange` three lines of the same file above (`:413`; E-151, E-154).
+2. `upgradeToFull(dir, tpl = {})` already takes `TemplateOptions` (`upgrade.ts:175`) and hands it unchanged to
+   `planUpgrade` and to `resolveTemplate` (`:120`); `TemplateOptions.sddDir` exists (`templates.ts:31`; E-152, E-153).
+3. `dirname(dir)` equals `join(ctx.root, ".sdd")` on every branch that gives `dir`: `lookupChange` returns
+   `join(ctx.root, ".sdd", folder)` (`:237`) and `resolveChange` returns `join(ctx.root, ".sdd", inside or only)`
+   (`:383`, `:384`) (E-155).
+4. `createChange` builds `tpl` from its `.sdd` parameter inside the function (`change.ts:75`, E-154); `template-cmd.ts` finds
+   the root from the working folder and passes `sddDir` (E-114). So the repository has both patterns.
+5. No test imports `upgradeToFull` or `planUpgrade` (E-157): whichever file is edited, the tests reach it through the bundle
+   (`cap01/TS-125.test.ts`, the scenarios of this section) and, for `changeProfile` only, through the in-process loop
+   (E-158). The test reach of the two places is the same.
+6. The comparison, the rollback and ERR-CLI-016 are inside `upgradeToFull` (`upgrade.ts:185-207`) and do not change with
+   either place; C006-TS-127 and C006-TS-129 test them through the command.
+7. A one-line change adds at most one line to the coverage of `src/` (thresholds 85.00% lines, 75.00% branches, E-92); the new
+   tests run the bundle, and the coverage step maps the bundle back to `src/` (E-80).
+8. The in-process loop runs `change profile 004 full` on `minimalChange()` with no lite file, so the upgrade resolves no
+   template there and the row does not depend on the place (inference, E-158).
+
+### What fails first on the current code, per scenario (by reading)
+
+Cause on the current code: `changeProfile` calls `upgradeToFull(dir)` (E-151), so `tpl` is `{}` and `resolveTemplate("full", …)`
+never looks in `.sdd/_templates/full/` (E-153): the written files hold the shipped frontmatter and title. Expected lines
+of the passing rows are the shipped ones (E-165).
+
+| Scenario | Rows | Fail first | Pass first | Reading |
+|---|---|---|---|---|
+| `C006-TS-120` | 15 | 15 | 0 | every row asserts `house_style: csv` and `# House title` from the override; the shipped file holds neither. Row 15 (the link inside the override folder) fails the same way |
+| `C006-TS-121` | 27 | 0 | 27 | rows 1 to 13 (override of `20-plan/10-strategy.md` only) and rows 14 to 27 (no override) expect the shipped `artifact:` line and title tail of each of the 13 or 14 files (E-165); a code that ignores overrides gives exactly those. The rows guard the fix: they fail after it if an override leaks into another file |
+| `C006-TS-122` | 4 | 0 | 4 | the override is never read, so the shipped template is used in all four. After the fix, rows 1 to 3 rely on `isFile` and `confined` skipping the candidate (`templates.ts:146`) and row 4 on the unrendered key `CAP-{{NN}}-{{SLUG}}`, so the house file under `CAP-01-export-to-csv` is not a candidate |
+| `C006-TS-123` | 11 | 1 | 10 | the code replaces every `status:` line of the template text by the lite status (`upgrade.ts:68`) and takes `draft` when the lite value is no string (`:39`), so rows 1 to 7, 9, 10, 11 give the expected single line from the shipped template. Row 8 expects two `status:` lines from a two-line override; the shipped template has one, so it fails |
+| `C006-TS-124` | 13 | 13 | 0 | each row expects parts of the house template; the shipped file gives its own frontmatter and title in every row, including rows 5 and 6 (no part expected) |
+| `C006-TS-125` | 3 | 2 | 1 | rows 1 and 2 (LF and CRLF lite file, house template) expect `# House title`; row 3 (no override) expects the shipped title and the eight moved lines, which the code writes (`upgrade.ts:121`, E-162) |
+| `C006-TS-126` | 1 | 1 | 0 | expects `house_style: csv` and `# House title` once in `10-spec/00-index.md` |
+| `C006-TS-127` | 13 | 13 | 0 | each row expects exit code 3 and ERR-CLI-016; the upgrade with the shipped templates passes the comparison and exits 0. The rows' pre-existing files (`80-traceability.md`, `30-nfr/nfr.md`) are rewritten by the upgrade, so the "same files, same lines" assertion would fail too |
+| `C006-TS-128` | 10 | 9 | 1 | row 7 (body line with a new ID, "holds no `C001-REQ-909`") passes vacuously: the shipped file never holds it. The other nine expect lines taken from the override |
+| `C006-TS-129` | 1 | 1 | 0 | the Given step needs a refusal; the first run exits 0 and upgrades, the second prints "already full" and the file holds the shipped title |
+| **Total** | **98** | **55** | **43** | with `C006-TS-116` (2 fail first) the set that must turn from red to green is 57 rows; the 43 pass-first rows are guards that must stay green |
+
+An implementer who sees other counts on the first run before the fix has a stale bundle or a changed fixture, or the
+table, which was not run, is wrong for that row: C006-T-010, step 3, says what to do and asks to report the counts, the
+rows and the cause before the edit of step 4. After the fix and `npm run build`, all 98 and the two rows of `C006-TS-116` must pass.
+
+**Rows whose pass after the fix rests on code read, not run** (the spec says so in `C006-REQ-109` and `C006-REQ-110`; each
+failure there is a departure from the requirement, so the plan opens a defect and the scope of ideation §5 is
+re-examined): `C006-TS-124` rows 7 to 13 (no closing fence, a `# ` line inside the frontmatter, indented status, first title
+line, fenced title line, CRLF, byte order mark: `frontmatterOf` and `toLines`, E-119, E-162); `C006-TS-125` row 2 (CRLF lite
+file); `C006-TS-127` rows 3, 4, 6, 7, 10, 11, 12, 13 (short and foreign IDs, backtick and quote spans, fenced lines,
+`generated: true`: `graph.ts:97-106`, `:141-145`, `:227-237`, E-122 to E-124); `C006-TS-128` rows 4 to 10 (confidence
+medium to low).
+
+### Regression set for the upgrade change (commands)
+
+`ripwire --test-gate` was unavailable (exit 127). The set is by grep of `tests/` for `change profile`, `upgradeToFull`,
+`planUpgrade`, `_templates` and `resolveTemplate` (E-157, survey Answer 4), confirmed by reading. Same runner rules as R1 to
+R8: `npm run build` first, groups one after another.
+
+| # | Group | Files that must stay green | Why | Command (after `npm run build`) |
+|---|---|---|---|---|
+| R9 | Upgrade path | `tests/integration/cap01/TS-125.test.ts` (C001-TS-125: files, ID set, statements, tasks; empty override folder), `cap01/TS-126.test.ts` (lite refused, already full), `tests/integration/chg005/C005-TS-149.test.ts` (archived change refused before the body), `tests/integration/cli/frontend.test.ts` (in-process loop over `COMMANDS`, E-158), `tests/integration/chg006/C006-TS-115.test.ts`, `C006-TS-116.test.ts` | the only tests that reach `changeProfile` or the upgrade; `cap01/TS-125` and the loop are the two that catch a broken no-override case | `node scripts/test.mjs cap01/TS-125 cap01/TS-126 C005-TS-149 cli/frontend C006-TS-115 C006-TS-116` (arguments are path substrings; check that `cli/frontend` selects one file) |
+| R10 | New scenarios | `tests/integration/chg006/C006-TS-120` to `C006-TS-129` | 98 cases; 55 fail first, 43 pass first (table above) | `node scripts/test.mjs C006-TS-12` (the substring selects `C006-TS-120` to `C006-TS-129` and nothing else) |
+| R5 | Templates (unchanged group) | as listed above, `cli/template.test.ts` and `unit/workspace/templates` among them | `resolveTemplate`, `renderTemplate` and `createChange` do not change; these pin the resolution that the fix relies on (E-143, E-144) | the R5 command above |
+| R8 | Whole gate | everything | `C006-NFR-001`: after `npm run build`, `git diff --exit-code -- plugins/architect/scripts/sdd.mjs` exits 0; `npm run check` | as above |
+
+R1 to R4, R6 and R7 do not reach the upgrade; they run unchanged in R8. Order for the implementer: write the scenario files
+first and run R10 before the fix (55 red, 43 green); change the code; `npm run build`; R10, R9, R5; `npm run typecheck`;
+commit source, tests and the rebuilt bundle in one commit (H13); R8 runs last, in `C006-T-007`.
+
+### Hotspots for the new tests
+
+| # | Hotspot | Kind | Note | Evidence |
+|---|---|---|---|---|
+| H13 | Bundle staleness, second time | risk | all of `C006-TS-116` and `C006-TS-120` to `C006-TS-129` spawn the bundle (the Acceptance preface says so): they stay red until `npm run build` after the `src/` change, and `npm run check` does not compare the bundle with `src/` (E-88). The fix commit carries the rebuilt bundle (C005-RISK-002 pattern, E-93) | E-159, E-88, E-93 |
+| H14 | Temporary workspaces and process cost | risk | 98 more cases, each `makeWorkspace` plus `init`, `change new`, `change profile` (three spawns; `C006-TS-129` four, `C006-TS-116` four with `--version`): about 300 spawns, not timed. Builders must run inside the `try` (plan Strategy rule 4): `prePhaseChange()` and `archivedChange()` throw before the caller's `try` and leak the folder (E-97). `C006-TS-121` repeats two states 13 and 14 times (one upgrade per row, each asserting one file). One test case per row is the plan's rule (Approach); whether rows that share a state share one run is for the plan author. P-01 memory: C: filled from `%TEMP%\sdd-*` leftovers on 2026-10-22; keep 2 GB free | E-168, E-173, E-177 |
+| H15 | Link rows on Windows | risk | two rows need a folder link: `C006-TS-120` row 15 (link to a folder inside `.sdd/_templates/full/`, the override must be used) and `C006-TS-122` row 3 (link to a folder outside, the shipped template must be used). Precedents use `symlinkSync(target, link, "junction")`: `template.test.ts:92`, `tests/unit/io/paths.test.ts:63`, `tests/unit/io/repo-root.test.ts:101`; a junction needs no privilege on Windows and the type is ignored elsewhere, whereas file links need privilege and the repository gates them as a host capability (`tests/guards/fixture.ts:196`). Rules read from the precedents: the target must exist and be absolute; the parent of the link (`10-spec/`) must exist and the link path must not; put the outside folder inside the temporary root so `cleanup()` removes it; the resolution (`realPath`) follows junctions (E-170). The row-3 link name `10-context` replaces the folder that `put()` would create, so the link is made instead of, not after, the file writes | E-169, E-170 |
+| H16 | Override files under `CAP-{{NN}}-{{SLUG}}` | risk | the override path holds literal braces: `.sdd/_templates/full/10-spec/20-capabilities/CAP-{{NN}}-{{SLUG}}/<file>`; the shipped folder has the same name (E-166), so the name is valid on Windows and through `node:fs`. `C006-TS-122` row 4 writes the house file under the real folder name `CAP-01-export-to-csv`, which the lookup key never names. A test that builds the path from the target path (`CAP-01-…`) instead of the template path makes rows 3 to 5 of `C006-TS-120` and rows 9 and 13 of `C006-TS-127` pass for the wrong reason or fail | E-153, E-166 |
+| H17 | CRLF and byte-order-mark fixtures | risk | `C006-TS-124` rows 12 and 13 (override with CRLF; override after a byte order mark) and `C006-TS-125` row 2 (lite `spec.md` with CRLF). `toLines` strips the byte order mark and turns `\r\n` and `\r` into `\n` for the template and the lite file alike (E-162), so by reading these rows need no code. Writers: `put()` writes the string as given (E-168), so the row joins with `"\r\n"` and prefixes `"\uFEFF"` as an escape (the character itself must not stand in a source file; inference). Only `10-spec/spec.md` may be CRLF: a CRLF `change.md` makes the upgrade fail with `no frontmatter` before the comparison (`C006-REQ-110`, Rationale), and `createChange` writes LF (E-154). Template files are LF in the work tree (E-167), so shipped copies split on `/\r?\n/` as `C006-TS-116` does | E-162, E-167, E-168, E-174 |
+| H18 | Same-files comparison of `C006-TS-127` | risk | the assertion compares the file set and the lines of `.sdd/001-export-to-csv` before and after, not folders. Helpers: `snapshot(root)` of `archived-fixture.ts:55` (text map of the whole `.sdd`, relative keys; filter by prefix) and the local base64 `snapshot(dir)` of `cap01/TS-126.test.ts:8`; neither lists empty folders (matches the spec; the rollback leaves empty folders, survey inference). The two pre-existing files must be written by the test: `10-spec/30-nfr/nfr.md` needs `mkdir` (the lite scaffold has no such folder, E-163) and `10-spec/80-traceability.md` has the `generated: true` frontmatter. The restore writes UTF-8 with LF (`writeTextAtomic`), so fixtures stay LF (Acceptance preface) | E-171, E-172, E-163 |
+| H19 | Lite scaffold decides which files exist | risk | `change new --profile lite` gives `10-spec/spec.md` with a guidance line before `## Context` (so `10-spec/00-index.md` is written) and all eight mapped sections, `dod.md`, and a `plan.md` with `## Strategy`, `## Tasks`, `## Test mapping`, `## Risks` but no line before `## Strategy` (E-163, E-164). The 14 files of `C006-TS-120` exist only because the Given adds the line "CSV export plan." for `20-plan/00-index.md`; the other 13 come from the scaffold (counted by reading: spec 9, dod 1, plan 3 plus the index). A row that rewrites `plan.md` from scratch loses files | E-163, E-164, E-118 |
+| H20 | Second run of `C006-TS-129` | risk | the refusal leaves the change as before (files), possibly with empty folders (survey inference), then the same override is edited and the command runs again: `mkdirSync` is recursive (`upgrade.ts:188`), so empty folders do no harm. `changeProfile` does not refresh `registry.json`, unlike `taskSet` (`commands.ts:268`), so no registry step is needed between the runs (read, not run) | E-153 |
+| H21 | Frontmatter edit of lite files for `C006-TS-123` | gap | rows replace, empty, quote or remove the `status:` line of `10-spec/spec.md`, `10-spec/dod.md` or `20-plan/plan.md` (11 rows); no helper edits a lite frontmatter line (only `setFrontmatterValue` in `src/` and the hash fixtures write change.md). A line-array edit as in `C006-TS-116` (`:45-49`) is the pattern | E-174 |
+| H22 | Churn of the files that may change | churn | `upgrade.ts` one commit, `commands.ts` many, `templates.ts` three (E-176); conflicts in `commands.ts` with CHG-003, CHG-004 and CHG-007 are resolved by rebuilding the bundle, as H3 says | E-176 |
+
+### Fixtures, helpers and gaps per scenario
+
+Counts: the upgrade reads **14** of the **46** shipped full templates (E-166, E-118); 98 cases in 10 scenarios (E-177); with
+the plan's one-file-per-scenario rule, 10 new files `tests/integration/chg006/C006-TS-120.test.ts` … `C006-TS-129.test.ts`
+(file split is the plan author's decision). Helpers that exist: `makeWorkspace` and `runBundled`
+(`tests/integration/cli/helpers.ts:47`, `:24`), `createdChange()` (`tests/integration/chg005/handoff-section.ts:31`, E-173),
+the local `put()` (copied into `template.test.ts:21`, `C006-TS-115.test.ts:11` and `C006-TS-116.test.ts:13`, E-168),
+`repoRoot()` (`tests/helpers.ts`), the title and closing-fence helpers of `C006-TS-116.test.ts:20`, `snapshot()` (E-171, E-172).
+Gaps common to all ten: a shared builder of "initialised repository, lite change `Export to CSV`, spec and plan edits,
+cleanup on any throw"; a shared override writer that copies a shipped full template with a title replacement or a
+frontmatter line before the closing fence (three local copies exist); a reader of the written file's frontmatter lines and
+first `# ` line (the rows assert lines, not the YAML).
+
+| Scenario | Template files and cases | Reuse | Gap |
+|---|---|---|---|
+| `C006-TS-120` | 14 files, 15 cases (14 paths, plus one link row on `problem-and-goals.md`) | `C006-TS-116.test.ts:36-62` (init, `change new`, Context edit, shipped copy, override, `change profile`, read back); `template.test.ts:92` for the link | the plan line "CSV export plan." before `## Strategy` (H19); the link row (H15); a data table of 15 rows |
+| `C006-TS-121` | 14 files; rows 1 to 13 share one state (override of `10-strategy.md` only), rows 14 to 27 another (no override) | as above | a table of 27 expectations (artifact line, title tail); decision on shared runs (H14) |
+| `C006-TS-122` | 4 cases on 2 files (`problem-and-goals.md` ×3, `stories.md` ×1); the house file is four literal lines | `put()`; junction precedents (H15) | the lite-profile folder row (`.sdd/_templates/lite/…`), the folder-at-file-path row (`mkdirSync` at the file path), the outside-link row, the real-name capability row (H16) |
+| `C006-TS-123` | 3 files (`problem-and-goals.md`, `70-dod.md`, `10-strategy.md`), 11 cases | `C006-TS-116.test.ts:45-49` line edit | writers for six forms of the lite `status:` line (H21); a reader of "lines that begin with `status:`" in the frontmatter |
+| `C006-TS-124` | 1 file, 13 cases; 13 literal overrides (one is empty, one CRLF, one with a byte order mark) | `put()` | the Given's lite status edit and Context line; CRLF and BOM writers (H17); "non-blank lines" assertion |
+| `C006-TS-125` | 1 file, 3 cases | as `C006-TS-124` | a lite `spec.md` writer with the eight context lines, LF or CRLF (H17); an eight-line subsequence assertion with blank lines allowed only at the end |
+| `C006-TS-126` | 1 file (`10-spec/00-index.md`), 1 case | as above | two appended sections in `spec.md`; "each line exactly once, in order" assertion |
+| `C006-TS-127` | 4 distinct template files (`problem-and-goals.md` 10 rows, `10-strategy.md` 1, `stories.md` 1, `requirements.md` 1), 13 cases | as above; `snapshot()` (H18) | the Context lines of the Given (backticks, quotes, fence); `80-traceability.md` and `nfr.md` writers; exit code 3, stderr prefix `ERR-CLI-016` and the named ID; the unchanged-files assertion |
+| `C006-TS-128` | 1 file, 10 cases | as above | the lite Context line with `C001-REQ-101`; the scaffold's own IDs (`C001-REQ-101` defined, `C001-CAP-01` referenced) are read from the scaffold, not written (E-163; inference) |
+| `C006-TS-129` | 1 file, 1 case | `C006-TS-127` row 1 builder | two runs of the command; the second after an override rewrite (H20); the profile read of `change.md` (`splitFrontmatter`, as `cap01/TS-125.test.ts:89`) |
+| `C006-TS-116` (existing) | 1 file, 2 cases | file exists, untracked (E-174) | none; fails first, passes after the fix |
+
+## Evidence entries of the revision
+
+Commit of every entry: `9d9522e`. Every entry carries `ripwire failed: exit 127`. Serena lines are 0-based in the raw result
+and converted to 1-based here.
+
+- **E-151** `src/cli/commands.ts:428` › `changeProfile()` — still `const written = upgradeToFull(dir);` with one argument after the already-full return (`:423-426`) and the lite refusal (`:427`); Serena lists this call (raw line 427) and the import at line 13 as the only references; `ctx.root` is in scope and `changeNew` passes `join(ctx.root, ".sdd")` at line 413
+  - layer: serena · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw lines converted
+- **E-152** `src/workspace/upgrade.ts:175` › `upgradeToFull()` — signature `(dir, tpl: TemplateOptions = {})`; `planUpgrade(dir, tpl)` runs at line 177 before the `try` (line 185); the comparison and ERR-CLI-016 are at lines 193-201 and the `catch` restore at 202-207; no other caller in `src/`, `tests/` or `scripts/`
+  - layer: serena · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw lines converted
+- **E-153** `src/workspace/upgrade.ts:120` › `planUpgrade()` — the one template read: `resolveTemplate("full", TEMPLATE_OF(rel), tpl)` inside `append`; `TEMPLATE_OF` (line 58) keeps `CAP-{{NN}}-{{SLUG}}` unrendered for the capability folder; the frontmatter and title are the only parts kept (`frontmatterOf`, line 65)
+  - layer: serena · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw lines converted
+- **E-154** `src/workspace/change.ts:76` › `createChange()` — `tpl` is built from the `.sdd` parameter at line 75 (`{ pluginRoot?, sddDir }`) and every file is rendered through `resolveTemplate(options.profile, rel, tpl)`; the only caller is `changeNew` (`commands.ts:413`)
+  - layer: serena · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw lines converted (the snippet of the raw result is 0-based as well)
+- **E-155** `src/cli/commands.ts:237` › `lookupChange()` — returns `join(ctx.root, ".sdd", active[0])`; `resolveChange` returns `join(ctx.root, ".sdd", inside)` at line 383 and `join(ctx.root, ".sdd", folders[0])` at line 384, so the folder handed to the command always lies directly under `<root>/.sdd`
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-156** `src/workspace/templates.ts:142` › `resolveTemplate()` — Serena references in `src/`: `change.ts:76`, `upgrade.ts:120`, `template-cmd.ts:26`; in `tests/`: `tests/unit/workspace/templates.test.ts` (lines 58, 90, 110 to 114 after conversion); unchanged since `148613d`
+  - layer: serena · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw lines converted
+- **E-157** `tests/integration/cap01/TS-125.test.ts:73` › `-` — grep of `tests/` for `upgradeToFull`, `planUpgrade` and `workspace/upgrade` finds no match; the tests that reach the upgrade are those that run `change profile` (`cap01/TS-125.test.ts:73`, `cap01/TS-126.test.ts:25`, `C005-TS-149.test.ts:18`, `C006-TS-116.test.ts:53`, the `COMMANDS` loop of `frontend.test.ts:157`); `TS-125` runs `change profile 007 full` in a workspace whose `.sdd/_templates/` is empty
+  - layer: grep · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-158** `tests/integration/cli/frontend.test.ts:157` › `-` — loops over `COMMANDS` with `sampleArgs` in process; the `change profile` row (`sampleArgs ["004", "full"]`, bundle line 14290 shows the same row) runs on `minimalChange()` whose `change.md` has no `profile` key (`tests/integration/cli/helpers.ts:79`) and no lite file, so no template is resolved; the result stays an ERR-CLI-016 from `setFrontmatterValue` before and after a fix (inference, as E-141, E-142)
+  - layer: grep (Read) · confidence: medium
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; not run
+- **E-159** `plugins/architect/scripts/sdd.mjs:14193` › `-` — at HEAD the bundle holds `upgradeToFull(dir2)` at line 14193, the function at 11284 (`tpl = {}`), the `change profile` row at 14290 and the `COMMANDS` guard row at 11870; `liteMarked` is at 7754 with its uses at 7974 and 11612 (E-78 gave 7971 and 11609 at `0be4891`)
+  - layer: grep · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; bundle line numbers move with every rebuild
+- **E-160** `src/model/archive-task.ts:18` › `-` — `git diff --stat 0be4891 HEAD -- src tests plugins scripts docs package.json evals` lists 24 files, 646 insertions and 9 deletions: `src/model/archive-task.ts`, the bundle (5 lines), the skill line, `archive-fixture.ts` (9), `C005-TS-111.test.ts` (1), `docs/chg006-evidence.md`, 18 files under `tests/integration/chg006/` (16 scenario files and the two helpers `plan-lines.ts` and `plan-approval.ts`); `git log --oneline 0be4891..HEAD` lists 14 commits; `C006-TS-115.test.ts` and `C006-TS-116.test.ts` are untracked (`git status`)
+  - layer: grep · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; values from read-only `git diff --stat`, `git log` and `git status`, not from a search layer
+- **E-161** `src/workspace/upgrade.ts:175` › `-` — `git diff --stat 148613d HEAD -- src plugins tests scripts` prints nothing: the survey of D-001 (E-108 to E-150) and this section read the same code; the two commits after `148613d` change `.sdd/` only
+  - layer: grep · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; read-only `git diff --stat`
+- **E-162** `src/model/frontmatter.ts:18` › `toLines()` — removes a leading byte order mark and turns `\r\n` and `\r` into `\n` before splitting; `splitFrontmatter` (line 28) uses it, so `frontmatterOf` (template text) and `readLite` (lite file) both read a CRLF or byte-order-marked text as LF (by reading `upgrade.ts:31`, `:66`)
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; not run
+- **E-163** `plugins/architect/templates/lite/10-spec/spec.md:10` › `-` — the lite spec scaffold has a guidance comment line between the title (line 8) and `## Context` (line 12), so the text before the first `##` is not empty and `10-spec/00-index.md` is written; the eight mapped sections stand at lines 12, 14, 25, 35, 49, 51, 53 and 55; the scaffold defines `{{P}}-US-101` (line 16) and `{{P}}-REQ-101` (line 27) and references `{{P}}-CAP-01` (line 21) without defining it, as `C006-TS-128` says; `LITE_SCAFFOLD` (`src/workspace/templates.ts:18`) lists no `30-nfr/` file, so `nfr.md` of `C006-TS-127` is created by the test
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; the stories and requirements sections were located by grep, not read in full
+- **E-164** `plugins/architect/templates/lite/20-plan/plan.md:8` › `-` — the lite plan scaffold has the title at line 8 and `## Strategy` at line 10 with nothing between, so `20-plan/00-index.md` is written only when a test adds text there; `## Tasks` (12), `## Test mapping` (25) and `## Risks` (31) follow; `10-spec/dod.md` has a title and no section requirement (`dod.md:8`)
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-165** `plugins/architect/templates/full/10-spec/00-index.md:6` › `-` — each of the 14 templates that the upgrade reads (E-118) has exactly one frontmatter line `status: draft` and a first `# ` title; the `artifact:` values and title tails match the 27 expectations of `C006-TS-121` (for example `artifact: spec/index` and `Specification index` here, `artifact: plan/risks` and `— Risks` at `20-plan/70-risks.md:3` and `:8`, the `stories.md` title ending `: user stories`); checked by grep of the 14 files
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-166** `plugins/architect/templates/full/change.md:1` › `-` — glob of `plugins/architect/templates/full/` lists 46 files, 14 of them read by the upgrade and 32 never (as the survey's "other 32"); the capability folder is literally named `CAP-{{NN}}-{{SLUG}}`
+  - layer: grep · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-167** `plugins/architect/templates/full/10-spec/10-context/problem-and-goals.md:1` › `-` — `git ls-files --eol` gives `i/lf w/lf attr/text=auto eol=lf` for this template and for the lite `spec.md`: the shipped templates are LF in the work tree on Windows
+  - layer: grep · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; read-only `git ls-files --eol`, two files checked, the others assumed alike
+- **E-168** `tests/integration/cli/template.test.ts:21` › `put()` — writes the string as given after `mkdirSync(dirname, { recursive: true })`; the same function is copied into `tests/integration/chg006/C006-TS-115.test.ts:11` and `C006-TS-116.test.ts:13`; it adds no line ending and writes no byte order mark by itself
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-169** `tests/integration/cli/template.test.ts:92` › `-` — creates a junction `.sdd/_templates/full/link-out` with `symlinkSync(fx.root, …, "junction")` and relies on `fx.cleanup()` to remove the tree; the template resolution refuses paths through it (lines 93-99)
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; passes on this host per the repository's history, not run here
+- **E-170** `tests/unit/io/paths.test.ts:57` › `-` — `realPath` resolves symbolic links and junctions, also for targets that do not exist yet (junction made at line 63); the confinement of `templates.ts:65-67` uses it
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-171** `tests/integration/chg005/archived-fixture.ts:55` › `snapshot()` — a map of every file under `.sdd/` with its UTF-8 text, keys relative to `.sdd` with `/`; no folder is listed; usable for `C006-TS-127` with a prefix filter
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-172** `tests/integration/cap01/TS-126.test.ts:8` › `snapshot()` — local, per folder, content as base64, keys relative with `/`; empty folders are not listed
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-173** `tests/integration/chg005/handoff-section.ts:31` › `createdChange()` — returns the one `.sdd/NNN-*` folder and throws when there is not exactly one; for the scenarios of this section the folder is `001-export-to-csv`
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-174** `tests/integration/chg006/C006-TS-116.test.ts:36` › `-` — untracked; two rows (title line replaced, frontmatter line added before the closing fence) on `10-spec/10-context/problem-and-goals.md`; builder inside `try` with `ws.cleanup()` in `finally`; edits the lite `spec.md` by a line array (lines 45-49) and copies the shipped template by `split(/\r?\n/)` (line 50); passes only after the fix (not run)
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-175** `tests/integration/chg006/C006-TS-115.test.ts:23` › `-` — untracked; three rows of `change new` with a `change.md` override; passes per `D-001` (not run here)
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-176** `src/cli/commands.ts:1` › `-` — read-only `git log --oneline -n 8` per file: `src/workspace/upgrade.ts` one commit (`5873bae`), `src/workspace/templates.ts` three (`703c866`, `1674a52`, `9e08f0f`), `src/cli/commands.ts` eight or more (latest `5a82bd5`, then `a0c86b3`, `e0ba862`, `25b1436`)
+  - layer: grep · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127; read-only `git log`, not a search layer
+- **E-177** `.sdd/006-0-1-1-interface-follow-ups/10-spec/spec.md:626` › `-` — rows counted by reading the Examples tables: `C006-TS-120` 15 (lines 635-649), `C006-TS-121` 27 (661-687), `C006-TS-122` 4 (701-704), `C006-TS-123` 11 (717-727), `C006-TS-124` 13 (739-751), `C006-TS-125` 3 (764-766), `C006-TS-126` 1, `C006-TS-127` 13 (791-803), `C006-TS-128` 10 (815-824), `C006-TS-129` 1: 98 cases
+  - layer: grep (Read) · confidence: high
+  - commit: 9d9522e · pattern: none
+  - disclosures: ripwire failed: exit 127
