@@ -197,7 +197,7 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
 - **Notes:** Optional markerValue in archive-fixture.ts; C006-TS-105, 106, 107, 119 (19 rows), R1 (17 files) and typecheck pass; no src change
 
 ### C006-T-003 — Lite plan hash tests: report fields at the end of a file and in other forms
-- **Status:** todo
+- **Status:** done
 - **Milestone:** 2 — Contract tests and skill text
 - **Depends on:** C006-T-001
 - **Implements:** C006-REQ-103, C006-REQ-104
@@ -227,6 +227,9 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
   - [ ] R3 passes unchanged, the golden hash of `C005-TS-169` included
   - [ ] `npm run typecheck` exits 0 on the committed tree
   - [ ] `src/gate/hash.ts` is unchanged
+- **Completed at:** 2026-11-23
+- **Commit:** 805f3a4
+- **Notes:** C006-TS-108 to 111 (20 cases) and R3 pass; Q-hashlf-01 confirmed by execution; src/gate/hash.ts unchanged
 
 ### C006-T-004 — Lookup rule L4 tests: one number carried by more than one folder
 - **Status:** todo
