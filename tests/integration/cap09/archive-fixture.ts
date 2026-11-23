@@ -18,8 +18,13 @@ export interface Req {
 export interface TaskSpec {
   status: string;
   marked?: boolean;
+  /** Value of the marker of a marked task (default `true`), written as given; empty leaves the key alone. */
+  markerValue?: string;
   title?: string;
 }
+
+/** The text after the colon of a marked task's marker: one space and the value, or nothing when it is empty. */
+const markerText = (t: TaskSpec) => (t.markerValue === "" ? "" : ` ${t.markerValue ?? "true"}`);
 
 export interface ArchiveFixture {
   living?: Record<string, string>;
@@ -108,14 +113,14 @@ export function archiveWorkspace(f: ArchiveFixture) {
       "---", 'id: "C004-PLAN"', "artifact: plan/lite", 'change: "CHG-004"', "phase: 20-plan", "status: draft", "---", "# CHG-004 — Plan (lite)", "", "## Tasks", "",
       ...specs.flatMap((t, i) => {
         const id = `C004-T-${String(first + i).padStart(3, "0")}`;
-        return [`### ${id} — ${t.title ?? `Task ${first + i}`}`, `- **Status:** ${t.status}`, ...(t.marked ? ["- **Archive task:** true"] : []), "- **Implements:** C004-REQ-012", "- **Estimate:** S", ""];
+        return [`### ${id} — ${t.title ?? `Task ${first + i}`}`, `- **Status:** ${t.status}`, ...(t.marked ? [`- **Archive task:**${markerText(t)}`] : []), "- **Implements:** C004-REQ-012", "- **Estimate:** S", ""];
       }),
     ].join("\n");
   } else
     specs.forEach((t, i) => {
       const seq = first + i;
       const md = taskMd("004", seq, t.status, t.status === "done" ? "2026-10-06" : null);
-      files[`.sdd/004-x/20-plan/50-tasks/T-${String(seq).padStart(3, "0")}-t.md`] = t.marked ? md.split("\n---\n#").join("\narchive_task: true\n---\n#") : md;
+      files[`.sdd/004-x/20-plan/50-tasks/T-${String(seq).padStart(3, "0")}-t.md`] = t.marked ? md.split("\n---\n#").join(`\narchive_task:${markerText(t)}\n---\n#`) : md;
     });
   const caps = [...new Set((f.reqs ?? []).map((r) => r.cap))];
   caps.forEach((cap, i) => {
