@@ -297,7 +297,7 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
 - **Notes:** blocked: C006-TS-116 fails 2/2: change profile full ignores the template override (defect against C006-REQ-106); scope allows no src change; C006-TS-115 3/3 and R5 21/21 pass, tests kept uncommitted
 
 ### C006-T-006 — Round numbering per log file in the interview-protocol skill, and the full G2 row of C005-TS-111
-- **Status:** todo
+- **Status:** done
 - **Milestone:** 2 — Contract tests and skill text
 - **Depends on:** C006-T-001
 - **Implements:** C006-REQ-107
@@ -328,6 +328,9 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
   - [ ] `C005-TS-111.test.ts` has four rows, and all four pass
   - [ ] R6 and R7 pass with no pinned line moved
   - [ ] `npm run typecheck` exits 0 on the committed tree
+- **Completed at:** 2026-11-23
+- **Commit:** 40947a9
+- **Notes:** SKILL.md:89 says per log file; C006-TS-117, C005-TS-111 (4 rows), R6, R7 and typecheck pass; skill body 8,138 of 24,000 characters
 
 ### C006-T-007 — R8 on the final implementation commit and DoD evidence
 - **Status:** todo
