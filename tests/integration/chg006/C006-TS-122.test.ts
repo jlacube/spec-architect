@@ -10,10 +10,16 @@ const HOUSE = "---\nhouse_style: csv\n---\n# House title\n";
 const CONTEXT = "10-spec/10-context/problem-and-goals.md";
 const STORIES = "10-spec/20-capabilities/CAP-01-export-to-csv/stories.md";
 
+/** Writes the house template at `rel` and reads it back at its place. */
+function house(ws: UpgradeWs, rel: string): void {
+  put(ws.root, rel, HOUSE);
+  assert.equal(readFileSync(join(ws.root, ...rel.split("/")), "utf8"), HOUSE);
+}
+
 const ROWS: [state: string, build: (ws: UpgradeWs) => void, file: string, line: string, titleEnd: string][] = [
   [
     "the house template only in the folder of the lite profile",
-    (ws) => put(ws.root, `.sdd/_templates/lite/${CONTEXT}`, HOUSE),
+    (ws) => house(ws, `.sdd/_templates/lite/${CONTEXT}`),
     CONTEXT,
     "artifact: spec/context/problem-and-goals",
     "# Problem and goals",
@@ -44,7 +50,7 @@ const ROWS: [state: string, build: (ws: UpgradeWs) => void, file: string, line: 
   ],
   [
     "the house template only under the folder name of the change",
-    (ws) => put(ws.root, `${FULL}/${STORIES}`, HOUSE),
+    (ws) => house(ws, `${FULL}/${STORIES}`),
     STORIES,
     "artifact: spec/stories",
     ": user stories",
