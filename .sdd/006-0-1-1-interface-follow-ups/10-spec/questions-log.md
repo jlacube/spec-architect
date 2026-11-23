@@ -20,3 +20,17 @@ status: draft
 - **Sources:** ideation §11 OQ-1, §9 row 3; E-39, E-46 … E-49 (`evidence/spec-evidence.md`); C001-REQ-914, C001-REQ-915, C001-REQ-919, C005-REQ-121, C005-IF-005; `src/archive/plan.ts:143-144`
 - **Answer:** Rules in ADDED requirements (Recommended)
 - **Extracted instructions:** none
+
+## Round 2 — 2026-11-23
+
+### Q-g2lint-01 — How are the 13 lint errors that refuse a plain Approve of G2 handled?
+- **Blocking:** yes · **Material:** no · **Candidates considered:** 3 (conductor)
+- **Why it matters:** `sdd gate approve` refuses G2 (ERR-CLI-010) while TR-06 (no plan task implements C006-REQ-108 to C006-REQ-110) and TR-08 (no test case for C006-TS-120 to C006-TS-129) stand; the stale plan is reworked only after G2. P-01 chose Approve twice at the gate; the first attempt was refused and nothing was recorded.
+- **Options:**
+  1. Waive TR-06 and TR-08 (Recommended) — records G2 as Approve with waivers of TR-06 and TR-08, kept in change.md; G3 checks both rules again, so the plan must cover them, and the normal phase order is kept.
+  2. Rework the plan first — G2 stays unapproved while the plan gets tasks and test cases for the new IDs; departs from the rule that planning starts after G2 is approved.
+  3. Leave G2 open — records nothing now; the specification stays in review.
+- **Rejected:** none
+- **Sources:** ERR-CLI-010 refusal of 2026-11-23, lint of 10-spec
+- **Answer:** Waive TR-06 and TR-08 (Recommended)
+- **Extracted instructions:** none

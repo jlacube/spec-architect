@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-11-23T07:20:34Z",
+  "generated_at": "2026-11-23T18:32:29Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3605,7 +3605,7 @@
       "kind": "brownfield",
       "profile": "lite",
       "status": "active",
-      "phase": "00-ideation",
+      "phase": "10-spec",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -3614,8 +3614,8 @@
           "approved_by": "Jerome LACUBE"
         },
         "10-spec": {
-          "status": "stale",
-          "approved_hash": "sha256:1a930d8969d916cc2ba86edf5d57bdccb0deddd54e251a0a345ce222822f60e5",
+          "status": "approved",
+          "approved_hash": "sha256:8e4d981f1bbaaf45f7a7f1e33c7f9c7b12e7dc12ee1f3b7d36adeb153ceedeb0",
           "approved_at": "2026-11-23",
           "approved_by": "Jerome LACUBE"
         },
@@ -3648,7 +3648,20 @@
           "closed_at": null
         }
       ],
-      "waivers": []
+      "waivers": [
+        {
+          "item": "TR-06",
+          "gate": "10-spec",
+          "date": "2026-11-23",
+          "note": "Waive TR-06 and TR-08 (Recommended)"
+        },
+        {
+          "item": "TR-08",
+          "gate": "10-spec",
+          "date": "2026-11-23",
+          "note": "Waive TR-06 and TR-08 (Recommended)"
+        }
+      ]
     },
     {
       "id": "CHG-007",
