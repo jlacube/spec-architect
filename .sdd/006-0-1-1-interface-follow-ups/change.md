@@ -12,7 +12,8 @@ phases:
 implementation: { status: not-started }
 stopped: null
 owners: []
-defects: []
+defects:
+  - { id: D-001, ref: C006-REQ-106, summary: "sdd change profile <NNN> full ignores .sdd/_templates/ overrides: both rows of C006-TS-116 fail (the file is rendered from the shipped template); src/cli/commands.ts:428 calls upgradeToFull(dir) without sddDir, so resolveTemplate never looks in the override folder; C006-TS-115 (change new) passes 3/3", reporter: "Jerome LACUBE", date: 2026-11-23, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-006 — 0.1.1 interface follow-ups

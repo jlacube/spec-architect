@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-11-23T06:22:36Z",
+  "generated_at": "2026-11-23T06:24:22Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3627,16 +3627,27 @@
         }
       },
       "implementation": {
-        "status": "in-progress",
+        "status": "blocked",
         "tasks": {
           "total": 8,
           "done": 4,
-          "blocked": 0,
+          "blocked": 1,
           "in_progress": 0
         },
         "last_report": null
       },
-      "defects": [],
+      "defects": [
+        {
+          "id": "D-001",
+          "ref": "C006-REQ-106",
+          "summary": "sdd change profile <NNN> full ignores .sdd/_templates/ overrides: both rows of C006-TS-116 fail (the file is rendered from the shipped template); src/cli/commands.ts:428 calls upgradeToFull(dir) without sddDir, so resolveTemplate never looks in the override folder; C006-TS-115 (change new) passes 3/3",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-11-23",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        }
+      ],
       "waivers": []
     },
     {
