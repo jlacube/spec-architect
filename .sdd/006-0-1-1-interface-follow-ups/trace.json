@@ -1,22 +1,174 @@
 {
   "change": "CHG-006",
-  "generated_at": "2026-11-22T12:47:13.189Z",
+  "generated_at": "2026-11-23T00:03:16.169Z",
   "nodes": [
     {
       "id": "C006-AC-101.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 37,
+      "line": 229,
+      "title": "A lite marker value is read by its wrappers, the same way by the archive and by LINT-TASK-005",
+      "content_hash": "sha256:d906ca1a7e6d64434b2d28e8b527195d0dd3bbdebf01f13df70a2b280eee31fb"
+    },
+    {
+      "id": "C006-AC-102.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 354,
+      "title": "Only the YAML 1.2 boolean true marks a full archive task, for both readers",
+      "content_hash": "sha256:f2b1ffa23381e5d1d9177549ce178350e9fe334caab548d90a840c1230962601"
+    },
+    {
+      "id": "C006-AC-103.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 419,
+      "title": "Report-field lines that end a lite plan without a final line terminator leave the approval hash unchanged",
+      "content_hash": "sha256:8eb155808cbeba8660711ee0f5ed8c6bfb2e59cd5549221c4025015b7d628e71"
+    },
+    {
+      "id": "C006-AC-104.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 452,
+      "title": "A report field in another form stays in the lite plan hash",
+      "content_hash": "sha256:8a4fe4863f69b4b4b4a7ee9a0a6772a63df1d93bd56c265b4d9df3db428a03cb"
+    },
+    {
+      "id": "C006-AC-105.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 479,
+      "title": "A change number carried by more than one folder at the deciding step is refused with ERR-CLI-002",
+      "content_hash": "sha256:842b55ef26a01dd8fa2d58c2c3f101e925bbb63ec69f7482e626dfa0fd34b5fb"
+    },
+    {
+      "id": "C006-AC-106.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 526,
+      "title": "The version key of a template written into a change folder is replaced by the CLI's own version",
+      "content_hash": "sha256:a3b72da659429c716f236289f6fbd304926ab6d5978d0293e58a1ed21a03aa36"
+    },
+    {
+      "id": "C006-AC-107.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 555,
+      "title": "The interview-protocol skill numbers rounds per log file",
+      "content_hash": "sha256:ea0b406d1e19a6e2ef48e44179dc309a50371259e55329a94998be60529c97d2"
+    },
+    {
+      "id": "C006-CAP-01",
+      "type": "CAP",
+      "file": "10-spec/spec.md",
+      "line": 22,
       "title": "0.1.1 interface follow-ups",
-      "content_hash": "sha256:2c1ed90623fbe03f516912a1426f78399db2837fe8f098d20772b1ec7327085e"
+      "content_hash": "sha256:d516e9bdf122a1de0e620e8d5c8818890ba5752e105472bebad51776cc53fd3f"
+    },
+    {
+      "id": "C006-DOD-001",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 15,
+      "title": "Every scenario of `spec.md` § Acceptance (C006-TS-101 to C006-TS-117 and C006-TS-119; C006-TS-118 is retired) is an automated unit or integration test that carries its TS ID, with each Examples row a case of its own, and passes in the `npm run check` run on REF-WIN of the final implementation commit, run after `npm run build` has rebuilt the tracked bundle that the spawning tests run",
+      "content_hash": "sha256:d0d2ebe62e91f90f9033f91e4d3a47e840d631b8af00acf9f8745610f9a8e1bb"
+    },
+    {
+      "id": "C006-DOD-002",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 16,
+      "title": "The test of C005-TS-111 (`tests/integration/chg005/C005-TS-111.test.ts`) holds the row profile `full`, gate G2, phase `20-plan` beside its three rows lite G1, lite G2 and full G1, and that row passes in the `npm run check` run of C006-DOD-001; it verifies C005-REQ-126 for a full change at G2 (gap d; ideation §5, §8 Tests; `spec.md` § Requirements, Gap d)",
+      "content_hash": "sha256:dad58b48f6fa7c4b2856f78ccfce73d3f88ef3c06981d79c196600e83512a6e4"
+    },
+    {
+      "id": "C006-DOD-003",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 17,
+      "title": "The line and branch coverage of the CLI source in the `npm run check` run of C006-DOD-001 meets the thresholds of C001-NFR-502",
+      "content_hash": "sha256:cd7919b62c2103b5863f5ccd260056eabcd953ce06697a0cf436893c02e480e7"
+    },
+    {
+      "id": "C006-DOD-004",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 18,
+      "title": "The Method of C006-NFR-001 is run in its Environment, both outputs are recorded, and the recorded exit code of the comparison meets its Threshold",
+      "content_hash": "sha256:52387456ca056725c0ce8b43aef82259f2acfcc66dbdf770752768cd109e29b2"
+    },
+    {
+      "id": "C006-DOD-005",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 19,
+      "title": "On the final implementation commit, the body of `plugins/architect/skills/interview-protocol/SKILL.md` has at most 24,000 characters (constitution, NFR defaults, Skill size)",
+      "content_hash": "sha256:ecedec43976f24cb669038aef07eeb08f9efc4fb2095f53c5278f63f71446968"
+    },
+    {
+      "id": "C006-NFR-001",
+      "type": "NFR",
+      "file": "10-spec/spec.md",
+      "line": 590,
+      "title": "Tracked bundle rebuilt from the source",
+      "content_hash": "sha256:a7a22733492aa66d1bc67f12833f38e2ccc385545099d34da56b6669bdc8038d"
     },
     {
       "id": "C006-REQ-101",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 27,
-      "title": "0.1.1 interface follow-ups",
-      "content_hash": "sha256:36d47431609abbc5c6a7b4648b08bdbe861cdc3b87ff1cb7d40de27df78490f8"
+      "line": 156,
+      "title": "Value of the lite archive-task marker",
+      "content_hash": "sha256:6cb37f818244fc7d14c8dfc7c37bc8483f47c90789387dbcf90628c6f74be247"
+    },
+    {
+      "id": "C006-REQ-102",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 165,
+      "title": "Value of the full archive-task marker",
+      "content_hash": "sha256:64ea0c4ea4b10200f42808feee2a8e34dcde8566afeee70ecbffe1f6bb52e591"
+    },
+    {
+      "id": "C006-REQ-103",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 174,
+      "title": "Trailing report-field lines of a lite plan without a final line terminator",
+      "content_hash": "sha256:34d3f419e5196ec40bb30f58bce70c2438ac668da198cce7f5a517221785ea6e"
+    },
+    {
+      "id": "C006-REQ-104",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 183,
+      "title": "Report fields in another form kept in the lite plan hash",
+      "content_hash": "sha256:2ccb848442e1f5f30638988a5a88bc20e68d042ab0904b32bbcc05dd6ae7fdaa"
+    },
+    {
+      "id": "C006-REQ-105",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 192,
+      "title": "Change number carried by more than one folder",
+      "content_hash": "sha256:54cddfd2987cf01d0f68ee4a0b7197147c6398913a05696e11921db9b1aecb5e"
+    },
+    {
+      "id": "C006-REQ-106",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 201,
+      "title": "Version key in a template rendered into a change folder",
+      "content_hash": "sha256:0b35f92c488c86ecc96bf8d7a0dce61564d33342b1bb81210f704acb76548156"
+    },
+    {
+      "id": "C006-REQ-107",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 210,
+      "title": "Round numbering per log file in the interview-protocol skill",
+      "content_hash": "sha256:e1dfc433f6288cee4441923c6768235f1a706e1c626a7d674855b7cbd6ac9dfe"
     },
     {
       "id": "C006-T-001",
@@ -38,34 +190,501 @@
       "id": "C006-TS-101",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 39,
-      "title": "0.1.1 interface follow-ups",
-      "content_hash": "sha256:c7644a4bf4c848d4b9684379904e4b26eaf5f185d3c8ed6ba584329dfa799d89"
+      "line": 231,
+      "title": "lite archive task whose value reads as true does not block the archive",
+      "content_hash": "sha256:bdec96c9c1abab146f7e82cb530a85a82bcd29a394a6bdc76d2f9bd7c858581e"
+    },
+    {
+      "id": "C006-TS-102",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 265,
+      "title": "lite archive task whose value does not read as true blocks the archive",
+      "content_hash": "sha256:ec09afba30db90983638020bea9638814e9e6f32c3fd1340f645f77a08c9f077"
+    },
+    {
+      "id": "C006-TS-103",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 295,
+      "title": "LINT-TASK-005 counts a lite marker whose value reads as true",
+      "content_hash": "sha256:61360b7acdf79ab9d65ea8a1063f3ac4b4909873e8029baa1d14289ee28481b1"
+    },
+    {
+      "id": "C006-TS-104",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 327,
+      "title": "LINT-TASK-005 does not count a lite value that does not read as true",
+      "content_hash": "sha256:34b19db2265b90708b30f4a8f9ae9df1dde14f7c521a35903317d6971a9af13f"
+    },
+    {
+      "id": "C006-TS-105",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 356,
+      "title": "full archive task marked by the YAML 1.2 boolean true does not block the archive",
+      "content_hash": "sha256:90a4d7b5a00e31e7f0a422c9d01247eb7a16950fa98244393b9960ce6613740b"
+    },
+    {
+      "id": "C006-TS-106",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 371,
+      "title": "full archive task with another value blocks the archive",
+      "content_hash": "sha256:24ee67a06f7faecfc6872a1296ea53cd8b55c0e9788fcd46954d3c1052f52c90"
+    },
+    {
+      "id": "C006-TS-107",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 390,
+      "title": "LINT-TASK-005 does not count a full task file with another value",
+      "content_hash": "sha256:331bf63aa6e800f50188e04a93c054b79ba805093c8bc5c266910f9f449ad044"
+    },
+    {
+      "id": "C006-TS-108",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 421,
+      "title": "task report at the end of a lite plan leaves the approval hash unchanged",
+      "content_hash": "sha256:d6790dcf65f3d196fe5537f79b70c943e7bf1e04d026b4039f5e90fa0a0dee45"
+    },
+    {
+      "id": "C006-TS-109",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 439,
+      "title": "lines appended by hand to the end of a lite plan without a final line terminator",
+      "content_hash": "sha256:62173b4032cb8a9420daddae855b68a3eaae2ce26491de5c04a749852fe91818"
+    },
+    {
+      "id": "C006-TS-110",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 454,
+      "title": "line of a task section compared with the four report-field texts byte for byte",
+      "content_hash": "sha256:3051a0dacbf3fe4a9900df17054e3e828e5dc69ae399540cb74854bbdf095dfd"
+    },
+    {
+      "id": "C006-TS-111",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 472,
+      "title": "report field in another form makes the approved lite plan stale",
+      "content_hash": "sha256:c034cec9be58166119e9c1e0516e76d23a9ba94637c5d73534ff95e415c469ed"
+    },
+    {
+      "id": "C006-TS-112",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 481,
+      "title": "number carried by two active change folders",
+      "content_hash": "sha256:fdef3ad5c7313dea364e1c9c20156c5470db5e732ef84ba122959cf9be1456df"
+    },
+    {
+      "id": "C006-TS-113",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 499,
+      "title": "number carried by two archived folders and no active folder",
+      "content_hash": "sha256:1131f9170670616e6a56268daa35a6d47c9d7ca0d02f819f37cebb5374d9b3a0"
+    },
+    {
+      "id": "C006-TS-114",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 517,
+      "title": "one active folder decides over two archived folders with its number",
+      "content_hash": "sha256:81d29d16db8b5db2c66d4229e5ff6c4002f48a75b159483d58accef376a4ddc8"
+    },
+    {
+      "id": "C006-TS-115",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 528,
+      "title": "version key in a template override written by change new",
+      "content_hash": "sha256:ab6d40b725f41db089304f2709ef101f3e042aee9be02825a38653d8eb415f54"
+    },
+    {
+      "id": "C006-TS-116",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 542,
+      "title": "version key in a template override written by change profile full",
+      "content_hash": "sha256:190721e3520c53fa363875bb89c29af41d260258e1d0bf86660bb768dd71fd8f"
+    },
+    {
+      "id": "C006-TS-117",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 557,
+      "title": "source skill states the numbering per log file",
+      "content_hash": "sha256:68346d1d4c1cf082ca7de6a38879fb5fb5e861e13dd7949f41c1b8369b129646"
+    },
+    {
+      "id": "C006-TS-119",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 407,
+      "title": "LINT-TASK-005 counts a full task file marked by the YAML 1.2 boolean true",
+      "content_hash": "sha256:b32bc9b0559e23216179d8a38691190c3d366a86f600169856fe3c7980074372"
     },
     {
       "id": "C006-US-101",
       "type": "US",
       "file": "10-spec/spec.md",
-      "line": 16,
-      "title": "0.1.1 interface follow-ups",
-      "content_hash": "sha256:139122e51d634804da08d36de33b7229640a1b5c564e5affb55025d53c13c88b"
+      "line": 100,
+      "title": "Lite archive-task marker read as its contract states",
+      "content_hash": "sha256:86e1a2b8c66275defe7b62b9ace203f349626daa0519c1347c19ba635f06e629"
+    },
+    {
+      "id": "C006-US-102",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 111,
+      "title": "Lite plan hash contract states the code's result at the end of a file",
+      "content_hash": "sha256:eb2e7ba59b82c928c81c61489c7d76da0e4f636067e2677f5f62f8fde258b6fb"
+    },
+    {
+      "id": "C006-US-103",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 122,
+      "title": "Remaining 0.1.1 contracts pinned by tests and matched by the skill text",
+      "content_hash": "sha256:231975a503bcee8d058d305ed9b1ec87f966b00cd787a578a7a702ae1e42f791"
     }
   ],
   "edges": [
     {
       "from": "C006-AC-101.1",
+      "to": "C006-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-101.1",
+      "to": "C006-TS-102",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-101.1",
+      "to": "C006-TS-103",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-101.1",
+      "to": "C006-TS-104",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-102.1",
+      "to": "C006-TS-105",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-102.1",
+      "to": "C006-TS-106",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-102.1",
+      "to": "C006-TS-107",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-102.1",
+      "to": "C006-TS-119",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-103.1",
+      "to": "C006-TS-108",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-103.1",
+      "to": "C006-TS-109",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-104.1",
+      "to": "C006-TS-110",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-104.1",
+      "to": "C006-TS-111",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-105.1",
+      "to": "C006-TS-112",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-105.1",
+      "to": "C006-TS-113",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-105.1",
+      "to": "C006-TS-114",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-106.1",
+      "to": "C006-TS-115",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-106.1",
+      "to": "C006-TS-116",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-107.1",
       "to": "C006-REQ-101",
       "relation": "references"
     },
     {
-      "from": "C006-AC-101.1",
+      "from": "C006-AC-107.1",
+      "to": "C006-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
       "to": "C006-TS-101",
       "relation": "references"
     },
     {
-      "from": "C006-AC-101.1",
-      "to": "C006-TS-101",
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-102",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-103",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-104",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-105",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-106",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-107",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-108",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-109",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-110",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-111",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-112",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-113",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-114",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-117",
+      "relation": "references"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-117",
       "relation": "scenario-of"
+    },
+    {
+      "from": "C006-AC-107.1",
+      "to": "C006-TS-119",
+      "relation": "references"
+    },
+    {
+      "from": "C006-CAP-01",
+      "to": "C006-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-CAP-01",
+      "to": "C006-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-CAP-01",
+      "to": "C006-US-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-CAP-01",
+      "to": "C006-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C006-CAP-01",
+      "to": "C006-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-TS-117",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-001",
+      "to": "C006-TS-119",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-002",
+      "to": "C006-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-002",
+      "to": "C006-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-003",
+      "to": "C006-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-003",
+      "to": "C006-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-004",
+      "to": "C006-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C006-DOD-005",
+      "to": "C006-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C006-NFR-001",
+      "to": "C006-DOD-004",
+      "relation": "covers"
+    },
+    {
+      "from": "C006-NFR-001",
+      "to": "C006-REQ-101",
+      "relation": "references"
     },
     {
       "from": "C006-REQ-101",
@@ -74,7 +693,82 @@
     },
     {
       "from": "C006-REQ-101",
+      "to": "C006-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C006-REQ-101",
       "to": "C006-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C006-REQ-102",
+      "to": "C006-AC-102.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C006-REQ-102",
+      "to": "C006-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-REQ-102",
+      "to": "C006-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C006-REQ-103",
+      "to": "C006-AC-103.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C006-REQ-103",
+      "to": "C006-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C006-REQ-103",
+      "to": "C006-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C006-REQ-104",
+      "to": "C006-AC-104.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C006-REQ-104",
+      "to": "C006-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C006-REQ-105",
+      "to": "C006-AC-105.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C006-REQ-105",
+      "to": "C006-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C006-REQ-106",
+      "to": "C006-AC-106.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C006-REQ-106",
+      "to": "C006-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C006-REQ-107",
+      "to": "C006-AC-107.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C006-REQ-107",
+      "to": "C006-US-103",
       "relation": "story-of"
     },
     {
@@ -101,6 +795,66 @@
       "from": "C006-TC-001",
       "to": "C006-TS-101",
       "relation": "references"
+    },
+    {
+      "from": "C006-US-101",
+      "to": "C006-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C006-US-101",
+      "to": "C006-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C006-US-101",
+      "to": "C006-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C006-US-101",
+      "to": "C006-REQ-102",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C006-US-102",
+      "to": "C006-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C006-US-102",
+      "to": "C006-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C006-US-102",
+      "to": "C006-REQ-103",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C006-US-102",
+      "to": "C006-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C006-US-103",
+      "to": "C006-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C006-US-103",
+      "to": "C006-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C006-US-103",
+      "to": "C006-REQ-106",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C006-US-103",
+      "to": "C006-REQ-107",
+      "relation": "traces-to"
     }
   ]
 }

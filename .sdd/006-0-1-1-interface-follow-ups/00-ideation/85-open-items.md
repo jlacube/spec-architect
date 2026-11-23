@@ -13,6 +13,6 @@ Total: 3
 
 | Type | File | Line | Reference |
 |---|---|---|---|
-| ASSUMPTION | `00-ideation/ideation.md` | 153 | Q-hashlf-01 |
-| ASSUMPTION | `00-ideation/ideation.md` | 154 | Markdown emphasis forms |
-| ASSUMPTION | `00-ideation/ideation.md` | 155 | no approved lite plan outside the repository depends on the marker's stray-asterisk reading |
+| ASSUMPTION | `00-ideation/ideation.md` | 154 | Q-hashlf-01 |
+| ASSUMPTION | `00-ideation/ideation.md` | 155 | Markdown emphasis forms |
+| ASSUMPTION | `00-ideation/ideation.md` | 156 | no approved lite plan outside the repository depends on the marker's stray-asterisk or stray-backtick reading |
