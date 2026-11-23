@@ -13,7 +13,7 @@ implementation: { status: not-started }
 stopped: null
 owners: []
 defects:
-  - { id: D-001, ref: C006-REQ-106, summary: "sdd change profile <NNN> full ignores .sdd/_templates/ overrides: both rows of C006-TS-116 fail (the file is rendered from the shipped template); src/cli/commands.ts:428 calls upgradeToFull(dir) without sddDir, so resolveTemplate never looks in the override folder; C006-TS-115 (change new) passes 3/3", reporter: "Jerome LACUBE", date: 2026-11-23, status: open, resolution: null, closed_at: null }
+  - { id: D-001, ref: C006-REQ-106, summary: "sdd change profile <NNN> full ignores .sdd/_templates/ overrides: both rows of C006-TS-116 fail (the file is rendered from the shipped template); src/cli/commands.ts:428 calls upgradeToFull(dir) without sddDir, so resolveTemplate never looks in the override folder; C006-TS-115 (change new) passes 3/3", reporter: "Jerome LACUBE", date: 2026-11-23, status: closed, resolution: "Fixed by C006-T-010 (8573cd7) and shown by C006-T-005 (a3c02a7): sdd change profile <NNN> full honours .sdd/_templates/ overrides; C006-TS-116 and C006-TS-120 pass", closed_at: 2026-11-23 }
 waivers:
   - { item: TR-06, gate: 10-spec, date: 2026-11-23, note: "Waive TR-06 and TR-08 (Recommended)" }
   - { item: TR-08, gate: 10-spec, date: 2026-11-23, note: "Waive TR-06 and TR-08 (Recommended)" }

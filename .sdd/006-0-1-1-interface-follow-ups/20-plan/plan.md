@@ -419,8 +419,8 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
   - [ ] The commit holds only the helper and the two test files; no file under `src/` changed, and the two files of C006-T-005 stay uncommitted
   - [ ] `npm run typecheck` exits 0 on the committed tree
 - **Completed at:** 2026-11-23
-- **Commit:** a2e532a
-- **Notes:** upgrade-fixture.ts; C006-TS-121 (27) and C006-TS-122 (4) pass on the unchanged bundle; typecheck 0; no src change
+- **Commit:** 93c78ab
+- **Notes:** upgrade-fixture.ts and tests in a2e532a, C006-TC-022 precheck of rows 1 and 4 in 93c78ab; C006-TS-121 (27) and C006-TS-122 (4) pass; typecheck and byte check 0; no src change
 
 ### C006-T-010 — Override folder of the workspace at the upgrade to full, with its tests and the rebuilt bundle
 - **Status:** done
@@ -471,7 +471,7 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
 - **Notes:** changeProfile passes the workspace .sdd folder; R10 98/98 (first run 55 fail, 43 pass as planned), R9, R5, C005-TS-131, typecheck and byte check pass
 
 ### C006-T-007 — R8 on the final implementation commit and DoD evidence
-- **Status:** todo
+- **Status:** done
 - **Milestone:** 4 — Close
 - **Depends on:** C006-T-002, C006-T-003, C006-T-004, C006-T-005, C006-T-006, C006-T-009, C006-T-010
 - **Implements:** C006-NFR-001
@@ -500,9 +500,12 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
   - [ ] Every DoD item other than DOD-G-03 and DOD-G-06 has its evidence in `docs/chg006-evidence.md`
   - [ ] The evidence commit changes no file outside `docs/chg006-evidence.md`
   - [ ] No open defect of CHG-006, D-001 among the closed ones
+- **Completed at:** 2026-11-23
+- **Notes:** R8 run 2 exit 0 on X 93c78ab, Node v22.22.3, 10 PASS, 238 CHG-006 cases, coverage 95.82% lines and 83.39% branches, byte check 0; run 1 not valid by its environment; evidence commit 7c4fca4
+- **Commit:** 93c78ab
 
 ### C006-T-008 — Archive CHG-006 into living specs
-- **Status:** todo
+- **Status:** in-progress
 - **Archive task:** true
 - **Milestone:** 4 — Close
 - **Depends on:** C006-T-007
@@ -540,6 +543,7 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
   - [ ] DOD-G-03 has its evidence in `docs/chg006-evidence.md`: the post-archive lint compared with the baseline, every new finding listed with its origin, and no finding that counts by step 5 unless a waiver of P-01 is recorded by step 5
   - [ ] DOD-G-06 has its evidence in `docs/chg006-evidence.md`
   - [ ] No archive was left uncommitted in the working tree: the commit of step 6 holds it, or the undo of step 5 ran
+- **Completed at:** —
 
 ## Test mapping
 | TC | TS | Level | Location | Test data | Environment | Runs | Executor |
