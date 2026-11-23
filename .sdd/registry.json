@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-11-23T20:34:21Z",
+  "generated_at": "2026-11-23T21:50:28Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3604,7 +3604,7 @@
       "title": "0.1.1 interface follow-ups",
       "kind": "brownfield",
       "profile": "lite",
-      "status": "active",
+      "status": "archived",
       "phase": "20-plan",
       "phases": {
         "00-ideation": {
@@ -3630,9 +3630,9 @@
         "status": "in-progress",
         "tasks": {
           "total": 10,
-          "done": 8,
+          "done": 9,
           "blocked": 0,
-          "in_progress": 0
+          "in_progress": 1
         },
         "last_report": null
       },
@@ -3643,9 +3643,9 @@
           "summary": "sdd change profile <NNN> full ignores .sdd/_templates/ overrides: both rows of C006-TS-116 fail (the file is rendered from the shipped template); src/cli/commands.ts:428 calls upgradeToFull(dir) without sddDir, so resolveTemplate never looks in the override folder; C006-TS-115 (change new) passes 3/3",
           "reporter": "Jerome LACUBE",
           "date": "2026-11-23",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "Fixed by C006-T-010 (8573cd7) and shown by C006-T-005 (a3c02a7): sdd change profile <NNN> full honours .sdd/_templates/ overrides; C006-TS-116 and C006-TS-120 pass",
+          "closed_at": "2026-11-23"
         }
       ],
       "waivers": [

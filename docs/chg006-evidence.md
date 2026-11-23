@@ -134,3 +134,45 @@ C006-NFR-001: C006-DOD-004. Skill size: C006-DOD-005. C001-NFR-502: C006-DOD-003
 the resolution "Fixed by C006-T-010 (8573cd7) and shown by C006-T-005 (a3c02a7): sdd change profile <NNN> full honours
 .sdd/_templates/ overrides; C006-TS-116 and C006-TS-120 pass". C006-TS-116 (2 of 2) and C006-TS-120 (15 of 15) pass in
 the R8 run (C006-DOD-001).
+
+## DOD-G-03 — Workspace lint after the archive compared with the baseline
+
+- **Command:** `node plugins/architect/scripts/sdd.mjs lint --json`, after `sdd archive 006`, before its commit
+- **Head commit:** e792a26 (the change folder as committed before the archive), with the archive in the working tree
+- **Date:** 2026-11-23
+- **Exit code:** 1; 26 error-severity findings
+
+Compared by code, path and ID, the 26 findings are the 26 of the baseline: each of its 16 rows with the same number of
+findings, no row lost and no row added. **New findings: none.** No finding has its path in the archive path set
+(`.sdd/registry.json`, `.sdd/SDD.md`, `.sdd/_living/CAP-0-1-1-fixes.md`, `.sdd/_constitution/glossary.md` and the change
+folder), and none has the code LINT-TASK-005. All are in the not-started specs of CHG-003 and CHG-004. No waiver.
+
+## DOD-G-06 — Living specs updated by the archive
+
+Before the archive, 2026-11-23: `stale check 006` gave `approved (hash matches)` for the three phases; `archive 006
+--dry-run` exited 0 with the operations below; P-01 confirmed it in chat; `git status --porcelain` of the change folder,
+`.sdd/_living/CAP-0-1-1-fixes.md` and `.sdd/_constitution/glossary.md` printed nothing. `archive 006` exited 0:
+
+```text
+archive CHG-006: 14 operation(s)
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-101
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-102
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-103
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-104
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-105
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-106
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-107
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-108
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-109
+.sdd/_living/CAP-0-1-1-fixes.md: add C006-REQ-110
+.sdd/_constitution/glossary.md: redefine Archive-task marker
+.sdd/006-0-1-1-interface-follow-ups/change.md: set-status CHG-006 — archived
+.sdd/006-0-1-1-interface-follow-ups: move CHG-006 — to .sdd/_archive/006-0-1-1-interface-follow-ups
+.sdd/registry.json, .sdd/SDD.md: regenerate CHG-006
+archived: CHG-006 → .sdd/_archive/006-0-1-1-interface-follow-ups
+```
+
+`.sdd/_living/CAP-0-1-1-fixes.md` holds C006-REQ-101 to C006-REQ-110, each once, with its acceptance; of its earlier lines
+only `updated:` changed. `.sdd/_constitution/glossary.md`: the row "Archive-task marker" names C006-REQ-101 and
+C006-REQ-102, and no other term changed. `sdd status --json` gives CHG-006 the status `archived` (the table of `sdd status`
+lists non-archived changes only). C006-T-008 keeps the status `in-progress` in the archive (C005-REQ-117).

@@ -1,7 +1,7 @@
 ---
 id: GLOSSARY
 artifact: constitution/glossary
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # Glossary
 
@@ -173,7 +173,7 @@ updated: 2026-11-22
 | Field line | A line of a task section (bounds: C005-IF-005 §2) that begins, at its first character, with `- **`, a field name and `:**`, such as `- **Done when:**`; it is a field line of the field it names. An indented bullet, such as the checkbox line `  - [ ] CSV header written`, is no field line (C005-REQ-127) |
 | Continuation line | A line of a task section that is not blank, begins with a space or a tab, and directly follows a field line or another continuation line of that field line; it is a continuation line of that field line. A blank line (empty, or holding only spaces and tabs), a line that begins with any other character (a field line, an unindented list line such as `- [ ] CSV header written`, a heading line) and the end of the task section each end the continuation lines; an indented line after a blank line is no continuation line. A field line directly followed by such a line has none. These are the lines that LINT-TASK-001 reads as the field's value (`src/lint/spec.ts:180`) (C005-REQ-127) |
 | Archive task | A task whose work is to run `sdd archive` for its own change, such as C001-T-075; the sdd CLI recognises it only by the archive-task marker (Q-archive-01; C005-IF-002) |
-| Archive-task marker | The optional frontmatter key of a full-profile task file, or the optional bullet field of a lite task section, that marks the task as its change's archive task; name and values: C005-IF-002 (Q-archive-01; C005-REQ-112, C005-REQ-114) |
+| Archive-task marker | The optional frontmatter key of a full-profile task file, or the optional bullet field of a lite task section, that marks the task as its change's archive task; name: C005-IF-002; values that mark a task: C006-REQ-101 (lite field) and C006-REQ-102 (full key) (Q-archive-01; C005-REQ-112, C005-REQ-114) |
 | Archived change | A change whose folder `sdd archive` has moved to `.sdd/_archive/` and whose `change.md` status is `archived` |
 | Change resolver | The part of the sdd CLI that turns the change number, or the full ID, given to a subcommand into a change folder; at 0.1.0 it searches `.sdd/NNN-*` only, and CHG-005 adds the lookup rules of C005-IF-001 |
 | Read-only `sdd` subcommand | An `sdd` subcommand run in a form that writes no file: a subcommand absent from the table of writing `sdd` subcommands (C002-IF-008 §1.2, `WRITING_COMMANDS`), `status` or `trace` without `--write`, or `archive` with `--dry-run`. Those that name a change: `gate show`, `hash`, `lint`, `trace` without `--write`, `archive --dry-run` (C005-IF-001; C005-REQ-116) |

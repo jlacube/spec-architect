@@ -1,7 +1,7 @@
 ---
 capability: 0-1-1-fixes
 inventory_only: false
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 # CAP-0-1-1-fixes — Living specification
 
@@ -942,6 +942,645 @@ Scenario: C005-TS-172 — G3 re-approval and hand move stated in the 0.1.1 relea
   And they state that one revision of that phase and one G3 approval with the sdd CLI 0.1.1 make it approved again
   And they state that, before that G3 approval, P-01 moves each report-field line that stands between a field line, such as "- **Done when:**", and that field's indented lines, such as its checkbox lines, to directly after those indented lines
   And they state that this approval holds only while every later "sdd stale check" of the change runs the sdd CLI 0.1.1
+```
+
+### C006-REQ-101 — Value of the lite archive-task marker
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** optional-feature
+- **Statement:** WHERE a change has the lite profile, THE sdd CLI SHALL count a task section of the change's `20-plan/plan.md` as carrying the archive-task marker exactly when the section's first line that begins, after any leading white space, with `-` or `*`, one space, `**`, the name `Archive task` (in any letter case, white space around the name ignored) and `:**` continues with a value that is `true`, in any letter case, once the value is trimmed and its wrappers are then removed from the outside in with a trim after each removal; a task section opens at a level-3 or level-4 heading line whose text is a full task ID (`C<NNN>-T-<seq>`), alone or followed by white space, `—`, white space and a title, and runs from the line after that heading line to the line before the next heading with as many or fewer `#` characters, or to the end of the file, lines inside fenced code blocks, headings among them, being left out; a wrapper is the first and the last character of a value of two or more characters when both are the same one of the characters `*`, `_` and backtick.
+- **Rationale:** ideation §4.1 G-1 (Finding 1) and Q-emphasis-01 ("Fix the code": paired wrappers are ignored). The rule settles OQ-2 (Context, Open questions) and is this project's own definition of the marker forms, fixed by G-1 and by C005-TS-144, which expects `` `**TRUE**` `` to be marked (E-37, E-60). It accepts `*`, `**`, `***`, `_`, `__`, `___` and backticks, alone or nested (`***true***`, `**_true_**`), longer runs of one character (`****true****`) and spaces just inside a wrapper (`` ` true ` ``, `** true **`). An unpaired wrapper (`**true*`), two different end characters (`*true_`) or a stray character inside the value (`tr*ue`) leave the task unmarked. Which line holds the value is the reading of the shared field reader, which keeps its code (ideation §5; critic CR-12): a `-` or `*` bullet at any indentation, the name trimmed (`src/model/blocks.ts:42`, `:105`), fenced lines skipped (`src/model/blocks.ts:83-94`), the section ending at the next heading of the same or a higher level (`src/model/graph.ts:178`, `src/model/blocks.ts:116-121`), and the first line with the name, compared in any letter case, taken by both readers (`src/archive/plan.ts:106`, `src/lint/spec.ts:325`). So `* **Archive task:** true` and an indented `  - **Archive task:** true` mark the task, and a section whose first such line holds `false` and a later one `true` is unmarked. That line form is wider than the glossary "Field line", the column-1 `- **` form that `sdd task set` writes and finds (C005-REQ-127; `src/tracking/task.ts:87`), and the section differs from the task section of C005-IF-005 §2, which the approval hash reads (`src/gate/hash.ts:38`): there a level-2 heading, a short task ID (`T-<seq>`) or a full task ID followed by text other than ` — ` and a title also opens a task section, and a level-4 heading also ends a level-3 one, while both readers take a task only from a level-3 or level-4 heading whose text is a full task ID, alone or followed by ` — ` and a title (`src/model/graph.ts:174-176`; `src/archive/plan.ts:103`, `src/lint/spec.ts:306`, `:318`), so another heading opens no section that either reader counts; the statement therefore does not use the term "Field line" and states the line, the opening heading and the bounds of the section it reads itself. The sdd CLI 0.1.1 removes every `*` and backtick anywhere in the value and no `_` (E-01), so `_true_` reads as unmarked and `tr*ue` as marked. An unmarked archive task blocks its own archive (fail safe; C005-REQ-112). The rule decides the marker for both readers, the archive preconditions (C005-REQ-112, C005-REQ-113) and LINT-TASK-005 (C005-REQ-115), whose living statements name the marker without its value (E-55); they stay as stated (Q-livingif-01). The acceptance runs through both readers (G-1 check), lite values other than `true` included (G-3 gap b). The rule replaces the lite "not marked" clause of C005-IF-002, "compared trimmed, without emphasis or backticks, in any letter case" (E-08). No existing test row and no workspace plan changes meaning (E-62, E-63). The full-profile marker: C006-REQ-102.
+- **Stories:** C006-US-101
+- **Priority:** Must
+- **Acceptance:** C006-AC-101.1
+
+#### C006-AC-101.1 — A lite marker value is read by its wrappers, the same way by the archive and by LINT-TASK-005
+```gherkin
+Scenario Outline: C006-TS-101 — lite archive task whose value reads as true does not block the archive
+  Given an active lite change 004 with gate G3 approved and no open defect
+  And the task sections "C004-T-001" and "C004-T-002" of "20-plan/plan.md" with Status "done"
+  And the task section "C004-T-003" "Archive CHG-004 into living specs", whose heading line is followed by the line "- **Status:** todo" and then by exactly the lines <lines>
+  When "sdd archive 004" runs
+  Then the exit code is 0
+  And the folder ".sdd/_archive/004-*" exists and no folder ".sdd/004-*" exists
+  And "C004-T-003" keeps the Status "todo"
+  Examples:
+    | lines                                        | form                                                              |
+    | "- **Archive task:** true"                   | no wrapper                                                        |
+    | "- **Archive task:** TRUE"                   | no wrapper, upper case                                            |
+    | "- **Archive task:** *true*"                 | one asterisk                                                      |
+    | "- **Archive task:** **true**"               | two asterisks                                                     |
+    | "- **Archive task:** ***true***"             | three asterisks, nested                                           |
+    | "- **Archive task:** _true_"                 | one underscore                                                    |
+    | "- **Archive task:** __true__"               | two underscores                                                   |
+    | "- **Archive task:** ___true___"             | three underscores, nested                                         |
+    | "- **Archive task:** `true`"                 | backticks                                                         |
+    | "- **Archive task:** `**TRUE**`"             | backticks around two asterisks, upper case (C005-TS-144)          |
+    | "- **Archive task:** **_True_**"             | two asterisks around one underscore, mixed case                   |
+    | "- **Archive task:** ****true****"           | run of four asterisks                                             |
+    | "- **Archive task:** ``true``"               | run of two backticks                                              |
+    | "- **Archive task:** ` true `"               | spaces just inside backticks                                      |
+    | "- **Archive task:** ** true **"             | spaces just inside two asterisks                                  |
+    | "- **Archive task:** ` **true** `"           | space between backticks and two asterisks: a trim between removals |
+    | "- **Archive task:** ** _true_ **"           | space between two asterisks and one underscore: a trim between removals |
+    | "* **Archive task:** true"                   | asterisk bullet                                                   |
+    | "  - **Archive task:** true"                 | indented bullet                                                   |
+    | "- **archive TASK:** true"                   | name in another letter case                                       |
+    | "#### Notes", "- **Archive task:** true"     | line after a level-4 subheading, inside the level-3 task section  |
+```
+
+```gherkin
+Scenario Outline: C006-TS-102 — lite archive task whose value does not read as true blocks the archive
+  Given an active lite change 004 with gate G3 approved and no open defect
+  And the task sections "C004-T-001" and "C004-T-002" of "20-plan/plan.md" with Status "done"
+  And the task section "C004-T-003" "Archive CHG-004 into living specs", whose heading line is followed by the line "- **Status:** todo" and then by exactly the lines <lines>
+  When "sdd archive 004" runs
+  Then the command fails with ERR-CLI-009 naming "C004-T-003"
+  And the folder ".sdd/004-*" is still in place and no folder ".sdd/_archive/004-*" exists
+  Examples:
+    | lines                                                  | form                                                    |
+    | "- **Archive task:** **true*"                          | unpaired: two asterisks before, one after               |
+    | "- **Archive task:** *true_"                           | different end characters                                |
+    | "- **Archive task:** `true"                            | backtick before only                                    |
+    | "- **Archive task:** tr*ue"                            | stray asterisk inside the value                         |
+    | "- **Archive task:** tr`ue"                            | stray backtick inside the value                         |
+    | "- **Archive task:** *tr*ue*"                          | stray asterisk inside a paired wrapper                  |
+    | "- **Archive task:** ~~true~~"                         | tilde, no wrapper character                             |
+    | "- **Archive task:** false"                            | other value                                             |
+    | "- **Archive task:** **false**"                        | other value in a paired wrapper                         |
+    | "- **Archive task:** yes"                              | other value                                             |
+    | "- **Archive task:** truee"                            | other value                                             |
+    | "- **Archive task:**"                                  | empty value                                             |
+    | "- **Archive task:** *"                                | one character, no wrapper                               |
+    | "- **Archive task:** **"                               | a paired wrapper around nothing                         |
+    | "- **Archive task:** false", "- **Archive task:** true" | first line false, a later line true: the first line decides |
+    | "```text", "- **Archive task:** true", "```"           | the line only inside a fenced code block                |
+    | "+ **Archive task:** true"                             | plus bullet                                             |
+    | "-  **Archive task:** true"                            | two spaces after the dash                               |
+```
+
+```gherkin
+Scenario Outline: C006-TS-103 — LINT-TASK-005 counts a lite marker whose value reads as true
+  Given an active lite change 002 whose task section "C002-T-003" of "20-plan/plan.md" holds the line "- **Archive task:** true"
+  And whose task section "C002-T-005" has a heading line followed by exactly the lines <lines>
+  When "sdd lint 002" runs
+  Then the output holds an error-severity LINT-TASK-005 finding that names "C002-T-003" and "C002-T-005"
+  And the exit code is not 0
+  Examples:
+    | lines                                    |
+    | "- **Archive task:** true"               |
+    | "- **Archive task:** TRUE"               |
+    | "- **Archive task:** *true*"             |
+    | "- **Archive task:** **true**"           |
+    | "- **Archive task:** ***true***"         |
+    | "- **Archive task:** _true_"             |
+    | "- **Archive task:** __true__"           |
+    | "- **Archive task:** ___true___"         |
+    | "- **Archive task:** `true`"             |
+    | "- **Archive task:** `**TRUE**`"         |
+    | "- **Archive task:** **_True_**"         |
+    | "- **Archive task:** ****true****"       |
+    | "- **Archive task:** ``true``"           |
+    | "- **Archive task:** ` true `"           |
+    | "- **Archive task:** ** true **"         |
+    | "- **Archive task:** ` **true** `"       |
+    | "- **Archive task:** ** _true_ **"       |
+    | "* **Archive task:** true"               |
+    | "  - **Archive task:** true"             |
+    | "- **archive TASK:** true"               |
+    | "#### Notes", "- **Archive task:** true" |
+```
+
+```gherkin
+Scenario Outline: C006-TS-104 — LINT-TASK-005 does not count a lite value that does not read as true
+  Given an active lite change 002 whose task section "C002-T-003" of "20-plan/plan.md" holds the line "- **Archive task:** true"
+  And whose task section "C002-T-005" has a heading line followed by exactly the lines <lines>
+  When "sdd lint 002" runs
+  Then the output holds no LINT-TASK-005 finding
+  Examples:
+    | lines                                                   |
+    | "- **Archive task:** **true*"                           |
+    | "- **Archive task:** *true_"                            |
+    | "- **Archive task:** `true"                             |
+    | "- **Archive task:** tr*ue"                             |
+    | "- **Archive task:** tr`ue"                             |
+    | "- **Archive task:** *tr*ue*"                           |
+    | "- **Archive task:** ~~true~~"                          |
+    | "- **Archive task:** false"                             |
+    | "- **Archive task:** **false**"                         |
+    | "- **Archive task:** yes"                               |
+    | "- **Archive task:** truee"                             |
+    | "- **Archive task:**"                                   |
+    | "- **Archive task:** *"                                 |
+    | "- **Archive task:** **"                                |
+    | "- **Archive task:** false", "- **Archive task:** true" |
+    | "```text", "- **Archive task:** true", "```"            |
+    | "+ **Archive task:** true"                              |
+    | "-  **Archive task:** true"                             |
+```
+
+### C006-REQ-102 — Value of the full archive-task marker
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** optional-feature
+- **Statement:** WHERE a change has the full profile, THE sdd CLI SHALL count a task file of the change's `20-plan/50-tasks/` folder as carrying the archive-task marker exactly when its YAML frontmatter, read with the core schema of YAML 1.2, gives the key `archive_task` the boolean value true.
+- **Rationale:** ideation §4.1 G-3 gap b, full side (Finding 3). This is the behaviour of the sdd CLI 0.1.1, unchanged (E-02; ideation §4.2 item 4), stated because no living requirement gives the value of the full marker (C005-REQ-112 names the marker only, E-55) and no test uses a value other than `true` (E-36). The schema is the one the frontmatter parser applies, which keeps its code (critic CR-16): the `yaml` library, version 2 (`package.json:31`, `^2.9.1`; `package-lock.json:2186`, 2.9.1), called with its default options (`src/model/frontmatter.ts:2`, `:35`), which read YAML 1.2 with the core schema (`node_modules/yaml/dist/doc/Document.js:42`, `:272`). Under that schema the plain scalars `true`, `True` and `TRUE` are the boolean true and mark the task (`node_modules/yaml/dist/schema/core/bool.js:9`). `yes`, `on` and `y`, booleans only under YAML 1.1, are strings, as are `tRUE`, `"true"` and `'true'`; these, `false`, `1` and an empty value are therefore no marker, and a task file with one of them blocks the archive with ERR-CLI-009 unless it is `done` or `dropped` (C005-REQ-112). The readers are those of C006-REQ-101 (E-07); both take the frontmatter from that parser (`src/archive/plan.ts:92`, `src/model/graph.ts:134`).
+- **Stories:** C006-US-101
+- **Priority:** Must
+- **Acceptance:** C006-AC-102.1
+
+#### C006-AC-102.1 — Only the YAML 1.2 boolean true marks a full archive task, for both readers
+```gherkin
+Scenario Outline: C006-TS-105 — full archive task marked by the YAML 1.2 boolean true does not block the archive
+  Given an active full-profile change 003 with gate G3 approved and no open defect
+  And the task files "C003-T-001" and "C003-T-002" with status "done"
+  And the task file "C003-T-003" "Archive CHG-003 into living specs" with status "todo" and the frontmatter line <line>
+  When "sdd archive 003" runs
+  Then the exit code is 0
+  And the folder ".sdd/_archive/003-*" exists and no folder ".sdd/003-*" exists
+  Examples:
+    | line                   | YAML value                  |
+    | archive_task: true     | boolean true                |
+    | archive_task: True     | boolean true, capitalised   |
+    | archive_task: TRUE     | boolean true, upper case    |
+```
+
+```gherkin
+Scenario Outline: C006-TS-106 — full archive task with another value blocks the archive
+  Given an active full-profile change 003 with gate G3 approved and no open defect
+  And the task files "C003-T-001" and "C003-T-002" with status "done"
+  And the task file "C003-T-003" "Archive CHG-003 into living specs" with status "todo" and the frontmatter line <line>
+  When "sdd archive 003" runs
+  Then the command fails with ERR-CLI-009 naming "C003-T-003"
+  And the folder ".sdd/003-*" is still in place and no folder ".sdd/_archive/003-*" exists
+  Examples:
+    | line                   | YAML value       |
+    | archive_task: false    | boolean false    |
+    | archive_task: "true"   | string           |
+    | archive_task: 'true'   | string           |
+    | archive_task: yes      | string           |
+    | archive_task: tRUE     | string           |
+    | archive_task: 1        | integer          |
+    | archive_task:          | null             |
+```
+
+```gherkin
+Scenario Outline: C006-TS-107 — LINT-TASK-005 does not count a full task file with another value
+  Given an active full-profile change 002 whose task file "C002-T-003" has the frontmatter line "archive_task: true"
+  And whose task file "C002-T-005" has the frontmatter line <line>
+  When "sdd lint 002" runs
+  Then the output holds no LINT-TASK-005 finding
+  Examples:
+    | line                   |
+    | archive_task: false    |
+    | archive_task: "true"   |
+    | archive_task: 'true'   |
+    | archive_task: yes      |
+    | archive_task: tRUE     |
+    | archive_task: 1        |
+    | archive_task:          |
+```
+
+```gherkin
+Scenario Outline: C006-TS-119 — LINT-TASK-005 counts a full task file marked by the YAML 1.2 boolean true
+  Given an active full-profile change 002 whose task file "C002-T-003" has the frontmatter line "archive_task: true"
+  And whose task file "C002-T-005" has the frontmatter line <line>
+  When "sdd lint 002" runs
+  Then the output holds an error-severity LINT-TASK-005 finding that names "C002-T-003" and "C002-T-005"
+  And the exit code is not 0
+  Examples:
+    | line                   |
+    | archive_task: true     |
+    | archive_task: TRUE     |
+```
+
+### C006-REQ-103 — Trailing report-field lines of a lite plan without a final line terminator
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** event-driven
+- **Statement:** WHEN the sdd CLI computes the `20-plan` approval hash of a lite change whose `20-plan/plan.md` ends, with no final line terminator, in one or more report-field lines of a task section (C006-REQ-104), THE sdd CLI SHALL remove from the normalised text of that file those trailing report-field lines together with the line terminator before the first of them.
+- **Rationale:** ideation §4.1 G-2 (Finding 2) and Q-hashlf-01 ("Amend the contract": `src/gate/hash.ts` stays as it is, ideation §4.2 item 2). This is the amended clause of C005-IF-005 step 2a, stated as an ADDED requirement (Q-livingif-01); C005-REQ-121 stays as stated, and its living statement says only that the report-field lines of every task section are removed (E-53). The code joins the kept lines with line feeds (E-10, E-11, E-15), so the normalised text ends where the last kept line ends, with no line terminator; the contract words "each line with its line terminator" (E-13) would keep that line feed. Report-field lines elsewhere in a task section go with their own terminators (C005-IF-005 step 2a). A file that ends with a line terminator has an empty last line, which is kept, so this requirement does not apply to it. `sdd task set` writes Status and Completed at on every call and can leave report-field lines at the end of a file without a final line terminator (E-16), so the requirement covers one trailing line and several; with it, the approval hash stays unchanged across task reports in that case as well (C005-REQ-121, C005-AC-121.1). That consequence is read from the code, not run (E-11; assumption Q-hashlf-01 of ideation §10), and the acceptance confirms it. No stored approval hash changes (E-20 … E-23). The normalised text has LF line endings (C005-REQ-121), so the removed terminator is a line feed.
+- **Stories:** C006-US-102
+- **Priority:** Must
+- **Acceptance:** C006-AC-103.1
+
+#### C006-AC-103.1 — Report-field lines that end a lite plan without a final line terminator leave the approval hash unchanged
+```gherkin
+Scenario Outline: C006-TS-108 — task report at the end of a lite plan leaves the approval hash unchanged
+  Given an active lite change 004 whose "20-plan/plan.md" ends with the task section "C004-T-002" of exactly these lines, in this order: "### C004-T-002 — CSV download", "- **Status:** in-progress", "- **Done when:**", "  - [ ] CSV rows written", then <tail>
+  And the file ends <ending>
+  And phase "20-plan" was approved by "sdd gate approve 004 20-plan" with the sdd CLI built from the final implementation commit
+  When "sdd task set C004-T-002 --status done --commit a1b2c3d" runs
+  Then the last line of "20-plan/plan.md" begins with one of the texts "- **Status:**", "- **Commit:**", "- **Notes:**" and "- **Completed at:**", and the file ends <ending>
+  And "sdd hash 004 20-plan" prints the hash that "approvals.json" records for "20-plan"
+  And "sdd stale check 004" reports no stale phase
+  Examples:
+    | tail                                             | ending                    |
+    | no further line                                  | without a line terminator |
+    | "- **Completed at:** —"                          | without a line terminator |
+    | "- **Commit:** 0a0a0a0", "- **Completed at:** —" | without a line terminator |
+    | no further line                                  | with a line feed          |
+    | "- **Completed at:** —"                          | with a line feed          |
+```
+
+```gherkin
+Scenario Outline: C006-TS-109 — lines appended by hand to the end of a lite plan without a final line terminator
+  Given an active lite change 004 whose phase "20-plan" is approved and whose "20-plan/plan.md" ends, without a line terminator, with <last section>
+  When the lines <lines> are appended to "20-plan/plan.md", each after a line feed, the last one without a line terminator
+  Then "sdd hash 004 20-plan" prints a hash <same> the hash that "approvals.json" records for "20-plan"
+  Examples:
+    | last section                                                                             | lines                                                                                                       | same           |
+    | the task section "C004-T-002" of C006-TS-108, whose last line is "  - [ ] CSV rows written" | "- **Status:** done"                                                                                        | equal to       |
+    | the task section "C004-T-002" of C006-TS-108, whose last line is "  - [ ] CSV rows written" | "- **Status:** done", "- **Commit:** a1b2c3d", "- **Notes:** CSV download done", "- **Completed at:** 2026-11-23" | equal to       |
+    | the task section "C004-T-002" of C006-TS-108, whose last line is "  - [ ] CSV rows written" | "  - [ ] CSV rows documented"                                                                               | different from |
+    | the task section "C004-T-002" of C006-TS-108, whose last line is "  - [ ] CSV rows written" | "- **Completed at:** 2026-11-23", "  - [ ] CSV rows documented"                                             | different from |
+    | the section of the lines "## Risks" and "No CSV risk found.", which is no task section     | "- **Status:** done"                                                                                        | different from |
+```
+
+### C006-REQ-104 — Report fields in another form kept in the lite plan hash
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** event-driven
+- **Statement:** WHEN the sdd CLI computes the `20-plan` approval hash of a lite change, THE sdd CLI SHALL keep in the normalised text of the change's `20-plan/plan.md` every line of a task section that does not begin, at its first character, with one of the texts `- **Status:**`, `- **Commit:**`, `- **Notes:**` and `- **Completed at:**`, compared byte for byte.
+- **Rationale:** ideation §4.1 G-3 gap e (Finding 3); C005-IF-005 §2, "Report-field line" and "Kept" (E-34). The four texts are the report fields in the form `sdd task set` writes them (C005-REQ-127; E-16), and the lines that begin with them are the report-field lines that C005-REQ-121 removes. A report field in another form, such as `* **Status:** done`, `- Status: done` or an indented `- **Status:** done` bullet, stays in the hash, so a hand edit in an unexpected form makes the phase stale instead of hiding a content change (fail safe). The code does not change (E-34); no test writes such a line into a task section (E-35). The bounds of a task section are those of C005-IF-005 §2, unchanged. C005-REQ-121 names the report-field lines without their form (E-53) and stays as stated (Q-livingif-01).
+- **Stories:** C006-US-102
+- **Priority:** Must
+- **Acceptance:** C006-AC-104.1
+
+#### C006-AC-104.1 — A report field in another form stays in the lite plan hash
+```gherkin
+Scenario Outline: C006-TS-110 — line of a task section compared with the four report-field texts byte for byte
+  Given an active lite change 004 whose phase "20-plan" is approved, with the task section "C004-T-001" of "20-plan/plan.md" followed by the heading line "## Test mapping"
+  When the line <line> is inserted directly before the heading line "## Test mapping"
+  Then "sdd hash 004 20-plan" prints a hash <same> the hash that "approvals.json" records for "20-plan"
+  Examples:
+    | line                             | same           | form                                    |
+    | "* **Status:** done"             | different from | asterisk bullet                         |
+    | "- Status: done"                 | different from | no bold                                 |
+    | "  - **Status:** done"           | different from | indented bullet                         |
+    | "- **status:** done"             | different from | lower-case field name                   |
+    | "- **Status**: done"             | different from | colon after the bold                    |
+    | "-  **Commit:** a1b2c3d"         | different from | two spaces after the dash               |
+    | "- **Status:** done"             | equal to       | exact form (control)                    |
+    | "- **Status:**done"              | equal to       | exact form, no space after the text     |
+    | "- **Completed at:** 2026-11-23" | equal to       | exact form (control)                    |
+```
+
+```gherkin
+Scenario: C006-TS-111 — report field in another form makes the approved lite plan stale
+  Given the lite change 004 of C006-TS-110, with the line "* **Status:** done" inserted directly before the heading line "## Test mapping"
+  When "sdd stale check 004" runs
+  Then the output reports phase "20-plan" stale
+  And "change.md" gives phase "20-plan" the status "stale"
+```
+
+### C006-REQ-105 — Change number carried by more than one folder
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** unwanted-behaviour
+- **Statement:** IF an `sdd` subcommand names a change number `<NNN>`, as an argument, as `--change <NNN>` or through a full ID other than the `--ref` value of `sdd defect add`, that more than one folder `.sdd/<NNN>-*` carries, or that no folder `.sdd/<NNN>-*` and more than one folder `.sdd/_archive/<NNN>-*` carry, THEN THE sdd CLI SHALL refuse with error `ERR-CLI-002` and exit code 2.
+- **Rationale:** ideation §4.1 G-3 gap a (Finding 3); rule L4 of C005-IF-001 ("more than one at the step that decides"), implemented in the change lookup and in the lint's own selection of the change (E-25, E-26), for read-only and writing invocations alike. The only L4 test covers a number that no folder carries (E-27; C005-TS-148). The living C005-REQ-116 and C005-REQ-117 state the case of exactly one archived folder; no living requirement states the case of more than one folder. The `--ref` of `sdd defect add` keeps its own lookup among `.sdd/<NNN>-*` (C005-IF-001, Change lookup), so it is outside this requirement. The message and fix of ERR-CLI-002 do not change (C005-IF-001, Error and rule catalogue).
+- **Stories:** C006-US-103
+- **Priority:** Must
+- **Acceptance:** C006-AC-105.1
+
+#### C006-AC-105.1 — A change number carried by more than one folder at the deciding step is refused with ERR-CLI-002
+```gherkin
+Scenario Outline: C006-TS-112 — number carried by two active change folders
+  Given a workspace with the active lite change folders ".sdd/004-csv-export" and ".sdd/004-csv-import", each with the task section "C004-T-001" at Status "todo"
+  When "<command>" runs
+  Then the exit code is 2
+  And standard error starts with "ERR-CLI-002"
+  Examples:
+    | command                               | form                                  |
+    | sdd hash 004 10-spec                  | read-only, number argument            |
+    | sdd gate show 004 10-spec             | read-only, number argument            |
+    | sdd lint 004                          | read-only, the lint's own lookup      |
+    | sdd trace 004                         | read-only, number argument            |
+    | sdd stale check 004                   | writing, number argument              |
+    | sdd id next TS --change 004           | writing, --change                     |
+    | sdd task set C004-T-001 --status done | writing, full ID                      |
+    | sdd archive 004                       | writing, number argument              |
+```
+
+```gherkin
+Scenario Outline: C006-TS-113 — number carried by two archived folders and no active folder
+  Given a workspace with the archived folders ".sdd/_archive/004-csv-export" and ".sdd/_archive/004-csv-import", each holding a lite change with the task section "C004-T-001", and no folder ".sdd/004-*"
+  When "<command>" runs
+  Then the exit code is 2
+  And standard error starts with "ERR-CLI-002"
+  Examples:
+    | command                               | form                                  |
+    | sdd hash 004 10-spec                  | read-only, number argument            |
+    | sdd gate show 004 10-spec             | read-only, number argument            |
+    | sdd lint 004                          | read-only, the lint's own lookup      |
+    | sdd trace 004                         | read-only, number argument            |
+    | sdd stale check 004                   | writing, number argument              |
+    | sdd id next TS --change 004           | writing, --change                     |
+    | sdd task set C004-T-001 --status done | writing, full ID                      |
+    | sdd archive 004                       | writing, number argument              |
+```
+
+```gherkin
+Scenario: C006-TS-114 — one active folder decides over two archived folders with its number
+  Given a workspace with the active lite change folder ".sdd/004-csv-export", for which "sdd hash 004 10-spec" printed the hash H
+  And then the archived folders ".sdd/_archive/004-old-export" and ".sdd/_archive/004-old-import" were added
+  When "sdd hash 004 10-spec" runs
+  Then the exit code is 0
+  And standard output is the hash H
+  And the output contains no "ERR-CLI-002"
+```
+
+### C006-REQ-106 — Version key in a template rendered into a change folder
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** event-driven
+- **Statement:** WHEN `sdd change new`, for either profile, or `sdd change profile <NNN> full` writes a file into a change folder from a template, shipped with the sdd CLI or taken from `.sdd/_templates/`, THE sdd CLI SHALL write its own version, as `sdd --version` prints it, in place of each `{{VERSION}}` key in the text of that template that it writes into the file.
+- **Rationale:** ideation §4.1 G-3 gap c (Finding 3); C005-IF-003 §2, unchanged (Q-version-01). The renderer supplies the key for every caller, and the template that a caller renders decides whether an override reaches it (E-28 and its dated note). `sdd change new` renders overrides (E-112). At commit `148613d` the upgrade renders none (E-108, E-110, E-111): defect D-001, opened on this requirement, so for an override the requirement holds at the upgrade only with C006-REQ-108. Q-version-01 ("Override test only"): the full-profile cases are shown through a `.sdd/_templates/` override, because with the shipped templates only the two `20-plan/handoff.md` files hold the key (E-31), `change new --profile full` writes only `change.md` and `ids.json` (E-29), and `change profile <NNN> full` writes only the parts of a full template that C006-REQ-109 states (E-30 and its dated note; E-119). A key in the text moved from the lite files is no text of a template and stays as it is (C006-REQ-109). At commit `403a71e` no test asserts the value outside the lite `change new` (E-45). C005-REQ-106 states the install line of a hand-off that the sdd CLI writes; this requirement states the key for every file that these two subcommands write from a template. `sdd template show` prints the template bytes unchanged (C002-REQ-513).
+- **Stories:** C006-US-103
+- **Priority:** Must
+- **Acceptance:** C006-AC-106.1
+
+#### C006-AC-106.1 — The version key of a template written into a change folder is replaced by the CLI's own version
+```gherkin
+Scenario Outline: C006-TS-115 — version key in a template override written by change new
+  Given an initialised repository and the sdd CLI of the source plugin, for which "sdd --version" prints the version V
+  And the template override ".sdd/_templates/<profile>/change.md", a copy of the shipped template "plugins/architect/templates/<profile>/change.md" with the line <line> added after its title line
+  When "sdd change new "Export to CSV" --profile <profile> --kind brownfield" runs
+  Then ".sdd/001-*/change.md" holds the line <result>
+  And the file holds no "{{VERSION}}"
+  Examples:
+    | profile | line                                            | result                      |
+    | full    | "Scaffolded with sdd {{VERSION}}"               | "Scaffolded with sdd V"     |
+    | lite    | "Scaffolded with sdd {{VERSION}}"               | "Scaffolded with sdd V"     |
+    | full    | "sdd {{VERSION}}, checked with sdd {{VERSION}}" | "sdd V, checked with sdd V" |
+```
+
+```gherkin
+Scenario Outline: C006-TS-116 — version key in a template override written by change profile full
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield", whose "10-spec/spec.md" holds the line "CSV export context." in its Context section
+  And the sdd CLI of the source plugin, for which "sdd --version" prints the version V
+  And the template override ".sdd/_templates/full/10-spec/10-context/problem-and-goals.md", a copy of the shipped full template with <edit>
+  When "sdd change profile 001 full" runs
+  Then ".sdd/001-*/10-spec/10-context/problem-and-goals.md" holds <result>
+  And the file holds no "{{VERSION}}"
+  Examples:
+    | edit                                                                         | result                                         |
+    | its title line replaced by "# Problem and goals (sdd {{VERSION}})"           | the title line "# Problem and goals (sdd V)"   |
+    | the frontmatter line "generator: sdd {{VERSION}}" added before its closing "---" | the frontmatter line "generator: sdd V"    |
+```
+
+### C006-REQ-107 — Round numbering per log file in the interview-protocol skill
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** ubiquitous
+- **Statement:** THE source plugin SHALL state in its interview-protocol skill that interview rounds are numbered from 1 per log file.
+- **Rationale:** ideation §4.1 G-4 (Finding 4); the words of C005-IF-004 item 4 (E-39). The skill says "numbered from 1 per phase" (`plugins/architect/skills/interview-protocol/SKILL.md:89`; E-38, E-66): the same meaning, since one phase has one questions log, in other words. The fatigue-guard sentence "Count rounds per phase" is a different rule and stays (E-42; ideation §4.2 item 3). The generated packages follow at the next `npm run generate` (E-67); stored eval transcripts, earlier `dist/` builds and installed copies are history (ideation §4.2 item 5; E-68). No test pins the sentence or its line (E-69). The skill body is 8,134 of the 24,000 characters that the constitution allows (survey § Finding 4).
+- **Stories:** C006-US-103
+- **Priority:** Must
+- **Acceptance:** C006-AC-107.1
+
+#### C006-AC-107.1 — The interview-protocol skill numbers rounds per log file
+```gherkin
+Scenario: C006-TS-117 — source skill states the numbering per log file
+  Given the source plugin
+  When the skill-text test reads "plugins/architect/skills/interview-protocol/SKILL.md"
+  Then a line of the file contains "numbered from 1 per log file"
+  And no line of the file contains "numbered from 1 per phase"
+  And the fatigue-guard sentence "Count rounds per phase" is still present
+```
+
+### C006-REQ-108 — Template override used at the upgrade to full
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** event-driven
+- **Statement:** WHEN `sdd change profile <NNN> full` splits the lite files of a change into the full layout (C001-REQ-119), THE sdd CLI SHALL take the template of each file that it splits them into, task files excepted, from the template override `.sdd/_templates/full/<path>` if that is a file which, with links resolved, lies inside the folder `.sdd/_templates/full/`, and otherwise from the templates shipped with the sdd CLI, `<path>` being the path of the file in the change folder, with the folder name `CAP-{{NN}}-{{SLUG}}` in place of `CAP-01-<slug>` for a file of the capability folder.
+- **Rationale:** ideation §4.1 G-6; defect D-001 and P-01's decision of 2026-11-23 (ideation §3). C005-IF-003 §2 covers overrides for this subcommand (E-133) and does not change (Q-version-01); no contract or living requirement excepts it (survey § Revision D-001, Answer 3; glossary, "Template override", E-137). At commit `148613d` the upgrade resolves its templates without the override folder (E-108 … E-111), so it uses the shipped template of a file that the repository overrides. `sdd change new` and `sdd template show` use the override (E-112, E-114; C002-REQ-513). The resolution and its confinement are theirs and do not change (ideation §4.2 item 6; E-115): an override that is no file, or whose real path leaves `.sdd/_templates/full/`, is not used, and the shipped template is (C002-IF-007, `template show`; E-126). The living C002-REQ-514 states the confinement without that fallback: its words give ERR-CLI-019 for a path that leaves the folder through a link. So the statement names the condition itself and does not refer to `sdd template show` (critic CR-36). Which templates the upgrade reads: 14 paths, each when the lite change has the section or file that goes there (E-118; survey § Revision D-001, Answer 2, first table). A task file is written from its lite task section with no template (E-120), and an override of another full template has no effect on the upgrade, as today (ideation §4.2 item 7). How the upgrade gets the override folder is left to the plan (ideation §8). With no override the files are those of today; that is read from the code, not run (assumption D-001 of ideation §10), and C001-TS-125 and the acceptance confirm it.
+- **Stories:** C006-US-103
+- **Priority:** Must
+- **Acceptance:** C006-AC-108.1
+
+#### C006-AC-108.1 — The upgrade takes each full template from its override inside the override folder, and from the shipped templates otherwise
+```gherkin
+Scenario Outline: C006-TS-120 — override of a full template shows in the file that the upgrade writes
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin, whose "20-plan/plan.md" holds the line "CSV export plan." between its title line and its heading line "## Strategy"
+  And the template override ".sdd/_templates/full/<path>", <reached>, a copy of the shipped template "plugins/architect/templates/full/<path>" with the line "house_style: csv" added before the closing "---" of its frontmatter and its title line replaced by "# House title"
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And the frontmatter of ".sdd/001-export-to-csv/<file>" holds the line "house_style: csv"
+  And the first line of that file after its frontmatter that begins with "# " is "# House title"
+  Examples:
+    | path                                                         | file                                                             | reached            |
+    | 10-spec/00-index.md                                          | 10-spec/00-index.md                                              | through no link    |
+    | 10-spec/10-context/problem-and-goals.md                      | 10-spec/10-context/problem-and-goals.md                          | through no link    |
+    | 10-spec/20-capabilities/CAP-{{NN}}-{{SLUG}}/stories.md       | 10-spec/20-capabilities/CAP-01-export-to-csv/stories.md          | through no link    |
+    | 10-spec/20-capabilities/CAP-{{NN}}-{{SLUG}}/requirements.md  | 10-spec/20-capabilities/CAP-01-export-to-csv/requirements.md     | through no link    |
+    | 10-spec/20-capabilities/CAP-{{NN}}-{{SLUG}}/acceptance.md    | 10-spec/20-capabilities/CAP-01-export-to-csv/acceptance.md       | through no link    |
+    | 10-spec/30-nfr/nfr.md                                        | 10-spec/30-nfr/nfr.md                                            | through no link    |
+    | 10-spec/40-domain/domain-model.md                            | 10-spec/40-domain/domain-model.md                                | through no link    |
+    | 10-spec/50-interfaces/README.md                              | 10-spec/50-interfaces/README.md                                  | through no link    |
+    | 10-spec/60-architecture/architecture.md                      | 10-spec/60-architecture/architecture.md                          | through no link    |
+    | 10-spec/70-dod.md                                            | 10-spec/70-dod.md                                                | through no link    |
+    | 20-plan/00-index.md                                          | 20-plan/00-index.md                                              | through no link    |
+    | 20-plan/10-strategy.md                                       | 20-plan/10-strategy.md                                           | through no link    |
+    | 20-plan/60-test-plan.md                                      | 20-plan/60-test-plan.md                                          | through no link    |
+    | 20-plan/70-risks.md                                          | 20-plan/70-risks.md                                              | through no link    |
+    | 10-spec/10-context/problem-and-goals.md                      | 10-spec/10-context/problem-and-goals.md                          | through ".sdd/_templates/full/10-spec/10-context" as a link to the folder ".sdd/_templates/full/house-context" |
+```
+
+```gherkin
+Scenario Outline: C006-TS-121 — file without an override keeps the lines of the shipped template
+  Given the lite change 001 of C006-TS-120, with <overrides> under ".sdd/_templates/"
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And the frontmatter of ".sdd/001-export-to-csv/<file>" holds the line <line> and no line "house_style: csv"
+  And the first line of that file after its frontmatter that begins with "# " ends with <title end>
+  Examples:
+    | overrides                                   | file                                                         | line                                       | title end                              |
+    | only the override of 20-plan/10-strategy.md | 10-spec/00-index.md                                          | "artifact: spec/index"                     | "Specification index"                  |
+    | only the override of 20-plan/10-strategy.md | 10-spec/10-context/problem-and-goals.md                      | "artifact: spec/context/problem-and-goals" | "# Problem and goals"                  |
+    | only the override of 20-plan/10-strategy.md | 10-spec/20-capabilities/CAP-01-export-to-csv/stories.md      | "artifact: spec/stories"                   | ": user stories"                       |
+    | only the override of 20-plan/10-strategy.md | 10-spec/20-capabilities/CAP-01-export-to-csv/requirements.md | "artifact: spec/requirements"              | " — Requirements"                      |
+    | only the override of 20-plan/10-strategy.md | 10-spec/20-capabilities/CAP-01-export-to-csv/acceptance.md   | "artifact: spec/acceptance"                | " — Acceptance criteria and scenarios" |
+    | only the override of 20-plan/10-strategy.md | 10-spec/30-nfr/nfr.md                                        | "artifact: spec/nfr"                       | " — Non-functional requirements"       |
+    | only the override of 20-plan/10-strategy.md | 10-spec/40-domain/domain-model.md                            | "artifact: spec/domain-model"              | " — Domain model"                      |
+    | only the override of 20-plan/10-strategy.md | 10-spec/50-interfaces/README.md                              | "artifact: spec/interfaces-registry"       | " — Interface registry"                |
+    | only the override of 20-plan/10-strategy.md | 10-spec/60-architecture/architecture.md                      | "artifact: spec/architecture"              | " — Architecture"                      |
+    | only the override of 20-plan/10-strategy.md | 10-spec/70-dod.md                                            | "artifact: spec/dod"                       | " — Definition of Done"                |
+    | only the override of 20-plan/10-strategy.md | 20-plan/00-index.md                                          | "artifact: plan/index"                     | " — Plan index"                        |
+    | only the override of 20-plan/10-strategy.md | 20-plan/60-test-plan.md                                      | "artifact: plan/test-plan"                 | " — Test plan"                         |
+    | only the override of 20-plan/10-strategy.md | 20-plan/70-risks.md                                          | "artifact: plan/risks"                     | " — Risks"                             |
+    | no file                                     | 10-spec/00-index.md                                          | "artifact: spec/index"                     | "Specification index"                  |
+    | no file                                     | 10-spec/10-context/problem-and-goals.md                      | "artifact: spec/context/problem-and-goals" | "# Problem and goals"                  |
+    | no file                                     | 10-spec/20-capabilities/CAP-01-export-to-csv/stories.md      | "artifact: spec/stories"                   | ": user stories"                       |
+    | no file                                     | 10-spec/20-capabilities/CAP-01-export-to-csv/requirements.md | "artifact: spec/requirements"              | " — Requirements"                      |
+    | no file                                     | 10-spec/20-capabilities/CAP-01-export-to-csv/acceptance.md   | "artifact: spec/acceptance"                | " — Acceptance criteria and scenarios" |
+    | no file                                     | 10-spec/30-nfr/nfr.md                                        | "artifact: spec/nfr"                       | " — Non-functional requirements"       |
+    | no file                                     | 10-spec/40-domain/domain-model.md                            | "artifact: spec/domain-model"              | " — Domain model"                      |
+    | no file                                     | 10-spec/50-interfaces/README.md                              | "artifact: spec/interfaces-registry"       | " — Interface registry"                |
+    | no file                                     | 10-spec/60-architecture/architecture.md                      | "artifact: spec/architecture"              | " — Architecture"                      |
+    | no file                                     | 10-spec/70-dod.md                                            | "artifact: spec/dod"                       | " — Definition of Done"                |
+    | no file                                     | 20-plan/00-index.md                                          | "artifact: plan/index"                     | " — Plan index"                        |
+    | no file                                     | 20-plan/10-strategy.md                                       | "artifact: plan/strategy"                  | " — Strategy"                          |
+    | no file                                     | 20-plan/60-test-plan.md                                      | "artifact: plan/test-plan"                 | " — Test plan"                         |
+    | no file                                     | 20-plan/70-risks.md                                          | "artifact: plan/risks"                     | " — Risks"                             |
+```
+
+```gherkin
+Scenario Outline: C006-TS-122 — shipped template used when the override path holds no usable template
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin
+  And a house template, a file of exactly the lines "---", "house_style: csv", "---" and "# House title"
+  And <state>
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And the frontmatter of ".sdd/001-export-to-csv/<file>" holds the line <line> and no line "house_style: csv"
+  And the first line of that file after its frontmatter that begins with "# " ends with <title end>
+  Examples:
+    | state                                                                                                                                                          | file                                                    | line                                       | title end             |
+    | the house template only at ".sdd/_templates/lite/10-spec/10-context/problem-and-goals.md", the folder of the other profile                                      | 10-spec/10-context/problem-and-goals.md                 | "artifact: spec/context/problem-and-goals" | "# Problem and goals" |
+    | a folder named ".sdd/_templates/full/10-spec/10-context/problem-and-goals.md", with no file in it                                                              | 10-spec/10-context/problem-and-goals.md                 | "artifact: spec/context/problem-and-goals" | "# Problem and goals" |
+    | ".sdd/_templates/full/10-spec/10-context" as a link to a folder outside ".sdd/_templates/full/" that holds the house template under the name "problem-and-goals.md" | 10-spec/10-context/problem-and-goals.md                 | "artifact: spec/context/problem-and-goals" | "# Problem and goals" |
+    | the house template only at ".sdd/_templates/full/10-spec/20-capabilities/CAP-01-export-to-csv/stories.md", the folder name of the change                        | 10-spec/20-capabilities/CAP-01-export-to-csv/stories.md | "artifact: spec/stories"                   | ": user stories"      |
+```
+
+### C006-REQ-109 — Parts of a full template written at the upgrade to full
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** event-driven
+- **Statement:** WHEN `sdd change profile <NNN> full` writes a file with a template (C006-REQ-108), THE sdd CLI SHALL write into it, ahead of the text moved from the lite file, whose lines, level-2 headings apart, stay unchanged, exactly these parts of the rendered template, each when the template has it: the frontmatter, with `status: <s>` in place of every line that begins with `status:`, and the first line after the frontmatter that begins with `# `; `<s>` is the string that the frontmatter of that lite file gives the key `status`, or `draft` when it gives none.
+- **Rationale:** ideation §4.1 G-6 ("the same parts from an override as from a shipped template"), §4.2 items 6 and 7, and §9 row 5, which asks the spec for these parts. The code takes the same parts from a shipped template today (E-30 and its dated note; E-119), and which parts it takes does not change; no living requirement states them (E-134). C001-REQ-119 preserves the IDs and the requirement, criterion, scenario and task texts; G-6 says that all moved text stays as it is, and the statement names its lines, because the upgrade writes LF line endings and leaves out the empty lines at the start and the end of a moved section (`src/model/frontmatter.ts:18`, `src/workspace/upgrade.ts:35`). Level-2 headings are the exception in the statement: the heading line of a section that has a file of its own is not moved, and that of another section is written anew, as `## ` and the heading text, followed by an empty line, so closing `#` characters and further spaces around the heading text are dropped (`src/workspace/upgrade.ts:132`, `:138`, `:160`; `src/model/blocks.ts:41`; critic CR-37). That code stays as it is (ideation §5). The frontmatter runs from a first line `---` to the next line `---`, both included; a template without that closing line has none, and the second part is then the first line of the whole template that begins with `# ` (E-119). Fenced code blocks are not looked at, so that line counts wherever it stands (E-119). Beyond the refusal of C006-REQ-110 nothing checks the parts (ideation §4.2 item 6): a template without frontmatter, without such a line or without a `status:` line gives a file without them, and no error (ideation §9 row 5). No other text of the template is written, its body included (ideation §4.2 item 7). Rendered means with the renderer's keys replaced: `{{VERSION}}` by C006-REQ-106; the values of the other keys are those of the code at commit `148613d` (E-117), which this change neither changes nor states (ideation §4.2 item 6, §9 row 7).
+- **Stories:** C006-US-103
+- **Priority:** Must
+- **Acceptance:** C006-AC-109.1
+
+#### C006-AC-109.1 — The upgrade writes the frontmatter and the first title line of a full template, with the lite status, and no other text of it, ahead of the unchanged moved lines
+```gherkin
+Scenario Outline: C006-TS-123 — status of the lite file in place of the status lines of the template
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin, whose "<lite file>" has <lite line> in place of its frontmatter line "status: draft", the other lite files unchanged
+  And <template>
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And the lines that begin with "status:" in the frontmatter of ".sdd/001-export-to-csv/<file>" are exactly <written>
+  Examples:
+    | lite file       | lite line                       | file                                    | template                                                                                                                                                         | written                                    |
+    | 10-spec/spec.md | the line "status: in-review"    | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: in-review"                        |
+    | 10-spec/spec.md | the line "status: draft"        | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: draft"                            |
+    | 10-spec/spec.md | the line status: "in-review"    | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: in-review"                        |
+    | 10-spec/spec.md | the line "status:"              | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: draft"                            |
+    | 10-spec/spec.md | no line                         | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: draft"                            |
+    | 10-spec/spec.md | the line "status: 3"            | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: draft"                            |
+    | 10-spec/spec.md | the line "status: in-review"    | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with "status: draft # set by the review" in place of "status: draft"                                    | "status: in-review"                        |
+    | 10-spec/spec.md | the line "status: in-review"    | 10-spec/10-context/problem-and-goals.md | the override of this file, a copy of the shipped template with the two lines "status: approved" and "status: stale" in place of "status: draft"                   | "status: in-review", "status: in-review"   |
+    | 10-spec/dod.md  | the line "status: in-review"    | 10-spec/70-dod.md                       | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: in-review"                        |
+    | 20-plan/plan.md | the line "status: in-review"    | 20-plan/10-strategy.md                  | the override of this file, a copy of the shipped template with "status: approved" in place of "status: draft"                                                     | "status: in-review"                        |
+    | 10-spec/spec.md | the line "status: in-review"    | 10-spec/10-context/problem-and-goals.md | no file under ".sdd/_templates/"                                                                                                                                 | "status: in-review"                        |
+```
+
+```gherkin
+Scenario Outline: C006-TS-124 — parts of the template that the written file holds
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin, whose "10-spec/spec.md" has the frontmatter line "status: in-review" in place of "status: draft" and holds the one line "CSV export context." in its Context section
+  And the template override ".sdd/_templates/full/10-spec/10-context/problem-and-goals.md" of exactly the lines <template>
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And the non-blank lines of ".sdd/001-export-to-csv/10-spec/10-context/problem-and-goals.md" are, in this order, <parts> "CSV export context."
+  Examples:
+    | template                                                                                                         | parts                                                                                            | form                                                  |
+    | "---", "house_style: csv", "status: approved", "---", "# House title", "", "House body text.", "## House section" | "---", "house_style: csv", "status: in-review", "---", "# House title",                            | each part present; the body is not written            |
+    | "# House title", "House body text."                                                                              | "# House title",                                                                                 | no frontmatter                                        |
+    | "---", "status: approved", "---", "House body text."                                                             | "---", "status: in-review", "---",                                                                | no line that begins with "# "                         |
+    | "---", "house_style: csv", "---", "# House title"                                                                | "---", "house_style: csv", "---", "# House title",                                                | no status line: none is added                         |
+    | "House body text."                                                                                               | nothing before                                                                                   | neither part                                          |
+    | no line (an empty file)                                                                                          | nothing before                                                                                   | empty override                                        |
+    | "---", "house_style: csv", "# House title", "House body text."                                                   | "# House title",                                                                                 | opening "---" without a closing one: no frontmatter   |
+    | "---", "# house comment", "status: approved", "---", "# House title"                                             | "---", "# house comment", "status: in-review", "---", "# House title",                            | a line that begins with "# " inside the frontmatter   |
+    | "---", "status: approved", "review:", "  status: approved", "---", "# House title"                               | "---", "status: in-review", "review:", "  status: approved", "---", "# House title",              | indented status line: kept                            |
+    | "---", "status: approved", "---", "## House section", "#House tag", "# House title", "# Second title"            | "---", "status: in-review", "---", "# House title",                                               | the first line that begins with "# ", and no second one |
+    | "---", "status: approved", "---", "```text", "# Fence line", "```", "# House title"                              | "---", "status: in-review", "---", "# Fence line",                                                | a line that begins with "# " inside a fenced code block |
+    | "---", "house_style: csv", "status: approved", "---", "# House title", "House body text.", with CRLF line endings | "---", "house_style: csv", "status: in-review", "---", "# House title",                           | CRLF line endings                                     |
+    | "---", "house_style: csv", "status: approved", "---", "# House title", "House body text.", after a byte order mark | "---", "house_style: csv", "status: in-review", "---", "# House title",                          | byte order mark before the first line                 |
+```
+
+```gherkin
+Scenario Outline: C006-TS-125 — moved text unchanged line by line
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin, whose "10-spec/spec.md" has <endings> line endings and a Context section of exactly the lines "CSV export context, built with sdd {{VERSION}}.", "status: approved", "# No title of the file", "", "### Rules for C# ##", "  - [ ] an indented line", "---" and "Last line of the context."
+  And <template>
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And ".sdd/001-export-to-csv/10-spec/10-context/problem-and-goals.md" holds these eight lines, unchanged and in this order, with no other line between or after them apart from blank lines at its end
+  And its first line after the frontmatter that begins with "# " is <title>
+  Examples:
+    | endings | template                                                                                                                                                                          | title                        |
+    | LF      | the template override ".sdd/_templates/full/10-spec/10-context/problem-and-goals.md" of exactly the lines "---", "status: approved", "---", "# House title" and "House body text." | "# House title"              |
+    | CRLF    | the template override ".sdd/_templates/full/10-spec/10-context/problem-and-goals.md" of exactly the lines "---", "status: approved", "---", "# House title" and "House body text." | "# House title"              |
+    | LF      | no file under ".sdd/_templates/"                                                                                                                                                  | "# Problem and goals"        |
+```
+
+```gherkin
+Scenario: C006-TS-126 — file that takes several parts of a lite file gets the template parts once
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin, whose "10-spec/spec.md" ends with the two added sections "## Glossary" with the line "CSV: comma-separated values." and "## Appendix" with the line "Export samples."
+  And the template override ".sdd/_templates/full/10-spec/00-index.md" of exactly the lines "---", "house_style: csv", "status: draft", "---", "# House title" and "House body text."
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And ".sdd/001-export-to-csv/10-spec/00-index.md" holds each of the lines "house_style: csv", "# House title", "## Glossary", "CSV: comma-separated values.", "## Appendix" and "Export samples." exactly once, in this order
+  And the file holds no line "House body text."
+```
+
+### C006-REQ-110 — Template override that changes IDs or requirement texts refused at the upgrade to full
+- **Source:** CHG-006, archived 2026-11-23
+- **Pattern:** unwanted-behaviour
+- **Statement:** IF `sdd change profile <NNN> full` would upgrade a change with the shipped templates alone, but the parts that it takes from template overrides (C006-REQ-109) would alter the set of IDs that the change defines or references, as the lint reads them (C001-REQ-717, C001-REQ-718), or the Statement or Pattern text of one of them, THEN THE sdd CLI SHALL refuse the command with error `ERR-CLI-016`, naming at least one ID that would be new, be lost or have its text altered, and exit code 3, the change then holding the same files with the same lines as before the command.
+- **Rationale:** OQ-3 of ideation §11 (Context, Open questions); ideation §8 Template overrides and §9 row 6. G-6 lets a repository's own file reach the comparison by which the upgrade keeps C001-REQ-119, and that comparison does not change: it takes the IDs of the change and its Statement and Pattern texts before and after, and on a difference restores the files and fails (E-121, E-122). The requirement states that refusal for each difference that an override can make, so that C006-REQ-108 and C006-REQ-109 promise no file that the command then refuses (critic CR-35). A new ID stands in the title line or in a frontmatter key other than `id` (a reference; E-124), or is a frontmatter `id` that defines it (of the types T, ADR, OA, DEC and R in any file, CAP in `stories.md`; E-123). An ID is lost, or a text changes, when an override takes moved text out of the reading, as `generated: true` in its frontmatter does with its whole file (`src/model/graph.ts:141`, `:145`): what the change holds nowhere else is then missing. The lint (TR-12, TR-13) reads IDs with the same graph reader as the comparison, and that reader keeps its code. It reads the `.md` files of the change folder without `generated: true` (`src/model/graph.ts:116`, `:145`). An ID is no reference when it stands in the frontmatter key `id` (`src/model/graph.ts:227`; E-124), on a line of a fenced code block, fence lines included (`src/model/graph.ts:235-237`), or inside backticks or double quotes, which are counted from the start of the line, so that an unpaired one opens a span to the end of its line (`src/model/graph.ts:97-106`). So an ID that the change holds only in such a place, or only in `80-traceability.md` or `85-open-items.md`, counts as new, and one that an override holds only inside backticks or double quotes, or in an `id` that defines nothing, changes nothing and is written (E-122; survey § Revision D-001, Answer 2). The condition on the shipped templates leaves out a change whose upgrade fails without an override too. One is a change whose `change.md` has CRLF line endings or a byte order mark, against C001-NFR-404: there the upgrade stops before the comparison, with ERR-CLI-016 and the detail `no frontmatter` (`src/workspace/change.ts:44-45`, `src/workspace/upgrade.ts:192`; critic CR-33), a nearby gap outside the scope (ideation §4.2 item 3, §5). ERR-CLI-016 (exit code 3; E-125) stays the error with its Message and Fix: its detail lists the lost IDs, the new IDs and the changed texts with their IDs, the first five of each (`src/workspace/upgrade.ts:194-200`), and a code of its own is outside ideation §5. Where and how often an ID is defined is not compared, as today; the next lint reports it (TR-12, TR-13; E-123, E-127, E-128), and no check of an override's content is added (ideation §4.2 item 6). The restore takes in `change.md`, the lite files and each file that stood at a path that the upgrade writes; no other file is written or removed (`src/workspace/upgrade.ts:178-192`, `:203-205`; E-121). It reads a file as UTF-8 text and writes it in the form of C001-NFR-404 (`src/io/atomic.ts:127-134`), so the statement keeps the lines of that text, not the bytes of a file that had another form (critic CR-32). The requirement is on files: folders made before the refusal may stay empty (survey § Revision D-001, Answer 2, inference). At commit `148613d` no test reaches the refusal (E-145); the restore, the effect of `generated: true`, the reading of fenced lines and the stop at `change.md` are read from the code, not run.
+- **Stories:** C006-US-103
+- **Priority:** Must
+- **Acceptance:** C006-AC-110.1
+
+#### C006-AC-110.1 — An override that changes the IDs or the requirement texts of the change is refused with ERR-CLI-016 naming an ID, and the change keeps its files
+```gherkin
+Scenario Outline: C006-TS-127 — template override that brings a new ID, loses an ID or takes a requirement text away refused
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin, whose "10-spec/spec.md" has a Context section of exactly the lines "Export notes: `C001-REQ-777`, "C001-REQ-778".", "```text", "C001-REQ-779", "```" and "See C001-REQ-781."
+  And its folder ".sdd/001-export-to-csv" also holds "10-spec/80-traceability.md" of exactly the lines "---", "generated: true", "---" and "C001-REQ-780", and "10-spec/30-nfr/nfr.md", a path that the upgrade writes, of exactly the line "House NFR notes."
+  And the template override ".sdd/_templates/full/<path>", a copy of the shipped template "plugins/architect/templates/full/<path>" with <edit>
+  When "sdd change profile 001 full" runs
+  Then the exit code is 3
+  And standard error starts with "ERR-CLI-016" and contains <named>
+  And the folder ".sdd/001-export-to-csv" holds the same files as before the run, each with the same lines, and no other file
+  Examples:
+    | path                                                   | edit                                                                              | named                              | form                                                  |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for C001-REQ-909"                       | C001-REQ-909                       | reference in the title line                           |
+    | 10-spec/10-context/problem-and-goals.md                | the frontmatter line "house_ref: C001-REQ-909" added before its closing "---"     | C001-REQ-909                       | reference in a frontmatter key                        |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for REQ-909"                            | C001-REQ-909                       | short form of an ID of the change                     |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for C002-REQ-101"                       | C002-REQ-101                       | ID of another change                                  |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for C001-REQ-908 and C001-REQ-909"      | C001-REQ-908 or C001-REQ-909       | two new IDs: at least one is named                    |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for C001-REQ-777"                       | C001-REQ-777                       | ID that the change holds only inside backticks        |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for C001-REQ-778"                       | C001-REQ-778                       | ID that the change holds only inside double quotes    |
+    | 20-plan/10-strategy.md                                 | its frontmatter line that begins with "id:" replaced by "id: C001-ADR-909"        | C001-ADR-909                       | frontmatter id that defines an ID, in a plan file     |
+    | 10-spec/20-capabilities/CAP-{{NN}}-{{SLUG}}/stories.md | its frontmatter line that begins with "id:" replaced by "id: C001-CAP-09"         | C001-CAP-09                        | frontmatter id that defines a capability              |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for C001-REQ-779"                       | C001-REQ-779                       | ID that the change holds only in a fenced code block  |
+    | 10-spec/10-context/problem-and-goals.md                | its title line replaced by "# House title for C001-REQ-780"                       | C001-REQ-780                       | ID that the change holds only in a file with "generated: true" |
+    | 10-spec/10-context/problem-and-goals.md                | the frontmatter line "generated: true" added before its closing "---"             | C001-REQ-781                       | lost ID: the change holds it only in the text moved into that file |
+    | 10-spec/20-capabilities/CAP-{{NN}}-{{SLUG}}/requirements.md | the frontmatter line "generated: true" added before its closing "---"        | C001-REQ-101                       | Statement and Pattern texts taken away, the ID still referenced elsewhere |
+```
+
+```gherkin
+Scenario Outline: C006-TS-128 — template override that changes no ID and no requirement text accepted
+  Given an active lite change 001 created by "sdd change new "Export to CSV" --profile lite --kind brownfield" with the sdd CLI of the source plugin, whose scaffold defines "C001-REQ-101", references "C001-CAP-01" without defining it, and holds no "C001-REQ-909" and no "C001-CAP-09", and whose "10-spec/spec.md" holds the one line "CSV export context for C001-REQ-101." in its Context section
+  And the template override ".sdd/_templates/full/10-spec/10-context/problem-and-goals.md", a copy of the shipped template with <edit>
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And ".sdd/001-export-to-csv/10-spec/10-context/problem-and-goals.md" <result>
+  Examples:
+    | edit                                                                            | result                                                     | form                                        |
+    | its title line replaced by "# House title for C001-REQ-101"                     | holds the line "# House title for C001-REQ-101"            | ID that the change defines, in the title    |
+    | the frontmatter line "house_ref: C001-REQ-101" added before its closing "---"   | holds the line "house_ref: C001-REQ-101"                   | ID that the change defines, in a key        |
+    | its title line replaced by "# House title for C001-CAP-01"                      | holds the line "# House title for C001-CAP-01"             | ID that the change only references          |
+    | its title line replaced by # House title for `C001-REQ-909`                     | holds the line # House title for `C001-REQ-909`            | new ID inside backticks                     |
+    | its title line replaced by # House title for "C001-REQ-909"                     | holds the line # House title for "C001-REQ-909"            | new ID inside double quotes                 |
+    | the frontmatter line house_ref: "C001-REQ-909" added before its closing "---"   | holds the line house_ref: "C001-REQ-909"                   | new ID inside double quotes, in a key       |
+    | the line "House body text for C001-REQ-909." added at its end                   | holds no "C001-REQ-909"                                    | new ID in the body, which is not written    |
+    | its frontmatter line that begins with "id:" replaced by "id: C001-REQ-909"      | holds the line "id: C001-REQ-909"                          | new ID in a frontmatter id that defines nothing |
+    | its frontmatter line that begins with "id:" replaced by "id: C001-CAP-09"       | holds the line "id: C001-CAP-09"                           | new capability ID in the frontmatter id of a file other than stories.md |
+    | the frontmatter line "generated: true" added before its closing "---"           | holds the lines "generated: true" and "CSV export context for C001-REQ-101." | moved text taken out of the reading, its only ID held elsewhere too |
+```
+
+```gherkin
+Scenario: C006-TS-129 — upgrade after a refusal, with the new ID removed from the override
+  Given the lite change 001 of C006-TS-127, with the override of its first row, for which "sdd change profile 001 full" was refused with "ERR-CLI-016"
+  And the title line of that override is then replaced by "# House title"
+  When "sdd change profile 001 full" runs
+  Then the exit code is 0
+  And ".sdd/001-export-to-csv/10-spec/10-context/problem-and-goals.md" holds the line "# House title"
+  And "change.md" gives the change the profile "full"
 ```
 
 ## History

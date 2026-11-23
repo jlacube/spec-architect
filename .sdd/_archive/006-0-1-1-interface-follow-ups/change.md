@@ -3,7 +3,7 @@ id: "CHG-006"
 title: "0.1.1 interface follow-ups"
 kind: "brownfield"
 profile: "lite"
-status: active
+status: archived
 phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:da348984aa25207593f2f61b20f3203f128ac24e564c10f93d776718698bda32", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
