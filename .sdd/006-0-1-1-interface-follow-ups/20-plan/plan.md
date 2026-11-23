@@ -319,7 +319,7 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
 - **Notes:** C006-TS-112 to 114 (17 cases), R4 and typecheck pass; no src change, no registry rebuild after the second folder
 
 ### C006-T-005 — Version key tests through a template override
-- **Status:** blocked
+- **Status:** done
 - **Milestone:** 3 — Template overrides at the upgrade
 - **Depends on:** C006-T-001, C006-T-010
 - **Implements:** C006-REQ-106
@@ -348,8 +348,9 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
   - [ ] Every Examples row of C006-TS-115 and C006-TS-116 is a test case of its own and passes on the committed bundle of C006-T-010
   - [ ] R5 passes unchanged; no shipped template changed and no file under `src/` changed by this task
   - [ ] `npm run typecheck` exits 0 on the committed tree
-- **Completed at:** —
-- **Notes:** blocked: C006-TS-116 fails 2/2: change profile full ignores the template override (defect against C006-REQ-106); scope allows no src change; C006-TS-115 3/3 and R5 21/21 pass, tests kept uncommitted
+- **Completed at:** 2026-11-23
+- **Notes:** C006-TS-115 (3) and C006-TS-116 (2) pass on the committed bundle of C006-T-010; R5 21/21, typecheck and byte check pass; D-001 ready to be closed by the conductor
+- **Commit:** a3c02a7
 
 ### C006-T-006 — Round numbering per log file in the interview-protocol skill, and the full G2 row of C005-TS-111
 - **Status:** done
