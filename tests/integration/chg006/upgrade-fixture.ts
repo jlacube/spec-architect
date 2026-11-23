@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, lstatSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { repoRoot } from "../../helpers.ts";
+import { snapshot } from "../chg005/archived-fixture.ts";
 import { createdChange } from "../chg005/handoff-section.ts";
 import { makeWorkspace, runBundled, type Result } from "../cli/helpers.ts";
 
@@ -165,4 +166,28 @@ export function written(ws: UpgradeWs, rel: string): Written {
   const lines = text.split("\n");
   const end = lines[0] === "---" ? lines.indexOf("---", 1) : -1;
   return { text, lines, frontmatter: end > 0 ? lines.slice(1, end) : [], title: lines.slice(end + 1).find((l) => l.startsWith("# ")) };
+}
+
+// --- Refusal (C006-TS-127, C006-TS-129) ---
+
+/** The lite change of C006-TS-127, without the override. */
+export function refusalUpgrade(): UpgradeWs {
+  const ws = liteUpgrade();
+  try {
+    editLite(ws, "10-spec/spec.md", [
+      contextLines('Export notes: `C001-REQ-777`, "C001-REQ-778".', "```text", "C001-REQ-779", "```", "See C001-REQ-781."),
+    ]);
+    put(ws.dir, "10-spec/80-traceability.md", "---\ngenerated: true\n---\nC001-REQ-780\n");
+    put(ws.dir, "10-spec/30-nfr/nfr.md", "House NFR notes.\n");
+    return ws;
+  } catch (e) {
+    ws.cleanup();
+    throw e;
+  }
+}
+
+/** Every file of the change folder with its text; folders are not listed. */
+export function changeFiles(ws: UpgradeWs): Map<string, string> {
+  const prefix = `${basename(ws.dir)}/`;
+  return new Map([...snapshot(ws.root)].filter(([rel]) => rel.startsWith(prefix)));
 }

@@ -425,7 +425,7 @@ function changeProfile(ctx: CommandContext): number {
     return 0;
   }
   if (target === "lite") throw new CliError("ERR-CLI-007");
-  const written = upgradeToFull(dir);
+  const written = upgradeToFull(dir, { sddDir: join(ctx.root, ".sdd") });
   for (const f of written) ctx.out.line(`written: ${f}`);
   ctx.out.line(`CHG-${ctx.args["NNN"]} upgraded to full`);
   return 0;
