@@ -388,7 +388,7 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
 - **Notes:** SKILL.md:89 says per log file; C006-TS-117, C005-TS-111 (4 rows), R6, R7 and typecheck pass; skill body 8,138 of 24,000 characters
 
 ### C006-T-009 — Upgrade test fixture, and the guard tests of an upgrade that uses shipped templates
-- **Status:** todo
+- **Status:** done
 - **Milestone:** 3 — Template overrides at the upgrade
 - **Depends on:** C006-T-001
 - **Implements:** C006-REQ-108
@@ -417,6 +417,9 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
   - [ ] Each row of C006-TS-122 that names a link or a folder holds that link or folder, not a file that makes the row pass for another reason
   - [ ] The commit holds only the helper and the two test files; no file under `src/` changed, and the two files of C006-T-005 stay uncommitted
   - [ ] `npm run typecheck` exits 0 on the committed tree
+- **Completed at:** 2026-11-23
+- **Commit:** a2e532a
+- **Notes:** upgrade-fixture.ts; C006-TS-121 (27) and C006-TS-122 (4) pass on the unchanged bundle; typecheck 0; no src change
 
 ### C006-T-010 — Override folder of the workspace at the upgrade to full, with its tests and the rebuilt bundle
 - **Status:** todo
