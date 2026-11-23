@@ -422,7 +422,7 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
 - **Notes:** upgrade-fixture.ts; C006-TS-121 (27) and C006-TS-122 (4) pass on the unchanged bundle; typecheck 0; no src change
 
 ### C006-T-010 — Override folder of the workspace at the upgrade to full, with its tests and the rebuilt bundle
-- **Status:** todo
+- **Status:** done
 - **Milestone:** 3 — Template overrides at the upgrade
 - **Depends on:** C006-T-009
 - **Implements:** C006-REQ-108, C006-REQ-109, C006-REQ-110, C006-NFR-001
@@ -465,6 +465,9 @@ themselves show whether an override was used, and a refusal shows as ERR-CLI-016
   - [ ] The diff of `src/` is limited to `changeProfile` in `src/cli/commands.ts`
   - [ ] Source, helper, tests and bundle are in one commit, the two files of C006-T-005 are not in it, and the byte check exits 0
   - [ ] `npm run typecheck` exits 0 on the committed tree
+- **Completed at:** 2026-11-23
+- **Commit:** 8573cd7
+- **Notes:** changeProfile passes the workspace .sdd folder; R10 98/98 (first run 55 fail, 43 pass as planned), R9, R5, C005-TS-131, typecheck and byte check pass
 
 ### C006-T-007 — R8 on the final implementation commit and DoD evidence
 - **Status:** todo
