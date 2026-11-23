@@ -30,6 +30,6 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 |---|---|---|---|---|---|---|
 | 003 | OpenCode release | 00-ideation | not-started | 0/1 | 0 | — |
 | 004 | Cost and token efficiency | 00-ideation | not-started | 0/1 | 0 | — |
-| 006 | 0.1.1 interface follow-ups | 20-plan | approved | 5/8 | 1 | 2026-11-23 |
+| 006 | 0.1.1 interface follow-ups | 00-ideation | approved | 5/8 | 1 | 2026-11-23 |
 | 007 | Earliest-testable planning | 00-ideation | approved | 0/0 | 0 | 2026-11-22 |
 <!-- sdd:status:end -->

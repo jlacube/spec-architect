@@ -65,3 +65,18 @@ status: draft
 - **Sources:** E-28, E-29, E-30, E-31 (cartographer)
 - **Answer:** Override test only (Recommended)
 - **Extracted instructions:** none
+
+## Revision decision — 2026-11-23 (no interview round)
+
+### D-001 — Where is defect D-001 fixed?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** none recorded. The conductor of this revision asked
+  no question and presented no options: P-01 gave the decision as the reason on `/architect:revise`.
+- **Why it matters:** it widens the scope of ideation §5 from tests only (gap c) to a `src/` change.
+  Whether options were presented before the command, where P-01 made the choice, is not recorded in this change.
+- **Alternatives named afterwards by the critic (CR-12), not presented by this revision, reasons against them not
+  recorded:** a change of its own, with C006-TS-116
+  waived or moved; limiting C006-REQ-106 and the reading of C005-IF-003 §2 to `change new`; leaving D-001 open.
+- **Sources:** D-001 (`change.md`), CR-12
+- **Answer (the reason as given on the command; a report of the choice, not the words of an answered question):**
+  P-01 chose on 2026-11-23 to fix D-001 in CHG-006: widen the scope of ideation §5 to allow the src/ change that makes sdd change profile <NNN> full honour .sdd/_templates/ overrides
+- **Extracted instructions:** widen ideation §5 for that `src/` change (applied: G-6, §5)

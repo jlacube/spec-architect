@@ -4,11 +4,11 @@ title: "0.1.1 interface follow-ups"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 20-plan
+phase: 00-ideation
 phases:
-  00-ideation: { status: approved, approved_hash: "sha256:22a1c4140315d00f54f4cbbe05cfe7260339f892f88726b25acab9e17f0c68ff", approved_at: 2026-11-22, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:1a930d8969d916cc2ba86edf5d57bdccb0deddd54e251a0a345ce222822f60e5", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:cbe0dd979b481196c29d39f949d7215130fcb589d88354c9ef912528a857a42e", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
+  00-ideation: { status: approved, approved_hash: "sha256:da348984aa25207593f2f61b20f3203f128ac24e564c10f93d776718698bda32", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
+  10-spec: { status: stale, approved_hash: "sha256:1a930d8969d916cc2ba86edf5d57bdccb0deddd54e251a0a345ce222822f60e5", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
+  20-plan: { status: stale, approved_hash: "sha256:cbe0dd979b481196c29d39f949d7215130fcb589d88354c9ef912528a857a42e", approved_at: 2026-11-23, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -29,3 +29,5 @@ waivers: []
 | 2026-11-22 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 | 2026-11-23 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-11-23 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-11-23 | G1 (ideation) | **Revise** | "P-01 chose on 2026-11-23 to fix D-001 in CHG-006: widen the scope of ideation §5 to allow the src/ change that makes sdd change profile <NNN> full honour .sdd/_templates/ overrides" | none | unavailable |
+| 2026-11-23 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |

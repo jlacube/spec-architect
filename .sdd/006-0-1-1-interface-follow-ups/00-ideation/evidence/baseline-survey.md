@@ -399,3 +399,388 @@ Every entry: ripwire failed: exit 127 (disclosed once here; entries repeat it in
   - layer: grep · confidence: medium
   - commit: 403a71e · pattern: none
   - disclosures: ripwire failed: exit 127
+
+## Revision D-001 (2026-11-23)
+
+Added when 00-ideation was reopened (gate log row of 2026-11-23, "Revise"): P-01 chose to fix defect `D-001`
+(`sdd change profile <NNN> full` ignores `.sdd/_templates/` overrides) inside CHG-006. The original entries and
+sections above are not rewritten; the dated notes under Answer 4 correct them. Entries continue at E-108 (the highest
+number used in this change is E-107, in `20-plan/evidence/impact.md`).
+
+**Method.** Commit surveyed `148613d` (HEAD). The files of this survey are unchanged in `src/` since `403a71e`
+except `src/model/archive-task.ts` (E-150), so the line numbers of E-28, E-29 and E-30 still hold, apart from the
+two Serena offsets corrected in the note on E-28. Layers: ripwire absent (`ripwire --version` exit 127, command not
+found), so every entry carries `ripwire failed: exit 127`; Serena `find_referencing_symbols` for `upgradeToFull`,
+`resolveTemplate`, `renderTemplate` and `createChange` (layer 2, lines converted from 0-based); grep and Read for the
+rest (layer 4, matches read to confirm). Nothing was run: no test, no build. The failure of `C006-TS-116` and the pass
+of `C006-TS-115` are taken from the text of `D-001` and the task notes, not re-run here. Every behaviour of an unusual
+override below comes from reading the code and is inference unless an entry says otherwise.
+
+### Answer 1 — code path of `change profile <NNN> full`, where the override folder is lost, and the blast radius
+
+**Path** (every step read; E-108 … E-114):
+
+| Step | Where | What happens |
+|---|---|---|
+| 1 | `src/cli/commands.ts:557` | the `change profile` row of `COMMANDS` (`workspace: true`, `run: changeProfile`) |
+| 2 | `src/cli/commands.ts:420` | `resolveChange` → `lookupChange` returns `.sdd/<NNN>-*` (an archived folder is refused for a writing command, rule L3, so the folder is always an active one); `ctx.root` is the workspace root |
+| 3 | `src/cli/commands.ts:423-427` | already `full` → message, exit 0; target `lite` → ERR-CLI-007; both before any upgrade |
+| 4 | `src/cli/commands.ts:428` | `upgradeToFull(dir)`: **one argument**; the `TemplateOptions` argument is left to its default |
+| 5 | `src/workspace/upgrade.ts:175` | `upgradeToFull(dir, tpl = {})` → `planUpgrade(dir, tpl)` (line 177) |
+| 6 | `src/workspace/upgrade.ts:120` | `resolveTemplate("full", TEMPLATE_OF(rel), tpl)` with `tpl = {}` |
+| 7 | `src/workspace/templates.ts:57-62` | `profileFolders` adds the override root `<sddDir>/_templates/full` only when `options.sddDir` is set (line 59); with `{}` the list holds the shipped folder alone, so the override is never looked at |
+
+**Where it is lost:** between steps 4 and 5. `TemplateOptions.sddDir` (`templates.ts:31`) exists and `upgradeToFull`
+already takes it, but its only caller supplies none. **How `change new` passes it:** `changeNew` calls
+`createChange(join(ctx.root, ".sdd"), title, { profile, kind })` (`commands.ts:413`); `createChange` takes the `.sdd`
+folder as its first parameter and builds `tpl = { pluginRoot?, sddDir }` from it (`change.ts:75`), which every `render`
+call uses (`change.ts:76`). Neither caller passes `pluginRoot`, so both use `defaultPluginRoot()` for the shipped
+templates (E-112, E-113). `sdd template show|list` is the third consumer; it finds the workspace from the working folder
+and passes `sddDir` (`template-cmd.ts:15-18`, E-114).
+
+**Callers (blast radius of the fix).**
+
+| Symbol | Callers found (Serena; grep of the repository outside `.sdd/`, `dist/` and the bundle) | Effect of a fix that makes `upgradeToFull` see `<root>/.sdd` |
+|---|---|---|
+| `upgradeToFull` | `src/cli/commands.ts:428` only; no test, script or other `src/` file calls it, no plugin command, skill or agent text names `change profile` (E-109, E-149) | one call site changes, or the default of `tpl` changes; no signature change is needed, `TemplateOptions` is accepted already |
+| `planUpgrade` | `upgradeToFull` (`upgrade.ts:177`) only; not exported | none beyond the above |
+| `resolveTemplate` | `change.ts:76`, `upgrade.ts:120`, `template-cmd.ts:27`, and `tests/unit/workspace/templates.test.ts` (lines 57, 90, 110-114) (E-115) | unchanged: the resolution and its confinement (C002-REQ-514) stay as they are; only the `options` that reach it change |
+| `renderTemplate` | `change.ts:76`, `upgrade.ts:114` (the target path, not a template), `upgrade.ts:120`, and the unit test (lines 58, 88, 90, 121) (E-116) | unchanged |
+| `createChange` | `commands.ts:413` only (E-113) | none: it already passes `sddDir` |
+
+If the fix puts the folder into the default of `tpl` instead (for example `dirname(dir)`), the effect is the same for
+the one caller, because `dirname(dir)` equals `join(ctx.root, ".sdd")` on every reachable branch (lookup returns
+`join(ctx.root, ".sdd", folder)` at `commands.ts:237`). Both ways change only `change profile`. Which way is a design
+choice for the spec; this survey records the facts, not a choice.
+
+**Bundle.** `plugins/architect/scripts/sdd.mjs` is tracked and holds `upgradeToFull` (line 11284) and the one-argument
+call (line 14193) (E-148). A change in `src/` is therefore **not seen by the tests that spawn the bundle until
+`npm run build` is run, and the rebuilt bundle must be committed**: `C006-TS-116` uses `runBundled`, and `npm run check`
+does not compare the bundle with `src/` (E-44; C005-RISK-002 of CHG-005). The sentence of the baseline that names the
+bundle change only for findings 1 and 2 (the paragraph after the impact table) is incomplete for this reason (Answer
+4). `dist/` and the earlier release builds are untracked or historical and are not touched.
+
+### Answer 2 — what the upgrade takes from a full template, and the unusual override
+
+**What is taken.** For each target file the upgrade renders the resolved full template with the `vars` of
+`upgrade.ts:111` and keeps two things only (E-119): the frontmatter lines, with every line that starts with `status:`
+replaced by the status of the lite file (default `draft`), and the first line after the frontmatter that starts with
+`# `. The body of the target file is the chunk moved verbatim from the lite file. The template body, its guidance
+comments and its other sections are dropped. Task files are written by `taskFile` from the lite task section with no
+template at all (E-120); `change.md` keeps its text and only its `profile` value is set; `20-plan/handoff.md` and
+`ids.json` are not touched.
+
+**Which templates are read** (the keys of `SPEC_MAP`, `PLAN_MAP` and the unmapped-section fallbacks; E-118): 14 paths
+under `templates/full/`, and so 14 possible override paths under `.sdd/_templates/full/`, each read only when the
+lite change has the matching section.
+
+| Lite source | Target file (template path, when it differs) |
+|---|---|
+| `spec.md` text before the first `##`, and any `##` section that is not in the map | `10-spec/00-index.md` |
+| `## Context` | `10-spec/10-context/problem-and-goals.md` |
+| `## Stories`, `## Requirements`, `## Acceptance` | `10-spec/20-capabilities/CAP-01-<slug>/{stories,requirements,acceptance}.md` (template `CAP-{{NN}}-{{SLUG}}/…`, the folder name with the keys unrendered) |
+| `## NFRs`, `## Domain notes`, `## Interfaces`, `## Architecture notes` | `10-spec/30-nfr/nfr.md`, `10-spec/40-domain/domain-model.md`, `10-spec/50-interfaces/README.md`, `10-spec/60-architecture/architecture.md` |
+| `dod.md` | `10-spec/70-dod.md` |
+| `plan.md` preamble, unmapped sections, text of `## Tasks` before the first task | `20-plan/00-index.md` |
+| `## Strategy`, `## Test mapping`, `## Risks` | `20-plan/10-strategy.md`, `20-plan/60-test-plan.md`, `20-plan/70-risks.md` |
+| `## Tasks`, one `###` block per task | `20-plan/50-tasks/T-<n>-<slug>.md`, no template read |
+
+The other 32 shipped full templates (ideation, options, critic reports, impact, work breakdown, rollout,
+observability, ADR, OA, interface and sequence files, `change.md`, `ids.json`, `handoff.md`, the other context and
+domain files) are never read by the upgrade, so an override of them changes nothing in its result.
+
+**So an override can change the result in four places only:** the frontmatter lines of the 14 files (any key, not only
+`id`, `artifact`, `status`), the one title line, the rendering of the keys in those lines, and which of the 14 files
+starts with which text. It cannot change any ID, requirement, scenario or task text of the change, because those come
+from the lite file. The two rows of `C006-TS-116` edit exactly those two places (the title line; a frontmatter line) of
+one of the 14 files (E-146).
+
+**The keys the upgrade renders differ from `change new`** (E-117, E-131): `upgrade.ts:111` passes `NAME` and `TITLE`
+as the folder slug, `DATE` and `KIND` as empty strings, `SEQ` `001`, `NN` `01`, `B` `1`, `PROFILE` `full`; `createChange`
+passes the real title, date and kind (`change.ts:69-74`). `{{VERSION}}` comes from the renderer in both. An override that
+holds `{{DATE}}`, `{{KIND}}` or `{{TITLE}}` in its frontmatter or title line therefore renders differently at
+`change profile` than at `change new`; the table of `plugins/architect/templates/README.md:13` promises the title,
+kind and date for those keys. This is existing behaviour and not part of `C006-REQ-106`; it is recorded because the fix
+makes it reachable by an override for the first time.
+
+**Unusual overrides.** The upgrade runs `planUpgrade` before its `try` block (`upgrade.ts:177` against 185), so a
+resolution error leaves nothing written; the `try` block then writes, removes, rebuilds the change graph and compares
+the ID set and the `Statement` and `Pattern` fields with the state before; any difference throws ERR-CLI-016 (exit 3,
+"Internal error") and the `catch` restores every original, deletes the new files and restores `change.md`
+(`upgrade.ts:185-207`; E-121, E-122, E-125). The comparison sees only IDs: a defined ID (graph definitions), a
+referenced ID in a text context, and the two requirement fields. It does not see frontmatter keys other than IDs,
+titles or the presence of frontmatter.
+
+| Override | Written file (by reading `frontmatterOf` and the write at `upgrade.ts:120-121`) | Caught by |
+|---|---|---|
+| no frontmatter | `fm` is empty: the file starts with an empty line, then the first `# ` line, then the chunk; no `id`, `artifact`, `status` | nothing in the upgrade. No lint rule found checks frontmatter presence of these files (grep of `src/lint`); the hash strips frontmatter only when a closing fence exists. Frontmatter with an opening `---` and no closing one is treated as none (`frontmatter.ts:22-26`) and gives the same result. |
+| frontmatter that is not valid YAML | the lines are copied unparsed; the graph records `frontmatterError` | nothing: no reader of that error found in the upgrade or the lint (E-119) |
+| no `# ` line | `title` is `""`: the file is the frontmatter, two empty lines, then the chunk | nothing; the text is intact |
+| a `# ` line that is not the title (a code-comment line in a fenced block, a line inside a paragraph) | the first such line wherever it is after the frontmatter: `frontmatterOf` has no fence awareness | nothing |
+| no `status:` line | the written file has no `status` key (the lite status is not carried) | nothing found: grep shows no reader of a file's `status` in `src/` beside `graph.ts:140` and the critic status in `gate.ts`; inference |
+| a different `status:` line (`status: approved`, `status: draft # x`) | every line that starts with `status:` is replaced by `status: <lite status>`; indented or nested `status:` lines are kept | nothing needed; the replacement is total, so a duplicate key is replaced twice |
+| an ID in the title, plain text, new to the change | written; the graph reads it as a referenced ID | **ERR-CLI-016 and rollback** (`gained <ID>`) (E-122) |
+| an ID in the title, already in the change, or inside backticks or double quotes | written | not caught and not wrong: an existing ID adds an edge only; backtick and quote contexts are not counted by the comparison |
+| an ID in a frontmatter key other than `id`, plain text, new | written | **ERR-CLI-016 and rollback** (`graph.ts:221-231` reads every key but `id`; E-124) |
+| `id:` that defines an ID: type `T`, `ADR`, `OA`, `DEC` or `R` in any file, or `CAP` in `stories.md` | written; the graph then defines that node | new ID: **ERR-CLI-016 and rollback**. An ID already defined (for example the task ID of a task file): the upgrade passes, because the comparison uses the set of IDs, not the count of definitions; the duplicate is then reported by TR-13 at the next lint (E-123, E-128) |
+| `id:` of `stories.md` changed to another value or dropped | the capability `C0nn-CAP-01` is no longer defined; it is still referenced by the lite stories text, so it is not "lost" | not by the upgrade; the next lint reports the dangling reference as TR-12 (E-127); inference |
+| an unknown `{{KEY}}` | stays in the text (`renderTemplate` replaces known keys only; `upgrade.ts` does not call `placeholders`) | nothing in the upgrade |
+| a symbolic link or junction as the override file, or an override folder, whose real path leaves `.sdd/_templates/full` | the override is skipped without a message and the shipped template is used (`templates.ts:146`, E-126) | by design: the confinement of C002-REQ-514 is shared; no ERR-CLI-019 is raised because the shipped file exists |
+| a Markdown link that leaves the folder, written in the title or in a frontmatter value | copied as text | nothing: no lint rule checks Markdown links (E-129); a link is not an ID, so the comparison ignores it |
+| a directory or a dangling link at the override path | `isFile` is false, so the shipped template is used | silent, as above |
+
+**The rollback restores files but not folders** (inference from `mkdirSync(..., { recursive: true })` at `upgrade.ts:188`
+and the `catch` at 202-207, which removes files only): directories created for new files, such as
+`10-spec/10-context/`, would stay empty after a rolled-back upgrade. No test exercises the rollback (E-145), so this is
+not shown; it exists today for a rollback of any cause and is not new with the fix.
+
+### Answer 3 — contracts and living requirements on overrides at `change profile`
+
+Read: C001 and C002 (the archived specs and the living files that carry them), C005 (living file and archived spec),
+`.sdd/_living/`, the constitution glossary and the templates README.
+
+| Source | Says | Relation to the fix |
+|---|---|---|
+| `.sdd/_archive/005-0-1-1-fixes/10-spec/spec.md:1560-1562` (C005-IF-003 §2) | `{{VERSION}}` is replaced "wherever the CLI renders a template into a change folder: `change new` for both profiles … and `change profile <NNN> full` … for shipped templates and `.sdd/_templates/` overrides alike" (E-133) | **the only text that states overrides apply to this command**; the code does not meet it today (`D-001`); the fix makes it true. It lives only in the archive; the living C005 file carries no interface text (E-39) |
+| `.sdd/_living/CAP-0-1-1-fixes.md:325-326` (C005-REQ-106) | the CLI "renders full-profile templates at `sdd change profile <NNN> full`"; says nothing about overrides (E-132) | consistent with the fix; neither supports nor blocks it |
+| `.sdd/_living/CAP-workspace.md:493` (C001-REQ-119; scenario C001-TS-125) | the upgrade splits the lite files into the full layout "such that every ID and every requirement, criterion, scenario and task text is preserved"; no word on templates (E-134) | not contradicted. The ID and statement check of `upgradeToFull` is what enforces it, and it also guards an override (Answer 2). A rolled-back upgrade is an exit 3 "Internal error", a message that does not name the override; the requirement says nothing on refusal |
+| `.sdd/_living/CAP-cli-distribution.md:79-80` (C002-REQ-513) | `template show` prints the override, else the shipped file; the rationale says "the repository override keeps its precedence, as for `sdd change new`" (E-135) | `change profile` is not named; no contradiction. C002-REQ-514 (confinement) is untouched because the shared `resolveTemplate` is not changed |
+| `.sdd/_archive/001-architect-agent-suite/10-spec/60-architecture/architecture.md:150` (C001-COMP-13) | templates are "consumed by `sdd change new` and by author agents; overridable per repo in `.sdd/_templates/`" (E-136) | `change profile` is not named; the fix extends the consumers, no contradiction |
+| `.sdd/_constitution/glossary.md:148` ("Template override") | a template under `.sdd/_templates/<profile>/<path>` "takes precedence over the template of the same path shipped" (E-137) | supports the fix; states no command list |
+| `plugins/architect/templates/README.md:18-19` | "A repository overrides any template by placing a file with the same relative path under `.sdd/_templates/<profile>/`" (E-130) | supports the fix: no command is excepted |
+
+**No existing contract or living requirement says that overrides do not apply to `change profile`, so none is
+contradicted by the fix.** Text of this change that the fix does contradict (listed by path, not rewritten here):
+`10-spec/spec.md:808` (the row "`{{VERSION}}` (G-3 gap c)": "code unchanged"), `20-plan/plan.md` notes and steps that
+say "no `src/` change" for the `C006-TS-115`/`C006-TS-116` task (lines 286 and 297), and the text of the risk that
+limits the scope to `liteMarked` (`trace.json:242`, generated); ideation §5 and §4.1 G-5 (bundle rebuilt "for the G-1
+change") are the text P-01 widens. The decision Q-version-01 ("Override test only; contract unchanged") stays valid:
+the contract is unchanged, and the code now has to meet it.
+
+### Answer 4 — existing tests and corrections to the survey
+
+**Tests that reach the upgrade or the template resolution, and whether a fix changes their result** (grep of `tests/`
+for `change profile`, `upgradeToFull`, `_templates`, `createChange`, `resolveTemplate`, `renderTemplate`; none of them
+was run here):
+
+| Test | Reaches | Changes with the fix? |
+|---|---|---|
+| `tests/integration/cap01/TS-125.test.ts:73` (C001-TS-125, spawns the bundle) | `change profile 007 full` on a lite change; asserts the files, the ID set, the capability definition and the statements; its workspace has an empty `.sdd/_templates/` (E-138) | no change of result with no override; it sees the fix only after `npm run build` |
+| `tests/integration/cap01/TS-126.test.ts:25-29` (C001-TS-126) | `lite` refused (ERR-CLI-007) and "already full"; both return before `upgradeToFull` (E-139) | no |
+| `tests/integration/chg005/C005-TS-149.test.ts:18` | `change profile 001 full` on an archived change: ERR-CLI-014 at lookup, before the command body (E-140) | no |
+| `tests/integration/cli/frontend.test.ts:157-165` | loops over `COMMANDS` with `sampleArgs`, so runs `change profile 004 full` in process (`src/` read directly, no build needed) on `minimalChange()`, whose `change.md` has no `profile` key (`tests/integration/cli/helpers.ts:79`); it asserts the trace lines only (E-141, E-142) | no: with no lite file there is nothing to render, and `setFrontmatterValue` throws, so the run ends in the rollback with ERR-CLI-016 before and after (inference, not run) |
+| `tests/unit/workspace/templates.test.ts:103-119` | `resolveTemplate` with an override, in isolation, with `pluginRoot` and `sddDir` given (E-143); lines 56-60 and 81-100 render every shipped full template | no, unless the fix changes `resolveTemplate`, which it need not |
+| `tests/integration/cli/template.test.ts:48-155` | `template show` and `template list` with overrides, symlinks and `lite` overrides (E-144) | no |
+| `tests/guards/bash-corpus.json:2595-2616` | the command line of `change profile` for the bash guard only | no |
+| `tests/integration/chg006/C006-TS-115.test.ts:23` | `change new` with overrides of `change.md`; passes 3/3 per `D-001` (E-147) | no |
+| `tests/integration/chg006/C006-TS-116.test.ts:36` (uncommitted) | `change profile 001 full` with an override of `problem-and-goals.md`: row 1 edits the title line, row 2 adds a frontmatter line, both inside what the upgrade takes; fails 2/2 per `D-001` (E-146) | **yes: it fails before and is meant to pass after the fix and `npm run build`**; by reading, a fixed `resolveTemplate` call renders the key in both rows (inference) |
+
+Not covered by any test: `change profile` with a non-empty `.sdd/_templates/` other than `C006-TS-116`; the ERR-CLI-016
+rollback of the upgrade (grep of `tests/` for the message text "would change the change" finds nothing, E-145); and
+every unusual override of Answer 2. No test changes its result with the fix except `C006-TS-116`; C001-TS-125 and
+the in-process loop are the two that would catch a broken fix for the no-override case.
+
+**Dated corrections (2026-11-23, in light of `D-001`; the original entries stay as written).**
+
+- **Note on E-28** (`renderTemplate()` and its references). Incomplete: it names the renderer, which supplies
+  `VERSION` to every caller, and says nothing about which *template text* a caller renders, which is decided by
+  `resolveTemplate` and its `sddDir`. `change profile` passes none (E-108, E-110). The two line numbers `change.ts:75` and
+  `upgrade.ts:113` are the raw 0-based Serena values; the 1-based lines are `change.ts:76` and `upgrade.ts:114` (the
+  other reference, `upgrade.ts:120`, is right). The references themselves are complete (E-116).
+- **Note on E-30** (`planUpgrade()` keeps only the frontmatter and the first `# ` line). True and incomplete: (1) it
+  does not say that the resolution is called with the empty options of `commands.ts:428`, which is the cause of
+  `D-001` (E-108, E-110); (2) the "title" is the first line that starts with `# ` anywhere after the frontmatter, and
+  the lines that start with `status:` are rewritten (E-119); (3) the keys are rendered with the `vars` of
+  `upgrade.ts:111`, which differ from `change new` (E-117); (4) 14 template paths are read, and task files read none
+  (E-118, E-120).
+- **Note on Finding 3, gap c, and its observability note.** Wrong in its last two sentences: "The contract is
+  satisfied; the test has to supply the override" holds for `change new` only. For `change profile full` the override is
+  never read, so C005-IF-003 §2 ("shipped templates and `.sdd/_templates/` overrides alike", E-133) is not met, and the
+  test `C006-TS-116` fails for that reason, not for a lack of fixture. The row's "Implementing code" cell is incomplete:
+  it omits the call site `src/cli/commands.ts:428`, where the override folder is lost. The listing of rendered
+  positions ("the frontmatter or the title line of a mapped template, such as `20-plan/10-strategy.md`") is right.
+- **Note on the impact table, row "Finding 3".** Wrong in three cells: "Files" says tests only, but gap c needs a `src/`
+  change (`src/cli/commands.ts:428`, or the default of `tpl` in `src/workspace/upgrade.ts:175`); "Reach" says none in
+  `src/`, but the reach is the one caller of `upgradeToFull` and the files written by `change profile` for a repository
+  with `.sdd/_templates/full/` overrides (Answer 1); "Rebuild and regenerate" says the bundle is unchanged, but the
+  tracked bundle changes and must be rebuilt and committed (E-148). The paragraph after the table ("If findings 1 and 2
+  stay on the code side, `plugins/architect/scripts/sdd.mjs` changes") is incomplete in the same way: with the fix of
+  `D-001` the bundle changes whatever the direction of findings 1 and 2.
+
+### Revision evidence entries
+
+Every entry: ripwire failed: exit 127 (disclosed once here; entries repeat it in their own line). Commit `148613d`.
+Serena lines are 0-based in the raw result and converted to 1-based here.
+
+- **E-108** `src/cli/commands.ts:428` › `changeProfile()` — calls `upgradeToFull(dir)` with one argument after the "already full" return (line 423) and the lite refusal (line 427); `ctx.root` and `.sdd` are in scope but not passed
+  - layer: serena · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena returned one referencing symbol, `changeProfile/written` (raw line 427)
+- **E-109** `src/workspace/upgrade.ts:175` › `upgradeToFull()` — second parameter `tpl: TemplateOptions = {}`; the only caller in the repository outside the bundle, `.sdd/` and `dist/` is `src/cli/commands.ts:428` (grep of `upgradeToFull` over the repository, `.sdd` files only name it)
+  - layer: serena · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena found the import at `commands.ts:13` and the call at line 428 only
+- **E-110** `src/workspace/upgrade.ts:120` › `planUpgrade()` — the one template read of the upgrade: `resolveTemplate("full", TEMPLATE_OF(rel), tpl)` where `tpl` is the argument of `upgradeToFull` passed at line 177; line 114 renders only the target path
+  - layer: serena · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-111** `src/workspace/templates.ts:59` › `profileFolders()` — the override root `<sddDir>/_templates/<profile>` is added only when `options.sddDir` is set; without it the list holds the shipped folder only
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-112** `src/workspace/change.ts:75` › `createChange()` — builds `tpl = { pluginRoot?, sddDir }` from its first parameter and renders every file through it (line 76)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-113** `src/cli/commands.ts:413` › `changeNew()` — the only caller of `createChange` (Serena); passes `join(ctx.root, ".sdd")` and `{ profile, kind }`, no `pluginRoot`
+  - layer: serena · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw line 412
+- **E-114** `src/cli/template-cmd.ts:15` › `options()` — finds the workspace from the working folder and passes `{ sddDir: join(root, ".sdd") }`; used by `templateShow` (line 27) and `templateList` (line 37)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-115** `src/workspace/templates.ts:142` › `resolveTemplate()` — referenced by `change.ts:76`, `upgrade.ts:120`, `template-cmd.ts:27` and `tests/unit/workspace/templates.test.ts` (lines 57, 90, 110, 112, 113, 114); a candidate that is not a file or not confined is skipped, ERR-CLI-019 only when none remains (line 149)
+  - layer: serena · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw lines converted
+- **E-116** `src/workspace/templates.ts:156` › `renderTemplate()` — referenced by `change.ts:76`, `upgrade.ts:114` and `upgrade.ts:120`, and by `tests/unit/workspace/templates.test.ts` (lines 58, 88, 90, 121); supplies `VERSION` beside the caller's keys, leaves unknown keys in place
+  - layer: serena · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; Serena raw lines converted
+- **E-117** `src/workspace/upgrade.ts:111` › `planUpgrade()` — `vars` holds `NAME` and `TITLE` as the folder slug, `DATE` and `KIND` as empty strings, `SEQ` `001`, `NN` `01`, `B` `1`, `PROFILE` `full`; `createChange` passes the title, the date and the kind (`src/workspace/change.ts:69-74`)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-118** `src/workspace/upgrade.ts:42` › `SPEC_MAP` — with `PLAN_MAP` (line 52), `TEMPLATE_OF` (line 58) and the fallbacks to `00-index.md` (lines 128, 132, 144, 160): 14 template paths are resolved (spec index, problem-and-goals, the three capability files, nfr, domain-model, interfaces README, architecture, `70-dod.md`, plan index, strategy, test-plan, risks); counted by reading
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-119** `src/workspace/upgrade.ts:65` › `frontmatterOf()` — keeps the frontmatter lines (lines that start with `status:` replaced, line 68) and the first line after the frontmatter that starts with `# `, with no fence awareness (line 69); with no closing fence the document counts as having no frontmatter (`src/model/frontmatter.ts:22-26`), so `fm` is empty
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; the written text of each unusual override is inference from reading, not run
+- **E-120** `src/workspace/upgrade.ts:75` › `taskFile()` — builds a task file from the lite task section and `JSON.stringify`ed fields; it calls neither `resolveTemplate` nor `renderTemplate`
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-121** `src/workspace/upgrade.ts:185` › `upgradeToFull()` — `try` writes the files, removes the lite files, sets the profile, rebuilds the graph and throws ERR-CLI-016 on any lost, gained or changed item; `catch` (lines 202-207) deletes new files, restores originals and `change.md`; `planUpgrade` runs before the `try` (line 177)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-122** `src/workspace/upgrade.ts:167` › `snapshot()` — the comparison holds the keys of `g.byId`, the targets of text-context edges, and the `Statement` and `Pattern` field values; no frontmatter key, title or file presence
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-123** `src/model/graph.ts:90` › `FRONTMATTER_DEFINED` — a frontmatter `id` of type T, ADR, OA, DEC, R or CAP defines a node (CAP only in a file ending `/stories.md`, line 93), whatever the folder of the file
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-124** `src/model/graph.ts:227` › `parseFile()` — the scan of frontmatter keys skips the `id` key and adds an edge for every ID found in any other key, with the context of its column (lines 221-231)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-125** `src/cli/errors.ts:31` › `-` — ERR-CLI-016 is "Internal error (exit 3)", message "Internal error: `<detail>`"; `src/cli/run.ts:101-110` maps a `CliError` to its own code and any other exception to ERR-CLI-016, exit 3 (`tests/integration/cli/frontend.test.ts:147` asserts exit 3)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-126** `src/workspace/templates.ts:146` › `resolveTemplate()` — a candidate that is not a file or whose normalised or real path leaves its profile folder is skipped by `continue`, with no message; the next folder, the shipped one, is tried
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-127** `src/lint/rules/tr-12.ts:1` › `-` — TR-12 (error): a reference to an ID that is neither defined in the workspace nor tombstoned
+  - layer: grep · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; whether it fires after a given override was not run
+- **E-128** `src/lint/rules/tr-13.ts:1` › `-` — TR-13 (error): an ID defined more than once among active changes and `_living/`, or a tombstoned ID that is defined
+  - layer: grep · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-129** `src/lint/rules/arch-001.ts:11` › `-` — the only match of the Markdown-link syntax `](` under `src/lint` is the diagram-ID regular expression of this rule, which is not a link check; no lint rule checks Markdown links
+  - layer: grep · confidence: medium
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-130** `plugins/architect/templates/README.md:18` › `-` — "A repository overrides any template by placing a file with the same relative path under `.sdd/_templates/<profile>/`"; no command is excepted
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-131** `plugins/architect/templates/README.md:13` › `-` — the placeholder table gives `{{TITLE}}`, `{{KIND}}`, `{{PROFILE}}` and `{{DATE}}` as the change title, kind, profile and ISO date; the upgrade passes the slug and empty strings for three of them (E-117)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-132** `.sdd/_living/CAP-0-1-1-fixes.md:326` › `-` — rationale of C005-REQ-106: "renders full-profile templates at `sdd change profile <NNN> full`"; no word on overrides (grep of `_living/` for `_templates` and `overrid` finds C002-REQ-513 and the init folder list only)
+  - layer: grep · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-133** `.sdd/_archive/005-0-1-1-fixes/10-spec/spec.md:1560` › `-` — C005-IF-003 §2: `{{VERSION}}` is replaced for `change new` and `change profile <NNN> full`, "for shipped templates and `.sdd/_templates/` overrides alike"
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-134** `.sdd/_living/CAP-workspace.md:493` › `-` — C001-REQ-119 statement: the upgrade splits the lite files into the full layout of C001-IF-06 §2 such that every ID and every requirement, criterion, scenario and task text is preserved; no word on templates
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-135** `.sdd/_living/CAP-cli-distribution.md:79` › `-` — C002-REQ-513: `template show` prints the repository override, else the shipped template; line 80 says the override "keeps its precedence, as for `sdd change new`"
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-136** `.sdd/_archive/001-architect-agent-suite/10-spec/60-architecture/architecture.md:150` › `-` — C001-COMP-13: templates are "consumed by `sdd change new` and by author agents; overridable per repo in `.sdd/_templates/`"
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-137** `.sdd/_constitution/glossary.md:148` › `-` — glossary term "Template override": a template under `.sdd/_templates/<profile>/<path>` that takes precedence over the template of the same path shipped with the plugin or with `architect-sdd`
+  - layer: grep · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-138** `tests/integration/cap01/TS-125.test.ts:73` › `-` — spawns the bundle for `change profile 007 full`; its assertions cover the files, the ID set (line 95), the capability definition (line 96) and the statements (line 98); no `_templates` content (grep of `tests/integration/cap01/` for `_templates` finds only folder-list tests)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-139** `tests/integration/cap01/TS-126.test.ts:25` › `-` — `change profile 003 lite` refused with ERR-CLI-007 (line 25) and `change profile 003 full` printing "already full" (line 29); both return before `upgradeToFull`
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-140** `tests/integration/chg005/C005-TS-149.test.ts:18` › `-` — the row `change profile 001 full` on an archived change: exit 2, ERR-CLI-014, nothing written; refused at lookup
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-141** `tests/integration/cli/frontend.test.ts:157` › `-` — loops over `COMMANDS` and runs each with its `sampleArgs` in process, so `change profile 004 full` runs on `minimalChange()`; asserts trace lines only (lines 160-164)
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; the exit code of that row (3, from the missing `profile` key) is inference, not run
+- **E-142** `tests/integration/cli/helpers.ts:79` › `minimalChange()` — `change.md` is `id`, `title` only, with no `profile` key, so `current === target` is false and `upgradeToFull` is reached; `setFrontmatterValue` then throws `frontmatter has no profile` (`src/workspace/change.ts:48`)
+  - layer: grep (Read) · confidence: medium
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-143** `tests/unit/workspace/templates.test.ts:103` › `-` — `resolveTemplate` with an override under `<sddDir>/_templates/full/` returns `source: override` (lines 109-112); a unit test of the resolution, not of the upgrade
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-144** `tests/integration/cli/template.test.ts:48` › `-` — `template show` and `template list` with overrides (lines 48-155), including the symlink case at line 92; covers C002-REQ-513 and C002-REQ-514, not the upgrade
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-145** `src/workspace/upgrade.ts:199` › `upgradeToFull()` — the message "upgrade would change the change's content; nothing was changed" appears in no file under `tests/` (grep of `would change the change` and `nothing was changed` over the repository finds this line and an unrelated archived spec table), so no test exercises the rollback
+  - layer: grep · confidence: medium
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-146** `tests/integration/chg006/C006-TS-116.test.ts:36` › `-` — two rows on `10-spec/10-context/problem-and-goals.md`: the title line replaced (line 25) and a `generator:` line added before the closing fence (line 30); both positions are inside what `frontmatterOf` keeps; the file is uncommitted (`git status`); fails 2/2 per `D-001`, not re-run
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; the failure is the text of `D-001`
+- **E-147** `tests/integration/chg006/C006-TS-115.test.ts:23` › `-` — `change new` for `full` and `lite` with an override of `change.md` and a line holding the key; passes 3/3 per `D-001`, not re-run; uncommitted
+  - layer: grep (Read) · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; the pass is the text of `D-001`
+- **E-148** `plugins/architect/scripts/sdd.mjs:14193` › `-` — the bundled `changeProfile` calls `upgradeToFull(dir2)` with one argument; the function is defined at line 11284 with `tpl = {}`; the bundle is tracked, so it must be rebuilt after a `src/` fix
+  - layer: grep · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-149** `plugins/architect/scripts/sdd.mjs:14290` › `-` — the `change profile` row; a grep of `plugins/architect/` for `change profile` finds the bundle (lines 11176, 11870, 14290) and no command, skill, agent or template text
+  - layer: grep · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-150** `src/model/archive-task.ts:18` › `-` — `git diff --stat 403a71e HEAD -- src plugins/architect/templates` lists this file only (13 insertions, 5 deletions), so `upgrade.ts`, `templates.ts`, `change.ts`, `commands.ts` and the shipped templates are unchanged since the first survey
+  - layer: grep · confidence: high
+  - commit: 148613d · pattern: none
+  - disclosures: ripwire failed: exit 127; the value came from the read-only `git diff --stat`, not from a search layer
