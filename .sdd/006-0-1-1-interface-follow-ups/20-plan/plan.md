@@ -232,7 +232,7 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
 - **Notes:** C006-TS-108 to 111 (20 cases) and R3 pass; Q-hashlf-01 confirmed by execution; src/gate/hash.ts unchanged
 
 ### C006-T-004 — Lookup rule L4 tests: one number carried by more than one folder
-- **Status:** todo
+- **Status:** done
 - **Milestone:** 2 — Contract tests and skill text
 - **Depends on:** C006-T-001
 - **Implements:** C006-REQ-105
@@ -261,6 +261,9 @@ The sdd CLI gets no new log, trace event or metric (spec, Cross-cutting concerns
   - [ ] No builder calls `sdd status --write` after the second folder exists
   - [ ] R4 passes unchanged
   - [ ] `npm run typecheck` exits 0 on the committed tree
+- **Completed at:** 2026-11-23
+- **Commit:** 6826bfc
+- **Notes:** C006-TS-112 to 114 (17 cases), R4 and typecheck pass; no src change, no registry rebuild after the second folder
 
 ### C006-T-005 — Version key tests through a template override
 - **Status:** todo
