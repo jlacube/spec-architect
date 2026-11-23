@@ -12,6 +12,7 @@ const ROWS: ["lite" | "full", "G1" | "G2", "10-spec" | "20-plan"][] = [
   ["lite", "G1", "10-spec"],
   ["lite", "G2", "20-plan"],
   ["full", "G1", "10-spec"],
+  ["full", "G2", "20-plan"],
 ];
 
 for (const [profile, gate, phase] of ROWS) {

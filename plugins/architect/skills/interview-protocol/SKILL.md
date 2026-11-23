@@ -86,7 +86,7 @@ create it on first use) immediately after P-01 answers:
 - **Extracted instructions:** <one bullet per instruction, or "none">
 ```
 
-- Rounds are numbered from 1 per phase; the date is today's date.
+- Rounds are numbered from 1 per log file; the date is today's date.
 - **Pre-phase round.** After the approval of G1 or G2 and before the next phase starts (`10-spec` or
   `20-plan` still `not-started`), no phase is open: append the round to `questions-log.md` in the next
   phase's folder, never to the approved phase's log (its approval hash covers it). Create the file on
