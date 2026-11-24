@@ -11,7 +11,7 @@
 import { build } from "esbuild";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
+import { dirname, isAbsolute, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -215,6 +215,13 @@ const TIMING = ["integration/cap07/TS-705.test"];
 const isTiming = (f) => TIMING.some((t) => relative(outdir, f).split(sep).join("/").includes(t));
 const parallel = files.filter((f) => !isTiming(f));
 const serial = files.filter(isTiming);
+// The test files on the command line of `node --test`, relative to the root (its working folder): with absolute
+// paths the list grows past the 32,767 characters that Windows allows (C007-T-021). A file outside the root keeps
+// its absolute path, and so do the files of scripts/check/coverage-raw.mjs, which compares them with absolute ones.
+const commandPath = (f) => {
+  const p = relative(root, f);
+  return isAbsolute(p) || p === ".." || p.startsWith(`..${sep}`) ? f : p;
+};
 /**
  * Coverage mode: the parallel files run in batches of SDD_TEST_COVERAGE_BATCH files (default 16), each a
  * `node --test` run whose processes (the runner, the test files and every process they spawn) write their raw
@@ -245,7 +252,7 @@ function coverageRun(list) {
     const batch = list.slice(i, i + size);
     console.log(`coverage mode: batch ${parts.length + 1} of ${count} (${batch.length} file(s))`);
     const covEnv = { ...env, NODE_V8_COVERAGE: raw, NODE_OPTIONS: [env.NODE_OPTIONS, "--enable-source-maps"].join(" ") };
-    const r = spawnSync(process.execPath, ["--enable-source-maps", "--test", "--test-reporter=tap", "--test-reporter-destination=stdout", ...flags, ...batch], { stdio: "inherit", cwd: root, env: covEnv });
+    const r = spawnSync(process.execPath, ["--enable-source-maps", "--test", "--test-reporter=tap", "--test-reporter-destination=stdout", ...flags, ...batch.map(commandPath)], { stdio: "inherit", cwd: root, env: covEnv });
     if ((r.status ?? 1) !== 0) status = r.status ?? 1;
     // The summariser runs without NODE_V8_COVERAGE, so it writes nothing into the folder it reads.
     const sumEnv = { ...process.env };
@@ -263,8 +270,8 @@ function coverageRun(list) {
   console.log(`coverage mode: lcov of ${count} batch(es) written to coverage/lcov.info`);
   return { status };
 }
-const res = parallel.length === 0 ? { status: 0 } : coverage ? coverageRun(parallel) : spawnSync(process.execPath, ["--test", ...flags, ...parallel], { stdio: "inherit", cwd: root, env });
-const timed = serial.length > 0 ? spawnSync(process.execPath, ["--test", "--test-concurrency=1", ...flags, ...serial], { stdio: "inherit", cwd: root, env }) : { status: 0 };
+const res = parallel.length === 0 ? { status: 0 } : coverage ? coverageRun(parallel) : spawnSync(process.execPath, ["--test", ...flags, ...parallel.map(commandPath)], { stdio: "inherit", cwd: root, env });
+const timed = serial.length > 0 ? spawnSync(process.execPath, ["--test", "--test-concurrency=1", ...flags, ...serial.map(commandPath)], { stdio: "inherit", cwd: root, env }) : { status: 0 };
 const attempts = existsSync(netLog) ? readFileSync(netLog, "utf8").trim() : "";
 if (attempts) {
   console.error(`network access attempted during the tests (C001-NFR-202):\n${attempts}`);
