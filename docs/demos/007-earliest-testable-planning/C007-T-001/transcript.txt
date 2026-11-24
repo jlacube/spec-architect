@@ -1,0 +1,11 @@
+# Demo run of C007-T-001 (C007-M-01), 2026-11-24, REF-WIN, Node v22.22.3, run before the task commit
+
+$ node plugins/architect/scripts/sdd.mjs lint 004 --cwd tests/lint-fixtures/LINT-DEMO-001/bad
+error LINT-DEMO-001 .sdd/004-x/20-plan/10-strategy.md:15 [C004-M-02] — C004-M-02 has no complete demo block and no complete demo exception: no row of the demo table names it. Fix: Give the milestone, or one row of the checkpoint table, a demo (After, Steps, Expected result, and Scenarios with a TS ID or a DoD ID, DOD-nnn or DOD-G-nn) or a demo exception (Reason foundation, no-visible-effect or external-dependency, and Why)
+error LINT-DEMO-001 .sdd/004-x/20-plan/10-strategy.md:17 [C004-M-04] — C004-M-04 has no complete demo block and no complete demo exception: no row of the demo table names it. Fix: Give the milestone, or one row of the checkpoint table, a demo (After, Steps, Expected result, and Scenarios with a TS ID or a DoD ID, DOD-nnn or DOD-G-nn) or a demo exception (Reason foundation, no-visible-effect or external-dependency, and Why)
+lint: 2 errors, 0 warnings, 0 info
+[exit 1]
+
+$ node plugins/architect/scripts/sdd.mjs lint 004 --cwd tests/lint-fixtures/LINT-DEMO-001/good
+lint: 0 errors, 0 warnings, 0 info
+[exit 0]

@@ -40,7 +40,7 @@ ${title}.
 
 function given(root) {
   fullAtPlan()(root);
-  write(root, `${FULL}/20-plan/10-strategy.md`, "---\nid: C002-PLAN-STRATEGY\nartifact: plan/strategy\n---\n# Strategy\n\n| Milestone | Goal | Exit criterion | Tasks |\n|---|---|---|---|\n| C002-M-1 | export | tests pass | C002-T-001, C002-T-002 |\n");
+  write(root, `${FULL}/20-plan/10-strategy.md`, "---\nid: C002-PLAN-STRATEGY\nartifact: plan/strategy\n---\n# Strategy\n\n| Milestone | Goal | Exit criterion | Tasks |\n|---|---|---|---|\n| C002-M-1 | export | tests pass | C002-T-001, C002-T-002 |\n\n## 4. Demos\n\n| After | Milestone | Steps | Expected result | Scenarios | Reason | Why |\n|---|---|---|---|---|---|---|\n| C002-T-001 | C002-M-1 | `npm run export` | the exported file opens | C002-TS-101 | — | — |\n");
   write(root, `${FULL}/20-plan/50-tasks/T-001-export.md`, TASK(1, "Export endpoint"));
   write(root, `${FULL}/20-plan/50-tasks/T-002-archive.md`, TASK(2, "Archive CHG-002 into living specs", "archive_task: true\n"));
   sdd(root, "status", "--write");

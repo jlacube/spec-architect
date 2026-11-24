@@ -8244,6 +8244,92 @@ var delta001 = {
   }
 };
 
+// src/lint/demo-table.ts
+var DEMO_PARTS = ["After", "Steps", "Expected result", "Scenarios"];
+var EXCEPTION_PARTS = ["Reason", "Why"];
+var LISTED_REASONS = ["foundation", "no-visible-effect", "external-dependency"];
+var DASH = /^[-–—]$/;
+var cellText = (raw) => {
+  const t = (raw ?? "").trim();
+  return DASH.test(t) ? "" : t;
+};
+var idsOf = (text, change, types) => findIds(text, change).map((h) => h.id).filter((id) => types.includes(parseId(id)?.type));
+function isDemoTable(t) {
+  const has2 = (names) => names.every((n) => t.header.includes(n.toLowerCase()));
+  return has2(DEMO_PARTS) || has2(EXCEPTION_PARTS);
+}
+function listedReason(cell) {
+  return LISTED_REASONS.find((r) => r === cell) ?? null;
+}
+function row(line, cells, change) {
+  const parts = Object.fromEntries([...DEMO_PARTS, ...EXCEPTION_PARTS].map((p) => [p, cellText(cells.get(p.toLowerCase()))]));
+  const reason = listedReason(parts.Reason);
+  const present = {
+    After: idsOf(parts.After, change, ["T"]).length > 0,
+    Steps: parts.Steps !== "",
+    "Expected result": parts["Expected result"] !== "",
+    Scenarios: idsOf(parts.Scenarios, change, ["TS", "DOD"]).length > 0,
+    Reason: reason !== null,
+    Why: parts.Why !== ""
+  };
+  return {
+    line,
+    parts,
+    milestone: idsOf(cellText(cells.get("milestone")), change, ["M"])[0] ?? null,
+    kind: parts.Reason === "" ? "demo" : "exception",
+    reason,
+    absent: new Set([...DEMO_PARTS, ...EXCEPTION_PARTS].filter((p) => !present[p])),
+    complete: DEMO_PARTS.every((p) => present[p]) || EXCEPTION_PARTS.every((p) => present[p])
+  };
+}
+function demoTables(doc, profile, change) {
+  if (profile === "lite") return [];
+  return tables(doc, "").filter(isDemoTable).map((t) => ({ headerLine: t.headerLine, rows: t.rows.map((r) => row(r.line, r.cells, change)) }));
+}
+var demoRows = (tables2) => tables2.flatMap((t) => t.rows);
+
+// src/lint/rules/demo-001.ts
+var STRATEGY = "20-plan/10-strategy.md";
+var OPEN = ["draft", "in-review", "in-revision", "stale"];
+var STOPPED = ["stopped", "archived"];
+function open(c) {
+  const status2 = c.graph.files.find((f) => f.path === "change.md")?.frontmatter?.["status"];
+  return !c.folder.startsWith(".sdd/_archive/") && !STOPPED.includes(String(status2 ?? "")) && OPEN.includes(c.spec.planStatus ?? "");
+}
+function milestones(doc, change) {
+  const out = /* @__PURE__ */ new Map();
+  for (const t of tables(doc, STRATEGY))
+    for (const r of t.rows) {
+      const id = findIds(r.raw[0] ?? "", change).find((h) => h.id.includes("-M-"))?.id;
+      if (id !== void 0 && !out.has(id)) out.set(id, r.line);
+    }
+  return out;
+}
+function lacks(r) {
+  return `the row on line ${r.line} lacks ${[...r.absent].join(", ")}`;
+}
+function full(c) {
+  const doc = c.spec.docs.get(STRATEGY);
+  if (!doc) return [];
+  const rows = demoRows(demoTables(doc, "full", c.change));
+  return [...milestones(doc, c.change)].flatMap(([id, line]) => {
+    const mine = rows.filter((r) => r.milestone === id);
+    if (mine.some((r) => r.complete)) return [];
+    const detail = mine[0] ? lacks(mine[0]) : "no row of the demo table names it";
+    return [{ path: `${c.folder}/${STRATEGY}`, line, ids: [id], message: `${id} has no complete demo block and no complete demo exception: ${detail}` }];
+  });
+}
+var demo001 = {
+  code: "LINT-DEMO-001",
+  severity: "error",
+  fix: "Give the milestone, or one row of the checkpoint table, a demo (After, Steps, Expected result, and Scenarios with a TS ID or a DoD ID, DOD-nnn or DOD-G-nn) or a demo exception (Reason foundation, no-visible-effect or external-dependency, and Why)",
+  scope: "file",
+  phase: "20-plan",
+  check(ctx) {
+    return ctx.changes.filter(open).flatMap((c) => c.profile === "full" ? full(c) : []);
+  }
+};
+
 // src/lint/rules/dod-001.ts
 var EVIDENCE_TYPES = ["test-report", "coverage-report", "benchmark-report", "command-output", "screenshot", "link", "review-record", "metric-snapshot"];
 var dod001 = {
@@ -8564,7 +8650,7 @@ var hand002 = {
 
 // src/lint/rules/hand-003.ts
 var HANDOFF3 = "20-plan/handoff.md";
-var OPEN = ["draft", "in-review", "in-revision"];
+var OPEN2 = ["draft", "in-review", "in-revision"];
 var INSTALL_LINE = /^npm install -g architect-sdd@\d+\.\d+\.\d+$/;
 var hand003 = {
   code: "LINT-HAND-003",
@@ -8576,7 +8662,7 @@ var hand003 = {
     const out = [];
     for (const c of ctx.changes) {
       const doc = c.spec.docs.get(HANDOFF3);
-      if (!doc || !OPEN.includes(c.spec.planStatus ?? "")) continue;
+      if (!doc || !OPEN2.includes(c.spec.planStatus ?? "")) continue;
       const rp = sectionByName(doc, "Reporting protocol", 2);
       if (!rp) continue;
       const lines2 = textWithoutComments(doc, rp.line + 1, rp.end).split("\n");
@@ -8808,9 +8894,9 @@ var num = (cell) => {
 };
 function weights(t, all) {
   const criteria = t.header.slice(1, -1);
-  const row2 = t.rows.find((r) => /^weights?$/i.test((r.raw[0] ?? "").replace(/\*/g, "").trim()));
-  if (row2) {
-    const w = row2.raw.slice(1, 1 + criteria.length).map(num);
+  const row3 = t.rows.find((r) => /^weights?$/i.test((r.raw[0] ?? "").replace(/\*/g, "").trim()));
+  if (row3) {
+    const w = row3.raw.slice(1, 1 + criteria.length).map(num);
     return w.every((x) => !Number.isNaN(x)) ? w : null;
   }
   const byName = /* @__PURE__ */ new Map();
@@ -8896,7 +8982,7 @@ var obs001 = {
 };
 
 // src/lint/rules/plan-001.ts
-var STRATEGY = "20-plan/10-strategy.md";
+var STRATEGY2 = "20-plan/10-strategy.md";
 var plan001 = {
   code: "LINT-PLAN-001",
   severity: "error",
@@ -8906,9 +8992,9 @@ var plan001 = {
   check(ctx) {
     const out = [];
     for (const c of ctx.changes) {
-      const doc = c.spec.docs.get(STRATEGY);
+      const doc = c.spec.docs.get(STRATEGY2);
       if (!c.spec.planStarted || !doc) continue;
-      for (const t of tables(doc, STRATEGY))
+      for (const t of tables(doc, STRATEGY2))
         for (const r of t.rows) {
           const id = findIds(r.raw[0] ?? "", c.change).find((h) => h.id.includes("-M-"))?.id;
           if (!id) continue;
@@ -8918,7 +9004,7 @@ var plan001 = {
             ...cell("exit criterion") === "" ? ["exit criterion"] : [],
             ...findIds(cell("tasks"), c.change).some((h) => h.id.includes("-T-")) ? [] : ["task IDs"]
           ];
-          if (missing.length > 0) out.push({ path: `${c.folder}/${STRATEGY}`, line: r.line, ids: [id], message: `${id} lacks ${missing.join(", ")}` });
+          if (missing.length > 0) out.push({ path: `${c.folder}/${STRATEGY2}`, line: r.line, ids: [id], message: `${id} lacks ${missing.join(", ")}` });
         }
     }
     return out;
@@ -9471,7 +9557,7 @@ var tr05 = {
     const out = [];
     for (const c of ctx.changes) {
       const covered = /* @__PURE__ */ new Set();
-      for (const row2 of dodRows(c)) for (const id of expandIds(row2.covers, c.change)) covered.add(id);
+      for (const row3 of dodRows(c)) for (const id of expandIds(row3.covers, c.change)) covered.add(id);
       for (const n of c.graph.nodes) {
         if (n.form !== "heading" || n.type !== "REQ" && n.type !== "NFR") continue;
         if (covered.has(n.id)) continue;
@@ -9972,7 +10058,8 @@ var RULES = [
   hand002,
   hand003,
   obs001,
-  gate001
+  gate001,
+  demo001
 ];
 
 // src/lint/engine.ts
@@ -10049,8 +10136,8 @@ var FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 var HEADING = /^(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$/;
 var FIELD = /^\s*[-*] \*\*([^*]+?):\*\*\s?(.*)$/;
 var SEPARATOR = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
-function splitCells(row2) {
-  let s = row2.trim();
+function splitCells(row3) {
+  let s = row3.trim();
   if (s.startsWith("|")) s = s.slice(1);
   if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
   const cells = [];
@@ -10076,20 +10163,20 @@ function parseBlocks(lines2, firstLine) {
   const tableRows2 = [];
   const fields = [];
   const lastLine = firstLine + lines2.length - 1;
-  let open = null;
+  let open2 = null;
   lines2.forEach((text, i) => {
     const line = firstLine + i;
     const fm = FENCE.exec(text);
-    if (open) {
+    if (open2) {
       const marker = fm?.[1];
-      if (marker && marker[0] === open.marker[0] && marker.length >= open.marker.length && (fm?.[2] ?? "").trim() === "") {
-        fences.push({ start: open.start, end: line, info: open.info });
-        open = null;
+      if (marker && marker[0] === open2.marker[0] && marker.length >= open2.marker.length && (fm?.[2] ?? "").trim() === "") {
+        fences.push({ start: open2.start, end: line, info: open2.info });
+        open2 = null;
       }
       return;
     }
     if (fm?.[1]) {
-      open = { start: line, marker: fm[1], info: (fm[2] ?? "").trim() };
+      open2 = { start: line, marker: fm[1], info: (fm[2] ?? "").trim() };
       return;
     }
     const hm = HEADING.exec(text);
@@ -10104,7 +10191,7 @@ function parseBlocks(lines2, firstLine) {
     const fd = FIELD.exec(text);
     if (fd?.[1] !== void 0) fields.push({ line, name: fd[1].trim(), value: (fd[2] ?? "").trim() });
   });
-  if (open) fences.push({ start: open.start, end: lastLine, info: open.info });
+  if (open2) fences.push({ start: open2.start, end: lastLine, info: open2.info });
   const fenceAt = (line) => fences.some((f) => line >= f.start && line <= f.end);
   return {
     headings,
@@ -10625,9 +10712,9 @@ function updated(c) {
 function renderStatusBlock(reg) {
   const rows = reg.changes.filter((c) => c.status !== "archived").map((c) => {
     const t = c.implementation.tasks;
-    const open = c.defects.filter((d) => d["status"] === "open").length;
+    const open2 = c.defects.filter((d) => d["status"] === "open").length;
     const status2 = c.status === "stopped" ? "stopped" : c.phases[c.phase]?.status ?? "not-started";
-    return `| ${c.id.replace(/^CHG-/, "")} | ${c.title.replace(/\|/g, "\\|")} | ${c.phase} | ${status2} | ${t.done}/${t.total} | ${open} | ${updated(c)} |`;
+    return `| ${c.id.replace(/^CHG-/, "")} | ${c.title.replace(/\|/g, "\\|")} | ${c.phase} | ${status2} | ${t.done}/${t.total} | ${open2} | ${updated(c)} |`;
   });
   return ["| Change | Title | Phase | Status | Tasks done | Open defects | Updated |", "|---|---|---|---|---|---|---|", ...rows].join("\n");
 }
@@ -10689,10 +10776,10 @@ function systemNames(lines2, first) {
   for (const h of b.headings) {
     if (!/system names/i.test(h.text)) continue;
     const end = b.sectionEnd(h.line);
-    for (const row2 of b.tableRows) {
-      if (row2.line <= h.line || row2.line > end) continue;
-      if (SEPARATOR2.test((lines2[row2.line - first + 1] ?? "").trim())) continue;
-      const name = (row2.cells[0] ?? "").replace(/`/g, "").trim();
+    for (const row3 of b.tableRows) {
+      if (row3.line <= h.line || row3.line > end) continue;
+      if (SEPARATOR2.test((lines2[row3.line - first + 1] ?? "").trim())) continue;
+      const name = (row3.cells[0] ?? "").replace(/`/g, "").trim();
       if (name !== "" && name !== "—") out.push(name);
     }
   }
@@ -11414,23 +11501,23 @@ function waiversYaml(waivers) {
   return "\n" + waivers.map((w) => `  - { item: ${scalar(w.item)}, gate: ${w.gate}, date: ${w.date}, note: ${JSON.stringify(w.note)} }`).join("\n");
 }
 function appendGateLog(text, cells) {
-  const row2 = `| ${cells.map((c) => c.replace(/\|/g, "\\|").replace(/\n/g, " ")).join(" | ")} |`;
+  const row3 = `| ${cells.map((c) => c.replace(/\|/g, "\\|").replace(/\n/g, " ")).join(" | ")} |`;
   const header2 = "| Date | Gate | Decision | Words of approver | Waivers | Usage |\n|---|---|---|---|---|---|";
   const lines2 = text.split("\n");
   const at = lines2.findIndex((l) => /^##\s+Gate log\s*$/.test(l));
   if (at < 0) return text.replace(/\n*$/, "\n") + `
 ## Gate log
 ${header2}
-${row2}
+${row3}
 `;
   let i = at + 1;
   while (i < lines2.length && !lines2[i].trimStart().startsWith("|") && !/^#{1,2}\s/.test(lines2[i])) i++;
   if (i >= lines2.length || !lines2[i].trimStart().startsWith("|")) {
-    lines2.splice(at + 1, 0, ...header2.split("\n"), row2);
+    lines2.splice(at + 1, 0, ...header2.split("\n"), row3);
     return lines2.join("\n");
   }
   while (i < lines2.length && lines2[i].trimStart().startsWith("|")) i++;
-  lines2.splice(i, 0, row2);
+  lines2.splice(i, 0, row3);
   return lines2.join("\n");
 }
 function flow(value2) {
@@ -11657,7 +11744,7 @@ var GLOSSARY_SECTIONS = [
   [/domain terms/i, "## Domain terms", "| Term | Definition |"],
   [/system names/i, "## System names (allowed after `THE` in EARS statements)", "| Name | Component |"]
 ];
-function upsertRow(text, section3, row2) {
+function upsertRow(text, section3, row3) {
   const ls = text.split("\n");
   let b = parseBlocks(ls, 1);
   let h = b.headings.find((x) => x.level === 2 && section3[0].test(x.text));
@@ -11668,11 +11755,11 @@ function upsertRow(text, section3, row2) {
     h = b.headings.find((x) => x.level === 2 && section3[0].test(x.text));
   }
   const end = b.sectionEnd(h.line);
-  const line = `| ${row2.map((c) => c.replace(/\|/g, "\\|")).join(" | ")} |`;
+  const line = `| ${row3.map((c) => c.replace(/\|/g, "\\|")).join(" | ")} |`;
   const rows = b.tableRows.filter((r) => r.line > h.line && r.line <= end);
-  const hit = rows.find((r) => !SEPARATOR3.test(ls[r.line - 1].trim()) && !SEPARATOR3.test((ls[r.line] ?? "").trim()) && r.cells[0]?.trim().toLowerCase() === row2[0].toLowerCase());
+  const hit = rows.find((r) => !SEPARATOR3.test(ls[r.line - 1].trim()) && !SEPARATOR3.test((ls[r.line] ?? "").trim()) && r.cells[0]?.trim().toLowerCase() === row3[0].toLowerCase());
   if (hit) {
-    if (ls[hit.line - 1] === line || hit.cells.length === row2.length && hit.cells.every((c, i) => c.trim() === row2[i])) return { text, replaced: false, unchanged: true };
+    if (ls[hit.line - 1] === line || hit.cells.length === row3.length && hit.cells.every((c, i) => c.trim() === row3[i])) return { text, replaced: false, unchanged: true };
     ls[hit.line - 1] = line;
     return { text: ls.join("\n"), replaced: true };
   }
@@ -11689,8 +11776,8 @@ function earlierRunDate(living, ids2, change) {
       const s = entrySource(text, id);
       if (s?.change === change) return s.date;
     }
-    const row2 = historyCells(text).find((c) => c[2] === change && /^\d{4}-\d{2}-\d{2}$/.test(c[3] ?? ""));
-    if (row2) return row2[3];
+    const row3 = historyCells(text).find((c) => c[2] === change && /^\d{4}-\d{2}-\d{2}$/.test(c[3] ?? ""));
+    if (row3) return row3[3];
   }
   return null;
 }
@@ -11841,11 +11928,11 @@ function planArchive(root, changeDir, today) {
     let g = existsSync11(gPath) ? readFileSync10(gPath, "utf8") : ["---", "id: GLOSSARY", "artifact: constitution/glossary", `updated: ${date}`, "---", "# Glossary", ""].join("\n");
     const before = g;
     for (const section3 of GLOSSARY_SECTIONS)
-      for (const row2 of tableRows(dText, section3[0])) {
-        const r = upsertRow(g, section3, row2);
+      for (const row3 of tableRows(dText, section3[0])) {
+        const r = upsertRow(g, section3, row3);
         if (r.unchanged) continue;
         g = r.text;
-        ops.push({ file: ".sdd/_constitution/glossary.md", op: r.replaced ? "redefine" : "add-term", id: row2[0] });
+        ops.push({ file: ".sdd/_constitution/glossary.md", op: r.replaced ? "redefine" : "add-term", id: row3[0] });
       }
     if (g !== before) writes2.push([gPath, setTopLevel(g, "updated", date).replace(/\n*$/, "\n")]);
   }
@@ -12067,11 +12154,11 @@ var WRITING_GROUP_NAMES = new Set(WRITING_COMMANDS.filter((w) => w.name.includes
 function writingCommand(args) {
   const [first, second] = args;
   if (first === void 0) return null;
-  const row2 = WRITING_GROUP_NAMES.has(first) ? WRITING_COMMANDS.find((w) => w.name === `${first} ${second ?? ""}` || w.guard === "deny" && w.name.split(" ")[0] === first) : WRITING_COMMANDS.find((w) => w.name === first);
-  if (row2 === void 0) return null;
-  if (row2.when === "with-write") return args.includes("--write") ? row2 : null;
-  if (row2.when === "unless-dry-run") return args.includes("--dry-run") ? null : row2;
-  return row2;
+  const row3 = WRITING_GROUP_NAMES.has(first) ? WRITING_COMMANDS.find((w) => w.name === `${first} ${second ?? ""}` || w.guard === "deny" && w.name.split(" ")[0] === first) : WRITING_COMMANDS.find((w) => w.name === first);
+  if (row3 === void 0) return null;
+  if (row3.when === "with-write") return args.includes("--write") ? row3 : null;
+  if (row3.when === "unless-dry-run") return args.includes("--dry-run") ? null : row3;
+  return row3;
 }
 var SERENA_COMMANDS = ["serena-config", "serena-launch"];
 var PLUGIN_DATA_LITERAL = /^(\$\{CLAUDE_PLUGIN_DATA\}|"\$\{CLAUDE_PLUGIN_DATA\}")$/;
@@ -12128,15 +12215,15 @@ function cwdWords(args) {
 }
 function cwdViolation(words, cwd) {
   const args = subcommandArgs(words);
-  const row2 = writingCommand(args);
-  if (row2 === null || row2.guard !== "cwd") return null;
+  const row3 = writingCommand(args);
+  if (row3 === null || row3.guard !== "cwd") return null;
   const root = findRepositoryRoot(cwd);
   for (const folder of cwdWords(args)) {
     if (folder === null || unresolvable(folder))
-      return `sdd ${row2.name} with a --cwd the guard cannot resolve (${folder ?? "--cwd"})`;
+      return `sdd ${row3.name} with a --cwd the guard cannot resolve (${folder ?? "--cwd"})`;
     const at = locateInRepository(root, folder, cwd);
-    if (!at.insideWritten) return `sdd ${row2.name} with --cwd outside the repository (${at.written})`;
-    if (!at.insideReal) return `sdd ${row2.name} with --cwd outside the repository (${at.real})`;
+    if (!at.insideWritten) return `sdd ${row3.name} with --cwd outside the repository (${at.written})`;
+    if (!at.insideReal) return `sdd ${row3.name} with --cwd outside the repository (${at.real})`;
   }
   return null;
 }
@@ -12379,8 +12466,8 @@ import { join as join15 } from "node:path";
 var MAX_LINES = 10;
 function changeLine(c) {
   const t = c.implementation.tasks;
-  const open = c.defects.filter((d) => d["status"] === "open").length;
-  return `${c.id} ${c.phase} ${c.phases[c.phase]?.status ?? "not-started"} · tasks ${t.done}/${t.total} · ${open} open defect${open === 1 ? "" : "s"}`;
+  const open2 = c.defects.filter((d) => d["status"] === "open").length;
+  return `${c.id} ${c.phase} ${c.phases[c.phase]?.status ?? "not-started"} · tasks ${t.done}/${t.total} · ${open2} open defect${open2 === 1 ? "" : "s"}`;
 }
 function sessionBrief(input, fallbackCwd) {
   const cwd = typeof input?.cwd === "string" && input.cwd !== "" ? input.cwd : fallbackCwd;
@@ -12667,7 +12754,7 @@ function buildTrace(changeDir) {
 function percent(covered, total) {
   return `${covered} / ${total} (${total === 0 ? 100 : Math.floor(100 * covered / total)}%)`;
 }
-var row = (cells) => `| ${cells.join(" | ")} |`;
+var row2 = (cells) => `| ${cells.join(" | ")} |`;
 var join17 = (ids2) => [...new Set(ids2)].sort(compareIds).join(", ") || "—";
 function coverage(rule, label, items, ok) {
   const gaps = items.filter((id) => !ok(id));
@@ -12708,7 +12795,7 @@ function specCoverage(t) {
 function folderOf(file) {
   return /20-capabilities\/(CAP-[^/]+)\//.exec(file)?.[1] ?? "—";
 }
-var coverageTable = (rows) => ["| Rule | Coverage |", "|---|---|", ...rows.map((r) => row([`${r.rule} ${r.label}`, percent(r.covered, r.total)]))];
+var coverageTable = (rows) => ["| Rule | Coverage |", "|---|---|", ...rows.map((r) => row2([`${r.rule} ${r.label}`, percent(r.covered, r.total)]))];
 function header(artifact, change, phase) {
   return ["---", `artifact: ${artifact}`, `change: ${change}`, `phase: ${phase}`, "generated: true", "---", ""];
 }
@@ -12716,12 +12803,12 @@ function renderSpecMatrix(t) {
   const p = `C${t.lint.change}`;
   const out = [...header("spec/traceability", t.doc.change, "10-spec"), `# ${p} — Traceability (generated)`, "", "Generated by `sdd trace --write`; do not edit by hand.", ""];
   out.push("## Coverage", "", ...coverageTable(specCoverage(t)), "");
-  out.push("## Forward: US → REQ → AC → TS", "", row(["Capability", "US", "REQ", "AC", "TS"]), "|---|---|---|---|---|");
+  out.push("## Forward: US → REQ → AC → TS", "", row2(["Capability", "US", "REQ", "AC", "TS"]), "|---|---|---|---|---|");
   const listed = /* @__PURE__ */ new Set();
   const forward = (cap, us, req) => {
     const acs = t.field(req, "Acceptance", "AC");
-    if (acs.length === 0) out.push(row([cap, us, req, "—", "—"]));
-    for (const ac of acs) out.push(row([cap, us, req, ac, join17(t.scenariosOf(ac))]));
+    if (acs.length === 0) out.push(row2([cap, us, req, "—", "—"]));
+    for (const ac of acs) out.push(row2([cap, us, req, ac, join17(t.scenariosOf(ac))]));
   };
   for (const us of ids(t, "US"))
     for (const req of t.field(us, "Requirements", "REQ")) {
@@ -12731,10 +12818,10 @@ function renderSpecMatrix(t) {
   for (const req of ids(t, "REQ")) if (!listed.has(req)) forward(folderOf(t.node(req)?.file ?? ""), "—", req);
   const storiesOf = /* @__PURE__ */ new Map();
   for (const us of ids(t, "US")) for (const req of t.field(us, "Requirements", "REQ")) storiesOf.set(req, [...storiesOf.get(req) ?? [], us]);
-  out.push("", "## Backward: TS → AC → REQ → US", "", row(["TS", "AC", "REQ", "US"]), "|---|---|---|---|");
+  out.push("", "## Backward: TS → AC → REQ → US", "", row2(["TS", "AC", "REQ", "US"]), "|---|---|---|---|");
   for (const req of ids(t, "REQ"))
     for (const ac of t.field(req, "Acceptance", "AC"))
-      for (const ts of t.scenariosOf(ac)) out.push(row([ts, ac, req, join17(storiesOf.get(req) ?? [])]));
+      for (const ts of t.scenariosOf(ac)) out.push(row2([ts, ac, req, join17(storiesOf.get(req) ?? [])]));
   return out.join("\n") + "\n";
 }
 function planFacts(t, tombstones) {
@@ -12795,20 +12882,20 @@ function renderPlanMatrix(t, tombstones = /* @__PURE__ */ new Set()) {
   const { rows, dagOk } = planCoverage(t, tombstones);
   const dod = dodCoverage(t);
   const out = [...header("plan/traceability", t.doc.change, "20-plan"), `# ${t.doc.change} — Plan traceability (generated)`, "", "Generated by `sdd trace --write`; do not edit by hand.", ""];
-  out.push("## Coverage", "", ...coverageTable(rows), row(["TR-11 Task DAG acyclic, dependencies resolve", dagOk ? "yes" : "no"]), "");
+  out.push("## Coverage", "", ...coverageTable(rows), row2(["TR-11 Task DAG acyclic, dependencies resolve", dagOk ? "yes" : "no"]), "");
   const tcsOfReq = /* @__PURE__ */ new Map();
   for (const [tc, tss] of f.tcToTs)
     for (const ts of tss) {
       const req = f.acToReq.get(f.tsToAc.get(ts) ?? "");
       if (req) tcsOfReq.set(req, [...tcsOfReq.get(req) ?? [], tc]);
     }
-  out.push("## Forward: REQ → T → TC → DOD", "", row(["REQ", "Task", "Test cases", "DoD"]), "|---|---|---|---|");
+  out.push("## Forward: REQ → T → TC → DOD", "", row2(["REQ", "Task", "Test cases", "DoD"]), "|---|---|---|---|");
   for (const req of ids(t, "REQ"))
-    out.push(row([req, join17(f.live.filter((x) => x.implements.includes(req)).map((x) => x.id)), join17(tcsOfReq.get(req) ?? []), join17(dod.get(req) ?? [])]));
-  out.push("", "## Backward: TC → T → REQ", "", row(["TC", "Task", "REQ"]), "|---|---|---|");
+    out.push(row2([req, join17(f.live.filter((x) => x.implements.includes(req)).map((x) => x.id)), join17(tcsOfReq.get(req) ?? []), join17(dod.get(req) ?? [])]));
+  out.push("", "## Backward: TC → T → REQ", "", row2(["TC", "Task", "REQ"]), "|---|---|---|");
   for (const tc of [...f.tcToTs.keys()].sort(compareIds)) {
     const reqs = (f.tcToTs.get(tc) ?? []).map((ts) => f.acToReq.get(f.tsToAc.get(ts) ?? "")).filter((x) => x !== void 0);
-    out.push(row([tc, join17(f.tcToTasks.get(tc) ?? []), join17(reqs)]));
+    out.push(row2([tc, join17(f.tcToTasks.get(tc) ?? []), join17(reqs)]));
   }
   return out.join("\n") + "\n";
 }
@@ -13491,10 +13578,10 @@ function gateSummary(ctx) {
     const list = critic.filter((f) => f.severity === x);
     return `${list.length} ${x}${list.length > 0 && x !== "minor" ? ` (${list.map((f) => f.id).join(", ")})` : ""}`;
   };
-  const open = markers(t, ctx.phase);
-  const clar = open.filter((m) => m.type === "NEEDS CLARIFICATION");
-  const others = ["ASSUMPTION", "WAIVED"].map((k) => [k, open.filter((m) => m.type === k).length]).filter(([, n]) => n > 0);
-  const markerText = open.length === 0 ? "none" : [
+  const open2 = markers(t, ctx.phase);
+  const clar = open2.filter((m) => m.type === "NEEDS CLARIFICATION");
+  const others = ["ASSUMPTION", "WAIVED"].map((k) => [k, open2.filter((m) => m.type === k).length]).filter(([, n]) => n > 0);
+  const markerText = open2.length === 0 ? "none" : [
     ...clar.length > 0 ? [`${clar.length} [NEEDS CLARIFICATION] (${clar.map((m) => `${m.reference} at ${m.file.slice(ctx.phase.length + 1)}:${m.line}`).join(", ")})`] : [],
     ...others.map(([k, n]) => `${n} [${k}]`)
   ].join(" · ");
@@ -13536,8 +13623,8 @@ function approvalBlockers(ctx, waive) {
   }
   const lint2 = lintPhase(ctx).filter((f) => f.severity === "error" && !waive.has(f.code) && !(f.ids ?? []).some((id) => waive.has(id)));
   if (lint2.length > 0) throw new CliError("ERR-CLI-010", { list: lint2.map((f) => `${f.code}${f.ids?.length ? ` [${f.ids.join(", ")}]` : ""} at ${f.path}${f.line ? `:${f.line}` : ""}`).join("; ") });
-  const open = markers(buildTrace(ctx.changeDir), ctx.phase).filter((m) => m.type === "NEEDS CLARIFICATION" && !waive.has(m.reference));
-  if (open.length > 0) throw new CliError("ERR-CLI-011", { list: open.map((m) => `${m.reference} at ${m.file}:${m.line}`).join("; ") });
+  const open2 = markers(buildTrace(ctx.changeDir), ctx.phase).filter((m) => m.type === "NEEDS CLARIFICATION" && !waive.has(m.reference));
+  if (open2.length > 0) throw new CliError("ERR-CLI-011", { list: open2.map((m) => `${m.reference} at ${m.file}:${m.line}`).join("; ") });
   const blockers = criticFindings(ctx.changeDir, ctx.phase).filter((f) => f.severity === "blocker" && f.status === "open" && !waive.has(f.id));
   if (blockers.length > 0) throw new CliError("ERR-CLI-012", { list: blockers.map((f) => `${f.id} (${f.title})`).join("; ") });
 }

@@ -55,7 +55,8 @@ export const TEST_PLAN =
 
 export const STRATEGY =
   "---\nid: C004-PLAN-STRATEGY\nartifact: plan/strategy\n---\n\n# Strategy\n\n## 3. Milestones\n\n| ID | Name | Goal | Exit criterion | Tasks |\n|---|---|---|---|---|\n" +
-  "| C004-M-01 | One | Ship it | Tests pass | C004-T-001 |\n";
+  "| C004-M-01 | One | Ship it | Tests pass | C004-T-001 |\n\n## 4. Demos\n\n| After | Milestone | Steps | Expected result | Scenarios | Reason | Why |\n|---|---|---|---|---|---|---|\n" +
+  "| C004-T-001 | C004-M-01 | `thing` | the thing is printed | C004-TS-012 | — | — |\n";
 
 /** The started plan: change.md, strategy, one task and the test plan. */
 export function plan(...extra: [string, string][]): Record<string, string> {

@@ -66,7 +66,8 @@ function change(c) {
   const plan = (rel, id, artifact, body) => at(`20-plan/${rel}`, fm({ id, artifact, change: `CHG-${nnn}`, phase: "20-plan", status: "draft" }) + body);
   const taskIds = Array.from({ length: TASKS }, (_, t) => `${P}-T-${pad(t + 1)}`);
   plan("10-strategy.md", `${P}-PLAN-STRATEGY`, "plan/strategy", "# Strategy\n\n## 3. Milestones\n\n| ID | Name | Goal | Exit criterion | Tasks |\n|---|---|---|---|---|\n" +
-    `| ${P}-M-01 | One | Ship the change | All test cases pass | ${taskIds[0]} … ${taskIds[TASKS - 1]} |\n`);
+    `| ${P}-M-01 | One | Ship the change | All test cases pass | ${taskIds[0]} … ${taskIds[TASKS - 1]} |\n\n## 4. Demos\n\n| After | Milestone | Steps | Expected result | Scenarios | Reason | Why |\n|---|---|---|---|---|---|---|\n` +
+    `| ${taskIds[TASKS - 1]} | ${P}-M-01 | \`demo ${nnn}\` | the result of the change is printed | ${reqs[0].ts} | — | — |\n`);
   plan("60-test-plan.md", `${P}-PLAN-TEST`, "plan/test-plan", "# Test plan\n\n| TC | Verifies | Level | Location | Test data | Environment | Task |\n|---|---|---|---|---|---|---|\n" +
     reqs.map((r, i) => `| ${r.ts.replace("-TS-", "-TC-")} | ${r.ts} | integration | \`tests/t${i}.test.ts\` | none | local | ${taskIds[i % TASKS]} |`).join("\n") + "\n");
   plan("78-observability.md", `${P}-PLAN-OBS`, "plan/observability", "# Observability\n\n| NFR | Signal | Implemented by |\n|---|---|---|\n" +

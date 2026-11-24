@@ -10,6 +10,7 @@ import { con001 } from "./con-001.ts";
 import { cov001 } from "./cov-001.ts";
 import { cov002 } from "./cov-002.ts";
 import { delta001 } from "./delta-001.ts";
+import { demo001 } from "./demo-001.ts";
 import { dod001 } from "./dod-001.ts";
 import { ears001 } from "./ears-001.ts";
 import { ears002 } from "./ears-002.ts";
@@ -69,5 +70,5 @@ export const RULES: readonly LintRule[] = [
   us001, us002, req001, ears001, ears002, ears003, word001,
   ts001, cov001, cov002, nfr001, dod001, delta001,
   res001, res002, oa001, ide001, arch001, arch002, arch003, arch004, arch005, if001, if002, err001, con001, evd001,
-  plan001, task001, task002, task003, task004, task005, tc001, risk001, roll001, hand001, hand002, hand003, obs001, gate001,
+  plan001, task001, task002, task003, task004, task005, tc001, risk001, roll001, hand001, hand002, hand003, obs001, gate001, demo001,
 ];
