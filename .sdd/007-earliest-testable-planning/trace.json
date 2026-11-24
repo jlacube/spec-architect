@@ -1,7 +1,490 @@
 {
   "change": "CHG-007",
-  "generated_at": "2026-11-22T14:35:57.206Z",
+  "generated_at": "2026-11-24T07:36:34.935Z",
   "nodes": [
+    {
+      "id": "C007-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 67,
+      "title": "Each milestone has a goal, an exit criterion, its task IDs and a demo block or a demo exception",
+      "content_hash": "sha256:47a8c50d70e435bbeb7bae2be5ec26e4304668c58b4c10731ab20af00e91f6f5"
+    },
+    {
+      "id": "C007-AC-102.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 95,
+      "title": "A demo block has After, Steps, Expected result and Scenarios",
+      "content_hash": "sha256:ff540566e72fb4879aab51638cb8416ea03aa29c755370ba23ba5d0a4b17e54b"
+    },
+    {
+      "id": "C007-AC-103.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 147,
+      "title": "The strategy template has the place for a demo block or a demo exception",
+      "content_hash": "sha256:98eca565dab89bfece5a66c37d46e41c63f2cb35a45a5796a847fd69144a6864"
+    },
+    {
+      "id": "C007-AC-104.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 172,
+      "title": "The first milestone or checkpoint row shows an end-to-end path or states a demo exception",
+      "content_hash": "sha256:c896afa759b4c43dee76aed3011f633ed70c592427d77ff587d67e1819f2464b"
+    },
+    {
+      "id": "C007-AC-105.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 239,
+      "title": "Each later milestone or checkpoint row adds a result or states a demo exception",
+      "content_hash": "sha256:8e688dd1553504432774a8278c9c5f6b1007ef53850ca9e24fb8c3771b125767"
+    },
+    {
+      "id": "C007-AC-106.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 256,
+      "title": "The planning skill names the five means of cutting work for an early demo",
+      "content_hash": "sha256:f26dc67b693a7cf44e43c3bbf8117b1d5444c757378bf6b73625a686aa6f4151"
+    },
+    {
+      "id": "C007-AC-107.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 274,
+      "title": "The phase-plan skill has the demo content written before the covered tasks are cut",
+      "content_hash": "sha256:0e6a773ba1d9fe0cd6e1f36d86836df918ca3b206638e2902a1f2d9a3dde5c5d"
+    },
+    {
+      "id": "C007-AC-108.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 290,
+      "title": "The Ordered task list follows the milestones or checkpoint rows, except where depends_on requires another order",
+      "content_hash": "sha256:a858dadaa55011eb0cb4c8eee32897199c9a00207602f7aa99a43abe838567fd"
+    },
+    {
+      "id": "C007-AC-109.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 319,
+      "title": "A demo exception has a listed reason and a sentence",
+      "content_hash": "sha256:129323ab589f82d4eabfcb38bd8c6579ad03057e74bf09cf967decd3ff614713"
+    },
+    {
+      "id": "C007-AC-110.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 350,
+      "title": "An exception with the reason foundation states the smallest check that runs",
+      "content_hash": "sha256:aff5214693a52a017dcff595d1c71cfe95fc0aac549265561db7a3c37b07096c"
+    },
+    {
+      "id": "C007-AC-111.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 374,
+      "title": "The planning skill gives the tangible check and its cost for the five project types",
+      "content_hash": "sha256:a65167cf008640460067aff57da3eed8e8d40ea8bb796494b396d6179e29370d"
+    },
+    {
+      "id": "C007-AC-112.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 392,
+      "title": "After names the covered task that comes last in the Ordered task list, the archive task left out unless it is the only covered task and the demo is an archive demo",
+      "content_hash": "sha256:b2624d8168568f0dab896ab5ff8470bc369867bfd27e477aa95d3b819b379533"
+    },
+    {
+      "id": "C007-AC-113.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 425,
+      "title": "The carrier task makes the demo run in Verification and confirms its result in Done when; the demo run of an archive demo, and no other, is optional",
+      "content_hash": "sha256:ee870348b391e884395c1a527f382f261fb5631719c396cacd84f1be30608f81"
+    },
+    {
+      "id": "C007-AC-114.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 487,
+      "title": "A revision moves the demo run to the task that is then the last covered one",
+      "content_hash": "sha256:732bec53e2647c2c6f2097f3aa14519743cc0d64b35f1ae29a332a418c44d293"
+    },
+    {
+      "id": "C007-AC-115.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 520,
+      "title": "Recording demo evidence at its evidence place leaves the approval hash of 20-plan unchanged",
+      "content_hash": "sha256:83420cbc8101fb0ca29554018e4a5a6b82eaa652e4d1602731256d0aab545791"
+    },
+    {
+      "id": "C007-AC-116.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 579,
+      "title": "The demo-run step and the demo-run entry of a carrier task name its evidence place",
+      "content_hash": "sha256:c5ac71f8c826dee5fc173be1955ebd1c4272f0ddc8b57d709f89fee1065e93b7"
+    },
+    {
+      "id": "C007-AC-117.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 608,
+      "title": "The task templates of both profiles hold the optional Try it line",
+      "content_hash": "sha256:8bdd8307d8dbe14f6a7ca1ffa8613d65dbf4ad512934237c1c433d9b49737311"
+    },
+    {
+      "id": "C007-AC-118.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 623,
+      "title": "A Try it line adds and removes no finding",
+      "content_hash": "sha256:d9b88e4de1f22d374ca4381ec447c098bee1b05915ad6cd1e82e21e20bcefb26"
+    },
+    {
+      "id": "C007-AC-119.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 641,
+      "title": "A lite plan has its four sections and a checkpoint table",
+      "content_hash": "sha256:a6c748353577d4312a98382bee628f245a8c54b1b32d2e76ef22c54f0ca8b010"
+    },
+    {
+      "id": "C007-AC-120.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 665,
+      "title": "A checkpoint row has the parts of a demo block or of a demo exception",
+      "content_hash": "sha256:266f5e5991fccb241a8a997ab5632bc36838212b8c6a6512f409657755f09949"
+    },
+    {
+      "id": "C007-AC-121.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 687,
+      "title": "The lite plan template holds the checkpoint table without a complete row",
+      "content_hash": "sha256:50336761fa02ce2f3d116469f23b084a6185b23a7cd01510339168e3f572c67e"
+    },
+    {
+      "id": "C007-AC-122.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 708,
+      "title": "Each milestone of an open full plan without a complete demo block and without a complete demo exception is reported",
+      "content_hash": "sha256:ed2ca61ca6f688c116103887c0feb1c6ab653f207b1ba9f3b6b8c51bc2678361"
+    },
+    {
+      "id": "C007-AC-123.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 847,
+      "title": "An open lite plan without a complete checkpoint row is reported",
+      "content_hash": "sha256:7e568a2273eb3d8d209a4db4c354af2877692c0e8f9bc302d7b4bf8e67a90451"
+    },
+    {
+      "id": "C007-AC-124.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 906,
+      "title": "A plan that is not open raises no demo-presence finding",
+      "content_hash": "sha256:426834480238c403a2459324cac144595a5679d635525c3b1296541b24b5b31c"
+    },
+    {
+      "id": "C007-AC-125.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 1001,
+      "title": "The phase-plan skill has the planner confirm and correct the demo runs in the hand-off step",
+      "content_hash": "sha256:2c5b0aeb9d598e48d5000298a8779248c30b93a9001cb268676cdf6bf42eb708"
+    },
+    {
+      "id": "C007-AC-126.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 1018,
+      "title": "The planning skill states the meaning of \"token demo\" and \"release or close milestone\"",
+      "content_hash": "sha256:cc0f1cc4997649df5e9fe6e276ea6d288b989d83f9299ea15fe025c85d1e4d51"
+    },
+    {
+      "id": "C007-AC-127.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 1034,
+      "title": "A milestone or checkpoint row that covers another task than the archive task states no archive demo",
+      "content_hash": "sha256:8908878cb5876a32f76a4a05dec4840145d7194ca7929263d3d359f3195b82d4"
+    },
+    {
+      "id": "C007-AC-201.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 51,
+      "title": "The plan rubric asks whether the first milestone or checkpoint row shows the thinnest end-to-end path or states a demo exception",
+      "content_hash": "sha256:d88b9ee1a62c55158b639fe9abbb52d42e53283d1dcd2a5bbd3515919557fec1"
+    },
+    {
+      "id": "C007-AC-202.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 83,
+      "title": "The plan rubric asks whether each later milestone or checkpoint row shows a result that a user can see, call or run and that no earlier one shows, or states a demo exception",
+      "content_hash": "sha256:9011128d9a09e151ed25fe960b5e5249258974d524444db513e6dcb7c6b0e22f"
+    },
+    {
+      "id": "C007-AC-203.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 117,
+      "title": "The plan rubric, which states its terms and the tangible checks in words, asks whether each demo shows a result that no earlier demo shows, is no token demo and names only defined IDs that it shows or proves, a scenario among them outside a release or close milestone",
+      "content_hash": "sha256:1a4d336a61b694d385652a91c2e692d32993b8574657401ef87e37ef0fc9bea3"
+    },
+    {
+      "id": "C007-AC-204.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 172,
+      "title": "The plan rubric asks whether each demo exception is justified by its work and, with the reason foundation, states a smallest check that runs",
+      "content_hash": "sha256:e2e7176ce7e9129089a8d1cabae4e1410d78949ec3f99f5c0783b83119b9b4b3"
+    },
+    {
+      "id": "C007-AC-205.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 205,
+      "title": "The plan rubric asks whether the Ordered task list follows the milestones or checkpoint rows, each demo run is written into its last covered task in that list and each archive demo belongs to a milestone or row that covers the archive task only",
+      "content_hash": "sha256:5c14f17be26fe65d4cd0ad01130b82c2592e3df7dfe1ff43a0548d441dab0de2"
+    },
+    {
+      "id": "C007-AC-301.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 33,
+      "title": "The upgrade moves the checkpoint table unchanged into the strategy, where its lines are read as rows of the demo table",
+      "content_hash": "sha256:0479363e169aa695050739d160ae199ce1ed7d5bfb8f382f4bda9623b8c71fd9"
+    },
+    {
+      "id": "C007-AC-302.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 168,
+      "title": "The upgrade of a lite plan without a checkpoint table writes no demo block and no demo exception",
+      "content_hash": "sha256:1ab0a84581a155a22e85c32237385c68f7500b05ac57a36780915317fb72a531"
+    },
+    {
+      "id": "C007-AS-01",
+      "type": "AS",
+      "file": "10-spec/10-context/scope.md",
+      "line": 47,
+      "title": "[ASSUMPTION: tier classification] ideation §10, row 1",
+      "content_hash": "sha256:77159c88cc1a3523464aaa95e07bb9069956e76e4e58767bc0b45e8ab5138919"
+    },
+    {
+      "id": "C007-AS-02",
+      "type": "AS",
+      "file": "10-spec/10-context/scope.md",
+      "line": 48,
+      "title": "[ASSUMPTION: Q-scope-01] ideation §10, row 2",
+      "content_hash": "sha256:1982d09da21f819fa57a5fb77efc74c1da91f8f389b543261688add2be3f3be7"
+    },
+    {
+      "id": "C007-AS-03",
+      "type": "AS",
+      "file": "10-spec/10-context/scope.md",
+      "line": 49,
+      "title": "[ASSUMPTION: toy change fit] ideation §10, row 3",
+      "content_hash": "sha256:bb4c7d07028ab19f13542d7d46aafc51bee814f60cf017420c3331b8dbcef15a"
+    },
+    {
+      "id": "C007-CAP-01",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 1,
+      "title": "Earliest-testable plans",
+      "content_hash": "sha256:82558107fd56a6e0d744fd59bedfa3d0865a99948e4a90e01c3a15080ca50a99",
+      "status": "draft"
+    },
+    {
+      "id": "C007-CAP-02",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-02-quality/stories.md",
+      "line": 1,
+      "title": "Plan critique for early results",
+      "content_hash": "sha256:c4b583cb2b314adf37c036b5687f151f19021a70fff628ae2ca0e21866c58748",
+      "status": "draft"
+    },
+    {
+      "id": "C007-CAP-03",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/stories.md",
+      "line": 1,
+      "title": "Upgrade of lite checkpoints",
+      "content_hash": "sha256:f8b528d62527f8442489c0f7771362d10440d72ce7e7893f56f03dda38db7c1f",
+      "status": "draft"
+    },
+    {
+      "id": "C007-COMP-01",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 38,
+      "title": "Planner",
+      "content_hash": "sha256:1893a7ba703576ae388f1683b725c18ff1bae1375689c5c631159785386c3622"
+    },
+    {
+      "id": "C007-COMP-02",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 48,
+      "title": "Planning skill",
+      "content_hash": "sha256:9228d9c332abe257e5f87118bb04ecfc2ac01669fead8f474ac0cc1508dbe53b"
+    },
+    {
+      "id": "C007-COMP-03",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 58,
+      "title": "Phase-plan skill",
+      "content_hash": "sha256:829a0a19fc6493fe36147f6c19613f1057c39df69107d1b3d5d767205aa2ede3"
+    },
+    {
+      "id": "C007-COMP-04",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 68,
+      "title": "Plan rubric",
+      "content_hash": "sha256:85e947a75bb3ef07f08cbd41228d19badb9a0a90f51e118ccb802d5f2ad2593b"
+    },
+    {
+      "id": "C007-COMP-05",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 78,
+      "title": "Plan templates",
+      "content_hash": "sha256:622eb425b2d810dec2f184e47a23e06364ed062a888c9f39aeeebed07504e26d"
+    },
+    {
+      "id": "C007-COMP-06",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 88,
+      "title": "Lint engine and rules",
+      "content_hash": "sha256:32cbbb4319106246003be1fadd1fe109fb42a4752ccba599077552b65e5c1a7d"
+    },
+    {
+      "id": "C007-COMP-07",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 98,
+      "title": "Lite-to-full upgrade",
+      "content_hash": "sha256:d5cea5c6ffe6955e0eb99699536dff42fac82596bdf03646811a0c111a4e8dcf"
+    },
+    {
+      "id": "C007-COMP-08",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 108,
+      "title": "Gate engine",
+      "content_hash": "sha256:e817c2163a2fed7bf931eec359f4d9c6d306bd437ddb808e324c071d5b67dd60"
+    },
+    {
+      "id": "C007-COMP-09",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 118,
+      "title": "Planner evals",
+      "content_hash": "sha256:7d0dc769e5ce6fe207ef89007494b5ff88599d1b5eccaf23fc3ef729d66df8ba"
+    },
+    {
+      "id": "C007-CON-01",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 57,
+      "title": "Each milestone demo reaches the implementer through the content of the plan alone, for any implementer who follows `20-plan/handoff.md` from top to bottom; an archive demo, which only a milestone or checkpoint row that covers nothing but the archive task may state (C007-REQ-127), reaches the implementer who runs that task, and is not required otherwise",
+      "content_hash": "sha256:72884e9a1560a0e855686b7d2a55b2567450ed798a6f6dfb4ae16e6ab61f3006"
+    },
+    {
+      "id": "C007-CON-02",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 58,
+      "title": "The plan lint checks presence only (a demo, or an exception whose reason is on the closed list, with its sentence); the sdd CLI decides it without a model",
+      "content_hash": "sha256:eebc4d2f3cc479bf39b23b7850f047d49565f77f2be67d8bd0b1b69d0e67b21d"
+    },
+    {
+      "id": "C007-CON-03",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 59,
+      "title": "Every skill and agent that CHG-007 changes stays within the constitution's NFR default \"Skill size\"",
+      "content_hash": "sha256:98438c3d29790adf10c011448eca26377817b696f289fc5839bd62bf6b5d49b7"
+    },
+    {
+      "id": "C007-CON-04",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 60,
+      "title": "CHG-007's own agent-behaviour proof runs at the dev tier, within the spend limits of DEC-005, with the exception of Q-early-02 for the three planner eval cases and of P-01's recorded answers under the stop rule (C007-NFR-101)",
+      "content_hash": "sha256:f0eebda7473b39889f8c4cc620543df214f4f5fd3bebedc454bf7a507186c6a1"
+    },
+    {
+      "id": "C007-CON-05",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 61,
+      "title": "The changed skill and template text stays portable: one text for every host, with no new mapping entry or wiring variant",
+      "content_hash": "sha256:5891b3660ea8edc00202b735fd12a476f16fe5a7ca38e04ccc7fc8b214d3492e"
+    },
+    {
+      "id": "C007-CON-06",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 16,
+      "title": "One row form (C007-IF-01 §2) states demo blocks, demo exceptions and checkpoint rows in both profiles, and one function reads it for the lint; no second form and no second reading rule exists, and the plan rubric, which describes in its own words what it judges, sets no other form",
+      "content_hash": "sha256:79a58b4dcaf435200ecd8f6768c0e0a93620fc56742e3bc2384ebd0e1153a691"
+    },
+    {
+      "id": "C007-CON-07",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 17,
+      "title": "The ID definitions of the workspace model, every existing lint rule and the approval hash keep their code and their findings; the demo table holds no milestone ID in a first cell, and task frontmatter gets no key; a global DoD item (`DOD-G-nn`) stays outside the IDs of the model and is read by C007-IF-01 §2.4 (rule 6) alone, in a `Scenarios` cell",
+      "content_hash": "sha256:922055f729619d93cf80343e02023312fda177d661f6b07735a765147097fb64"
+    },
+    {
+      "id": "C007-CON-08",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 18,
+      "title": "The checkpoint table stays inside the level-2 section Strategy of a lite plan, so that the upgrade carries its lines with the section it moves today",
+      "content_hash": "sha256:178fb0eaba71188f2b6b865a5edbb3efddb6a1ee4469601ad200893f704188e7"
+    },
+    {
+      "id": "C007-CON-09",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 19,
+      "title": "Demo evidence lies outside `.sdd/`, and no sdd subcommand reads, writes, moves or requires it",
+      "content_hash": "sha256:7ca957f033a999e2992e6f968ac3e8fc1dfc49c8658aa7b02c99810f90f4c9ea"
+    },
+    {
+      "id": "C007-CON-10",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 20,
+      "title": "CHG-007 adds no task kind, no hand-off line, no sdd subcommand or option, no CLI error code and no guard rule; a demo reaches the implementer only through the text of its carrier task",
+      "content_hash": "sha256:80e29923a59932d2ff35118a83d18c43b40d9a6dc9f3958be726a446b108d245"
+    },
+    {
+      "id": "C007-CON-11",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 21,
+      "title": "The demo rule decides from `change.md` and one plan file of the change; it opens no task file, hand-off, approval record or constitution, starts no process and runs no step of a demo",
+      "content_hash": "sha256:d45407c8832274a7729efe04c44122b817ac84bd70d4eb39ce67870cb344da48"
+    },
     {
       "id": "C007-DEC-001",
       "type": "DEC",
@@ -48,6 +531,214 @@
       "status": "accepted"
     },
     {
+      "id": "C007-DOD-001",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 44,
+      "title": "Every untagged scenario of C007-CAP-01 is an automated unit or integration test that carries its TS ID, with each Examples row a case of its own, and passes in the `npm run check` run on REF-WIN",
+      "content_hash": "sha256:230a04d44569a6ec94dbb0a5dd34e4cb5d1661961694dd96da5d01405ffd967f"
+    },
+    {
+      "id": "C007-DOD-002",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 45,
+      "title": "Every `@eval` scenario of C007-CAP-01 passes on Claude Code through the Claude Code eval runner, with the model of the planner's agent file, at the dev tier and with `--auth subscription`, in 3 of 3 counted runs of its planner eval case, or in at least 9 of the 10 counted runs after a 10-run check, unless P-01's answer sets another pass rule for that case; a record gives per case its runs with their result files, which of them count and why, each stop of the stop rule (a result below 3 of 3 among them) and P-01's answer to it with its date, and shows that no session of the case started between a stop and its answer",
+      "content_hash": "sha256:68bfb2ee726abd112ab7bb72fc1d1ee085b2f2796799ed94a7f38bedb5bf86ac"
+    },
+    {
+      "id": "C007-DOD-003",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 46,
+      "title": "Every untagged scenario of C007-CAP-02 (C007-TS-201, 203, 205, 207, 209) is an automated test that carries its TS ID and passes in the run of C007-DOD-001",
+      "content_hash": "sha256:9e05201f739960ce95f94ef8ba2de900ac278a409c1bb94ff6feb430b3688fd3"
+    },
+    {
+      "id": "C007-DOD-004",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 47,
+      "title": "A record for each `@review` scenario of C007-CAP-02 (C007-TS-202, 204, 206, 208, 210) names the reviewer, who did not write the rubric items, the date and the texts that the reviewer got: the plan rubric, the plan of the row and the scenarios and DoD items that it names, and neither the planning skill nor the glossary nor C007-IF-01 (head of `20-capabilities/CAP-02-quality/acceptance.md`); and gives for each Examples row the result found and the result `passed` or `failed` against the row; every row is `passed`",
+      "content_hash": "sha256:e4de492b770a8f15b1f2dc2894caa82bd9a5f03197a320b8bef677855620caae"
+    },
+    {
+      "id": "C007-DOD-005",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 48,
+      "title": "Every scenario of C007-CAP-03 is an automated integration test that carries its TS ID, with each Examples row a case of its own, and passes in the run of C007-DOD-001",
+      "content_hash": "sha256:197d84c17cf9744164ee9c9e92e112b9a68d1ace5f73b2fc2ce199d974e0ec3d"
+    },
+    {
+      "id": "C007-DOD-006",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 49,
+      "title": "The rule of C007-REQ-122 and C007-REQ-123 (`LINT-DEMO-001`) has one module, one entry in `src/lint/rules/index.ts`, a fixture pair `bad` and `good` under `tests/lint-fixtures/LINT-DEMO-001/` and the fix text of `50-interfaces/errors.md`; every test of the roles (a), (b), (d) and (e) of the places that the new rule reaches, the second test of `tests/integration/cap08/TS-814.test.ts` (approval of a stale plan) among them, passes in the run of C007-DOD-001, and the fixture of each test of the roles (a) and (b) states a complete row per milestone (full) or one complete row (lite), with no waiver, rule filter or other plan status added because of the rule",
+      "content_hash": "sha256:2c02c0303b5c1a50efd8a8463ecce2b52b46e370c18e786bda42ab3fdeb3e03f"
+    },
+    {
+      "id": "C007-DOD-007",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 50,
+      "title": "The line and branch coverage of the CLI source in the `npm run check` run of C007-DOD-001 meets the thresholds of C001-NFR-502",
+      "content_hash": "sha256:599f2b1fa470461fb9e3423d54feeec57ffee99d875acc7b9c7aae47a6d9291c"
+    },
+    {
+      "id": "C007-DOD-008",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 51,
+      "title": "For each run of run F, the ones that do not count marked as such, and for no run of L or R, a record gives the entries of the Ordered task list, the first entry-point demo with its carrier task, the number of entries before it and the percentage of C007-NFR-601, as the check of C007-TS-108 computes them from the generated plan files; in each counted run (after a 10-run check in at least 9 of the 10) at most one third of the entries, or one entry, stand before that task (Q-early-01) and the run passes C007-TS-107 (row F) as well as C007-TS-108, unless P-01's answer sets another pass rule for case F; the record names for each run the row of the first milestone as a demo row or an exception row; the check passes C007-TS-152 before the first paid run",
+      "content_hash": "sha256:f3298bb94b6aa9861bcf75cdc38ad55265ccdb249631b63c7843200f919c54a1"
+    },
+    {
+      "id": "C007-DOD-009",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 52,
+      "title": "A table of all eval sessions of CHG-007, failed, repeated and not counted ones included, extended after each call of the runner, gives for each its result file or ledger entry, case, plan task, auth mode, session cap (`caps.usd`) and `cost_usd` with the overshoot above the cap, and the sums per planner eval case and per plan task; every session of the three cases has the auth mode `subscription` and the session cap 1.00 USD, given by the row of that case among the three rows that the delta to C002-IF-010 §2.2 (`50-interfaces/README.md`) adds to the cap exceptions, and `tests/integration/cap06/cap-exceptions.test.ts`, which pins the list, holds these three rows and passes in the run of C007-DOD-001; no plan task runs two of the three cases; the first run of case F was called alone (Q-runf-01); the session caps and both sums are within the threshold of C007-NFR-101, or within the limit that P-01's answer sets in its place for that case and its plan task; and no session of a case started after a stop of the stop rule (a first run of case F above its cap and a sum that had reached 3.00 USD among them) without P-01's answer",
+      "content_hash": "sha256:ae32a3526d7ee22b7fd403c17bd597b305d4437092daf8a8bbf3f3dbea5b618a"
+    },
+    {
+      "id": "C007-DOD-010",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 53,
+      "title": "The body of each of `planning`, `phase-plan` and `critique-rubrics` (`SKILL.md`) has at most 24,000 characters, and the skills preloaded by any one agent have at most 64,000: the plugin structure check and the target structure checks report no size finding in the run of C007-DOD-001",
+      "content_hash": "sha256:c4946c3e17a59924b14a6266d93b15cab13c92dca1e0c0879dd3f380d1b84b99"
+    },
+    {
+      "id": "C007-DOD-011",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 54,
+      "title": "The tracked bundle `plugins/architect/scripts/sdd.mjs` is rebuilt: after `npm run build`, `git status --porcelain plugins/architect/scripts` prints nothing, and that bundle reports `LINT-DEMO-001` on the `bad` fixture of C007-DOD-006 and not on the `good` one; with that bundle, every bench of the role (b) of the places that the new rule reaches exits 0 (`node bench/faults.mjs` among them); `node bench/lint.mjs` and `node bench/lint-quick.mjs`, run on REF-WIN with that bundle, each print `pass` against the thresholds of C001-NFR-101 and C001-NFR-102, with their result files under `bench/results/`; and a record of the fixture of every eval case, built without a model session and linted without `--phase`, gives the result of its build, its `LINT-DEMO-001` findings and, for a finding in a file that the brief of its case has the planner write, that file; the build of every fixture of the role (c), the four known ones among them, meets no refused `gate approve`, and its workspace gives no such finding, because its plan states a complete row per milestone (full) or one complete row (lite), with no waiver and no other plan status added because of the rule",
+      "content_hash": "sha256:ce7a42edd377cae6b4caf4645348b539c300e2b1ad25b2beb39320065d7e721d"
+    },
+    {
+      "id": "C007-DOD-012",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 55,
+      "title": "The host packages are regenerated with `npm run generate -- --target copilot --target opencode`: the command and the target structure checks report no finding, the generated planner agent of each package holds the catalogue table of C007-REQ-111, the meaning of the two terms of C007-REQ-126 and the limit on archive demos of C007-REQ-127, the generated critic agent of each package holds the five items of C007-REQ-201 to C007-REQ-205 with the meaning of the same two terms and the other meanings that the words of C007-TS-201, 203, 205, 207 and 209 give, and the packaging stages the changed plan templates of `architect-sdd` byte-identical to the source templates",
+      "content_hash": "sha256:b23680b24136de3378b7baafa2d62a69b0d36d1bee9e270437c931a816817ba1"
+    },
+    {
+      "id": "C007-DOD-013",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 56,
+      "title": "`git diff --stat` from the G3 approval commit to the final implementation commit lists no file under `plugins/architect/targets/` (mappings and wiring; C007-CON-05), `.claude/skills/sdd-implement/` (C007-NG-01), not the critic's agent file `plugins/architect/agents/sdd-critic.md` (the plan rubric is self-contained, C007-COMP-04), none under `src/gate/` or `src/model/` (C007-CON-07), not the two hand-off templates `plugins/architect/templates/*/20-plan/handoff.md` (Q-demorun-01, C007-CON-10), and no module of `src/lint/rules/` but the new one and `index.ts`; it lists `src/workspace/upgrade.ts` only when a record gives a run in which a scenario of C007-CAP-03 fails with the new lint rule and the new templates in place and with `src/workspace/upgrade.ts` as at the G3 approval commit (commit of the run, command, TS ID, output, and the Then step that fails; C007-REQ-301, C007-IF-01 §9); and `plugins/architect/.claude-plugin/plugin.json` keeps its version unless a release change set it",
+      "content_hash": "sha256:f2b767a56f5961c23cc6f198fc413b88fb8218a3b0b975c8e6058efd2108198b"
+    },
+    {
+      "id": "C007-GOAL-01",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 28,
+      "title": "Demo per milestone",
+      "content_hash": "sha256:e76d31c4652a6e7ad195d141d4794cd78c31b947d53ef06ca840ac6b39fc23f0"
+    },
+    {
+      "id": "C007-GOAL-02",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 29,
+      "title": "Early and spread tangible results",
+      "content_hash": "sha256:38cc7b5dde6ac2082feda62545ed95034eb30ec0d91066199cf32933703f62e5"
+    },
+    {
+      "id": "C007-GOAL-03",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 30,
+      "title": "Tangible for every project type",
+      "content_hash": "sha256:c34c4232b469a5f1ff9ceb4defda5647a8db7dae81814edfd904d941d67a02a7"
+    },
+    {
+      "id": "C007-GOAL-04",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 31,
+      "title": "Evidence of the demo",
+      "content_hash": "sha256:9c629781ed3e4590138032ef184c547565fe5fb5feda48cee5a7408e222c4754"
+    },
+    {
+      "id": "C007-GOAL-05",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 32,
+      "title": "Lite parity",
+      "content_hash": "sha256:3fe22b41dafc24f1a6056c83b15a26ca4932e976d20a648ad6edbb35cd351b79"
+    },
+    {
+      "id": "C007-IF-01",
+      "type": "IF",
+      "file": "10-spec/50-interfaces/README.md",
+      "line": 15,
+      "title": "Plan demos and lite checkpoints",
+      "content_hash": "sha256:40da142376823267f07f86782008bf766af99319c5f9240e6a740ade7a06a005"
+    },
+    {
+      "id": "C007-NFR-101",
+      "type": "NFR",
+      "file": "10-spec/30-nfr/nfr.md",
+      "line": 21,
+      "title": "Spend of the planner evals",
+      "content_hash": "sha256:c0c035f63ba98cb103bf9cb22457bd0e1226bca24b43c3ebce60467e591a2e8d"
+    },
+    {
+      "id": "C007-NFR-601",
+      "type": "NFR",
+      "file": "10-spec/30-nfr/nfr.md",
+      "line": 33,
+      "title": "Share of the tasks before the first demo",
+      "content_hash": "sha256:089627c3f8f3c0d6127f4373fcaf8e878c785466ef2a85d61e0e4a966eac7b0d"
+    },
+    {
+      "id": "C007-NG-01",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 43,
+      "title": "A change to the implementer skill `sdd-implement` (DEC-004).",
+      "content_hash": "sha256:b36376bda6807b900b57378c4349ed488a7a3b9c85d9480a47607b977ed08172"
+    },
+    {
+      "id": "C007-NG-02",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 44,
+      "title": "A numeric lint limit on when the first demo comes, or a gate-summary metric (DEC-001).",
+      "content_hash": "sha256:89fcf27376b6a7f611b5ac4a9f131869e8ae678b52067eee3fb2d216d58b02f5"
+    },
+    {
+      "id": "C007-NG-03",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 45,
+      "title": "A release of its own (DEC-005).",
+      "content_hash": "sha256:ff318f50c7baaee156bc485e6a9eddb6c4600abf21568a25b9895d44e6163429"
+    },
+    {
+      "id": "C007-NG-04",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 46,
+      "title": "A re-cut of plans already approved or archived; the new lint rule reports nothing on them while they are approved or archived (C007-US-110, Q-legacy-01, Q-stale-01).",
+      "content_hash": "sha256:b99607354f16fe0e80149f206891784d9d63c60e96752f83114e8908c0cee2aa"
+    },
+    {
+      "id": "C007-NG-05",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 47,
+      "title": "A per-task tangible flag, or a required P-01 step per milestone or per task (DEC-002, DEC-003). So no demo waits for P-01's go-ahead on the archive: the archive task carries an archive demo only, which is optional (Q-archive-01) and which only a milestone or checkpoint row that covers nothing but the archive task may state (C007-REQ-127).",
+      "content_hash": "sha256:d516c6174989023221aa8f6593a4792fe7855876f8dc2dde464d79a4ec84faa1"
+    },
+    {
       "id": "C007-OA-001",
       "type": "OA",
       "file": "00-ideation/options/OA-001-enforcement-level.md",
@@ -82,9 +773,2133 @@
       "title": "",
       "content_hash": "sha256:af5d0aee2675f444879fe16cdf2f5e9c5169118dec1f2894a7ebc9afd610b20f",
       "status": "draft"
+    },
+    {
+      "id": "C007-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 15,
+      "title": "Strategy whose milestones carry a demo or a demo exception",
+      "content_hash": "sha256:d16455d858b4dc6fef99658914d1158f509b46a7cf2b3dce0dd5c4e0796b900d"
+    },
+    {
+      "id": "C007-REQ-102",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 25,
+      "title": "Parts of a demo block",
+      "content_hash": "sha256:c230e0eb8edeb76dcd0f6ea6fcb0a4a8c063e1c4b2935db7584869c937d10f09"
+    },
+    {
+      "id": "C007-REQ-103",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 34,
+      "title": "Place of the demo in the strategy template",
+      "content_hash": "sha256:2565b44ed2e9955ae45022c6930b7a5e913a3b2fe4fd7bcdcb5bd711a018f551"
+    },
+    {
+      "id": "C007-REQ-104",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 43,
+      "title": "First milestone or checkpoint row shows the thinnest end-to-end path",
+      "content_hash": "sha256:04da881182c8b30c7cda9204280e00f0b145a9b64b2fdeec149bdc4fc1fe1244"
+    },
+    {
+      "id": "C007-REQ-105",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 52,
+      "title": "Later milestones and checkpoint rows each add a result",
+      "content_hash": "sha256:64044b17b756d5373e7b5a9327be6e6a7f9044e88a7e26483a4a45f230a047ab"
+    },
+    {
+      "id": "C007-REQ-106",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 61,
+      "title": "Slicing guidance in the planning skill",
+      "content_hash": "sha256:3bb8ffafdb6bec460fb4e2817b79c905dc5ae7948a884e96810a32d744118004"
+    },
+    {
+      "id": "C007-REQ-107",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 70,
+      "title": "Demos decided before the tasks are cut",
+      "content_hash": "sha256:20470054f4bd3d9168adfdb3389e146cdbf83d89b736d7dbb9dff5feff413113"
+    },
+    {
+      "id": "C007-REQ-108",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 79,
+      "title": "Hand-off order follows the demos",
+      "content_hash": "sha256:bd00b565a7c3c6b4a602459a694393e85cd93cfe3da32f66701a7a06bce2f068"
+    },
+    {
+      "id": "C007-REQ-109",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 88,
+      "title": "Demo exception with a listed reason",
+      "content_hash": "sha256:d197a76d84c8cd2bcbe9d1d9b691476ba077fa28c8a6069bfe9259150110de1e"
+    },
+    {
+      "id": "C007-REQ-110",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 97,
+      "title": "Smallest check of a foundation milestone",
+      "content_hash": "sha256:110a1692d930c93de4e7117f0df9c351e0ba00d78e8025447523a45c3f80c449"
+    },
+    {
+      "id": "C007-REQ-111",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 106,
+      "title": "Catalogue of tangible checks",
+      "content_hash": "sha256:9218d746b22ee0069b19025575eb2c8c988724b068b8115f7c08808b46d02d04"
+    },
+    {
+      "id": "C007-REQ-112",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 123,
+      "title": "Demo run placed after the last covered task",
+      "content_hash": "sha256:9ccd9ee15163decc618355dfce1c5fd943acadc78cfb59a16631866560003049"
+    },
+    {
+      "id": "C007-REQ-113",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 132,
+      "title": "Demo run carried by its carrier task",
+      "content_hash": "sha256:3262ceab90f1f9120784545ba9f12ff9a3d3d130ba2ef5aab883b4b90fa3a69c"
+    },
+    {
+      "id": "C007-REQ-114",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 141,
+      "title": "Demo run moved when the tasks change",
+      "content_hash": "sha256:a6862ba375cec502ba1db004184a45b3353d6d4d23005220d90623bff12ed3e5"
+    },
+    {
+      "id": "C007-REQ-115",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 150,
+      "title": "Demo evidence outside the approval hash",
+      "content_hash": "sha256:2e33f6b79d270498d6f3e982d5820e449e1a608069b9aa0a1da2b17965302785"
+    },
+    {
+      "id": "C007-REQ-116",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 159,
+      "title": "Evidence place named by the plan",
+      "content_hash": "sha256:1ae7b8ee9c5f51dc1846f53f982dca621e372df3afcdcb45ac6095366cc563b1"
+    },
+    {
+      "id": "C007-REQ-117",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 168,
+      "title": "`Try it` line in the plan templates",
+      "content_hash": "sha256:d3d88f7f6300a978d9bb47bb5d36b365a99853f51fbe4828620440a27792ffba"
+    },
+    {
+      "id": "C007-REQ-118",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 177,
+      "title": "`Try it` line asked for by no finding",
+      "content_hash": "sha256:0aa778bcb5571678456753283311aee1fcb3283a9b984b2600556aa47db01be6"
+    },
+    {
+      "id": "C007-REQ-119",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 186,
+      "title": "Lite plan with a checkpoint table",
+      "content_hash": "sha256:305ad8fc354eb0452d118165944f8a58197ffbddd9b44f88dfcb3d1b9ee93894"
+    },
+    {
+      "id": "C007-REQ-120",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 196,
+      "title": "Parts of a checkpoint row",
+      "content_hash": "sha256:1bef56cbdec84c540722cc887cb7144cf8d82107b77c74097daaf9a148914f2f"
+    },
+    {
+      "id": "C007-REQ-121",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 205,
+      "title": "Checkpoint table in the lite plan template",
+      "content_hash": "sha256:e89b262caeea5132600411f3492d2122277758dd2fd0a62ab94b390b4deb407e"
+    },
+    {
+      "id": "C007-REQ-122",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 214,
+      "title": "Milestone without demo and exception reported",
+      "content_hash": "sha256:13104480d02401d48a8ee13752f95d7536fc2577edb1e8d4f9e4170520094f40"
+    },
+    {
+      "id": "C007-REQ-123",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 223,
+      "title": "Lite plan without a complete checkpoint row reported",
+      "content_hash": "sha256:df34eaf58d137263485fde842a71374087ca006ddeb6c3758b048f3e3bcb091d"
+    },
+    {
+      "id": "C007-REQ-124",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 232,
+      "title": "Plans that are not open raise no demo finding",
+      "content_hash": "sha256:25d0269656ecb8e09db278fc9f71acd93aad69e2651ff034a1456c86b29c2dc7"
+    },
+    {
+      "id": "C007-REQ-125",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 241,
+      "title": "Demo runs confirmed in the hand-off step",
+      "content_hash": "sha256:b1363fa16b7a7689b715a7742c25bb9419f49419e823f71e33eb5affa799ecd4"
+    },
+    {
+      "id": "C007-REQ-126",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 250,
+      "title": "Terms that bound the catalogue in the planning skill",
+      "content_hash": "sha256:5e6fa0a700906acc4a3eede0386f7716b813dd8344a2662c1301fb2365cf0df1"
+    },
+    {
+      "id": "C007-REQ-127",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-planning/requirements.md",
+      "line": 259,
+      "title": "Archive demo only where nothing else is covered",
+      "content_hash": "sha256:032d4b2e56e782a4d93e97bc6ddad68e5a72b052dd89563f91cb3435732ce4a0"
+    },
+    {
+      "id": "C007-REQ-201",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-02-quality/requirements.md",
+      "line": 16,
+      "title": "Rubric item on the first milestone or checkpoint row",
+      "content_hash": "sha256:eb1eda3e6fdf1a4d34750c64e06b119e0a30b92fff3d0d2092d872fc59b762e0"
+    },
+    {
+      "id": "C007-REQ-202",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-02-quality/requirements.md",
+      "line": 25,
+      "title": "Rubric item on the later milestones and checkpoint rows",
+      "content_hash": "sha256:f0845eda80f59d395c6e4c82b6c317b33a5359fbdb2cf637f75544202bf50c91"
+    },
+    {
+      "id": "C007-REQ-203",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-02-quality/requirements.md",
+      "line": 34,
+      "title": "Rubric item on the substance of a demo",
+      "content_hash": "sha256:fcf5e7a9838fa94b196fb9d0f6d14101842c7d7498666982f514ec079de01c85"
+    },
+    {
+      "id": "C007-REQ-204",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-02-quality/requirements.md",
+      "line": 43,
+      "title": "Rubric item on demo exceptions",
+      "content_hash": "sha256:c7f81d252a380386abca37963e01b2f2aed372f157ab7152079420d3f0761918"
+    },
+    {
+      "id": "C007-REQ-205",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-02-quality/requirements.md",
+      "line": 52,
+      "title": "Rubric item on the demo run in the hand-off order",
+      "content_hash": "sha256:d3ac260b462db3cda854ea7a39b670616222668c427dec5aeba5be8d74c2c351"
+    },
+    {
+      "id": "C007-REQ-301",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/requirements.md",
+      "line": 13,
+      "title": "Checkpoint table carried by the upgrade to full",
+      "content_hash": "sha256:f9d4be948bbaf9e6b6ca06236d8549935bef22f09d492c193a7cfe5218d91ba1"
+    },
+    {
+      "id": "C007-REQ-302",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/requirements.md",
+      "line": 22,
+      "title": "Upgrade of a lite plan without a checkpoint table",
+      "content_hash": "sha256:eaf410b2a602470811cb2e7f39bd7fee3f8f9965e584a2049b4f8e5470e74a85"
+    },
+    {
+      "id": "C007-TS-101",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 69,
+      "title": "milestone fields still checked by LINT-PLAN-001",
+      "content_hash": "sha256:95a39515b0e74bd5c97efff0b17cc757881fa47fb3c14e3e04e53a646f8e503d"
+    },
+    {
+      "id": "C007-TS-102",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 84,
+      "title": "strategy of a full plan written by the planner",
+      "content_hash": "sha256:e939028523a5cba03714577cbeb0297f0038be76aa9c5a268c9311c5bb10f372"
+    },
+    {
+      "id": "C007-TS-103",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 97,
+      "title": "planning skill names the part of a demo block",
+      "content_hash": "sha256:85e8312ef0d49cf29e0a5dea57b2c199682925818d2769825dfd9419e911dcd2"
+    },
+    {
+      "id": "C007-TS-104",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 114,
+      "title": "parts of each demo block written by the planner",
+      "content_hash": "sha256:afca8b8fa5ec7c7274c53c676ddc435f4a95dbf059b2ca1fd79d8d2e6438f313"
+    },
+    {
+      "id": "C007-TS-105",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 149,
+      "title": "place in the strategy template",
+      "content_hash": "sha256:95a512d318d6e17736ae6b1ea182118f4df058115b445f871a693a45bbd99372"
+    },
+    {
+      "id": "C007-TS-106",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 158,
+      "title": "template filled for two milestones raises no plan finding",
+      "content_hash": "sha256:3db0014cc910991f20bc7297887696efa96af50a3a2ad45215852451dde5b36e"
+    },
+    {
+      "id": "C007-TS-107",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 175,
+      "title": "first milestone or checkpoint row of a written plan",
+      "content_hash": "sha256:b3e92b2a0dc529896d27127f6c20fe117ef7ce1a5a3407dba91b8355b242da55"
+    },
+    {
+      "id": "C007-TS-108",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 188,
+      "title": "first demo within the threshold of C007-NFR-601",
+      "content_hash": "sha256:dcd52ef87500bae322b459c02b7abeb9c50c67df7979f8d7ef127d7857d006ce"
+    },
+    {
+      "id": "C007-TS-109",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 227,
+      "title": "demo exception in the first place accepted",
+      "content_hash": "sha256:d48ab383b82adf4c46f3c515df4da67e6332259f44bb77cf05c1da607cdb3759"
+    },
+    {
+      "id": "C007-TS-110",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 242,
+      "title": "later milestones and checkpoint rows of a written plan",
+      "content_hash": "sha256:ef67e7f820b34ad75516ac9a2b163bc385ddbb344df20c9d1e6cd4e4a1037724"
+    },
+    {
+      "id": "C007-TS-111",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 258,
+      "title": "means of slicing in the planning skill",
+      "content_hash": "sha256:391698bd50f17be0ee7e2c0b8d04b4f8a1a1be9dec434099e0c2ea105dab4048"
+    },
+    {
+      "id": "C007-TS-112",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 276,
+      "title": "order of demos and tasks in the phase-plan skill",
+      "content_hash": "sha256:e03dc3185e0edb53a9818d822e63448ef2b0d49016d27b6597f274a105b76d86"
+    },
+    {
+      "id": "C007-TS-113",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 293,
+      "title": "order of the task list of a written plan",
+      "content_hash": "sha256:172134d55d3c30294f9440d1b82e3a512f542440661751fdcdf14483d1fc2143"
+    },
+    {
+      "id": "C007-TS-114",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 306,
+      "title": "ordering rule in the planning skill",
+      "content_hash": "sha256:1d44f2563d41e961d9a5208f57ee977bfb1c69ecf46302a2df0e45258aac3651"
+    },
+    {
+      "id": "C007-TS-115",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 321,
+      "title": "closed reason list in the planning skill",
+      "content_hash": "sha256:d16db660e6ccd0b4dbcdcc9a874f9b2f2560eeeeda4ccbd3293eb0184dfabf37"
+    },
+    {
+      "id": "C007-TS-116",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 336,
+      "title": "demo exceptions of a written plan",
+      "content_hash": "sha256:acef5bfee782f49efa5bc752ec362157eafacde594b4d85efb4a54ca735a9fb1"
+    },
+    {
+      "id": "C007-TS-117",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 352,
+      "title": "smallest check in the planning skill",
+      "content_hash": "sha256:c1012ec7af53d8f0593da7848105bc9a05025dcb4baf19a6ae041a7001505881"
+    },
+    {
+      "id": "C007-TS-118",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 360,
+      "title": "smallest check of each foundation exception of a written plan",
+      "content_hash": "sha256:a9a7ffd351e3621bd0b73e38c6521a29014a6d95b746ad3c9addfb9c410e3a6b"
+    },
+    {
+      "id": "C007-TS-119",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 376,
+      "title": "catalogue entry per project type",
+      "content_hash": "sha256:c6c29c0c457b885dba40dcfa3bc3adb72975a5c5df07b2b4a5a13e68f5a525cd"
+    },
+    {
+      "id": "C007-TS-120",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 395,
+      "title": "After of each milestone of a written full plan",
+      "content_hash": "sha256:144b582ac665c207c5256385ed6038aef3c523dd474553e3552cefc27bea392e"
+    },
+    {
+      "id": "C007-TS-121",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 404,
+      "title": "After of each checkpoint row of a written lite plan",
+      "content_hash": "sha256:5574c91b5889d711a48d1da4f9c9fc6672a3f2421e36572846d65ab4312b1d33"
+    },
+    {
+      "id": "C007-TS-122",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 412,
+      "title": "rule for After in the planning skill",
+      "content_hash": "sha256:b4366e826db4c6b8713a22f63d927626c46b00b9d4b85128603f6ea17c4f34aa"
+    },
+    {
+      "id": "C007-TS-123",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 490,
+      "title": "revision that adds a covered task and drops a carrier task",
+      "content_hash": "sha256:6db3adcc1d068bf6701d22eafa84eb28678083ffab5a591edafc155deaaa9623"
+    },
+    {
+      "id": "C007-TS-124",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 428,
+      "title": "demo run in the carrier tasks of a written plan",
+      "content_hash": "sha256:7f5005b2e69c0ff1d31d00ec29e98098d9359967a805ea97902b02487e4766a7"
+    },
+    {
+      "id": "C007-TS-125",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 443,
+      "title": "rule for the carrier task in the planning skill",
+      "content_hash": "sha256:7e2b50c90ecac8abd83bbdec6d07e662445919444a218f3d245fcef9cb10ccc9"
+    },
+    {
+      "id": "C007-TS-127",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 506,
+      "title": "rule for a revision in the planning skill",
+      "content_hash": "sha256:ddd44123ed111ef49a06d329f86dbbed1b17a2d7ce6dc487a7bde30c1f4e4950"
+    },
+    {
+      "id": "C007-TS-128",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 522,
+      "title": "evidence recorded after G3",
+      "content_hash": "sha256:4902c8c98988d9c1be525f006a6f6753bee45bc9aab8d2b08158f8d945dfa291"
+    },
+    {
+      "id": "C007-TS-129",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 537,
+      "title": "evidence of the same demo recorded again",
+      "content_hash": "sha256:daef0237adecfa8f0562f58923df215c9b27881a6396d93c88b0c06f86ff93fc"
+    },
+    {
+      "id": "C007-TS-130",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 545,
+      "title": "evidence of a demo of the archive itself",
+      "content_hash": "sha256:546501fa74213fa389af4fad4116e69af0da75605c354b2984f5968ef96276fa"
+    },
+    {
+      "id": "C007-TS-131",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 570,
+      "title": "evidence written into an approved plan file still makes the plan stale",
+      "content_hash": "sha256:5ac7d1f826caeb8b197c51522b5a6d029ebe0db7f5f82ab7b3a04250d32f51ba"
+    },
+    {
+      "id": "C007-TS-132",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 582,
+      "title": "evidence place in a written plan",
+      "content_hash": "sha256:7b47072bb94002f8639d2cd7a1a30abb8316a0507a655791f0d58553b25a35da"
+    },
+    {
+      "id": "C007-TS-133",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 594,
+      "title": "evidence place in the planning skill",
+      "content_hash": "sha256:3fcecdd5814e23a19c011b76e44cfac2922a8bec9e467b797f4f3af97a04c1bb"
+    },
+    {
+      "id": "C007-TS-134",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 644,
+      "title": "lite plan structure",
+      "content_hash": "sha256:4258520c5225cd5a4a6aea4583eae9301aa5f973b6af29aeab8761215438057e"
+    },
+    {
+      "id": "C007-TS-135",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 610,
+      "title": "Try it line in the plan templates",
+      "content_hash": "sha256:4da75e8ced9cc77276de4e8cca6ad36a8a584cff04e24fc61f0da1fba5456156"
+    },
+    {
+      "id": "C007-TS-136",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 625,
+      "title": "same findings with and without the Try it line",
+      "content_hash": "sha256:bc71f78c7f6df207f2174d9adaf3e5b2469f5c012897a055c3a8a08340a1d635"
+    },
+    {
+      "id": "C007-TS-137",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 655,
+      "title": "lite plan in the planning skill",
+      "content_hash": "sha256:9313cc564fa245d49c6260543a88693d9b66aac218373deb108b0cf42f498277"
+    },
+    {
+      "id": "C007-TS-138",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 668,
+      "title": "checkpoint rows of a written lite plan",
+      "content_hash": "sha256:31d0d60211b40973f3ee01f88b38cca54ff4d288a112f8072e057ed923cb620e"
+    },
+    {
+      "id": "C007-TS-139",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 679,
+      "title": "parts of a checkpoint row in the planning skill",
+      "content_hash": "sha256:124e3113e9eec103fd04970b4069c12b333eb0e3323cd1caf34df10defb21fc3"
+    },
+    {
+      "id": "C007-TS-140",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 689,
+      "title": "checkpoint table in the lite plan template",
+      "content_hash": "sha256:15682d1b2454ed71f9a693f3076a6db83e652bbb5281bdf0e67ac4348cf480b6"
+    },
+    {
+      "id": "C007-TS-141",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 698,
+      "title": "scaffolded lite plan has no complete checkpoint row",
+      "content_hash": "sha256:4ec46ef684999e5685d36914a95d0b364edc1ea7e83f5a42f82f4b9b5dbf554a"
+    },
+    {
+      "id": "C007-TS-142",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 710,
+      "title": "milestone with a complete row raises no demo-presence finding",
+      "content_hash": "sha256:f6f9120ba5b011aaf4b2258d8f7a136ad02da50cb9068f2878fea4f32c267787"
+    },
+    {
+      "id": "C007-TS-143",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 737,
+      "title": "milestone without a complete row reported",
+      "content_hash": "sha256:2ee4054e63326d1ff9baf0ad4690974125dd8435094d81cffe8abd05f13799f0"
+    },
+    {
+      "id": "C007-TS-144",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 772,
+      "title": "only the incomplete milestones are named",
+      "content_hash": "sha256:56a71d2bf70b85520e2c14e915702ec5ae5755f809c0f7ab4a58b178d46d2676"
+    },
+    {
+      "id": "C007-TS-145",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 780,
+      "title": "substance, numbers and links not checked",
+      "content_hash": "sha256:deb77fb9a80faf30556dc5c0d51501d06d1e10604bb1a148061827b085c0601a"
+    },
+    {
+      "id": "C007-TS-146",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 834,
+      "title": "open full plan without a milestone",
+      "content_hash": "sha256:9efcacf61ae9b591191d94e049b41f6c23a39810ec77a4ce284deb7c2dca8418"
+    },
+    {
+      "id": "C007-TS-147",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 849,
+      "title": "lite plan with a complete checkpoint row raises no demo-presence finding",
+      "content_hash": "sha256:38f305d68ec884abe37cba396e12102d983e299723ad84c31be42b8da9649a21"
+    },
+    {
+      "id": "C007-TS-148",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 868,
+      "title": "lite plan without a complete checkpoint row reported",
+      "content_hash": "sha256:4b7147c6d1f87fde719cb6c96d23d5c4b4e6bbf66086e4e8134d4f93176b00dd"
+    },
+    {
+      "id": "C007-TS-149",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 908,
+      "title": "demo-presence check only while the plan is open",
+      "content_hash": "sha256:a5c701508402650231071c625f1cbc8570bfc319b030dec1127bf9a862f9ac8c"
+    },
+    {
+      "id": "C007-TS-150",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 937,
+      "title": "workspace lint names the open plans only",
+      "content_hash": "sha256:0559ef98667d3b880e8c91b1f5301208d9ac794738d6be855daa6e886cab34ed"
+    },
+    {
+      "id": "C007-TS-151",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 944,
+      "title": "archived plan of CHG-001 raises no demo-presence finding",
+      "content_hash": "sha256:5de467797fb6793450da05db96012b40df724c0c50aab03183fbc363a06c130a"
+    },
+    {
+      "id": "C007-TS-152",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 196,
+      "title": "measure, threshold and entry point of C007-NFR-601 in the check of run F",
+      "content_hash": "sha256:d575b265f30b4176248b3d120822f5b922cf4937c7d8f4996a5455028cbb4319"
+    },
+    {
+      "id": "C007-TS-153",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 128,
+      "title": "form of the demo table in the planning skill",
+      "content_hash": "sha256:c1446a823627a1d28824ead550a8bb3f803481a39c4b6bbbf62675d626ab4e8d"
+    },
+    {
+      "id": "C007-TS-154",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 459,
+      "title": "demo run and archive task in the planning skill",
+      "content_hash": "sha256:77ebcd324bec35acc6dc4b471a2e204bcac4948fafc3388c73f41735a9c8a90c"
+    },
+    {
+      "id": "C007-TS-155",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 557,
+      "title": "evidence recorded before the archive stays where it is",
+      "content_hash": "sha256:34eb431c8fe072704799ff1761c6a68420a3ec3c8a07093a4ba81ac2bd6b7ef4"
+    },
+    {
+      "id": "C007-TS-156",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 826,
+      "title": "lint performs no step of a demo",
+      "content_hash": "sha256:9088fa6c91d576c71c165a66f06dcf0b4cfe45e20d59a911f63bf79552413ca9"
+    },
+    {
+      "id": "C007-TS-157",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 802,
+      "title": "demo table as the lint reads it",
+      "content_hash": "sha256:54c3e2e44243056da8b59fc528d6440c458030e9c7878866782424398cad1026"
+    },
+    {
+      "id": "C007-TS-158",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 951,
+      "title": "approval of a plan without demos that a revision reopened",
+      "content_hash": "sha256:a6b4baa9e3fe425566570ef05d1e1bf38fb15c461bc32cad650c1c7c142b1967"
+    },
+    {
+      "id": "C007-TS-159",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 966,
+      "title": "approval of a stale plan",
+      "content_hash": "sha256:b0ff7b5d56696615af76951d53e02d3cd3fc68b5499023fdf2d0e773eb08d5b3"
+    },
+    {
+      "id": "C007-TS-160",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 985,
+      "title": "gate summary counts the finding before P-01 decides",
+      "content_hash": "sha256:0a1597a100bbc620e6cf870005ca3e8d2f6948f9751de2db04c45bc75b08eb52"
+    },
+    {
+      "id": "C007-TS-161",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 894,
+      "title": "open lite plan without the file plan.md",
+      "content_hash": "sha256:7dfec4759043a0fc61843553260c5d9e896cfb2adb44e569690ef51f01d4a1c6"
+    },
+    {
+      "id": "C007-TS-162",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 474,
+      "title": "archive without the optional demo run of the archive itself",
+      "content_hash": "sha256:719bd349a66b9ddf438652b069fb3093125334f699f4a6edb40514c79e6c312e"
+    },
+    {
+      "id": "C007-TS-163",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 1003,
+      "title": "demo runs confirmed in the hand-off step of the phase-plan skill",
+      "content_hash": "sha256:c89b3d35269a0578365d63964d13d5edf8581982f1e342d6a69e6c96bd3c013b"
+    },
+    {
+      "id": "C007-TS-164",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 1020,
+      "title": "terms that bound the catalogue in the planning skill",
+      "content_hash": "sha256:e8f352bf950c0d112e93240d04e84d76c5b18f9df00982c87d07a9f2d8dbb4c9"
+    },
+    {
+      "id": "C007-TS-165",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-planning/acceptance.md",
+      "line": 1036,
+      "title": "limit on archive demos in the planning skill",
+      "content_hash": "sha256:7458de2543e877457410270798ef8b2f181c630c12a9feb6d00df71bdfa9dd25"
+    },
+    {
+      "id": "C007-TS-201",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 54,
+      "title": "item on the first milestone in the plan rubric",
+      "content_hash": "sha256:717636a7ca4248c1f1eb35b5f8c4999087c7dd2a4d5d3a7831f30c58706cc64f"
+    },
+    {
+      "id": "C007-TS-202",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 63,
+      "title": "result of the item on the first milestone",
+      "content_hash": "sha256:2dd2569cef64ea28aebe5310b598679f7330e3c38a2a717514fad9dd05103176"
+    },
+    {
+      "id": "C007-TS-203",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 86,
+      "title": "item on the later milestones in the plan rubric",
+      "content_hash": "sha256:222564cc9103e374181fce1022f0f8abf24be5274582fc5d95e9403479cabadc"
+    },
+    {
+      "id": "C007-TS-204",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 95,
+      "title": "result of the item on the later milestones",
+      "content_hash": "sha256:99d7f0d2ddf0dd2a33f83a58fd64456a03f27f8636c7849e14014e0fe9614ee5"
+    },
+    {
+      "id": "C007-TS-205",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 120,
+      "title": "item on the substance of a demo in the plan rubric",
+      "content_hash": "sha256:de7a8a6d5dd0d858fb6609610e30b9948d529aeaad3d05f2099491595cea28fe"
+    },
+    {
+      "id": "C007-TS-206",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 137,
+      "title": "result of the item on the substance of a demo",
+      "content_hash": "sha256:c6dd7d7e9a92b9bd24b5b0adf56ee57a8568d5b4ef9ced8c4223cd40bbd1d052"
+    },
+    {
+      "id": "C007-TS-207",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 175,
+      "title": "item on demo exceptions in the plan rubric",
+      "content_hash": "sha256:f93e0165f1b5b349c16a2ee82d42f29e7e2b6b1c51ae32d44318d5a6878abb87"
+    },
+    {
+      "id": "C007-TS-208",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 185,
+      "title": "result of the item on demo exceptions",
+      "content_hash": "sha256:b510557beb0085a743cc6bfc714ea402b51c1f3411ac49b71aa437ba2e1df462"
+    },
+    {
+      "id": "C007-TS-209",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 208,
+      "title": "item on the demo run in the plan rubric",
+      "content_hash": "sha256:040eccc8a59d7933ed8d2a125b10f6fca9d0c6736e23dbbaa7da2f08047c1b8e"
+    },
+    {
+      "id": "C007-TS-210",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-quality/acceptance.md",
+      "line": 220,
+      "title": "result of the item on the demo run",
+      "content_hash": "sha256:124b8ed955eba6562607a722f1c2707a4135bf5118085338aefc4ffe0ef20e3f"
+    },
+    {
+      "id": "C007-TS-301",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 36,
+      "title": "table lines moved unchanged into the strategy",
+      "content_hash": "sha256:d4d488ff97138fd27f9d3c22ecba15319187b5d13849be6c1bb4a8a1e86858bd"
+    },
+    {
+      "id": "C007-TS-302",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 46,
+      "title": "carried row accepted as the demo block or the demo exception of a milestone",
+      "content_hash": "sha256:2126bd4516e097fd92c970fee0e0e0737a11ec42e4e2c99266a9fee424f57cca"
+    },
+    {
+      "id": "C007-TS-303",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 61,
+      "title": "carried row that names no milestone gives no milestone a demo",
+      "content_hash": "sha256:338c3e75a6b52a0d68aac2af00ec168c0da895a3b3b85f825680704ca0c2492e"
+    },
+    {
+      "id": "C007-TS-304",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 81,
+      "title": "upgraded strategy without a milestone raises no finding for its carried rows",
+      "content_hash": "sha256:6e11210cc84b4caeb3348812398a08243608a4f564730e01b51bb890180ad6ff"
+    },
+    {
+      "id": "C007-TS-305",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 89,
+      "title": "forms of the checkpoint table",
+      "content_hash": "sha256:bd89545903d29760b327d65935bdaac79ac935587b1dc24fc34740c375dc9aa5"
+    },
+    {
+      "id": "C007-TS-306",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 105,
+      "title": "cell text that looks like markup, a template key or an ID stays text",
+      "content_hash": "sha256:9e00578a61db317ef81506206f8e87d4987e58658cafc88a8f730bb587aad886"
+    },
+    {
+      "id": "C007-TS-307",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 121,
+      "title": "strategy text, demo run entries and Try it lines beside the table",
+      "content_hash": "sha256:ab01ec4b1abcd73c0e9fe56dc2f92ba2b959157cb3c51d537cf425d33d4c76a2"
+    },
+    {
+      "id": "C007-TS-308",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 131,
+      "title": "IDs named by the rows preserved",
+      "content_hash": "sha256:82f23b381e6679114a73c15cbe2576485970f547a4e5cc38be35a444ada1b03c"
+    },
+    {
+      "id": "C007-TS-309",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 139,
+      "title": "table carried under a template override of the strategy",
+      "content_hash": "sha256:84d0c3cd781a6585cac372d96900dbbaf7864607ac754f8d88be92a3bdc8f4d6"
+    },
+    {
+      "id": "C007-TS-310",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 149,
+      "title": "refused upgrade leaves the table in the lite plan",
+      "content_hash": "sha256:e6df03e6808b6c4e9fe7e7dc20dd21e380441a3d27b20ed64af651bcd1af8bbf"
+    },
+    {
+      "id": "C007-TS-311",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 159,
+      "title": "second run carries nothing twice",
+      "content_hash": "sha256:092d727390d2ccda499d8f6d3055940c78d1885a95104ddfdabba0e6140a0777"
+    },
+    {
+      "id": "C007-TS-312",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 171,
+      "title": "lite plan scaffolded before CHG-007",
+      "content_hash": "sha256:5d736ebd3a500dee97ad1ed394b80d4b20dc31daa8d75e6327c538fd7fad902c"
+    },
+    {
+      "id": "C007-TS-313",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 180,
+      "title": "text that is no checkpoint table is not taken for one",
+      "content_hash": "sha256:12b00deb5da5bf0a48df84f7ff450093a79dd6edec09422de12571fa2119c08d"
+    },
+    {
+      "id": "C007-TS-314",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 211,
+      "title": "lite plan whose Strategy is empty or missing",
+      "content_hash": "sha256:65759002c8427b067b9fd050a5722f0c1360a7748b32be8d4537f340a5b7063a"
+    },
+    {
+      "id": "C007-TS-315",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 223,
+      "title": "upgrade gives no way around the demo of a milestone",
+      "content_hash": "sha256:7f60972f210b64328e91bf4914f534612303ab073af6108e9ae1885ee3a2991f"
+    },
+    {
+      "id": "C007-TS-316",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 197,
+      "title": "demo table outside Strategy moves with the text around it",
+      "content_hash": "sha256:3f26423ef4089aefd0d322654e5175f79e42d1aa308cc92d27b65c78c22df93a"
+    },
+    {
+      "id": "C007-TS-317",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 69,
+      "title": "carried row with a DoD ID accepted as the demo block of a milestone",
+      "content_hash": "sha256:c777178445cbfbf8209160e197415b77e09daa161733915ab9b6c7f84865203a"
+    },
+    {
+      "id": "C007-US-101",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 12,
+      "title": "Every milestone of a full plan shows what it delivers",
+      "content_hash": "sha256:8fc62bdb3818d91e70d8ffa3502bbe98a799fd4d2231685a5054822b101dd12d"
+    },
+    {
+      "id": "C007-US-102",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 23,
+      "title": "The planner cuts work for the earliest tangible result",
+      "content_hash": "sha256:d3dba94bd6c8bdb83e77bc268ff21376f11581a74148d115ea053c5b87af7f4c"
+    },
+    {
+      "id": "C007-US-103",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 34,
+      "title": "A milestone without a demo states a listed reason",
+      "content_hash": "sha256:f22d93f5cfbf86d59ea66fada01c5f3e11c4f54bd9ee85061298544627b95acf"
+    },
+    {
+      "id": "C007-US-104",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 45,
+      "title": "Tangible checks for every project type",
+      "content_hash": "sha256:55064c50dc651776fe3b9bfd52acddbdf6219f3e61bd8c87bb382edc18df34bb"
+    },
+    {
+      "id": "C007-US-105",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 56,
+      "title": "The hand-off brings the implementer to each demo",
+      "content_hash": "sha256:b6180c507766ddb8906f4b9ef434295d2da88a2583ec7cc91794af737f8126bb"
+    },
+    {
+      "id": "C007-US-106",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 67,
+      "title": "Recorded evidence of each demo",
+      "content_hash": "sha256:81e342004715da1e04299c381b13a5c58b851e446d1844cb8a2bfd45099c54d6"
+    },
+    {
+      "id": "C007-US-107",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 78,
+      "title": "Optional \"Try it\" line on a task",
+      "content_hash": "sha256:a2075bb8aaa3b7bdae26e050d852a2d6b265fd1bfa1984ae291431e15d4a751d"
+    },
+    {
+      "id": "C007-US-108",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 89,
+      "title": "Lite plans carry a lighter checkpoint",
+      "content_hash": "sha256:101635b726f4c75cb6d04d3256284d5cc89f1fb3e76a704b757ba0658d909635"
+    },
+    {
+      "id": "C007-US-109",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 100,
+      "title": "The lint reports a plan that names no demo",
+      "content_hash": "sha256:4a2021246a51f203186f1b6c9459b88c7583b4878289c139a67535dc38a6ddad"
+    },
+    {
+      "id": "C007-US-110",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-planning/stories.md",
+      "line": 111,
+      "title": "A stated rule for plans approved or archived before CHG-007",
+      "content_hash": "sha256:2aacab1ba7a78c1cde4c924efc76c1df574a2c2699ea98686157c8fea795c30b"
+    },
+    {
+      "id": "C007-US-201",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-02-quality/stories.md",
+      "line": 12,
+      "title": "The critic judges how the work is sliced",
+      "content_hash": "sha256:81842cc5e5db27998970b032d62ddec0c6e90704fe5719203a7a073659c5ff73"
+    },
+    {
+      "id": "C007-US-202",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-02-quality/stories.md",
+      "line": 23,
+      "title": "The critic finds token demos and weak exceptions",
+      "content_hash": "sha256:a50f51c2a84a5354bc3428e0c13ee5777a2cdfbecf8f292907d9cbcc20e6ae42"
+    },
+    {
+      "id": "C007-US-301",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/stories.md",
+      "line": 12,
+      "title": "The upgrade to full carries the lite checkpoint",
+      "content_hash": "sha256:3086c0d7665ce7beb5cbf9fb28eeaa067da6fd47cbcdbaefcdc314a4176c954a"
     }
   ],
   "edges": [
+    {
+      "from": "C007-AC-101.1",
+      "to": "C007-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-101.1",
+      "to": "C007-TS-102",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-102.1",
+      "to": "C007-TS-103",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-102.1",
+      "to": "C007-TS-104",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-102.1",
+      "to": "C007-TS-153",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-103.1",
+      "to": "C007-TS-105",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-103.1",
+      "to": "C007-TS-106",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-104.1",
+      "to": "C007-TS-107",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-104.1",
+      "to": "C007-TS-108",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-104.1",
+      "to": "C007-TS-109",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-104.1",
+      "to": "C007-TS-152",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-105.1",
+      "to": "C007-TS-110",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-106.1",
+      "to": "C007-TS-111",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-107.1",
+      "to": "C007-TS-112",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-108.1",
+      "to": "C007-TS-113",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-108.1",
+      "to": "C007-TS-114",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-109.1",
+      "to": "C007-TS-115",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-109.1",
+      "to": "C007-TS-116",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-110.1",
+      "to": "C007-TS-117",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-110.1",
+      "to": "C007-TS-118",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-111.1",
+      "to": "C007-TS-119",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-112.1",
+      "to": "C007-TS-120",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-112.1",
+      "to": "C007-TS-121",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-112.1",
+      "to": "C007-TS-122",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-113.1",
+      "to": "C007-TS-124",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-113.1",
+      "to": "C007-TS-125",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-113.1",
+      "to": "C007-TS-154",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-113.1",
+      "to": "C007-TS-162",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-114.1",
+      "to": "C007-TS-123",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-114.1",
+      "to": "C007-TS-127",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-115.1",
+      "to": "C007-TS-128",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-115.1",
+      "to": "C007-TS-129",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-115.1",
+      "to": "C007-TS-130",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-115.1",
+      "to": "C007-TS-131",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-115.1",
+      "to": "C007-TS-155",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-116.1",
+      "to": "C007-TS-132",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-116.1",
+      "to": "C007-TS-133",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-117.1",
+      "to": "C007-TS-135",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-118.1",
+      "to": "C007-TS-136",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-119.1",
+      "to": "C007-TS-134",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-119.1",
+      "to": "C007-TS-137",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-120.1",
+      "to": "C007-TS-138",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-120.1",
+      "to": "C007-TS-139",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-121.1",
+      "to": "C007-TS-140",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-121.1",
+      "to": "C007-TS-141",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-122.1",
+      "to": "C007-TS-142",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-122.1",
+      "to": "C007-TS-143",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-122.1",
+      "to": "C007-TS-144",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-122.1",
+      "to": "C007-TS-145",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-122.1",
+      "to": "C007-TS-146",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-122.1",
+      "to": "C007-TS-156",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-122.1",
+      "to": "C007-TS-157",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-123.1",
+      "to": "C007-TS-147",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-123.1",
+      "to": "C007-TS-148",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-123.1",
+      "to": "C007-TS-161",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-124.1",
+      "to": "C007-TS-149",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-124.1",
+      "to": "C007-TS-150",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-124.1",
+      "to": "C007-TS-151",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-124.1",
+      "to": "C007-TS-158",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-124.1",
+      "to": "C007-TS-159",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-124.1",
+      "to": "C007-TS-160",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-125.1",
+      "to": "C007-TS-163",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-126.1",
+      "to": "C007-TS-164",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-127.1",
+      "to": "C007-TS-165",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-201.1",
+      "to": "C007-TS-201",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-201.1",
+      "to": "C007-TS-202",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-202.1",
+      "to": "C007-TS-203",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-202.1",
+      "to": "C007-TS-204",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-203.1",
+      "to": "C007-TS-205",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-203.1",
+      "to": "C007-TS-206",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-204.1",
+      "to": "C007-TS-207",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-204.1",
+      "to": "C007-TS-208",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-205.1",
+      "to": "C007-TS-209",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-205.1",
+      "to": "C007-TS-210",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-301",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-302",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-303",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-304",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-305",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-306",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-307",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-308",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-309",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-310",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-311",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-301.1",
+      "to": "C007-TS-317",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-302.1",
+      "to": "C007-TS-312",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-302.1",
+      "to": "C007-TS-313",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-302.1",
+      "to": "C007-TS-314",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-302.1",
+      "to": "C007-TS-315",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AC-302.1",
+      "to": "C007-TS-316",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C007-AS-01",
+      "to": "C007-NFR-601",
+      "relation": "references"
+    },
+    {
+      "from": "C007-AS-02",
+      "to": "C007-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-COMP-02",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-COMP-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-COMP-05",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-COMP-06",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-112",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-113",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-114",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-116",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-119",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-120",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-01",
+      "to": "C007-REQ-127",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-COMP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-COMP-05",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-111",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-112",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-113",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-114",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-116",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-119",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-120",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-126",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-02",
+      "to": "C007-REQ-127",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-03",
+      "to": "C007-COMP-01",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-03",
+      "to": "C007-COMP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-03",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-03",
+      "to": "C007-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-03",
+      "to": "C007-REQ-125",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-REQ-201",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-REQ-202",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-REQ-203",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-REQ-204",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-REQ-205",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-04",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-05",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-05",
+      "to": "C007-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-05",
+      "to": "C007-REQ-117",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-05",
+      "to": "C007-REQ-121",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-06",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-06",
+      "to": "C007-REQ-118",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-06",
+      "to": "C007-REQ-122",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-06",
+      "to": "C007-REQ-123",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-06",
+      "to": "C007-REQ-124",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-07",
+      "to": "C007-COMP-05",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-07",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-07",
+      "to": "C007-REQ-301",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-07",
+      "to": "C007-REQ-302",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-08",
+      "to": "C007-COMP-06",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-08",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-08",
+      "to": "C007-REQ-115",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-COMP-01",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-COMP-06",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-NFR-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-NFR-601",
+      "relation": "realizes"
+    },
+    {
+      "from": "C007-COMP-09",
+      "to": "C007-NFR-601",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-01",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-01",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-01",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-02",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-02",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-03",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-04",
+      "to": "C007-DEC-005",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-04",
+      "to": "C007-NFR-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-COMP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-COMP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-COMP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-COMP-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-COMP-06",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-COMP-07",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-COMP-09",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-06",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-07",
+      "to": "C007-COMP-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-07",
+      "to": "C007-COMP-06",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-07",
+      "to": "C007-COMP-08",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-07",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-07",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-08",
+      "to": "C007-COMP-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-08",
+      "to": "C007-COMP-07",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-08",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-09",
+      "to": "C007-COMP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-09",
+      "to": "C007-COMP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-09",
+      "to": "C007-COMP-08",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-09",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-10",
+      "to": "C007-COMP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-10",
+      "to": "C007-COMP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-10",
+      "to": "C007-COMP-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-10",
+      "to": "C007-COMP-06",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-10",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-10",
+      "to": "C007-NG-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-11",
+      "to": "C007-COMP-06",
+      "relation": "references"
+    },
+    {
+      "from": "C007-CON-11",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
     {
       "from": "C007-DEC-001",
       "to": "C007-DEC-003",
@@ -126,6 +2941,671 @@
       "relation": "references"
     },
     {
+      "from": "C007-DOD-001",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-002",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-003",
+      "to": "C007-CAP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-003",
+      "to": "C007-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-003",
+      "to": "C007-TS-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-004",
+      "to": "C007-CAP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-004",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-004",
+      "to": "C007-TS-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-005",
+      "to": "C007-CAP-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-005",
+      "to": "C007-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-006",
+      "to": "C007-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-006",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-006",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-006",
+      "to": "C007-REQ-124",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-REQ-115",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-REQ-118",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-REQ-124",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-007",
+      "to": "C007-REQ-302",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-008",
+      "to": "C007-NFR-601",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-008",
+      "to": "C007-TS-107",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-008",
+      "to": "C007-TS-108",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-008",
+      "to": "C007-TS-152",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-009",
+      "to": "C007-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-009",
+      "to": "C007-NFR-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-125",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-126",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-204",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-010",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-011",
+      "to": "C007-DOD-006",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-011",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-011",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-011",
+      "to": "C007-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-011",
+      "to": "C007-REQ-302",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-117",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-121",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-126",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-204",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-012",
+      "to": "C007-TS-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-CAP-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-COMP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-CON-07",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-CON-10",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-NG-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-DOD-013",
+      "to": "C007-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-01",
+      "to": "C007-US-109",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-01",
+      "to": "C007-US-110",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-02",
+      "to": "C007-NFR-601",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-02",
+      "to": "C007-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-02",
+      "to": "C007-US-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-02",
+      "to": "C007-US-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-03",
+      "to": "C007-US-104",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-04",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-04",
+      "to": "C007-US-105",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-04",
+      "to": "C007-US-106",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-05",
+      "to": "C007-US-108",
+      "relation": "references"
+    },
+    {
+      "from": "C007-GOAL-05",
+      "to": "C007-US-301",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-06",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-07",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-08",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-COMP-09",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-114",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-115",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-116",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-117",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-118",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-119",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-120",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-121",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-124",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-125",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-204",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C007-IF-01",
+      "to": "C007-REQ-302",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-101",
+      "to": "C007-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-101",
+      "to": "C007-DEC-005",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-101",
+      "to": "C007-DOD-009",
+      "relation": "covers"
+    },
+    {
+      "from": "C007-NFR-101",
+      "to": "C007-DOD-009",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-AS-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-AS-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-DEC-005",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-DOD-008",
+      "relation": "covers"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-NFR-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-NG-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-TS-107",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-601",
+      "to": "C007-TS-108",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NG-01",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NG-02",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NG-03",
+      "to": "C007-DEC-005",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NG-04",
+      "to": "C007-US-110",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NG-05",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NG-05",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NG-05",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
       "from": "C007-OA-001",
       "to": "C007-OA-002",
       "relation": "references"
@@ -153,6 +3633,1931 @@
     {
       "from": "C007-OA-003",
       "to": "C007-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-101",
+      "to": "C007-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-101",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-101",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-101",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-101",
+      "to": "C007-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-101",
+      "to": "C007-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-AC-102.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-REQ-116",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-102",
+      "to": "C007-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-103",
+      "to": "C007-AC-103.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-103",
+      "to": "C007-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-103",
+      "to": "C007-CON-07",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-103",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-103",
+      "to": "C007-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-104",
+      "to": "C007-AC-104.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-104",
+      "to": "C007-NFR-601",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-104",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-104",
+      "to": "C007-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-104",
+      "to": "C007-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-104",
+      "to": "C007-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-105",
+      "to": "C007-AC-105.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-105",
+      "to": "C007-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-105",
+      "to": "C007-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-105",
+      "to": "C007-REQ-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-105",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-105",
+      "to": "C007-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-106",
+      "to": "C007-AC-106.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-106",
+      "to": "C007-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-106",
+      "to": "C007-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-106",
+      "to": "C007-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-107",
+      "to": "C007-AC-107.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-107",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-107",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-107",
+      "to": "C007-REQ-125",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-107",
+      "to": "C007-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-108",
+      "to": "C007-AC-108.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-108",
+      "to": "C007-NFR-601",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-108",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-108",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-108",
+      "to": "C007-TS-113",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-108",
+      "to": "C007-TS-114",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-108",
+      "to": "C007-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-109",
+      "to": "C007-AC-109.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-109",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-109",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-109",
+      "to": "C007-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-AC-110.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-REQ-204",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-110",
+      "to": "C007-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-AC-111.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-NFR-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-REQ-126",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-111",
+      "to": "C007-US-104",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-AC-112.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-112",
+      "to": "C007-US-105",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-113",
+      "to": "C007-AC-113.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-113",
+      "to": "C007-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-113",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-113",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-113",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-113",
+      "to": "C007-US-105",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-114",
+      "to": "C007-AC-114.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-114",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-114",
+      "to": "C007-US-105",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-115",
+      "to": "C007-AC-115.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-115",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-115",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-115",
+      "to": "C007-US-106",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-116",
+      "to": "C007-AC-116.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-116",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-116",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-116",
+      "to": "C007-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-116",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-116",
+      "to": "C007-US-106",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-117",
+      "to": "C007-AC-117.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-117",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-117",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-117",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-117",
+      "to": "C007-US-107",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-118",
+      "to": "C007-AC-118.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-118",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-118",
+      "to": "C007-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-118",
+      "to": "C007-US-107",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-119",
+      "to": "C007-AC-119.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-119",
+      "to": "C007-CON-08",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-119",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-119",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-119",
+      "to": "C007-US-108",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-120",
+      "to": "C007-AC-120.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-120",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-120",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-120",
+      "to": "C007-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-120",
+      "to": "C007-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-120",
+      "to": "C007-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-120",
+      "to": "C007-US-108",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-121",
+      "to": "C007-AC-121.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-121",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-121",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-121",
+      "to": "C007-US-108",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-AC-122.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-CON-07",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-CON-11",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-TS-146",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-TS-304",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-TS-315",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-122",
+      "to": "C007-US-109",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-123",
+      "to": "C007-AC-123.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-123",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-123",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-123",
+      "to": "C007-REQ-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-123",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-123",
+      "to": "C007-TS-146",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-123",
+      "to": "C007-US-109",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-124",
+      "to": "C007-AC-124.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-124",
+      "to": "C007-NG-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-124",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-124",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-124",
+      "to": "C007-US-110",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-125",
+      "to": "C007-AC-125.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-125",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-125",
+      "to": "C007-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-125",
+      "to": "C007-REQ-114",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-125",
+      "to": "C007-US-105",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-126",
+      "to": "C007-AC-126.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-126",
+      "to": "C007-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-126",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-126",
+      "to": "C007-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-126",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-126",
+      "to": "C007-US-104",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-127",
+      "to": "C007-AC-127.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-127",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-127",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-127",
+      "to": "C007-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-127",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-127",
+      "to": "C007-US-105",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-201",
+      "to": "C007-AC-201.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-201",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-201",
+      "to": "C007-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-201",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-201",
+      "to": "C007-REQ-204",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-201",
+      "to": "C007-US-201",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-AC-202.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-NG-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-202",
+      "to": "C007-US-201",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-AC-203.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-126",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-204",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-203",
+      "to": "C007-US-202",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-AC-204.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-204",
+      "to": "C007-US-202",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-AC-205.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-REQ-114",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-205",
+      "to": "C007-US-105",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-301",
+      "to": "C007-AC-301.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-301",
+      "to": "C007-CON-08",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-301",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-301",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-301",
+      "to": "C007-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-301",
+      "to": "C007-US-301",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-REQ-302",
+      "to": "C007-AC-302.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C007-REQ-302",
+      "to": "C007-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-302",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-302",
+      "to": "C007-US-110",
+      "relation": "references"
+    },
+    {
+      "from": "C007-REQ-302",
+      "to": "C007-US-301",
+      "relation": "story-of"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-DEC-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-DEC-002",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-GOAL-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-REQ-102",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-REQ-103",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-US-108",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-101",
+      "to": "C007-US-109",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-DEC-005",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-DEC-005",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-GOAL-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-NFR-601",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-NG-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-REQ-106",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-REQ-107",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-REQ-108",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-102",
+      "to": "C007-US-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-GOAL-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-GOAL-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-REQ-109",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-REQ-110",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-US-108",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-103",
+      "to": "C007-US-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-GOAL-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-OA-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-REQ-111",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-REQ-126",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-REQ-126",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-104",
+      "to": "C007-US-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-DEC-002",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-DEC-004",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-GOAL-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-NG-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-REQ-112",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-REQ-113",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-REQ-114",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-REQ-125",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-REQ-127",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-REQ-127",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-REQ-205",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-105",
+      "to": "C007-US-106",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-DEC-002",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-GOAL-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-REQ-115",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-REQ-116",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-106",
+      "to": "C007-US-105",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-DEC-002",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-DEC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-DEC-004",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-GOAL-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-GOAL-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-REQ-117",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-107",
+      "to": "C007-REQ-118",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-DEC-004",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-GOAL-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-REQ-119",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-REQ-120",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-REQ-121",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-US-101",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-US-105",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-108",
+      "to": "C007-US-301",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-DEC-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-GOAL-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-GOAL-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-NG-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-REQ-122",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-REQ-122",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-REQ-123",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-REQ-123",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-US-110",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-109",
+      "to": "C007-US-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-110",
+      "to": "C007-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-110",
+      "to": "C007-DEC-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-110",
+      "to": "C007-GOAL-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-110",
+      "to": "C007-NG-04",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-110",
+      "to": "C007-REQ-124",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-CAP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-DEC-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-GOAL-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-NG-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-REQ-201",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-REQ-202",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-US-108",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-201",
+      "to": "C007-US-202",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-CAP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-DEC-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-GOAL-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-GOAL-02",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-REQ-203",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-REQ-203",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-REQ-204",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-REQ-204",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-REQ-205",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-US-104",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-US-105",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-202",
+      "to": "C007-US-109",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-301",
+      "to": "C007-CAP-03",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-301",
+      "to": "C007-DEC-004",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-301",
+      "to": "C007-GOAL-05",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-301",
+      "to": "C007-IF-01",
+      "relation": "references"
+    },
+    {
+      "from": "C007-US-301",
+      "to": "C007-REQ-301",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-301",
+      "to": "C007-REQ-302",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C007-US-301",
+      "to": "C007-US-110",
       "relation": "references"
     }
   ]
