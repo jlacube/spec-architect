@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-01
-status: in-progress
+status: done
 depends_on: [C007-T-021]
 implements: [C007-REQ-122]
 satisfies_ac: [C007-AC-122.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-144]
 components: [C007-COMP-06, C007-COMP-09]
 risk_refs: [C007-RISK-001, C007-RISK-002, C007-RISK-003, C007-RISK-012, C007-RISK-015, C007-RISK-018, C007-RISK-021, C007-RISK-022, C007-RISK-024]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 0f5ce0c, completed_at: 2026-11-25, notes: "LINT-DEMO-001 full, reader, fixture pair; demo run as expected; both eval fixtures build, unscoped lint: TS-609 0 and C005-TS-120 0 LINT-DEMO-001; fault bench pass; npm run check: 9 steps PASS, coverage failed once on timing test C001-TS-705 under load and PASS on a rerun of the step on the same tree; bundle unchanged after one more build" }
 ---
 
 # C007-T-001 — LINT-DEMO-001 for full plans, with its fixtures and the rebuilt bundle
