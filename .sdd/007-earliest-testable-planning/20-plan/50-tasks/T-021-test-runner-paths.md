@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-01
-status: todo
+status: done
 depends_on: []
 implements: [C007-REQ-122]
 satisfies_ac: [C007-AC-122.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-144, C007-TC-138, C007-TC-139]
 components: [C007-COMP-09]
 risk_refs: [C007-RISK-025]
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: a63f8b4, completed_at: 2026-11-24, notes: "Relative test paths in the three node --test calls; 333 test files, about 15,960 characters on the command line (26,584 with absolute paths); C007-TC-138 red before and green after the edit, on Node v22.22.3 and v20.20.2; npm run check 10 of 10 PASS on Node v22.22.3, no coverage batch lost" }
 ---
 
 # C007-T-021 — Test runner passes relative paths, so the test command stays below the Windows limit
