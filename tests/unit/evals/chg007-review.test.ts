@@ -19,7 +19,8 @@ const cmp = (await load("compare.mjs")) as {
   wanted: (r: { text: string; result: string }) => { kind: string; subject?: string };
   compare: (folder: string) => { lines: string[]; total: number; passed: number; failed: number };
 };
-const { ask, reviewerArgs, criticModel } = (await load("ask.mjs")) as {
+const { ask, reviewerArgs, criticModel, readStream } = (await load("ask.mjs")) as {
+  readStream: (run: { code: number; out: string }, cases: number[]) => { problems: string[] };
   ask: (packetFile: string, folder: string, o: Record<string, unknown>) => Promise<string[]>;
   reviewerArgs: (model: string) => string[];
   criticModel: () => string;
@@ -202,6 +203,16 @@ test("C007-TC-141 — the process gets the bytes of the packet, no tool, no path
     assert.notEqual(seen["cwd"], seen["config"]);
     assert.deepEqual(seen.env, ["CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"]);
   });
+});
+
+const BUILTIN = ["cc-plugin-agents-md", "cc-plugin-telemetry", "cc-plugin-privacy", "cc-plugin-plugin-authoring"].map((name) => ({ name, path: "builtin", source: `${name}@builtin` }));
+
+test("C007-TC-141 — the four built-in plugins that P-01 accepted (2026-11-25) are stored in the record; any other entry, or one of them from another place, stops the answers", () => {
+  const read = (plugins: unknown): string[] => readStream({ code: 0, out: [{ type: "system", subtype: "init", model: "m", claude_code_version: "9.9.9", tools: [], mcp_servers: [], plugins, apiKeySource: "none" }, { type: "result", is_error: false, result: "CASE 1 | pass | x" }].map((e) => JSON.stringify(e)).join("\n") }, [1]).problems;
+  assert.deepEqual(read(BUILTIN), []);
+  assert.deepEqual(read([]), []);
+  const own = { name: "cc-plugin-own", path: "builtin", source: "cc-plugin-own@builtin" };
+  for (const bad of [[...BUILTIN, own], [own], [{ ...BUILTIN[0], path: "C:/plugins/x" }], [{ ...BUILTIN[0], source: "cc-plugin-agents-md@market" }], [{ ...BUILTIN[0], extra: 1 }], ["cc-plugin-agents-md"], [null], null, "x"]) assert.match(read(bad).join("; "), /lists plugins/, JSON.stringify(bad));
 });
 
 for (const [mode, text] of [["tools", /lists tools/], ["mcp_servers", /lists mcp_servers/], ["plugins", /lists plugins/], ["key", /not the subscription/], ["exit", /exit code 3/], ["error", /no result/], ["silent", /no result/], ["case", /no answer for case 1$/]] as const)

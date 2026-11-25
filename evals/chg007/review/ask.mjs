@@ -3,7 +3,7 @@
 // with the bytes of the packet file as its whole standard input, on P-01's subscription. No session of the eval runner.
 //   node evals/chg007/review/ask.mjs <packet.md> <folder of the record>
 //   node evals/chg007/review/ask.mjs --probe                          (a one-line input; prints the start record, stores nothing)
-// Answers are stored only when the start record lists no tool, no MCP server and no plugin, its key source is that of the
+// Answers are stored only when the start record lists no tool, no MCP server and no plugin but the accepted built-in ones, its key source is that of the
 // subscription, the process ended without an error and every case has an answer. Nothing else of the stream is kept.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -46,6 +46,13 @@ export function runProcess(bytes, { executable = claudeExecutable(), prefix = []
   });
 }
 
+/**
+ * Plugins built into the Claude Code binary that its start record lists in every mode (2.1.330, also with --safe-mode); P-01 accepted
+ * exactly these, by name, path and source (2026-11-25, docs/chg007-evidence.md). The process still has no tool and no MCP server.
+ */
+const ACCEPTED_PLUGINS = ["cc-plugin-agents-md", "cc-plugin-telemetry", "cc-plugin-privacy", "cc-plugin-plugin-authoring"].map((name) => ({ name, path: "builtin", source: `${name}@builtin` }));
+const acceptedPlugin = (p) => p !== null && typeof p === "object" && Object.keys(p).length === 3 && ACCEPTED_PLUGINS.some((a) => a.name === p.name && a.path === p.path && a.source === p.source);
+
 /** The start record and the result of a stream; why its answers do not count, when they do not. */
 export function readStream({ code, out }, cases) {
   const events = out.split(/\r?\n/).flatMap((l) => {
@@ -61,7 +68,7 @@ export function readStream({ code, out }, cases) {
   const problems = [];
   if (!start) problems.push("no start record");
   else {
-    for (const list of ["tools", "mcp_servers", "plugins"]) if (!Array.isArray(start[list]) || start[list].length > 0) problems.push(`the start record lists ${list}: ${JSON.stringify(start[list])}`);
+    for (const list of ["tools", "mcp_servers", "plugins"]) if (!Array.isArray(start[list]) || start[list].some((x) => list !== "plugins" || !acceptedPlugin(x))) problems.push(`the start record lists ${list}: ${JSON.stringify(start[list])}`);
     try {
       checkKeySource("subscription", start.api_key_source);
     } catch (e) {
