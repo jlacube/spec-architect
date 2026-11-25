@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-04
-status: in-progress
+status: done
 depends_on: [C007-T-010]
 implements: [C007-NFR-101, C007-NFR-601, C007-REQ-122, C007-REQ-123]
 satisfies_ac: [C007-AC-101.1, C007-AC-104.1, C007-AC-105.1, C007-AC-114.1, C007-AC-119.1, C007-AC-122.1, C007-AC-123.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-102, C007-TS-104, C007-TS-107, C007-TS-108, C007-TS-110, C
 components: [C007-COMP-09, C007-COMP-06]
 risk_refs: [C007-RISK-004, C007-RISK-006, C007-RISK-007, C007-RISK-008, C007-RISK-009, C007-RISK-012, C007-RISK-018]
 estimate: L
-report: { commit: c6a6684, completed_at: null, notes: "First sweep: 227 rows, 150 case files, 214 built, 12 without a workspace, 0 refused approvals, 0 findings in a file that its prompt does not name, 1 gap (evals/cap02/TS-202.eval.mjs) accepted by P-01 on 2026-11-25 (docs/chg007-evidence.md); 97 cap rows; no session ran; run.mjs unchanged; npm run check 10 of 10. Outside the targets: evals/chg007/run-case.mjs, the shared body of the three cases" }
+report: { commit: 613d914, completed_at: 2026-11-25, notes: "Reopened for P-01's answer of 2026-11-25 to the stop of case F: session cap 1.50 USD in the three cap rows and their test (first commit c6a6684); the table of the delta to C002-IF-010 in 10-spec still names 1.00 USD, the conductor's to revise before the archive; npm run check 10 of 10" }
 ---
 
 # C007-T-011 — Planner eval cases F, L and R with their cap rows, and the fixture sweep
