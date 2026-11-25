@@ -67,8 +67,8 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 | Session | Case | Result | Counts | Saved plan |
 |---|---|---|---|---|
 | 1 | F | failed: "the session ended at its spend cap"; the eleven scenarios pass on the saved plan | no (P-01's answer of 2026-11-25) | `C007-run-F-2026-11-25T10-25-39-353Z-plan.json` |
-| 2 | F | passed; 11 of 11 scenarios pass | yes | `C007-run-F-2026-11-25T13-34-38-616Z-plan.json` |
-| 3 | F | failed: C007-TS-108: 3 of 8 entries stand before C002-T-004, the carrier of the first entry-point demo (more than one third); 10 of 11 scenarios pass | yes, unless P-01's answer to the second stop says otherwise | `C007-run-F-2026-11-25T13-45-26-295Z-plan.json` |
+| 2 | F | passed; 11 of 11 scenarios pass | no (P-01's answer to the second stop) | `C007-run-F-2026-11-25T13-34-38-616Z-plan.json` |
+| 3 | F | failed: C007-TS-108: 3 of 8 entries stand before C002-T-004, the carrier of the first entry-point demo (more than one third); 10 of 11 scenarios pass | no (P-01's answer to the second stop) | `C007-run-F-2026-11-25T13-45-26-295Z-plan.json` |
 
 ### Stop of case F, 2026-11-25
 
@@ -94,12 +94,27 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
   set-up, order store, CSV writer, then the command, so three tasks stand before the carrier. Session 2 has set-up with the store, the CSV writer, the
   command (2 of 6, exactly one third); session 1 set-up with the command, the store, the export (2 of 7). The planning skill asks for the thinnest path first and says
   nothing on how the tasks of the first slice are cut.
-- **P-01's answer:** open.
+- **P-01's answer, 2026-11-25** (in the chat: "1a and 2a"; 1a): a short rule in the planning skill — no task of the first slice builds one layer
+  alone, and set-up belongs to its first task (C007-T-008, reopened) — then three new counted runs of case F on the corrected text. The limit
+  of case F and of the plan task C007-T-012 is 8.00 USD each, in the place of 5.00 USD; the session cap stays 1.50 USD. The stop rule stays.
+- **Counted runs:** the three on the corrected text take the place of sessions 2 and 3; these stay in the sums. Cases L and R have no run yet, so
+  their runs are made on the corrected text from the start.
 
 ## C007-DOD-008 — First entry-point demo in the plans of run F
 
 | Session | Entries | First entry-point demo | Carrier task | Entries before it | Percentage | C007-TS-107 / C007-TS-108 | Row of the first milestone | Counts |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 7 | C002-M-01 | C002-T-003 | 2 | 28.6 % | pass / pass | demo | no |
-| 2 | 6 | C002-M-01 | C002-T-003 | 2 | 33.3 % | pass / pass | demo | yes |
-| 3 | 8 | C002-M-01 | C002-T-004 | 3 | 37.5 % | pass / fail | demo | yes |
+| 2 | 6 | C002-M-01 | C002-T-003 | 2 | 33.3 % | pass / pass | demo | no |
+| 3 | 8 | C002-M-01 | C002-T-004 | 3 | 37.5 % | pass / fail | demo | no |
+
+## C007-DOD-004 — Blind review of the rubric
+
+### The start of the reviewer process, 2026-11-25
+
+- **Probe** (C007-T-017 step 2, Claude Code 2.1.330): no tool, no MCP server, key source `none`, model `claude-opus-5-5`; but the plugins list holds four plugins built into
+  the binary: `cc-plugin-agents-md`, `cc-plugin-telemetry`, `cc-plugin-privacy`, `cc-plugin-plugin-authoring`. The task was set `blocked`; no packet was given.
+- **P-01's answer, 2026-11-25** (in the chat: "1a and 2a"; 2a): one probe with `--safe-mode`; if its list is not empty, accept exactly these four built-in plugins by name.
+- **Result:** the probe with `--safe-mode` gave the same list. `ask.mjs` accepts these four entries by name, path `builtin` and source, and nothing else (C007-T-016, reopened);
+  the arguments of the process stay as decided. What the four plugins add to the process is not known from its record. This deviates from the words
+  of C007-ADR-006 item 3 ("the three lists are empty") by P-01's answer.

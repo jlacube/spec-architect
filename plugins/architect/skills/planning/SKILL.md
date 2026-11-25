@@ -26,7 +26,9 @@ calls or runs. Cut the work by these means:
 - Foundations limited to what the next slice uses.
 
 Write the demo of a milestone or row (Steps, Expected result, Scenarios) or its demo exception before
-you cut its covered tasks; `After` follows when the tasks have their order.
+you cut its covered tasks; `After` follows when the tasks have their order. Keep the tasks of the first
+milestone or checkpoint row few. Set-up belongs to its first task, and no task of it builds one layer
+alone: each one runs through the layers that its part of the path needs.
 
 ## Demos (full: `10-strategy.md`, lite: `plan.md`)
 

@@ -27,6 +27,11 @@ test("C007-TC-114 — review point 5: a row that becomes an exception with anoth
   assert.ok(states(skill(), ["revision", "becomes an exception with another reason than foundation", "loses its After", "former carrier task its step and entry"]));
 });
 
+// Supporting test, no case of C007-ADR-007: P-01's answer of 2026-11-25 to the second stop of case F (docs/chg007-evidence.md).
+test("C007-T-008 — the tasks of the first slice: set-up in its first task, none for one layer alone", () => {
+  assert.ok(states(skill(), ["tasks of the first milestone or checkpoint row", "Set-up belongs to its first task", "no task of it builds one layer alone"]));
+});
+
 const rubric = (): string => section(body(pluginText("skills/critique-rubrics/SKILL.md")), "Rubric — plan");
 /** The item of C007-TS-209. */
 const demoRunItem = (): string[] => itemsWith(rubricItems(rubric()), ["demo run", "last covered task", "Ordered task list", "handoff.md", "archive demo"]);
