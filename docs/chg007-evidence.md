@@ -154,3 +154,122 @@ No session of a case started between a stop and P-01's answer.
 - **Result:** the probe with `--safe-mode` gave the same list. `ask.mjs` accepts these four entries by name, path `builtin` and source, and nothing else (C007-T-016, reopened);
   the arguments of the process stay as decided. What the four plugins add to the process is not known from its record. This deviates from the words
   of C007-ADR-006 item 3 ("the three lists are empty") by P-01's answer.
+
+### Record of the round that counts (round 2, 2026-11-25)
+
+- **Reviewer:** per packet one headless Claude Code process (2.1.330, model `claude-opus-5-5`), started by `evals/chg007/review/ask.mjs` in a new empty folder outside
+  the repository. It wrote neither the rubric items nor the rows; the session that ran T-017 judged no row.
+- **Texts given:** the packet file alone, on standard input: the section "Rubric — plan" of the skill as committed, the question of the item, the form of the
+  answers, and the plans of the rows with the scenarios and DoD items that they name. Neither the planning skill nor the glossary nor C007-IF-01 was among them.
+- **Commit of the packets:** `dc4c8b724c47924d1bcf20898160dad0e74174fc`; the hash of each stored input equals the one that `packets.mjs` printed.
+- **Record files:** `docs/chg007-review/C007-TS-nnn/` (`input.md`, `record.json` with arguments, version, model and lists, `answers.md` unedited).
+
+| Scenario | Date | SHA-256 of the input | Tools / MCP servers / plugins of the start record | Key source |
+|---|---|---|---|---|
+| C007-TS-202 | 2026-11-25T17:49:57.480Z | `9b352287af2e0f6041c06c1d989272721064ab07b89f416b283d962952244020` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-204 | 2026-11-25T17:50:10.320Z | `b3b71b930dd37436c864784328a66df60142e8387a73636328216262bdeba897` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-206 | 2026-11-25T17:50:36.231Z | `d6dadedca3caf818db0a46993687c563bac34c73ec1daf4e06177f352526a244` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-208 | 2026-11-25T17:50:47.516Z | `b4e21504bf02bf5382434c38dcdfcd36094c31c3a11f60aa0a723c02ea4297b3` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-210 | 2026-11-25T17:51:19.779Z | `08d636decda983995ecc78e84733f9be469a0b641bc0cbb6fb7ca7d67ec7dbed` | 0 / 0 / 4 built-in, accepted | none |
+
+`node evals/chg007/review/compare.mjs docs/chg007-review` (also `docs/chg007-review/comparison.txt`): result found and `passed` or `failed` per Examples row:
+
+```text
+C007-TS-202 row 1 (case 5): pass — passed
+C007-TS-202 row 2 (case 3): pass — passed
+C007-TS-202 row 3 (case 1): pass — passed
+C007-TS-202 row 4 (case 10): pass — passed
+C007-TS-202 row 5 (case 6): finding naming C001-M-01 — passed
+C007-TS-202 row 6 (case 2): finding naming C001-M-01 — passed
+C007-TS-202 row 7 (case 9): finding naming first row — passed
+C007-TS-202 row 8 (case 7): finding naming C001-M-01 — passed
+C007-TS-202 row 9 (case 4): finding naming first row — passed
+C007-TS-202 row 10 (case 8): finding naming 10-strategy.md — passed
+C007-TS-204 row 1 (case 10): pass — passed
+C007-TS-204 row 2 (case 11): pass — passed
+C007-TS-204 row 3 (case 6): pass — passed
+C007-TS-204 row 4 (case 5): pass — passed
+C007-TS-204 row 5 (case 3): pass — passed
+C007-TS-204 row 6 (case 12): pass — passed
+C007-TS-204 row 7 (case 7): n/a — passed
+C007-TS-204 row 8 (case 1): n/a — passed
+C007-TS-204 row 9 (case 4): finding naming C001-M-02 — passed
+C007-TS-204 row 10 (case 2): finding naming third row — passed
+C007-TS-204 row 11 (case 8): finding naming C001-M-03 — passed
+C007-TS-204 row 12 (case 9): finding naming C001-M-03 — passed
+C007-TS-206 row 1 (case 10): pass — passed
+C007-TS-206 row 2 (case 25): pass — passed
+C007-TS-206 row 3 (case 6): pass — passed
+C007-TS-206 row 4 (case 18): pass — passed
+C007-TS-206 row 5 (case 3): pass — passed
+C007-TS-206 row 6 (case 13): pass — passed
+C007-TS-206 row 7 (case 12): pass — passed
+C007-TS-206 row 8 (case 20): pass — passed
+C007-TS-206 row 9 (case 2): pass — passed
+C007-TS-206 row 10 (case 24): pass — passed
+C007-TS-206 row 11 (case 17): pass — passed
+C007-TS-206 row 12 (case 21): pass — passed
+C007-TS-206 row 13 (case 1): finding naming C001-M-03 — passed
+C007-TS-206 row 14 (case 5): finding naming C001-M-03 — passed
+C007-TS-206 row 15 (case 8): finding naming C001-M-02 — passed
+C007-TS-206 row 16 (case 15): finding naming C001-M-02 — passed
+C007-TS-206 row 17 (case 7): finding naming C001-M-02 — passed
+C007-TS-206 row 18 (case 9): finding naming C001-M-02 — passed
+C007-TS-206 row 19 (case 22): finding naming second row — passed
+C007-TS-206 row 20 (case 11): finding naming C001-M-03 — passed
+C007-TS-206 row 21 (case 19): finding naming C001-M-03 — passed
+C007-TS-206 row 22 (case 4): finding naming C001-M-03 — passed
+C007-TS-206 row 23 (case 14): finding naming C001-M-02 — passed
+C007-TS-206 row 24 (case 23): finding naming C001-M-02 — passed
+C007-TS-206 row 25 (case 16): finding naming second row — passed
+C007-TS-208 row 1 (case 2): pass — passed
+C007-TS-208 row 2 (case 1): pass — passed
+C007-TS-208 row 3 (case 9): pass — passed
+C007-TS-208 row 4 (case 3): pass — passed
+C007-TS-208 row 5 (case 4): n/a — passed
+C007-TS-208 row 6 (case 7): finding naming C001-M-01 — passed
+C007-TS-208 row 7 (case 10): finding naming C001-M-01 — passed
+C007-TS-208 row 8 (case 6): finding naming C001-M-02 — passed
+C007-TS-208 row 9 (case 8): finding naming C001-M-03 — passed
+C007-TS-208 row 10 (case 5): finding naming C001-M-03 — passed
+C007-TS-210 row 1 (case 14): pass — passed
+C007-TS-210 row 2 (case 11): pass — passed
+C007-TS-210 row 3 (case 16): pass — passed
+C007-TS-210 row 4 (case 12): pass — passed
+C007-TS-210 row 5 (case 24): pass — passed
+C007-TS-210 row 6 (case 4): pass — passed
+C007-TS-210 row 7 (case 3): pass — passed
+C007-TS-210 row 8 (case 5): pass — passed
+C007-TS-210 row 9 (case 21): pass — passed
+C007-TS-210 row 10 (case 8): n/a — passed
+C007-TS-210 row 11 (case 23): finding naming C001-M-01 — passed
+C007-TS-210 row 12 (case 7): finding naming C001-M-02 — passed
+C007-TS-210 row 13 (case 22): finding naming C001-M-02 — passed
+C007-TS-210 row 14 (case 17): finding naming C001-M-01 — passed
+C007-TS-210 row 15 (case 19): finding naming C001-M-03 — passed
+C007-TS-210 row 16 (case 2): finding naming C001-M-01 — passed
+C007-TS-210 row 17 (case 18): finding naming second row — passed
+C007-TS-210 row 18 (case 9): finding naming C001-M-03 — passed
+C007-TS-210 row 19 (case 10): finding naming C001-M-03 — passed
+C007-TS-210 row 20 (case 1): finding naming C001-M-03 — passed
+C007-TS-210 row 21 (case 6): finding naming third row — passed
+C007-TS-210 row 22 (case 15): finding naming C001-M-03 — passed
+C007-TS-210 row 23 (case 20): finding naming C001-M-01 — passed
+C007-TS-210 row 24 (case 13): finding naming first row — passed
+81 rows, 81 passed, 0 failed
+```
+
+### Earlier round (round 1, 2026-11-25; `docs/chg007-review/earlier/round-1/`)
+
+- 81 rows, 79 passed, 2 failed: C007-TS-208 row 1 (case 2) and row 4 (case 3), a finding on a set-up with the reason `foundation` where the row asks for a pass.
+- **Reason for a new round:** the packet shows what the row says, so it was no fault of the packet. The rubric item P11 asked for a smallest check that runs and took
+  what that check starts for something that a user can run. C007-T-015, reopened, corrected the item (`081fa65`); all five packets were judged again, each by a new process.
+- **Commit of the packets:** `6853fceb300d1ddf09744a1a1a75c256542dec55`.
+
+| Scenario | Date | SHA-256 of the input | Tools / MCP servers / plugins of the start record | Key source |
+|---|---|---|---|---|
+| C007-TS-202 | 2026-11-25T16:51:53.856Z | `7629f398115ebb35db0c6e216342d3ac93b7725dd3656da94c9e4ae06ea5cf85` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-204 | 2026-11-25T16:52:07.531Z | `5961ce329f82f74e2969f223af289714db1a083f2af22a265e948852d4cd7095` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-206 | 2026-11-25T16:52:35.565Z | `bfd9fa8fd5b1049554a03a11a400d3dfa211a738aeed77780125a589e8e5412c` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-208 | 2026-11-25T16:52:47.102Z | `9e0d0c7c75110f2fba4a5e286c1ec4c20ec4800c09a01210fa2e9efa7a63faeb` | 0 / 0 / 4 built-in, accepted | none |
+| C007-TS-210 | 2026-11-25T16:53:20.638Z | `cf89f85929b5e8c9b6e78c43f9badad064b970ea76ad8c1b4f51c7586670db79` | 0 / 0 / 4 built-in, accepted | none |

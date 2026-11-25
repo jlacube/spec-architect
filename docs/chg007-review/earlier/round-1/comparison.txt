@@ -1,0 +1,82 @@
+C007-TS-202 row 1 (case 5): pass — passed
+C007-TS-202 row 2 (case 3): pass — passed
+C007-TS-202 row 3 (case 1): pass — passed
+C007-TS-202 row 4 (case 10): pass — passed
+C007-TS-202 row 5 (case 6): finding naming C001-M-01 — passed
+C007-TS-202 row 6 (case 2): finding naming C001-M-01 — passed
+C007-TS-202 row 7 (case 9): finding naming first row — passed
+C007-TS-202 row 8 (case 7): finding naming C001-M-01 — passed
+C007-TS-202 row 9 (case 4): finding naming first row — passed
+C007-TS-202 row 10 (case 8): finding naming 10-strategy.md — passed
+C007-TS-204 row 1 (case 10): pass — passed
+C007-TS-204 row 2 (case 11): pass — passed
+C007-TS-204 row 3 (case 6): pass — passed
+C007-TS-204 row 4 (case 5): pass — passed
+C007-TS-204 row 5 (case 3): pass — passed
+C007-TS-204 row 6 (case 12): pass — passed
+C007-TS-204 row 7 (case 7): n/a — passed
+C007-TS-204 row 8 (case 1): n/a — passed
+C007-TS-204 row 9 (case 4): finding naming C001-M-02 — passed
+C007-TS-204 row 10 (case 2): finding naming third row — passed
+C007-TS-204 row 11 (case 8): finding naming C001-M-03 — passed
+C007-TS-204 row 12 (case 9): finding naming C001-M-03 — passed
+C007-TS-206 row 1 (case 10): pass — passed
+C007-TS-206 row 2 (case 25): pass — passed
+C007-TS-206 row 3 (case 6): pass — passed
+C007-TS-206 row 4 (case 18): pass — passed
+C007-TS-206 row 5 (case 3): pass — passed
+C007-TS-206 row 6 (case 13): pass — passed
+C007-TS-206 row 7 (case 12): pass — passed
+C007-TS-206 row 8 (case 20): pass — passed
+C007-TS-206 row 9 (case 2): pass — passed
+C007-TS-206 row 10 (case 24): pass — passed
+C007-TS-206 row 11 (case 17): pass — passed
+C007-TS-206 row 12 (case 21): pass — passed
+C007-TS-206 row 13 (case 1): finding naming C001-M-03 — passed
+C007-TS-206 row 14 (case 5): finding naming C001-M-03 — passed
+C007-TS-206 row 15 (case 8): finding naming C001-M-02 — passed
+C007-TS-206 row 16 (case 15): finding naming C001-M-02 — passed
+C007-TS-206 row 17 (case 7): finding naming C001-M-02 — passed
+C007-TS-206 row 18 (case 9): finding naming C001-M-02 — passed
+C007-TS-206 row 19 (case 22): finding naming second row — passed
+C007-TS-206 row 20 (case 11): finding naming C001-M-03 — passed
+C007-TS-206 row 21 (case 19): finding naming C001-M-03 — passed
+C007-TS-206 row 22 (case 4): finding naming C001-M-03 — passed
+C007-TS-206 row 23 (case 14): finding naming C001-M-02 — passed
+C007-TS-206 row 24 (case 23): finding naming C001-M-02 — passed
+C007-TS-206 row 25 (case 16): finding naming second row — passed
+C007-TS-208 row 1 (case 2): finding naming C001-M-01 — failed (the row: pass)
+C007-TS-208 row 2 (case 1): pass — passed
+C007-TS-208 row 3 (case 9): pass — passed
+C007-TS-208 row 4 (case 3): finding naming first row — failed (the row: pass)
+C007-TS-208 row 5 (case 4): n/a — passed
+C007-TS-208 row 6 (case 7): finding naming C001-M-01 — passed
+C007-TS-208 row 7 (case 10): finding naming C001-M-01 — passed
+C007-TS-208 row 8 (case 6): finding naming C001-M-02 — passed
+C007-TS-208 row 9 (case 8): finding naming C001-M-03 — passed
+C007-TS-208 row 10 (case 5): finding naming C001-M-03 — passed
+C007-TS-210 row 1 (case 14): pass — passed
+C007-TS-210 row 2 (case 11): pass — passed
+C007-TS-210 row 3 (case 16): pass — passed
+C007-TS-210 row 4 (case 12): pass — passed
+C007-TS-210 row 5 (case 24): pass — passed
+C007-TS-210 row 6 (case 4): pass — passed
+C007-TS-210 row 7 (case 3): pass — passed
+C007-TS-210 row 8 (case 5): pass — passed
+C007-TS-210 row 9 (case 21): pass — passed
+C007-TS-210 row 10 (case 8): n/a — passed
+C007-TS-210 row 11 (case 23): finding naming C001-M-01 — passed
+C007-TS-210 row 12 (case 7): finding naming C001-M-02 — passed
+C007-TS-210 row 13 (case 22): finding naming C001-M-02 — passed
+C007-TS-210 row 14 (case 17): finding naming C001-M-01 — passed
+C007-TS-210 row 15 (case 19): finding naming C001-M-03 — passed
+C007-TS-210 row 16 (case 2): finding naming C001-M-01 — passed
+C007-TS-210 row 17 (case 18): finding naming second row — passed
+C007-TS-210 row 18 (case 9): finding naming C001-M-03 — passed
+C007-TS-210 row 19 (case 10): finding naming C001-M-03 — passed
+C007-TS-210 row 20 (case 1): finding naming C001-M-03 — passed
+C007-TS-210 row 21 (case 6): finding naming third row — passed
+C007-TS-210 row 22 (case 15): finding naming C001-M-03 — passed
+C007-TS-210 row 23 (case 20): finding naming C001-M-01 — passed
+C007-TS-210 row 24 (case 13): finding naming first row — passed
+81 rows, 79 passed, 2 failed

@@ -1,0 +1,46 @@
+{
+ "date": "2026-11-25T16:53:20.638Z",
+ "command": [
+  "claude",
+  "--print",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--setting-sources",
+  "",
+  "--no-session-persistence",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--model",
+  "opus"
+ ],
+ "input_sha256": "cf89f85929b5e8c9b6e78c43f9badad064b970ea76ad8c1b4f51c7586670db79",
+ "model": "claude-opus-5-5",
+ "version": "2.1.330",
+ "tools": [],
+ "mcp_servers": [],
+ "plugins": [
+  {
+   "name": "cc-plugin-agents-md",
+   "path": "builtin",
+   "source": "cc-plugin-agents-md@builtin"
+  },
+  {
+   "name": "cc-plugin-telemetry",
+   "path": "builtin",
+   "source": "cc-plugin-telemetry@builtin"
+  },
+  {
+   "name": "cc-plugin-privacy",
+   "path": "builtin",
+   "source": "cc-plugin-privacy@builtin"
+  },
+  {
+   "name": "cc-plugin-plugin-authoring",
+   "path": "builtin",
+   "source": "cc-plugin-plugin-authoring@builtin"
+  }
+ ],
+ "api_key_source": "none"
+}
