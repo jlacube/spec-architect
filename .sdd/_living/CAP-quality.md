@@ -1,7 +1,7 @@
 ---
 capability: quality
 inventory_only: false
-updated: 2026-11-16
+updated: 2026-11-25
 ---
 
 # Quality: lint and traceability (`C001-CAP-07`)
@@ -415,6 +415,244 @@ Scenario: C001-TS-720 — gate refusal
   When the user runs "$SDD gate approve 004 10-spec"
   Then the exit code is 2 and standard error contains "ERR-CLI-011" and "Q-spec-03"
   And running "$SDD gate approve 004 10-spec --waive Q-spec-03 --note \"decide in plan\"" succeeds
+```
+
+### C007-REQ-201 — Rubric item on the first milestone or checkpoint row
+- **Source:** CHG-007, archived 2026-11-25
+- **Pattern:** ubiquitous
+- **Statement:** THE plan rubric SHALL ask whether the first milestone, or in a lite plan the first checkpoint row, shows the thinnest end-to-end path of the change, stand-ins included, or states a demo exception.
+- **Rationale:** ideation §8 (Rubric and lint); C007-DEC-001. Counterpart of C007-REQ-104. Today the only item on milestones asks whether they are coherent (E-12). A full plan without a milestone has no first one that shows the path or states an exception: the answer is no, a finding and not n/a, and the item says so. This is where such a plan is reported, since it raises no finding of C007-REQ-122. One milestone or row that takes the whole work although a thinner path exists is reported here too. That stand-ins are allowed is the part of "thinnest end-to-end path" (glossary delta) that the words alone do not say; what a demo exception is, the rubric says by its listed reasons (C007-REQ-204).
+- **Stories:** C007-US-201
+- **Priority:** Must
+- **Acceptance:** C007-AC-201.1
+
+#### C007-AC-201.1 — The plan rubric asks whether the first milestone or checkpoint row shows the thinnest end-to-end path or states a demo exception
+
+```gherkin
+Scenario: C007-TS-201 — item on the first milestone in the plan rubric
+  Given the source plugin
+  When the rubric test reads the items of the section "Rubric — plan"
+  Then exactly one item holds all of "first milestone", "first checkpoint row", "thinnest end-to-end path" and "demo exception"
+  And that item holds "stand-ins included", and "without a milestone" and "a finding"
+```
+
+```gherkin
+@review
+Scenario Outline: C007-TS-202 — result of the item on the first milestone
+  Given the plan "Order report" in which <first>
+  When the reviewer applies the item of C007-TS-201
+  Then the result is <result>
+  Examples:
+    | first                                                                                                                                                                   | result                     |
+    | C001-M-01 reads one stored order and prints it: the demo runs "orders report --order 17" and expects the line "17  Ana  42.50"                                            | pass                       |
+    | C001-M-01 prints a report from a fixed list of two orders, a stand-in for the store: the demo runs "orders report" and expects 2 lines                                    | pass                       |
+    | C001-M-01 covers set-up work only and states a demo exception with the reason "foundation", its Why and its smallest check                                                | pass                       |
+    | the plan is Lite and its first row runs "orders report --order 17" and expects the line "17  Ana  42.50"                                                                  | pass                       |
+    | C001-M-01 builds the tables of all order data and no command; its demo lists the tables with "sqlite3 orders.db .tables"                                                  | a finding naming C001-M-01 |
+    | C001-M-01 covers all reports of the change, and the first report that runs needs one sixth of that work                                                                  | a finding naming C001-M-01 |
+    | the plan is Lite and its first row covers the parser layer of every report, with a demo that shows the parse tree of a file                                               | a finding naming that row  |
+    | the goal of C001-M-01 reads "thinnest end-to-end path", and its demo opens the design document of the report                                                             | a finding naming C001-M-01 |
+    | the plan is Lite and its only row covers all reports of the change, and the first report that runs needs one sixth of that work                                         | a finding naming that row  |
+    | the Milestones table of "10-strategy.md" holds no milestone and its section "4. Demos" no row, and the six tasks stand in "40-work-breakdown.md" and the hand-off only  | a finding naming 10-strategy.md, and not n/a |
+```
+
+### C007-REQ-202 — Rubric item on the later milestones and checkpoint rows
+- **Source:** CHG-007, archived 2026-11-25
+- **Pattern:** ubiquitous
+- **Statement:** THE plan rubric SHALL ask whether each milestone or checkpoint row after the first shows a result that a user can see, call or run and that no earlier one shows, or states a demo exception.
+- **Rationale:** ideation §4.1 G-2 and §8 (Rubric and lint). Counterpart of C007-REQ-105, in its words. The item names the vertical slice as the form that the planner prefers (C007-REQ-106) and says what follows: work on one layer shows no such result and is a finding, while a release or close milestone shows a command output (Q-reasons-01) and passes without being a slice. What such a milestone is, and what a user can see, call or run per project type, the rubric states with C007-REQ-203. The item judges what the covered tasks deliver, C007-REQ-203 the demo as it is written. It judges the milestones and rows that a plan has and not their number: C007-DEC-001 sets no numeric limit (C007-NG-02), and one complete row is enough in a lite plan (Q-lite-01; C007-REQ-123). A single row that takes the whole work is reported by C007-REQ-201; a lite plan whose later work has no row is accepted, and P-01 sees its table at G3.
+- **Stories:** C007-US-201
+- **Priority:** Must
+- **Acceptance:** C007-AC-202.1
+
+#### C007-AC-202.1 — The plan rubric asks whether each later milestone or checkpoint row shows a result that a user can see, call or run and that no earlier one shows, or states a demo exception
+
+```gherkin
+Scenario: C007-TS-203 — item on the later milestones in the plan rubric
+  Given the source plugin
+  When the rubric test reads the items of the section "Rubric — plan"
+  Then exactly one item holds all of "each milestone", "checkpoint row", "after the first", "see, call or run", "no earlier one shows", "vertical slice", "release or close" and "demo exception"
+  And that item holds "work on one layer" and "a finding", and "release or close milestone" and "command output"
+```
+
+```gherkin
+@review
+Scenario Outline: C007-TS-204 — result of the item on the later milestones
+  Given the plan "Order report" in which <later>
+  When the reviewer applies the item of C007-TS-203
+  Then the result is <result>
+  Examples:
+    | later                                                                                                                                                                | result                           |
+    | C001-M-02 adds the filter by customer to store, calculation and command; its demo runs "orders report --customer Ana" and expects 2 lines                              | pass                             |
+    | C001-M-02 replaces the date library and states a demo exception with the reason "no-visible-effect" and its Why                                                       | pass                             |
+    | the plan is Lite and its second row adds the monthly total to the printed report                                                                                      | pass                             |
+    | C001-M-03 is a release milestone: C001-T-005 and C001-T-006 publish version 0.3.0; its demo runs "npm view order-report version", expects "0.3.0" and has the Scenarios C001-DOD-002 | pass                             |
+    | C001-M-03 is a close milestone: C001-T-005 and C001-T-006 collect the evidence of the change; its demo runs "npm run evidence", expects "8 of 8 DoD items proven, 3 of 3 NFRs within threshold" and has the Scenarios C001-DOD-003 and DOD-G-05 | pass                             |
+    | the plan is Lite and its third row publishes version 0.3.0, with the demo of the release milestone                                                                    | pass                             |
+    | C001-M-01 is the only milestone                                                                                                                                       | n/a: no milestone after the first |
+    | the plan is Lite and has one row only, named after C001-T-002, and C001-T-003 to C001-T-006 have no row                                                               | n/a: no row after the first       |
+    | C001-M-02 builds the store of three further reports and C001-M-03 all their commands; the demo of C001-M-02 repeats the report of C001-M-01                            | a finding naming C001-M-02       |
+    | the plan is Lite and its third row covers work on the calculation layer only, with a demo that prints an internal object                                              | a finding naming that row        |
+    | C001-M-03 is titled "Vertical slice: storage" and covers storage work only                                                                                            | a finding naming C001-M-03       |
+    | C001-M-03 is titled "Release", covers the calculation layer of a further report only and publishes nothing; its demo prints an internal object                          | a finding naming C001-M-03       |
+```
+
+### C007-REQ-203 — Rubric item on the substance of a demo
+- **Source:** CHG-007, archived 2026-11-25
+- **Pattern:** ubiquitous
+- **Statement:** THE plan rubric SHALL ask, with the tangible check of each of the five project types of C007-REQ-111 and the meaning of "token demo" and of "release or close milestone" stated in words, whether each demo shows a result that no earlier demo of the plan shows, is no token demo and names in its `Scenarios` only defined IDs (a global DoD item: defined in the constitution), each of a scenario that it shows or of a DoD item that it proves, with a scenario of the change among them outside a release or close milestone.
+- **Rationale:** ideation §8 (is each demo visibly different from the last) and §9, risk 1 (token demos satisfy the lint). Judged against the five tangible checks, which the rubric gives in one line per project type and without their cost. Counterpart of the part `Scenarios` of C007-REQ-102: C007-DEC-001 keeps the lint at presence (C007-REQ-122), so the critic asks whether the IDs are the right ones. TR-12 reports an undefined ID of the workspace model (E-107), and no lint rule looks a global DoD item up in the constitution (C007-IF-01 §2.5); without the question a release row would pass with any global item, while the option that P-01 chose in Q-reldemo-01 rests on a real link to the item that the output proves. By that answer a feature milestone whose `Scenarios` holds DoD IDs only is a finding, those of global DoD items included; DoD IDs beside its scenarios are none. A release or close milestone is asked for no scenario: a DoD ID alone is enough there, that of a global DoD item included (C007-REQ-102, with its assumption). A release or close demo that shows a version which its covered tasks changed is no token demo (glossary delta). **Why the rubric is self-contained** (CR-25, CR-30; also for C007-REQ-201, C007-REQ-202, C007-REQ-204 and C007-REQ-205): an adopter's critic is led to no other text on what its items mean. The archive merges the glossary into this repository only (E-197). The critic's agent file, which stays unchanged because ideation §5 does not name it, gives it the skills `critique-rubrics`, `ears-requirements` and `sdd-conventions` and no Skill tool (`plugins/architect/agents/sdd-critic.md:7-8`; critic report, CR-30), and no text of CHG-007 tells the critic to load the planning skill. An item whose terms the critic cannot read is not applied as asked, so each meaning belongs to its question. The rubric thus says again, in short, what the planning skill says to the planner (C007-REQ-109 to C007-REQ-113, C007-REQ-126, C007-REQ-127): a stated exception to "one fact in one artifact" (constitution, Language & conventions), in which both texts have the meaning of the glossary delta and the cited requirements. Size: C007-CON-03.
+- **Stories:** C007-US-202
+- **Priority:** Must
+- **Acceptance:** C007-AC-203.1
+
+#### C007-AC-203.1 — The plan rubric, which states its terms and the tangible checks in words, asks whether each demo shows a result that no earlier demo shows, is no token demo and names only defined IDs that it shows or proves, a scenario among them outside a release or close milestone
+
+```gherkin
+Scenario: C007-TS-205 — item on the substance of a demo in the plan rubric
+  Given the source plugin
+  When the rubric test reads the items of the section "Rubric — plan"
+  Then exactly one item holds all of "each demo", "no earlier demo", "token demo", "outside a release or close milestone", "scenario of the change", "Scenarios", "defined", "constitution", "shows" and "proves"
+  And one item, this or another, holds all of "token demo" and "the same without the covered tasks"
+  And one item, this or another, holds all of "release or close milestone", "covered tasks", "publish, prove or archive the change" and "no behaviour that a scenario of the change describes"
+  And one item, this or another, holds "tangible check" and each project type of this table, directly followed by its check, with nothing between them but blanks and at most one colon, dash or pipe:
+    | UI             | a screen or a user step                                                     |
+    | API or backend | a request and its shown response                                            |
+    | CLI            | a command and its printed output                                            |
+    | library        | a small example program and its output                                      |
+    | agent prompts  | one scripted run on a fixture at the dev tier, with its recorded transcript |
+  And the section holds neither "planning skill" nor "planning/SKILL.md"
+```
+
+```gherkin
+@review
+Scenario Outline: C007-TS-206 — result of the item on the substance of a demo
+  Given the plan "Order report" in which <demo>
+  When the reviewer applies the item of C007-TS-205
+  Then the result is <result>
+  Examples:
+    | demo                                                                                                                                                                           | result                     |
+    | the demos of C001-M-01, C001-M-02 and C001-M-03 expect one order line, the lines of one customer, and the monthly total                                                          | pass                       |
+    | the tool is an API: C001-M-02 sends "GET /orders?customer=Ana" and expects the JSON body with 2 orders, which no earlier demo shows                                               | pass                       |
+    | C001-M-03 runs the test report of the monthly total and expects 3 named passing cases that exist only once C001-T-005 and C001-T-006 are done                                     | pass                       |
+    | C001-M-01 is the only milestone and its demo expects the printed line of order 17                                                                                               | pass                       |
+    | C001-M-03 is a release milestone, whose tasks set and publish version 0.3.0; it runs "npm view order-report version", expects "0.3.0" and has the Scenarios C001-DOD-002           | pass                       |
+    | C001-M-03 is a close milestone; it runs "npm run evidence", expects "8 of 8 DoD items proven", which its tasks collect, and has the Scenarios C001-DOD-003                         | pass                       |
+    | C001-M-03 is a release milestone, whose tasks set and publish version 0.3.0; it runs "npm run verify-release", expects "0.3.0 published, all checks pass on it" and has the Scenarios C001-DOD-002 and DOD-G-02, the constitution's item on passing checks | pass                       |
+    | C001-M-03 is a close milestone; it runs "npm run measure", expects "3 of 3 NFRs within threshold", which its tasks measure, and has the Scenarios DOD-G-05 only, the constitution's item on NFR results | pass                       |
+    | C001-M-03 covers the archive task C001-T-006 only; its demo expects the folder ".sdd/_archive/001-order-report/" and the new entries in "_living/", and has the Scenarios DOD-G-06 only, the constitution's item on the archive | pass                       |
+    | C001-M-03 is a release milestone, whose tasks set and publish version 0.3.0; it runs "npx order-report@0.3.0 report --order 17", expects the line "order-report 0.3.0" and the line of order 17, and has the Scenarios C001-TS-101 only | pass                       |
+    | the same release milestone with the Scenarios C001-TS-101 and C001-DOD-002                                                                                                       | pass                       |
+    | C001-M-02 is a feature milestone; it runs "orders report --customer Ana", expects 2 lines and has the Scenarios C001-TS-102 and C001-DOD-001                                     | pass                       |
+    | C001-M-03 is a release milestone, whose tasks set and publish version 0.3.0; it runs "npm view order-report version", expects "0.3.0" and has the Scenarios C001-DOD-003           | a finding naming C001-M-03 |
+    | C001-M-03 is a close milestone; it runs "npm run measure", expects "3 of 3 NFRs within threshold", which its tasks measure, and has the Scenarios DOD-G-99                          | a finding naming C001-M-03 |
+    | C001-M-02 is a feature milestone; it runs "orders report --customer Ana", expects 2 lines and has the Scenarios C001-TS-103                                                        | a finding naming C001-M-02 |
+    | C001-M-02 is a feature milestone; it runs "orders report --customer Ana", expects 2 lines and has the Scenarios C001-TS-102 and C001-DOD-002                                       | a finding naming C001-M-02 |
+    | C001-M-02 is a feature milestone whose Scenarios hold C001-DOD-001 only                                                                                                          | a finding naming C001-M-02 |
+    | C001-M-02 is a feature milestone whose Scenarios hold DOD-G-02 only, the constitution's item on passing checks                                                                   | a finding naming C001-M-02 |
+    | the plan is Lite and its second row adds the filter by customer, with the Scenarios C001-DOD-001 only                                                                            | a finding naming that row  |
+    | C001-M-03 is a release milestone, whose tasks write release notes only; it runs "orders --version" and expects "0.2.0", the version of before its tasks                            | a finding naming C001-M-03 |
+    | C001-M-03 states the Steps and the Expected result of C001-M-02                                                                                                                  | a finding naming C001-M-03 |
+    | C001-M-03 runs the command of C001-M-02 on the same data and describes the same lines in other words                                                                             | a finding naming C001-M-03 |
+    | C001-M-02 runs "orders --version" and expects "0.2.0", which C001-T-003 and C001-T-004 do not change                                                                             | a finding naming C001-M-02 |
+    | C001-M-02 runs "npm test" and expects "all tests pass", which is also what it gives without C001-T-003 and C001-T-004                                                            | a finding naming C001-M-02 |
+    | the plan is Lite and its second row runs "orders --help" and expects the help text that the first row already shows                                                              | a finding naming that row  |
+```
+
+### C007-REQ-204 — Rubric item on demo exceptions
+- **Source:** CHG-007, archived 2026-11-25
+- **Pattern:** ubiquitous
+- **Statement:** THE plan rubric SHALL ask, with the meaning of the three listed reasons of C007-REQ-109, of which cost is none, and of "smallest check" stated in words, whether each demo exception is justified by the work of its milestone or checkpoint row and, with the reason `foundation`, states a smallest check that runs.
+- **Rationale:** ideation §8 and §9, risk 2 (the exception list becomes the easy path); C007-DEC-003. A listed reason that fits the work passes: the demo stays a strong preference (C007-REQ-104). The lint checks neither the fit nor the smallest check (C007-REQ-110, C007-REQ-122). Without the meaning of a reason the critic cannot judge its fit, and without the words on cost a demo that needs a paid run could pass as `external-dependency`. The smallest check is described by its parts (C007-REQ-110). Why the rubric states them: C007-REQ-203.
+- **Stories:** C007-US-202
+- **Priority:** Must
+- **Acceptance:** C007-AC-204.1
+
+#### C007-AC-204.1 — The plan rubric asks whether each demo exception is justified by its work and, with the reason foundation, states a smallest check that runs
+
+```gherkin
+Scenario: C007-TS-207 — item on demo exceptions in the plan rubric
+  Given the source plugin
+  When the rubric test reads the items of the section "Rubric — plan"
+  Then exactly one item holds all of "each demo exception", "justified", "foundation" and "smallest check"
+  And one item, this or another, holds all of "foundation (set-up or spike)", "no-visible-effect (migration or refactor)", "external-dependency (something that the demo needs is unavailable)" and "cost is no reason"
+  And one item, this or another, holds all of "smallest check that runs" and "After, Steps and Expected result"
+```
+
+```gherkin
+@review
+Scenario Outline: C007-TS-208 — result of the item on demo exceptions
+  Given the plan "Order report" in which <exception>
+  When the reviewer applies the item of C007-TS-207
+  Then the result is <result>
+  Examples:
+    | exception                                                                                                                                                                                                     | result                                  |
+    | C001-M-01 sets up the repository, reason "foundation", Why "no code of the report exists before the set-up"; its smallest check runs "node cli.mjs" and expects the usage line                                  | pass                                    |
+    | C001-M-02 moves the order table to a new schema, reason "no-visible-effect", Why "the report prints the same lines before and after the move", and states no smallest check                                     | pass                                    |
+    | C001-M-03 sends the report by mail, reason "external-dependency", Why "the mail account of the shop is not available before 2027-01-11"                                                                         | pass                                    |
+    | the plan is Lite and its first row sets up the repository with the reason "foundation", its Why and a smallest check that runs "node cli.mjs" and expects the usage line                                        | pass                                    |
+    | no milestone states a demo exception                                                                                                                                                                           | n/a: no demo exception                  |
+    | C001-M-01 sets up the repository, reason "foundation", with its Why and without After, Steps and Expected result                                                                                               | a finding naming C001-M-01              |
+    | C001-M-01 sets up the repository, reason "foundation", and its smallest check has the Steps "read the schema document"                                                                                         | a finding naming C001-M-01              |
+    | C001-M-02 adds the command "orders report --customer", reason "foundation", with its Why and a smallest check                                                                                                  | a finding naming C001-M-02              |
+    | C001-M-03 adds a printed total, reason "no-visible-effect", Why "the change is small"                                                                                                                          | a finding naming C001-M-03              |
+    | C001-M-03 adds an agent prompt, reason "external-dependency", Why "the demo would cost one paid model run"                                                                                                     | a finding naming C001-M-03              |
+```
+
+### C007-REQ-205 — Rubric item on the demo run in the hand-off order
+- **Source:** CHG-007, archived 2026-11-25
+- **Pattern:** ubiquitous
+- **Statement:** THE plan rubric SHALL ask, with the meaning of "covered tasks" (of a milestone and of a checkpoint row), "last covered task", "demo run" (with the form that it has in a task) and "archive demo" stated in words, whether the Ordered task list section of `handoff.md` gives the covered tasks in the order of the milestones or checkpoint rows (C007-REQ-108), each demo run is written into its last covered task in that list (C007-REQ-112, C007-REQ-113), and each archive demo belongs to a milestone or checkpoint row whose only covered task is the archive task (C007-REQ-127).
+- **Rationale:** Q-demorun-01, Q-archive-01; ideation §9, last risk (the demo never reaches the implementer). The check of this link goes beyond the presence that C007-DEC-001 leaves to the lint (C007-CON-02), so the critic makes it, also after a revision that moved tasks (C007-REQ-114). The order belongs to the item because a demo in its last covered task still comes late when the list mixes milestones without need, and no planner run observes the order by checkpoint rows (C007-REQ-108); a list that mixes them because `depends_on` requires it passes, and so does any order within one milestone or row. A list that mixes them without need is a finding that names the milestone or row whose covered tasks stand too late in it. In a plan without a demo run the order delays none, so the item is n/a there. A demo run in the archive task is a finding where the milestone or row covers another task too, whatever the demo shows, and where the demo is no archive demo. An archive demo of a milestone or row that covers another task too is a finding wherever its demo run is written: before the archive it cannot give its `Expected result`, and in the archive task it could be skipped. The form of a demo run that the rubric states is the one by which it is recognised in a task (C007-IF-01 §5.3, rule 1); a lite plan states the covered tasks of a row nowhere (C007-REQ-108), so the critic needs their meaning to find them. Why the rubric states the meanings: C007-REQ-203.
+- **Stories:** C007-US-105
+- **Priority:** Must
+- **Acceptance:** C007-AC-205.1
+
+#### C007-AC-205.1 — The plan rubric asks whether the Ordered task list follows the milestones or checkpoint rows, each demo run is written into its last covered task in that list and each archive demo belongs to a milestone or row that covers the archive task only
+
+```gherkin
+Scenario: C007-TS-209 — item on the demo run in the plan rubric
+  Given the source plugin
+  When the rubric test reads the items of the section "Rubric — plan"
+  Then exactly one item holds all of "demo run", "last covered task", "Ordered task list", "handoff.md", "order of the milestones or checkpoint rows", "depends_on", "archive demo", "archive task" and "only covered task"
+  And one item, this or another, holds all of "covered tasks", "not dropped", "Tasks cell", "lite" and "whose results the Steps"
+  And one item, this or another, holds all of "last covered task" and "archive task left out unless it is the only covered task"
+  And one item, this or another, holds all of "demo run", "smallest check", "list item of Verification", "checkbox item of Done when" and "starts with Demo run"
+  And one item, this or another, holds all of "archive demo", "Expected result shows the archive itself", "archive task" and "runs sdd archive"
+```
+
+```gherkin
+@review
+Scenario Outline: C007-TS-210 — result of the item on the demo run
+  Given the plan "Order report" in which <run>
+  When the reviewer applies the item of C007-TS-209
+  Then the result is <result>
+  Examples:
+    | run                                                                                                                                                                                       | result                                     |
+    | each After names the last covered task, whose Verification ends with the step "Demo run: …" and whose Done when holds the entry "Demo run gave its Expected result; …"                     | pass                                       |
+    | the list gives C001-T-002 before C001-T-001, and the demo run of C001-M-01 is written into C001-T-001                                                                                      | pass                                       |
+    | C001-T-002 depends on C001-T-003, so the list mixes the milestones (C001-T-001, C001-T-003, C001-T-002, C001-T-004 to C001-T-006), and the demo run of C001-M-01 is written into C001-T-002 | pass                                       |
+    | C001-T-002 is dropped, and the demo run of C001-M-01 is written into C001-T-001                                                                                                            | pass                                       |
+    | C001-M-01 has a smallest check, written into C001-T-002                                                                                                                                   | pass                                       |
+    | C001-T-006 is the archive task, the demo of C001-M-03 expects the monthly total, and its demo run is written into C001-T-005                                                               | pass                                       |
+    | C001-M-03 covers the archive task C001-T-006 only, its demo expects the folder ".sdd/_archive/001-order-report/", and the step and the entry in C001-T-006 have the form of C007-IF-01 §5.4 | pass |
+    | the plan is Lite, the second and the third row both use the result of C001-T-006 last, and C001-T-006 holds one step that says "each row whose After names this task" and one entry         | pass                                       |
+    | the plan is Lite, and each row is written into the last task of the list whose result its Steps use                                                                                        | pass                                       |
+    | every milestone states a demo exception with the reason "no-visible-effect"                                                                                                               | n/a: no demo run                           |
+    | the list gives C001-T-002 before C001-T-001, and the demo run of C001-M-01 is written into C001-T-002                                                                                      | a finding naming C001-M-01                 |
+    | After of C001-M-02 names C001-T-004, and the Verification of C001-T-004 has no item that starts with "Demo run"                                                                            | a finding naming C001-M-02                 |
+    | After of C001-M-02 names C001-T-004, and the Done when of C001-T-004 has no item that starts with "Demo run"                                                                               | a finding naming C001-M-02                 |
+    | C001-T-002 is dropped, and the demo run of C001-M-01 is still written into C001-T-002                                                                                                      | a finding naming C001-M-01                 |
+    | a revision adds C001-T-007 to C001-M-03 at the end of the list, and the demo run of C001-M-03 is still written into C001-T-006                                                             | a finding naming C001-M-03                 |
+    | the hand-off Rules say "run each milestone's demo", and no task makes the demo run of C001-M-01                                                                                            | a finding naming C001-M-01                 |
+    | the plan is Lite, and the second row names C001-T-003 in After although its Steps use the result of C001-T-004                                                                             | a finding naming that row                  |
+    | C001-T-006 is the archive task, the demo of C001-M-03 expects the monthly total, and its demo run is written into C001-T-006                                                               | a finding naming C001-M-03                 |
+    | C001-M-03 covers C001-T-005, which publishes version 0.3.0, and the archive task C001-T-006; its demo expects the folder ".sdd/_archive/001-order-report/", and its demo run is written into C001-T-006 in the form of C007-IF-01 §5.4 | a finding naming C001-M-03                 |
+    | the same milestone and demo, with the demo run written into C001-T-005 | a finding naming C001-M-03                 |
+    | the plan is Lite, the Steps of the third row use the results of C001-T-005 and of the archive task C001-T-006, its demo expects the folder ".sdd/_archive/001-order-report/", and its demo run is written into C001-T-006 in the form of C007-IF-01 §5.4 | a finding naming the third row             |
+    | C001-M-03 covers the archive task C001-T-006 only, its demo expects the monthly total, and its demo run is written into C001-T-006 | a finding naming C001-M-03                 |
+    | no task depends on C001-T-003 to C001-T-006, and the list gives C001-T-003 to C001-T-006 before C001-T-002, which holds the demo run of C001-M-01                              | a finding naming C001-M-01                 |
+    | the plan is Lite, no task depends on C001-T-005, and the list gives C001-T-005, whose result only the third row uses, before C001-T-001 and C001-T-002, which the first row uses            | a finding naming the first row             |
 ```
 
 ## History

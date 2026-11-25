@@ -51,7 +51,7 @@ name. One build failed for another reason:
 ## C007-DOD-009 — Eval sessions of CHG-007
 
 Claude Code 2.1.330, REF-WIN, dev tier, one runner call per session. The cost of a subscription session is notional. Result files under
-`evals/results/`. Limits: session cap 1.00 USD, 3.00 USD per case, 5 USD per plan task (C007-NFR-101); from P-01's answer of 2026-11-25 on (below) session cap 1.50 USD, case limit 5.00 USD for F and 4.50 USD for each of L and R.
+`evals/results/`. Limits: session cap 1.00 USD, 3.00 USD per case, 5 USD per plan task (C007-NFR-101); from P-01's answers of 2026-11-25 on (below) session cap 1.50 USD and case limit 4.50 USD for each of L and R; for F 5.00 USD by the first answer and 8.00 USD, for the plan task C007-T-012 too, by the second. The revised specification (G2 `585367e`) names these values.
 
 | # | Result file | Case | Task | Commit of the run | Auth | `caps.usd` | `cost_usd` (overshoot above the cap) | Sum of the case | Sum of the task |
 |---|---|---|---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
   of C007-NFR-101, which lets P-01's recorded answer set them; the limit of 5 USD per plan task stays. Session 1 does not count and stays in the sums. No
   text that a run reads changes. The stop rule stays: any failed run, or a sum that has reached the limit of its case, stops the case.
 - **What follows from it:** the cap rows of `evals/harness/caps.mjs` and their test change (C007-T-011, reopened). The table of the delta to C002-IF-010
-  §2.2 (`10-spec/50-interfaces/README.md`) names 1.00 USD for the three rows; its text is the conductor's to revise before the archive.
+  §2.2 (`10-spec/50-interfaces/README.md`) named 1.00 USD for the three rows; the conductor revised it to 1.50 USD on 2026-11-25 (G2 `585367e`).
 
 ### Second stop of case F, 2026-11-25
 
@@ -580,8 +580,8 @@ DOD-G-01: the `@eval` scenarios pass in 3 of 3 counted runs of each case (C007-D
 - **C007-DOD-004:** 81 of 81 rows `passed` in the round that counts; the earlier round is kept.
 - **C007-DOD-008:** counted runs 0 of 4 entries (0 %) before the first entry-point demo, each with C007-TS-107 and C007-TS-108 passed; the first milestone's row is a demo row in each.
 - **C007-DOD-009:** 12 sessions, all on the subscription; sums F 5.9956, L 2.4732 and R 1.6247 USD, within the limits of P-01's answers (8.00, 4.50 and 4.50 USD). The session cap of sessions 2 to 12 is 1.50 USD by P-01's
-  first answer, where this item, the delta to C002-IF-010 §2.2 and C007-NFR-101 name 1.00 USD. **Open for the conductor before the archive:** the revision of that table (`10-spec/50-interfaces/README.md`),
-  so that the living contract does not get 1.00 USD.
+  first answer; session 1 ran at 1.00 USD and does not count. This item, the delta to C002-IF-010 §2.2 and C007-NFR-101 name these values since the conductor's revision of 2026-11-25 (G2 `585367e`, G3 `83571ee`), which
+  changes no file that was checked on X.
 - **Texts of the counted runs compared with X:** the runs were made on `b94fc2b` (F), `e6d9434` (L) and `9d68c22` (R). Between each of them and X the only difference in `plugins/architect`, `evals/chg007`,
   `evals/chg005/plan-fixtures.mjs`, `evals/harness`, `src` and `scripts` is `plugins/architect/skills/critique-rubrics/SKILL.md` (`081fa65`), a skill that the planner (skills `planning`, `sdd-conventions`) does not load. No run is affected.
 
@@ -625,7 +625,7 @@ Reviewed by the implementer (Claude Code session of C007-T-019), 2026-11-25, by 
 | C007-IF-01 §8 and `errors.md`, LINT-DEMO-001 | `src/lint/rules/demo-001.ts`: condition, subject, line, IDs, details, fix and severity | matches; C007-TS-142 to C007-TS-151 |
 | C001-IF-06 §3 and C001-IF-03 §3, deltas | `templates/lite/20-plan/plan.md`, `templates/full/20-plan/50-tasks/` | matches |
 | C006-REQ-109, C006-REQ-110 and C007-IF-01 §9, upgrade | `src/workspace/upgrade.ts`, unchanged | matches; C007-TS-301 to C007-TS-317 |
-| C002-IF-010 §2.2, delta: three cap rows | `evals/harness/caps.mjs` | the rows are there with 1.50 USD, the table names 1.00 USD: P-01's answer of 2026-11-25; the revision of the table is open for the conductor |
+| C002-IF-010 §2.2, delta: three cap rows | `evals/harness/caps.mjs` | matches: 1.50 USD in the rows and, since the revision of 2026-11-25 (G2 `585367e`), in the table; C007-TC-129 |
 
 ## DOD-G-05 — NFR results
 
@@ -634,3 +634,18 @@ C007-NFR-101: C007-DOD-009. C007-NFR-601: C007-DOD-008. Inherited: sizes C007-DO
 ## DOD-G-07 — Open spec defects
 
 `sdd status`, 2026-11-25: CHG-007 has 0 open defects.
+
+## DOD-G-03 — Workspace lint after the archive compared with the baseline
+
+- **Command:** `node plugins/architect/scripts/sdd.mjs lint --json`, right before and right after `sdd archive 007`, 2026-11-25, before the commit of the archive.
+- **Result:** 26 error-severity findings before and 26 after. By code, path and ID both equal the baseline of C007-T-001 (16 rows, 26 findings, all in the not-started specs of CHG-003
+  and CHG-004): no new finding, none gone.
+
+## DOD-G-06 — Living specs updated by the archive
+
+- **Preconditions:** every other task `done`, no open defect; `sdd stale check 007`: the three phases approved, their hashes match; P-01's confirmation of the preview of
+  `sdd archive 007 --dry-run` (exit 0, 72 operations), 2026-11-25; state committed in `67a33c9`.
+- **Command:** `node plugins/architect/scripts/sdd.mjs archive 007`, exit 0: `archived: CHG-007 → .sdd/_archive/007-earliest-testable-planning`.
+- **Result:** `_living/CAP-planning.md`: C007-REQ-101 in place of C001-REQ-601, C007-REQ-119 in place of C001-REQ-618, 25 requirements added; `_living/CAP-quality.md`: C007-REQ-201 to C007-REQ-205 added;
+  `_living/CAP-workspace.md`: C007-REQ-301 and C007-REQ-302 added; `_constitution/glossary.md`: 35 terms added. `sdd status --json` gives CHG-007 the status `archived` (the table of `sdd status` lists non-archived changes only); each ID stands once as a heading in its living file; `docs/demos/007-earliest-testable-planning/` is unchanged.
+- **C007-T-020** stays `in-progress` in the archive, because an archived change accepts no report.

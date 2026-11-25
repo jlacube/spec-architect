@@ -3,7 +3,7 @@ id: "CHG-007"
 title: "Earliest-testable planning"
 kind: "brownfield"
 profile: "full"
-status: active
+status: archived
 phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:29979e8af098123d85fce74c47ca189ea1106395950356a003842c988dcb8e7d", approved_at: 2026-11-22, approved_by: "Jerome LACUBE" }

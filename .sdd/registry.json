@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-11-25T21:18:12Z",
+  "generated_at": "2026-11-25T21:22:43Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3669,7 +3669,7 @@
       "title": "Earliest-testable planning",
       "kind": "brownfield",
       "profile": "full",
-      "status": "active",
+      "status": "archived",
       "phase": "20-plan",
       "phases": {
         "00-ideation": {
