@@ -8244,11 +8244,91 @@ var delta001 = {
   }
 };
 
+// src/model/blocks.ts
+var FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
+var HEADING = /^(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$/;
+var FIELD = /^\s*[-*] \*\*([^*]+?):\*\*\s?(.*)$/;
+var SEPARATOR = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+function splitCells(row3) {
+  let s = row3.trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
+  const cells = [];
+  let cur = "";
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "\\" && s[i + 1] === "|") {
+      cur += "|";
+      i++;
+    } else if (ch === "|") {
+      cells.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+function parseBlocks(lines2, firstLine) {
+  const headings = [];
+  const fences = [];
+  const tableRows2 = [];
+  const fields = [];
+  const lastLine = firstLine + lines2.length - 1;
+  let open2 = null;
+  lines2.forEach((text, i) => {
+    const line = firstLine + i;
+    const fm = FENCE.exec(text);
+    if (open2) {
+      const marker = fm?.[1];
+      if (marker && marker[0] === open2.marker[0] && marker.length >= open2.marker.length && (fm?.[2] ?? "").trim() === "") {
+        fences.push({ start: open2.start, end: line, info: open2.info });
+        open2 = null;
+      }
+      return;
+    }
+    if (fm?.[1]) {
+      open2 = { start: line, marker: fm[1], info: (fm[2] ?? "").trim() };
+      return;
+    }
+    const hm = HEADING.exec(text);
+    if (hm?.[1]) {
+      headings.push({ level: hm[1].length, text: hm[2] ?? "", line });
+      return;
+    }
+    if (text.trimStart().startsWith("|")) {
+      if (!SEPARATOR.test(text.trim())) tableRows2.push({ line, cells: splitCells(text) });
+      return;
+    }
+    const fd = FIELD.exec(text);
+    if (fd?.[1] !== void 0) fields.push({ line, name: fd[1].trim(), value: (fd[2] ?? "").trim() });
+  });
+  if (open2) fences.push({ start: open2.start, end: lastLine, info: open2.info });
+  const fenceAt = (line) => fences.some((f) => line >= f.start && line <= f.end);
+  return {
+    headings,
+    fences,
+    tableRows: tableRows2,
+    fields,
+    inFence: fenceAt,
+    sectionEnd(line) {
+      const idx = headings.findIndex((h) => h.line === line);
+      if (idx < 0) throw new Error(`no heading on line ${line}`);
+      const level = headings[idx].level;
+      const next = headings.slice(idx + 1).find((h) => h.level <= level);
+      return next ? next.line - 1 : lastLine;
+    }
+  };
+}
+
 // src/lint/demo-table.ts
 var DEMO_PARTS = ["After", "Steps", "Expected result", "Scenarios"];
 var EXCEPTION_PARTS = ["Reason", "Why"];
 var LISTED_REASONS = ["foundation", "no-visible-effect", "external-dependency"];
 var DASH = /^[-–—]$/;
+var GLOBAL_ITEM = /(?<![A-Za-z0-9_§-])DOD-G-\d{2,}(?![A-Za-z0-9_-]|\.\w)/g;
+var globalItems = (cell) => [...cell.matchAll(GLOBAL_ITEM)].map((m) => m[0]);
 var cellText = (raw) => {
   const t = (raw ?? "").trim();
   return DASH.test(t) ? "" : t;
@@ -8259,7 +8339,9 @@ function isDemoTable(t) {
   return has2(DEMO_PARTS) || has2(EXCEPTION_PARTS);
 }
 function listedReason(cell) {
-  return LISTED_REASONS.find((r) => r === cell) ?? null;
+  let v = cell.trim();
+  while (v.length >= 2 && "*_`".includes(v[0]) && v[0] === v[v.length - 1]) v = v.slice(1, -1).trim();
+  return LISTED_REASONS.find((r) => r === v.toLowerCase()) ?? null;
 }
 function row(line, cells, change) {
   const parts = Object.fromEntries([...DEMO_PARTS, ...EXCEPTION_PARTS].map((p) => [p, cellText(cells.get(p.toLowerCase()))]));
@@ -8268,12 +8350,13 @@ function row(line, cells, change) {
     After: idsOf(parts.After, change, ["T"]).length > 0,
     Steps: parts.Steps !== "",
     "Expected result": parts["Expected result"] !== "",
-    Scenarios: idsOf(parts.Scenarios, change, ["TS", "DOD"]).length > 0,
+    Scenarios: idsOf(parts.Scenarios, change, ["TS", "DOD"]).length > 0 || globalItems(parts.Scenarios).length > 0,
     Reason: reason !== null,
     Why: parts.Why !== ""
   };
   return {
     line,
+    cells,
     parts,
     milestone: idsOf(cellText(cells.get("milestone")), change, ["M"])[0] ?? null,
     kind: parts.Reason === "" ? "demo" : "exception",
@@ -8282,9 +8365,62 @@ function row(line, cells, change) {
     complete: DEMO_PARTS.every((p) => present[p]) || EXCEPTION_PARTS.every((p) => present[p])
   };
 }
-function demoTables(doc, profile, change) {
+var FENCE2 = /^ {0,3}(`{3,}|~{3,})(.*)$/;
+function withoutComments(lines2) {
+  const out = [];
+  let fence = null;
+  let comment = false;
+  lines2.forEach(({ text, no }, i) => {
+    if (fence !== null) {
+      const m = FENCE2.exec(text);
+      if (m?.[1] && m[1][0] === fence[0] && m[1].length >= fence.length && (m[2] ?? "").trim() === "") fence = null;
+      out.push({ text, no });
+      return;
+    }
+    const opening = comment ? null : FENCE2.exec(text);
+    if (opening?.[1]) {
+      fence = opening[1];
+      out.push({ text, no });
+      return;
+    }
+    let left = "";
+    let rest = text;
+    let touched = comment;
+    for (; ; ) {
+      if (comment) {
+        const end = rest.indexOf("-->");
+        if (end < 0) break;
+        comment = false;
+        rest = rest.slice(end + 3);
+      }
+      const start = rest.indexOf("<!--");
+      const after = start < 0 ? "" : rest.slice(start + 4);
+      if (start < 0 || !(after.includes("-->") || lines2.slice(i + 1).some((l) => l.text.includes("-->")))) {
+        left += rest;
+        break;
+      }
+      left += rest.slice(0, start);
+      rest = after;
+      comment = true;
+      touched = true;
+    }
+    if (touched && left.trim() === "") return;
+    if (touched) fence = FENCE2.exec(left)?.[1] ?? null;
+    out.push({ text: left, no });
+  });
+  return out;
+}
+function chosenLines(doc, profile) {
   if (profile === "lite") return [];
-  return tables(doc, "").filter(isDemoTable).map((t) => ({ headerLine: t.headerLine, rows: t.rows.map((r) => row(r.line, r.cells, change)) }));
+  const all = doc.lines.map((text, i) => ({ text, no: i + 1 }));
+  const end = all[0]?.text === "---" ? all.findIndex((l, i) => i > 0 && l.text === "---") : -1;
+  return all.slice(end + 1);
+}
+function demoTables(doc, profile, change) {
+  const lines2 = withoutComments(chosenLines(doc, profile));
+  const texts = lines2.map((l) => l.text);
+  const no = (line) => lines2[line - 1].no;
+  return tables({ lines: texts, blocks: parseBlocks(texts, 1) }, "").filter(isDemoTable).map((t) => ({ headerLine: no(t.headerLine), header: t.header, rows: t.rows.map((r) => row(no(r.line), r.cells, change)) }));
 }
 var demoRows = (tables2) => tables2.flatMap((t) => t.rows);
 
@@ -8306,7 +8442,8 @@ function milestones(doc, change) {
   return out;
 }
 function lacks(r) {
-  return `the row on line ${r.line} lacks ${[...r.absent].join(", ")}`;
+  const parts = EXCEPTION_PARTS.some((p) => r.parts[p] !== "") ? EXCEPTION_PARTS : DEMO_PARTS;
+  return `the row on line ${r.line} lacks ${parts.filter((p) => r.absent.has(p)).join(", ")}`;
 }
 function full(c) {
   const doc = c.spec.docs.get(STRATEGY);
@@ -10129,84 +10266,6 @@ function formatError(e) {
 }
 function usage(command, detail) {
   return new CliError("ERR-CLI-003", { detail, command });
-}
-
-// src/model/blocks.ts
-var FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
-var HEADING = /^(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$/;
-var FIELD = /^\s*[-*] \*\*([^*]+?):\*\*\s?(.*)$/;
-var SEPARATOR = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
-function splitCells(row3) {
-  let s = row3.trim();
-  if (s.startsWith("|")) s = s.slice(1);
-  if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
-  const cells = [];
-  let cur = "";
-  for (let i = 0; i < s.length; i++) {
-    const ch = s[i];
-    if (ch === "\\" && s[i + 1] === "|") {
-      cur += "|";
-      i++;
-    } else if (ch === "|") {
-      cells.push(cur.trim());
-      cur = "";
-    } else {
-      cur += ch;
-    }
-  }
-  cells.push(cur.trim());
-  return cells;
-}
-function parseBlocks(lines2, firstLine) {
-  const headings = [];
-  const fences = [];
-  const tableRows2 = [];
-  const fields = [];
-  const lastLine = firstLine + lines2.length - 1;
-  let open2 = null;
-  lines2.forEach((text, i) => {
-    const line = firstLine + i;
-    const fm = FENCE.exec(text);
-    if (open2) {
-      const marker = fm?.[1];
-      if (marker && marker[0] === open2.marker[0] && marker.length >= open2.marker.length && (fm?.[2] ?? "").trim() === "") {
-        fences.push({ start: open2.start, end: line, info: open2.info });
-        open2 = null;
-      }
-      return;
-    }
-    if (fm?.[1]) {
-      open2 = { start: line, marker: fm[1], info: (fm[2] ?? "").trim() };
-      return;
-    }
-    const hm = HEADING.exec(text);
-    if (hm?.[1]) {
-      headings.push({ level: hm[1].length, text: hm[2] ?? "", line });
-      return;
-    }
-    if (text.trimStart().startsWith("|")) {
-      if (!SEPARATOR.test(text.trim())) tableRows2.push({ line, cells: splitCells(text) });
-      return;
-    }
-    const fd = FIELD.exec(text);
-    if (fd?.[1] !== void 0) fields.push({ line, name: fd[1].trim(), value: (fd[2] ?? "").trim() });
-  });
-  if (open2) fences.push({ start: open2.start, end: lastLine, info: open2.info });
-  const fenceAt = (line) => fences.some((f) => line >= f.start && line <= f.end);
-  return {
-    headings,
-    fences,
-    tableRows: tableRows2,
-    fields,
-    inFence: fenceAt,
-    sectionEnd(line) {
-      const idx = headings.findIndex((h) => h.line === line);
-      if (idx < 0) throw new Error(`no heading on line ${line}`);
-      const level = headings[idx].level;
-      const next = headings.slice(idx + 1).find((h) => h.level <= level);
-      return next ? next.line - 1 : lastLine;
-    }
-  };
 }
 
 // src/model/frontmatter.ts

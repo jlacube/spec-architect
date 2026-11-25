@@ -1,9 +1,9 @@
 // Supporting tests of the reader of the demo table (C007-ADR-001; C007-IF-01 §2).
-// C007-TC-102: plain tables of a full plan.
+// C007-TC-102: plain tables of a full plan. C007-TC-103: comments, fences, global items, wrappers.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseBlocks } from "../../../src/model/blocks.ts";
-import { demoRows, demoTables, type DemoRow, type DemoTable } from "../../../src/lint/demo-table.ts";
+import { demoRows, demoTables, globalItems, type DemoRow, type DemoTable } from "../../../src/lint/demo-table.ts";
 
 const read = (lines: string[], profile: "lite" | "full" = "full"): DemoTable[] => demoTables({ lines, blocks: parseBlocks(lines, 1) }, profile, "002");
 
@@ -73,6 +73,58 @@ test("C007-TC-102 — the listed reasons and the empty dashes", () => {
     assert.ok(one(`| T-001 | M-01 | ${d} | b | TS-101 | | |`).absent.has("Steps"), d);
   }
   assert.equal(one("| T-001 | M-01 | -- | b | TS-101 | | |").absent.has("Steps"), false);
+});
+
+const ROW = "| C002-T-001 | C002-M-01 | a | b | C002-TS-101 | | |";
+const OTHER = "| C002-T-002 | C002-M-02 | a | b | C002-TS-102 | | |";
+const lines = (...l: string[]): number[] => demoRows(read(l)).map((r) => r.line);
+
+test("C007-TC-103 — a comment is left out and does not end the run; the line numbers are those of the file", () => {
+  assert.deepEqual(lines(HEADER, SEP, `<!-- ${ROW} -->`, OTHER), [4]);
+  assert.deepEqual(lines(HEADER, SEP, "<!--", "", ROW, "-->", OTHER), [7]);
+  assert.deepEqual(lines(HEADER, "<!-- a -->", SEP, ROW), [4]);
+  assert.deepEqual(lines("---", HEADER, "---", "<!-- x", "-->", HEADER, SEP, ROW), [8]);
+  assert.deepEqual(lines(HEADER, SEP, ROW, "", OTHER), [3]);
+  assert.deepEqual(lines(HEADER, SEP, ROW, "text", OTHER), [3]);
+});
+
+test("C007-TC-103 — a comment in a cell leaves the cell empty, text around comments stays", () => {
+  const r = one("| C002-T-001 | C002-M-01 | <!-- steps --> | b <!-- x --> c<!-- y --> | C002-TS-101 | | |");
+  assert.deepEqual([r.parts.Steps, r.parts["Expected result"]], ["", "b  c"]);
+  assert.deepEqual(lines(HEADER, SEP, `<!-- a --> ${ROW}`), [3]);
+});
+
+test("C007-TC-103 — a fence and a comment do not open inside each other", () => {
+  assert.deepEqual(lines("<!--", "```", "-->", HEADER, SEP, ROW), [6]);
+  assert.deepEqual(lines("```", "<!--", "```", HEADER, SEP, ROW, "-->"), [6]);
+  assert.deepEqual(lines("```markdown", HEADER, SEP, ROW, "```"), []);
+  assert.deepEqual(lines(HEADER, SEP, ROW, "~~~", OTHER, "~~~", OTHER), [3]);
+  assert.deepEqual(lines("<!-- a -->```", HEADER, SEP, ROW, "<!--", "```", HEADER, SEP, ROW), [9]);
+});
+
+test("C007-TC-103 — a comment that is never closed is text", () => {
+  assert.deepEqual(lines("<!-- open", HEADER, SEP, ROW), [4]);
+  assert.deepEqual(lines("<!-- open", HEADER, SEP, ROW, "-->", OTHER), []);
+});
+
+test("C007-TC-103 — the bounds of a global item", () => {
+  const present = (s: string): boolean => !one(`| T-001 | M-01 | a | b | ${s} | | |`).absent.has("Scenarios");
+  for (const s of ["DOD-G-02", "`DOD-G-02`", "DOD-G-123", "see DOD-G-02.", "(DOD-G-02)", "DOD-001, DOD-G-02"]) assert.ok(present(s), s);
+  for (const s of ["DOD-G-2", "C002-DOD-G-02", "dod-g-02", "xDOD-G-02", "DOD-G-02x", "DOD-G-02-1", "DOD-G-02.1", "§DOD-G-02", "_DOD-G-02"]) assert.ok(!present(s), s);
+  assert.ok(one("| DOD-G-02 | M-01 | a | b | TS-101 | | |").absent.has("After"));
+  assert.deepEqual(globalItems("DOD-G-02, `DOD-G-06`, C002-DOD-G-07"), ["DOD-G-02", "DOD-G-06"]);
+});
+
+test("C007-TC-103 — the wrappers of Reason", () => {
+  for (const r of ["Foundation", "`foundation`", "**foundation**", "_FOUNDATION_", "` foundation `", "***`foundation`***"]) assert.equal(one(`| | M-01 | | | | ${r} | s |`).reason, "foundation", r);
+  for (const r of ["*foundation", "foundation*", "*foundation_", '"foundation"', "foundation.", "*"]) assert.equal(one(`| | M-01 | | | | ${r} | s |`).reason, null, r);
+});
+
+test("C007-TC-102 — the cells as written and the header come with the rows", () => {
+  const t = read(["| Milestone | Reason | WHY | Owner |", "|---|---|---|---|", "| C002-M-01, C002-M-02 | — | s | Ana |"]);
+  assert.deepEqual(t[0]!.header, ["milestone", "reason", "why", "owner"]);
+  assert.deepEqual([...t[0]!.rows[0]!.cells], [["milestone", "C002-M-01, C002-M-02"], ["reason", "—"], ["why", "s"], ["owner", "Ana"]]);
+  assert.equal(t[0]!.rows[0]!.milestone, "C002-M-01");
 });
 
 test("C007-TC-102 — an escaped pipe is text of its cell", () => {

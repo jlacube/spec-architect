@@ -1,7 +1,7 @@
 // LINT-DEMO-001 (error): while the plan is open, a milestone of a full plan has neither a complete demo block nor a
 // complete demo exception (C007-REQ-122; C007-IF-01 §8). Presence only (C007-CON-02): no text and no link is judged.
 import { findIds } from "../../model/ids.ts";
-import { demoRows, demoTables, type DemoRow } from "../demo-table.ts";
+import { DEMO_PARTS, demoRows, demoTables, EXCEPTION_PARTS, type DemoRow } from "../demo-table.ts";
 import { tables } from "../spec.ts";
 import type { LintChange, LintRule, RuleFinding, SpecDoc } from "../types.ts";
 
@@ -25,8 +25,10 @@ function milestones(doc: SpecDoc, change: string): Map<string, number> {
   return out;
 }
 
+/** The parts of the kind that the row sets out to state: those of an exception once `Reason` or `Why` is filled (§8). */
 function lacks(r: DemoRow): string {
-  return `the row on line ${r.line} lacks ${[...r.absent].join(", ")}`;
+  const parts = EXCEPTION_PARTS.some((p) => r.parts[p] !== "") ? EXCEPTION_PARTS : DEMO_PARTS;
+  return `the row on line ${r.line} lacks ${parts.filter((p) => r.absent.has(p)).join(", ")}`;
 }
 
 function full(c: LintChange): RuleFinding[] {
