@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-06
-status: in-progress
+status: done
 depends_on: [C007-T-006, C007-T-007, C007-T-009, C007-T-010]
 implements: [C007-REQ-201, C007-REQ-202, C007-REQ-203, C007-REQ-204, C007-REQ-205]
 satisfies_ac: [C007-AC-201.1, C007-AC-202.1, C007-AC-203.1, C007-AC-204.1, C007-AC-205.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-201, C007-TS-203, C007-TS-205, C007-TS-207, C007-TS-209]
 components: [C007-COMP-04]
 risk_refs: [C007-RISK-005, C007-RISK-010, C007-RISK-011, C007-RISK-016]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 6992bed, completed_at: 2026-11-25, notes: "Items P8 to P12; five scenarios, review points 6 to 9 and the completeness test (71 scenarios) pass; critique-rubrics body 12275 characters, structure checks without a size finding; sdd-critic.md unchanged; npm run check 10 of 10" }
 ---
 
 # C007-T-015 — Plan rubric items on demos, and the check that no scenario test is missing
