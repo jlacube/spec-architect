@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-03
-status: in-progress
+status: done
 depends_on: [C007-T-005]
 implements: [C007-REQ-301, C007-REQ-302]
 satisfies_ac: [C007-AC-301.1, C007-AC-302.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-301, C007-TS-302, C007-TS-303, C007-TS-304, C007-TS-305, C
 components: [C007-COMP-07, C007-COMP-06]
 risk_refs: [C007-RISK-001, C007-RISK-017, C007-RISK-018, C007-RISK-021]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: eeaa487, completed_at: 2026-11-25, notes: "17 scenarios pass, one case per Examples row, with src/workspace/upgrade.ts unchanged since the G3 commit; IDs found by trace are counted as C001-TS-125 does (defined or referenced); npm run check 10 of 10; demo run gave its Expected result" }
 ---
 
 # C007-T-007 — Upgrade carries the checkpoint table
