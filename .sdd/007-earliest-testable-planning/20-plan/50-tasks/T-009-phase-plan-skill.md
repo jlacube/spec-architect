@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-04
-status: in-progress
+status: done
 depends_on: [C007-T-008]
 implements: [C007-REQ-107, C007-REQ-125]
 satisfies_ac: [C007-AC-107.1, C007-AC-125.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-112, C007-TS-163]
 components: [C007-COMP-03]
 risk_refs: [C007-RISK-005, C007-RISK-007, C007-RISK-015]
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: be68b19, completed_at: 2026-11-25, notes: "Both scenarios pass, one case per Examples row; eight step headings; the preloaded skills of the conductor have 47867 characters (46925 before); npm run check 10 of 10" }
 ---
 
 # C007-T-009 — Phase-plan skill, steps 4 and 6
