@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-02
-status: in-progress
+status: done
 depends_on: [C007-T-003]
 implements: [C007-REQ-124]
 satisfies_ac: [C007-AC-124.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-149, C007-TS-150, C007-TS-151, C007-TS-158, C007-TS-159, C
 components: [C007-COMP-06, C007-COMP-08]
 risk_refs: [C007-RISK-001, C007-RISK-012, C007-RISK-017, C007-RISK-018, C007-RISK-021, C007-RISK-023]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: "459e537", completed_at: 2026-11-25, notes: "Open plans and the plan gate: six scenarios, 42 cases pass; the rule is unchanged, src/gate and src/model too; npm run check 10 of 10; bundle of one more build equal; demo run gave its Expected result" }
 ---
 
 # C007-T-004 — Open plan statuses, stale plans and the gate
