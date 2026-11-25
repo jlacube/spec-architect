@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-06
-status: in-progress
+status: done
 depends_on: [C007-T-016]
 implements: [C007-REQ-201, C007-REQ-202, C007-REQ-203, C007-REQ-204, C007-REQ-205]
 satisfies_ac: [C007-AC-201.1, C007-AC-202.1, C007-AC-203.1, C007-AC-204.1, C007-AC-205.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-202, C007-TS-204, C007-TS-206, C007-TS-208, C007-TS-210]
 components: [C007-COMP-04]
 risk_refs: [C007-RISK-010, C007-RISK-016, C007-RISK-021, C007-RISK-026]
 estimate: M
-report: { commit: null, completed_at: null, notes: "blocked: Step 2: the probe of the reviewer process (Claude Code 2.1.330) lists four built-in plugins in its start record (cc-plugin-agents-md, cc-plugin-telemetry, cc-plugin-privacy, cc-plugin-plugin-authoring), no tool and no MCP server, key source none; no packet was given to a process; packets rendered from c8eb537; P-01 decides on the mechanism" }
+report: { commit: e3ba753, completed_at: 2026-11-25, notes: "Round 2: 81 of 81 rows passed, packets from dc4c8b7, five processes without tool and MCP server, four built-in plugins accepted by P-01's answer; round 1 (79 of 81, fault of P11, corrected in 081fa65) kept under docs/chg007-review/earlier/round-1; demo run gave its Expected result" }
 ---
 
 # C007-T-017 — Blind review of the 81 rows
