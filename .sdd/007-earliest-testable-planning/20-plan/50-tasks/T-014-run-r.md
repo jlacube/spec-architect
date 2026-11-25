@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-05
-status: in-progress
+status: done
 depends_on: [C007-T-012, C007-T-013]
 implements: [C007-NFR-101, C007-REQ-114]
 satisfies_ac: [C007-AC-108.1, C007-AC-109.1, C007-AC-110.1, C007-AC-114.1, C007-AC-116.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-113, C007-TS-116, C007-TS-118, C007-TS-123, C007-TS-132]
 components: [C007-COMP-09, C007-COMP-01, C007-COMP-02]
 risk_refs: [C007-RISK-006, C007-RISK-007, C007-RISK-020, C007-RISK-021]
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 978eaa5, completed_at: 2026-11-25, notes: "3 of 3 counted runs pass the five scenarios (sessions 10 to 12, commit 9d68c22); sum 1.6247 USD of the case limit 4.50 USD; demo run gave its Expected result: After reads C004-T-007, C004-T-003 and C004-T-005" }
 ---
 
 # C007-T-014 — Planner eval case R, three runs
