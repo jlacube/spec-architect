@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-07
-status: in-progress
+status: done
 depends_on: [C007-T-018]
 implements: [C007-NFR-101, C007-NFR-601, C007-REQ-122, C007-REQ-123, C007-REQ-124]
 satisfies_ac: [C007-AC-122.1, C007-AC-123.1, C007-AC-124.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-102, C007-TS-108, C007-TS-123, C007-TS-134, C007-TS-144, C
 components: [C007-COMP-06, C007-COMP-09]
 risk_refs: [C007-RISK-001, C007-RISK-012, C007-RISK-018, C007-RISK-019, C007-RISK-021, C007-RISK-025]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: e7c03c9, completed_at: 2026-11-25, notes: "X is 143d8856577de8bb3a7b4f74a62edf69e2e61ff9: clean checkout, npm run check 10 of 10 on the first run, coverage 95.90 % lines and 84.08 % branches, bundle byte-identical, sweep equal to that of C007-T-018 with the one accepted gap, benches pass; every DoD item but DOD-G-03 and DOD-G-06 has its evidence; open for the conductor: the cap table of 50-interfaces/README.md (1.00 USD, the rows have 1.50 USD by P-01); the leftover sdd-* temp folders were not removed, P-01 declined the deletion on 2026-11-25; demo run gave its Expected result" }
 ---
 
 # C007-T-019 — Check run and DoD evidence on the final implementation commit
