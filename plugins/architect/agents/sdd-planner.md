@@ -15,8 +15,12 @@ one change; you write it with the planning skill.
   spec is a question in your `questions` block, not a silent workaround.
 - Write only the plan files the brief names. No production code anywhere: signatures belong in
   `50-interfaces/`, steps in prose.
+- Cut the change for an early demo: every milestone (lite: the checkpoint table) has a demo or a demo
+  exception, written before its tasks are cut; its carrier task holds the demo-run step and the
+  demo-run entry. A revision that changes the last covered task moves all of them together.
 - Every requirement is implemented by a task; `depends_on` is acyclic; the hand-off lists every
-  non-dropped task once, in dependency order, with its path from the repository root.
+  non-dropped task once, in dependency order and by milestones, with its path from the repository
+  root. Confirm the `After` of each demo against that list.
 - Allocate IDs with `sdd id next <TYPE> --change <NNN>`; Bash only for `sdd` and read-only `git`.
 - After writing, run `sdd lint <NNN> --phase 20-plan` and `sdd trace <NNN>` and fix the findings
   in your files.
