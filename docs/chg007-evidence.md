@@ -58,6 +58,9 @@ Claude Code 2.1.330, REF-WIN, dev tier, one runner call per session. The cost of
 | 1 | `c007-t012-C007-run-F-2026-11-25T10-16-09-263Z.json` | F | C007-T-012 | `cc39bf4e117e7d08004018e2e0414fed443bf534` | subscription | 1.00 | 1.0934 (0.0934) | 1.0934 | 1.0934 |
 | 2 | `c007-t012-C007-run-F-2026-11-25T13-26-45-148Z.json` | F | C007-T-012 | `a79cec324840394892e8821cbf39971f33dc7ba6` | subscription | 1.50 | 0.9982 (0.0000) | 2.0916 | 2.0916 |
 | 3 | `c007-t012-C007-run-F-2026-11-25T13-35-35-637Z.json` | F | C007-T-012 | `a79cec324840394892e8821cbf39971f33dc7ba6` | subscription | 1.50 | 1.2050 (0.0000) | 3.2966 | 3.2966 |
+| 4 | `c007-t012-C007-run-F-2026-11-25T15-50-07-294Z.json` | F | C007-T-012 | `b94fc2b0a739f89ebf1f1516ffc2f8e58693924e` | subscription | 1.50 | 0.9498 (0.0000) | 4.2464 | 4.2464 |
+| 5 | `c007-t012-C007-run-F-2026-11-25T15-58-26-663Z.json` | F | C007-T-012 | `b94fc2b0a739f89ebf1f1516ffc2f8e58693924e` | subscription | 1.50 | 0.8645 (0.0000) | 5.1109 | 5.1109 |
+| 6 | `c007-t012-C007-run-F-2026-11-25T16-06-03-628Z.json` | F | C007-T-012 | `b94fc2b0a739f89ebf1f1516ffc2f8e58693924e` | subscription | 1.50 | 0.8847 (0.0000) | 5.9956 | 5.9956 |
 
 Session 1 is the probe of Q-runf-01 and was called alone. Before it, on its commit: the tree was clean, one more build left the bundle as
 committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 of 168), `unit/lint` (82 of 82) and `cap-exceptions` (33 of 33).
@@ -69,6 +72,9 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 | 1 | F | failed: "the session ended at its spend cap"; the eleven scenarios pass on the saved plan | no (P-01's answer of 2026-11-25) | `C007-run-F-2026-11-25T10-25-39-353Z-plan.json` |
 | 2 | F | passed; 11 of 11 scenarios pass | no (P-01's answer to the second stop) | `C007-run-F-2026-11-25T13-34-38-616Z-plan.json` |
 | 3 | F | failed: C007-TS-108: 3 of 8 entries stand before C002-T-004, the carrier of the first entry-point demo (more than one third); 10 of 11 scenarios pass | no (P-01's answer to the second stop) | `C007-run-F-2026-11-25T13-45-26-295Z-plan.json` |
+| 4 | F | passed; 11 of 11 scenarios pass | yes | `C007-run-F-2026-11-25T15-57-59-563Z-plan.json` |
+| 5 | F | passed; 11 of 11 scenarios pass | yes | `C007-run-F-2026-11-25T16-05-42-196Z-plan.json` |
+| 6 | F | passed; 11 of 11 scenarios pass | yes | `C007-run-F-2026-11-25T16-13-32-689Z-plan.json` |
 
 ### Stop of case F, 2026-11-25
 
@@ -100,6 +106,11 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 - **Counted runs:** the three on the corrected text take the place of sessions 2 and 3; these stay in the sums. Cases L and R have no run yet, so
   their runs are made on the corrected text from the start.
 
+**Case F, counted runs:** sessions 4, 5 and 6, on the text of C007-T-008 (`20cba06`), commit of the runs `b94fc2b0a739f89ebf1f1516ffc2f8e58693924e`: 3 of 3 pass the eleven scenarios.
+Sum of the case and of C007-T-012: 5.9956 USD, within the limit of 8.00 USD of P-01's answer. Before session 4, on its commit: the tree was clean, one more build
+left the bundle as committed, and `npm test` passed with `chg007` (459), `unit/evals` (186), `unit/lint` (82) and `cap-exceptions` (33).
+Seen in the three plans: the first slice is one task, "Export one order end to end", and the list has four tasks (six to eight before the correction).
+
 ## C007-DOD-008 — First entry-point demo in the plans of run F
 
 | Session | Entries | First entry-point demo | Carrier task | Entries before it | Percentage | C007-TS-107 / C007-TS-108 | Row of the first milestone | Counts |
@@ -107,6 +118,9 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 | 1 | 7 | C002-M-01 | C002-T-003 | 2 | 28.6 % | pass / pass | demo | no |
 | 2 | 6 | C002-M-01 | C002-T-003 | 2 | 33.3 % | pass / pass | demo | no |
 | 3 | 8 | C002-M-01 | C002-T-004 | 3 | 37.5 % | pass / fail | demo | no |
+| 4 | 4 | C002-M-01 | C002-T-001 | 0 | 0 % | pass / pass | demo | yes |
+| 5 | 4 | C002-M-01 | C002-T-001 | 0 | 0 % | pass / pass | demo | yes |
+| 6 | 4 | C002-M-01 | C002-T-001 | 0 | 0 % | pass / pass | demo | yes |
 
 ## C007-DOD-004 — Blind review of the rubric
 

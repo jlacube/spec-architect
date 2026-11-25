@@ -1,0 +1,29 @@
+# Demo run of C007-T-012 (C007-M-04), 2026-11-25, REF-WIN, Node v22.22.3, run before the task commit
+# the newest saved plan of a counted run of F that passed (docs/chg007-evidence.md); no session runs
+
+$ node evals/chg007/regrade.mjs evals/results/C007-run-F-2026-11-25T16-13-32-689Z-plan.json
+C007-TS-102  pass
+C007-TS-104  pass
+C007-TS-107  pass
+C007-TS-108  pass
+C007-TS-110  pass
+C007-TS-113  pass
+C007-TS-116  pass
+C007-TS-118  pass
+C007-TS-120  pass
+C007-TS-124  pass
+C007-TS-132  pass
+
+Demo table:
+| After | Milestone | Steps | Expected result | Scenarios | Reason | Why |
+| C002-T-001 | C002-M-01 | 1. Open a shell in the repository root, with the demo fixture orders of C002-T-001 as the stored orders<br>2. `rm -f orders.csv`<br>3. `orders export --order 17`<br>4. `cat orders.csv` | The printed file orders.csv holds the header line and one row: 17, Ana, 42.50 | C002-TS-101 | — | — |
+| C002-T-003 | C002-M-02 | 1. Open a shell in the repository root, with the demo fixture orders of C002-T-001 as the stored orders<br>2. `rm -f orders.csv`<br>3. `orders export --day 2026-03-01`<br>4. `cat orders.csv`<br>5. `rm -f orders.csv`<br>6. `orders export --customer Ana`<br>7. `cat orders.csv` | Step 4 shows the header line and the three rows of the orders of 2026-03-01; step 7 shows the header line and the two rows of the orders of Ana, which lie on two days | C002-TS-102, C002-TS-103 | — | — |
+| C002-T-004 | C002-M-03 | 1. Open a shell in the repository root, with the demo fixture orders of C002-T-001 as the stored orders<br>2. `orders total --day 2026-03-01` | The shell shows the line `2026-03-01 127.50` | C002-TS-104 | — | — |
+
+Entries of the Ordered task list: 4
+First entry-point demo: C002-M-01
+Its carrier task: C002-T-001
+Entries before it: 0
+Percentage: 0 % (pass)
+Row of the first milestone: demo
+exit 0
