@@ -32,6 +32,11 @@ profile) or `plan.md` + `handoff.md` (lite).
 
 - Dispatch `sdd-planner` (planning skill): `10-strategy.md`, `40-work-breakdown.md`,
   `50-tasks/T-*.md` (lite: the sections of `plan.md`).
+- The planner decides the demos first: for each milestone or checkpoint row it writes the Steps, the
+  Expected result and the Scenarios of the demo before it cuts the covered tasks of that milestone or row.
+- Where a demo exception takes the place of the demo, for each milestone or checkpoint row it writes the
+  parts of the exception other than After before it cuts the covered tasks.
+- The planner writes the carrier tasks of the demo runs with their demo-run step and demo-run entry.
 
 ## Step 5 — Test plan
 
@@ -42,6 +47,11 @@ profile) or `plan.md` + `handoff.md` (lite).
 
 - Dispatch `sdd-planner` for `70-risks.md`, `75-rollout.md`, `78-observability.md` (when NFRs
   exist) and `handoff.md` with its ordered task list.
+- Once the Ordered task list is written, the planner confirms the After, the demo-run step and the
+  demo-run entry of each demo run against it: After names the last covered task of that list.
+- It corrects the After, the demo-run step and the demo-run entry that name or stand in another task.
+- The brief therefore names among its outputs, beside `handoff.md`, the files that hold them: full
+  `10-strategy.md` and `50-tasks/T-*.md`, lite `plan.md`.
 
 ## Step 7 — Trace, lint and critique
 
