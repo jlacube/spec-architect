@@ -1,0 +1,129 @@
+# Demo run of C007-T-004 (C007-M-02), 2026-11-25, REF-WIN, Node v22.22.3, run before the task commit
+# sdd stands for node <repository>/plugins/architect/scripts/sdd.mjs; an empty folder outside the repository
+
+## Step 1
+
+$ sdd init
+created workspace: <empty folder>\.sdd
+created: _constitution/
+created: _living/
+created: _decisions/
+created: _templates/
+created: _archive/
+created: registry.json
+created: SDD.md
+[exit 0]
+
+$ sdd change new Export to CSV --profile lite --kind brownfield
+CHG-001 .sdd/001-export-to-csv
+[exit 0]
+
+## Step 2
+
+(status of 20-plan in change.md set to stale)
+11:  20-plan: { status: stale, approved_hash: null, approved_at: null, approved_by: null }
+
+$ sdd lint 001
+error LINT-US-002 .sdd/001-export-to-csv/10-spec/spec.md:16 [C001-US-101] — C001-US-101 lacks the fields "I want", "So that", "Value / outcome", "Context & notes", "Requirements", "Traces to". Fix: Add the field
+error TR-01 .sdd/001-export-to-csv/10-spec/spec.md:16 [C001-US-101] — C001-US-101 lists no requirement. Fix: List the story's requirements under Requirements and the story under each requirement's Stories
+error LINT-US-001 .sdd/001-export-to-csv/10-spec/spec.md:17 [C001-US-101] — C001-US-101 names persona P-01, which is not defined. Fix: Define the persona or fix the reference
+error TR-12 .sdd/001-export-to-csv/10-spec/spec.md:21 [C001-CAP-01] — C001-CAP-01 is neither defined nor tombstoned. Fix: Define the ID, correct the reference, or tombstone the ID
+error LINT-REQ-001 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101] — C001-REQ-101 lacks the fields "Rationale", "Delta". Fix: Add the field
+error TR-01 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101, C001-US-101] — C001-REQ-101 lists C001-US-101, but C001-US-101 does not list C001-REQ-101. Fix: List the story's requirements under Requirements and the story under each requirement's Stories
+error TR-05 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101] — C001-REQ-101 is covered by no DoD item. Fix: Add the requirement, its capability or the NFR to a DoD item's Covers
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell alternate of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell boundary of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell error of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell authorization of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell concurrency/idempotency of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell abuse of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-HAND-002 .sdd/001-export-to-csv/20-plan/handoff.md:34 [C001-T-001] — Ordered task list incomplete: C001-T-001 is not listed. Fix: List every non-dropped task once, with its path, after its dependencies
+error LINT-DEMO-001 .sdd/001-export-to-csv/20-plan/plan.md:10 — No complete checkpoint row: the Strategy section holds no checkpoint table. Fix: Give the milestone, or one row of the checkpoint table, a demo (After, Steps, Expected result, and Scenarios with a TS ID or a DoD ID, DOD-nnn or DOD-G-nn) or a demo exception (Reason foundation, no-visible-effect or external-dependency, and Why)
+error LINT-TASK-001 .sdd/001-export-to-csv/20-plan/plan.md:14 [C001-T-001] — C001-T-001 has an empty Targets, Verification, Done when section. Fix: Fill Targets, Verification, Done when
+error LINT-TC-001 .sdd/001-export-to-csv/20-plan/plan.md:28 [C001-TC-001] — Test case field missing: C001-TC-001 has no location. Fix: Add the field
+warn LINT-EARS-003 .sdd/001-export-to-csv/10-spec/spec.md:29 [C001-REQ-101] — System "<system>" is not a glossary system name or component. Fix: Add to glossary or fix the name
+lint: 17 errors, 1 warning, 0 info
+[exit 1]
+
+$ sdd gate show 001 20-plan
+Gate G3 — CHG-001 "Export to CSV" — phase 20-plan (status: stale)
+Files (2): handoff.md, plan.md
+IDs: T 1 · TC 1
+Coverage: TR-06 1/1 · TR-07 1/1 · TR-08 1/1
+Lint: 4 error · 0 warn · 0 info
+Critic: 0 blocker · 0 major · 0 minor
+Open markers: none
+Stale: yes · Previous approval: none
+Proposed waivers: (none)
+[exit 0]
+
+## Step 3
+(the three demo lines written below ## Strategy)
+## Strategy
+
+| After | Steps | Expected result | Scenarios | Reason | Why |
+|---|---|---|---|---|---|
+| C001-T-001 | run the export of one order | `export.csv` opens with 1 row | C001-TS-101 | — | — |
+
+
+## Tasks
+
+$ sdd lint 001
+error LINT-US-002 .sdd/001-export-to-csv/10-spec/spec.md:16 [C001-US-101] — C001-US-101 lacks the fields "I want", "So that", "Value / outcome", "Context & notes", "Requirements", "Traces to". Fix: Add the field
+error TR-01 .sdd/001-export-to-csv/10-spec/spec.md:16 [C001-US-101] — C001-US-101 lists no requirement. Fix: List the story's requirements under Requirements and the story under each requirement's Stories
+error LINT-US-001 .sdd/001-export-to-csv/10-spec/spec.md:17 [C001-US-101] — C001-US-101 names persona P-01, which is not defined. Fix: Define the persona or fix the reference
+error TR-12 .sdd/001-export-to-csv/10-spec/spec.md:21 [C001-CAP-01] — C001-CAP-01 is neither defined nor tombstoned. Fix: Define the ID, correct the reference, or tombstone the ID
+error LINT-REQ-001 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101] — C001-REQ-101 lacks the fields "Rationale", "Delta". Fix: Add the field
+error TR-01 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101, C001-US-101] — C001-REQ-101 lists C001-US-101, but C001-US-101 does not list C001-REQ-101. Fix: List the story's requirements under Requirements and the story under each requirement's Stories
+error TR-05 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101] — C001-REQ-101 is covered by no DoD item. Fix: Add the requirement, its capability or the NFR to a DoD item's Covers
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell alternate of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell boundary of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell error of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell authorization of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell concurrency/idempotency of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell abuse of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-HAND-002 .sdd/001-export-to-csv/20-plan/handoff.md:34 [C001-T-001] — Ordered task list incomplete: C001-T-001 is not listed. Fix: List every non-dropped task once, with its path, after its dependencies
+error LINT-TASK-001 .sdd/001-export-to-csv/20-plan/plan.md:19 [C001-T-001] — C001-T-001 has an empty Targets, Verification, Done when section. Fix: Fill Targets, Verification, Done when
+error LINT-TC-001 .sdd/001-export-to-csv/20-plan/plan.md:33 [C001-TC-001] — Test case field missing: C001-TC-001 has no location. Fix: Add the field
+warn LINT-EARS-003 .sdd/001-export-to-csv/10-spec/spec.md:29 [C001-REQ-101] — System "<system>" is not a glossary system name or component. Fix: Add to glossary or fix the name
+lint: 16 errors, 1 warning, 0 info
+[exit 1]
+
+$ sdd gate show 001 20-plan
+Gate G3 — CHG-001 "Export to CSV" — phase 20-plan (status: stale)
+Files (2): handoff.md, plan.md
+IDs: T 1 · TC 1
+Coverage: TR-06 1/1 · TR-07 1/1 · TR-08 1/1
+Lint: 3 error · 0 warn · 0 info
+Critic: 0 blocker · 0 major · 0 minor
+Open markers: none
+Stale: yes · Previous approval: none
+Proposed waivers: (none)
+[exit 0]
+
+## Step 4
+(the three lines removed)
+
+(status of 20-plan in change.md set to approved)
+11:  20-plan: { status: approved, approved_hash: null, approved_at: null, approved_by: null }
+
+$ sdd lint 001
+error LINT-US-002 .sdd/001-export-to-csv/10-spec/spec.md:16 [C001-US-101] — C001-US-101 lacks the fields "I want", "So that", "Value / outcome", "Context & notes", "Requirements", "Traces to". Fix: Add the field
+error TR-01 .sdd/001-export-to-csv/10-spec/spec.md:16 [C001-US-101] — C001-US-101 lists no requirement. Fix: List the story's requirements under Requirements and the story under each requirement's Stories
+error LINT-US-001 .sdd/001-export-to-csv/10-spec/spec.md:17 [C001-US-101] — C001-US-101 names persona P-01, which is not defined. Fix: Define the persona or fix the reference
+error TR-12 .sdd/001-export-to-csv/10-spec/spec.md:21 [C001-CAP-01] — C001-CAP-01 is neither defined nor tombstoned. Fix: Define the ID, correct the reference, or tombstone the ID
+error LINT-REQ-001 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101] — C001-REQ-101 lacks the fields "Rationale", "Delta". Fix: Add the field
+error TR-01 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101, C001-US-101] — C001-REQ-101 lists C001-US-101, but C001-US-101 does not list C001-REQ-101. Fix: List the story's requirements under Requirements and the story under each requirement's Stories
+error TR-05 .sdd/001-export-to-csv/10-spec/spec.md:27 [C001-REQ-101] — C001-REQ-101 is covered by no DoD item. Fix: Add the requirement, its capability or the NFR to a DoD item's Covers
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell alternate of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell boundary of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell error of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell authorization of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell concurrency/idempotency of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-COV-002 .sdd/001-export-to-csv/10-spec/spec.md:47 [C001-REQ-101] — Cell abuse of C001-REQ-101 is a bare n/a without a reason note below the table. Fix: Add TS IDs or `n/a: <reason>`
+error LINT-HAND-002 .sdd/001-export-to-csv/20-plan/handoff.md:34 [C001-T-001] — Ordered task list incomplete: C001-T-001 is not listed. Fix: List every non-dropped task once, with its path, after its dependencies
+error LINT-TASK-001 .sdd/001-export-to-csv/20-plan/plan.md:14 [C001-T-001] — C001-T-001 has an empty Targets, Verification, Done when section. Fix: Fill Targets, Verification, Done when
+error LINT-TC-001 .sdd/001-export-to-csv/20-plan/plan.md:28 [C001-TC-001] — Test case field missing: C001-TC-001 has no location. Fix: Add the field
+warn LINT-EARS-003 .sdd/001-export-to-csv/10-spec/spec.md:29 [C001-REQ-101] — System "<system>" is not a glossary system name or component. Fix: Add to glossary or fix the name
+lint: 16 errors, 1 warning, 0 info
+[exit 1]
