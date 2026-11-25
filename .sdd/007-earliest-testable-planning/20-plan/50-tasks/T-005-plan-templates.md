@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-03
-status: in-progress
+status: done
 depends_on: [C007-T-003]
 implements: [C007-REQ-103, C007-REQ-117, C007-REQ-118, C007-REQ-121]
 satisfies_ac: [C007-AC-103.1, C007-AC-117.1, C007-AC-118.1, C007-AC-121.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-105, C007-TS-106, C007-TS-135, C007-TS-136, C007-TS-140, C
 components: [C007-COMP-05, C007-COMP-06]
 risk_refs: [C007-RISK-013]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 3708b21, completed_at: 2026-11-25, notes: "Three templates and test files only; six scenarios pass, one case per Examples row; lite-architecture.test.ts unedited. npm run check 9 of 10 in the run, the test step on its rerun on the same tree: the existing test output caps and timeout (shell.test.ts) failed once while its temp folder was removed (EBUSY on rmdir)" }
 ---
 
 # C007-T-005 — Plan templates with the demo table and the Try it line
