@@ -64,9 +64,9 @@ to it.
    no finding (C001-TS-603 and C001-TS-618; E-86 to E-88); the toy chain asserts no error at its end (E-98). They need a
    demo in their fixture or plan; the archived-plan tests do not (E-84, E-85). C001-TS-814 approves a stale plan without a
    demo, so Q-stale-01 reaches it (E-223). All places: `../60-architecture/architecture.md` §9.3.
-8. **Cost of the proof.** A planner run was measured at 0.22 to 0.71 USD, a run that writes a whole plan at 0.51 USD or more,
-   above the 0.50 USD per run of DEC-005 (cases and sources: C007-NFR-101, Rationale). P-01 set the limits for the three
-   planner cases in Q-early-02 (C007-NFR-101).
+8. **Cost of the proof.** Before CHG-007, a planner run was measured at 0.22 to 0.71 USD, a run that writes a whole plan at
+   0.51 USD or more, above the 0.50 USD per run of DEC-005 (cases and sources: C007-NFR-101, Rationale). P-01 set the limits
+   for the three planner cases in Q-early-02 and changed them in the answers of 2026-11-25 (C007-NFR-101).
 9. **Archive task.** It is outside the task loop of `sdd-implement`: it runs on P-01's go-ahead, and `/architect:archive`
    archives the change without its steps or its Verification (E-202 to E-205). Hence Q-archive-01 (C007-REQ-112,
    C007-REQ-113, C007-REQ-127).

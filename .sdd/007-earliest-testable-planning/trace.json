@@ -1,6 +1,6 @@
 {
   "change": "CHG-007",
-  "generated_at": "2026-11-24T21:31:29.036Z",
+  "generated_at": "2026-11-25T20:49:23.027Z",
   "nodes": [
     {
       "id": "C007-AC-101.1",
@@ -662,8 +662,8 @@
       "type": "DOD",
       "file": "10-spec/70-dod.md",
       "line": 52,
-      "title": "A table of all eval sessions of CHG-007, failed, repeated and not counted ones included, extended after each call of the runner, gives for each its result file or ledger entry, case, plan task, auth mode, session cap (`caps.usd`) and `cost_usd` with the overshoot above the cap, and the sums per planner eval case and per plan task; every session of the three cases has the auth mode `subscription` and the session cap 1.00 USD, given by the row of that case among the three rows that the delta to C002-IF-010 §2.2 (`50-interfaces/README.md`) adds to the cap exceptions, and `tests/integration/cap06/cap-exceptions.test.ts`, which pins the list, holds these three rows and passes in the run of C007-DOD-001; no plan task runs two of the three cases; the first run of case F was called alone (Q-runf-01); the session caps and both sums are within the threshold of C007-NFR-101, or within the limit that P-01's answer sets in its place for that case and its plan task; and no session of a case started after a stop of the stop rule (a first run of case F above its cap and a sum that had reached 3.00 USD among them) without P-01's answer",
-      "content_hash": "sha256:ae32a3526d7ee22b7fd403c17bd597b305d4437092daf8a8bbf3f3dbea5b618a"
+      "title": "A table of all eval sessions of CHG-007, failed, repeated and not counted ones included, extended after each call of the runner, gives for each its result file or ledger entry, case, plan task, auth mode, session cap (`caps.usd`) and `cost_usd` with the overshoot above the cap, and the sums per planner eval case and per plan task; every session of the three cases has the auth mode `subscription` and the session cap 1.50 USD, given by the row of that case among the three rows that the delta to C002-IF-010 §2.2 (`50-interfaces/README.md`) adds to the cap exceptions, except session 1 of case F, which ran at the session cap 1.00 USD before P-01's first answer of 2026-11-25 (`questions-log.md`, \"Revision decision — 2026-11-25\"), stays in the table and in both sums and does not count; and `tests/integration/cap06/cap-exceptions.test.ts`, which pins the list, holds these three rows and passes in the run of C007-DOD-001; no plan task runs two of the three cases; the first run of case F was called alone (Q-runf-01); the session cap of every other eval session of CHG-007 is within the threshold of C007-NFR-101; the sum of each case is within its limit (F 8.00 USD, L 4.50 USD, R 4.50 USD) and the sum of each plan task within its own (the plan task of case F, C007-T-012, 8.00 USD; every other plan task 5 USD), or within the limit that a later answer of P-01 sets in its place for that case and its plan task; and no session of a case started after a stop of the stop rule (a first run of case F above its cap and a sum that had reached its limit among them) without P-01's answer",
+      "content_hash": "sha256:bf69211eccdaf4af4ace24a6851048b282e20888fa3d3f1b4f6a17eff8f44bc3"
     },
     {
       "id": "C007-DOD-010",
@@ -807,7 +807,7 @@
       "file": "10-spec/30-nfr/nfr.md",
       "line": 21,
       "title": "Spend of the planner evals",
-      "content_hash": "sha256:c0c035f63ba98cb103bf9cb22457bd0e1226bca24b43c3ebce60467e591a2e8d"
+      "content_hash": "sha256:4c7fe20e1da5ffcadb5b8cb96502db867251f19c0fcd6f1852a15d55ce2d9b86"
     },
     {
       "id": "C007-NFR-601",
@@ -1507,7 +1507,7 @@
       "line": 1,
       "title": "LINT-DEMO-001 for full plans, with its fixtures and the rebuilt bundle",
       "content_hash": "sha256:393223549d56e9aa79032d8b2e7ee52d2163f5d6489c937d8166afbad60f0aa7",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-002",
@@ -1516,7 +1516,7 @@
       "line": 1,
       "title": "Every form of a demo row in a full plan",
       "content_hash": "sha256:19e9eb30b8e7ffa48201399ed484070be4c347889e82967e0fa4b20839583da0",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-003",
@@ -1525,7 +1525,7 @@
       "line": 1,
       "title": "LINT-DEMO-001 for lite plans, with the repaired lite fixtures",
       "content_hash": "sha256:4e561b6419171921f450612187c6d17c1ea2f7227d3df214bb5d3bdb4595a039",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-004",
@@ -1534,7 +1534,7 @@
       "line": 1,
       "title": "Open plan statuses, stale plans and the gate",
       "content_hash": "sha256:5329078f0ad2d22151002cd60552bf845cf454d8dad11cd1683e8738b5e09a1c",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-005",
@@ -1543,7 +1543,7 @@
       "line": 1,
       "title": "Plan templates with the demo table and the Try it line",
       "content_hash": "sha256:23b0d9d292723b8acf81040a07898c4dabc84685d1ccc51e276f3f821fda63c7",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-006",
@@ -1552,7 +1552,7 @@
       "line": 1,
       "title": "Demo evidence outside the approval hash, through the archive",
       "content_hash": "sha256:8d70b66295d2fd5abd51a7c90569114c7526002aebe9e0b64d30f2bfebac5a78",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-007",
@@ -1561,7 +1561,7 @@
       "line": 1,
       "title": "Upgrade carries the checkpoint table",
       "content_hash": "sha256:2e5e33035b9d5edcc8cf5cf9074726f0b6868606cd5d67d0ca6dc79597d98eca",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-008",
@@ -1570,7 +1570,7 @@
       "line": 1,
       "title": "Planning skill and planner agent",
       "content_hash": "sha256:26d0fd855a5820f216236ec92d53d5594359df3853b4b7b4549cd31680a24790",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-009",
@@ -1579,7 +1579,7 @@
       "line": 1,
       "title": "Phase-plan skill, steps 4 and 6",
       "content_hash": "sha256:a5239a02494d0124a865263cb77e59631d9cdad44eae32d1845d388ffd530e44",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-010",
@@ -1588,7 +1588,7 @@
       "line": 1,
       "title": "Plan checks of the planner runs on the one reader",
       "content_hash": "sha256:e5d6bb173cc318d3a7eeba6c4694f280154ca9191f80603ca77c41aa7defa7db",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-011",
@@ -1597,7 +1597,7 @@
       "line": 1,
       "title": "Planner eval cases F, L and R with their cap rows, and the fixture sweep",
       "content_hash": "sha256:89d207b62f6354e2e5cf1c5fa206dc7c407bb31ecf78f883bc2d34b577b57299",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-012",
@@ -1606,7 +1606,7 @@
       "line": 1,
       "title": "Planner eval case F, three runs",
       "content_hash": "sha256:504c871091533d4e8c7028f33c30ba172599d93ee5172573e41196bc7fc7aeb1",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-013",
@@ -1615,7 +1615,7 @@
       "line": 1,
       "title": "Planner eval case L, three runs",
       "content_hash": "sha256:7edd2d0e9280a2d951ae942d5692f4e048809f000e9d40b8eb395c632d697b50",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-014",
@@ -1624,7 +1624,7 @@
       "line": 1,
       "title": "Planner eval case R, three runs",
       "content_hash": "sha256:7a129ea38c3148e4889520f9570ad4bad643b9962a5c6d875d1781872fbc5c67",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-015",
@@ -1633,7 +1633,7 @@
       "line": 1,
       "title": "Plan rubric items on demos, and the check that no scenario test is missing",
       "content_hash": "sha256:76aca7bf7326234dc6172803530d6b0204e452172de1036acd60ce76751fb7f1",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-016",
@@ -1642,7 +1642,7 @@
       "line": 1,
       "title": "Blind review packets and their comparison",
       "content_hash": "sha256:c8b17514d2d48bdc12812a724de0ba066a7e8a57abf762e0e93ed01b588e3792",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-017",
@@ -1651,7 +1651,7 @@
       "line": 1,
       "title": "Blind review of the 81 rows",
       "content_hash": "sha256:c9f7d15033c11743dea908c4de1a46679607089292c4da6ca9ca3b90c2dcef98",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-018",
@@ -1660,7 +1660,7 @@
       "line": 1,
       "title": "Eval fixture sweep, benches and host packages",
       "content_hash": "sha256:502ea83db37c0c9aa9bfd83b690d96156732d50220edefc7719b3dfaf466ab36",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-019",
@@ -1669,7 +1669,7 @@
       "line": 1,
       "title": "Check run and DoD evidence on the final implementation commit",
       "content_hash": "sha256:969e427b571ac89c2ff7cfa9cbedfc7bd6646ea5c6966cf03dd1dd741a165500",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-T-020",
@@ -1687,7 +1687,7 @@
       "line": 1,
       "title": "Test runner passes relative paths, so the test command stays below the Windows limit",
       "content_hash": "sha256:829df2936ccd9b4abaa8fcca2e6d721c7a105a4eedc0389aeb1d6b30d4784009",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C007-TC-001",
@@ -5382,6 +5382,11 @@
       "relation": "references"
     },
     {
+      "from": "C007-DOD-009",
+      "to": "C007-T-012",
+      "relation": "references"
+    },
+    {
       "from": "C007-DOD-010",
       "to": "C007-DOD-001",
       "relation": "references"
@@ -6074,6 +6079,11 @@
     {
       "from": "C007-NFR-101",
       "to": "C007-DOD-009",
+      "relation": "references"
+    },
+    {
+      "from": "C007-NFR-101",
+      "to": "C007-T-012",
       "relation": "references"
     },
     {

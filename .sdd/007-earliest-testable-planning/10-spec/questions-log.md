@@ -135,3 +135,19 @@ Questions raised by the critic's findings (`90-critic-report.md`); written by th
 - **Sources:** CR-5, Q-demorun-01, C007-NG-05, `.claude/skills/sdd-implement/references/close-out.md:35`
 - **Answer:** Last other task (Recommended)
 - **Extracted instructions:** none
+
+## Revision decision — 2026-11-25 (no interview round)
+
+### Caps and limits of the planner eval cases
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** none by this revision. The conductor of this revision asked no question;
+  P-01 gave the values as the reason on `/architect:revise`.
+- **Why it matters:** `50-interfaces/README.md`, C007-NFR-101 and C007-DOD-009 name a session cap of 1.00 USD and a case limit of 3.00 USD,
+  where the cap rows of `evals/harness/caps.mjs` and the sessions 2 to 12 follow P-01's later answers. Amends Q-early-02 and the limits of
+  C007-NFR-101 by its stop rule.
+- **Sources:** `docs/chg007-evidence.md`, "Stop of case F" and "Second stop of case F" (2026-11-25): the implementer's record of P-01's two answers
+  in another session, quoted there as "1 yes, 2 yes, 3 yes" (point 3) and "1a and 2a" (1a); not heard by this conductor. The record adds that the
+  limit of the plan task C007-T-012 is 8.00 USD too, that the 5 USD per plan task stays for the other two, and that session 1 of case F ran at the
+  cap of 1.00 USD and does not count.
+- **Answer (the reason as given on the command):**
+  P-01's answers of 2026-11-25 set the session cap of the planner cases F, L and R to 1.50 USD and their case limits to 8.00, 4.50 and 4.50 USD: align 50-interfaces/README.md, C007-NFR-101 and C007-DOD-009
+- **Extracted instructions:** align the three places with these values.

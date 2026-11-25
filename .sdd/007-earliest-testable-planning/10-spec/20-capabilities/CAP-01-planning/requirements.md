@@ -107,7 +107,7 @@ exception C007-REQ-109 and C007-REQ-110, checkpoint row C007-REQ-120. Their synt
 - **Delta:** ADDED
 - **Pattern:** ubiquitous
 - **Statement:** THE planning skill SHALL give, for each of the five project types in the table of this entry, the tangible check and the expected cost of one run that the table states.
-- **Rationale:** C007-DEC-003; the checks are those of C007-OA-003, candidate B; ideation §9 asks for the expected cost per demo type. One run of this repository's planner was measured at 0.22 to 0.71 USD (cases and sources: C007-NFR-101). P-01 confirms the entries at G2 (OQ-2). The terms that bound the catalogue: C007-REQ-126. The plan rubric gives the five checks to the critic, without their cost (C007-REQ-203). Size: C007-CON-03.
+- **Rationale:** C007-DEC-003; the checks are those of C007-OA-003, candidate B; ideation §9 asks for the expected cost per demo type. Before CHG-007, one run of this repository's planner was measured at 0.22 to 0.71 USD (cases and sources: C007-NFR-101). P-01 confirms the entries at G2 (OQ-2). The terms that bound the catalogue: C007-REQ-126. The plan rubric gives the five checks to the critic, without their cost (C007-REQ-203). Size: C007-CON-03.
 - **Stories:** C007-US-104
 - **Priority:** Must
 - **Acceptance:** C007-AC-111.1

@@ -32,7 +32,9 @@ The archived contract files are not edited; the delta is stated here or where th
 in a mix (C007-IF-01 §2.2). That a global item counts as a DoD ID there is the conductor's reading of Q-reldemo-01 (C007-IF-01
 §13).
 
-**Cap exceptions of the planner eval cases** (C007-NFR-101; P-01 answer to Q-early-02, 2026-11-23, "3 runs, cap 1.00 USD").
+**Cap exceptions of the planner eval cases** (C007-NFR-101). The session cap was 1.00 USD first (P-01 answer to Q-early-02,
+2026-11-23, "3 runs, cap 1.00 USD") and is 1.50 USD since P-01's answer of 2026-11-25 (`../questions-log.md`, "Revision
+decision — 2026-11-25"). Session 1 of case F ran at 1.00 USD.
 Each planner eval case is one case row of the Claude Code eval runner; the plan names its row ID and its case file. The rows
 are entries of `CAP_EXCEPTIONS` in `evals/harness/caps.mjs`, in the form of the four rows that CHG-005 added (E-180). The test
 that pins that list and its length, `tests/integration/cap06/cap-exceptions.test.ts`, follows
@@ -40,8 +42,8 @@ that pins that list and its length, `tests/integration/cap06/cap-exceptions.test
 
 | Row | Host | Auth | Row's own caps | Session cap | Rerun cap | Runs |
 |---|---|---|---|---|---|---|
-| planner eval case F | `claude-code` | `subscription` | 0.50 USD, 30 turns | 1.00 USD | none | every session of the case |
-| planner eval case L | `claude-code` | `subscription` | 0.50 USD, 30 turns | 1.00 USD | none | every session of the case |
-| planner eval case R | `claude-code` | `subscription` | 0.50 USD, 30 turns | 1.00 USD | none | every session of the case |
+| planner eval case F | `claude-code` | `subscription` | 0.50 USD, 30 turns | 1.50 USD | none | every session of the case |
+| planner eval case L | `claude-code` | `subscription` | 0.50 USD, 30 turns | 1.50 USD | none | every session of the case |
+| planner eval case R | `claude-code` | `subscription` | 0.50 USD, 30 turns | 1.50 USD | none | every session of the case |
 
 The match, the refusals and the meaning of a session cap are those of C002-IF-010 §2.2; no text of it but the table changes.

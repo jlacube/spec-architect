@@ -2,40 +2,67 @@
 artifact: critic-report
 change: CHG-007
 phase: 10-spec
-reviewed_ids: [C007-US-104, C007-US-105, C007-US-201, C007-US-202, C007-REQ-102, C007-REQ-105, C007-REQ-108, C007-REQ-109, C007-REQ-110, C007-REQ-111, C007-REQ-112, C007-REQ-113, C007-REQ-114, C007-REQ-125, C007-REQ-126, C007-REQ-127, C007-REQ-201, C007-REQ-202, C007-REQ-203, C007-REQ-204, C007-REQ-205, C007-AC-105.1, C007-AC-111.1, C007-AC-112.1, C007-AC-113.1, C007-AC-114.1, C007-AC-126.1, C007-AC-127.1, C007-AC-201.1, C007-AC-202.1, C007-AC-203.1, C007-AC-204.1, C007-AC-205.1, C007-TS-104, C007-TS-110, C007-TS-119, C007-TS-120, C007-TS-121, C007-TS-122, C007-TS-123, C007-TS-125, C007-TS-127, C007-TS-145, C007-TS-154, C007-TS-164, C007-TS-165, C007-TS-201, C007-TS-202, C007-TS-203, C007-TS-204, C007-TS-205, C007-TS-206, C007-TS-207, C007-TS-208, C007-TS-209, C007-TS-210, C007-IF-01, C007-COMP-01, C007-COMP-02, C007-COMP-03, C007-COMP-04, C007-CON-01, C007-CON-03, C007-CON-06, C007-NG-05, C007-DOD-001, C007-DOD-003, C007-DOD-004, C007-DOD-010, C007-DOD-012, C007-DOD-013]
+reviewed_ids: [C007-NFR-101, C007-DOD-009, C007-NFR-601, C007-DOD-002, C007-DOD-008, C007-REQ-111, C007-CON-04, C007-COMP-09, C007-T-011, C007-T-012, C007-T-013, C007-T-014, C007-TC-129, C007-ADR-002, C007-RISK-004, C007-RISK-006, C007-M-04, C007-M-05]
 ---
 # Critic report — CHG-007 10-spec
 
 First review: 2026-11-23, the whole specification (CR-1 to CR-19). Second edition: focused re-review of 2026-11-24 of CR-1 to
 CR-19 (CR-20 to CR-29 were new). Third edition: second focused re-review of 2026-11-24 of CR-20 to CR-29 (CR-30 to CR-33 were
-new). This edition: closing re-review of 2026-11-24 of CR-30 to CR-33, of what was changed for them and of the IDs linked to
-it, at commit `7bae733` (the specification is not committed yet). `sdd lint 007 --phase 10-spec` gives 0 errors, 0 warnings and
-0 infos; `sdd trace 007` gives 100 % on TR-01 to TR-05 (13 stories, 34 requirements, 34 criteria). No test was run. Paths
+new). Fourth edition: closing re-review of 2026-11-24 of CR-30 to CR-33, at commit `7bae733` (CR-34 to CR-37 were new). This
+edition: narrow review of 2026-11-25 of the revision of the session cap and the limits of the planner eval cases, at commit
+`ff05e84` with the revision in the working tree. Reviewed: C007-NFR-101, the cap rows and their lead in
+`10-spec/50-interfaces/README.md`, C007-DOD-009 and the closing note in `10-spec/70-dod.md`, the clause in
+`10-spec/20-capabilities/CAP-01-planning/acceptance.md:46`, item 8 of `10-spec/10-context/current-state.md`, the OQ-4 row of
+`10-spec/10-context/scope.md`, the log entry "Revision decision — 2026-11-25", and the IDs linked to them (frontmatter; the delta
+to C002-IF-010 §2.2 too). CR-1 to CR-37 were not reviewed again. `sdd lint 007 --phase 10-spec` gives 0 errors, 0 warnings and
+0 infos; `sdd lint 007` with the bundle of this repository, which holds `LINT-DEMO-001`, gives 0 findings too; `sdd trace 007` gives
+100 % on TR-01 to TR-08. No test was run. Paths
 starting with `10-spec/` or `00-ideation/` are below `.sdd/007-earliest-testable-planning/`; other paths are relative to the
 repository root. IDs in code spans are fixture examples. The evidence of CR-1 to CR-19 quotes the draft of the first review,
-that of CR-20 to CR-29 the draft of the second edition and that of CR-30 to CR-33 the draft of the third, with their line
+that of CR-20 to CR-29 the draft of the second edition, that of CR-30 to CR-33 the draft of the third and that of CR-34 to CR-37
+the draft of the fourth, with their line
 numbers; a Status line cites the files as they were when it was set. Status words are those that the gate engine reads
-(`src/gate/critic-parse.ts:39`): `resolved` means fixed, `waived` would mean accepted. None is accepted.
+(`src/gate/critic-parse.ts:39`): `resolved` means fixed, `waived` would mean accepted. None is `waived`; CR-34 to CR-37 were open
+minors at the G2 approval of 2026-11-24 and stay as they are.
 
 Judgements of the third edition, kept because CR-22 refers to the first one:
 
 - **The conductor's reading of "DoD ID" is marked as such.** The log has it under the answer, apart from P-01's words (`10-spec/questions-log.md:103`); C007-REQ-102 carries the assumption marker, with what holds without it (`10-spec/20-capabilities/CAP-01-planning/requirements.md:29`), so it is an open item (`10-spec/85-open-items.md:19`) that the gate shows; the glossary, C007-CON-07, C007-IF-01 §2.2 and §13, the registry, C007-US-101 and the persona of P-01 say the same. A search of the specification for the question ID found no text that still gives it as P-01's answer. The candidate "own DoD items only" stands in C007-IF-01 §13 with its outcome.
 - **The conductor's edits to `architecture.md`.** The responsibilities of C007-COMP-02 and C007-COMP-04, F4, F6, §6 and §9 agree with the requirements, and each of the 90 scenarios stands in a flow or in the text below the flows. Two points: what the critic reads (CR-30) and one row of §9.1 (CR-33).
 
-Judgements that the brief of this edition asks for:
+Judgements of the fourth edition, kept:
 
 - **The self-contained rubric is stated consistently.** The glossary term, C007-REQ-201 to C007-REQ-205, both heads of C007-CAP-02, C007-TS-201 to C007-TS-209, C007-DOD-004, C007-DOD-012 and C007-DOD-013, the intro and §13 of C007-IF-01, the registry, architecture §1, C007-COMP-03 and C007-COMP-04, F6, 8.2, 8.8, §6, §9.1 and §9.2, the scope, current-state item 10 and the stories say one thing: the critic has the rubric alone, and the rubric says what its items use. A search of the specification for "planning skill" found no text that gives it to the critic or to the reviewer. What each row of C007-TS-202 to C007-TS-210 needs was looked up in the words of the text scenarios; three rows of C007-TS-210 need more than they give (CR-35), and one meaning is missing on the planner's side (CR-34).
 - **The split of C007-REQ-111 and C007-REQ-112 is complete.** Every mention of the two requirements was read: none still means the two terms or the limit on archive demos. Statement, criterion, scenario, coverage row, story, component, flow, DoD item, index and registry of C007-REQ-126 and C007-REQ-127 are there.
 - **F5 and diagram 8.7 (an archive demo replaced on revision).** No requirement is missing for the case that they show: C007-REQ-127, whose criterion is a state, with C007-REQ-114 and C007-IF-01 §5.4 (rule 2, "also after a revision that adds") gives the replacement. A scenario for it and the opposite case are missing (CR-36).
 
+Judgements that the brief of this edition asks for:
+
+- **The values agree.** Session cap 1.50 USD: `10-spec/30-nfr/nfr.md:25`, `10-spec/50-interfaces/README.md:36` and `:45-47`, `10-spec/70-dod.md:52`, P-01's words on the command (`10-spec/questions-log.md:152`). Case limits 8.00, 4.50 and 4.50 USD, plan task C007-T-012 8.00 USD and each other one 5 USD: `nfr.md:25`, `70-dod.md:52`, `questions-log.md:148-149` and `:152`. The limit of L and of R is three sessions at the cap, and below the 5 USD of its task. Each place that still names 1.00 or 3.00 USD for a planner eval case gives the history (Q-early-02, the log, the Rationale) or session 1. One leftover on measured costs: CR-38.
+- **The code matches.** `evals/harness/caps.mjs:227-229`: `sessionUsd: 1.5`, own caps 0.50 USD and 30 turns, `rerunUsd: null`, host and auth as in the rows; `tests/integration/cap06/cap-exceptions.test.ts:315-317` and `:340-341` pin the same. Neither file differs between the final implementation commit `143d885` and HEAD, and neither is changed in the working tree.
+- **Session 1 of case F is treated the same way in all.** 1.00 USD, before the answers, not counted, kept in both sums: `nfr.md:25`, `70-dod.md:52`, `questions-log.md:149-150`; the lead of the cap rows names its cap (`README.md:37`), which qualifies "every session of the case" in the Runs column. The Method lets P-01's answer take the first run out of the three (`nfr.md:26`), so the count follows from the rule and not from the evidence alone.
+- **The stop rule and the counted runs work.** Walked on the twelve sessions. Session 1: (1) and (3) stop the case; the answer takes it out of the count and no text changes. Session 3: (1) stops the case below 3 of 3; the answer names a corrected text, so sessions 4 to 6 count in the place of all earlier ones. (2) reads "the limit of the case", which the Threshold defines per case; no sum reached it (F 3.2966 USD when 5.00 USD held, 5.9956 USD of 8.00 USD at the end). L and R had no run before the correction. C007-CON-04, C007-NFR-601, C007-DOD-002 and C007-DOD-008 read as before.
+- **The recorded table of `docs/chg007-evidence.md` satisfies C007-DOD-009 as it stands.** The twelve rows were compared with their result files: `auth` `subscription`, `caps.usd` 1 for session 1 and 1.5 for sessions 2 to 12, `cost_usd` to four digits, one overshoot (0.0934 USD, session 1). `evals/results/spend-chg002.json` holds no entry of CHG-007, and `evals/results/` holds no other result file of it. One case per plan task; session 1 called alone (`docs/chg007-evidence.md:71`); all sums within their limits. From the full costs the sums are 5.9956, 2.4733 and 1.6246 USD; the table adds rounded costs (2.4732, 1.6247), which changes no result. The result files of sessions 2 and 4 start after the commits that hold the stop before them and what followed from P-01's answer (`613d914`, `20cba06`).
+- **No text attributes to P-01 more than the log says.** The log keeps P-01's words on the command (cap and case limits) apart from what the implementer's record adds (C007-T-012, the 5 USD that stay, session 1), "not heard by this conductor" (`questions-log.md:148`). The Rationale of C007-NFR-101 names both sources apart; C007-DOD-009, its closing note, the lead of the cap rows, scope OQ-4 and current-state item 8 refer to "P-01's answers of 2026-11-25" and to the log entry, which holds both parts. The two answers themselves stand in another session; this review saw their record only. For the G2 summary: name the 8.00 USD of C007-T-012 and the uncounted session 1, because P-01's words on the command do not hold them.
+- **The 1.00 and 3.00 USD of the stale `20-plan` are a plan matter, not a spec problem.** No text of the specification takes a cap or a limit from the plan (`README.md:38` takes the row IDs and case files only), and the exit criteria of C007-M-04 and C007-M-05 and the done-checks on the sums refer to C007-NFR-101 or P-01's answer. What contradicts the revised spec and has to be settled before G3 is approved again: the stop rule in `20-plan/10-strategy.md:38-40`, `20-plan/handoff.md:50-51` and `:61`, `20-plan/60-test-plan.md:288-291`, `20-plan/50-tasks/T-012-run-f.md:45-47`, `T-013-run-l.md:44` and `T-014-run-r.md:45`; the cap in `20-plan/20-decisions/ADR-002-planner-eval-cases.md:31`, `20-plan/30-impact/blast-radius.md:51`, `20-plan/30-impact/regression-set.md:67`, `20-plan/60-test-plan.md:70` and `:262` (C007-TC-129), `20-plan/70-risks.md:21` and `:29`, and in three done-checks that the recorded sessions do not meet as written (`T-012-run-f.md:64`, `T-013-run-l.md:56`, `T-014-run-r.md:60`).
+- **Outside the phase, for the close.** `docs/chg007-evidence.md:54` gives 5.00 USD as the limit of F without the second answer, and its lines 102-103, 582-584 and 628 say that the spec names 1.00 USD and that its revision is open. The table is not touched by this; the notes are out of date once G2 is approved. The stale plan is open (Q-stale-01): the lint of this repository's bundle has no finding on it, so DOD-G-03 (`10-spec/70-dod.md:71-73`) holds.
+
 ## Summary
-Open findings (CR-34 to CR-37); CR-1 to CR-33 are resolved:
+Open findings (CR-34 to CR-38); CR-1 to CR-33 are resolved:
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 4 |
+| 0 | 0 | 5 |
 
 ## Findings
+
+### CR-38 — C007-REQ-111 still gives the planner costs measured before CHG-007 as the measured range
+- **Severity:** minor
+- **Refs:** C007-REQ-111, C007-NFR-101
+- **Evidence:** "One run of this repository's planner was measured at 0.22 to 0.71 USD (cases and sources: C007-NFR-101)." — `10-spec/20-capabilities/CAP-01-planning/requirements.md:110`; against "case F 5.9956 USD (six sessions of 0.8645 to 1.2050), case L 2.4732 USD (three of 0.6278 to 1.0185)" and "Measured before CHG-007, cost of one run of this repository's planner: 0.22 to 0.71 USD" — `10-spec/30-nfr/nfr.md:28`, and "Before CHG-007, a planner run was measured at 0.22 to 0.71 USD" — `10-spec/10-context/current-state.md:67`.
+- **Why it matters:** CR-11 was resolved by one range in three places. This revision dates the range in two of them and adds higher costs to the source that the third one cites; eight of the twelve sessions were above 0.71 USD. P-01 reads the sentence with the catalogue at G2 (OQ-2). The statement and the table name "one paid model run" without a number, and the planning skill holds no cost figure, so nothing that is shipped is wrong; hence minor.
+- **Suggested fix:** Write "Before CHG-007, one run of this repository's planner was measured at …", as in current-state item 8, or drop the figures and leave the reference to C007-NFR-101.
+- **Status:** open
 
 ### CR-34 — The rubric must say what the covered tasks are, the planning skill need not, although the planner sets `After` by them
 - **Severity:** minor
@@ -334,7 +361,52 @@ Open findings (CR-34 to CR-37); CR-1 to CR-33 are resolved:
 - **Status:** resolved (re-review 2026-11-24): the sentence names the two dependencies of run R (`10-spec/20-capabilities/CAP-01-planning/acceptance.md:41-43`), the new task has three possible places (`:488`), the Rationale of C007-REQ-108 states the lite check, and C007-REQ-205 now makes it (head of this report)
 
 ## Rubric
-Applied to the reviewed set.
+
+### Revision of 2026-11-25
+Applied to the reviewed set of this edition (frontmatter and head).
+
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 Persona is a defined P-ID | n/a: no story changed or linked |
+| stories | S2 Value / outcome stated | n/a: as S1 |
+| stories | S3 INVEST | n/a: as S1 |
+| stories | S4 Every story has ≥ 1 requirement | n/a: as S1 |
+| stories | S5 Out of scope stated where a neighbour exists | n/a: as S1 |
+| stories | S6 Traces to the ideation | n/a: as S1 |
+| requirements | R1 Singular outcome | n/a: no statement changed; C007-REQ-111 is linked by its Rationale |
+| requirements | R2 Testable | n/a: as R1 |
+| requirements | R3 Unambiguous | n/a: as R1 |
+| requirements | R4 Correct EARS pattern | pass |
+| requirements | R5 Implementation-free | n/a: as R1 |
+| requirements | R6 Complete | pass |
+| requirements | R7 Consistent | CR-38 |
+| requirements | R8 Feasible | pass |
+| requirements | R9 Necessary | pass |
+| requirements | R10 Measurable values carry units and limits | pass |
+| requirements | R11 Delta and evidence | n/a: no delta line changed |
+| requirements | R12 Priority set | n/a: as R1 |
+| NFRs | N1 ISO 25010 category | pass |
+| NFRs | N2 Metric with unit | pass |
+| NFRs | N3 Threshold set | pass |
+| NFRs | N4 Feasible method and environment | pass |
+| NFRs | N5 Covered by a DoD item | pass |
+| acceptance | A1 Every REQ has an AC, every AC a scenario | n/a: one clause of the head of `acceptance.md` changed, no criterion and no scenario |
+| acceptance | A2 Scenarios observable and concrete | n/a: as A1 |
+| acceptance | A3 One behaviour per scenario | n/a: as A1 |
+| acceptance | A4 Error and abuse cases present | n/a: as A1 |
+| acceptance | A5 n/a cells justified | n/a: as A1 |
+| domain | D1 Entities with attributes, owner, invariants | n/a: no domain part changed |
+| domain | D2 Lifecycles with a diagram | n/a: no domain part changed |
+| interfaces | D3 Interfaces parse and name their errors | pass |
+| architecture | D4 Components with ID, responsibilities, requirements | pass |
+| architecture | D5 Decisions with alternatives recorded | pass |
+| DoD | O1 Every REQ and NFR covered | pass |
+| DoD | O2 Evidence types fit | pass |
+| DoD | O3 Global items referenced | pass |
+| index | X1 Index is navigation only | n/a: the index did not change |
+
+### Closing re-review of 2026-11-24 (kept)
+Applied to the reviewed set of that edition.
 
 | Rubric | Item | Result |
 |---|---|---|
@@ -378,7 +450,18 @@ Applied to the reviewed set.
 
 ## Why no further findings
 
-The report has more than two open findings; this section says what was checked without one.
+### Revision of 2026-11-25
+One new finding in this edition; what was checked without one:
+
+- **NFR.** Threshold, Method, Environment and Rationale of C007-NFR-101 were read against the log entry, the two stops in `docs/chg007-evidence.md`, Q-early-02, Q-runf-01 and C007-CON-04. Each value has a unit and a source; the costs in the Rationale (six, three and three sessions, sums, ranges) match the result files; "limit of the case" is one term in the Threshold and in the stop rule; "a later recorded answer" keeps the way of CR-4 open. The Threshold names the plan task C007-T-012, which resolves, and gives its meaning ("which runs case F"), so it does not depend on the plan's numbering alone.
+- **DoD.** Each clause of C007-DOD-009 was checked on the recorded table (head of this report). The exception for session 1 says what it exempts (the cap and the count) and what it does not (the table, both sums). The closing note separates runs and pass floor from cap and limits. C007-DOD-002 and C007-DOD-008 name no cap. The notes on DOD-G-01, DOD-G-04 and DOD-G-05 fit the new values.
+- **Interfaces.** The three rows keep the form of the delta; only the session cap changed. C002-IF-010 §2.2 was read (`.sdd/_archive/002-multi-platform-targets/10-spec/50-interfaces/eval-runner.md:608-684`): match, refusals and the meaning of a session cap hold for any value, so "no text of it but the table changes" is still true.
+- **Requirements, acceptance.** Every mention of C007-NFR-101, C007-DOD-009, Q-early-02, a session cap or a USD value in `10-spec/` was read; C007-REQ-111 is the one that did not follow (CR-38). The clause in `acceptance.md:46` gives its reason by reference, and the reason holds at the new cap (Q-runf-01).
+- **Context and log.** Scope OQ-4 and current-state item 8 say what changed and where it stands. The log entry gives P-01's words verbatim, says that no question was asked and why no candidates exist, and names its second-hand source as such; that the decision has no options of its own is therefore stated and is P-01's.
+- **Not checked.** P-01's two answers in the other session beyond their record; the findings CR-34 to CR-37, which the brief leaves as they are; the content of the stale plan beyond the places that name a cap or a limit.
+
+### Closing re-review of 2026-11-24 (kept)
+The report had more than two open findings; this section says what was checked without one.
 
 - **Requirements.** C007-REQ-203 to C007-REQ-205 name meanings inside their question. That is one outcome (an item whose terms are unreadable is not applied as asked; head of `10-spec/20-capabilities/CAP-02-quality/requirements.md`), unlike the catalogue and the terms of CR-32, so R1 passes. The repetition of one fact in two shipped texts is stated as an exception with its reason, and the phrase that C007-REQ-203 cites stands in the constitution. Ideation §5 was read: it names neither the critic's agent file nor a step 7.
 - **Acceptance.** The words of C007-TS-201 to C007-TS-209 were compared with the glossary, C007-REQ-109 to C007-REQ-111 and C007-IF-01 §5.3 and §5.4: the same terms. All rows of C007-TS-202, 204, 206, 208 and 210 were played with the rubric words alone; only the three of CR-35 need more. The new step of C007-TS-110 was played on plans with a release or close row at the end, in the middle and absent. Coverage rows of C007-REQ-105, 111, 112, 113, 126 and 127 cite rows that exist.

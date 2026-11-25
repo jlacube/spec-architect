@@ -43,7 +43,7 @@ stop rule C007-NFR-101, pass floor C007-DOD-002. C007-NFR-601 is measured on run
 to the skills and templates: no brief names the content or the place of a demo, an order of milestones, an order of tasks
 beyond the two dependencies of the new task of run R, or an evidence place. The brief of run F asks for the files of the
 carrier tasks by that term, which the planning skill explains (Q-runf-01). It asks for no other task file because of the
-session cap of 1.00 USD. Runs F and L have one brief for the whole plan, so the two dispatches of the phase procedure
+session cap (C007-NFR-101). Runs F and L have one brief for the whole plan, so the two dispatches of the phase procedure
 (C007-REQ-107, C007-REQ-125) are checked by its text (C007-TS-112, C007-TS-163). No case workspace names another evidence
 folder (C007-IF-01 §6, rule 5), so the default applies.
 

@@ -81,6 +81,6 @@ Questions and owners: [ideation §11](../../00-ideation/ideation.md). All six ar
 | OQ-1 | Q-legacy-01, amended by Q-stale-01: C007-REQ-124 |
 | OQ-2 | Q-reasons-01: C007-REQ-109; the catalogue: C007-REQ-111, which P-01 confirms with G2 |
 | OQ-3 | C007-IF-01 §6 (architect), within C007-REQ-115 and C007-REQ-116 |
-| OQ-4 | Q-early-01: the threshold in C007-NFR-601; Q-early-02: runs and spend in C007-NFR-101; Q-runf-01: what run F writes; the fixture: planner run F of `../20-capabilities/CAP-01-planning/acceptance.md` |
+| OQ-4 | Q-early-01: the threshold in C007-NFR-601; Q-early-02, its limits changed by P-01's answers of 2026-11-25: runs and spend in C007-NFR-101; Q-runf-01: what run F writes; the fixture: planner run F of `../20-capabilities/CAP-01-planning/acceptance.md` |
 | OQ-5 | Q-demorun-01, amended by Q-archive-01: C007-REQ-112, C007-REQ-113, C007-REQ-114, C007-REQ-125, C007-REQ-127; the form in C007-IF-01 §5 |
 | OQ-6 | Q-lite-01: C007-REQ-119 to C007-REQ-121, C007-REQ-123, C007-REQ-301; the form in C007-IF-01 §2, §9 |
