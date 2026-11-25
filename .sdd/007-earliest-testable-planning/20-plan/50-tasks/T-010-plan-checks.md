@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-04
-status: in-progress
+status: done
 depends_on: [C007-T-003]
 implements: [C007-NFR-601, C007-REQ-104]
 satisfies_ac: [C007-AC-104.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-152]
 components: [C007-COMP-09, C007-COMP-06]
 risk_refs: [C007-RISK-007, C007-RISK-008, C007-RISK-010]
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: aaa7096, completed_at: 2026-11-25, notes: "C007-TS-152 passes, 19 rows; 25 pairs of scenario and run each with a function, a passing plan and an altered plan that fails it; one reader of demo rows (its fields cells, header and globalItems came with T-002); npm run check 10 of 10. Outside the targets: tests/unit/evals/chg007-good-plans.ts, the hand-written plans of the supporting test" }
 ---
 
 # C007-T-010 — Plan checks of the planner runs on the one reader
