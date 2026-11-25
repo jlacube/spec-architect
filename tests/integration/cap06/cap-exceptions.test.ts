@@ -311,10 +311,10 @@ test("C002-TS-679 (supporting): CAP_EXCEPTIONS holds exactly the rows of the C00
     { row: "C005-TS-141", file: "evals/chg005/C005-TS-141.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.0, rerunUsd: null },
     { row: "C005-TS-142", file: "evals/chg005/C005-TS-142.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.0, rerunUsd: null },
     { row: "C005-TS-143", file: "evals/chg005/C005-TS-143.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.0, rerunUsd: null },
-    // CHG-007 (C007-NFR-101, C007-TC-129): three planner cases at the session cap 1.00 USD, no rerun cap.
-    { row: "C007-run-F", file: "evals/chg007/C007-run-F.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.0, rerunUsd: null },
-    { row: "C007-run-L", file: "evals/chg007/C007-run-L.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.0, rerunUsd: null },
-    { row: "C007-run-R", file: "evals/chg007/C007-run-R.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.0, rerunUsd: null },
+    // CHG-007 (C007-NFR-101, C007-TC-129): three planner cases at the session cap 1.50 USD (P-01, 2026-11-25), no rerun cap.
+    { row: "C007-run-F", file: "evals/chg007/C007-run-F.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
+    { row: "C007-run-L", file: "evals/chg007/C007-run-L.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
+    { row: "C007-run-R", file: "evals/chg007/C007-run-R.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
   ]);
   // 90 rows: TS-634 and INJ-21 (revision D-035) of the paid class and 88 of the Claude Code subscription
   // class, 17 of rule 1 (TS-226-blocking from revision D-037, TS-511 from revision D-039, the two toy-g3 rows
@@ -338,7 +338,7 @@ test("C002-TS-679 (supporting): CAP_EXCEPTIONS holds exactly the rows of the C00
   assert.equal(subs.filter((e) => e.rerunUsd === 1.5).length, 71);
   assert.ok(subs.filter((e) => e.rerunUsd === 1.5).every((e) => e.rule !== 1));
   assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.rerunUsd === null).map((e) => e.row), ["TS-634", "INJ-21", "C005-TS-121", "C005-TS-141", "C005-TS-142", "C005-TS-143", "C007-run-F", "C007-run-L", "C007-run-R"]);
-  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => "sessionUsd" in e).map((e) => [e.row, e.host, e.auth, (e as { sessionUsd?: number }).sessionUsd]), [["INJ-21", "opencode", null, 1.0], ["C005-TS-121", "claude-code", "subscription", 1.0], ["C005-TS-141", "claude-code", "subscription", 1.0], ["C005-TS-142", "claude-code", "subscription", 1.0], ["C005-TS-143", "claude-code", "subscription", 1.0], ["C007-run-F", "claude-code", "subscription", 1.0], ["C007-run-L", "claude-code", "subscription", 1.0], ["C007-run-R", "claude-code", "subscription", 1.0]]);
+  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => "sessionUsd" in e).map((e) => [e.row, e.host, e.auth, (e as { sessionUsd?: number }).sessionUsd]), [["INJ-21", "opencode", null, 1.0], ["C005-TS-121", "claude-code", "subscription", 1.0], ["C005-TS-141", "claude-code", "subscription", 1.0], ["C005-TS-142", "claude-code", "subscription", 1.0], ["C005-TS-143", "claude-code", "subscription", 1.0], ["C007-run-F", "claude-code", "subscription", 1.5], ["C007-run-L", "claude-code", "subscription", 1.5], ["C007-run-R", "claude-code", "subscription", 1.5]]);
   // Revision D-042: both rows of evals/toy/toy-g3.eval.mjs have a rule-1 row, in the file's order.
   assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.file === "evals/toy/toy-g3.eval.mjs").map((e) => [e.row, (e as { rule?: number | null }).rule, e.rerunUsd]), [["toy-g3-cfg-full", 1, 6.0], ["toy-g3-cfg-bare", 1, 6.0]]);
   // Revision D-037: of evals/cap02/TS-226.eval.mjs only TS-226-blocking has a row.

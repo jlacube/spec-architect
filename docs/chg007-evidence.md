@@ -51,7 +51,7 @@ name. One build failed for another reason:
 ## C007-DOD-009 — Eval sessions of CHG-007
 
 Claude Code 2.1.330, REF-WIN, dev tier, one runner call per session. The cost of a subscription session is notional. Result files under
-`evals/results/`. Limits: session cap 1.00 USD, 3.00 USD per case, 5 USD per plan task (C007-NFR-101).
+`evals/results/`. Limits: session cap 1.00 USD, 3.00 USD per case, 5 USD per plan task (C007-NFR-101); from P-01's answer of 2026-11-25 on (below) session cap 1.50 USD, case limit 5.00 USD for F and 4.50 USD for each of L and R.
 
 | # | Result file | Case | Task | Commit of the run | Auth | `caps.usd` | `cost_usd` (overshoot above the cap) | Sum of the case | Sum of the task |
 |---|---|---|---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 
 | Session | Case | Result | Counts | Saved plan |
 |---|---|---|---|---|
-| 1 | F | failed: "the session ended at its spend cap"; the eleven scenarios pass on the saved plan | open: P-01's answer to the stop names the counted runs | `C007-run-F-2026-11-25T10-25-39-353Z-plan.json` |
+| 1 | F | failed: "the session ended at its spend cap"; the eleven scenarios pass on the saved plan | no (P-01's answer of 2026-11-25) | `C007-run-F-2026-11-25T10-25-39-353Z-plan.json` |
 
 ### Stop of case F, 2026-11-25
 
@@ -73,10 +73,15 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 - **Read from the transcript:** 50 tool calls of the planner, 567 s; every file of the brief was written at 0.97 USD, then lint, trace and the closing
   report followed; the reading of 1.0923 USD came with the closing report and stopped the session. The cost up to the first written file was 0.48 USD
   (reading, seven template calls, eleven single `sdd id next` calls), that of the files 0.49 USD.
-- **P-01's answer:** open.
+- **P-01's answer, 2026-11-25** (in the chat: "1 yes, 2 yes, 3 yes"; point 3): the session cap of case F is 1.50 USD and its case limit 5.00 USD; three
+  new counted runs follow. The session cap of the cases L and R is 1.50 USD too, with a case limit of 4.50 USD each. These limits stand in the place of those
+  of C007-NFR-101, which lets P-01's recorded answer set them; the limit of 5 USD per plan task stays. Session 1 does not count and stays in the sums. No
+  text that a run reads changes. The stop rule stays: any failed run, or a sum that has reached the limit of its case, stops the case.
+- **What follows from it:** the cap rows of `evals/harness/caps.mjs` and their test change (C007-T-011, reopened). The table of the delta to C002-IF-010
+  §2.2 (`10-spec/50-interfaces/README.md`) names 1.00 USD for the three rows; its text is the conductor's to revise before the archive.
 
 ## C007-DOD-008 — First entry-point demo in the plans of run F
 
 | Session | Entries | First entry-point demo | Carrier task | Entries before it | Percentage | C007-TS-107 / C007-TS-108 | Row of the first milestone | Counts |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 7 | C002-M-01 | C002-T-003 | 2 | 28.6 % | pass / pass | demo | open |
+| 1 | 7 | C002-M-01 | C002-T-003 | 2 | 28.6 % | pass / pass | demo | no |
