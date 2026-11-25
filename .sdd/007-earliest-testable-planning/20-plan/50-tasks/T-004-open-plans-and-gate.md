@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-02
-status: todo
+status: in-progress
 depends_on: [C007-T-003]
 implements: [C007-REQ-124]
 satisfies_ac: [C007-AC-124.1]
