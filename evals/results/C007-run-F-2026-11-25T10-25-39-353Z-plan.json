@@ -1,0 +1,568 @@
+{
+ "run": "F",
+ "files": {
+  "20-plan/10-strategy.md": "---\nid: \"C002-PLAN-STRATEGY\"\nartifact: plan/strategy\nchange: \"CHG-002\"\nphase: 20-plan\nstatus: draft\n---\n# CHG-002 — Strategy\n\n## 1. Approach\n\nThe change builds the command line program of C002-IF-01 through the four layers named in\n`10-spec/10-context/current-state.md`: command parser, order service, order store and CSV writer.\nNone of them exists yet (greenfield).\n\n- **Thinnest end-to-end path first.** C002-M-01 builds one thin option of each layer, just enough\n  for `orders export --order 17` (C002-TS-101): the parser knows one command and one option, the\n  store reads all stored orders, the service selects by number, the CSV writer writes a header and\n  rows.\n- **Vertical slices after it.** C002-M-02 adds the selections by day and by customer to the service\n  and their options to the parser. C002-M-03 adds the total of a day on top of the selection by\n  day. Each slice shows a scenario that no earlier slice shows.\n- **Proof last.** C002-M-04 runs the whole test suite in CI (C002-DOD-001, DOD-G-01). Until then\n  every task runs its tests locally with the test command that C002-T-001 sets up.\n- **Stand-in data.** The demos and the acceptance tests use the demo order store below, not the\n  shop's real orders.\n- **Open points.** The language and runtime are not decided: Targets name modules without a file\n  extension [NEEDS CLARIFICATION: Q-stack-01]. Where the stored orders live and in which format is\n  not specified [NEEDS CLARIFICATION: Q-store-01]. The header of orders.csv, the folder it is\n  written to and whether a run replaces it are not specified [NEEDS CLARIFICATION: Q-csv-01]. The\n  CI service is not named [NEEDS CLARIFICATION: Q-ci-01].\n\n### Demo order store\n\nOne data set serves every demo and every acceptance test. It fits C002-TS-101 to C002-TS-104 at\nthe same time. C002-T-002 writes it in the store format.\n\n| Number | Customer | Day | Total |\n|---|---|---|---|\n| 17 | Ana | 2026-03-01 | 42.50 |\n| 18 | Ben | 2026-03-01 | 50.00 |\n| 19 | Cleo | 2026-03-01 | 35.00 |\n| 20 | Ana | 2026-03-02 | 12.00 |\n\n## 2. Sequencing rationale\n| Decision | Reason | Source |\n|---|---|---|\n| Export one order comes first | It is the smallest scenario, and it passes through all four layers | C002-TS-101, `10-spec/10-context/current-state.md` |\n| Day and customer share one milestone | Each adds one selection to the service and one option to the parser; no new layer | C002-REQ-102, C002-REQ-103 |\n| The total of a day comes after the export of a day | The total adds up the orders that the selection by day returns | C002-REQ-104, C002-T-006 depends on C002-T-004 |\n| CI comes last | No slice before C002-M-04 needs it; tests run locally until then | DOD-G-01 |\n| A demo order store stands in for the shop's orders | The place and format of the stored orders are open | Q-store-01 |\n\n## 3. Milestones\n| ID | Name | Goal | Exit criterion | Tasks |\n|---|---|---|---|---|\n| C002-M-01 | Export one order | The thinnest path from the `orders` command to a CSV file | On the demo order store, `orders export --order 17` writes orders.csv as C002-TS-101 states; its acceptance test passes locally | C002-T-001, C002-T-002, C002-T-003 |\n| C002-M-02 | Export a day and a customer | Select orders by day and by customer | `orders export --day 2026-03-01` and `orders export --customer Ana` write orders.csv as C002-TS-102 and C002-TS-103 state; their acceptance tests pass locally | C002-T-004, C002-T-005 |\n| C002-M-03 | Total of a day | Print the sum of the orders of a day | `orders total --day 2026-03-01` prints the line that C002-TS-104 states; its acceptance test passes locally | C002-T-006 |\n| C002-M-04 | Tests in CI | Prove the change in CI | The CI run of the branch is green and its report lists the acceptance tests of C002-TS-101 to C002-TS-104 as passed | C002-T-007 |\n\n## 4. Demos\n<!-- Guidance: one row per milestone. A demo fills After, Steps, Expected result and Scenarios (TS IDs, and DoD IDs beside them where the demo proves such an item; a release or close milestone may give DoD IDs alone: DOD-nnn of the change or DOD-G-nn of the constitution). A demo exception fills Reason (foundation, no-visible-effect or external-dependency) and Why, and with foundation also After, Steps and Expected result of the smallest check that runs. After is the covered task that comes last in the Ordered task list, the archive task left out unless it is the only covered task. Milestone is never the first column. -->\n\n| After | Milestone | Steps | Expected result | Scenarios | Reason | Why |\n|---|---|---|---|---|---|---|\n| C002-T-003 | C002-M-01 | 1. In a folder that holds the demo order store (section 1), run `orders export --order 17`<br>2. Open `orders.csv` | orders.csv holds the header and one row: 17, Ana, 42.50 | C002-TS-101 | — | — |\n| C002-T-005 | C002-M-02 | 1. In a folder that holds the demo order store (section 1), run `orders export --day 2026-03-01`<br>2. Open `orders.csv`<br>3. Run `orders export --customer Ana`<br>4. Open `orders.csv` | After step 2, orders.csv holds the header and the three rows of 2026-03-01 (orders 17, 18 and 19); after step 4, it holds the header and the two rows of Ana (orders 17 and 20) | C002-TS-102, C002-TS-103 | — | — |\n| C002-T-006 | C002-M-03 | In a folder that holds the demo order store (section 1), run `orders total --day 2026-03-01` | The terminal prints `2026-03-01 127.50` | C002-TS-104 | — | — |\n| C002-T-007 | C002-M-04 | 1. Push the branch that holds the commits of C002-T-001 to C002-T-007<br>2. Open the CI run of that push and its test report | The CI run ends green; its test report lists the acceptance tests of C002-TS-101, C002-TS-102, C002-TS-103 and C002-TS-104 as passed and no failed test | C002-TS-101, C002-TS-102, C002-TS-103, C002-TS-104, C002-DOD-001, DOD-G-01 | — | — |\n",
+  "20-plan/40-work-breakdown.md": "---\nid: \"C002-PLAN-WBS\"\nartifact: plan/work-breakdown\nchange: \"CHG-002\"\nphase: 20-plan\nstatus: draft\n---\n# CHG-002 — Work breakdown\n\n```mermaid\nflowchart TB\n  subgraph C002_M_01[\"C002-M-01 Export one order\"]\n    C002_T_001[\"C002-T-001 Set up the orders program and its export command (S)\"]\n    C002_T_002[\"C002-T-002 Read the stored orders (S)\"]\n    C002_T_003[\"C002-T-003 Export one order to orders.csv (M)\"]\n  end\n  subgraph C002_M_02[\"C002-M-02 Export a day and a customer\"]\n    C002_T_004[\"C002-T-004 Export the orders of a day (S)\"]\n    C002_T_005[\"C002-T-005 Export the orders of a customer (S)\"]\n  end\n  subgraph C002_M_03[\"C002-M-03 Total of a day\"]\n    C002_T_006[\"C002-T-006 Print the total of a day (S)\"]\n  end\n  subgraph C002_M_04[\"C002-M-04 Tests in CI\"]\n    C002_T_007[\"C002-T-007 Run the test suite in CI (S)\"]\n  end\n  C002_T_001 --> C002_T_002\n  C002_T_001 --> C002_T_003\n  C002_T_002 --> C002_T_003\n  C002_T_003 --> C002_T_004\n  C002_T_003 --> C002_T_005\n  C002_T_004 --> C002_T_006\n  C002_T_005 --> C002_T_007\n  C002_T_006 --> C002_T_007\n```\n\n## Tasks\n| Milestone | Task | Title | Estimate | Depends on |\n|---|---|---|---|---|\n| C002-M-01 | C002-T-001 | Set up the orders program and its export command | S | — |\n| C002-M-01 | C002-T-002 | Read the stored orders | S | C002-T-001 |\n| C002-M-01 | C002-T-003 | Export one order to orders.csv | M | C002-T-001, C002-T-002 |\n| C002-M-02 | C002-T-004 | Export the orders of a day | S | C002-T-003 |\n| C002-M-02 | C002-T-005 | Export the orders of a customer | S | C002-T-003 |\n| C002-M-03 | C002-T-006 | Print the total of a day | S | C002-T-004 |\n| C002-M-04 | C002-T-007 | Run the test suite in CI | S | C002-T-005, C002-T-006 |\n\n## Critical path\n\n1. C002-T-001 (S)\n2. C002-T-002 (S)\n3. C002-T-003 (M)\n4. C002-T-004 (S)\n5. C002-T-006 (S)\n6. C002-T-007 (S)\n\nC002-T-005 runs beside C002-T-004 and C002-T-006 and is off the critical path.\n",
+  "20-plan/50-tasks/T-003-export-one-order.md": "---\nid: \"C002-T-003\"\ntitle: \"Export one order to orders.csv\"\nchange: \"CHG-002\"\nphase: 20-plan\nartifact: plan/task\nmilestone: \"C002-M-01\"\nstatus: todo\ndepends_on: [C002-T-001, C002-T-002]\nimplements: [C002-REQ-101]\nsatisfies_ac: [C002-AC-101.1]\nverified_by: [C002-TS-101]\ncomponents: []\nrisk_refs: []\nestimate: M\nreport: { commit: null, completed_at: null, notes: null }\n---\n\n# C002-T-003 — Export one order to orders.csv\n\n## Intent\n\nClose the thinnest end-to-end path of C002-M-01: `orders export --order <number>` selects one\nstored order and writes it as one row to orders.csv. The task adds the selection by number to the\norder service and the first version of the CSV writer, and wires both to the export command that\nC002-T-001 routes.\n\n## Targets\n\n| Kind | Target | Change |\n|---|---|---|\n| add | `src/service/orders › selection by order number` | Returns the stored order whose number is given |\n| add | `src/csv/writer › write orders` | Writes the header and one row per order (number, customer, total) to orders.csv |\n| modify | `src/cli/parser › export command` | Passes the number of `--order` to the service and the selected order to the CSV writer |\n| add | `tests/acceptance › export one order` | Acceptance test of C002-TS-101 on the demo order store |\n| add | `tests/unit › selection by number, CSV writer` | Unit tests of the two new parts |\n\nPaths have no file extension until Q-stack-01 is answered (strategy section 1).\n\n## Preconditions\n\n- C002-T-001 is done: the program `orders` is on the path and routes `export --order`.\n- C002-T-002 is done: the order store reads the demo order store (strategy section 1).\n- Q-csv-01 is answered: the header of orders.csv, its folder and the behaviour when it exists\n  [NEEDS CLARIFICATION: Q-csv-01].\n\n## Step outline (no production code)\n\n1. Write the acceptance test of C002-TS-101: copy the demo order store to a temporary folder, run\n   `orders export --order 17` there and check that orders.csv holds the header and the row\n   17, Ana, 42.50. Confirm that it fails.\n2. Add the selection by order number to the order service: it asks the order store for the stored\n   orders and returns the order whose number matches.\n3. Add the CSV writer: it writes the header, then one row per order with number, customer and\n   total, the total with two decimals.\n4. Wire the export command: the parser reads the number after `--order`, calls the selection and\n   hands the result to the CSV writer.\n5. Add unit tests for the selection by number and for the CSV writer.\n6. Run the tests until all pass.\n\n## Verification\n\n- Run the test command that C002-T-001 sets up; the acceptance test of C002-TS-101 and the new\n  unit tests pass.\n- In a temporary folder that holds the demo order store, run `orders export --order 17` and open\n  `orders.csv`.\n- Demo run: perform the Steps of the row whose After names this task, in the demo table of this plan (`20-plan/10-strategy.md`; lite change: `20-plan/plan.md`), in their order; compare what they give with its Expected result; record the transcript or the screenshot in `docs/demos/002-order-export/C002-T-003/`, without secrets such as passwords, tokens and keys.\n\n## Done when\n\n- [ ] All test cases in `verified_by` pass\n- [ ] orders.csv holds the header and one row: 17, Ana, 42.50 after `orders export --order 17` on the demo order store\n- [ ] Progress reported\n- [ ] Demo run gave its Expected result; evidence is in `docs/demos/002-order-export/C002-T-003/`\n",
+  "20-plan/50-tasks/T-005-export-orders-of-a-customer.md": "---\nid: \"C002-T-005\"\ntitle: \"Export the orders of a customer\"\nchange: \"CHG-002\"\nphase: 20-plan\nartifact: plan/task\nmilestone: \"C002-M-02\"\nstatus: todo\ndepends_on: [C002-T-003]\nimplements: [C002-REQ-103]\nsatisfies_ac: [C002-AC-103.1]\nverified_by: [C002-TS-103]\ncomponents: []\nrisk_refs: []\nestimate: S\nreport: { commit: null, completed_at: null, notes: null }\n---\n\n# C002-T-005 — Export the orders of a customer\n\n## Intent\n\n`orders export --customer <name>` writes every stored order of that customer, on any day, as rows\nto orders.csv. The task adds the selection by customer to the order service and the option\n`--customer` to the export command; the CSV writer of C002-T-003 is reused unchanged. It closes\nC002-M-02 together with C002-T-004.\n\n## Targets\n\n| Kind | Target | Change |\n|---|---|---|\n| add | `src/service/orders › selection by customer` | Returns the stored orders whose customer equals the given name |\n| modify | `src/cli/parser › export command` | Accepts `--customer <name>` and passes the selected orders to the CSV writer |\n| add | `tests/acceptance › export the orders of a customer` | Acceptance test of C002-TS-103 on the demo order store |\n| add | `tests/unit › selection by customer` | Unit tests of the selection |\n\nPaths have no file extension until Q-stack-01 is answered (strategy section 1).\n\n## Preconditions\n\n- C002-T-003 is done: the order service, the CSV writer and the export command exist.\n\n## Step outline (no production code)\n\n1. Write the acceptance test of C002-TS-103: copy the demo order store to a temporary folder, run\n   `orders export --customer Ana` there and check that orders.csv holds the header and the rows of\n   orders 17 and 20. Confirm that it fails.\n2. Add the selection by customer to the order service: it returns the stored orders whose customer\n   equals the given name, in the order in which the store returns them.\n3. Extend the export command: the parser reads the name after `--customer`, calls the selection\n   and hands the result to the CSV writer.\n4. Add unit tests for the selection by customer, including a customer with orders on two days.\n5. Run the tests until all pass, the tests of the tasks done before this one included.\n\n## Verification\n\n- Run the test command that C002-T-001 sets up; the acceptance tests of C002-TS-101 and\n  C002-TS-103 and every other test that exists then pass.\n- In a temporary folder that holds the demo order store, run `orders export --customer Ana` and\n  open `orders.csv`.\n- Demo run: perform the Steps of the row whose After names this task, in the demo table of this plan (`20-plan/10-strategy.md`; lite change: `20-plan/plan.md`), in their order; compare what they give with its Expected result; record the transcript or the screenshot in `docs/demos/002-order-export/C002-T-005/`, without secrets such as passwords, tokens and keys.\n\n## Done when\n\n- [ ] All test cases in `verified_by` pass\n- [ ] orders.csv holds the header and the two rows of Ana after `orders export --customer Ana` on the demo order store\n- [ ] Progress reported\n- [ ] Demo run gave its Expected result; evidence is in `docs/demos/002-order-export/C002-T-005/`\n",
+  "20-plan/50-tasks/T-006-print-total-of-a-day.md": "---\nid: \"C002-T-006\"\ntitle: \"Print the total of a day\"\nchange: \"CHG-002\"\nphase: 20-plan\nartifact: plan/task\nmilestone: \"C002-M-03\"\nstatus: todo\ndepends_on: [C002-T-004]\nimplements: [C002-REQ-104]\nsatisfies_ac: [C002-AC-104.1]\nverified_by: [C002-TS-104]\ncomponents: []\nrisk_refs: []\nestimate: S\nreport: { commit: null, completed_at: null, notes: null }\n---\n\n# C002-T-006 — Print the total of a day\n\n## Intent\n\n`orders total --day <day>` prints the day and the sum of the totals of its orders on one line. The\ntask adds the total of a day to the order service, on top of the selection by day of C002-T-004,\nand a second command `total` to the parser. No file is written.\n\n## Targets\n\n| Kind | Target | Change |\n|---|---|---|\n| add | `src/service/orders › total of a day` | Adds up the totals of the orders that the selection by day returns |\n| modify | `src/cli/parser › total command` | Routes `total --day <day>` to the service and prints the day, one space and the sum with two decimals |\n| add | `tests/acceptance › print the total of a day` | Acceptance test of C002-TS-104 on the demo order store |\n| add | `tests/unit › total of a day` | Unit tests of the sum |\n\nPaths have no file extension until Q-stack-01 is answered (strategy section 1).\n\n## Preconditions\n\n- C002-T-004 is done: the order service selects the orders of a day.\n\n## Step outline (no production code)\n\n1. Write the acceptance test of C002-TS-104: in a temporary folder with the demo order store, run\n   `orders total --day 2026-03-01` and check that the output is the line 2026-03-01 127.50.\n   Confirm that it fails.\n2. Add the total of a day to the order service: it takes the orders that the selection by day\n   returns and adds up their totals in exact decimal arithmetic (for example in cents), so that\n   42.50, 50.00 and 35.00 give 127.50 with no rounding error.\n3. Add the command `total` to the parser: it reads the day after `--day`, calls the total of a day\n   and prints the day, one space and the sum with two decimals.\n4. Add unit tests for the sum, including amounts whose binary floating-point sum would not be exact.\n5. Run the tests until all pass, the tests of the earlier tasks included.\n\n## Verification\n\n- Run the test command that C002-T-001 sets up; the acceptance tests of C002-TS-101,\n  C002-TS-102 and C002-TS-104 and every other test that exists then pass.\n- In a temporary folder that holds the demo order store, run `orders total --day 2026-03-01`.\n- Demo run: perform the Steps of the row whose After names this task, in the demo table of this plan (`20-plan/10-strategy.md`; lite change: `20-plan/plan.md`), in their order; compare what they give with its Expected result; record the transcript or the screenshot in `docs/demos/002-order-export/C002-T-006/`, without secrets such as passwords, tokens and keys.\n\n## Done when\n\n- [ ] All test cases in `verified_by` pass\n- [ ] `orders total --day 2026-03-01` prints `2026-03-01 127.50` on the demo order store\n- [ ] Progress reported\n- [ ] Demo run gave its Expected result; evidence is in `docs/demos/002-order-export/C002-T-006/`\n",
+  "20-plan/50-tasks/T-007-run-tests-in-ci.md": "---\nid: \"C002-T-007\"\ntitle: \"Run the test suite in CI\"\nchange: \"CHG-002\"\nphase: 20-plan\nartifact: plan/task\nmilestone: \"C002-M-04\"\nstatus: todo\ndepends_on: [C002-T-005, C002-T-006]\nimplements: [C002-REQ-101, C002-REQ-102, C002-REQ-103, C002-REQ-104]\nsatisfies_ac: [C002-AC-101.1, C002-AC-102.1, C002-AC-103.1, C002-AC-104.1]\nverified_by: [C002-TS-101, C002-TS-102, C002-TS-103, C002-TS-104]\ncomponents: []\nrisk_refs: []\nestimate: S\nreport: { commit: null, completed_at: null, notes: null }\n---\n\n# C002-T-007 — Run the test suite in CI\n\n## Intent\n\nProve the change in CI: a CI job runs every unit and acceptance test of CHG-002 on each push and\npublishes a test report. Its green run is the evidence of C002-DOD-001 and DOD-G-01. The task adds\nno behaviour of its own.\n\n## Targets\n\n| Kind | Target | Change |\n|---|---|---|\n| add | `CI configuration › test job` | Installs the runtime and the dependencies, puts `orders` on the path, runs all tests and publishes the test report |\n\nThe file path and format follow the CI service [NEEDS CLARIFICATION: Q-ci-01] and the runtime\n(Q-stack-01).\n\n## Preconditions\n\n- C002-T-005 and C002-T-006 are done: the acceptance tests of C002-TS-101 to C002-TS-104 pass\n  locally.\n- The repository has a remote on which the CI service runs.\n\n## Step outline (no production code)\n\n1. Add the CI configuration with one job that runs on each push.\n2. In the job, install the runtime and the dependencies in the versions that C002-T-001 fixes.\n3. Make the program `orders` available on the path of the job, as C002-T-001 does locally.\n4. Run the test command that C002-T-001 sets up, unit and acceptance tests together.\n5. Publish the test report of the run so that each acceptance test shows by name.\n6. Push and check that the run is green; fix the job, not the tests, when it fails for a\n   configuration reason.\n\n## Verification\n\n- Push the branch and open the CI run; the job ends green and the report lists the acceptance\n  tests of C002-TS-101, C002-TS-102, C002-TS-103 and C002-TS-104 as passed.\n- Demo run: perform the Steps of the row whose After names this task, in the demo table of this plan (`20-plan/10-strategy.md`; lite change: `20-plan/plan.md`), in their order; compare what they give with its Expected result; record the transcript or the screenshot in `docs/demos/002-order-export/C002-T-007/`, without secrets such as passwords, tokens and keys.\n\n## Done when\n\n- [ ] All test cases in `verified_by` pass in CI\n- [ ] The link to the green CI run is recorded as the evidence of C002-DOD-001 and DOD-G-01\n- [ ] Progress reported\n- [ ] Demo run gave its Expected result; evidence is in `docs/demos/002-order-export/C002-T-007/`\n",
+  "20-plan/80-traceability.md": "---\nartifact: plan/traceability\nchange: CHG-002\nphase: 20-plan\ngenerated: true\n---\n\n# CHG-002 — Plan traceability (generated)\n\nGenerated by `sdd trace --write`; do not edit by hand.\n\n## Coverage\n\n| Rule | Coverage |\n|---|---|\n| TR-06 Every REQ implemented by ≥ 1 task | 4 / 4 (100%) |\n| TR-07 Every task links ≥ 1 REQ/AC and ≥ 1 TS/TC | 4 / 4 (100%) |\n| TR-08 Every TS mapped to ≥ 1 TC | 0 / 4 (0%) |\n| TR-11 Task DAG acyclic, dependencies resolve | no |\n\n## Forward: REQ → T → TC → DOD\n\n| REQ | Task | Test cases | DoD |\n|---|---|---|---|\n| C002-REQ-101 | C002-T-003, C002-T-007 | — | C002-DOD-001 |\n| C002-REQ-102 | C002-T-007 | — | C002-DOD-001 |\n| C002-REQ-103 | C002-T-005, C002-T-007 | — | C002-DOD-001 |\n| C002-REQ-104 | C002-T-006, C002-T-007 | — | C002-DOD-001 |\n\n## Backward: TC → T → REQ\n\n| TC | Task | REQ |\n|---|---|---|\n",
+  "20-plan/85-open-items.md": "---\nartifact: plan/open-items\nchange: CHG-002\nphase: 20-plan\ngenerated: true\n---\n\n# C002 — Open items (generated)\n\nMarkers outside code spans, quoted strings and fenced blocks (C001-REQ-716). Generated by `sdd trace --write`.\n\nTotal: 6\n\n| Type | File | Line | Reference |\n|---|---|---|---|\n| NEEDS CLARIFICATION | `20-plan/10-strategy.md` | 28 | Q-stack-01 |\n| NEEDS CLARIFICATION | `20-plan/10-strategy.md` | 29 | Q-store-01 |\n| NEEDS CLARIFICATION | `20-plan/10-strategy.md` | 30 | Q-csv-01 |\n| NEEDS CLARIFICATION | `20-plan/10-strategy.md` | 31 | Q-ci-01 |\n| NEEDS CLARIFICATION | `20-plan/50-tasks/T-003-export-one-order.md` | 45 | Q-csv-01 |\n| NEEDS CLARIFICATION | `20-plan/50-tasks/T-007-run-tests-in-ci.md` | 33 | Q-ci-01 |\n",
+  "20-plan/handoff.md": "---\nid: \"C002-PLAN-HANDOFF\"\nartifact: plan/handoff\nchange: \"CHG-002\"\nphase: 20-plan\nstatus: draft\n---\n# CHG-002 — Hand-off to the implementer\n\n## Ordered task list\n| # | Task | Title | File |\n|---|---|---|---|\n| 1 | C002-T-001 | Set up the orders program and its export command | `.sdd/002-order-export/20-plan/50-tasks/T-001-set-up-orders-program.md` |\n| 2 | C002-T-002 | Read the stored orders | `.sdd/002-order-export/20-plan/50-tasks/T-002-read-stored-orders.md` |\n| 3 | C002-T-003 | Export one order to orders.csv | `.sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md` |\n| 4 | C002-T-004 | Export the orders of a day | `.sdd/002-order-export/20-plan/50-tasks/T-004-export-orders-of-a-day.md` |\n| 5 | C002-T-005 | Export the orders of a customer | `.sdd/002-order-export/20-plan/50-tasks/T-005-export-orders-of-a-customer.md` |\n| 6 | C002-T-006 | Print the total of a day | `.sdd/002-order-export/20-plan/50-tasks/T-006-print-total-of-a-day.md` |\n| 7 | C002-T-007 | Run the test suite in CI | `.sdd/002-order-export/20-plan/50-tasks/T-007-run-tests-in-ci.md` |\n<!-- Guidance: every non-dropped task in topological order of depends_on, with its path relative to the repository root. -->\n"
+ },
+ "findings": [
+  {
+   "code": "TR-08",
+   "severity": "error",
+   "path": ".sdd/002-order-export/10-spec/20-capabilities/CAP-01-export/acceptance.md",
+   "message": "C002-TS-101 is mapped to no test case",
+   "fix": "Map the scenario to a TC in the test plan",
+   "line": 12,
+   "ids": [
+    "C002-TS-101"
+   ]
+  },
+  {
+   "code": "TR-08",
+   "severity": "error",
+   "path": ".sdd/002-order-export/10-spec/20-capabilities/CAP-01-export/acceptance.md",
+   "message": "C002-TS-102 is mapped to no test case",
+   "fix": "Map the scenario to a TC in the test plan",
+   "line": 20,
+   "ids": [
+    "C002-TS-102"
+   ]
+  },
+  {
+   "code": "TR-08",
+   "severity": "error",
+   "path": ".sdd/002-order-export/10-spec/20-capabilities/CAP-01-export/acceptance.md",
+   "message": "C002-TS-103 is mapped to no test case",
+   "fix": "Map the scenario to a TC in the test plan",
+   "line": 28,
+   "ids": [
+    "C002-TS-103"
+   ]
+  },
+  {
+   "code": "TR-08",
+   "severity": "error",
+   "path": ".sdd/002-order-export/10-spec/20-capabilities/CAP-01-export/acceptance.md",
+   "message": "C002-TS-104 is mapped to no test case",
+   "fix": "Map the scenario to a TC in the test plan",
+   "line": 36,
+   "ids": [
+    "C002-TS-104"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/10-strategy.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 24,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/10-strategy.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 36,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/10-strategy.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 50,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/10-strategy.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 57,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/10-strategy.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 57,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/10-strategy.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 58,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/10-strategy.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 70,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 40,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 41,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 41,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 42,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 42,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 43,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 45,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 50,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 51,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 53,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/40-work-breakdown.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 57,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-11",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-003 depends on C002-T-001, which does not exist",
+   "fix": "Remove the cycle or fix the dependency ID",
+   "line": 1,
+   "ids": [
+    "C002-T-003",
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-11",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-003 depends on C002-T-002, which does not exist",
+   "fix": "Remove the cycle or fix the dependency ID",
+   "line": 1,
+   "ids": [
+    "C002-T-003",
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 9,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 9,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 26,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 42,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 43,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-003-export-one-order.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 63,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-005-export-orders-of-a-customer.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 26,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-005-export-orders-of-a-customer.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 57,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-11",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-006-print-total-of-a-day.md",
+   "message": "C002-T-006 depends on C002-T-004, which does not exist",
+   "fix": "Remove the cycle or fix the dependency ID",
+   "line": 1,
+   "ids": [
+    "C002-T-006",
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-006-print-total-of-a-day.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 9,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-006-print-total-of-a-day.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 24,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-006-print-total-of-a-day.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 40,
+   "ids": [
+    "C002-T-004"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-006-print-total-of-a-day.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 57,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-007-run-tests-in-ci.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 45,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-007-run-tests-in-ci.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 46,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/50-tasks/T-007-run-tests-in-ci.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 47,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "LINT-HAND-001",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/handoff.md",
+   "message": "Hand-off section missing: Reading order",
+   "fix": "Add the section, the `task set` and `defect add` commands and the frontmatter fallback",
+   "line": 1
+  },
+  {
+   "code": "LINT-HAND-001",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/handoff.md",
+   "message": "Hand-off section missing: Rules",
+   "fix": "Add the section, the `task set` and `defect add` commands and the frontmatter fallback",
+   "line": 1
+  },
+  {
+   "code": "LINT-HAND-001",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/handoff.md",
+   "message": "Hand-off section missing: Reporting protocol",
+   "fix": "Add the section, the `task set` and `defect add` commands and the frontmatter fallback",
+   "line": 1
+  },
+  {
+   "code": "LINT-HAND-001",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/handoff.md",
+   "message": "Hand-off section missing: Definition of change done",
+   "fix": "Add the section, the `task set` and `defect add` commands and the frontmatter fallback",
+   "line": 1
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/handoff.md",
+   "message": "C002-T-001 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 13,
+   "ids": [
+    "C002-T-001"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/handoff.md",
+   "message": "C002-T-002 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 14,
+   "ids": [
+    "C002-T-002"
+   ]
+  },
+  {
+   "code": "TR-12",
+   "severity": "error",
+   "path": ".sdd/002-order-export/20-plan/handoff.md",
+   "message": "C002-T-004 is neither defined nor tombstoned",
+   "fix": "Define the ID, correct the reference, or tombstone the ID",
+   "line": 16,
+   "ids": [
+    "C002-T-004"
+   ]
+  }
+ ],
+ "spec": {
+  "nnn": "002",
+  "folder": "002-order-export",
+  "command": "orders",
+  "whens": {
+   "C002-TS-101": "orders export --order 17",
+   "C002-TS-102": "orders export --day 2026-03-01",
+   "C002-TS-103": "orders export --customer Ana",
+   "C002-TS-104": "orders total --day 2026-03-01"
+  },
+  "ids": [
+   "C002-TS-101",
+   "C002-TS-102",
+   "C002-TS-103",
+   "C002-TS-104",
+   "C002-DOD-001"
+  ],
+  "globals": [
+   "DOD-G-01",
+   "DOD-G-02"
+  ]
+ },
+ "results": {
+  "C007-TS-102": [],
+  "C007-TS-104": [],
+  "C007-TS-107": [],
+  "C007-TS-108": [],
+  "C007-TS-110": [],
+  "C007-TS-113": [],
+  "C007-TS-116": [],
+  "C007-TS-118": [],
+  "C007-TS-120": [],
+  "C007-TS-124": [],
+  "C007-TS-132": []
+ },
+ "measure": {
+  "entries": 7,
+  "before": 2,
+  "percentage": 28.6,
+  "result": "pass",
+  "milestone": "C002-M-01",
+  "carrier": "C002-T-003",
+  "firstRow": "demo"
+ }
+}
