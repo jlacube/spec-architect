@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-03
-status: in-progress
+status: done
 depends_on: [C007-T-004]
 implements: [C007-REQ-113, C007-REQ-115]
 satisfies_ac: [C007-AC-113.1, C007-AC-115.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-128, C007-TS-129, C007-TS-130, C007-TS-131, C007-TS-155, C
 components: [C007-COMP-08]
 risk_refs: [C007-RISK-017, C007-RISK-018]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: fa2e93e, completed_at: 2026-11-25, notes: "Six scenarios, 13 cases pass; the commit holds test files only; npm run check 10 of 10" }
 ---
 
 # C007-T-006 — Demo evidence outside the approval hash, through the archive
