@@ -8,7 +8,7 @@
 // per batch with NODE_V8_COVERAGE and summed per process into lcov, D-021), joined into coverage/lcov.info. The timing tests
 // still run alone afterwards, without coverage. The rebuilt bundles are not the shipped ones: the `coverage`
 // step of scripts/check.mjs restores them with scripts/build.mjs (also when this run fails).
-import { build } from "esbuild";
+import { build, stop } from "esbuild";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, sep } from "node:path";
@@ -43,21 +43,27 @@ if (entries.length === 0) {
   process.exit(1);
 }
 rmSync(outdir, { recursive: true, force: true });
-await build({
-  entryPoints: entries,
-  outdir,
-  outbase: join(root, "tests"),
-  bundle: true,
-  packages: "external",
-  platform: "node",
-  format: "esm",
-  target: "node20",
-  outExtension: { ".js": ".mjs" },
-  // C002-ADR-004: the version comes from plugin.json, as in scripts/build.mjs.
-  define: { __SDD_VERSION__: JSON.stringify(version) },
-  ...(coverage ? { sourcemap: "inline", sourcesContent: false } : {}),
-  logLevel: "warning",
-});
+// Every entry is a bundle of its own, so one build of all of them keeps about 1.2 GB in the esbuild process, for as long as the
+// service runs. Batches with a stop after each give the same files, keep the peak near 0.2 GB and leave no process beside the tests.
+const BUILD_BATCH = 60;
+for (let i = 0; i < entries.length; i += BUILD_BATCH) {
+  await build({
+    entryPoints: entries.slice(i, i + BUILD_BATCH),
+    outdir,
+    outbase: join(root, "tests"),
+    bundle: true,
+    packages: "external",
+    platform: "node",
+    format: "esm",
+    target: "node20",
+    outExtension: { ".js": ".mjs" },
+    // C002-ADR-004: the version comes from plugin.json, as in scripts/build.mjs.
+    define: { __SDD_VERSION__: JSON.stringify(version) },
+    ...(coverage ? { sourcemap: "inline", sourcesContent: false } : {}),
+    logLevel: "warning",
+  });
+  await stop();
+}
 
 const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -193,7 +199,10 @@ async function buildMappedBundles() {
   }
   console.log("coverage mode: bundles rebuilt with inline source maps (restore with node scripts/build.mjs)");
 }
-if (coverage) await buildMappedBundles();
+if (coverage) {
+  await buildMappedBundles();
+  await stop();
+}
 
 const files = entries.map((e) => join(outdir, relative(join(root, "tests"), e)).replace(/\.ts$/, ".mjs"));
 console.log(`running ${files.length} test file(s): ${files.map((f) => relative(root, f).split(sep).join("/")).join(", ")}`);
