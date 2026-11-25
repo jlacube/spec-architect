@@ -2,11 +2,11 @@
 id: "CHG-004"
 title: "Cost and token efficiency"
 kind: "brownfield"
-profile: "lite"
+profile: full
 status: active
 phase: 00-ideation
 phases:
-  00-ideation: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
   10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
@@ -25,6 +25,7 @@ waivers: []
 ## Gate log
 | Date | Gate | Decision | Words of approver | Waivers | Usage |
 |---|---|---|---|---|---|
+| 2026-11-25 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

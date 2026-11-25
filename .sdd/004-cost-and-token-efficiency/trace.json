@@ -1,52 +1,134 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-11-17T11:38:45.409Z",
+  "generated_at": "2026-11-25T22:26:59.366Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
       "type": "AC",
-      "file": "10-spec/spec.md",
-      "line": 37,
+      "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
+      "line": 11,
       "title": "Cost and token efficiency",
       "content_hash": "sha256:a7139bdceecbb0b0fdfd7ab10c82b4c2459c7b2355ef9aadf2c5d383568e51ce"
     },
     {
+      "id": "C004-CAP-01",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/stories.md",
+      "line": 1,
+      "title": "cost-and-token-efficiency",
+      "content_hash": "sha256:9f7ffd8b781280a462aa574cb43960314eaaaccfc615d99960a196afc35e7e1d",
+      "status": "draft"
+    },
+    {
+      "id": "C004-DEC-001",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-001-rework-and-review.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:47c218e5b7ff0f08527dcedeaf1f795c4ac50c49369e1cf05e4c8f290b9c1f74",
+      "status": "accepted"
+    },
+    {
+      "id": "C004-DEC-002",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-002-context-and-mechanics.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:26d602bb5e5812a50f54a258ef3d5ecf1e2353b9490b98133b95a3710a2a29ea",
+      "status": "accepted"
+    },
+    {
+      "id": "C004-DEC-003",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-003-expectations-and-targets.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:e5d080f68f70c540f880a77dfbab070b31f0baa8be406604b2343b166b24dd1c",
+      "status": "accepted"
+    },
+    {
+      "id": "C004-DEC-004",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-004-scope-release-proof.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:c4d720a410ac24a0d179c378b96ef218556a13036091ede2e6550ce3e1d5d0df",
+      "status": "accepted"
+    },
+    {
+      "id": "C004-OA-001",
+      "type": "OA",
+      "file": "00-ideation/options/OA-001-rework-and-review.md",
+      "line": 1,
+      "title": "Rework and review policy",
+      "content_hash": "sha256:b798992654b5ea9da9685d6835a060705b4561a5c4c2c9d19696314540007fcb",
+      "status": "draft"
+    },
+    {
+      "id": "C004-OA-002",
+      "type": "OA",
+      "file": "00-ideation/options/OA-002-context-and-mechanics.md",
+      "line": 1,
+      "title": "Context reuse and mechanics",
+      "content_hash": "sha256:a77121c23e24ae46bacaf05969cd1e2368c882c422d4dcfd068780405ceb5681",
+      "status": "draft"
+    },
+    {
+      "id": "C004-OA-003",
+      "type": "OA",
+      "file": "00-ideation/options/OA-003-expectations-and-targets.md",
+      "line": 1,
+      "title": "Expectations and targets",
+      "content_hash": "sha256:f4420c7f68ce9ed097f21e17d096790d3a097dd8c9f608a940bb77b9146c0dfe",
+      "status": "draft"
+    },
+    {
+      "id": "C004-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-token-and-speed-levers.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:0e7aa7849e7f5059374fd6680bbd558f077a70f9e7af3a88f8ec5321f51cf9d0",
+      "status": "draft"
+    },
+    {
       "id": "C004-REQ-101",
       "type": "REQ",
-      "file": "10-spec/spec.md",
-      "line": 27,
+      "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/requirements.md",
+      "line": 11,
       "title": "Cost and token efficiency",
       "content_hash": "sha256:97b6274391666bb36813a1beb00e5403fee42301b3e8fd907d726517efc14143"
     },
     {
       "id": "C004-T-001",
       "type": "T",
-      "file": "20-plan/plan.md",
-      "line": 14,
+      "file": "20-plan/50-tasks/T-001-cost-and-token-efficiency.md",
+      "line": 1,
       "title": "Cost and token efficiency",
-      "content_hash": "sha256:0f2015c771119355aae730bf99cfe89ed403fbcb5e540f55c4165b8a6b0ab5f3"
+      "content_hash": "sha256:67843895fed69c4f4895f8aaa7ac26a598ea2390f2f84c09fe0a199e29795707",
+      "status": "todo"
     },
     {
       "id": "C004-TC-001",
       "type": "TC",
-      "file": "20-plan/plan.md",
-      "line": 28,
+      "file": "20-plan/60-test-plan.md",
+      "line": 12,
       "title": "C004-TS-101",
       "content_hash": "sha256:2348fdc174b31311078919a500647b0ec37a8e02f2310d34760bff6610e80719"
     },
     {
       "id": "C004-TS-101",
       "type": "TS",
-      "file": "10-spec/spec.md",
-      "line": 39,
+      "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
+      "line": 13,
       "title": "Cost and token efficiency",
       "content_hash": "sha256:8e9aa03b4602628af5b98bf687e8b37295fdb3076785c0e95743cc8e0b7aacbe"
     },
     {
       "id": "C004-US-101",
       "type": "US",
-      "file": "10-spec/spec.md",
-      "line": 16,
+      "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/stories.md",
+      "line": 11,
       "title": "Cost and token efficiency",
       "content_hash": "sha256:b10bab3da7ad7de3965c9d25d98c19642f7acfed409a0d12157b05140853c3db"
     }
@@ -66,6 +148,66 @@
       "from": "C004-AC-101.1",
       "to": "C004-TS-101",
       "relation": "scenario-of"
+    },
+    {
+      "from": "C004-DEC-001",
+      "to": "C004-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C004-DEC-002",
+      "to": "C004-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C004-DEC-002",
+      "to": "C004-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C004-DEC-003",
+      "to": "C004-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C004-DEC-004",
+      "to": "C004-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C004-DEC-004",
+      "to": "C004-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C004-OA-001",
+      "to": "C004-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C004-OA-002",
+      "to": "C004-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C004-OA-002",
+      "to": "C004-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C004-OA-003",
+      "to": "C004-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C004-OA-003",
+      "to": "C004-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C004-OA-003",
+      "to": "C004-R-001",
+      "relation": "references"
     },
     {
       "from": "C004-REQ-101",
@@ -100,6 +242,11 @@
     {
       "from": "C004-TC-001",
       "to": "C004-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C004-US-101",
+      "to": "C004-CAP-01",
       "relation": "references"
     }
   ]

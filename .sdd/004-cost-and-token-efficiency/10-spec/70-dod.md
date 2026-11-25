@@ -5,7 +5,7 @@ change: "CHG-004"
 phase: 10-spec
 status: draft
 ---
-# CHG-004 — Definition of Done (lite)
+# C004 — Definition of Done
 
 | ID | Item | Evidence | Covers |
 |---|---|---|---|
