@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-06
-status: in-progress
+status: done
 depends_on: [C007-T-015]
 implements: [C007-REQ-201, C007-REQ-202, C007-REQ-203, C007-REQ-204, C007-REQ-205]
 satisfies_ac: [C007-AC-201.1, C007-AC-202.1, C007-AC-203.1, C007-AC-204.1, C007-AC-205.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-202, C007-TS-204, C007-TS-206, C007-TS-208, C007-TS-210]
 components: [C007-COMP-04]
 risk_refs: [C007-RISK-010, C007-RISK-016, C007-RISK-026]
 estimate: L
-report: { commit: f1e4851, completed_at: null, notes: "Packets, start of the process and comparison with 17 tests; npm run check 9 of 10 in the run, the test step on its rerun on the same tree after timing test C001-TS-705 (median 827 ms, limit 800 ms, memory 1.7 GB free); the rule is not its cause: lint --quick alone takes 322 ms (median of 25) against 317 ms with the G3 bundle, bench p95 290 ms" }
+report: { commit: 28b001b, completed_at: 2026-11-25, notes: "Reopened for P-01's answer of 2026-11-25 (2a): the probe with --safe-mode lists the same four built-in plugins, so ask.mjs accepts exactly these, by name, path and source (first commit f1e4851); deviates from the words of C007-ADR-006 item 3 by that answer; npm run check 10 of 10" }
 ---
 
 # C007-T-016 — Blind review packets and their comparison
