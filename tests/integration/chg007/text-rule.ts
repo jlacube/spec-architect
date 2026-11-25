@@ -99,6 +99,20 @@ export const states = (text: string, words: readonly string[]): boolean =>
 /** A literal text stands in one block as it is given, letter case included. */
 export const literal = (text: string, expected: string): boolean => blocks(text).some((b) => plain(b).includes(plain(expected)));
 
+/**
+ * The items of the rubric section: an item starts at `P` and a number that stands as a word, the text up to the next number
+ * belongs to it; its lines are joined with one space (head of the acceptance file of C007-CAP-02).
+ */
+export function rubricItems(text: string): string[] {
+  const joined = toLines(text).map((l) => l.trim()).join(" ");
+  const starts = [...joined.matchAll(/(?<![\w-])P\d+(?![\w-])/g)].map((m) => m.index);
+  return starts.map((s, i) => joined.slice(s, starts[i + 1]).trim());
+}
+
+/** The items that hold every one of `words`, wrappers dropped, without regard to case. */
+export const itemsWith = (items: readonly string[], words: readonly string[]): string[] =>
+  items.filter((item) => words.every((w) => plain(item).toLowerCase().includes(plain(w).toLowerCase())));
+
 /** The quoted strings of a sentence of the spec, as `"before" and "covered tasks"` gives them. */
 export const quoted = (sentence: string): string[] => [...sentence.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
 

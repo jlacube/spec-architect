@@ -1,8 +1,8 @@
 // Review points of C007-ADR-007: rules that the shipped texts state beside the words of the scenarios (CR-34 to CR-37).
-// Cases 1 to 5: the planning skill (C007-TC-110 to C007-TC-114).
+// Cases 1 to 5: the planning skill (C007-TC-110 to C007-TC-114). Cases 6 to 9: the plan rubric (C007-TC-115 to C007-TC-118).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { body, pluginText, states } from "./text-rule.ts";
+import { body, itemsWith, pluginText, rubricItems, section, states } from "./text-rule.ts";
 
 const skill = (): string => body(pluginText("skills/planning/SKILL.md"));
 
@@ -25,4 +25,25 @@ test("C007-TC-113 — review point 4: a demo whose milestone or row then covers 
 
 test("C007-TC-114 — review point 5: a row that becomes an exception with another reason than foundation", () => {
   assert.ok(states(skill(), ["revision", "becomes an exception with another reason than foundation", "loses its After", "former carrier task its step and entry"]));
+});
+
+const rubric = (): string => section(body(pluginText("skills/critique-rubrics/SKILL.md")), "Rubric — plan");
+/** The item of C007-TS-209. */
+const demoRunItem = (): string[] => itemsWith(rubricItems(rubric()), ["demo run", "last covered task", "Ordered task list", "handoff.md", "archive demo"]);
+
+test("C007-TC-115 — review point 6: the last covered task is the one that After names", () => {
+  assert.equal(itemsWith(demoRunItem(), ["each demo run written into its last covered task in that list, which its After names", "an After that names another task", "A finding names the milestone or the row"]).length, 1);
+});
+
+test("C007-TC-116 — review point 7: the n/a of a plan without a row that has Steps", () => {
+  assert.equal(itemsWith(demoRunItem(), ["n/a when no row has Steps: the plan has no demo run"]).length, 1);
+});
+
+test("C007-TC-117 — review point 8: the archive task for an archive demo only", () => {
+  assert.equal(itemsWith(demoRunItem(), ["archive task left out unless it is the only covered task and the demo is an archive demo; any other demo run in the archive task is a finding"]).length, 1);
+});
+
+test("C007-TC-118 — review point 9: the section names neither the glossary nor an interface contract nor another skill", () => {
+  const text = rubric().toLowerCase();
+  for (const word of ["glossary", "-if-", "contract", "skill", "planning"]) assert.ok(!text.includes(word), word);
 });

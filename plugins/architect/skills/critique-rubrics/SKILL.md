@@ -135,6 +135,52 @@ P3 the dependency graph is acyclic and milestones are coherent · P4 every scena
 planned test · P5 risks cover the hotspots touched · P6 rollout and rollback stated · P7 ADRs for
 every remaining technical decision.
 
+- P8 Does the first milestone, or in a lite plan the first checkpoint row, show the thinnest end-to-end
+  path of the change, stand-ins included, or state a demo exception? That path is the smallest part of
+  the change that runs from its entry point to a result that a user can see, call or run; a stand-in
+  (dummy data, a console or an API call in place of a UI) may take the place of a part that is not built
+  yet. A first milestone or row that builds one layer, that covers far more work than its first result
+  needs, or whose demo opens a document is a finding, whatever its goal says. A full plan without a
+  milestone is a finding that names `10-strategy.md`, and not n/a.
+- P9 Does each milestone or checkpoint row after the first show a result that a user can see, call or run
+  and that no earlier one shows, or state a demo exception? The form to look for is a vertical slice,
+  through every layer that its result needs, or the release or close of the change: a release or close
+  milestone shows a command output. Work on one layer, without such a result, is a finding, whatever the
+  title says. n/a when no milestone or row stands after the first.
+- P10 Does each demo show a result that no earlier demo of the plan shows, is it no token demo, and does it
+  name in its Scenarios only defined IDs, each of a scenario that it shows or of a DoD item that it
+  proves, with a scenario of the change among them outside a release or close milestone? One ID that is
+  not defined, or that the demo neither shows nor proves, is a finding, also beside others; a global item
+  (DOD-G and a number) is defined in the constitution. The same result in other words is no new one. The
+  demo is a tangible check: UI: a screen or a user step; API or backend: a request and its shown response;
+  CLI: a command and its printed output; library: a small example program and its output; agent prompts:
+  one scripted run on a fixture at the dev tier, with its recorded transcript; a test report counts when its
+  named cases exist only with the covered tasks. A token demo is one whose Expected result would be the same without
+  the covered tasks, such as a version or a help text that they do not change, or tests that pass without
+  them. A release or close milestone (or row) is one whose covered tasks publish, prove or archive the
+  change and add no behaviour that a scenario of the change describes; its Scenarios may hold scenario
+  IDs, DoD IDs or both, and a version that its covered tasks change is a result.
+- P11 Is each demo exception justified by the work of its milestone or checkpoint row, and does one with
+  the reason foundation state a smallest check? The reasons are foundation (set-up or spike),
+  no-visible-effect (migration or refactor) and external-dependency (something that the demo needs is
+  unavailable); cost is no reason, and neither is a small change. A milestone or row that adds something a
+  user can see, call or run, such as a command or a printed line, justifies neither of the first two. A
+  smallest check that runs fills After, Steps and Expected result, and its Steps start something; reading a
+  document is none. n/a when the plan has no demo exception.
+- P12 Does the Ordered task list of `handoff.md` give the covered tasks in the order of the milestones or
+  checkpoint rows, except where depends_on requires another order; is each demo run written into its last
+  covered task in that list, which its After names; and does each archive demo belong to a milestone or
+  row whose only covered task is the archive task? Covered tasks are those that are not dropped: in a full
+  plan the ones in the Tasks cell, in a lite plan those whose results the Steps of the row use. The last
+  covered task is the one that comes last in that list, the archive task left out unless it is the only
+  covered task and the demo is an archive demo; any other demo run in the archive task is a finding. The
+  archive task is the one that runs sdd archive for its own change; an archive demo is one whose Expected result
+  shows the archive itself. A demo run, that of a demo or of a smallest check, stands in its task twice: as
+  a list item of Verification and as a checkbox item of Done when, each with a text that starts with Demo
+  run; one of them missing, in no task or in another task is a finding, and so is an After that names
+  another task. A finding names the milestone or the row; for a task of a later one that stands too early
+  in the list, the earlier milestone or row that waits for its demo. n/a when no row has Steps: the plan has no demo run.
+
 ## Re-review of a revision
 
 When the brief names the IDs added, modified or removed since the last approval, review those

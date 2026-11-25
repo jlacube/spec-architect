@@ -1,7 +1,7 @@
 // C007-TC-108 — supporting tests of the comparison helper (C007-ADR-003 item 6).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blocks, body, contractFences, literal, quoted, section, states, templateTable } from "./text-rule.ts";
+import { blocks, body, contractFences, itemsWith, literal, quoted, rubricItems, section, states, templateTable } from "./text-rule.ts";
 
 const TEXT = [
   "---", "name: x", "description: the one demo", "---",
@@ -67,6 +67,22 @@ test("C007-TC-108 — literal: one block, letter case kept", () => {
   assert.ok(!literal(TEXT, "Item two"));
   assert.ok(literal(TEXT, "cell one | cell two"));
   assert.ok(!literal(TEXT, "line two. - item"));
+});
+
+const RUBRIC = ["## Rubric — plan", "", "P1 every one has a task · P2 each task has", "targets ·", "P3 a graph.", "", "- P4 Does the `first` milestone show", "  **a path**? P-01 and XP5 are no items.", "- P10 The last one", "", "and its tail."].join("\n");
+
+test("C007-TC-109 — the items of a rubric, text after the last number, words over two lines", () => {
+  const items = rubricItems(RUBRIC);
+  assert.deepEqual(items.map((i) => i.split(" ")[0]), ["P1", "P2", "P3", "P4", "P10"]);
+  assert.equal(items[1], "P2 each task has targets ·");
+  assert.ok(items[4]!.endsWith("and its tail."));
+});
+
+test("C007-TC-109 — exactly one item: none, one and two", () => {
+  const items = rubricItems(RUBRIC);
+  assert.equal(itemsWith(items, ["first milestone", "A PATH"]).length, 1);
+  assert.equal(itemsWith(items, ["first milestone", "its tail"]).length, 0);
+  assert.equal(itemsWith(items, ["task"]).length, 2);
 });
 
 test("C007-TC-108 — the quoted strings of a sentence, and the literal texts of C007-IF-01", () => {
