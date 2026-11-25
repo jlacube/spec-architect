@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-02
-status: in-progress
+status: done
 depends_on: [C007-T-002]
 implements: [C007-REQ-104, C007-REQ-123]
 satisfies_ac: [C007-AC-104.1, C007-AC-123.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-109, C007-TS-147, C007-TS-148, C007-TS-161]
 components: [C007-COMP-06, C007-COMP-09]
 risk_refs: [C007-RISK-001, C007-RISK-002, C007-RISK-003, C007-RISK-012]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 5019e7c, completed_at: 2026-11-25, notes: "Rule for lite plans: 29 Examples rows pass, C005-TS-171 passes without a waiver. npm run check 10 of 10 steps on the tree of the commit, the test step on its rerun after timing test C002-TS-701 row 2 (201 ms, limit 200 ms); bundle of one more build equal. Eval fixtures: TS-132 0 and TS-815 0 LINT-DEMO-001 in unscoped lint. Outside the targets: fxGate() in evals/harness/fixtures.mjs lists its task in the hand-off, because its approval was refused with LINT-HAND-002 already at 7bae733" }
 ---
 
 # C007-T-003 — LINT-DEMO-001 for lite plans, with the repaired lite fixtures
