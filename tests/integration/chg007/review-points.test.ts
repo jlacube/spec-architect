@@ -52,3 +52,8 @@ test("C007-TC-118 — review point 9: the section names neither the glossary nor
   const text = rubric().toLowerCase();
   for (const word of ["glossary", "-if-", "contract", "skill", "planning"]) assert.ok(!text.includes(word), word);
 });
+
+// Supporting test, no case of C007-ADR-007: the first round of the blind review (docs/chg007-evidence.md, C007-DOD-004).
+test("C007-T-015 — the item on demo exceptions does not count what the smallest check of a set-up starts and shows", () => {
+  assert.equal(itemsWith(rubricItems(rubric()), ["each demo exception", "smallest check", "a set-up adds so that its smallest check can start something", "such as a usage line", "is no such thing"]).length, 1);
+});

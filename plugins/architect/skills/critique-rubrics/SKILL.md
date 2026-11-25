@@ -165,8 +165,10 @@ every remaining technical decision.
   no-visible-effect (migration or refactor) and external-dependency (something that the demo needs is
   unavailable); cost is no reason, and neither is a small change. A milestone or row that adds something a
   user can see, call or run, such as a command or a printed line, justifies neither of the first two. A
-  smallest check that runs fills After, Steps and Expected result, and its Steps start something; reading a
-  document is none. n/a when the plan has no demo exception.
+  program that a set-up adds so that its smallest check can start something, and what that check shows,
+  such as a usage line, is no such thing. A smallest check that runs fills After, Steps and Expected
+  result, and its Steps start something; reading a document is none. n/a when the plan has no demo
+  exception.
 - P12 Does the Ordered task list of `handoff.md` give the covered tasks in the order of the milestones or
   checkpoint rows, except where depends_on requires another order; is each demo run written into its last
   covered task in that list, which its After names; and does each archive demo belong to a milestone or
