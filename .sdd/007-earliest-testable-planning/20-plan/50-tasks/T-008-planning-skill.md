@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-04
-status: in-progress
+status: done
 depends_on: [C007-T-005]
 implements: [C007-REQ-101, C007-REQ-102, C007-REQ-104, C007-REQ-105, C007-REQ-106, C007-REQ-108, C007-REQ-109, C007-REQ-110, C007-REQ-111, C007-REQ-112, C007-REQ-113, C007-REQ-114, C007-REQ-116, C007-REQ-119, C007-REQ-120, C007-REQ-126, C007-REQ-127]
 satisfies_ac: [C007-AC-102.1, C007-AC-106.1, C007-AC-108.1, C007-AC-109.1, C007-AC-110.1, C007-AC-111.1, C007-AC-112.1, C007-AC-113.1, C007-AC-114.1, C007-AC-116.1, C007-AC-119.1, C007-AC-120.1, C007-AC-126.1, C007-AC-127.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-103, C007-TS-111, C007-TS-114, C007-TS-115, C007-TS-117, C
 components: [C007-COMP-01, C007-COMP-02]
 risk_refs: [C007-RISK-005, C007-RISK-007, C007-RISK-010, C007-RISK-011, C007-RISK-014, C007-RISK-015]
 estimate: M
-report: { commit: 7009fc3, completed_at: null, notes: "16 scenarios pass, one case per Examples row, and review points 1 to 5; planning skill body 15006 characters, structure checks without a size finding; targets folder and the frontmatter of the planner unchanged; npm run check 10 of 10" }
+report: { commit: 20cba06, completed_at: 2026-11-25, notes: "Reopened for P-01's answer of 2026-11-25 (1a) to the second stop of case F: the planning skill says how the tasks of the first slice are cut, with a supporting test (first commit 7009fc3); npm run check 10 of 10" }
 ---
 
 # C007-T-008 — Planning skill and planner agent
