@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-07
-status: in-progress
+status: done
 depends_on: [C007-T-013, C007-T-014, C007-T-017]
 implements: [C007-REQ-103, C007-REQ-122, C007-REQ-123]
 satisfies_ac: [C007-AC-122.1, C007-AC-123.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-142, C007-TS-143, C007-TS-147, C007-TS-148]
 components: [C007-COMP-06, C007-COMP-09, C007-COMP-05]
 risk_refs: [C007-RISK-001, C007-RISK-002, C007-RISK-012, C007-RISK-018, C007-RISK-022]
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 143d885, completed_at: 2026-11-25, notes: "Sweep: 227 rows, 214 built, 12 without a workspace, 0 refused approvals, 0 findings in a file that its planner is not briefed to write, 1 accepted gap; benches pass (lint p95 1132 ms, quick 281 ms, faults 0 failing state files); both packages 0 findings; three templates of architect-sdd byte-identical; nothing that C007-DOD-013 excludes; npm run check 10 of 10" }
 ---
 
 # C007-T-018 — Eval fixture sweep, benches and host packages
