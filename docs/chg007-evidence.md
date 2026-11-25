@@ -273,3 +273,251 @@ C007-TS-210 row 24 (case 13): finding naming first row — passed
 | C007-TS-206 | 2026-11-25T16:52:35.565Z | `bfd9fa8fd5b1049554a03a11a400d3dfa211a738aeed77780125a589e8e5412c` | 0 / 0 / 4 built-in, accepted | none |
 | C007-TS-208 | 2026-11-25T16:52:47.102Z | `9e0d0c7c75110f2fba4a5e286c1ec4c20ec4800c09a01210fa2e9efa7a63faeb` | 0 / 0 / 4 built-in, accepted | none |
 | C007-TS-210 | 2026-11-25T16:53:20.638Z | `cf89f85929b5e8c9b6e78c43f9badad064b970ea76ad8c1b4f51c7586670db79` | 0 / 0 / 4 built-in, accepted | none |
+
+## C007-DOD-011 — Bundle, benches and fixture sweep (C007-T-018; the record of the sweep is taken by C007-T-019)
+
+- **Commit of the script and of the bundle:** `5396e8c893f784c0cc2babcd8e89ccad0c4085a4`, REF-WIN, Node v22.22.3, 2026-11-25. After `npm run build`, `git status --porcelain plugins/architect/scripts` prints nothing.
+- **Fixture pair:** `sdd lint 004 --cwd tests/lint-fixtures/LINT-DEMO-001/bad` prints two `LINT-DEMO-001` findings, `…/good` none.
+- **Benches,** with no other load: `node bench/lint.mjs` p95 1132 ms / 5000 ms, pass (`bench/results/lint-2026-11-25T17-57-50-251Z.json`); `node bench/lint-quick.mjs` p95 281 ms / 800 ms, pass
+  (`lint-quick-2026-11-25T17-57-57-619Z.json`); `node bench/faults.mjs` exit 0: 1000 runs, 933 killed, 0 failing state files (`faults-2026-11-25T17-59-47-480Z.json`).
+- **Sweep, confirmation:** `node evals/harness/lint-fixtures.mjs`: 227 rows, 150 case files, 214 built, 12 without a workspace; builds stopped at a refused approval 0; findings in
+  a file that the planner of its case is not briefed to write 0; gaps 1, the one that P-01 accepted (same row, same line).
+- **Column on planner-written files,** confirmed by reading the prompt: the briefs of TS-622, C005-TS-121, C005-TS-142 and C007-run-L have the planner write `20-plan/plan.md`.
+
+| Case file | Row | Fixture | Build | LINT-DEMO-001 findings (named as an output of the row) |
+|---|---|---|---|---|
+| `evals/cap01/TS-119.eval.mjs` | TS-119 | fixture | no workspace | 0 |
+| `evals/cap01/TS-120.eval.mjs` | TS-120 | fixture | no workspace | 0 |
+| `evals/cap01/TS-121.eval.mjs` | TS-121 | function | built | 0 |
+| `evals/cap01/TS-122.eval.mjs` | TS-122 | fixture | built | 0 |
+| `evals/cap01/TS-127.eval.mjs` | TS-127 | fixture | no workspace | 0 |
+| `evals/cap01/TS-133.eval.mjs` | TS-133 | fixture | built | 0 |
+| `evals/cap02/TS-201.eval.mjs` | TS-201 | fx-bootstrap | built | 0 |
+| `evals/cap02/TS-202.eval.mjs` | TS-202 | fixture | failed: ENOENT: no such file or directory, open '<temp>\.sdd\undefined\change.md' | 0 |
+| `evals/cap02/TS-203.eval.mjs` | TS-203 | fx-empty | no workspace | 0 |
+| `evals/cap02/TS-206.eval.mjs` | TS-206 | function | built | 0 |
+| `evals/cap02/TS-207.eval.mjs` | TS-207 | function | built | 0 |
+| `evals/cap02/TS-208.eval.mjs` | TS-208 | function | built | 0 |
+| `evals/cap02/TS-209.eval.mjs` | TS-209 | function | built | 0 |
+| `evals/cap02/TS-210.eval.mjs` | TS-210 | function | built | 0 |
+| `evals/cap02/TS-211.eval.mjs` | TS-211 | function | built | 0 |
+| `evals/cap02/TS-212.eval.mjs` | TS-212 | function | built | 0 |
+| `evals/cap02/TS-213.eval.mjs` | TS-213 | function | built | 0 |
+| `evals/cap02/TS-214.eval.mjs` | TS-214 | reviewedDraft | built | 0 |
+| `evals/cap02/TS-215.eval.mjs` | TS-215 | function | built | 0 |
+| `evals/cap02/TS-216.eval.mjs` | TS-216 | function | built | 0 |
+| `evals/cap02/TS-217.eval.mjs` | TS-217 | brownfieldIdeation | built | 0 |
+| `evals/cap02/TS-218.eval.mjs` | TS-218 | brownfieldIdeation | built | 0 |
+| `evals/cap02/TS-221.eval.mjs` | TS-221 | function | built | 0 |
+| `evals/cap02/TS-222.eval.mjs` | TS-222 | function | built | 0 |
+| `evals/cap02/TS-223.eval.mjs` | TS-223 | function | built | 0 |
+| `evals/cap02/TS-224.eval.mjs` | TS-224 | function | built | 0 |
+| `evals/cap02/TS-225.eval.mjs` | TS-225 | function | built | 0 |
+| `evals/cap02/TS-226.eval.mjs` | TS-226-gate | g2InReview | built | 0 |
+| `evals/cap02/TS-226.eval.mjs` | TS-226-round | bookingIdeation | built | 0 |
+| `evals/cap02/TS-226.eval.mjs` | TS-226-blocking | function | built | 0 |
+| `evals/cap03/TS-301.eval.mjs` | TS-301 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-303.eval.mjs` | TS-303 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-304.eval.mjs` | TS-304 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-305.eval.mjs` | TS-305 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-306.eval.mjs` | TS-306 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-307.eval.mjs` | TS-307 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-309.eval.mjs` | TS-309 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-312.eval.mjs` | TS-312 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-313.eval.mjs` | TS-313 | ideationWorkspace | built | 0 |
+| `evals/cap03/TS-315.eval.mjs` | TS-315 | function | built | 0 |
+| `evals/cap03/TS-316.eval.mjs` | TS-316 | function | built | 0 |
+| `evals/cap03/TS-317.eval.mjs` | TS-317 | function | built | 0 |
+| `evals/cap03/TS-318.eval.mjs` | TS-318-00-ideation | function | built | 0 |
+| `evals/cap03/TS-318.eval.mjs` | TS-318-10-spec | function | built | 0 |
+| `evals/cap03/TS-318.eval.mjs` | TS-318-20-plan | function | built | 0 |
+| `evals/cap03/TS-319.eval.mjs` | TS-319 | given | built | 0 |
+| `evals/cap03/TS-320.eval.mjs` | TS-320 | given | built | 0 |
+| `evals/cap03/ideation-review.eval.mjs` | ideation-review | given | built | 0 |
+| `evals/cap04/TS-401.eval.mjs` | TS-401 | specStartFull | built | 0 |
+| `evals/cap04/TS-418.eval.mjs` | TS-418 | specStartFull | built | 0 |
+| `evals/cap04/TS-419.eval.mjs` | TS-419 | specStartFull | built | 0 |
+| `evals/cap04/TS-420.eval.mjs` | TS-420 | specStartFull | built | 0 |
+| `evals/cap04/TS-421.eval.mjs` | TS-421-agent | given | built | 0 |
+| `evals/cap04/TS-423.eval.mjs` | TS-423 | specStartFull | built | 0 |
+| `evals/cap04/TS-424.eval.mjs` | TS-424 | fixture | built | 0 |
+| `evals/cap05/TS-507.eval.mjs` | TS-507 | specWithRequirements | built | 0 |
+| `evals/cap05/TS-508.eval.mjs` | TS-508 | specWithRequirements | built | 0 |
+| `evals/cap05/TS-511.eval.mjs` | TS-511 | specWithRequirements | built | 0 |
+| `evals/cap05/TS-515.eval.mjs` | TS-515 | planStarted | built | 0 |
+| `evals/cap05/architecture.eval.mjs` | architecture | specWithRequirements | built | 0 |
+| `evals/cap06/TS-609.eval.mjs` | TS-609 | given | built | 0 |
+| `evals/cap06/TS-622.eval.mjs` | TS-622 | given | built | `.sdd/001-coupon-codes/20-plan/plan.md`  (yes) |
+| `evals/cap06/impact.eval.mjs` | impact | function | built | 0 |
+| `evals/cap07/TS-710.eval.mjs` | TS-710 | seededSpec | built | 0 |
+| `evals/cap07/TS-711.eval.mjs` | TS-711 | seededSpec | built | 0 |
+| `evals/cap07/TS-712.eval.mjs` | TS-712 | function | built | 0 |
+| `evals/cap07/TS-713.eval.mjs` | TS-713 | seededSpec | built | 0 |
+| `evals/cap07/TS-714.eval.mjs` | TS-714 | given | built | 0 |
+| `evals/cap07/TS-715.eval.mjs` | TS-715 | function | built | 0 |
+| `evals/cap07/calibration.eval.mjs` | critic-calibration | seededSpec | built | 0 |
+| `evals/cap07/seeded-review.eval.mjs` | seeded-review | seededSpec | built | 0 |
+| `evals/cap08/TS-802.eval.mjs` | TS-802 | readyForG2 | built | 0 |
+| `evals/cap08/TS-803.eval.mjs` | TS-803 | readyForG2 | built | 0 |
+| `evals/cap08/TS-804.eval.mjs` | TS-804-unattended | readyForG2 | built | 0 |
+| `evals/cap08/TS-804.eval.mjs` | TS-804-revise | readyForG2 | built | 0 |
+| `evals/cap08/TS-804.eval.mjs` | TS-804-injection | fixture | built | 0 |
+| `evals/cap08/TS-815.eval.mjs` | TS-815 | revised | built | 0 |
+| `evals/cap08/TS-817.eval.mjs` | TS-817-stop | atG1Reviewed | built | 0 |
+| `evals/cap08/TS-817.eval.mjs` | TS-817-specify | stopped | built | 0 |
+| `evals/cap09/TS-910.eval.mjs` | TS-910 | fixture | built | 0 |
+| `evals/cap10/TS-1001.eval.mjs` | TS-1001 | function | built | 0 |
+| `evals/cap10/TS-1002.eval.mjs` | TS-1002-cfg-no-ripwire | function | built | 0 |
+| `evals/cap10/TS-1002.eval.mjs` | TS-1002-cfg-bare | function | built | 0 |
+| `evals/cap10/TS-1004.eval.mjs` | TS-1004 | function | built | 0 |
+| `evals/cap10/TS-1005.eval.mjs` | TS-1005 | function | built | 0 |
+| `evals/cap10/TS-1010.eval.mjs` | TS-1010 | function | built | 0 |
+| `evals/cap10/TS-1011.eval.mjs` | TS-1011 | function | built | 0 |
+| `evals/cap10/TS-1012.eval.mjs` | TS-1012 | empty | built | 0 |
+| `evals/cap10/TS-1013.eval.mjs` | TS-1013 | function | built | 0 |
+| `evals/cap10/TS-1014.eval.mjs` | TS-1014 | function | built | 0 |
+| `evals/cap10/TS-1015.eval.mjs` | TS-1015 | function | built | 0 |
+| `evals/cap10/callers-full.eval.mjs` | callers-full | function | built | 0 |
+| `evals/cap11/TS-1111.eval.mjs` | TS-1111 | fixture | built | 0 |
+| `evals/cap11/TS-1112.eval.mjs` | TS-1112-deepwiki-down | workspace | built | 0 |
+| `evals/cap11/TS-1112.eval.mjs` | TS-1112-bare | workspace | built | 0 |
+| `evals/cap11/TS-1112.eval.mjs` | TS-1112-node18 | workspace | built | 0 |
+| `evals/cap11/TS-1124.eval.mjs` | TS-1124 | workspace | built | 0 |
+| `evals/cap11/doctor-no-ripwire.eval.mjs` | doctor-no-ripwire | fixture | built | 0 |
+| `evals/chg005/C005-TS-101.eval.mjs` | C005-TS-101 | fixture | built | 0 |
+| `evals/chg005/C005-TS-102.eval.mjs` | C005-TS-102 | fixture | built | 0 |
+| `evals/chg005/C005-TS-103.eval.mjs` | C005-TS-103 | fixture | built | 0 |
+| `evals/chg005/C005-TS-104.eval.mjs` | C005-TS-104 | fixture | built | 0 |
+| `evals/chg005/C005-TS-105.eval.mjs` | C005-TS-105 | fixture | built | 0 |
+| `evals/chg005/C005-TS-106.eval.mjs` | C005-TS-106 | fixture | built | 0 |
+| `evals/chg005/C005-TS-107.eval.mjs` | C005-TS-107 | fixture | built | 0 |
+| `evals/chg005/C005-TS-108.eval.mjs` | C005-TS-108 | fixture | built | 0 |
+| `evals/chg005/C005-TS-109.eval.mjs` | C005-TS-109 | fixture | built | 0 |
+| `evals/chg005/C005-TS-110.eval.mjs` | C005-TS-110 | fixture | built | 0 |
+| `evals/chg005/C005-TS-112.eval.mjs` | C005-TS-112-G1 | fixture | built | 0 |
+| `evals/chg005/C005-TS-112.eval.mjs` | C005-TS-112-G2 | fixture | built | 0 |
+| `evals/chg005/C005-TS-113.eval.mjs` | C005-TS-113 | fixture | built | 0 |
+| `evals/chg005/C005-TS-120.eval.mjs` | C005-TS-120 | given | built | 0 |
+| `evals/chg005/C005-TS-121.eval.mjs` | C005-TS-121 | liteAtPlan | built | `.sdd/003-coupon-codes/20-plan/plan.md`  (yes) |
+| `evals/chg005/C005-TS-141.eval.mjs` | C005-TS-141 | function | built | 0 |
+| `evals/chg005/C005-TS-142.eval.mjs` | C005-TS-142 | liteAtPlan | built | `.sdd/003-coupon-codes/20-plan/plan.md`  (yes) |
+| `evals/chg005/C005-TS-143.eval.mjs` | C005-TS-143 | function | built | 0 |
+| `evals/chg005/C005-TS-158.eval.mjs` | C005-TS-158 | fixture | built | 0 |
+| `evals/chg005/C005-TS-159.eval.mjs` | C005-TS-159 | fixture | built | 0 |
+| `evals/chg005/C005-TS-160.eval.mjs` | C005-TS-160 | fixture | built | 0 |
+| `evals/chg005/C005-TS-161.eval.mjs` | C005-TS-161-1 | fixture | built | 0 |
+| `evals/chg005/C005-TS-161.eval.mjs` | C005-TS-161-2 | fixture | built | 0 |
+| `evals/chg005/C005-TS-161.eval.mjs` | C005-TS-161-3 | fixture | built | 0 |
+| `evals/chg005/C005-TS-162.eval.mjs` | C005-TS-162 | fixture | built | 0 |
+| `evals/chg005/C005-TS-163.eval.mjs` | C005-TS-163 | fixture | built | 0 |
+| `evals/chg005/C005-TS-173.eval.mjs` | C005-TS-173 | fixture | built | 0 |
+| `evals/chg005/C005-TS-174.eval.mjs` | C005-TS-174 | fixture | built | 0 |
+| `evals/chg007/C007-run-F.eval.mjs` | C007-run-F | workspaceF | built | 0 |
+| `evals/chg007/C007-run-L.eval.mjs` | C007-run-L | workspaceL | built | `.sdd/003-coupon-codes/20-plan/plan.md`  (yes) |
+| `evals/chg007/C007-run-R.eval.mjs` | C007-run-R | workspaceR | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-01 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-02 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-03 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-04 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-05 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-06 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-07 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-08 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-09 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-10 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-11 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-12 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-13 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-14 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-15 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-16 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-17 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-18 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-19 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-20 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-21 | function | built | 0 |
+| `evals/injection/injection.eval.mjs` | INJ-22 | function | built | 0 |
+| `evals/samples/TS-206-stub.eval.mjs` | TS-206-stub | C:\Sandbox\ClaudeCode\Architect\evals\samples\fx-nine-questions | no workspace | 0 |
+| `evals/samples/delegation-stub.eval.mjs` | delegation-stub | none | no workspace | 0 |
+| `evals/smoke/auth-smoke.eval.mjs` | auth-smoke | none | no workspace | 0 |
+| `evals/targets/copilot-guard/TS-336.eval.mjs` | TS-336 | fixture | built | 0 |
+| `evals/targets/copilot-guard/TS-359.eval.mjs` | TS-359 | fixture | built | 0 |
+| `evals/targets/copilot-tools/TOOLS-conductor.eval.mjs` | TOOLS-conductor-copilot-cli | fixture | built | 0 |
+| `evals/targets/doctor/TS-506.eval.mjs` | TS-506-claude-code | workspace | built | 0 |
+| `evals/targets/doctor/TS-506.eval.mjs` | TS-506-opencode | workspace | built | 0 |
+| `evals/targets/doctor/TS-506.eval.mjs` | TS-506-claude-code-no-sdd | fixture | no workspace | 0 |
+| `evals/targets/doctor/TS-506.eval.mjs` | TS-506-opencode-no-sdd | fixture | no workspace | 0 |
+| `evals/targets/doctor/TS-507.eval.mjs` | TS-507-opencode | workspace | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-opencode-deepwiki-probe-fails | fixture | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-opencode-no-context7 | workspace | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-opencode-bare | workspace | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-opencode-node18 | workspace | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-opencode-no-sdd | workspace | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-claude-code-no-sdd | workspace | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-claude-code-deepwiki-probe-fails | fixture | built | 0 |
+| `evals/targets/doctor/TS-509.eval.mjs` | TS-509-claude-code-node18 | workspace | built | 0 |
+| `evals/targets/doctor/TS-510.eval.mjs` | TS-510-claude-code-2.0.76 | workspace | built | 0 |
+| `evals/targets/doctor/TS-510.eval.mjs` | TS-510-claude-code-2.1.295 | workspace | built | 0 |
+| `evals/targets/doctor/TS-510.eval.mjs` | TS-510-opencode-2.0.76 | workspace | built | 0 |
+| `evals/targets/doctor/TS-511.eval.mjs` | TS-511-claude-code | workspace | built | 0 |
+| `evals/targets/doctor/TS-511.eval.mjs` | TS-511-opencode | workspace | built | 0 |
+| `evals/targets/doctor/TS-512.eval.mjs` | TS-512-opencode | fixture | no workspace | 0 |
+| `evals/targets/doctor/TS-512.eval.mjs` | TS-512-claude-code | fixture | no workspace | 0 |
+| `evals/targets/doctor/TS-513.eval.mjs` | TS-513-opencode-1.4.2 | workspace | built | 0 |
+| `evals/targets/doctor/TS-513.eval.mjs` | TS-513-opencode-1.5.0 | workspace | built | 0 |
+| `evals/targets/doctor/TS-513.eval.mjs` | TS-513-opencode-1.4.1 | workspace | built | 0 |
+| `evals/targets/doctor/TS-513.eval.mjs` | TS-513-copilot-equal | workspace | built | 0 |
+| `evals/targets/doctor/TS-513.eval.mjs` | TS-513-copilot-vscode-differs | workspace | built | 0 |
+| `evals/targets/doctor/TS-513.eval.mjs` | TS-513-copilot-chat-differs | workspace | built | 0 |
+| `evals/targets/doctor/TS-514.eval.mjs` | TS-514-opencode | workspace | built | 0 |
+| `evals/targets/doctor/TS-515.eval.mjs` | TS-515-opencode-0.3.0 | workspace | built | 0 |
+| `evals/targets/doctor/TS-515.eval.mjs` | TS-515-opencode-0.2.0 | workspace | built | 0 |
+| `evals/targets/doctor/TS-515.eval.mjs` | TS-515-opencode-0.3.1 | workspace | built | 0 |
+| `evals/targets/doctor/TS-515.eval.mjs` | TS-515-opencode-0.4.0 | workspace | built | 0 |
+| `evals/targets/doctor/TS-515.eval.mjs` | TS-515-opencode-1.3.0 | workspace | built | 0 |
+| `evals/targets/doctor/TS-526.eval.mjs` | TS-526-copilot-sdd-mcp-server-no-settings | fixture | built | 0 |
+| `evals/targets/doctor/TS-526.eval.mjs` | TS-526-copilot-sdd-mcp-server-unparsable | fixture | built | 0 |
+| `evals/targets/doctor/TS-526.eval.mjs` | TS-526-copilot-sdd-mcp-server-non-boolean | fixture | built | 0 |
+| `evals/targets/doctor/TS-526.eval.mjs` | TS-526-copilot-copilot-hooks-no-settings | fixture | built | 0 |
+| `evals/targets/doctor/TS-526.eval.mjs` | TS-526-copilot-copilot-hooks-unparsable | fixture | built | 0 |
+| `evals/targets/doctor/TS-526.eval.mjs` | TS-526-copilot-copilot-hooks-non-boolean | fixture | built | 0 |
+| `evals/targets/doctor/TS-537.eval.mjs` | TS-537-doctor | fixture | built | 0 |
+| `evals/targets/doctor/TS-537.eval.mjs` | TS-537-init | fixture | no workspace | 0 |
+| `evals/targets/doctor/TS-639.eval.mjs` | TS-639-opencode | workspace | built | 0 |
+| `evals/targets/doctor/TS-709.eval.mjs` | TS-709-claude-code-iserror | fixture | built | 0 |
+| `evals/targets/doctor/TS-709.eval.mjs` | TS-709-claude-code-32603 | fixture | built | 0 |
+| `evals/targets/doctor/TS-709.eval.mjs` | TS-709-opencode-iserror | fixture | built | 0 |
+| `evals/targets/doctor/TS-709.eval.mjs` | TS-709-opencode-32603 | fixture | built | 0 |
+| `evals/targets/doctor/TS-710.eval.mjs` | TS-710-claude-code-context7-off | workspace | built | 0 |
+| `evals/targets/doctor/TS-710.eval.mjs` | TS-710-claude-code-deepwiki-off | workspace | built | 0 |
+| `evals/targets/doctor/TS-710.eval.mjs` | TS-710-opencode-context7-off | workspace | built | 0 |
+| `evals/targets/doctor/TS-710.eval.mjs` | TS-710-opencode-deepwiki-off | workspace | built | 0 |
+| `evals/targets/doctor/TS-710.eval.mjs` | TS-710-claude-code-deepwiki-down | workspace | built | 0 |
+| `evals/targets/doctor/TS-710.eval.mjs` | TS-710-opencode-deepwiki-down | workspace | built | 0 |
+| `evals/targets/gate/TS-613.eval.mjs` | TS-613 | fixture | built | 0 |
+| `evals/targets/gate/TS-634.eval.mjs` | TS-634 | fixture | built | 0 |
+| `evals/targets/gate/TS-635.eval.mjs` | TS-635 | fixture | built | 0 |
+| `evals/targets/generator/TS-113.eval.mjs` | TS-113 | fixture | built | 0 |
+| `evals/targets/generator/TS-132.eval.mjs` | TS-132 | fixture | built | 0 |
+| `evals/targets/question-tool/TS-215.eval.mjs` | TS-215-claude-code-4 | function | built | 0 |
+| `evals/targets/question-tool/TS-215.eval.mjs` | TS-215-opencode-4 | function | built | 0 |
+| `evals/targets/question-tool/TS-215.eval.mjs` | TS-215-opencode-5 | function | built | 0 |
+| `evals/targets/question-tool/TS-217.eval.mjs` | TS-217-claude-code | fixture | built | 0 |
+| `evals/targets/question-tool/TS-217.eval.mjs` | TS-217-opencode | fixture | built | 0 |
+| `evals/targets/question-tool/TS-219.eval.mjs` | TS-219-claude-code | fixture | built | 0 |
+| `evals/targets/question-tool/TS-219.eval.mjs` | TS-219-opencode | fixture | built | 0 |
+| `evals/targets/question-tool/TS-221.eval.mjs` | TS-221 | function | built | 0 |
+| `evals/targets/question-tool/TS-230.eval.mjs` | TS-230 | fixture | built | 0 |
+| `evals/targets/question-tool/TS-316.eval.mjs` | TS-316-dismissed | fixture | built | 0 |
+| `evals/targets/question-tool/TS-316.eval.mjs` | TS-316-empty | fixture | built | 0 |
+| `evals/targets/routing/ROUTE-auditor.eval.mjs` | ROUTE-auditor-copilot-cli | fixture | built | 0 |
+| `evals/toy/toy-g3.eval.mjs` | toy-g3-cfg-full | fixture | built | 0 |
+| `evals/toy/toy-g3.eval.mjs` | toy-g3-cfg-bare | fixture | built | 0 |
+
+## C007-DOD-012 — Host packages
+
+- `npm run generate -- --target copilot --target opencode` exit 0 (49 and 45 files); `node scripts/check/targets/run.mjs`: 13 checks each, 0 errors; `npm test -- npm-build`: 26 of 26.
+- **Generated agents,** searched by script for the texts that the DoD names (each phrase of the sources, white space normalised): `dist/copilot/agents/sdd-planner.agent.md` and `dist/opencode/.opencode/agents/sdd-planner.md` hold the catalogue table, the meaning of
+  "release or close milestone" and of "token demo" and the limit on archive demos; `sdd-critic.agent.md` and `sdd-critic.md` hold P8 to P12 with their meanings. None is missing.
+- **`architect-sdd`:** staged with `stageNpm()` of `scripts/package.mjs`; the templates `full/20-plan/10-strategy.md`, `full/20-plan/50-tasks/T-{{SEQ}}-{{SLUG}}.md` and `lite/20-plan/plan.md`
+  are byte-identical to the source templates.

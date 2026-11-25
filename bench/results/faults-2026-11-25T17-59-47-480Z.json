@@ -1,0 +1,66 @@
+{
+  "benchmark": "faults",
+  "measured_at": "2026-11-25T17:59:47.480Z",
+  "machine": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "cores": 8,
+    "memory_gb": 16,
+    "node": "v22.22.3"
+  },
+  "nfr": "C001-NFR-301",
+  "threshold": "0 corrupted state files",
+  "runs": 1000,
+  "killed": 933,
+  "completed": 67,
+  "corrupted": [],
+  "leftover_temp_files": 26,
+  "by_command": {
+    "status --write": 250,
+    "archive": 250,
+    "gate approve": 250,
+    "task set": 250
+  },
+  "corrupted_count": 0,
+  "command_ms": {
+    "status --write": 222,
+    "task set": 376,
+    "gate approve": 521,
+    "archive": 295
+  },
+  "files_written": {
+    "status --write": [
+      ".sdd/registry.json"
+    ],
+    "task set": [
+      ".sdd/registry.json",
+      ".sdd/001-change-001/20-plan/50-tasks/T-001-work-1.md"
+    ],
+    "gate approve": [
+      ".sdd/registry.json",
+      ".sdd/001-change-001/change.md",
+      ".sdd/001-change-001/approvals.json"
+    ],
+    "archive": [
+      ".sdd/registry.json",
+      ".sdd/001-change-001/change.md",
+      ".sdd/001-change-001/20-plan/50-tasks/T-001-work-1.md",
+      ".sdd/_living/CAP-area-1.md",
+      ".sdd/_living/CAP-area-2.md",
+      ".sdd/_living/CAP-area-3.md",
+      ".sdd/_living/CAP-area-4.md",
+      ".sdd/_constitution/glossary.md",
+      ".sdd/_archive/001-change-001/change.md",
+      ".sdd/_archive/001-change-001/20-plan/50-tasks/T-001-work-1.md"
+    ]
+  },
+  "intermediate_versions": {
+    "status --write": 0,
+    "task set": 0,
+    "gate approve": 0,
+    "archive": 1
+  },
+  "rule": "C001-TC-1126: previous version, or a complete version the command writes to the path in an uninterrupted run (intermediate versions included); absent passes when it did not exist before or the command moves it away",
+  "pass": true,
+  "note": "kill delays are uniform over 0–1.2 × the command's uninterrupted duration; runs split evenly over the four commands"
+}

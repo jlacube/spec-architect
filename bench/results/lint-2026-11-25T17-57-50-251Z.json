@@ -1,0 +1,29 @@
+{
+  "benchmark": "lint",
+  "measured_at": "2026-11-25T17:57:50.251Z",
+  "machine": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "cores": 8,
+    "memory_gb": 16,
+    "node": "v22.22.3"
+  },
+  "nfr": "C001-NFR-101",
+  "fixture": "fx-large",
+  "threshold_ms": 5000,
+  "runs": 10,
+  "times_ms": [
+    1130,
+    1114,
+    1111,
+    1111,
+    1132,
+    1113,
+    1111,
+    1112,
+    1106,
+    1103
+  ],
+  "p95_ms": 1132.1993,
+  "pass": true
+}
