@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-02
-status: in-progress
+status: done
 depends_on: [C007-T-001]
 implements: [C007-REQ-101, C007-REQ-102, C007-REQ-122]
 satisfies_ac: [C007-AC-101.1, C007-AC-122.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-101, C007-TS-142, C007-TS-143, C007-TS-145, C007-TS-146, C
 components: [C007-COMP-06]
 risk_refs: [C007-RISK-001, C007-RISK-002, C007-RISK-022]
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 9a9aea0, completed_at: 2026-11-25, notes: "Reader complete for a full plan (comments, fences, global items, wrapped reasons, cells and header of a table); 7 scenarios with 78 rows, each file compared with the spec; npm run check 10 of 10 PASS on the tree of the commit; one more build leaves the bundle unchanged" }
 ---
 
 # C007-T-002 — Every form of a demo row in a full plan
