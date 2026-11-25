@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-05
-status: in-progress
+status: done
 depends_on: [C007-T-012]
 implements: [C007-NFR-101, C007-REQ-119, C007-REQ-120]
 satisfies_ac: [C007-AC-104.1, C007-AC-105.1, C007-AC-112.1, C007-AC-113.1, C007-AC-116.1, C007-AC-119.1, C007-AC-120.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-107, C007-TS-110, C007-TS-116, C007-TS-118, C007-TS-121, C
 components: [C007-COMP-09, C007-COMP-01, C007-COMP-02]
 risk_refs: [C007-RISK-006, C007-RISK-007, C007-RISK-011, C007-RISK-015, C007-RISK-020, C007-RISK-021]
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 26cf8c7, completed_at: 2026-11-25, notes: "3 of 3 counted runs pass the nine scenarios (sessions 7 to 9, commit e6d9434); sum 2.4732 USD of the case limit 4.50 USD and session cap 1.50 USD of P-01's answer of 2026-11-25" }
 ---
 
 # C007-T-013 — Planner eval case L, three runs
