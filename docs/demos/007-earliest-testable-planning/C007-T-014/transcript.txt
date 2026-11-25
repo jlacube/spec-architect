@@ -1,0 +1,38 @@
+# Demo run of C007-T-014 (C007-M-05), 2026-11-25, REF-WIN, Node v22.22.3, run before the task commit
+# the newest saved plans of counted runs of L and R that passed (docs/chg007-evidence.md); no session runs
+
+## Step 1
+
+$ node evals/chg007/regrade.mjs evals/results/C007-run-L-2026-11-25T16-37-42-405Z-plan.json
+C007-TS-107  pass
+C007-TS-110  pass
+C007-TS-116  pass
+C007-TS-118  pass
+C007-TS-121  pass
+C007-TS-124  pass
+C007-TS-132  pass
+C007-TS-134  pass
+C007-TS-138  pass
+
+Demo table:
+| After | Steps | Expected result | Scenarios | Reason | Why |
+| C003-T-001 | 1. In an empty folder, write `coupons.json` with one coupon: code `SAVE10`, percentage `10`, last day `2099-12-31`<br>2. In that folder, run `coupons apply SAVE10 --cart 40` | The terminal prints `36.00` | C003-TS-101 | — | — |
+| C003-T-002 | 1. In the same folder, add to `coupons.json` the coupon `OLD10`, percentage `10`, whose last day is yesterday's date<br>2. Run `coupons apply OLD10 --cart 40` | The terminal prints `OLD10 expired, 40.00` | C003-TS-102 | — | — |
+| C003-T-003 | 1. In the same folder, write `applied.json` with two applications: `2026-03-05`, `SAVE10`, cart `40`, discount `4.00`; `2026-03-20`, `SAVE20`, cart `50`, discount `10.00`<br>2. Run `coupons report --month 2026-03`<br>3. Run `coupons apply SAVE10 --cart 40`, then `coupons report --month <current YYYY-MM>`<br>4. Run `npm test` | Step 2 prints `2026-03-05 SAVE10 4.00`, `2026-03-20 SAVE20 10.00` and `total 14.00`; step 3 prints `36.00`, then a line for today with `SAVE10 4.00` and `total 4.00`; step 4 reports C003-TC-001 to C003-TC-005 passed and none failed | C003-TS-103, C003-DOD-001 | — | — |
+exit 0
+
+## Step 2
+
+$ node evals/chg007/regrade.mjs evals/results/C007-run-R-2026-11-25T16-50-44-487Z-plan.json
+C007-TS-113  pass
+C007-TS-116  pass
+C007-TS-118  pass
+C007-TS-123  pass
+C007-TS-132  pass
+
+Demo table:
+| After | Milestone | Steps | Expected result | Scenarios | Reason | Why |
+| C004-T-007 | C004-M-01 | `report` | the usage line of the command | — | foundation | No report code exists before the set-up. |
+| C004-T-003 | C004-M-02 | `report --day 2026-03-01` | 2026-03-01 127.50 | C004-TS-101 | — | — |
+| C004-T-005 | C004-M-03 | `report --week 9` | both days of the week and their sum | C004-TS-102 | — | — |
+exit 0
