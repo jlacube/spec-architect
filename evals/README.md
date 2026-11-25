@@ -15,6 +15,8 @@ results, never free text alone (test plan §4). Decision record: C001-ADR-007.
   cd evals && npm install --omit=optional
   ```
 
+  The cases of CHG-007 (`evals/chg007/`) bundle TypeScript with esbuild when they load and need the root `npm install` too.
+
 - Runs use your Claude Code login (on disk) and cost real usage. Each session is capped at
   $0.50 (`maxBudgetUsd`) and each invocation at `--max-total-usd` (default $5).
 
