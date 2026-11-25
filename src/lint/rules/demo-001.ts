@@ -1,11 +1,13 @@
 // LINT-DEMO-001 (error): while the plan is open, a milestone of a full plan has neither a complete demo block nor a
-// complete demo exception (C007-REQ-122; C007-IF-01 §8). Presence only (C007-CON-02): no text and no link is judged.
+// complete demo exception, or a lite plan has no complete checkpoint row (C007-REQ-122, C007-REQ-123, C007-REQ-124;
+// C007-IF-01 §8). Presence only (C007-CON-02): no text and no link is judged.
 import { findIds } from "../../model/ids.ts";
-import { DEMO_PARTS, demoRows, demoTables, EXCEPTION_PARTS, type DemoRow } from "../demo-table.ts";
+import { DEMO_PARTS, demoRows, demoTables, EXCEPTION_PARTS, strategySection, type DemoRow } from "../demo-table.ts";
 import { tables } from "../spec.ts";
 import type { LintChange, LintRule, RuleFinding, SpecDoc } from "../types.ts";
 
 const STRATEGY = "20-plan/10-strategy.md";
+const PLAN = "20-plan/plan.md";
 const OPEN = ["draft", "in-review", "in-revision", "stale"];
 const STOPPED = ["stopped", "archived"];
 
@@ -43,6 +45,16 @@ function full(c: LintChange): RuleFinding[] {
   });
 }
 
+function lite(c: LintChange): RuleFinding[] {
+  const doc = c.spec.docs.get(PLAN);
+  if (!doc) return [];
+  const tables = demoTables(doc, "lite", c.change);
+  const rows = demoRows(tables);
+  if (rows.some((r) => r.complete)) return [];
+  const detail = tables.length === 0 ? "the Strategy section holds no checkpoint table" : rows[0] ? lacks(rows[0]) : "the checkpoint table has no row";
+  return [{ path: `${c.folder}/${PLAN}`, line: tables[0]?.headerLine ?? strategySection(doc)?.line ?? 1, message: `No complete checkpoint row: ${detail}` }];
+}
+
 export const demo001: LintRule = {
   code: "LINT-DEMO-001",
   severity: "error",
@@ -50,6 +62,6 @@ export const demo001: LintRule = {
   scope: "file",
   phase: "20-plan",
   check(ctx) {
-    return ctx.changes.filter(open).flatMap((c) => (c.profile === "full" ? full(c) : []));
+    return ctx.changes.filter(open).flatMap((c) => (c.profile === "full" ? full(c) : lite(c)));
   },
 };

@@ -1,9 +1,10 @@
 // Supporting tests of the reader of the demo table (C007-ADR-001; C007-IF-01 §2).
 // C007-TC-102: plain tables of a full plan. C007-TC-103: comments, fences, global items, wrappers.
+// C007-TC-104: the section Strategy of a lite plan.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseBlocks } from "../../../src/model/blocks.ts";
-import { demoRows, demoTables, globalItems, type DemoRow, type DemoTable } from "../../../src/lint/demo-table.ts";
+import { demoRows, demoTables, globalItems, strategySection, type DemoRow, type DemoTable } from "../../../src/lint/demo-table.ts";
 
 const read = (lines: string[], profile: "lite" | "full" = "full"): DemoTable[] => demoTables({ lines, blocks: parseBlocks(lines, 1) }, profile, "002");
 
@@ -118,6 +119,23 @@ test("C007-TC-103 — the bounds of a global item", () => {
 test("C007-TC-103 — the wrappers of Reason", () => {
   for (const r of ["Foundation", "`foundation`", "**foundation**", "_FOUNDATION_", "` foundation `", "***`foundation`***"]) assert.equal(one(`| | M-01 | | | | ${r} | s |`).reason, "foundation", r);
   for (const r of ["*foundation", "foundation*", "*foundation_", '"foundation"', "foundation.", "*"]) assert.equal(one(`| | M-01 | | | | ${r} | s |`).reason, null, r);
+});
+
+const lite = (...l: string[]): number[] => demoRows(read(l, "lite")).map((r) => r.line);
+
+test("C007-TC-104 — a lite plan is read from its heading Strategy to the next heading of level 1 or 2", () => {
+  assert.deepEqual(lite("# Plan", "## Strategy", "### Checkpoints", HEADER, SEP, ROW, "### More", HEADER, SEP, OTHER, "## Tasks", HEADER, SEP, ROW), [6, 10]);
+  assert.deepEqual(lite("## Strategy", "# Other", HEADER, SEP, ROW), []);
+  assert.deepEqual(lite(HEADER, SEP, ROW, "", "## Strategy", "text"), []);
+  for (const h of ["## Strategy and approach", "## strategy", "### Strategy", "# Strategy", "## 1. Strategy"]) assert.deepEqual(lite(h, HEADER, SEP, ROW), [], h);
+  assert.deepEqual(lite("## Strategy ##", "<!--", ROW, "-->", HEADER, SEP, ROW), [7]);
+});
+
+test("C007-TC-104 — the place of the section and of two demo tables", () => {
+  const l = ["## Strategy", HEADER, SEP, "", HEADER, SEP, ROW, "## Tasks"];
+  assert.deepEqual(strategySection({ lines: l, blocks: parseBlocks(l, 1) }), { line: 1, end: 7 });
+  assert.deepEqual(read(l, "lite").map((t) => [t.headerLine, t.rows.length]), [[2, 0], [5, 1]]);
+  assert.equal(strategySection({ lines: ["text"], blocks: parseBlocks(["text"], 1) }), null);
 });
 
 test("C007-TC-102 — the cells as written and the header come with the rows", () => {

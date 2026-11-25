@@ -109,6 +109,12 @@ status: draft
 
 One task: the checkout applies the coupon before tax.
 
+### Checkpoints
+
+| After | Steps | Expected result | Scenarios | Reason | Why |
+|---|---|---|---|---|---|
+| C002-T-001 | \`npm run demo -- coupon\` | the total with the coupon is printed | C002-TS-101 | — | — |
+
 ## Tasks
 
 ### C002-T-001 — Apply the coupon at checkout
@@ -153,6 +159,8 @@ export function fxGate(root, { variant = "spec-in-review" } = {}) {
   if (variant === "spec-in-review") return;
   sdd(root, "gate", "approve", "002", "10-spec", "--note", "Approve", "--by", "p01");
   write(root, `${FX_GATE_DIR}/20-plan/plan.md`, FX_GATE_PLAN);
+  // The scaffolded hand-off lists no task; the approval of the plan asks for each one (LINT-HAND-002).
+  edit(root, `${FX_GATE_DIR}/20-plan/handoff.md`, (t) => t.replace(/^(## Ordered task list\n\|.*\n\|.*\n)/m, `$1| 1 | C002-T-001 | Apply the coupon at checkout | ${FX_GATE_DIR}/20-plan/plan.md |\n`));
   write(root, `${FX_GATE_DIR}/20-plan/90-critic-report.md`, criticReport("20-plan"));
   setPhase(root, "20-plan", "in-review");
   sdd(root, "trace", "002", "--write");

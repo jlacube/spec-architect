@@ -152,9 +152,18 @@ function withoutComments(lines: readonly Line[]): Line[] {
   return out;
 }
 
+/** The section Strategy of a lite plan: its heading line and its last line, as the upgrade takes it (§2.4, rule 1). */
+export function strategySection(doc: SpecDoc): { line: number; end: number } | null {
+  const h = doc.blocks.headings.find((x) => x.level === 2 && x.text === "Strategy");
+  return h ? { line: h.line, end: doc.blocks.sectionEnd(h.line) } : null;
+}
+
 /** The lines that hold the plan's demo table (§2.4, rule 1), without the frontmatter. */
 function chosenLines(doc: SpecDoc, profile: Profile): Line[] {
-  if (profile === "lite") return [];
+  if (profile === "lite") {
+    const s = strategySection(doc);
+    return s === null ? [] : doc.lines.slice(s.line, s.end).map((text, i) => ({ text, no: s.line + 1 + i }));
+  }
   const all = doc.lines.map((text, i) => ({ text, no: i + 1 }));
   const end = all[0]?.text === "---" ? all.findIndex((l, i) => i > 0 && l.text === "---") : -1;
   return all.slice(end + 1);

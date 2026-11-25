@@ -78,6 +78,12 @@ status: draft
 
 One milestone.
 
+### Checkpoints
+
+| After | Steps | Expected result | Scenarios | Reason | Why |
+|---|---|---|---|---|---|
+| C004-T-001 | \`npm run demo -- checkout\` | the discounted total is printed | C004-TS-012 | — | — |
+
 ## Tasks
 
 ### C004-T-001 — Discount at checkout

@@ -8410,8 +8410,15 @@ function withoutComments(lines2) {
   });
   return out;
 }
+function strategySection(doc) {
+  const h = doc.blocks.headings.find((x) => x.level === 2 && x.text === "Strategy");
+  return h ? { line: h.line, end: doc.blocks.sectionEnd(h.line) } : null;
+}
 function chosenLines(doc, profile) {
-  if (profile === "lite") return [];
+  if (profile === "lite") {
+    const s = strategySection(doc);
+    return s === null ? [] : doc.lines.slice(s.line, s.end).map((text, i) => ({ text, no: s.line + 1 + i }));
+  }
   const all = doc.lines.map((text, i) => ({ text, no: i + 1 }));
   const end = all[0]?.text === "---" ? all.findIndex((l, i) => i > 0 && l.text === "---") : -1;
   return all.slice(end + 1);
@@ -8426,6 +8433,7 @@ var demoRows = (tables2) => tables2.flatMap((t) => t.rows);
 
 // src/lint/rules/demo-001.ts
 var STRATEGY = "20-plan/10-strategy.md";
+var PLAN = "20-plan/plan.md";
 var OPEN = ["draft", "in-review", "in-revision", "stale"];
 var STOPPED = ["stopped", "archived"];
 function open(c) {
@@ -8456,6 +8464,15 @@ function full(c) {
     return [{ path: `${c.folder}/${STRATEGY}`, line, ids: [id], message: `${id} has no complete demo block and no complete demo exception: ${detail}` }];
   });
 }
+function lite(c) {
+  const doc = c.spec.docs.get(PLAN);
+  if (!doc) return [];
+  const tables2 = demoTables(doc, "lite", c.change);
+  const rows = demoRows(tables2);
+  if (rows.some((r) => r.complete)) return [];
+  const detail = tables2.length === 0 ? "the Strategy section holds no checkpoint table" : rows[0] ? lacks(rows[0]) : "the checkpoint table has no row";
+  return [{ path: `${c.folder}/${PLAN}`, line: tables2[0]?.headerLine ?? strategySection(doc)?.line ?? 1, message: `No complete checkpoint row: ${detail}` }];
+}
 var demo001 = {
   code: "LINT-DEMO-001",
   severity: "error",
@@ -8463,7 +8480,7 @@ var demo001 = {
   scope: "file",
   phase: "20-plan",
   check(ctx) {
-    return ctx.changes.filter(open).flatMap((c) => c.profile === "full" ? full(c) : []);
+    return ctx.changes.filter(open).flatMap((c) => c.profile === "full" ? full(c) : lite(c));
   }
 };
 
@@ -9260,16 +9277,16 @@ var risk001 = {
     const out = [];
     for (const c of ctx.changes) {
       if (!c.spec.planStarted) continue;
-      const lite = c.profile === "lite";
-      const file = lite ? LITE_PLAN : RISKS;
+      const lite2 = c.profile === "lite";
+      const file = lite2 ? LITE_PLAN : RISKS;
       const doc = c.spec.docs.get(file);
       if (!doc) continue;
       const path = `${c.folder}/${file}`;
       const riskTables = tables(doc, file).filter((t) => col(t, /likelihood/) >= 0);
-      if (riskTables.length === 0 && !lite) out.push({ path, line: 1, message: "Risk field missing: no risk table (ID, Risk, Likelihood, Impact, Mitigation, Trigger, Owner, Refs)" });
+      if (riskTables.length === 0 && !lite2) out.push({ path, line: 1, message: "Risk field missing: no risk table (ID, Risk, Likelihood, Impact, Mitigation, Trigger, Owner, Refs)" });
       for (const t of riskTables) {
         const [lik, imp, mit, trig, own, refs] = [col(t, /likelihood/), col(t, /impact/), col(t, /mitigation/), col(t, /trigger/), col(t, /owner/), col(t, /refs|concerns|ids/)];
-        const required = lite ? [["mitigation", mit]] : [["mitigation", mit], ["trigger", trig], ["owner", own]];
+        const required = lite2 ? [["mitigation", mit]] : [["mitigation", mit], ["trigger", trig], ["owner", own]];
         for (const r of t.rows) {
           const id = findIds(r.raw[0] ?? "", c.change).find((h) => h.id.includes("-RISK-"))?.id;
           if (!id) continue;
@@ -9279,7 +9296,7 @@ var risk001 = {
             if (!RATINGS.includes(v)) at(`Risk rating outside low, medium, high: ${id} has ${name} "${plain2(r.raw[i])}"`);
           }
           for (const [name, i] of required) if (i < 0 || plain2(r.raw[i]) === "") at(`Risk field missing: ${id} has no ${name}`);
-          if (!lite && !findIds(refs >= 0 ? r.raw[refs] ?? "" : r.raw.join(" "), c.change).some((h) => /-(T|COMP)-/.test(h.id))) at(`Risk field missing: ${id} names no T or COMP ID`);
+          if (!lite2 && !findIds(refs >= 0 ? r.raw[refs] ?? "" : r.raw.join(" "), c.change).some((h) => /-(T|COMP)-/.test(h.id))) at(`Risk field missing: ${id} names no T or COMP ID`);
         }
       }
     }
@@ -9564,8 +9581,8 @@ var tc001 = {
     const out = [];
     for (const c of ctx.changes) {
       if (!c.spec.planStarted) continue;
-      const lite = c.profile === "lite";
-      const file = lite ? LITE_PLAN2 : TEST_PLAN;
+      const lite2 = c.profile === "lite";
+      const file = lite2 ? LITE_PLAN2 : TEST_PLAN;
       const doc = c.spec.docs.get(file);
       if (!doc) continue;
       const path = `${c.folder}/${file}`;
@@ -9579,7 +9596,7 @@ var tc001 = {
       if (tcTables.length === 0) out.push({ path, line: 1, message: "Test case field missing: no test-case table (TC, Level, Location, Test data, Environment)" });
       for (const t of tcTables) {
         const [id, level, location, data, env] = [col2(t, /^tc$|^id$/), col2(t, /^level$/), col2(t, /location/), col2(t, /test data|^data$/), col2(t, /environment/)];
-        const required = lite ? [["location", location]] : [["location", location], ["test data", data], ["environment", env]];
+        const required = lite2 ? [["location", location]] : [["location", location], ["test data", data], ["environment", env]];
         for (const r of t.rows) {
           const tc = findIds(r.raw[id] ?? "", c.change).find((h) => h.id.includes("-TC-"))?.id;
           if (!tc) continue;
@@ -11751,8 +11768,8 @@ function requirements(reqText, accText, slug, kind, change, date) {
 function frontmatter(path) {
   return splitFrontmatter(readFileSync10(path, "utf8")).data ?? {};
 }
-function preconditionTasks(changeDir, lite) {
-  if (lite) {
+function preconditionTasks(changeDir, lite2) {
+  if (lite2) {
     return buildChangeGraph(changeDir).nodes.filter((n) => n.type === "T" && n.form === "heading" && n.file === "20-plan/plan.md").map((n) => {
       const field = (name) => n.fields.find((f) => f.name.toLowerCase() === name.toLowerCase())?.value;
       return { id: n.id, status: field("Status")?.trim() || "todo", marked: liteMarked(field(ARCHIVE_TASK_FIELD)) };
@@ -11779,10 +11796,10 @@ function sources(changeDir, folder) {
   const capDir = join14(changeDir, "10-spec", "20-capabilities");
   if (existsSync11(capDir))
     return readdirSync7(capDir).filter((n) => /^CAP-\d+-/.test(n) && existsSync11(join14(capDir, n, "requirements.md"))).sort().map((n) => ({ req: join14(capDir, n, "requirements.md"), acc: join14(capDir, n, "acceptance.md"), slug: n.replace(/^CAP-\d+-/, "") }));
-  const lite = join14(changeDir, "10-spec", "spec.md");
-  if (!existsSync11(lite)) return [];
-  const cap = frontmatter(lite)["capability"];
-  return [{ req: lite, acc: lite, slug: typeof cap === "string" && cap !== "" ? cap : folder.replace(/^\d{3}-/, "") }];
+  const lite2 = join14(changeDir, "10-spec", "spec.md");
+  if (!existsSync11(lite2)) return [];
+  const cap = frontmatter(lite2)["capability"];
+  return [{ req: lite2, acc: lite2, slug: typeof cap === "string" && cap !== "" ? cap : folder.replace(/^\d{3}-/, "") }];
 }
 function tableRows(text, name) {
   const ls = text.split("\n");
