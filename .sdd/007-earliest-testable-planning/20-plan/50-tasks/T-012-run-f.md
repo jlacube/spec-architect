@@ -13,7 +13,7 @@ verified_by: [C007-TS-102, C007-TS-104, C007-TS-107, C007-TS-108, C007-TS-110, C
 components: [C007-COMP-09, C007-COMP-01, C007-COMP-02]
 risk_refs: [C007-RISK-001, C007-RISK-004, C007-RISK-006, C007-RISK-007, C007-RISK-008, C007-RISK-009, C007-RISK-011, C007-RISK-015, C007-RISK-021]
 estimate: S
-report: { commit: 5be0335, completed_at: 2026-11-25, notes: "3 of 3 counted runs pass the eleven scenarios (sessions 4 to 6, commit b94fc2b), 0 of 4 entries before the first demo; sum 5.9956 USD of the limit 8.00 USD of P-01's answer; earlier stops: commits fca3 of the probe and the second stop are in git log of this task; demo run gave its Expected result" }
+report: { commit: 5be0335, completed_at: 2026-11-25, notes: "3 of 3 counted runs pass the eleven scenarios (sessions 4 to 6, commit b94fc2b), 0 of 4 entries before the first demo; sum 5.9956 USD of the limit 8.00 USD of P-01's answer; commits of the earlier stops: af7ebe3 (probe) and df24d9d (second stop); demo run gave its Expected result" }
 ---
 
 # C007-T-012 — Planner eval case F, three runs
