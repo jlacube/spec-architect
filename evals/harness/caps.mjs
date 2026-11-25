@@ -222,6 +222,10 @@ export const CAP_EXCEPTIONS = Object.freeze([
   Object.freeze({ row: "C005-TS-141", file: "evals/chg005/C005-TS-141.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.0, rerunUsd: null }),
   Object.freeze({ row: "C005-TS-142", file: "evals/chg005/C005-TS-142.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.0, rerunUsd: null }),
   Object.freeze({ row: "C005-TS-143", file: "evals/chg005/C005-TS-143.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.0, rerunUsd: null }),
+  // CHG-007 (P-01, Q-early-02; C007-NFR-101): the three planner eval cases at the session cap 1.00 USD, no rerun cap.
+  Object.freeze({ row: "C007-run-F", file: "evals/chg007/C007-run-F.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.0, rerunUsd: null }),
+  Object.freeze({ row: "C007-run-L", file: "evals/chg007/C007-run-L.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.0, rerunUsd: null }),
+  Object.freeze({ row: "C007-run-R", file: "evals/chg007/C007-run-R.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.0, rerunUsd: null }),
 ]);
 
 /**

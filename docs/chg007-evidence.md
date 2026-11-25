@@ -29,3 +29,21 @@ baseline; the other entries follow from their tasks, and C007-T-019 and C007-T-0
 | TR-01 | `.sdd/004-cost-and-token-efficiency/10-spec/spec.md` | C004-REQ-101, C004-US-101 | 1 |
 | TR-05 | `.sdd/004-cost-and-token-efficiency/10-spec/spec.md` | C004-REQ-101 | 1 |
 | LINT-COV-002 | `.sdd/004-cost-and-token-efficiency/10-spec/spec.md` | C004-REQ-101 | 6 |
+
+## First fixture sweep (C007-T-011) — the gap that P-01 accepted (C007-ADR-005 item 7)
+
+The first sweep (2026-11-25, 227 rows of 150 case files) met 0 refused approvals and 0 findings in a file that its prompt does not
+name. One build failed for another reason:
+
+| Row | Fixture | First line of the error (`<temp>`: the folder of the run) |
+|---|---|---|
+| `evals/cap02/TS-202.eval.mjs` TS-202 | its own builder | `ENOENT: no such file or directory, open '<temp>\.sdd\undefined\change.md'` |
+
+- **Date of the answer:** 2026-11-25
+- **Answer:** accepted as it is, by P-01 in the chat: "yes, I accept the TS-202 gap"
+- **Gap:** the builder copies the `.sdd/` of this repository, runs `sdd change new` and looks for a folder `002-*`. CHG-002 is archived,
+  so the new change gets another number and the folder is not found. It lacks no tool: it fails on every machine, before and after this
+  change, and CHG-007 does not change the case.
+- **Why it is no place of role (c):** read from the builder, it runs `change new` and `status --write` and no `gate approve`, so no approval
+  can be refused. The plans that it would lint are the ones of this repository: their unscoped lint has 0 `LINT-DEMO-001`
+  (`node plugins/architect/scripts/sdd.mjs lint --json`, 2026-11-25), and the new change has no plan.

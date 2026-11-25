@@ -82,7 +82,7 @@ function specFiles(root, reqs) {
 const hashOf = (root, nnn, phase) => execFileSync(process.execPath, [CLI, "hash", nnn, phase], { cwd: root, encoding: "utf8" }).trim();
 
 /** Marks `phase` approved with its real hash (change.md), as `gate approve` records it. */
-function approve(root, dir, nnn, phase) {
+export function approve(root, dir, nnn, phase) {
   const h = hashOf(root, nnn, phase);
   edit(root, `${dir}/change.md`, (t) =>
     t.split("\n").map((l) => (l.startsWith(`  ${phase}:`) ? `  ${phase}: { status: approved, approved_hash: "${h}", approved_at: 2026-11-17, approved_by: "p01" }` : l)).join("\n"));
