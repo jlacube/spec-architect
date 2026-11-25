@@ -1,0 +1,137 @@
+# Demo run of C007-T-007 (C007-M-03), 2026-11-25, REF-WIN, Node v22.22.3, run before the task commit
+# sdd stands for node <repository>/plugins/architect/scripts/sdd.mjs; an empty folder outside the repository
+
+## Step 1
+
+$ sdd template show full/20-plan/10-strategy.md
+---
+id: "{{P}}-PLAN-STRATEGY"
+artifact: plan/strategy
+change: "{{CHANGE}}"
+phase: 20-plan
+status: draft
+---
+# {{CHANGE}} — Strategy
+
+## 1. Approach
+
+## 2. Sequencing rationale
+| Decision | Reason | Source |
+|---|---|---|
+
+## 3. Milestones
+| ID | Name | Goal | Exit criterion | Tasks |
+|---|---|---|---|---|
+
+## 4. Demos
+<!-- Guidance: one row per milestone. A demo fills After, Steps, Expected result and Scenarios (TS IDs, and DoD IDs beside them where the demo proves such an item; a release or close milestone may give DoD IDs alone: DOD-nnn of the change or DOD-G-nn of the constitution). A demo exception fills Reason (foundation, no-visible-effect or external-dependency) and Why, and with foundation also After, Steps and Expected result of the smallest check that runs. After is the covered task that comes last in the Ordered task list, the archive task left out unless it is the only covered task. Milestone is never the first column. -->
+
+| After | Milestone | Steps | Expected result | Scenarios | Reason | Why |
+|---|---|---|---|---|---|---|
+[exit 0]
+
+## Step 2
+
+$ sdd init
+created workspace: <empty folder>\.sdd
+created: _constitution/
+created: _living/
+created: _decisions/
+created: _templates/
+created: _archive/
+created: registry.json
+created: SDD.md
+[exit 0]
+
+$ sdd change new Export to CSV --profile lite --kind brownfield
+CHG-001 .sdd/001-export-to-csv
+[exit 0]
+
+(.sdd/001-export-to-csv/20-plan/plan.md)
+---
+id: "C001-PLAN"
+artifact: plan/lite
+change: "CHG-001"
+phase: 20-plan
+status: draft
+---
+# CHG-001 — Plan (lite)
+
+## Strategy
+
+### Checkpoints
+<!-- Guidance: one or more rows, in the order in which they are reached; one complete row at least. A demo fills After, Steps, Expected result and Scenarios (TS IDs, and DoD IDs beside them where the demo proves such an item; a release or close row may give DoD IDs alone: DOD-nnn of the change or DOD-G-nn of the constitution). A demo exception fills Reason (foundation, no-visible-effect or external-dependency) and Why, and with foundation also After, Steps and Expected result of the smallest check that runs. After is the covered task that comes last in the Ordered task list, the archive task left out unless it is the only covered task. -->
+
+| After | Steps | Expected result | Scenarios | Reason | Why |
+|---|---|---|---|---|---|
+
+## Tasks
+
+### C001-T-001 — Export to CSV
+- **Status:** todo
+- **Depends on:**
+- **Implements:** C001-REQ-101
+- **Satisfies AC:** C001-AC-101.1
+- **Verified by:** C001-TS-101, C001-TC-001
+- **Estimate:** S
+- **Targets:**
+- **Verification:**
+- **Done when:**
+- **Try it:** <!-- optional: one command, request or user action and what it shows; leave the line out when the task has none -->
+
+## Test mapping
+| TC | TS | Level | Location |
+|---|---|---|---|
+| C001-TC-001 | C001-TS-101 | unit | |
+<!-- Guidance: one row per test case, defining every TC that a task lists under Verified by; Level is unit, integration, e2e, eval or manual. -->
+
+## Risks
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+
+## Step 3
+(the demo row written directly below the separator line under ### Checkpoints)
+### Checkpoints
+<!-- Guidance: one or more rows, in the order in which they are reached; one complete row at least. A demo fills After, Steps, Expected result and Scenarios (TS IDs, and DoD IDs beside them where the demo proves such an item; a release or close row may give DoD IDs alone: DOD-nnn of the change or DOD-G-nn of the constitution). A demo exception fills Reason (foundation, no-visible-effect or external-dependency) and Why, and with foundation also After, Steps and Expected result of the smallest check that runs. After is the covered task that comes last in the Ordered task list, the archive task left out unless it is the only covered task. -->
+
+| After | Steps | Expected result | Scenarios | Reason | Why |
+|---|---|---|---|---|---|
+| C001-T-001 | run the export of one order | `export.csv` opens with 1 row | C001-TS-101 | — | — |
+
+## Tasks
+
+$ sdd change profile 001 full
+written: 10-spec/00-index.md
+written: 10-spec/10-context/problem-and-goals.md
+written: 10-spec/20-capabilities/CAP-01-export-to-csv/acceptance.md
+written: 10-spec/20-capabilities/CAP-01-export-to-csv/requirements.md
+written: 10-spec/20-capabilities/CAP-01-export-to-csv/stories.md
+written: 10-spec/30-nfr/nfr.md
+written: 10-spec/40-domain/domain-model.md
+written: 10-spec/50-interfaces/README.md
+written: 10-spec/60-architecture/architecture.md
+written: 10-spec/70-dod.md
+written: 20-plan/10-strategy.md
+written: 20-plan/50-tasks/T-001-export-to-csv.md
+written: 20-plan/60-test-plan.md
+written: 20-plan/70-risks.md
+CHG-001 upgraded to full
+[exit 0]
+
+## Step 4
+(.sdd/001-export-to-csv/20-plan/10-strategy.md)
+---
+id: "C001-PLAN-STRATEGY"
+artifact: plan/strategy
+change: "CHG-001"
+phase: 20-plan
+status: draft
+---
+# CHG-001 — Strategy
+
+### Checkpoints
+<!-- Guidance: one or more rows, in the order in which they are reached; one complete row at least. A demo fills After, Steps, Expected result and Scenarios (TS IDs, and DoD IDs beside them where the demo proves such an item; a release or close row may give DoD IDs alone: DOD-nnn of the change or DOD-G-nn of the constitution). A demo exception fills Reason (foundation, no-visible-effect or external-dependency) and Why, and with foundation also After, Steps and Expected result of the smallest check that runs. After is the covered task that comes last in the Ordered task list, the archive task left out unless it is the only covered task. -->
+
+| After | Steps | Expected result | Scenarios | Reason | Why |
+|---|---|---|---|---|---|
+| C001-T-001 | run the export of one order | `export.csv` opens with 1 row | C001-TS-101 | — | — |
