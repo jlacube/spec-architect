@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-04
-status: blocked
+status: in-progress
 depends_on: [C007-T-004, C007-T-007, C007-T-009, C007-T-011]
 implements: [C007-NFR-101, C007-NFR-601, C007-REQ-101, C007-REQ-102, C007-REQ-104, C007-REQ-105, C007-REQ-108, C007-REQ-112, C007-REQ-113, C007-REQ-116]
 satisfies_ac: [C007-AC-101.1, C007-AC-102.1, C007-AC-104.1, C007-AC-105.1, C007-AC-108.1, C007-AC-109.1, C007-AC-110.1, C007-AC-112.1, C007-AC-113.1, C007-AC-116.1]
