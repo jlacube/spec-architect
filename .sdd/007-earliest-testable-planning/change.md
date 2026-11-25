@@ -4,11 +4,11 @@ title: "Earliest-testable planning"
 kind: "brownfield"
 profile: "full"
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:29979e8af098123d85fce74c47ca189ea1106395950356a003842c988dcb8e7d", approved_at: 2026-11-22, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:5eb659c36f7224b4bdd940b44433e80dca90bec4f8e5e8f988ee9e3d3c9ac563", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
-  20-plan: { status: stale, approved_hash: "sha256:4bb28827c1719abe216c0e336f78b8a01ab1537cb2cfc88d4fa81593ad19f98a", approved_at: 2026-11-24, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:4bb28827c1719abe216c0e336f78b8a01ab1537cb2cfc88d4fa81593ad19f98a", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -30,3 +30,4 @@ waivers: []
 | 2026-11-24 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-11-25 | G2 (spec) | **Revise** | "P-01's answers of 2026-11-25 set the session cap of the planner cases F, L and R to 1.50 USD and their case limits to 8.00, 4.50 and 4.50 USD: align 50-interfaces/README.md, C007-NFR-101 and C007-DOD-009" | none | unavailable |
 | 2026-11-25 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-11-25 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
