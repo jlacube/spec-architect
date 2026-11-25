@@ -5,7 +5,7 @@ change: "CHG-007"
 phase: 20-plan
 artifact: plan/task
 milestone: C007-M-04
-status: in-progress
+status: blocked
 depends_on: [C007-T-004, C007-T-007, C007-T-009, C007-T-011]
 implements: [C007-NFR-101, C007-NFR-601, C007-REQ-101, C007-REQ-102, C007-REQ-104, C007-REQ-105, C007-REQ-108, C007-REQ-112, C007-REQ-113, C007-REQ-116]
 satisfies_ac: [C007-AC-101.1, C007-AC-102.1, C007-AC-104.1, C007-AC-105.1, C007-AC-108.1, C007-AC-109.1, C007-AC-110.1, C007-AC-112.1, C007-AC-113.1, C007-AC-116.1]
@@ -13,7 +13,7 @@ verified_by: [C007-TS-102, C007-TS-104, C007-TS-107, C007-TS-108, C007-TS-110, C
 components: [C007-COMP-09, C007-COMP-01, C007-COMP-02]
 risk_refs: [C007-RISK-001, C007-RISK-004, C007-RISK-006, C007-RISK-007, C007-RISK-008, C007-RISK-009, C007-RISK-011, C007-RISK-015, C007-RISK-021]
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "blocked: Stop of case F (C007-NFR-101 rules 1 and 3): the probe failed with 'the session ended at its spend cap' at 1.0934 USD, cap 1.00 USD; the eleven scenarios pass on the saved plan evals/results/C007-run-F-2026-11-25T10-25-39-353Z-plan.json; evidence commit af7ebe3; P-01 decides the next step" }
 ---
 
 # C007-T-012 — Planner eval case F, three runs
