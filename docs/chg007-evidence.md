@@ -61,6 +61,9 @@ Claude Code 2.1.330, REF-WIN, dev tier, one runner call per session. The cost of
 | 4 | `c007-t012-C007-run-F-2026-11-25T15-50-07-294Z.json` | F | C007-T-012 | `b94fc2b0a739f89ebf1f1516ffc2f8e58693924e` | subscription | 1.50 | 0.9498 (0.0000) | 4.2464 | 4.2464 |
 | 5 | `c007-t012-C007-run-F-2026-11-25T15-58-26-663Z.json` | F | C007-T-012 | `b94fc2b0a739f89ebf1f1516ffc2f8e58693924e` | subscription | 1.50 | 0.8645 (0.0000) | 5.1109 | 5.1109 |
 | 6 | `c007-t012-C007-run-F-2026-11-25T16-06-03-628Z.json` | F | C007-T-012 | `b94fc2b0a739f89ebf1f1516ffc2f8e58693924e` | subscription | 1.50 | 0.8847 (0.0000) | 5.9956 | 5.9956 |
+| 7 | `c007-t013-C007-run-L-2026-11-25T16-17-00-493Z.json` | L | C007-T-013 | `e6d94342bb201ecfcd716947fe5bb291288bc7ed` | subscription | 1.50 | 1.0185 (0.0000) | 1.0185 | 1.0185 |
+| 8 | `c007-t013-C007-run-L-2026-11-25T16-25-40-209Z.json` | L | C007-T-013 | `e6d94342bb201ecfcd716947fe5bb291288bc7ed` | subscription | 1.50 | 0.6278 (0.0000) | 1.6463 | 1.6463 |
+| 9 | `c007-t013-C007-run-L-2026-11-25T16-31-16-192Z.json` | L | C007-T-013 | `e6d94342bb201ecfcd716947fe5bb291288bc7ed` | subscription | 1.50 | 0.8269 (0.0000) | 2.4732 | 2.4732 |
 
 Session 1 is the probe of Q-runf-01 and was called alone. Before it, on its commit: the tree was clean, one more build left the bundle as
 committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 of 168), `unit/lint` (82 of 82) and `cap-exceptions` (33 of 33).
@@ -75,6 +78,9 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 | 4 | F | passed; 11 of 11 scenarios pass | yes | `C007-run-F-2026-11-25T15-57-59-563Z-plan.json` |
 | 5 | F | passed; 11 of 11 scenarios pass | yes | `C007-run-F-2026-11-25T16-05-42-196Z-plan.json` |
 | 6 | F | passed; 11 of 11 scenarios pass | yes | `C007-run-F-2026-11-25T16-13-32-689Z-plan.json` |
+| 7 | L | passed; 9 of 9 scenarios pass | yes | `C007-run-L-2026-11-25T16-25-19-736Z-plan.json` |
+| 8 | L | passed; 9 of 9 scenarios pass | yes | `C007-run-L-2026-11-25T16-30-55-409Z-plan.json` |
+| 9 | L | passed; 9 of 9 scenarios pass | yes | `C007-run-L-2026-11-25T16-37-42-405Z-plan.json` |
 
 ### Stop of case F, 2026-11-25
 
@@ -110,6 +116,10 @@ committed, and `npm test` passed with `chg007` (428 of 428), `unit/evals` (168 o
 Sum of the case and of C007-T-012: 5.9956 USD, within the limit of 8.00 USD of P-01's answer. Before session 4, on its commit: the tree was clean, one more build
 left the bundle as committed, and `npm test` passed with `chg007` (459), `unit/evals` (186), `unit/lint` (82) and `cap-exceptions` (33).
 Seen in the three plans: the first slice is one task, "Export one order end to end", and the list has four tasks (six to eight before the correction).
+
+**Case L, counted runs:** sessions 7, 8 and 9, commit of the runs `e6d94342bb201ecfcd716947fe5bb291288bc7ed`: 3 of 3 pass the nine scenarios. Before session 7 the tree was clean, one more build
+left the bundle as committed, and `npm test` passed with `chg007` (459), `unit/evals` (186), `unit/lint` (82) and `cap-exceptions` (33) on `8e2fc7b`; the commit of the runs
+differs from it only by a corrected report note under `.sdd/`. The texts that the runs read are those of case F's counted runs.
 
 ## C007-DOD-008 — First entry-point demo in the plans of run F
 
