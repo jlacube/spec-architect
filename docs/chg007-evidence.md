@@ -521,3 +521,116 @@ C007-TS-210 row 24 (case 13): finding naming first row — passed
   "release or close milestone" and of "token demo" and the limit on archive demos; `sdd-critic.agent.md` and `sdd-critic.md` hold P8 to P12 with their meanings. None is missing.
 - **`architect-sdd`:** staged with `stageNpm()` of `scripts/package.mjs`; the templates `full/20-plan/10-strategy.md`, `full/20-plan/50-tasks/T-{{SEQ}}-{{SLUG}}.md` and `lite/20-plan/plan.md`
   are byte-identical to the source templates.
+
+## Final implementation commit
+
+- **X:** `143d8856577de8bb3a7b4f74a62edf69e2e61ff9` (C007-T-018), the last commit of a CHG-007 task that changes a file outside `.sdd/` and `docs/`. No uncommitted file of CHG-007 under `src tests plugins scripts evals bench`.
+- **Clean checkout:** a new clone at `C:\Sandbox\runs\c7`, `node --version` v22.22.3; `npm ci` and `npm ci --prefix evals --omit=optional` exit 0; `npm run build` exit 0;
+  `git diff --exit-code -- plugins/architect/scripts/sdd.mjs` exit 0. REF-WIN, 2026-11-25.
+
+## DOD-G-02 — `npm run check` on REF-WIN
+
+`npm run check` in the clean checkout of X, first run, exit 0:
+
+```text
+=== npm run check ===
+PASS  typecheck (tsc)
+PASS  claude plugin validate
+PASS  build (bundle, license allowlist, notices)
+PASS  unit and integration tests
+PASS  lint fixtures
+PASS  artifact encoding scan (C001-NFR-404)
+PASS  plugin structure checks
+PASS  target structure checks (opencode, copilot)
+PASS  architect-sdd tarball check (TGT-NPM-001, SPDX)
+PASS  coverage (C001-NFR-502)
+```
+
+## C007-DOD-001, C007-DOD-003, C007-DOD-005 and DOD-G-01 — Scenarios
+
+Step "unit and integration tests" of that run: 2,716 tests, 2,711 pass, 0 fail, 5 skipped (none of CHG-007), then the timing test 1 of 1. All 71 untagged
+scenarios have tests that carry their TS ID and pass: C007-CAP-01 49, C007-CAP-02 5, C007-CAP-03 17. 351 cases name them, supporting tests that name a TS ID included:
+
+| Scenario | Cases | Scenario | Cases | Scenario | Cases | Scenario | Cases |
+|---|---|---|---|---|---|---|---|
+| C007-TS-101 | 5 | C007-TS-133 | 5 | C007-TS-153 | 10 | C007-TS-301 | 1 |
+| C007-TS-103 | 8 | C007-TS-135 | 3 | C007-TS-154 | 7 | C007-TS-302 | 5 |
+| C007-TS-105 | 1 | C007-TS-136 | 7 | C007-TS-155 | 3 | C007-TS-303 | 1 |
+| C007-TS-106 | 3 | C007-TS-137 | 1 | C007-TS-156 | 1 | C007-TS-304 | 1 |
+| C007-TS-109 | 3 | C007-TS-139 | 1 | C007-TS-157 | 16 | C007-TS-305 | 7 |
+| C007-TS-111 | 6 | C007-TS-140 | 1 | C007-TS-158 | 6 | C007-TS-306 | 6 |
+| C007-TS-112 | 3 | C007-TS-141 | 1 | C007-TS-159 | 10 | C007-TS-307 | 1 |
+| C007-TS-114 | 4 | C007-TS-142 | 19 | C007-TS-160 | 7 | C007-TS-308 | 1 |
+| C007-TS-115 | 4 | C007-TS-143 | 25 | C007-TS-161 | 3 | C007-TS-309 | 1 |
+| C007-TS-117 | 1 | C007-TS-144 | 1 | C007-TS-162 | 3 | C007-TS-310 | 1 |
+| C007-TS-119 | 6 | C007-TS-145 | 14 | C007-TS-163 | 5 | C007-TS-311 | 1 |
+| C007-TS-122 | 4 | C007-TS-146 | 4 | C007-TS-164 | 5 | C007-TS-312 | 1 |
+| C007-TS-125 | 8 | C007-TS-147 | 11 | C007-TS-165 | 1 | C007-TS-313 | 8 |
+| C007-TS-127 | 4 | C007-TS-148 | 16 | C007-TS-201 | 1 | C007-TS-314 | 3 |
+| C007-TS-128 | 6 | C007-TS-149 | 21 | C007-TS-203 | 1 | C007-TS-315 | 1 |
+| C007-TS-129 | 1 | C007-TS-150 | 1 | C007-TS-205 | 1 | C007-TS-316 | 4 |
+| C007-TS-130 | 3 | C007-TS-151 | 1 | C007-TS-207 | 1 | C007-TS-317 | 3 |
+| C007-TS-131 | 1 | C007-TS-152 | 20 | C007-TS-209 | 1 |  |  |
+
+DOD-G-01: the `@eval` scenarios pass in 3 of 3 counted runs of each case (C007-DOD-002); the `@review` scenarios have their executed record (C007-DOD-004). No waiver is needed.
+
+## C007-DOD-002, C007-DOD-004, C007-DOD-008 and C007-DOD-009 — result of the sections above
+
+- **C007-DOD-002:** 3 of 3 counted runs pass for F (sessions 4 to 6), L (7 to 9) and R (10 to 12); two stops of case F, each with P-01's answer and its date; no session of a case started between a stop and its answer.
+- **C007-DOD-004:** 81 of 81 rows `passed` in the round that counts; the earlier round is kept.
+- **C007-DOD-008:** counted runs 0 of 4 entries (0 %) before the first entry-point demo, each with C007-TS-107 and C007-TS-108 passed; the first milestone's row is a demo row in each.
+- **C007-DOD-009:** 12 sessions, all on the subscription; sums F 5.9956, L 2.4732 and R 1.6247 USD, within the limits of P-01's answers (8.00, 4.50 and 4.50 USD). The session cap of sessions 2 to 12 is 1.50 USD by P-01's
+  first answer, where this item, the delta to C002-IF-010 §2.2 and C007-NFR-101 name 1.00 USD. **Open for the conductor before the archive:** the revision of that table (`10-spec/50-interfaces/README.md`),
+  so that the living contract does not get 1.00 USD.
+- **Texts of the counted runs compared with X:** the runs were made on `b94fc2b` (F), `e6d9434` (L) and `9d68c22` (R). Between each of them and X the only difference in `plugins/architect`, `evals/chg007`,
+  `evals/chg005/plan-fixtures.mjs`, `evals/harness`, `src` and `scripts` is `plugins/architect/skills/critique-rubrics/SKILL.md` (`081fa65`), a skill that the planner (skills `planning`, `sdd-conventions`) does not load. No run is affected.
+
+## C007-DOD-006 — LINT-DEMO-001
+
+One module `src/lint/rules/demo-001.ts`, one entry in `src/lint/rules/index.ts`, the fixture pair `tests/lint-fixtures/LINT-DEMO-001/bad` and `good`, and the fix text equal to the one of `50-interfaces/errors.md`
+(compared by script). The places of the roles (a), (b), (d) and (e) pass in the run above, the second test of `TS-814.test.ts` among them; no fixture has a waiver, a rule filter or another plan status because of the rule.
+
+## C007-DOD-007 — Coverage (C001-NFR-502)
+
+Node v22.22.3, the run above: lines 95.90 % (10,592 of 11,045; threshold 85 %), branches 84.08 % (5,113 of 6,081; threshold 75 %), 129 files under `src/`.
+
+## C007-DOD-010 — Sizes
+
+Bodies without frontmatter: planning 14,841, phase-plan 3,031, critique-rubrics 12,016 characters (limit 24,000). Preloaded skills per agent, the largest three: conductor 47,867, critic 24,381, planner 23,458
+characters (limit 64,000). The plugin structure check (17 checks) and the target structure checks (13 each) report 0 errors.
+
+## C007-DOD-011 — Record of the sweep and of the clean checkout of X
+
+- **Bundle and fixture pair:** byte comparison exit 0; the bundle of X gives 2 `LINT-DEMO-001` findings on `bad`, 0 on `good`.
+- **Sweep:** `node evals/harness/lint-fixtures.mjs` of X: 227 rows, 150 case files, 214 built, 12 without a workspace; 0 refused approvals; 0 findings in a file that the planner of its case is not briefed to write; 1 gap, the
+  accepted one (same row, same line). Its table equals the one of C007-T-018 above in every row, apart from the random name of the temporary folder in the error line of the gap.
+- **Benches:** lint p95 1147 ms / 5000 ms pass, lint-quick p95 277 ms / 800 ms pass, faults exit 0 with 0 failing state files of 1000 runs. The committed result files are those of C007-T-018.
+- **Packages:** `npm run generate -- --target copilot --target opencode` exit 0; target structure checks 13 each, 0 errors (C007-DOD-012).
+
+## C007-DOD-013 — What the change leaves alone
+
+`git diff --stat 52d68a97458a048121c5559d4b61f0e183d4b884 143d8856577de8bb3a7b4f74a62edf69e2e61ff9`: 239 files. It lists nothing under `plugins/architect/targets/`, `.claude/skills/sdd-implement/`, `src/gate/` or `src/model/`, not
+`sdd-critic.md`, neither hand-off template, not `src/workspace/upgrade.ts`, and of `src/lint/rules/` only `demo-001.ts` and `index.ts`. `plugin.json` keeps version 0.1.1. The range holds one commit that is
+no task of CHG-007: `dd464b8` (`scripts/test.mjs`, P-01's go-ahead of 2026-11-25).
+
+## DOD-G-04 — Review of the implementation against the contracts
+
+Reviewed by the implementer (Claude Code session of C007-T-019), 2026-11-25, by reading X.
+
+| Contract | Code or text | Result |
+|---|---|---|
+| C007-IF-01 §2, §3, demo table | `src/lint/demo-table.ts`, the one reader: rules 1 to 7 of §2.4, cells of one dash, global items by form | matches; C007-TS-142 to C007-TS-148 |
+| C007-IF-01 §5, §6, demo run and evidence place | `skills/planning/SKILL.md`; the starts of the step and entry texts equal the contract's (compared by script) | matches; C007-TS-125, C007-TS-128 to C007-TS-131 |
+| C007-IF-01 §7, §10, `Try it` and templates | the three plan templates; the blocks `## 4. Demos` and `### Checkpoints` equal the contract's (compared by script) | matches; C007-TS-105, C007-TS-140, C007-TS-141 |
+| C007-IF-01 §8 and `errors.md`, LINT-DEMO-001 | `src/lint/rules/demo-001.ts`: condition, subject, line, IDs, details, fix and severity | matches; C007-TS-142 to C007-TS-151 |
+| C001-IF-06 §3 and C001-IF-03 §3, deltas | `templates/lite/20-plan/plan.md`, `templates/full/20-plan/50-tasks/` | matches |
+| C006-REQ-109, C006-REQ-110 and C007-IF-01 §9, upgrade | `src/workspace/upgrade.ts`, unchanged | matches; C007-TS-301 to C007-TS-317 |
+| C002-IF-010 §2.2, delta: three cap rows | `evals/harness/caps.mjs` | the rows are there with 1.50 USD, the table names 1.00 USD: P-01's answer of 2026-11-25; the revision of the table is open for the conductor |
+
+## DOD-G-05 — NFR results
+
+C007-NFR-101: C007-DOD-009. C007-NFR-601: C007-DOD-008. Inherited: sizes C007-DOD-010, coverage C007-DOD-007, lint times C007-DOD-011. Network: `network calls during the tests: 0 (C001-NFR-202)` in the test steps of the run.
+
+## DOD-G-07 — Open spec defects
+
+`sdd status`, 2026-11-25: CHG-007 has 0 open defects.

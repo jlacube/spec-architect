@@ -1,0 +1,86 @@
+# Demo run of C007-T-019 (C007-M-07), 2026-11-25, REF-WIN, Node v22.22.3, run before the task commit
+
+## Step 1
+
+$ git show --stat 143d8856577de8bb3a7b4f74a62edf69e2e61ff9
+commit 143d8856577de8bb3a7b4f74a62edf69e2e61ff9
+
+    C007-T-018: second sweep, benches and host packages
+
+
+ bench/results/faults-2026-11-25T17-59-47-480Z.json |  66 ++++++
+ bench/results/lint-2026-11-25T17-57-50-251Z.json   |  29 +++
+ .../lint-quick-2026-11-25T17-57-57-619Z.json       |  39 ++++
+ docs/chg007-evidence.md                            | 248 +++++++++++++++++++++
+ 4 files changed, 382 insertions(+)
+
+## Step 2
+
+$ npm run build
+
+built plugins/architect/scripts/sdd.mjs (architect-plugin@0.1.1)
+built build/npm/sdd-mcp.mjs (architect-plugin@0.1.1)
+$ git status --porcelain plugins/architect/scripts
+(nothing printed above this line)
+
+## Step 3
+
+$ node evals/harness/lint-fixtures.mjs   (last lines)
+227 rows, 150 case files, 214 built, 12 without a workspace
+builds stopped at a refused approval: 0
+LINT-DEMO-001 findings in a file that the planner of its case is not briefed to write: 0
+builds failed for another reason (gaps of the machine): 1
+  evals/cap02/TS-202.eval.mjs TS-202 [fixture]: ENOENT: no such file or directory, open '<temp>\.sdd\undefined\change.md'
+exit 1 (the accepted gap; docs/chg007-evidence.md, First fixture sweep)
+
+## Step 4
+
+$ grep -nE '^## ' docs/chg007-evidence.md
+6:## DOD-G-03 — Baseline of the workspace lint before CHG-007
+33:## First fixture sweep (C007-T-011) — the gap that P-01 accepted (C007-ADR-005 item 7)
+51:## C007-DOD-009 — Eval sessions of CHG-007
+74:## C007-DOD-002 — Counted runs of the planner eval cases
+136:## C007-DOD-008 — First entry-point demo in the plans of run F
+147:## C007-DOD-004 — Blind review of the rubric
+277:## C007-DOD-011 — Bundle, benches and fixture sweep (C007-T-018; the record of the sweep is taken by C007-T-019)
+517:## C007-DOD-012 — Host packages
+525:## Final implementation commit
+531:## DOD-G-02 — `npm run check` on REF-WIN
+549:## C007-DOD-001, C007-DOD-003, C007-DOD-005 and DOD-G-01 — Scenarios
+577:## C007-DOD-002, C007-DOD-004, C007-DOD-008 and C007-DOD-009 — result of the sections above
+588:## C007-DOD-006 — LINT-DEMO-001
+593:## C007-DOD-007 — Coverage (C001-NFR-502)
+597:## C007-DOD-010 — Sizes
+602:## C007-DOD-011 — Record of the sweep and of the clean checkout of X
+610:## C007-DOD-013 — What the change leaves alone
+616:## DOD-G-04 — Review of the implementation against the contracts
+630:## DOD-G-05 — NFR results
+634:## DOD-G-07 — Open spec defects
+
+docs/chg007-evidence.md, DOD-G-02:
+## DOD-G-02 — `npm run check` on REF-WIN
+
+`npm run check` in the clean checkout of X, first run, exit 0:
+
+```text
+=== npm run check ===
+PASS  typecheck (tsc)
+PASS  claude plugin validate
+PASS  build (bundle, license allowlist, notices)
+PASS  unit and integration tests
+PASS  lint fixtures
+PASS  artifact encoding scan (C001-NFR-404)
+PASS  plugin structure checks
+PASS  target structure checks (opencode, copilot)
+PASS  architect-sdd tarball check (TGT-NPM-001, SPDX)
+PASS  coverage (C001-NFR-502)
+```
+
+$ ls docs/demos/007-earliest-testable-planning
+C007-T-001
+C007-T-004
+C007-T-007
+C007-T-012
+C007-T-014
+C007-T-017
+C007-T-019
