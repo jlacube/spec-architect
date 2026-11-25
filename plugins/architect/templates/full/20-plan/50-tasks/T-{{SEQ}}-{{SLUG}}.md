@@ -20,6 +20,8 @@ report: { commit: null, completed_at: null, notes: null }
 
 ## Intent
 
+- **Try it:** <!-- optional: one command, request or user action and what it shows; leave the line out when the task has none -->
+
 ## Targets
 
 | Kind | Target | Change |
