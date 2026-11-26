@@ -43,12 +43,12 @@ status: draft
 ## Capabilities and ID blocks
 | Capability | Folder | US | REQ | AC | TS |
 |---|---|---|---|---|---|
-| C004-CAP-01 Cost and token efficiency | `CAP-01-cost-and-token-efficiency` | 101–107 (7) | 101–122 (22) | 101.1–122.1 (22) | 101–164 (64) |
+| C004-CAP-01 Cost and token efficiency | `CAP-01-cost-and-token-efficiency` | 101–107 (7) | 101–122 (22) | 101.1–122.1 (22) | 101–167 (67) |
 | C004-CAP-02 Quality | `CAP-02-quality` | 201–204 (4) | 201–213 (13) | 201.1–213.1 (13) | 201–223 (23) |
 | C004-CAP-03 Gates | `CAP-03-gates` | 301–304 (4) | 301–313 (13) | 301.1–313.1 (13) | 301–333 (33) |
 | C004-CAP-04 Workspace | `CAP-04-workspace` | 401–403 (3) | 401–406 (6) | 401.1–406.1 (6) | 401–421 (21) |
 | C004-CAP-05 Conductor | `CAP-05-conductor` | 501–502 (2) | 501–504 (4) | 501.1–504.1 (4) | 501–506 (6) |
-| **Total** | | **20** | **58** | **58** | **147** |
+| **Total** | | **20** | **58** | **58** | **150** |
 
 Other IDs: GOAL 9 · NG 7 · AS 5 · CON 11 (01–06 `10-context/scope.md`, 07–11 `60-architecture/constraints.md`) · CAP 5 ·
 NFR 7 (101–104, 201, 301, 302) · INV 5 · IF 7 · COMP 17 · DOD 20. MODIFIED: 6 (`10-context/current-state.md`).

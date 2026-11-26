@@ -252,7 +252,7 @@ Scenario: C004-TS-116 — readable transcripts give zero counts
 
 ## C004-REQ-107
 
-#### C004-AC-107.1 — A turn goes to the change that its prompt names when a window of that change is open at the prompt or the turn itself opens one, else to the change of the previous turn
+#### C004-AC-107.1 — A turn goes to the change that its prompt names, a phase command without a number naming the change that the command takes, when a window of that change is open at the prompt or the turn itself opens one, else to the change of the previous turn, and from its own revise call on to the change of that call
 ```gherkin
 Scenario Outline: C004-TS-117 — the change of a turn
   Given a fixture workspace with usage reading on, changes 002 and 003 active, the 10-spec window of 002 opened at 09:00
@@ -303,13 +303,53 @@ Scenario: C004-TS-162 — an ideation opened in another session during a turn do
 ```
 
 ```gherkin
-Scenario: C004-TS-163 — the requests of a "/architect:new" turn go to the new change
+Scenario: C004-TS-163 — the requests of a "/architect:new" turn keep the previous turn's change
   Given a fixture workspace with usage reading on, the 10-spec window of change 002 opened at 09:00, and change 003 with no entry in ".sdd/usage.jsonl" and no row in its Gate log
   And a main session whose turn at 09:10 has the prompt "/architect:specify 002" and a request of 1000
   And whose turn at 09:20 has the prompt "/architect:new export to CSV" and a request of 200 at 09:21
-  And whose turn at 09:30 has the prompt "/architect:ideate 003" and a request of 300
+  And whose turn at 09:30 has the prompt "/architect:ideate 003", which opens the 00-ideation window of 003, and a request of 300 at 09:31
   When "sdd gate approve 002 10-spec --note Approve --by p01" runs at 10:00
-  Then the entry has total 1000 and an unassigned total of 0
+  Then the entry has total 1200 and an unassigned total of 0
+```
+
+```gherkin
+Scenario: C004-TS-165 — an entry written between the "/architect:new" and "/architect:ideate" prompts leaves each request in one entry
+  Given the workspace of C004-TS-163 with "00-ideation" of change 003 in review, and its main session up to the turn at 09:20
+  And "sdd gate approve 002 10-spec --note Approve --by p01" ran at 09:25 from another main session and appended the entry of "10-spec" of change 002
+  And the first main session's turn at 09:30 has the prompt "/architect:ideate 003" and a request of 300 at 09:31
+  When "sdd gate approve 003 00-ideation --note Approve --by p01" runs at 11:00
+  Then the entry of "10-spec" of change 002 has total 1200 and an unassigned total of 0
+  And the entry has phase "00-ideation", kind "first pass", window opened 09:30 and total 300
+  And each of the requests of 1000, 200 and 300 stands in the total of exactly one entry of ".sdd/usage.jsonl" and in the unassigned totals of none
+```
+
+```gherkin
+Scenario Outline: C004-TS-166 — a phase command without a number counts for the change that the command takes
+  Given a fixture workspace with usage reading on and change 002, whose Gate log holds the G1 approval row of the gate commit "CHG-002: G1 (ideation) approved by p01" at 09:00, which opened its 10-spec window
+  And change 003, created at 09:22 by the "/architect:new" turn below, with no row in its Gate log and "00-ideation" in review
+  And <other changes>
+  And a main session whose turn at 09:10 has the prompt "/architect:specify 002" and a request of 1000
+  And whose turn at 09:20 has the prompt "/architect:new export to CSV" and a request of 200 at 09:21
+  And whose turn at 09:30 has the prompt "/architect:ideate" and a request of 300 at 09:31
+  And whose turn at 09:40 has the prompt "go on" and a request of 400 at 09:41
+  When "sdd gate approve 003 00-ideation --note Approve --by p01" runs at 11:00
+  Then the entry <entry>
+
+  Examples:
+    | other changes                                                   | entry                                                                   |
+    | no other change in the workspace                                | has kind "first pass", window opened 09:30 and total 700                |
+    | change 001, created at 08:00 with "00-ideation" not started     | closes no window: its kind, window opened and totals are null           |
+    | change 004, created at 10:00 with "00-ideation" not started     | has kind "first pass", window opened 09:30 and total 700                |
+```
+
+```gherkin
+Scenario: C004-TS-167 — a "/architect:revise" turn without a number after G3 takes the change of its revise call
+  Given a fixture workspace with usage reading on, change 002 whose every phase is approved, "20-plan" last at 12:00, so that no window of 002 is open at 13:00, and change 003 created at 08:00 with "00-ideation" not started, so that two changes are active
+  And a new main session whose first turn at 13:00 has the prompt "/architect:revise spec --reason \"cap is 1.50 USD\"", a request of 100 at 13:01, the shell call "sdd change revise 002 10-spec --kind correction --reason \"cap is 1.50 USD\"" at 13:02, which appended the revise entry of "10-spec" at 13:02, and a dispatch started at 13:05 with a request of 900
+  And whose next turn at 13:29 has the prompt "Approve" and a request of 40 at 13:30
+  When "sdd gate approve 002 10-spec --note Approve --by p01" runs in that turn at 13:31
+  Then the entry has phase "10-spec", kind "correction" and total 940
+  And the 100 tokens stand in the unassigned totals of exactly one entry of ".sdd/usage.jsonl" and in the total of none
 ```
 
 ## C004-REQ-108
@@ -763,7 +803,7 @@ Scenario: C004-TS-149 — release notes carry the planned texts
 | C004-REQ-104 | TS-106 | TS-106 | TS-107 | TS-108, TS-157 (no transcript folder), TS-158 (failed append) | n/a | TS-106 | n/a |
 | C004-REQ-105 | TS-109 | TS-111, TS-112, TS-150 | TS-110 | TS-114 | n/a | TS-110 | TS-113 |
 | C004-REQ-106 | TS-114 | TS-115 | TS-114, TS-116 | TS-114, TS-115, TS-157 (no transcript folder) | n/a | n/a | n/a |
-| C004-REQ-107 | TS-117 | TS-117, TS-156, TS-161 (correction after G3, the turn's own revise command), TS-163 (`/architect:new` turn) | TS-117, TS-156 (change named in passing), TS-162 (ideation opened in another session during the turn) | TS-124, TS-161 (requests before the opening) | n/a | TS-162 (two sessions) | TS-156 |
+| C004-REQ-107 | TS-117 | TS-117, TS-156, TS-161 (correction after G3, the turn's own revise call), TS-163 (`/architect:new` turn), TS-166 (phase command without a number), TS-167 (`/architect:revise` without a number after G3) | TS-117, TS-156 (change named in passing), TS-162 (ideation opened in another session during the turn), TS-166 (two changes qualify, so none is named; a change created after the prompt does not qualify) | TS-124, TS-161 (requests before the opening), TS-167 (requests before the revise call) | n/a | TS-162 (two sessions), TS-165 (entry written between the `/architect:new` and `/architect:ideate` prompts) | TS-156 |
 | C004-REQ-108 | TS-118 | TS-121 | TS-118 | n/a: a dispatch always starts in a turn | n/a | TS-119 | n/a |
 | C004-REQ-109 | TS-120 | TS-122, TS-160 | TS-121 | TS-123 | n/a | TS-160 (overlapping windows, no request in two) | n/a |
 | C004-REQ-110 | TS-123 | TS-124 | TS-125 | n/a: the requirement is itself the error path | n/a | TS-125 | n/a |
@@ -784,8 +824,9 @@ Scenario: C004-TS-149 — release notes carry the planned texts
   capability, the usage setting, is C004-REQ-102 (its abuse cell).
 - **concurrency/idempotency** `n/a`: the CLI runs one process per call (C001-CON-12) and gate events come one at a time
   from P-01's gates; the cells with a scenario cover append-only writes (TS-106), records repeated in a transcript (TS-110),
-  parallel dispatches (TS-119), a window opened by another main session during a turn (TS-162), overlapping windows of one
-  change (TS-160), the single count of a request (TS-125), the
+  parallel dispatches (TS-119), a window opened by another main session during a turn (TS-162), an entry written by
+  another main session between two prompts of a session (TS-165), overlapping windows of one change (TS-160), the single
+  count of a request (TS-125), the
   second baseline run (TS-151) and the single notice (TS-136).
 - **abuse** `n/a`: the inputs are P-01's own local transcripts, workspace files and shipped texts; no other party supplies
   them. Planted content (TS-113), a misplaced `yes` (TS-103) and a change named in passing (TS-156) are the abuse cases.

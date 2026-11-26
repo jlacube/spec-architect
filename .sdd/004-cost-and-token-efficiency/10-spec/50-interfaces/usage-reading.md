@@ -62,9 +62,10 @@ Usage cell of the Gate log reads `unavailable`. -->
   dispatch of the main session `<session>` (E-110).
 - **Period read:** from the earliest time that the command needs, to now: the earliest of the start of the interval of
   each entry it computes (§7) and the opening of each window it measures. A file whose last modification is earlier than
-  the start of the period read is skipped unread. One exception: when the command needs the opening of a `00-ideation`
+  the start of the period read is skipped unread. Two exceptions: when the command needs the opening of a `00-ideation`
   window that the record does not give (§7, and every run of §9), it first reads the main-session files whatever their
-  modification time, to find that opening.
+  modification time, to find that opening; and to time a Gate log row of the day of a phase-command prompt without a
+  number, it reads the main-session files modified on or after that day (§4 item 3).
 - Missing folder: a gate event's entry has null `totals`, `by_role` and `unassigned`, and WARN-CLI-002 is printed;
   `sdd usage` appends no baseline entry (§9); `sdd estimate` and `sdd gate show` print `not measured` for the open window.
 
@@ -88,13 +89,55 @@ Each file is read line by line; each line is parsed as one JSON object and only 
 ## §4 A prompt that names a change
 
 A prompt is the text of a user record of a main session that P-01 typed or a slash command with its arguments; tool
-results, attachments, hook output and compaction summaries are no prompts. A prompt names change `NNN` when it contains
-`CHG-NNN` (any letter case), a full ID `C<NNN>-<TYPE>-…`, or a word of exactly three digits, not joined to a letter, digit,
-`-` or `.`, that is the number of a change of the workspace (`.sdd/` or `.sdd/_archive/`). A prompt that names two or more
-changes names none (C004-REQ-107). The command of a slash-command prompt is its first word (`/architect:new`,
-`/architect:ideate`, `/architect:revise`). A `/architect:new` prompt, whatever its text, names the change that the first
-`/architect:ideate` prompt after it in the same main session names, when no other `/architect:` prompt stands between them,
-and no change otherwise (E-111; critic CR-14).
+results, attachments, hook output and compaction summaries are no prompts. The command of a slash-command prompt is its
+first word (`/architect:new`, `/architect:ideate`, `/architect:revise`). A prompt names at most one change, by item 1 or
+item 2, and no other rule gives a prompt a change (C004-REQ-107).
+
+1. **By number.** A prompt names change `NNN` by number when it contains `CHG-NNN` (any letter case), a full ID
+   `C<NNN>-<TYPE>-…`, or a word of exactly three digits, not joined to a letter, digit, `-` or `.`, that is the number of a
+   change of the workspace (`.sdd/` or `.sdd/_archive/`). A prompt that names two or more changes by number names none.
+2. **A phase command without a number.** A prompt whose command is a phase command (`/architect:ideate`,
+   `/architect:specify`, `/architect:plan` or `/architect:revise`) and in which item 1 finds no change at all names the
+   change that the command takes without a number: the single change of the workspace that qualifies at the prompt's time
+   t by the table below; none when zero or several qualify (critic CR-16). The table follows the commands
+   (`plugins/architect/commands/ideate.md:10-11`, `specify.md:10-11`, `plan.md:10-11`, `revise.md:10`). When the command
+   asks P-01 which change, the answer is no prompt, so the prompt still names none.
+
+   | Command | A change qualifies at t when it is active at t and |
+   |---|---|
+   | `/architect:ideate` | its `00-ideation` is not approved at t |
+   | `/architect:specify` | its `00-ideation` is approved at t and its `10-spec` is not |
+   | `/architect:plan` | its `10-spec` is approved at t and its `20-plan` is not |
+   | `/architect:revise` | no further condition: the command takes the single active change |
+
+3. **State of a change at t**, read from its Gate log, the gate commits and its creation time:
+   - Each row of the Gate log is a gate event of its phase (`G1` `00-ideation`, `G2` `10-spec`, `G3` `20-plan`). A row
+     whose Date is earlier than the day of t lies before t, and one whose Date is later lies after t (the day of t in the
+     time zone of the Date cells). A row of the day of t lies at the time that §9 takes for it (items 1 to 3: an approval
+     row at its gate commit; a Revise or Stop row at its main-session sdd shell call or, for a Revise row, its
+     `/architect:revise` prompt), the main-session files modified on or after that day being read for it whatever the
+     period read (§2); a row of that day that gets no time lies at the earlier of the time of the next row of the Gate log
+     that has one and the end of that day, so it never lies before it was written.
+   - A phase is **approved at t** when an approval of it lies at or before t and no Revise of it or of an earlier phase
+     lies after that approval and at or before t.
+   - A change is **created** at the earlier of two times, each at or after its real creation: the committer time
+     (`git log --format=%cI`, local repository, no network; `git` started as in §9 item 1) of the earliest commit that adds
+     a file `change.md` to its folder (`.sdd/NNN-*/` or `.sdd/_archive/NNN-*/`), and the birth time of that folder as the
+     file system gives it (a time of 0 counts as none). `registry.json` records no creation time, so its history is not
+     read. The folder time counts because agents never commit (C001-REQ-816): the folder that `sdd change new` creates often
+     reaches git only with the G1 gate commit, after the change's own phase-command prompts; so a change whose folder is
+     not committed is created at the folder's birth time. The folder counts and not `change.md`, because the CLI rewrites
+     `change.md` at gate events, which can renew its file times. A change with neither time counts as created before every
+     t: that can make a prompt name none, never a wrong change.
+   - A change is **active at t** when it is created at or before t, no Stop of it lies at or before t, and its folder is in
+     `.sdd/` or its Gate log has a row after t (an archived change takes no gate event after its archive). So a change
+     created after the prompt never qualifies for it (C004-TS-166).
+4. **`/architect:new` is no phase command.** Its prompt names a change only by number, so its turn keeps the previous
+   turn's change (§5.3), and the window of the new change opens at its first `/architect:ideate` prompt (§7). The requests
+   of the `/architect:new` turn (size estimate, profile, change folder) count for the previous turn's change or as
+   unassigned (critic CR-15). No item depends on a prompt after the one it judges, so an entry written between the
+   `/architect:new` prompt and the next `/architect:ideate` prompt counts the requests of the `/architect:new` turn as a
+   later entry does, and once only (C004-INV-05; C004-TS-165).
 
 ## §5 Assignment rule
 
@@ -109,23 +152,30 @@ and no change otherwise (E-111; critic CR-14).
    (C004-REQ-109). A request is never in two windows.
 3. **Turn and change:** each turn of a main session belongs to the change that its prompt names (§4) when a window of that
    change is open at the prompt's time, or when the turn itself opens a window of that change:
-   - by its prompt: a `/architect:new` or `/architect:ideate` prompt that opens the `00-ideation` window (§7), or, for a
-     baseline entry, the `/architect:revise` prompt whose time §9 takes for a Revise row;
-   - by its own revise command: an sdd shell call (§3) of that main session in the turn, `change revise <NNN> …` or
-     `gate record <NNN> <phase> … --decision revise …`, followed before the session's next prompt by the `revise` entry
-     of the change (§7), or whose time §9 takes for a Revise row.
+   - by its prompt: an `/architect:ideate` prompt that opens the `00-ideation` window (§7), or, for a baseline entry, the
+     `/architect:revise` prompt whose time §9 takes for a Revise row;
+   - by its own revise call (below) of that change.
 
-   A window that another session opens during the turn does not count. Else the turn belongs to the change of the
-   previous turn of that session; else to none (C004-REQ-107). The requests of the turn before the opening fall in no
-   window of the change and are unassigned (item 6). So a prompt that names a seeded change before its ideation starts,
-   an archived change through a living ID such as `C001-REQ-714`, or a change whose ideation another session opens during
-   the turn, keeps the previous turn's change (C004-TS-156, C004-TS-162); and the turn in which P-01 orders a correction
-   after the last G3 approval takes the change when it runs the revise command, so its dispatches and the next turns that
-   name no change count in the correction window (C004-TS-161).
+   A window that another session opens during the turn does not count. Else the turn belongs to the change that the
+   previous turn of that session has at its end; else to none (C004-REQ-107). The requests of the turn before the opening
+   fall in no window of the change and are unassigned (item 6). So a prompt that names a seeded change before its ideation
+   starts, an archived change through a living ID such as `C001-REQ-714`, or a change whose ideation another session opens
+   during the turn, keeps the previous turn's change (C004-TS-156, C004-TS-162); so does an `/architect:new` prompt that
+   names no change by number (§4 item 4; C004-TS-163, C004-TS-165); and a phase command typed without a number counts for
+   the change that the command takes (§4 item 2; C004-TS-166).
+
+   **Revise call of a turn** (glossary delta): an sdd shell call (§3) of that main session in the turn, `change revise
+   <NNN> …` or `gate record <NNN> <phase> … --decision revise …`, followed before the session's next prompt by the
+   `revise` entry of change NNN (§7), or whose time §9 takes for a Revise row. From its revise call on, the turn belongs to
+   change NNN, whatever its prompt names; a later revise call of the same turn moves it again (critic CR-16). The requests
+   and dispatches of the turn before the call keep the change that the rule above gives. So the turn in which P-01 orders
+   a correction after the last G3 approval, with or without the change number, takes the change when it runs the revise
+   call, and its dispatches started from then and the next turns that name no change count in the correction window
+   (C004-TS-161, C004-TS-167).
 4. **Dispatch:** every request of a dispatch belongs to the turn of its main session in which the dispatch's first record
    falls (C004-REQ-108).
-5. **Window:** a request belongs to the active window of its turn's change at the request's time; for a dispatch, at the
-   time of the dispatch's first record (C004-REQ-109).
+5. **Window:** a request belongs to the active window, at the request's time, of the change that its turn has at that time
+   (item 3); for a dispatch, both at the time of the dispatch's first record (C004-REQ-109).
 6. **Unassigned:** a request with no change, or whose change has no open window at that time, is counted in the unassigned
    figures of exactly one entry (§7, Interval of an entry) and in no window (C004-REQ-110, C004-INV-05).
 
@@ -166,9 +216,9 @@ does not match C004-IF-002 and count it.
   phase is not closed by a Stop: the change accepts no gate event after it (ERR-CLI-014), and the requests of that window
   count in no entry.
 - **Windows from the record:**
-  - The window of `00-ideation` opens at the first prompt of a main session whose command is `/architect:new` or
-    `/architect:ideate` and that names the change (§4: a `/architect:new` prompt names the change of the `/architect:ideate`
-    prompt after it; E-111). Any other prompt that names the change opens no window.
+  - The window of `00-ideation` opens at the first prompt of a main session whose command is `/architect:ideate` and that
+    names the change (§4, by number or without a number; critic CR-15: unlike the measuring script, E-111, a
+    `/architect:new` prompt opens none). Any other prompt that names the change opens no window.
   - The window of a later phase opens at the time of the first `approval` entry of the preceding phase.
   - A `revise` entry opens a window of its phase.
   - The next `approval`, `revise` or `stop` entry of the phase closes its open window (glossary, Phase window).
@@ -221,7 +271,7 @@ change without entries counts in no range and no profile baseline.
 2. **Revise rows:** the first main-session sdd shell call (§3) `change revise <NNN> <phase> …` or `gate record <NNN>
    <phase> … --decision revise …` of the row's phase after the time of the previous row; when there is none before the
    time of the next approval row, the first prompt of a main session whose command is `/architect:revise` and that names
-   the change and the phase, in the same bounds. `opens` is `revision`, since the kind was not recorded before
+   the change by number (§4 item 1) and the phase, in the same bounds. `opens` is `revision`, since the kind was not recorded before
    C004-REQ-310.
 3. **Stop rows:** the first main-session sdd shell call `change stop <NNN> …` or `gate record <NNN> <phase> … --decision
    stop …` after the time of the previous row.

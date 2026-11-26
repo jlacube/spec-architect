@@ -7,8 +7,8 @@ status: active
 phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:af686ff615fe933f94f46a89fa3a4534e24021670da8297e93acc5e79a26ccc6", approved_at: 2026-11-26, approved_by: "Jerome LACUBE" }
-  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: approved, approved_hash: "sha256:b78b134a9971e68f757f2e6c6f57c4245ec9aff5a571874a371e29e28bfbc42f", approved_at: 2026-11-27, approved_by: "Jerome LACUBE" }
+  20-plan: { status: draft, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -27,6 +27,8 @@ waivers: []
 |---|---|---|---|---|---|
 | 2026-11-25 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 | 2026-11-26 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-11-26 | G2 (spec) | **Revise** | "Correction (P-01, Q-extraction-01 'Correct the spec now'): settle critic findings CR-15 and CR-16 of the G2 critique (assignment of the /architect:new turn; phase commands typed without a change number) before the one-time baseline extraction fixes the counting rule" | none | unavailable |
+| 2026-11-27 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

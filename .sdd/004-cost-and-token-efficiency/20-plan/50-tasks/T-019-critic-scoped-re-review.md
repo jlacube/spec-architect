@@ -1,0 +1,57 @@
+---
+id: C004-T-019
+title: "Critic and critique rubrics: every re-review on the input pack"
+change: CHG-004
+phase: 20-plan
+artifact: plan/task
+milestone: C004-M-05
+status: todo
+depends_on: [C004-T-018]
+implements: [C004-REQ-206]
+satisfies_ac: [C004-AC-206.1]
+verified_by: [C004-TS-208]
+components: [C004-COMP-012]
+risk_refs: []
+estimate: S
+report: { commit: null, completed_at: null, notes: null }
+---
+
+# C004-T-019 — Critic and critique rubrics: every re-review on the input pack
+
+## Intent
+
+Change the critic's re-review rule from "a revision reviews the changed and linked IDs" to "every re-review, after a fix round
+or in revision, reviews the changed and linked IDs of the input pack its brief names and lists that set in `reviewed_ids`"
+(C004-REQ-206, MODIFIED C001-REQ-714). The first critique still reviews the whole phase and the critic may open any file. The
+first plugin text task; the pair (C004-T-022) reads this text.
+
+## Targets
+
+| Kind | Target | Change |
+|---|---|---|
+| modify | `plugins/architect/agents/sdd-critic.md` | the rule at line 22, changed in place; the file stays 26 lines (`wiring.test.ts:347`, `:355`) |
+| modify | `plugins/architect/skills/critique-rubrics/SKILL.md` › section `Re-review of a revision` | becomes the re-review section for both cases, with the pack and `reviewed_ids` |
+| modify | `evals/cap07/TS-714.eval.mjs` › `BRIEF` | the brief names an input pack written by `sdd pack` on its fixture (`30-impact/regression-set.md` §3); no session in this task |
+
+## Preconditions
+
+- C004-T-018 done: every CLI verb exists, so the text names verbs that run.
+
+## Step outline (no production code)
+
+1. Rewrite line 22 of the critic in place, keeping the line count.
+2. Rewrite the re-review section of `critique-rubrics`; leave the `Rubric — plan` section untouched (`C007-TS-205`).
+3. Update the brief of `TS-714` to name a pack; its one run is in C004-T-031.
+4. Run the structure checks and the generator; commit.
+
+## Verification
+
+- `npm test -- cap01`, `npm test -- chg007`, `npm test -- unit/evals`
+- `node scripts/check/run.mjs`
+- `npm run generate -- --target copilot --target opencode`, then `node scripts/check/targets/run.mjs`
+
+## Done when
+
+- [ ] The critic file has 26 lines and every re-review rule names the input pack and `reviewed_ids`
+- [ ] No text says that only a revision is scoped
+- [ ] Structure checks and the generator report no finding

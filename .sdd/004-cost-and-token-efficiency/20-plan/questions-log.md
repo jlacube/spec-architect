@@ -1,0 +1,94 @@
+---
+id: "C004-PLAN-QLOG"
+artifact: plan/questions-log
+change: "CHG-004"
+phase: 20-plan
+status: draft
+---
+# CHG-004 — Questions log (20-plan)
+
+## Round 1 — 2026-11-26
+
+### Q-release-02 — Which release evidence, eval spend cap and version should the next release have?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 5 (C004-OA-004)
+- **Why it matters:** Sets the release tasks, their eval caps under C004-DOD-010 and C004-NFR-104, and the version that C004-DOD-017 publishes (OQ-5).
+- **Options:**
+  1. 0.2.0 + routing/injection (Recommended) — the 0.1.1 evidence plus one run each of the 42 routing and 22 Claude Code injection cases; about 14 USD notional in four tasks of at most 5 USD; the conductor asks P-01 before the change's eval spend passes 75 USD.
+  2. 0.2.0, 0.1.1 pattern only — regression evals once and Copilot injection, about 3.6 USD; nothing checks routing or injection on Claude Code.
+  3. 0.2.0, three runs per case — about 42 USD; nine tasks to stay under 5 USD each.
+- **Rejected:** Full release tier of C001-ADR-003 — 350 to 590 USD notional, breaks C004-NFR-104 and C004-DOD-010; Deterministic evidence only — contradicts C004-DOD-018.
+- **Sources:** C004-OA-004, C001-ADR-003, C004-DOD-010, C004-DOD-018, C004-NFR-104, C005-ADR-002, OQ-5
+- **Answer:** 0.2.0 + routing/injection (Recommended)
+- **Extracted instructions:** none
+
+### Q-pair-01 — How should the measured pair of C004-REQ-120 be run?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 5 (C004-OA-005)
+- **Why it matters:** Fixes the change, the rule for a plain session, the sessions and the spend of the pair that the release README reports, measured with the released version (OQ-10).
+- **Options:**
+  1. Replay CHG-006 to G3 (Recommended) — two clean clones, same request and logged answers, idea to plan, checked against the archived spec, plan and D-001; stop and ask at 8.9 M (Architect) or 3 M (plain) tokens.
+  2. Replay CHG-006 to G2 only — about half the cost, but another unit than the README's ranges and targets.
+  3. Next real small change, live — current, but the second side profits from the first one's answers; no reference.
+- **Rejected:** Scripted pair in the eval runner on a toy fixture — no real use, above the task caps; Plain side only against CHG-006's recorded figures — the Architect side would be 0.1.1, not the released version.
+- **Sources:** C004-OA-005, C004-DEC-005, Q-compare-01, C004-REQ-120, OQ-10; near tie A/C 0.05, broken by the unit of the README's ranges
+- **Answer:** Replay CHG-006 to G3 (Recommended)
+- **Extracted instructions:** none
+
+### Q-idblock-01 — Should CHG-004 fix `sdd id next --block`, which ignores its block?
+- **Blocking:** no · **Material:** no
+- **Why it matters:** In 10-spec the CLI gave `C004-TS-507` and `C004-TS-508` outside the requested block; C004-IF-001 lists `--block` and CHG-004 reworks `id next` for `--count` (C004-REQ-401).
+- **Options:**
+  1. Fix in CHG-004 (Recommended) — a small task inside the `--count` rework, traced to C004-REQ-401 and C004-IF-001, with one regression test; no spec revision.
+  2. Leave for a later change — recorded as inherited scope.
+- **Sources:** conductor (10-spec step 7)
+- **Answer:** Fix in CHG-004 (Recommended)
+- **Extracted instructions:** none
+
+## Round 2 — 2026-11-26
+
+### Q-extraction-01 — When are CR-15 and CR-16 settled relative to the one-time extraction?
+- **Blocking:** no · **Material:** no
+- **Why it matters:** The extraction records the baseline entries of CHG-005 to CHG-007 once under the assignment rule in force, and a change with entries is never recomputed (Q-baseline-01); a later change of the rule would leave the profile baselines of C004-NFR-101 to C004-NFR-103 on the old rule (C004-ADR-003).
+- **Options:**
+  1. Correct the spec now (Recommended) — `/architect:revise spec 004` as a correction with one author and no critic, then G2 again; the plan is a draft, so nothing goes stale; the extraction runs early under the final rule.
+  2. Extraction waits for a later fix — the plan goes on; the extraction task waits for a later revision; backup and cleanupPeriodDays keep the transcripts.
+  3. Extract early, keep the entries — baseline and later changes may be measured by different rules.
+- **Sources:** sdd-architect (Q-extraction-01; its recommendation was option 2, the conductor added option 1), C004-ADR-003, C004-ADR-006, Q-stats-01, Q-baseline-01, CR-15, CR-16
+- **Answer:** Correct the spec now (Recommended)
+- **Extracted instructions:** none
+
+## Round 3 — 2026-11-26
+
+### Q-g2order-01 — How to proceed when the corrected spec cannot be re-approved before the plan covers it?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** With `20-plan` in draft, lint applies the plan coverage rules TR-06 and TR-08 to the spec (213 errors, none in the spec's content), and `sdd gate approve` refuses with ERR-CLI-010 while lint has errors (`src/gate/gate.ts:139`, `src/lint/spec-facts.ts:76`).
+- **Options:**
+  1. Plan first, then G2 (Recommended) — the planner and test designer write tasks and test plan against the corrected spec; G2 for the correction when lint is clean; then the rest of the plan and G3.
+  2. Show G2 now anyway — the CLI refuses and the first option follows, one extra gate round.
+- **Sources:** conductor (`sdd gate show 004 10-spec`, lint of 10-spec after the correction)
+- **Answer:** Plan first, then G2 (Recommended)
+- **Extracted instructions:** none
+
+## Round 4 — 2026-11-26
+
+### Q-toyg3-01 — How does the release regression task (C004-T-044) handle toy-g3?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4 (sdd-planner)
+- **Why it matters:** Q-release-02 chose the 0.1.1 evidence pattern, which includes the first toy-g3 session with a 6.00 USD cap exception; C004-NFR-104 allows only 0.50 USD sessions outside the planted-defect pair (C004-DOD-010).
+- **Options:**
+  1. Leave toy-g3 out (Recommended) — keeps C004-NFR-104 as approved; loses one regression session of about 0.27 USD.
+  2. Run `TS-714` in its place — the C001 eval case; eleven sessions at 0.50 USD, checks the edited critic brief, but no longer the 0.1.1 set.
+  3. Correct NFR-104 to allow it — exact 0.1.1 set, one more spec correction, one session up to 6 USD.
+- **Rejected:** Temporarily lower the toy-g3 cap row in caps.mjs — edits a pinned exception list for one run; the session would likely fail at 0.50 USD.
+- **Sources:** sdd-planner, C004-NFR-104, C004-DOD-010, C004-OA-004, C005-ADR-002, Q-release-02
+- **Answer:** Leave toy-g3 out (Recommended)
+- **Extracted instructions:** none
+
+### Q-finalcommit-01 — Do the release tasks' commits move the final implementation commit?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** The DoD defines the final implementation commit as the last commit of a CHG-004 task that changes a file outside `.sdd/` and `docs/`; read literally, the release commit becomes it, against the order of Q-pair-01 (C004-OA-005).
+- **Options:**
+  1. Release commits don't move it (Recommended) — DoD evidence stays on the commit of C004-T-042; DOD-G-02 runs again on the release commit (C004-T-049); the reading is stated at G3.
+  2. Correct the DoD wording — a correction of `70-dod.md` excludes the release tasks.
+  3. Literal reading — the release commit is the final one; the measured pair comes before it, against C004-OA-005.
+- **Sources:** sdd-planner, C004-OA-005, C004-DOD-013, C004-DOD-018, DOD-G-02, Q-pair-01
+- **Answer:** Release commits don't move it (Recommended)
+- **Extracted instructions:** none

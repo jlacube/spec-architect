@@ -106,8 +106,8 @@ transcripts again, and ranges, profile baselines, thresholds and pass lines are 
   each unassigned request once (§7, §9); append to and read `.sdd/usage.jsonl` (C004-IF-002); add `usage.jsonl` to the
   known root entries (`src/workspace/layout.ts` › `ROOT_FILES`, C004-IF-004 §5). The method follows
   `scripts/measure/session-usage.mjs` (E-109 to E-112), which stays; windows come from the record and the gate commits
-  instead of its fixed table, and the `00-ideation` window opens at `/architect:new` or `/architect:ideate` as there
-  (E-111)
+  instead of its fixed table, and the `00-ideation` window opens at the first `/architect:ideate` prompt that names the
+  change, not at `/architect:new` as there (E-111; C004-IF-003 §4 and §7)
 - **Realizes:** C004-REQ-102, C004-REQ-104, C004-REQ-105, C004-REQ-106, C004-REQ-107, C004-REQ-108, C004-REQ-109, C004-REQ-110, C004-REQ-111, C004-NFR-201
 - **Interfaces:** C004-IF-002, C004-IF-003
 - **Depends on:** C004-COMP-008, C004-COMP-009
