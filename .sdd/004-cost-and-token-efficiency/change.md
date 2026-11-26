@@ -4,10 +4,10 @@ title: "Cost and token efficiency"
 kind: "brownfield"
 profile: full
 status: active
-phase: 00-ideation
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
-  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: approved, approved_hash: "sha256:af686ff615fe933f94f46a89fa3a4534e24021670da8297e93acc5e79a26ccc6", approved_at: 2026-11-26, approved_by: "Jerome LACUBE" }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
@@ -26,6 +26,7 @@ waivers: []
 | Date | Gate | Decision | Words of approver | Waivers | Usage |
 |---|---|---|---|---|---|
 | 2026-11-25 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
+| 2026-11-26 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

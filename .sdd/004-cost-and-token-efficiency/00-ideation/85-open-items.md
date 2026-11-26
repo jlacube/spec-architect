@@ -13,6 +13,6 @@ Total: 3
 
 | Type | File | Line | Reference |
 |---|---|---|---|
-| ASSUMPTION | `00-ideation/ideation.md` | 130 | one full change is typical |
-| ASSUMPTION | `00-ideation/ideation.md` | 131 | price follows tokens |
-| ASSUMPTION | `00-ideation/ideation.md` | 132 | 13 s per sdd call |
+| ASSUMPTION | `00-ideation/ideation.md` | 150 | one full change is typical |
+| ASSUMPTION | `00-ideation/ideation.md` | 151 | total as unit |
+| ASSUMPTION | `00-ideation/ideation.md` | 152 | 13 s per sdd call |

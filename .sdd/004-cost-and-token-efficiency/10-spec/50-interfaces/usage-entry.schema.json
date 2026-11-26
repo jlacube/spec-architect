@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:architect:sdd:usage-entry:1",
+  "title": "C004-IF-002 — Usage entry: one line of .sdd/usage.jsonl",
+  "description": "Numbers, IDs, enum values and times only; no text taken from a session transcript (C004-INV-01, C004-NFR-201). Rules of each field: C004-IF-003 §7. Invariants the schema cannot express: total = input + cache_creation + output (C004-INV-03); entries are only appended (C004-INV-02).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "change", "phase", "event", "time", "kind", "opens", "baseline", "host", "window_opened", "totals", "by_role", "unassigned", "unreadable"],
+  "properties": {
+    "schema": { "const": 1, "description": "Format version of the entry." },
+    "change": { "type": "string", "pattern": "^CHG-\\d{3}$" },
+    "phase": { "enum": ["00-ideation", "10-spec", "20-plan"] },
+    "event": { "enum": ["approval", "revise", "stop"], "description": "The gate event: an approval, a Revise or a Stop." },
+    "time": { "type": "string", "format": "date-time", "description": "ISO 8601 date and time with offset of the gate event." },
+    "kind": {
+      "enum": ["first pass", "correction", "revision", null],
+      "description": "Revision kind of the window the entry closes; null when it closes none."
+    },
+    "opens": {
+      "enum": ["correction", "revision", null],
+      "description": "Revise: the revision kind of the window it opens. Approval and stop: null."
+    },
+    "baseline": { "type": "boolean", "description": "true for an entry computed afterwards (C004-REQ-111)." },
+    "host": { "const": "claude-code", "description": "The host whose transcripts were read (DEC-003)." },
+    "window_opened": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Opening time of the window the entry closes; null when it closes none."
+    },
+    "totals": {
+      "oneOf": [{ "$ref": "#/$defs/figures" }, { "type": "null" }],
+      "description": "Figures of the window the entry closes, over its active intervals (a window is suspended while a window of an earlier phase of the change is open, C004-IF-003 §5), zeros when the window holds no request; null when it closes none, or when the window is not measured (no transcript folder, or its opening time unknown)."
+    },
+    "by_role": {
+      "oneOf": [
+        {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/role" },
+          "properties": {
+            "main": { "allOf": [{ "$ref": "#/$defs/roleFigures" }, { "properties": { "sdd_calls": { "const": 0 } } }] }
+          },
+          "additionalProperties": { "$ref": "#/$defs/roleFigures" }
+        },
+        { "type": "null" }
+      ],
+      "description": "The figures of totals split by role (DEC-003, C004-IF-003 §6); a role with no request is left out; main carries sdd_calls 0, since shell calls of main sessions do not count; null when totals is null."
+    },
+    "unassigned": {
+      "oneOf": [{ "$ref": "#/$defs/figures" }, { "type": "null" }],
+      "description": "Figures of the requests of the entry's interval that the assignment rule gives no change or no open window (C004-REQ-110), less those in the interval of an entry written before it, so each is counted once (C004-INV-05, C004-IF-003 §7); null when no transcript was read."
+    },
+    "unreadable": { "$ref": "#/$defs/unreadable" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "event": { "const": "revise" } } },
+      "then": { "properties": { "opens": { "enum": ["correction", "revision"] } } },
+      "else": { "properties": { "opens": { "const": null } } }
+    },
+    {
+      "if": { "properties": { "window_opened": { "type": "null" } } },
+      "then": { "properties": { "kind": { "const": null }, "totals": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "totals": { "type": "null" } } },
+      "then": { "properties": { "by_role": { "type": "null" } } }
+    }
+  ],
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "role": {
+      "enum": ["main", "sdd-researcher", "sdd-cartographer", "sdd-options-analyst", "sdd-spec-writer", "sdd-test-designer", "sdd-architect", "sdd-planner", "sdd-critic", "sdd-auditor", "other"],
+      "description": "main: the main session; an Architect agent: its dispatches; other: any other subagent type. A fixed list, so no name read from a transcript is written."
+    },
+    "roleFigures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "input", "cache_creation", "cache_reads", "output", "sdd_calls", "requests"],
+      "properties": {
+        "total": { "$ref": "#/$defs/count" },
+        "input": { "$ref": "#/$defs/count" },
+        "cache_creation": { "$ref": "#/$defs/count" },
+        "cache_reads": { "$ref": "#/$defs/count" },
+        "output": { "$ref": "#/$defs/count" },
+        "sdd_calls": { "$ref": "#/$defs/count" },
+        "requests": { "$ref": "#/$defs/count" }
+      }
+    },
+    "figures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "input", "cache_creation", "cache_reads", "output", "working_time", "sdd_calls", "requests"],
+      "properties": {
+        "total": { "$ref": "#/$defs/count", "description": "input + cache_creation + output, tokens." },
+        "input": { "$ref": "#/$defs/count" },
+        "cache_creation": { "$ref": "#/$defs/count" },
+        "cache_reads": { "$ref": "#/$defs/count" },
+        "output": { "$ref": "#/$defs/count" },
+        "working_time": { "$ref": "#/$defs/count", "description": "Seconds, without waiting for P-01 (C004-INV-04)." },
+        "sdd_calls": { "$ref": "#/$defs/count", "description": "Specialists' sdd calls: the sdd shell calls of every dispatch, other subagents included; none of main sessions (C004-IF-003 §6)." },
+        "requests": { "$ref": "#/$defs/count", "description": "Requests counted." }
+      }
+    },
+    "unreadable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "lines"],
+      "properties": {
+        "files": { "$ref": "#/$defs/count" },
+        "lines": { "$ref": "#/$defs/count" }
+      }
+    }
+  }
+}
