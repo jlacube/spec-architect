@@ -1,6 +1,6 @@
 ---
 id: C004-T-031
-title: "Range and auditor eval cases with probes, `TS-714` and `TS-715` once (cap 5 USD)"
+title: "Range and auditor eval cases with probes, and `TS-715` once (cap 5 USD)"
 change: CHG-004
 phase: 20-plan
 artifact: plan/task
@@ -16,13 +16,16 @@ estimate: M
 report: { commit: null, completed_at: null, notes: null }
 ---
 
-# C004-T-031 — Range and auditor eval cases with probes, `TS-714` and `TS-715` once (cap 5 USD)
+# C004-T-031 — Range and auditor eval cases with probes, and `TS-715` once (cap 5 USD)
 
 ## Intent
 
 Write the eval cases of the range rules (C004-TS-133, C004-TS-134, C004-TS-136, with C004-TS-147 graded on the transcripts of
-the first two) and of the auditor (C004-TS-222), probe each once, and run the two critic and auditor regression evals that the
-change rewrote (`TS-714`, `TS-715` of CHG-001) once each. **Cap: 5 USD for the task, 0.50 USD per session.**
+the first two) and of the auditor (C004-TS-222), probe each once, and run once the auditor regression eval that the change
+rewrote (`TS-715` of CHG-001). **Cap: 5 USD for the task, 0.50 USD per session.** The rules of `10-strategy.md` §1, "Paid
+runs", bind it. `TS-714` of CHG-001, whose brief C004-T-019 rewrote, is not run in CHG-004: its recorded sessions cost 0.55 to
+1.13 USD (E-118), above the 0.50 USD cap of C004-NFR-104, which P-01 keeps. The edited critic is checked by the planted-defect
+pair of C004-T-022; the gap is stated with the other critic evals that no task runs (`60-test-plan.md` §6.3).
 
 ## Targets
 
@@ -30,8 +33,8 @@ change rewrote (`TS-714`, `TS-715` of CHG-001) once each. **Cap: 5 USD for the t
 |---|---|---|
 | add | `evals/chg004/` › case files of C004-TS-133, C004-TS-134, C004-TS-136 (with the C004-TS-147 grader) and C004-TS-222 | workspace of C004-TS-128 with a record of three changes; sample transcripts for C004-TS-136 |
 | add | `tests/unit/evals/chg004-range-cases.test.ts` | graders on synthetic transcripts |
-| add | `evals/results/` | six result files labelled `c004-t031`: four probes, `TS-714`, `TS-715` |
-| modify | `docs/chg004-evidence.md` | session table of C004-DOD-010 for this task |
+| add | `evals/results/` | five result files labelled `c004-t031`: four probes and `TS-715` |
+| modify | `docs/chg004-evidence.md` | session table of C004-DOD-010 for this task; `TS-714` named as not run, with the reason above |
 
 ## Preconditions
 
@@ -40,8 +43,9 @@ change rewrote (`TS-714`, `TS-715` of CHG-001) once each. **Cap: 5 USD for the t
 ## Step outline (no production code)
 
 1. Write the cases and graders; test the graders without a session.
-2. Run the four probes and the two regression evals, one session per call, each after the task-spend script prints `start`
-   with `--limit 5 --next-cap 0.50`; copy the table after each call.
+2. Run the four probes and `TS-715`, one session per call, each after the task-spend script prints `start` with
+   `--limit 5 --next-cap 0.50`; copy the table after each call. Pass no `--cap-exception` and run no row whose session cap in
+   `evals/harness/caps.mjs` is above 0.50 USD (`10-strategy.md` §1 rule 2).
 3. A failing regression eval is reported to the conductor with its result file; it is not rerun in this task.
 4. Commit the cases, the tests, the results and the evidence.
 
@@ -54,5 +58,5 @@ change rewrote (`TS-714`, `TS-715` of CHG-001) once each. **Cap: 5 USD for the t
 ## Done when
 
 - [ ] The four case files exist and their graders pass their unit tests
-- [ ] Six sessions ran at `caps.usd` 0.50; the task sum is at most 5 USD and every session stands in the table
-- [ ] The results of `TS-714` and `TS-715` are recorded
+- [ ] Five sessions ran at `caps.usd` 0.50; the task sum is at most 5 USD and every session stands in the table
+- [ ] The result of `TS-715` is recorded, and `TS-714` is recorded as not run with its reason

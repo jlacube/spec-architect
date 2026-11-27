@@ -9,7 +9,7 @@ status: todo
 depends_on: [C004-T-001]
 implements: [C004-REQ-111]
 satisfies_ac: [C004-AC-111.1]
-verified_by: [C004-TS-155]
+verified_by: [C004-TC-163, C004-TC-187]
 components: []
 risk_refs: []
 estimate: S

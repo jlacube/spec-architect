@@ -29,7 +29,7 @@ counted runs. **Cap: 5 USD for the task, 0.50 USD per session**; probes are not 
 
 | Kind | Target | Change |
 |---|---|---|
-| add | `evals/chg004/` › the round fixture and the case files of C004-TS-201, C004-TS-203 to C004-TS-206, C004-TS-210, C004-TS-213 and C004-TS-503 | 17 cases; the specialists stubbed by the relay; the C001-REQ-215 check of C004-TS-213 (no pack excerpt over 40 lines) |
+| add | `evals/chg004/` › the round fixture and the case files of C004-TS-201, C004-TS-203 to C004-TS-206, C004-TS-210, C004-TS-213 and C004-TS-503 | 18 cases, one per Examples row (C004-TS-201 four, C004-TS-203 four, C004-TS-204 three, C004-TS-213 three, C004-TS-205, C004-TS-206, C004-TS-210 and C004-TS-503 one each); the specialists stubbed by the relay; the C001-REQ-215 check of C004-TS-213 (no pack excerpt over 40 lines) |
 | add | `tests/unit/evals/chg004-round-cases.test.ts` | each grader on synthetic transcripts, a pass and a fail per case, no session |
 | add | `evals/results/` | the eight probe result files, labelled `c004-t030` |
 | modify | `docs/chg004-evidence.md` | session table of C004-DOD-010 for this task |
@@ -44,7 +44,9 @@ counted runs. **Cap: 5 USD for the task, 0.50 USD per session**; probes are not 
 1. Build the round fixture once (spec fixture in its first pass at step "review" of `10-spec`) and the relay replies per case.
 2. Write the case files and their graders; test the graders without a session.
 3. Probe one row of each of the eight scenarios, one session per call, each after `node evals/harness/task-spend.mjs --label
-   c004-t030 --task C004-T-030 --limit 5 --next-cap 0.50` prints `start`; copy the table after each call.
+   c004-t030 --task C004-T-030 --limit 5 --next-cap 0.50` prints `start`; copy the table after each call. Pass no
+   `--cap-exception` and run no row whose session cap in `evals/harness/caps.mjs` is above 0.50 USD (`10-strategy.md` §1
+   rule 2).
 4. A probe whose Given does not hold, or whose grader misreads the transcript, is fixed in the case, not in the conductor text;
    a conductor behaviour that contradicts its scenario is a defect of the text task that wrote the rule.
 5. Commit the cases, the tests, the probe results and the evidence.
@@ -57,5 +59,5 @@ counted runs. **Cap: 5 USD for the task, 0.50 USD per session**; probes are not 
 
 ## Done when
 
-- [ ] 17 cases exist, one per Examples row, and every grader passes its unit test
+- [ ] 18 cases exist, one per Examples row, and every grader passes its unit test
 - [ ] Eight probes ran, each at `caps.usd` 0.50; the task sum is at most 5 USD and every session stands in the table

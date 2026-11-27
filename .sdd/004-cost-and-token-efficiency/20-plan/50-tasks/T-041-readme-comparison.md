@@ -6,7 +6,7 @@ phase: 20-plan
 artifact: plan/task
 milestone: C004-M-08
 status: todo
-depends_on: [C004-T-040]
+depends_on: [C004-T-027, C004-T-040]
 implements: [C004-REQ-119]
 satisfies_ac: [C004-AC-119.1]
 verified_by: [C004-TS-144, C004-TS-145]
@@ -35,7 +35,7 @@ measured pair joins this section in the release commit (C004-T-049). A reviewer 
 
 ## Preconditions
 
-- C004-T-040 done; the heading fixed in C004-T-027.
+- C004-T-040 done; C004-T-027 done, whose range rule fixes the heading.
 - A reviewer named by the conductor.
 
 ## Step outline (no production code)

@@ -19,12 +19,15 @@ the final implementation commit, the release 0.2.0 (Q-release-02, C004-OA-004) a
   once, before the extraction, so that baseline entries can be computed again from the copy (C004-ADR-003, Consequences).
 - **Usage engine as pure stages.** C004-T-003 to C004-T-008 follow the module table of C004-ADR-003 and the reader of
   C004-ADR-002. The naming rule of C004-IF-003 §4 lives only in `src/usage/naming.ts`, the turn rule of §5.3 only in
-  `changeOfTurn()` of `src/usage/assign.ts`, each with its own scenario table (C004-T-006). They follow C004-REQ-107 as corrected
-  by CR-15 and CR-16 (C004-TS-163, C004-TS-165 to C004-TS-167); where the module table of C004-ADR-003 still describes the
-  `/architect:new` pass of CR-15's rejected option, the spec governs.
-- **One-time extraction early, behind its gate.** C004-T-009 runs as soon as `sdd usage` computes baseline entries. It stops
-  for P-01's G0 amendment of the constitution's `## Usage` row (Q-stats-02) and then runs the built CLI for 005, 006 and 007.
-  The entries are recorded under the rule in force and never recomputed (Q-baseline-01, Q-extraction-01).
+  `changeOfTurn()` of `src/usage/assign.ts`, each with its own scenario table (C004-T-006); the state of a change at a time
+  (§4 item 3: Gate log, gate commits, creation time) only in `stateAt()` of `src/usage/history.ts` (C004-T-005). They follow C004-REQ-107 as corrected
+  by CR-15 and CR-16 (C004-TS-163, C004-TS-165 to C004-TS-167).
+- **One-time extraction after the CLI tests of the assignment rule, behind its gate.** C004-T-009 runs only when C004-T-053
+  has run the naming and turn scenarios through the CLI and gate events, so that a stage fixed there changes no committed
+  entry (C004-RISK-017). Until then the backup of C004-T-002 holds the input: when a file of the archive is gone from the live
+  folder, the extraction reads the extracted copy (C004-ADR-006 item 4). It stops for P-01's G0 amendment of the
+  constitution's `## Usage` row (Q-stats-02) and then runs the built CLI for 005, 006 and 007. The entries are recorded under
+  the rule in force and never recomputed (Q-baseline-01, Q-extraction-01).
 - **CLI before texts.** The workspace verbs (C004-T-010 to C004-T-013) and the gate changes (C004-T-014 to C004-T-018, with the
   CLI scenario tests of the assignment rule in C004-T-053) come
   before any plugin text, so that each text names verbs that exist. `id next --count` carries the `--block` fix with one
@@ -39,7 +42,9 @@ the final implementation commit, the release 0.2.0 (Q-release-02, C004-OA-004) a
 - **Scenario tests.** Untagged scenarios become tests named by their TS ID under `tests/integration/chg004/`, each Examples row a
   case (C004-DOD-001). Pure stages of the usage engine are also tested by tables built from the same Given steps (C004-ADR-003
   item 5). A TS listed by several tasks has its test file written by the first task that can make every row pass, as its Step
-  outline says; later tasks run it.
+  outline says; later tasks run it. Where `60-test-plan.md` splits the rows or steps of a TS between two tasks (C004-TS-413,
+  C004-TS-332, C004-TS-154), the first task writes the file with its own rows and its done-check names them; the second adds
+  the rest and its done-check names the whole TS.
 - **Plugin texts last among code tasks.** C004-T-019 to C004-T-029 edit the critic, the author rules, the conductor rules, the
   audit, the correction path, the ranges and, last, the single author. Each text task moves the line pins and host anchors
   that its edit shifts in the same commit (`30-impact/blast-radius.md` §3 items 1 and 2; `30-impact/regression-set.md` §3) and
@@ -57,35 +62,50 @@ the final implementation commit, the release 0.2.0 (Q-release-02, C004-OA-004) a
   again on the release commit of C004-T-049, as `70-dod.md` asks for the release. A commit of any other task that changes a file
   outside `.sdd/` and `docs/` after C004-T-042 does move it: C004-T-042 and C004-T-043 then run again on the new commit before
   any release task goes on (C004-RISK-024).
+- **Release evals at their floor (Q-release-02).** C004-DOD-018 asks for the release-tier evals at the floor of DOD-G-01. Under
+  P-01's answer to Q-release-02 ("0.2.0 + routing/injection"), the ten regression evals of C004-T-044 meet it with one passing
+  run each; the routing and injection suites meet their own floors of DOD-G-01 (`60-test-plan.md` §5, "Floors"). The evals of
+  `30-impact/regression-set.md` §6 that no task runs are listed in `60-test-plan.md` §6.3, with C004-RISK-035.
 - **Spec defects.** A scenario that cannot pass as stated is a defect: `sdd defect add --ref <ID>`, the task `blocked`, no
   workaround.
 
 **Paid runs.** Every eval task states its cap. Rules of all of them, stated once here:
 
 1. Each runner call gives `--auth subscription --label c004-t<nnn> --task C004-T-<nnn>` with the number of its task, so that
-   its result files and ledger entries name the task (C004-ADR-005 item 2).
+   its result files and ledger entries name the task (C004-ADR-005 item 2). The routing suite `evals/delegation/suite.mjs`
+   takes no `--task` option (its usage line, `suite.mjs:23-24`): its calls give `--auth subscription --label c004-t<nnn>`, and
+   the label names the task (C004-ADR-005 item 1; C004-T-045).
 2. Before each call the task runs `node evals/harness/task-spend.mjs --label c004-t<nnn> --task C004-T-<nnn> --limit <limit>
    --next-cap <cap>` and calls the runner only after `next session: start`. Limit 5 USD and cap 0.50 USD for every task but
    C004-T-022 (limit 8 USD, cap 1.50 USD, one session per call). A call of N sessions starts only while the sum plus
-   N × 0.50 USD stays at or under 5 USD (C004-ADR-005 item 3; C004-NFR-104; C004-DOD-010).
+   N × 0.50 USD stays at or under 5 USD (C004-ADR-005 item 3; C004-NFR-104; C004-DOD-010). No session above 0.50 USD starts
+   outside the pair: no call passes `--cap-exception`, no row runs whose session cap in `evals/harness/caps.mjs` is above
+   0.50 USD, and a session that ends at its cap is a failed run under rule 4, never replaced by a rerun at a higher cap
+   (C004-NFR-104, which P-01 keeps).
 3. After each call the script's table goes into `docs/chg004-evidence.md`, failed, repeated and ledger-only sessions included,
    before the next call (C004-DOD-010).
-4. **Stop.** A counted run that fails, or a stop printed by the script while sessions of the task remain, sets the task
-   `blocked` with the facts; the conductor takes it to P-01. A 2 of 3 result of a standard case gets its 10-run check in the
-   reserve of C004-T-039 or in a task that P-01 approves; a 2 of 3 result of C004-TS-208 goes to P-01 as a proposed waiver at the
-   gate, with no 10-run check (C004-DOD-012).
+4. **Stop.** A counted run that fails is recorded in the table, and the case's remaining counted runs go on. The task is set
+   `blocked` with the facts, and the conductor takes it to P-01, when a case can no longer reach its floor (2 of 3 for a
+   conductor case; for a release eval, the floor that its task states), or when the script prints a stop while sessions of
+   the task remain. A case that ends at 2 of 3: a standard case gets its 10-run check in the reserve of C004-T-039 or in a task
+   that P-01 approves; C004-TS-208 goes to P-01 as a proposed waiver at the gate, with no 10-run check (C004-DOD-012).
+   C004-T-022 is the one exception to the stop: it runs all its sessions and ends `done` with the condition result recorded
+   (its step 5), also when C004-TS-208 or C004-TS-209 fails; the conductor then keeps C004-T-029 from starting
+   (C004-ADR-001).
 5. **Change total.** The conductor asks P-01 before the sum of all eval sessions of CHG-004 passes 75 USD notional (C004-OA-004,
    Recommendation).
 6. **Counted runs on final texts.** Counted runs of the conductor cases start after C004-T-029, on a clean tree with the rebuilt
    bundle committed and `npm test` passing. A text change after a counted run starts new counted runs of every case that reads
    the text. Dev and probe runs do not count.
-7. **Run counts.** Three counted runs per case
-   [ASSUMPTION: no CHG-004 eval scenario is high-risk under DOD-G-01; no ADR of this plan classes one, P-01 confirms at G3];
-   a case classed high-risk takes 10 runs in an added task (C004-RISK-022).
+7. **Run counts.** Three counted runs per case: P-01 classed every CHG-004 eval scenario standard under DOD-G-01 (Q-evalclass-01,
+   answer "All standard, in an ADR"), and C004-ADR-007, the release ADR of this plan, records that class and its reasons. A case that a later revision classes high-risk takes 10 runs in
+   an added task (C004-RISK-022).
 8. Nothing is pushed or published without P-01.
 
 **Plan usage outside the runner.** The measured pair (C004-T-048) runs in two clean clones on the subscription, not through
-the runner, so no USD cap applies: the task stops and the conductor asks P-01 when the Architect side passes 8.9 M tokens or
+the runner, so no USD cap applies. Its Architect side loads the plugin folder `plugins/architect/` of this repository at the
+final implementation commit, and its figures come from that folder's bundle and from `scripts/measure/` of this repository,
+neither of which the clones hold. The task stops and the conductor asks P-01 when the Architect side passes 8.9 M tokens or
 the plain side passes 3 M tokens (Q-pair-01, C004-OA-005). The Copilot injection suite (C004-T-050) bills Copilot AI Credits
 under the spending rule of C005-T-024.
 
@@ -94,9 +114,9 @@ under the spending rule of C005-T-024.
 | Decision | Reason | Source |
 |---|---|---|
 | Evidence commit and transcript backup come first | The spec cites the measuring script and the baseline document; the backup must exist before the extraction fixes the rule | C004-ADR-006; C004-ADR-003; Q-extraction-01 |
-| The usage engine precedes every other CLI part | The extraction needs transcripts that Claude Code may delete; nothing else in the change has an input that expires | C004-AS-05; Q-stats-01 |
-| Windows and history come before naming and turns | A bare phase command names the single active change of its phase at the prompt's time, which needs the windows and the timed Gate log rows | C004-REQ-107 (CR-16); C004-IF-003 §4 |
-| The extraction waits only for `sdd usage` with reading on | Gate events, estimates and the gate summary read the record later; the extraction needs none of them | C004-ADR-003; C004-IF-003 §9 |
+| The usage engine precedes every other CLI part | The extraction needs transcripts that Claude Code may delete; nothing else in the change has an input that expires; the backup of C004-T-002 keeps a copy meanwhile | C004-AS-05; Q-stats-01; C004-ADR-006 |
+| History, with `stateAt()` and creation times, and windows come before naming and turns | A bare phase command names the single change that qualifies at the prompt's time, which needs the state of each change at that time: its Gate log, gate commits and creation time | C004-REQ-107 (CR-16); C004-IF-003 §4 items 2 and 3 |
+| The extraction waits for the CLI tests of the assignment rule (C004-T-053) | Its entries are never recomputed, so a stage that the CLI tests fix must not change a committed entry; gate events, estimates and the gate summary are not needed by it | C004-RISK-017; Q-baseline-01; Q-extraction-01; C004-ADR-003 |
 | `--kind` precedes usage at gate events | The entry of a Revise carries the revision kind (C004-TS-106 runs `change revise --kind correction`) | C004-REQ-310; C004-REQ-104 |
 | The change-set engine precedes the correction check and the pack | Both read `changedIds()` and `linkedIds()` | C004-ADR-004 |
 | The estimator precedes the usage lines of `gate show` | The Range, Measured, Target and Quality lines come from it | C004-COMP-007; C004-IF-005 §1 |
@@ -104,8 +124,9 @@ under the spending rule of C005-T-024.
 | The round rules precede the replay of CHG-005 to CHG-007 | C004-DOD-019 names the commit of the replayed rules | C004-DOD-019 |
 | The single-author text comes after the pair and the replay | Its condition | C004-REQ-209; C004-ADR-001 |
 | Conductor evals run after the last text task | Counted runs read the final conductor, its skills and `sdd-conventions` | DOD-G-01 |
-| Eval run tasks hold at most nine sessions, the reserve of C004-T-039 at most ten | Nine sessions at the 0.50 USD cap, one overrunning turn included, stay under 5 USD | C004-DOD-010; C005-ADR-002 (worst 0.55 USD per session) |
-| Release evals and the measured pair follow the final implementation commit | Both measure the bundle and packages that the release ships | C004-DOD-018; C004-OA-005 |
+| The conductor eval run tasks hold at most nine sessions, the reserve of C004-T-039 at most ten | Nine sessions at the 0.50 USD cap, one overrunning turn included, stay under 5 USD | C004-DOD-010; C005-ADR-002 (worst 0.55 USD per session) |
+| The release eval tasks C004-T-044 to C004-T-047 hold 10 to 22 sessions each | The nine-session bound does not hold for them. Their 5 USD limit rests on the check of rule 2 before every call (N sessions only while the sum plus N × 0.50 USD stays within 5 USD, else a stop of rule 4 for P-01) and on their expected costs of 0.13 to 0.33 USD per run. The routing suite runs one case per call with `--max-cost-usd 0.50`, the only spend bound of `claude plugin eval`, which is a ceiling per call (`docs/release-0.1.0-evidence.md` §4.1) | C004-OA-004; C004-ADR-005; C004-NFR-104; Q-release-02 |
+| Release evals and the measured pair follow the final implementation commit | Both measure the bundle and plugin texts that the release ships, as they stand at that commit | C004-DOD-018; C004-OA-005 |
 | The Copilot injection suite follows the release commit | The Copilot release check reads the summary of the package it releases | C004-OA-004; C005-T-024 |
 | The archive comes last | DOD-G-06 | DOD-G-06 |
 
@@ -114,9 +135,9 @@ under the spending rule of C005-T-024.
 | ID | Name | Goal | Exit criterion | Tasks |
 |---|---|---|---|---|
 | C004-M-01 | Evidence and transcripts kept | The cited evidence is in git and a copy of the development transcripts lies outside the repository | `git ls-files scripts/measure docs/chg004-usage` lists the measuring script, the backup script and the baseline documents; the backup archive exists in P-01's folder with the file count of the source | C004-T-001, C004-T-002 |
-| C004-M-02 | Baseline entries recorded | The built CLI computes usage entries by the assignment rule and the baseline entries of CHG-005 to CHG-007 are committed | the CLI tests of C004-TS-101, C004-TS-103, C004-TS-104, C004-TS-126, C004-TS-127, C004-TS-151, C004-TS-153, C004-TS-155, C004-TS-159 and C004-TS-164 pass; the stage tables built from C004-TS-109 to C004-TS-125, C004-TS-150, C004-TS-156 and C004-TS-160 to C004-TS-167 pass; `.sdd/usage.jsonl` holds baseline entries of CHG-005, CHG-006 and CHG-007, or the warning of each missing one is recorded | C004-T-003, C004-T-004, C004-T-005, C004-T-006, C004-T-007, C004-T-008, C004-T-009 |
+| C004-M-02 | Usage engine computes entries | The built CLI computes usage entries by the assignment rule, and `sdd usage` computes the baseline entries of a change with reading on | the CLI tests of C004-TS-101, C004-TS-103, C004-TS-104, C004-TS-126, C004-TS-127, C004-TS-151, C004-TS-153, C004-TS-155, C004-TS-159 and C004-TS-164 pass; the stage tables built from C004-TS-109 to C004-TS-125, C004-TS-150, C004-TS-156 and C004-TS-160 to C004-TS-167 pass, the `stateAt()` table with rows 1 to 3 of C004-TS-166 included | C004-T-003, C004-T-004, C004-T-005, C004-T-006, C004-T-007, C004-T-008 |
 | C004-M-03 | Workspace verbs | IDs in batches, the check command, changed IDs, review baselines and input packs work from the CLI | C004-TS-215 to C004-TS-219 and C004-TS-401 to C004-TS-421 pass, with the `--block` regression test | C004-T-010, C004-T-011, C004-T-012, C004-T-013 |
-| C004-M-04 | Gates measure and show | Gate events record usage and the revision kind; `gate show` prints the correction check, the impact of stale phases and the usage lines; `sdd estimate` prints ranges | C004-TS-102, C004-TS-106 to C004-TS-108, C004-TS-113 to C004-TS-116, C004-TS-128 to C004-TS-132, C004-TS-138 to C004-TS-143, C004-TS-152, C004-TS-154, C004-TS-157, C004-TS-158, C004-TS-303 to C004-TS-306, C004-TS-313 to C004-TS-315, C004-TS-317 to C004-TS-320, C004-TS-322 to C004-TS-332 pass, and the CLI tests of C004-TS-109 to C004-TS-112, C004-TS-117 to C004-TS-125, C004-TS-150, C004-TS-156 and C004-TS-160 to C004-TS-167 pass through gate events; the pending lists of the mirror tests are empty | C004-T-014, C004-T-015, C004-T-053, C004-T-016, C004-T-017, C004-T-018 |
+| C004-M-04 | Gates measure and show; baseline recorded | Gate events record usage and the revision kind; `gate show` prints the correction check, the impact of stale phases and the usage lines; `sdd estimate` prints ranges; after the CLI tests of the assignment rule, the baseline entries of CHG-005 to CHG-007 are committed | C004-TS-102, C004-TS-106 to C004-TS-108, C004-TS-113 to C004-TS-116, C004-TS-128 to C004-TS-132, C004-TS-138 to C004-TS-143, C004-TS-152, C004-TS-154, C004-TS-157, C004-TS-158, C004-TS-303 to C004-TS-306, C004-TS-313 to C004-TS-315, C004-TS-317 to C004-TS-320, C004-TS-322 to C004-TS-332 pass, and the CLI tests of C004-TS-109 to C004-TS-112, C004-TS-117 to C004-TS-125, C004-TS-150, C004-TS-156 and C004-TS-160 to C004-TS-167 pass through gate events; the pending lists of the mirror tests are empty; `.sdd/usage.jsonl` holds baseline entries of CHG-005, CHG-006 and CHG-007, or the warning of each missing one is recorded | C004-T-014, C004-T-015, C004-T-053, C004-T-009, C004-T-016, C004-T-017, C004-T-018 |
 | C004-M-05 | Scoped re-review proven | The critic reviews the input pack, the authors allocate in batches and lint once, and the scoped brief finds as many planted defects as the whole-phase brief | C004-TS-504 to C004-TS-506 pass; C004-TS-209 passes and C004-TS-208 passes 3 of 3 (or its 2 of 3 is recorded as a proposed waiver) within 8 USD; the replay record of C004-DOD-019 states `passed` | C004-T-019, C004-T-020, C004-T-021, C004-T-022, C004-T-023, C004-T-024 |
 | C004-M-06 | Conductor texts | The conductor, its skills, the gate protocol, the revise command and the auditor carry every rule of C004-CAP-02, C004-CAP-03 and C004-CAP-05 and the range rules | the `@text` scenarios of C004-CAP-02, C004-CAP-03 and C004-CAP-05, C004-TS-135 and C004-TS-137 pass; host packages generate with no finding; the replay record of C004-DOD-020 states `passed` | C004-T-025, C004-T-026, C004-T-027, C004-T-028, C004-T-029 |
 | C004-M-07 | Conductor evals at the floor | Every `@eval` scenario of the conductor and the auditor passes at its floor | each case of C004-TS-133, C004-TS-134, C004-TS-136, C004-TS-147, C004-TS-201, C004-TS-203 to C004-TS-206, C004-TS-210, C004-TS-213, C004-TS-222 and C004-TS-503 passes 3 of 3, or 9 of 10 after a 10-run check; every task sum is at most 5 USD | C004-T-030, C004-T-031, C004-T-032, C004-T-033, C004-T-034, C004-T-035, C004-T-036, C004-T-037, C004-T-038, C004-T-039 |
@@ -129,13 +150,13 @@ under the spending rule of C005-T-024.
 `sdd` in the Steps stands for `node <repository>/plugins/architect/scripts/sdd.mjs`, the bundle of the working tree. "The demo
 workspace" is a temporary git repository outside this repository made with `sdd init` and `sdd change new "Export to CSV"
 --profile full`, whose constitution sets `Read session usage | yes` and whose `CLAUDE_CONFIG_DIR` points at a folder with the
-sample transcripts of `tests/integration/chg004/` (C004-T-015). No step starts a paid session: the demos of C004-M-05 and
+sample transcripts of `tests/integration/chg004/` (C004-T-015). No step starts a paid session and no step reads a transcript of this repository: the demos of C004-M-05 and
 C004-M-07 read recorded result files.
 
 | After | Milestone | Steps | Expected result | Scenarios | Reason | Why |
 |---|---|---|---|---|---|---|
 | C004-T-002 | C004-M-01 | — | — | — | foundation | The milestone commits evidence and makes a copy of transcripts; no scenario of the spec covers either (`10-spec/10-context/scope.md` §1, plan items), and the later milestones show their use |
-| C004-T-009 | C004-M-02 | 1. `sdd usage 007`<br>2. `sdd usage 007` again, then `git diff --stat .sdd/usage.jsonl` | Step 1 prints the baseline entries of CHG-007, one per phase window, with totals, working time and `sdd` calls; step 2 appends nothing, prints the same entries and the diff is empty | C004-TS-126, C004-TS-151 | — | — |
+| C004-T-008 | C004-M-02 | 1. write the fixture workspace of the C004-TS-126 test with its sample transcripts into a temporary folder outside this repository (C004-T-008, step 4), set `CLAUDE_CONFIG_DIR` to its transcript folder and run `sdd usage 005` in it<br>2. note the size of its `.sdd/usage.jsonl`, run `sdd usage 005` again and compare the size | Step 1 prints three baseline entries of CHG-005 at 09:00, 11:00 and 13:00 with the totals 300, 500 and 700, and appends them; step 2 prints the same entries, appends nothing and the size is unchanged | C004-TS-126, C004-TS-151 | — | — |
 | C004-T-013 | C004-M-03 | 1. in the demo workspace, `sdd id next REQ --change 001 --count 3`<br>2. `sdd review-baseline 001 10-spec`, change one word of a requirement, then `sdd changes 001 --since review --phase 10-spec`<br>3. `sdd pack 001 --phase 10-spec --since review`<br>4. `sdd check 001` | Step 1 prints three IDs in ascending order; step 2 lists the changed requirement as modified with its linked IDs; step 3 prints the path of a pack under `packs/` that holds the requirement's text; step 4 prints the lint counts, the coverage line and no stale phase | C004-TS-402, C004-TS-405, C004-TS-415, C004-TS-215 | — | — |
 | C004-T-018 | C004-M-04 | 1. in the demo workspace with `10-spec` approved, `sdd change revise 001 10-spec --kind correction --reason "retention 45 days"`<br>2. `sdd gate show 001 10-spec`<br>3. `sdd estimate 001 10-spec` | Step 1 appends a Gate log row `**Revise** (correction)` and one usage entry; step 2 prints `Correction check: pass`, the Range line with `no recorded change` and the Measured line of the open window; step 3 prints the same range | C004-TS-315, C004-TS-303, C004-TS-326, C004-TS-131 | — | — |
 | C004-T-024 | C004-M-05 | 1. `node evals/harness/task-spend.mjs --label c004-t022 --task C004-T-022 --limit 8 --next-cap 1.50`<br>2. open the pair record and the replay record in `docs/chg004-evidence.md` | Step 1 prints six or seven sessions, each with `caps.usd` 1.50, and a sum of at most 8 USD; step 2 shows the scoped sum not below the whole-phase sum, C004-TS-208 per run, and the replay result `passed` | C004-TS-208, C004-TS-209, C004-DOD-019 | — | — |
@@ -154,17 +175,19 @@ suites as estimated there); the limit is the task's stop line of §1 rule 2.
 |---|---|---|---|---|
 | C004-T-022 planted-defect pair | 6, a seventh only for one failed run | 1.50 | 8.00 | 6.80 |
 | C004-T-030 round eval cases, probes | 8 | 0.50 | 5.00 | 2.40 |
-| C004-T-031 range and auditor cases, probes, `TS-714`, `TS-715` | 6 | 0.50 | 5.00 | 1.80 |
+| C004-T-031 range and auditor cases, probes, `TS-715` (`TS-714` not run) | 5 | 0.50 | 5.00 | 1.50 |
 | C004-T-032 to C004-T-038, counted runs | 9 each | 0.50 | 5.00 each | 2.70 each |
 | C004-T-039 auditor counted runs and reserve | 3, up to 7 more for one 10-run check | 0.50 | 5.00 | 0.90 to 3.00 |
 | C004-T-044 release regression evals, `toy-g3` left out (Q-toyg3-01) | 10 | 0.50 | 5.00 | 3.33 |
 | C004-T-045 routing suite, first 21 cases | 21 | 0.50 | 5.00 | 2.85 |
 | C004-T-046 routing suite, other 21 cases | 21 | 0.50 | 5.00 | 2.85 |
 | C004-T-047 Claude Code injection suite | 22 | 0.50 | 5.00 | 4.50 |
-| **Total** | **160 to 168** | | **78.00** | **about 44 to 46** |
+| **Total** | **159 to 167** | | **78.00** | **about 44 to 46** |
 
 The task limits add up to 78 USD; rule 5 of §1 stops the change at 75 USD for P-01. The release set of Q-release-02 is the
 0.1.1 evidence pattern without the first `toy-g3` session, whose 6.00 USD cap exception C004-NFR-104 does not allow
-(Q-toyg3-01, P-01's answer "Leave toy-g3 out"); `docs/release-0.2.0-evidence.md` names it as left out with that reason. Outside the runner: the Copilot injection
+(Q-toyg3-01, P-01's answer "Leave toy-g3 out"); `docs/release-0.2.0-evidence.md` names it as left out with that reason. For
+the same cap, `TS-714` of CHG-001 is not run (recorded sessions of 0.55 to 1.13 USD, E-118): the edited critic is checked by the
+pair of C004-T-022, and the gap stands with the other critic evals in `60-test-plan.md` §6.3. Outside the runner: the Copilot injection
 suite (C004-T-050, about 2.20 USD of Copilot AI Credits) and the measured pair (C004-T-048, plan usage bounded by its token
 stops).

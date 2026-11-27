@@ -33,7 +33,7 @@ conductor's notice reads (C004-REQ-116).
 | modify | `src/usage/index.ts` › `openWindowFigures()` | the only transcript read of `estimate` |
 | modify | `src/cli/commands.ts` › `ROWS` | row `estimate` (read-only, no writing row); removed from `PENDING_COMMANDS` |
 | add | `tests/unit/usage/estimate.test.ts` | ranges, sums of two windows, labels |
-| add | `tests/integration/chg004/` | test files of C004-TS-128 to C004-TS-132 and C004-TS-154 |
+| add | `tests/integration/chg004/` | test files of C004-TS-128 to C004-TS-132; the test file of C004-TS-154 with its row 1 |
 | modify | `tests/integration/chg006/C006-TS-112.test.ts`, `C006-TS-113.test.ts`, `tests/integration/chg005/C005-TS-146.test.ts` | `estimate` in their lists |
 
 ## Preconditions
@@ -46,7 +46,8 @@ conductor's notice reads (C004-REQ-116).
    counts their sum (C004-TS-130); other kinds, profiles and phases stay out (C004-TS-129).
 2. Label thin ranges; print `no recorded change` with exit 0.
 3. With reading on and an open window, print its figures and the words above the top when passed.
-4. Assert in C004-TS-154 that no transcript is opened for a range, a profile baseline, a threshold or a pass line.
+4. Assert in row 1 of C004-TS-154 that `estimate` prints the range with the transcript folder deleted, so no transcript is
+   read for a range; row 2 (the thresholds of `gate show`) is added by C004-T-018.
 5. Commit with the rebuilt bundle.
 
 ## Verification
@@ -56,5 +57,6 @@ conductor's notice reads (C004-REQ-116).
 
 ## Done when
 
-- [ ] C004-TS-128 to C004-TS-132 and C004-TS-154 pass
+- [ ] C004-TS-128 to C004-TS-132 pass, and row 1 of C004-TS-154 (its row 2, the thresholds of `gate show`, passes in
+      C004-T-018)
 - [ ] `estimate` writes nothing and reads transcripts only for the open window

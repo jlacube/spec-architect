@@ -92,3 +92,15 @@ status: draft
 - **Sources:** sdd-planner, C004-OA-005, C004-DOD-013, C004-DOD-018, DOD-G-02, Q-pair-01
 - **Answer:** Release commits don't move it (Recommended)
 - **Extracted instructions:** none
+
+## Round 5 — 2026-11-27
+
+### Q-evalclass-01 — Does any CHG-004 eval scenario count as high-risk under DOD-G-01?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** DOD-G-01 (`10-spec/70-dod.md`) leaves the classes to a release ADR of the plan, which does not exist; the plan assumed every case standard (`10-strategy.md` §1 rule 7). Each high-risk case adds seven sessions.
+- **Options:**
+  1. All standard, in an ADR (Recommended) — 3 counted runs per case; expected spend about 44 to 46 USD under the 75 USD stop; the planted-defect pair keeps its own floor; the classing and its reasons go into a release ADR for G3.
+  2. Single-author cases high-risk — C004-TS-213 (three rows) at 10 runs: 21 more sessions, about 6 USD expected, up to 10.50 USD at the cap.
+- **Sources:** sdd-critic (plan critique, CR-9), DOD-G-01, C004-RISK-022, C004-OA-004, C004-DOD-004
+- **Answer:** All standard, in an ADR (Recommended)
+- **Extracted instructions:** none

@@ -9,7 +9,7 @@ status: todo
 depends_on: [C004-T-045]
 implements: [C004-REQ-122, C004-REQ-212]
 satisfies_ac: [C004-AC-122.1, C004-AC-212.1]
-verified_by: [C004-TS-148, C004-TS-221]
+verified_by: [C004-TC-177]
 components: [C004-COMP-010, C004-COMP-014]
 risk_refs: []
 estimate: S
@@ -28,23 +28,27 @@ runs", bind it.
 
 | Kind | Target | Change |
 |---|---|---|
-| add | `evals/results/` | the suite's result records, labelled `c004-t046` |
+| add | `evals/results/` | the suite's result files, one per call, labelled `c004-t046` |
 | modify | `docs/chg004-evidence.md`, `docs/release-0.2.0-evidence.md` | session table; per case its result; the ratio over 42 runs |
 
 ## Preconditions
 
-- C004-T-045 done; the split named in its evidence.
+- C004-T-045 done; the split and the way of the pre-call sum named in its evidence.
 
 ## Step outline (no production code)
 
-1. Run the 21 cases that C004-T-045 did not run, as that task did.
-2. Compute the ratio of passed runs over the 42; below 90 % the task is set `blocked` and the conductor takes it to P-01.
-3. Commit the result records and the evidence.
+1. Run the 21 cases that C004-T-045 did not run, as that task did: one call per case with `--runs 1 --max-cost-usd 0.50
+   --label c004-t046`, each only while the pre-call sum, taken as C004-T-045 step 2 settled, plus 0.50 USD stays at or under
+   5 USD.
+2. Compute the ratio of passed runs over the 42; below 90 % the task is set `blocked` and the conductor takes it to P-01
+   (rule 4).
+3. Commit the result files and the evidence.
 
 ## Verification
 
-- `node evals/delegation/suite.mjs --auth subscription --runs 1 --case <pattern> --label c004-t046 --max-cost-usd <rest of the limit>`
-- `node evals/harness/task-spend.mjs --label c004-t046 --task C004-T-046 --limit 5 --next-cap 0.50` after the last call
+- `node evals/delegation/suite.mjs --auth subscription --runs 1 --case <case name> --max-cost-usd 0.50 --label c004-t046`, once per case
+- `node evals/harness/task-spend.mjs --label c004-t046 --task C004-T-046 --limit 5 --next-cap 0.50` after the last call, or the
+  hand sum of C004-T-045 step 2
 
 ## Done when
 

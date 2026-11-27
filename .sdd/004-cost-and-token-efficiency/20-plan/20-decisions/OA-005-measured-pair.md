@@ -20,14 +20,17 @@ What binds the choice:
 
 - **Version.** The pair is measured with the Architect version that the next release ships (C004-REQ-120 rationale, critic re-review
   point 6; `../../10-spec/10-context/scope.md` §6). The README of that release reports it, so the pair runs after the final
-  implementation commit and its bundle and packages (C004-DOD-013, C004-DOD-014) and before the release commit, with agent files
-  unchanged in between.
+  implementation commit and its bundle (C004-DOD-013) and before the release commit, with agent files unchanged in between. The
+  Claude Code plugin of that version is the folder `plugins/architect/` at that commit: the packages of C004-DOD-014 are the
+  Copilot and OpenCode packages, and no Claude Code plugin artifact exists before the release (critic CR-5).
 - **No toy chain figure.** The toy chain of C004-DEC-005 (58.17 USD notional, 16 sessions) has no token figures and is not used.
 - **Unit and working time.** Total with cache reads and output beside it (C004-DEC-005 item 2); working time never counts waiting for
   P-01 (Q-speed-01).
 - **Measuring tools.** The usage verb totals a change's phase windows where usage reading is on (C004-REQ-104 to C004-REQ-110); a
   plain session has no change and no gate, so its totals come from the measuring script `scripts/measure/session-usage.mjs`, the
-  method the usage verb takes over (E-109 to E-112).
+  method the usage verb takes over (E-109 to E-112). A clone at a commit before CHG-006 holds neither the usage verb nor the
+  script, so both run from this repository: the bundle of the plugin folder from the clone's root, the script over the plain
+  transcript.
 - **Sizes for spend.** CHG-006 (lite) took 0.86 M, 2.76 M and 2.03 M tokens to its first G3, 5.65 M; working time per lite phase:
   ideation 27 to 38 min, spec 1.4 to 2.4 h, plan 1.3 to 1.9 h (C004-OA-003, Problem). The lite target is 8.9 M per change
   (C004-NFR-101, indicative). No plain-session figure exists.
@@ -66,8 +69,9 @@ Out of scope: the sourced statement (C004-REQ-119), the README wording, and the 
 ## Candidates
 
 - **A — Replay of CHG-006 in two clean clones:** two fresh clones of this repository at the last commit before CHG-006 was created,
-  outside the working repository. Architect side: the release-candidate plugin installed from the packages of C004-DOD-014, usage
-  reading on in the clone's constitution, `/architect:new` with CHG-006's request, run to its first G3 approval. Plain side: the rule
+  outside the working repository. Architect side: the plugin folder `plugins/architect/` of this repository at the final
+  implementation commit, loaded for the clone's sessions with `claude --plugin-dir`, the installed marketplace copy disabled so
+  that exactly one Architect plugin loads (C004-T-048), usage reading on in the clone's constitution, `/architect:new` with CHG-006's request, run to its first G3 approval. Plain side: the rule
   above. P-01 answers both sides from CHG-006's questions logs, and answers fresh, noted as such, where no logged answer fits. Results
   compared with the archived CHG-006 spec and plan, and with defect D-001 of CHG-006, which its implementation found (C006-T-005).
 - **B — The next real small change, live:** a lite change P-01 names from the backlog, planned in two clones at the release
@@ -130,8 +134,11 @@ ranges and targets that the README sits beside count idea to the last G3 approva
 report a different unit from every other figure an adopter sees, and would leave out the task plan, the part a plain session
 produces most directly.
 
-- **Sessions:** two main sessions on REF-WIN, one per clone, after the final implementation commit and its packages, before the
-  release commit; the Architect side measured by the usage verb in its clone, the plain side by the measuring script.
+- **Sessions:** two main sessions on REF-WIN, one per clone, after the final implementation commit, before the release commit;
+  the Architect side loads the plugin folder of that commit with `--plugin-dir` (marketplace install disabled) and is measured by
+  that folder's usage verb run from its clone's root, the plain side by the measuring script of this repository. This source
+  changes no score: it uses existing Claude Code options and no new tooling, and the version measured is still the one the
+  release ships.
 - **Spend proposed:** subscription plan usage, no eval runner, so no USD cap applies; the conductor stops and asks P-01 when the
   Architect side passes 8.9 M tokens (the indicative lite target of C004-NFR-101, about 1.6 times CHG-006's first pass) or the plain
   side passes 3 M tokens; pacing by P-01's 5-hour and weekly limits.

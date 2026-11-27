@@ -10,7 +10,7 @@ status: todo
 depends_on: [C004-T-051]
 implements: [C004-REQ-401, C004-REQ-206, C004-REQ-213, C004-REQ-312, C004-REQ-310, C004-REQ-311]
 satisfies_ac: [C004-AC-401.1, C004-AC-206.1, C004-AC-213.1, C004-AC-312.1, C004-AC-310.1, C004-AC-311.1]
-verified_by: [C004-TS-401, C004-TS-315]
+verified_by: [C004-TC-196]
 components: [C004-COMP-008]
 risk_refs: []
 estimate: S

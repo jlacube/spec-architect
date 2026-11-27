@@ -9,7 +9,7 @@ status: todo
 depends_on: [C004-T-018]
 implements: [C004-REQ-206]
 satisfies_ac: [C004-AC-206.1]
-verified_by: [C004-TS-208]
+verified_by: [C004-TC-173, C004-TC-192]
 components: [C004-COMP-012]
 risk_refs: []
 estimate: S
@@ -31,7 +31,7 @@ first plugin text task; the pair (C004-T-022) reads this text.
 |---|---|---|
 | modify | `plugins/architect/agents/sdd-critic.md` | the rule at line 22, changed in place; the file stays 26 lines (`wiring.test.ts:347`, `:355`) |
 | modify | `plugins/architect/skills/critique-rubrics/SKILL.md` › section `Re-review of a revision` | becomes the re-review section for both cases, with the pack and `reviewed_ids` |
-| modify | `evals/cap07/TS-714.eval.mjs` › `BRIEF` | the brief names an input pack written by `sdd pack` on its fixture (`30-impact/regression-set.md` §3); no session in this task |
+| modify | `evals/cap07/TS-714.eval.mjs` › `BRIEF` | the brief names an input pack written by `sdd pack` on its fixture (`30-impact/regression-set.md` §3); no session in this task, and no task of CHG-004 runs it (C004-T-031, Intent) |
 
 ## Preconditions
 
@@ -41,7 +41,9 @@ first plugin text task; the pair (C004-T-022) reads this text.
 
 1. Rewrite line 22 of the critic in place, keeping the line count.
 2. Rewrite the re-review section of `critique-rubrics`; leave the `Rubric — plan` section untouched (`C007-TS-205`).
-3. Update the brief of `TS-714` to name a pack; its one run is in C004-T-031.
+3. Update the brief of `TS-714` to name a pack, so that the case stays consistent with the critic; it is not run in CHG-004,
+   since its sessions cost more than the 0.50 USD cap of C004-NFR-104 (C004-T-031, Intent); the pair of C004-T-022 checks
+   the edited critic.
 4. Run the structure checks and the generator; commit.
 
 ## Verification

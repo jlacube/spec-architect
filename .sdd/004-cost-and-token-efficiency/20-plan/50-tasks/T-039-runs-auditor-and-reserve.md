@@ -39,6 +39,8 @@ session.** The rules of `10-strategy.md` §1, "Paid runs", bind it. More than on
 ## Step outline (no production code)
 
 1. Before each call run `node evals/harness/task-spend.mjs --label c004-t039 --task C004-T-039 --limit 5 --next-cap 0.50`.
+   Pass no `--cap-exception` and run no row whose session cap in `evals/harness/caps.mjs` is above 0.50 USD (rule 2); a
+   failed run is recorded and the other runs go on until the case can no longer reach its floor (rule 4).
 2. Run C004-TS-222 three times; copy the table after each call.
 3. If one case ended 2 of 3 elsewhere, run its seven further sessions here while the script says `start`; record 9 of 10 or
    fewer. If two or more did, the conductor takes them to P-01 with their cost.

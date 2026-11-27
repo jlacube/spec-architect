@@ -88,7 +88,8 @@ onwards; the three impact files share one numbering (blast radius E-132 to E-171
    `errors.md` and the CLI contracts of CHG-001 and CHG-002. The CHG-004 files (`hooks-contract-delta.md`, `errors.md`, `sdd-cli-delta.md`) are invisible to them until the
    tests add `specFile("004", …)`; the helper resolves a change in `.sdd/` or in `_archive/` (`tests/helpers/spec-file.ts`).
 8. **Usage reading must be a no-op with no constitution.** About 26 test files run a gate event through the CLI on workspaces without `_constitution/`
-   (`regression-set.md` §4); the setting is read first (C004-REQ-102), so a missing file reads as off and no path is resolved. [ASSUMPTION: a missing constitution reads as `no`; the spec text (C004-IF-003 §1) is silent on a missing file]
+   (`regression-set.md` §4); the setting is read first (C004-REQ-102), and usage reading is off in every case but an explicit `yes`: "no file, no section, no row, any other value"
+   (C004-IF-003 §1 item 2), so a missing file reads as off and no path is resolved (§1 item 3).
 9. **Sessions of this repository do not load the repository's plugin texts.** The skills of the running session come from the installed 0.1.1 plugin (architecture §5),
    so an edited skill or agent text takes effect in this repository only after the release; the CLI built in the implementation is the one that reads transcripts.
 10. **Size.** The conductor's inlined skills total 47,867 characters of 64,000 (E-10); `sdd-conventions` (9,089) is inlined into all ten agents, so its growth costs ten times.

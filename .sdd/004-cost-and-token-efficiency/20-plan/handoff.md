@@ -21,11 +21,11 @@ the repository root.
 4. `10-spec/30-nfr/nfr.md`, `10-spec/60-architecture/architecture.md` and `10-spec/70-dod.md`.
 5. `.sdd/004-cost-and-token-efficiency/20-plan/10-strategy.md`: approach, paid runs, final implementation commit, milestones,
    demos and eval spend; then `40-work-breakdown.md`.
-6. Your task file in `20-plan/50-tasks/`, the decisions it names in `20-plan/20-decisions/` (C004-ADR-001 to C004-ADR-006), its
+6. Your task file in `20-plan/50-tasks/`, the decisions it names in `20-plan/20-decisions/` (C004-ADR-001 to C004-ADR-007), its
    cases in `20-plan/60-test-plan.md` and its risks in `20-plan/70-risks.md`.
 7. `20-plan/30-impact/`: `regression-set.md` for the tests that your files reach, `hotspots.md` §3 and `blast-radius.md` §3 and §4.
 8. `20-plan/questions-log.md` with P-01's answers (Q-release-02, Q-pair-01, Q-idblock-01, Q-extraction-01, Q-g2order-01,
-   Q-toyg3-01, Q-finalcommit-01); `20-plan/75-rollout.md` before a revert, before the release and before the archive.
+   Q-toyg3-01, Q-finalcommit-01, Q-evalclass-01); `20-plan/75-rollout.md` before a revert, before the release and before the archive.
 
 ## Rules
 
@@ -33,14 +33,15 @@ the repository root.
 - Do not change approved artifacts: nothing under `10-spec/`, and in `20-plan/` nothing but the report fields. A spec defect, or
   a plan step that cannot be done as written, is reported with `defect add` and the task set `blocked`; no workaround
   (`10-strategy.md` §1, "Spec defects"). Tick no box in a task file: the body is inside the approval hash (C004-RISK-028).
-- Do not re-decide what an ADR decides. Where the module table of C004-ADR-003 still describes the `/architect:new` pass of
-  CR-15's rejected option, the spec governs (`10-strategy.md` §1).
+- Do not re-decide what an ADR decides.
 
 **Order**
 - Work in the order of the list below. While a task is `blocked`, go on with the next entry whose `depends_on` are all `done`.
-  C004-T-009 waits for P-01's G0 amendment; the list goes on with C004-T-010 meanwhile.
+  C004-T-009 starts only after C004-T-053 and then waits for P-01's G0 amendment; the list goes on with C004-T-016 meanwhile.
 - Write the tests listed in a task's `verified_by` first, see them fail for the missing behaviour, then implement. A TS listed by
-  several tasks has its test file written by the first task that can make every row pass, as its Step outline says.
+  several tasks has its test file written by the first task that can make every row pass, as its Step outline says; where the
+  test plan splits its rows between two tasks, each task writes and passes the rows its done-check names (`10-strategy.md` §1,
+  "Scenario tests"). A TC in `verified_by` is the task's own check in `60-test-plan.md`.
 - Tasks that edit `src/cli/commands.ts`, `src/gate/gate.ts`, `tests/integration/cli/frontend.test.ts`,
   `tests/guards/writing-commands.test.ts` or `tests/guards/bash-corpus.json` run one after another, never in parallel
   (C004-RISK-002, C004-RISK-003, C004-RISK-007).
@@ -56,12 +57,13 @@ the repository root.
 
 **Paid runs** (`10-strategy.md` §1, "Paid runs", and C004-NFR-104; nothing here loosens them)
 - Start eval sessions only in the eval tasks, with the command of their Verification, `--auth subscription`, the task's label and
-  `--task`, after `node evals/harness/task-spend.mjs` printed `next session: start`; never with another tier, auth mode or cap
-  exception than the task names.
+  `--task` (the routing suite takes the label only), after the pre-call check of the task allowed the call; never with another
+  tier or auth mode than the task names, never with `--cap-exception`, and never at a session cap above 0.50 USD outside the
+  planted-defect pair of C004-T-022 (C004-NFR-104).
 - Extend the session table of `docs/chg004-evidence.md` after each call, before the next one. At a stop, commit the result files
   and the evidence before you set the task `blocked`. A failed run is not repeated, regraded or left out of the table to get
   round a stop.
-- The first `toy-g3` session of the 0.1.1 pattern is not run (Q-toyg3-01). The measured pair of C004-T-048 runs outside the runner
+- The first `toy-g3` session of the 0.1.1 pattern is not run (Q-toyg3-01), nor `TS-714` of CHG-001 (C004-T-031). The measured pair of C004-T-048 runs outside the runner
   and stops at 8.9 M (Architect) or 3 M (plain) tokens for P-01.
 - "The working tree is clean" before a counted run means that this command prints nothing:
   `git status --porcelain -- src tests plugins scripts evals bench docs package.json .sdd/004-cost-and-token-efficiency`.
@@ -87,7 +89,8 @@ the repository root.
 - After each `task set` and each `defect add`, commit the files under `.sdd/` that the CLI rewrote for it in a commit of their
   own (`CHG-004: C004-T-001 done (<short sha>)`), never in a task commit, so the tree is clean before a paid run.
 - Run `sdd` only through the bundle of this repository, from its root: `node plugins/architect/scripts/sdd.mjs`, as last built
-  and committed; not an installed plugin or another checkout. Run no `sdd` command while `npm run build` or `npm run check` runs.
+  and committed; not an installed plugin or another checkout. C004-T-048 alone runs that bundle from the root of its clone, by
+  its absolute path. Run no `sdd` command while `npm run build` or `npm run check` runs.
 - Every `--note`, `--reason` and `--summary` value, and every report field edited by hand, is a single line.
 - Never push, tag, publish or open a pull request outside C004-T-051, and there only with P-01's go-ahead at each step. Approve no
   gate and run no `change revise`; `stale check 004` runs where a task says so, and `archive 004` only in C004-T-052, on P-01's
@@ -100,18 +103,18 @@ the repository root.
 | 2 | C004-T-002 | Developer transcript backup script, run once before the extraction | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-002-transcript-backup.md` |
 | 3 | C004-T-003 | Usage setting, transcript folder, usage record and `sdd usage` with reading off | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-003-usage-setting-and-record.md` |
 | 4 | C004-T-004 | Transcript reader: chunked lines, facts only, unreadable counts | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-004-transcript-reader.md` |
-| 5 | C004-T-005 | Gate history and phase windows | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-005-history-and-windows.md` |
+| 5 | C004-T-005 | Gate history, state of a change at a time, and phase windows | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-005-history-and-windows.md` |
 | 6 | C004-T-006 | Naming rule and turn rule, each behind one function with its own scenario table | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-006-naming-and-turn-rules.md` |
 | 7 | C004-T-007 | Request assignment, measures and usage entries | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-007-assignment-measures-entries.md` |
 | 8 | C004-T-008 | Baseline entries through `sdd usage` with reading on | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-008-baseline-entries.md` |
-| 9 | C004-T-009 | One-time extraction of the baseline entries of CHG-005 to CHG-007 | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-009-one-time-extraction.md` |
-| 10 | C004-T-010 | `sdd id next --count` and the `--block` fix | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-010-id-next-count.md` |
-| 11 | C004-T-011 | `sdd check` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-011-check-command.md` |
-| 12 | C004-T-012 | Change-set engine: changed and linked IDs, review baselines and `sdd changes` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-012-change-set-engine.md` |
-| 13 | C004-T-013 | Input packs: `sdd pack` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-013-input-packs.md` |
-| 14 | C004-T-014 | Revision kind: `--kind` on `change revise` and `gate record` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-014-revision-kind.md` |
-| 15 | C004-T-015 | Usage entries at gate events and the Usage cell | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-015-usage-at-gate-events.md` |
-| 16 | C004-T-053 | CLI scenario tests of the assignment rule through gate events | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-053-assignment-cli-scenarios.md` |
+| 9 | C004-T-010 | `sdd id next --count` and the `--block` fix | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-010-id-next-count.md` |
+| 10 | C004-T-011 | `sdd check` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-011-check-command.md` |
+| 11 | C004-T-012 | Change-set engine: changed and linked IDs, review baselines and `sdd changes` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-012-change-set-engine.md` |
+| 12 | C004-T-013 | Input packs: `sdd pack` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-013-input-packs.md` |
+| 13 | C004-T-014 | Revision kind: `--kind` on `change revise` and `gate record` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-014-revision-kind.md` |
+| 14 | C004-T-015 | Usage entries at gate events and the Usage cell | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-015-usage-at-gate-events.md` |
+| 15 | C004-T-053 | CLI scenario tests of the assignment rule through gate events | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-053-assignment-cli-scenarios.md` |
+| 16 | C004-T-009 | One-time extraction of the baseline entries of CHG-005 to CHG-007 | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-009-one-time-extraction.md` |
 | 17 | C004-T-016 | Gate summary: correction check and impact of stale phases | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-016-gate-summary-change-lines.md` |
 | 18 | C004-T-017 | Estimator and `sdd estimate` | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-017-estimator.md` |
 | 19 | C004-T-018 | Gate summary: range, measured, target and quality lines | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-018-gate-summary-usage-lines.md` |
@@ -129,7 +132,7 @@ the repository root.
 | 31 | C004-T-040 | Docs: README usage reading, C004-NFR-101 in place of C001-NFR-106, plugin README | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-040-docs-usage-and-nfr.md` |
 | 32 | C004-T-041 | README comparison with a plain session, sourced, and its review record | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-041-readme-comparison.md` |
 | 33 | C004-T-030 | Round eval cases with their fixture and probes (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-030-round-eval-cases.md` |
-| 34 | C004-T-031 | Range and auditor eval cases with probes, `TS-714` and `TS-715` once (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-031-range-and-auditor-eval-cases.md` |
+| 34 | C004-T-031 | Range and auditor eval cases with probes, and `TS-715` once (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-031-range-and-auditor-eval-cases.md` |
 | 35 | C004-T-032 | Counted runs: re-review after a fixed blocker or major, rows 1 to 3 (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-032-runs-re-review-a.md` |
 | 36 | C004-T-033 | Counted runs: re-review row 4 and the budget after two re-reviews, rows 1 and 2 (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-033-runs-re-review-b.md` |
 | 37 | C004-T-034 | Counted runs: budget after two re-reviews, rows 3 and 4, and the first minor-only row (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-034-runs-budget-and-minor.md` |
@@ -190,7 +193,7 @@ frontmatter `status` and fill `report.commit`, `report.completed_at` and `report
   of C004-TS-208 has P-01's answer on the proposed waiver (C004-DOD-012).
 - Every stop of a paid run and of the measured pair has P-01's answer with its date; the eval spend of the change stayed within
   the task limits and the 75 USD stop, or P-01 raised it.
-- `docs/demos/004-cost-and-token-efficiency/` holds one folder per carrier task: C004-T-009, C004-T-013, C004-T-018, C004-T-024,
+- `docs/demos/004-cost-and-token-efficiency/` holds one folder per carrier task: C004-T-008, C004-T-013, C004-T-018, C004-T-024,
   C004-T-029, C004-T-039, C004-T-043 and C004-T-051.
 - 0.2.0 is published with P-01: npm, the host packages, the marketplace entry, the tag `v0.2.0` and the GitHub release.
 - No open defect of CHG-004 (DOD-G-07), and `20-plan` is approved immediately before the archive.

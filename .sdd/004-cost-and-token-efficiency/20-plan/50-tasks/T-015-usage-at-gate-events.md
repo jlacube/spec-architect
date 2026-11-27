@@ -9,7 +9,7 @@ status: todo
 depends_on: [C004-T-014]
 implements: [C004-REQ-104, C004-REQ-312, C004-REQ-102, C004-REQ-106, C004-NFR-201]
 satisfies_ac: [C004-AC-104.1, C004-AC-312.1, C004-AC-102.1, C004-AC-106.1]
-verified_by: [C004-TS-102, C004-TS-106, C004-TS-107, C004-TS-108, C004-TS-157, C004-TS-158, C004-TS-113, C004-TS-114, C004-TS-115, C004-TS-116, C004-TS-322, C004-TS-323, C004-TS-324, C004-TS-325]
+verified_by: [C004-TS-102, C004-TS-106, C004-TS-107, C004-TS-108, C004-TS-157, C004-TS-158, C004-TS-113, C004-TS-114, C004-TS-115, C004-TS-116, C004-TS-322, C004-TS-323, C004-TS-324, C004-TS-325, C004-TS-332]
 components: [C004-COMP-002, C004-COMP-006]
 risk_refs: []
 estimate: L
@@ -34,7 +34,7 @@ for the 26 test files that run gate events today.
 | modify | `src/cli/commands.ts` › `gateApprove`, `changeRevise`, `changeStop`, `gateRecord` | pass the event and print the warnings |
 | modify | `src/cli/errors.ts` › `CATALOGUE` | WARN-CLI-003; removed from `PENDING_CODES` |
 | add | `tests/integration/chg004/fixtures.ts` | the fixture workspace with a constitution and the sample transcript folder, beside `tests/integration/cap08/gate-fixture.ts`, which stays unedited |
-| add | `tests/integration/chg004/` | test files of C004-TS-106 to C004-TS-108, C004-TS-113 (every row, marker search over every written file and the output), C004-TS-114 to C004-TS-116, C004-TS-157, C004-TS-158 and C004-TS-322 to C004-TS-325 |
+| add | `tests/integration/chg004/` | test files of C004-TS-106 to C004-TS-108, C004-TS-113 (every row, marker search over every written file and the output), C004-TS-114 to C004-TS-116, C004-TS-157, C004-TS-158 and C004-TS-322 to C004-TS-325; the usage entry step in the test file of C004-TS-332 (C004-T-014) |
 | modify | `tests/integration/faults.test.ts` | the append of `.sdd/usage.jsonl` as the one write that must not fail a gate event |
 
 ## Preconditions
@@ -62,7 +62,8 @@ for the 26 test files that run gate events today.
 
 ## Done when
 
-- [ ] The scenario tests in `verified_by` pass, each Examples row a case
+- [ ] The scenario tests in `verified_by` pass, each Examples row a case; C004-TS-332 passes whole, its usage entry step
+      included
 - [ ] 0 marker strings in any written file or output of the C004-TS-113 run
 - [ ] Every existing gate-event test passes unchanged
 - [ ] A failed append exits 0 with WARN-CLI-003 and leaves the gate event and the record as they were

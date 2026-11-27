@@ -44,7 +44,9 @@ append nothing (C004-REQ-111; C004-IF-003 §9). This is the verb that C004-T-009
    WARN-CLI-004 naming the change and what is missing, no request of the change in the transcripts gives WARN-CLI-004; each
    appends nothing.
 3. Otherwise build the entries of every window in time order with `baseline: true` and append them in one atomic rewrite.
-4. Write the seven scenario tests; run them with the setting on and with `CLAUDE_CONFIG_DIR` set to the fixture folder.
+4. Write the seven scenario tests; run them with the setting on and with `CLAUDE_CONFIG_DIR` set to the fixture folder. Let the
+   fixture builder write the workspace of C004-TS-126 with its sample transcripts into a folder that the caller names, so
+   that the demo of `10-strategy.md` §4 runs the CLI on it; no transcript of this repository is read.
 5. Commit with the rebuilt bundle.
 
 ## Verification
@@ -52,9 +54,12 @@ append nothing (C004-REQ-111; C004-IF-003 §9). This is the verb that C004-T-009
 - `npm run typecheck`
 - `npm test -- chg004`, `npm test -- integration/cli`
 - `npm run build`, then `git status --porcelain plugins/architect/scripts` after the commit prints nothing
+- Demo run: perform the Steps of the row whose After names this task in `20-plan/10-strategy.md` §4, compare with its Expected
+  result and record the output in `docs/demos/004-cost-and-token-efficiency/C004-T-008/`
 
 ## Done when
 
 - [ ] C004-TS-126, C004-TS-127, C004-TS-151, C004-TS-153, C004-TS-155, C004-TS-159 and C004-TS-164 pass
 - [ ] A failed run leaves `.sdd/usage.jsonl` byte for byte as before
 - [ ] WARN-CLI-002 and WARN-CLI-004 are in the catalogue and no longer pending in the mirror test
+- [ ] Demo run gave its Expected result; evidence is in `docs/demos/004-cost-and-token-efficiency/C004-T-008/`

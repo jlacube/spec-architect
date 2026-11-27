@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "allocated": { "CAP": 5, "REQ": 104, "GOAL": 9, "NG": 7, "AS": 5, "CON": 11, "INV": 5, "IF": 7, "COMP": 17, "TS": 509, "OA": 11, "ADR": 6, "T": 53, "M": 10, "RISK": 34, "TC": 196, "RB": 10 },
+  "allocated": { "CAP": 5, "REQ": 104, "GOAL": 9, "NG": 7, "AS": 5, "CON": 11, "INV": 5, "IF": 7, "COMP": 17, "TS": 509, "OA": 11, "ADR": 7, "T": 53, "M": 10, "RISK": 35, "TC": 197, "RB": 10 },
   "blocks": [],
   "tombstones": []
 }

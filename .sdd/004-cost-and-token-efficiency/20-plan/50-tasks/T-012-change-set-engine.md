@@ -36,7 +36,7 @@ baseline.
 | modify | `src/cli/errors.ts` › `CATALOGUE` | ERR-CLI-023; removed from `PENDING_CODES` |
 | modify | `src/cli/writing-commands.ts`, `tests/guards/bash-corpus.json` | writing row `review-baseline` with three corpus cases |
 | add | `tests/unit/gate/revise.test.ts`, `tests/unit/model/graph-text.test.ts` | direct tests of `changedIds()`, `linkedIds()`, `baselineAt()` (no direct test exists, E-138); one packed-range case per definition form |
-| add | `tests/integration/chg004/` | test files of C004-TS-405 to C004-TS-414 |
+| add | `tests/integration/chg004/` | test files of C004-TS-405 to C004-TS-412 and C004-TS-414; the test file of C004-TS-413 with its rows 1 to 3 (`changes`) |
 | modify | `tests/integration/chg006/C006-TS-112.test.ts`, `C006-TS-113.test.ts`, `tests/integration/chg005/C005-TS-146.test.ts` | the new verbs in their lists |
 
 ## Preconditions
@@ -53,7 +53,7 @@ baseline.
    for a phase in revision (`TS-814` of CHG-001 unchanged).
 4. Add `sdd review-baseline` and `sdd changes` with their output of C004-IF-001 and C004-IF-004 §2 and §3; ERR-CLI-023 names
    the missing baseline.
-5. Write the unit tests and the ten scenario tests.
+5. Write the unit tests and the ten scenario tests; C004-TS-413 gets its rows 1 to 3 here, and C004-T-013 adds rows 4 to 6.
 6. Commit with the rebuilt bundle.
 
 ## Verification
@@ -64,7 +64,8 @@ baseline.
 
 ## Done when
 
-- [ ] C004-TS-405 to C004-TS-414 pass
+- [ ] C004-TS-405 to C004-TS-412 and C004-TS-414 pass, and rows 1 to 3 of C004-TS-413 (the `changes` rows; its `pack` rows
+      pass in C004-T-013)
 - [ ] Approval hashes of this repository are unchanged by the model refactor
 - [ ] `changes` writes nothing; `review-baseline` writes only `review-baseline.json`
 - [ ] No `--since` value reaches git as an option

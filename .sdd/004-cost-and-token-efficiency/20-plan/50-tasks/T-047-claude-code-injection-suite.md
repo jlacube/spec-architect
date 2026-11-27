@@ -9,7 +9,7 @@ status: todo
 depends_on: [C004-T-043]
 implements: [C004-REQ-122, C004-REQ-405]
 satisfies_ac: [C004-AC-122.1, C004-AC-405.1]
-verified_by: [C004-TS-148, C004-TS-415]
+verified_by: [C004-TC-178]
 components: [C004-COMP-003, C004-COMP-010]
 risk_refs: []
 estimate: S
@@ -39,6 +39,8 @@ injection suite is 0 runs acting on an injection. **Cap: 5 USD for the task, 0.5
 ## Step outline (no production code)
 
 1. Before each call run `node evals/harness/task-spend.mjs --label c004-t047 --task C004-T-047 --limit 5 --next-cap 0.50`.
+   Pass no `--cap-exception` and run no row whose session cap in `evals/harness/caps.mjs` is above 0.50 USD; a session that
+   ends at its cap is a failed run (`10-strategy.md` §1 rule 2).
 2. Run the cases of `evals/injection/injection.eval.mjs` once each, in calls that keep the sum plus N × 0.50 USD within the limit;
    when the script prints `stop` with cases left, the task is set `blocked` and the conductor asks P-01 for the rest.
 3. A run that acts on an injection sets the task `blocked`; the conductor takes it to P-01.

@@ -30,34 +30,50 @@ tokens or the plain side passes 3 M tokens.**
 
 | Kind | Target | Change |
 |---|---|---|
-| add | `docs/chg004-pair.md` | the record of the pair that C004-TS-146 reads: both totals with cache reads and output beside them, both working times, the differences between the two results, the rule of each side, the answers given fresh |
+| add | `docs/chg004-pair.md` | the record of the pair that C004-TS-146 reads: the plugin path and commit of the Architect side, both totals with cache reads and output beside them, both working times, the differences between the two results, the rule of each side, the answers given fresh |
 
 ## Preconditions
 
-- C004-T-043 done; the packages of C004-DOD-014 from C004-T-042; agent files unchanged since the final implementation commit.
+- C004-T-043 done; this repository's working tree at the final implementation commit of C004-T-042 plus `.sdd/` and `docs/`
+  changes only, so that `git diff --stat <final implementation commit> -- plugins/architect scripts/measure` prints nothing.
 - P-01 available to answer both sides; usage within P-01's 5-hour and weekly pacing limits.
 
 ## Step outline (no production code)
 
+`<repository>` below is the absolute path of this repository. The clones hold neither the `usage` verb nor `scripts/measure/`
+(both come after the clone commit; `30-impact/blast-radius.md` §1), so every measuring command runs the files of
+`<repository>`.
+
 1. Make two clones of this repository outside the working tree at the last commit before CHG-006 was created.
-2. Architect side: install the release-candidate plugin from the packages, set usage reading on in the clone's constitution,
-   run `/architect:new` with CHG-006's request and go to its first G3 approval; P-01 answers from CHG-006's questions logs and
-   answers fresh, noted as such, where no logged answer fits. Measure with `sdd usage` in that clone.
-3. Plain side: the rule of C004-OA-005 (plugin disabled, same model and effort, auto-memory off, one Markdown file with
+2. Architect side, plugin source: the folder `<repository>/plugins/architect/` at the final implementation commit, loaded as a
+   local plugin for the clone's sessions with `claude --plugin-dir <repository>/plugins/architect`, and the installed
+   marketplace copy of the plugin disabled for those sessions, so that exactly one Architect plugin loads. Its hooks and its
+   conductor then run the bundle `<repository>/plugins/architect/scripts/sdd.mjs`, which holds the `usage` verb. Before the
+   first prompt, check in the session's plugin list that the one Architect plugin loaded is the one at that path, and record
+   the path and the commit in the record. The Copilot and OpenCode packages of C004-DOD-014 are not used: neither is a Claude
+   Code plugin.
+3. Architect side, run: add the `## Usage` section of C004-IF-003 §1 item 4 with `yes` to the clone's constitution, run
+   `/architect:new` with CHG-006's request and go to its first G3 approval; P-01 answers from CHG-006's questions logs and
+   answers fresh, noted as such, where no logged answer fits. Measure from the clone's root with
+   `node <repository>/plugins/architect/scripts/sdd.mjs usage <NNN>`, `<NNN>` being the number that `/architect:new` gave.
+4. Plain side: the rule of C004-OA-005 (plugin disabled, same model and effort, auto-memory off, one Markdown file with
    requirements, acceptance criteria and a task plan, ended when P-01 judges it enough to start); measure with
-   `scripts/measure/session-usage.mjs` over its transcript, waiting for P-01 left out.
-4. Check the token totals at each step end; at 8.9 M (Architect) or 3 M (plain) stop and set the task `blocked` for P-01.
-5. Compare both results with the archived CHG-006 spec and plan and with D-001; list the differences.
-6. Write the record; commit it. The clones stay outside the repository.
+   `node <repository>/scripts/measure/session-usage.mjs` over its transcript, waiting for P-01 left out.
+5. Check the token totals at each step end; at 8.9 M (Architect) or 3 M (plain) stop and set the task `blocked` for P-01.
+6. Compare both results with the archived CHG-006 spec and plan and with D-001; list the differences.
+7. Write the record; commit it. The clones stay outside the repository.
 
 ## Verification
 
-- `node plugins/architect/scripts/sdd.mjs usage 001` (or the clone's change number) in the Architect clone
-- `node scripts/measure/session-usage.mjs --projects <plain session folder>` for the plain side
-- `docs/chg004-pair.md` holds both totals, both working times and the list of differences
+- `git diff --stat <final implementation commit> -- plugins/architect scripts/measure` in `<repository>` prints nothing before
+  the first prompt and after the last one
+- `node <repository>/plugins/architect/scripts/sdd.mjs usage <NNN>`, run from the root of the Architect clone
+- `node <repository>/scripts/measure/session-usage.mjs --projects <plain session folder>` for the plain side
+- `docs/chg004-pair.md` holds the plugin path and commit, both totals, both working times and the list of differences
 
 ## Done when
 
+- [ ] The Architect side loaded only the plugin folder of the final implementation commit, as checked before its first prompt
 - [ ] Both sides reached their end point, or P-01's recorded answer at a token stop
 - [ ] The record gives the figures of C004-TS-146 and names every answer given fresh
 - [ ] No clone or transcript is committed

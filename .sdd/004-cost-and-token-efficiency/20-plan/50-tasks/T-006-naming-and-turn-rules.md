@@ -29,18 +29,19 @@ a function and its table (C004-ADR-003, Consequences).
 
 | Kind | Target | Change |
 |---|---|---|
-| add | `src/usage/naming.ts` › the change a prompt names | pure; C004-IF-003 §4 items 1 to 4 as corrected by CR-15 and CR-16: number or full ID; more than one change names none; a bare phase command names the single active change of that command's phase at the prompt's time, `/architect:revise` the single active change, none when zero or several qualify; `/architect:new` names a change only by number |
+| add | `src/usage/naming.ts` › the change a prompt names | pure; C004-IF-003 §4 items 1 to 4 as corrected by CR-15 and CR-16: number or full ID; more than one change names none; a bare phase command names the single change that qualifies at the prompt's time by the table of item 2, from the state at that time of §4 item 3 (Gate logs, gate commits, creation time) that `stateAt()` of C004-T-005 gives; `/architect:revise` the single active change; none when zero or several qualify; `/architect:new` names a change only by number |
 | add | `src/usage/assign.ts` › `changeOfTurn()`, dispatch-to-turn | pure; §5.3 and §5.4: the named change where a window of it is open at the prompt's time or the turn opens one by its prompt or its own revise call, else the previous turn's change; from the turn's own revise call on, the change of that call |
 | add | `tests/unit/usage/naming.test.ts`, `tests/unit/usage/turns.test.ts` | one table per function from the Given steps of the scenarios in `verified_by` |
 
 ## Preconditions
 
-- C004-T-004 (prompt facts with command word and named change) and C004-T-005 (windows and timed rows at a time) done.
+- C004-T-004 (prompt facts with command word and named change) and C004-T-005 (windows, and `stateAt()` with timed rows and
+  creation times) done.
 
 ## Step outline (no production code)
 
-1. Write `naming.ts` from C004-REQ-107 and C004-IF-003 §4; the single active change of a phase at a time comes from the
-   windows and the timed Gate log rows of C004-T-005. Do not build the session pass that gives a `/architect:new` prompt the
+1. Write `naming.ts` from C004-REQ-107 and C004-IF-003 §4; the state at the prompt's time of §4 items 2 and 3 (Gate logs, gate
+   commits, creation time) comes from `stateAt()` of C004-T-005, not from the windows. Do not build the session pass that gives a `/architect:new` prompt the
    change of the next `/architect:ideate` prompt: it was CR-15's rejected option (C004-REQ-107 rationale; C004-TS-163,
    C004-TS-165).
 2. Write `changeOfTurn()` with the conditions of §5.3; a window opened by another session during the turn does not count

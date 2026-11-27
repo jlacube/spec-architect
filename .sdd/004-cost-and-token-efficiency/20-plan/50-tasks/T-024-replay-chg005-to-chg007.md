@@ -6,10 +6,10 @@ phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
 status: todo
-depends_on: [C004-T-023]
+depends_on: [C004-T-022, C004-T-023]
 implements: [C004-REQ-201, C004-REQ-202, C004-REQ-203, C004-REQ-204, C004-REQ-206, C004-REQ-209]
 satisfies_ac: [C004-AC-201.1, C004-AC-202.1, C004-AC-203.1, C004-AC-204.1, C004-AC-206.1, C004-AC-209.1]
-verified_by: [C004-TS-202, C004-TS-208]
+verified_by: [C004-TC-182]
 components: [C004-COMP-003, C004-COMP-010, C004-COMP-012]
 risk_refs: []
 estimate: M
@@ -33,6 +33,7 @@ would have been lost. With the pair of C004-T-022 it is the condition of C004-RE
 ## Preconditions
 
 - C004-T-023 done; the commit of the replayed rules is the one that completes it.
+- C004-T-022 done: the demo of C004-M-05 that this task carries reads the pair's sessions and record.
 - A reviewer who did not write the replayed rules, named by the conductor (P-01 or a reviewer process).
 
 ## Step outline (no production code)

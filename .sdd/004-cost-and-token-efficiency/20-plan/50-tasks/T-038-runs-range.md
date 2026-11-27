@@ -38,7 +38,9 @@ transcripts of the runs of the first two (C004-DOD-002). **Cap: 5 USD for the ta
 ## Step outline (no production code)
 
 1. Before each call run `node evals/harness/task-spend.mjs --label c004-t038 --task C004-T-038 --limit 5 --next-cap 0.50`.
-2. Run each case three times; copy the table after each call; stop by rule 4 on a failed run.
+2. Run each case three times; copy the table after each call. A failed run is recorded and the case's other runs go on; stop
+   by rule 4 when a case can no longer reach 2 of 3. Pass no `--cap-exception` and run no row whose session cap in
+   `evals/harness/caps.mjs` is above 0.50 USD (rule 2).
 3. Grade C004-TS-147 on the six transcripts of C004-TS-133 and C004-TS-134; it has no session of its own.
 4. Commit the result files and the evidence.
 

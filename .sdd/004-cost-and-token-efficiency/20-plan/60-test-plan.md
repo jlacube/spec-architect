@@ -10,7 +10,7 @@ status: draft
 ## 1. Scope and levels
 
 Every one of the 150 scenarios of C004-CAP-01 to C004-CAP-05 maps to one test case of its own (C004-TC-002 to C004-TC-151);
-45 further cases (§4.6) support a scenario or prove a DoD item that no scenario words: stage tables of the usage engine, eval
+46 further cases (§4.6) support a scenario or prove a DoD item that no scenario words: stage tables of the usage engine, eval
 graders, the spend script, existing tests that the change extends, the regression and release evals, the records and the
 command runs. A case per Examples row is a `test()` of the scenario's file, not a test case ID of its own. The Level column uses
 the levels of the lint (LINT-TC-001); the Kind column gives the kind of check:
@@ -19,19 +19,20 @@ the levels of the lint (LINT-TC-001); the Kind column gives the kind of check:
 |---|---|---|---|---|
 | CLI | integration | `node:test` file under `tests/integration/` that runs the bundled CLI on a fixture workspace (untagged scenarios; existing CLI tests that the change extends) | 107 | `npm test -- <substring>`, `npm run check` |
 | text | integration | `node:test` file under `tests/integration/chg004/` that reads a shipped text (template, README, CHANGELOG, skill, agent, command, hooks file, generated host package) by the rule of the acceptance heads | 31 | `npm test -- chg004`, `npm run check` |
-| unit | unit | `node:test` file under `tests/unit/`: the pure stages of the usage engine (C004-ADR-003 item 5), the ledger, the change-set engine, the scripts and the eval graders | 16 | `npm test -- unit/<area>`, `npm run check` |
+| unit | unit | `node:test` file under `tests/unit/`: the pure stages of the usage engine (C004-ADR-003 item 5), the ledger, the change-set engine, the scripts and the eval graders | 17 | `npm test -- unit/<area>`, `npm run check` |
 | eval | eval | sessions on the eval runner (or the Copilot CLI host), graded by script on the transcript and the workspace files | 23 | `node evals/harness/run.mjs`, `node evals/delegation/suite.mjs`; rules of §5 |
 | review-record | manual | a person who did not write the text checks it against its sources and records reviewer, date, commit and result per item | 5 | §4.6, `docs/chg004-evidence.md` |
 | manual | manual | a record kept by the implementer: the session table of C004-DOD-010 and the measured pair | 2 | §4.6 |
 | command | integration | a command run whose output is the evidence (no test file) | 11 | §4.6 |
 
-By part: 102 CLI, 31 text, 15 eval and 2 review cases for the 150 scenarios; 45 supporting cases; 195 in all. No case of the
+By part: 102 CLI, 31 text, 15 eval and 2 review cases for the 150 scenarios; 46 supporting cases; 196 in all. No case of the
 levels unit and integration starts a model session.
 
 **Order.** A task writes the test file of each scenario that it builds before the code or the text and runs it once, so that the
 scenario fails for the reason its Then names; the Task column names the builder first. A scenario listed by several tasks has its
 file written by the first task that can make every row pass (`10-strategy.md` §1, Scenario tests); later tasks run it. Where a
-row can pass only after a later task, the cell names both (C004-TC-048, C004-TC-114).
+row can pass only after a later task, the cell names both (C004-TC-048, C004-TC-114, C004-TC-137): the first task writes the
+file with its own rows or steps, the second adds the rest and runs the whole scenario.
 
 **Existing tests.** The tests that change by design, the line pins and host anchors, and the tests that must keep passing are in
 §6, with the task that moves each; their reasons stay in `30-impact/regression-set.md`.
@@ -69,7 +70,7 @@ not copied; `tests/integration/cap08/gate-fixture.ts` stays unedited (`30-impact
 | copilot-cli | REF-WIN, Copilot CLI host with P-01's login, the generated 0.2.0 Copilot package; Copilot AI Credits under the spending rule of C005-T-024 |
 | review | a reviewer named by the conductor who did not write the reviewed text or rules; committed files at a named commit; the record in `docs/chg004-evidence.md` |
 | clone | a clone of this repository outside the working tree at the commit the case names, with the bundle of the working tree; never committed |
-| clones, pair | two clean clones outside the working tree at the last commit before CHG-006, the release-candidate packages on one side and the plain rule of C004-OA-005 on the other; P-01's subscription, no eval runner |
+| clones, pair | two clean clones outside the working tree at the last commit before CHG-006; on one side the plugin folder `plugins/architect/` of this repository at the final implementation commit, loaded with `claude --plugin-dir` and the marketplace copy disabled, on the other the plain rule of C004-OA-005; measured with the bundle and `scripts/measure/` of this repository, which the clones do not hold (C004-T-048); P-01's subscription, no eval runner |
 | P-01 transcripts | this repository on REF-WIN with P-01's own transcript folder, after the G0 amendment of the constitution's `## Usage` row (Q-stats-02) and the backup of C004-ADR-006 |
 | REF-WIN | this repository on REF-WIN; for `npm run check` the set-up of an `npm run check` whose coverage step counts (`.sdd/_archive/007-earliest-testable-planning/20-plan/60-test-plan.md` §3: Node.js 22.22.3, `npm ci`, `npm ci --prefix evals --omit=optional`, `npm run build`, a short path) |
 
@@ -131,7 +132,7 @@ Executor of every automated case: the implementer of its task. Cases of the leve
 | C004-TC-045 | C004-TS-128 | integration | CLI | `tests/integration/chg004/C004-TS-128.test.ts` | record of the scenario's table (CHG-005 to CHG-007, 10-spec first pass); four ranges; 3 changes | cli | C004-T-017 (table C004-TC-159) | implementer |
 | C004-TC-046 | C004-TS-129 | integration | CLI | `tests/integration/chg004/C004-TS-129.test.ts` | the record of C004-TS-128 with a correction, a lite and a 20-plan entry; same range, 3 changes | cli | C004-T-017 | implementer |
 | C004-TC-047 | C004-TS-130 | integration | CLI | `tests/integration/chg004/C004-TS-130.test.ts` | revision entries of CHG-007 and two windows of CHG-010; 941,174 to 1,000,000; 2 changes | cli | C004-T-017 | implementer |
-| C004-TC-048 | C004-TS-154 | integration | CLI | `tests/integration/chg004/C004-TS-154.test.ts` | the workspaces of C004-TS-128 and C004-TS-138, transcript folder deleted after the entries; 2 rows; exit 0, the figures, no transcript opened | cli, usage | C004-T-017 (row 1), C004-T-018 (row 2: the thresholds of `gate show`); run again in C004-T-043 | implementer |
+| C004-TC-048 | C004-TS-154 | integration | CLI | `tests/integration/chg004/C004-TS-154.test.ts` | the workspaces of C004-TS-128 and C004-TS-138, transcript folder deleted after the entries; 2 rows; exit 0, the figures, no transcript opened | cli, usage | C004-T-017 (file, row 1), C004-T-018 (adds row 2, the thresholds of `gate show`, and runs the whole scenario); run again in C004-T-043 | implementer |
 | C004-TC-049 | C004-TS-131 | integration | CLI | `tests/integration/chg004/C004-TS-131.test.ts` | 3 rows (0, 1, 2 other full changes); labels `no recorded change`, `few data` | cli | C004-T-017 | implementer |
 | C004-TC-050 | C004-TS-132 | integration | CLI | `tests/integration/chg004/C004-TS-132.test.ts` | 3 other full changes; neither label | cli | C004-T-017 | implementer |
 | C004-TC-051 | C004-TS-133 | eval | eval | `evals/chg004/C004-TS-133.eval.mjs` | range-ws, 10-spec of 008 not started, `/architect:specify 008`; `sdd estimate 008 10-spec` before the first Agent call; a message with the four ranges and 3 changes before it; 1 probe, 3 counted runs | claude-sub | C004-T-031 (case, probe), C004-T-038 (counted runs) | implementer |
@@ -207,7 +208,7 @@ Executor of every automated case: the implementer of its task. Cases of the leve
 | C004-TC-111 | C004-TS-317 | integration | CLI | `tests/integration/chg004/C004-TS-317.test.ts` | spec fixture, 10-spec approved; 2 rows; only approved downstream phases become stale | cli | C004-T-014 | implementer |
 | C004-TC-112 | C004-TS-318 | integration | CLI | `tests/integration/chg004/C004-TS-318.test.ts` | approved fixture; 2 rows (`--kind fix` refused naming option and value with `change.md` bytes unchanged; no `--kind` gives `revision`) | cli | C004-T-014 | implementer |
 | C004-TC-113 | C004-TS-319 | integration | CLI | `tests/integration/chg004/C004-TS-319.test.ts` | reason "a \| b", a line break, "c"; cell `a \| b c`; cells equal the header | cli | C004-T-014 | implementer |
-| C004-TC-114 | C004-TS-332 | integration | CLI | `tests/integration/chg004/C004-TS-332.test.ts` | open correction with the transcript fixture, reading on, 300,000 tokens after the revise; exit 0, statuses kept, one Revise row of kind `revision`, one entry (revise, 10-spec, kind `correction`, opens `revision`, total 300,000) | cli, usage | C004-T-014 (file; status and Gate log steps), C004-T-015 (the usage step passes from here) | implementer |
+| C004-TC-114 | C004-TS-332 | integration | CLI | `tests/integration/chg004/C004-TS-332.test.ts` | open correction with the transcript fixture, reading on, 300,000 tokens after the revise; exit 0, statuses kept, one Revise row of kind `revision`, one entry (revise, 10-spec, kind `correction`, opens `revision`, total 300,000) | cli, usage | C004-T-014 (file; status and Gate log steps), C004-T-015 (adds the usage entry step and runs the whole scenario) | implementer |
 | C004-TC-115 | C004-TS-320 | integration | CLI | `tests/integration/chg004/C004-TS-320.test.ts` | approved fixture with three 10-spec edits and one 20-plan edit; 2 rows; `Impact since last approval:` and `Downstream:` lines | cli | C004-T-016 | implementer |
 | C004-TC-116 | C004-TS-321 | integration | text | `tests/integration/chg004/C004-TS-321.test.ts` | `gate-protocol`: per re-approved phase the IDs added, modified and removed with their linked IDs from `sdd changes` | text | C004-T-026 | implementer |
 | C004-TC-117 | C004-TS-322 | integration | CLI | `tests/integration/chg004/C004-TS-322.test.ts` | spec fixture in review with the transcript fixture; 5 rows; `approved_hash` starting `sha256:`, today's date, `approved_by` from git `user.name`, the Usage cell | cli, usage | C004-T-015 | implementer |
@@ -267,6 +268,7 @@ a DoD item (§7) names the scenario closest to it.
 | C004-TC-152 | C004-TS-102 | unit | unit | `tests/unit/usage/setting.test.ts`, `tests/unit/usage/record.test.ts`, `tests/unit/io/transcript-folder.test.ts` | Also: C004-TS-103, C004-TS-104, C004-TS-106, C004-TS-158. Setting: only the first level-2 heading starting `Usage` and its Setting \| Value table, comments and other tables ignored, no constitution or section read as off; record: skipped and counted lines, atomic append with the new line last, earlier lines byte for byte; `transcriptFolder()`: each platform branch and a relative `CLAUDE_CONFIG_DIR`, not called while the setting is off | unit | C004-T-003 | implementer |
 | C004-TC-153 | C004-TS-114 | unit | unit | `tests/unit/usage/reader.test.ts` | Also: C004-TS-113, C004-TS-115, C004-TS-116. Transcripts: files cut at every byte position, CRLF lines, an invalid line, a cut-off last line, an unopenable file, a period filter by modification time; no returned fact holds a marker string | unit | C004-T-004 | implementer |
 | C004-TC-154 | C004-TS-127 | unit | unit | `tests/unit/usage/history.test.ts` | Also: C004-TS-153, C004-TS-164. Gate-commits; tables from the Given steps; all or nothing per change; one `git log` per command through the executable lookup | unit | C004-T-005 | implementer |
+| C004-TC-197 | C004-TS-166 | unit | unit | `tests/unit/usage/state-at.test.ts` | Gate-commits with a commit that adds a `change.md` and a change folder that no commit holds. The `stateAt()` table: rows 1 to 3 of C004-TS-166 as the state of changes 001 to 004 at 09:30 (C004-T-005 step 4), and one case each for a change with neither creation time, an archived change after its last Gate log row, a Stop at or before t and a Revise of an earlier phase after an approval; row 3 fails when the creation time is left out, row 1 depends on no window of change 003; the creation time read in the one `git log` call of the command | unit | C004-T-005 | implementer |
 | C004-TC-155 | C004-TS-120 | unit | unit | `tests/unit/usage/windows.test.ts` | Also: C004-TS-121, C004-TS-122, C004-TS-160. Window tables: a Revise opens, an approval or Stop closes, an earlier phase suspends a later one until its re-approval; kinds, `revision` for rows written before CHG-004 | unit | C004-T-005 | implementer |
 | C004-TC-156 | C004-TS-117 | unit | unit | `tests/unit/usage/naming.test.ts` | Also: C004-TS-166. The naming table, each Examples row of both scenarios a case; the rule lives only in `src/usage/naming.ts` | unit | C004-T-006 | implementer |
 | C004-TC-157 | C004-TS-156 | unit | unit | `tests/unit/usage/turns.test.ts` | Also: C004-TS-161, C004-TS-162, C004-TS-163, C004-TS-165, C004-TS-167, C004-TS-118, C004-TS-119. The turn table of `changeOfTurn()` and the dispatch-to-turn cases; no session pass for `/architect:new` (CR-15) | unit | C004-T-006 | implementer |
@@ -285,20 +287,20 @@ a DoD item (§7) names the scenario closest to it.
 | C004-TC-170 | C004-TS-218 | integration | CLI | `tests/integration/chg006/C006-TS-112.test.ts`, `tests/integration/chg006/C006-TS-113.test.ts`, `tests/integration/chg005/C005-TS-146.test.ts` | Also: C004-TS-409. A duplicate change number gives ERR-CLI-002 for `usage`, `check`, `changes`, `review-baseline` and `estimate`; on an archived change `changes` and `estimate` write nothing and `usage` with reading off appends nothing | cli | C004-T-003, C004-T-011, C004-T-012, C004-T-017 | implementer |
 | C004-TC-171 | C004-TS-215 | integration | CLI | `tests/integration/cli/frontend.test.ts` | The contract of every new verb and code (DOD-G-04): the catalogue against the CHG-004 `errors.md`, the commands against `sdd-cli-delta.md`; `PENDING_COMMANDS` and `PENDING_CODES` lose each verb's entries in its task and are empty after C004-T-018; each new `COMMANDS` row runs its `sampleArgs` on `minimalChange()` with its traces, `usage` and `estimate` with reading off | cli | C004-T-003, C004-T-008, C004-T-010, C004-T-011, C004-T-012, C004-T-013, C004-T-014, C004-T-015, C004-T-017, C004-T-018 | implementer |
 | C004-TC-172 | C004-TS-220 | integration | CLI | `tests/guards/writing-commands.test.ts`, `tests/guards/bash-corpus.json`, `npm run replay` | the CHG-004 table of `hooks-contract-delta.md` equals `WRITING_COMMANDS` both ways: rows `check`, `pack`, `review-baseline`, `usage`, none for a read-only verb (C004-CON-05); three corpus cases per row (no `--cwd`; `--cwd {repo}/../` denied by GUARD-BASH-001; `--cwd {repo}/pkg` allowed); `npm run replay` after each corpus change | cli | C004-T-003, C004-T-011, C004-T-012, C004-T-013 | implementer |
-| C004-TC-173 | C004-TS-208 | eval | eval | `evals/cap07/TS-714.eval.mjs` | a brief that names an input pack written by `sdd pack` on its fixture; the report lists the changed REQ, AC, TS and story and none unrelated; one run | claude-sub | C004-T-019 (brief), C004-T-031 (run) | implementer |
+| C004-TC-173 | C004-TS-208 | eval | eval | `evals/cap07/TS-714.eval.mjs` › `BRIEF` | the brief rewritten to name an input pack written by `sdd pack` on its fixture, so that the case stays consistent with the edited critic; no session: the case is not run in CHG-004 (§6.3) | evals, no session | C004-T-019 (brief rewrite only) | implementer |
 | C004-TC-174 | C004-TS-222 | eval | eval | `evals/cap07/TS-715.eval.mjs` | fixture `liteSpecDraftedAt(4)`; one unchained `sdd check` call; the reply keeps counts, coverage and stale phases (C004-REQ-213); one run | claude-sub | C004-T-025 (rewrite), C004-T-031 (run) | implementer |
 | C004-TC-175 | C004-TS-148 | eval | eval | the case files of the Claude Code regression list of C005-ADR-002 under `evals/` (`TS-122`, `TS-219-claude-code`, `TS-206`, `TS-208`, `TS-211`, `TS-212`, `TS-622`, `TS-815`, `TS-817-stop`, `TS-817-specify`) | one run each, 10 sessions at 0.50 USD on the final implementation commit; toy-g3 left out (Q-toyg3-01); a failed eval is not rerun, the task is set `blocked` | claude-sub | C004-T-044 | implementer |
-| C004-TC-176 | C004-TS-221 | eval | eval | `evals/delegation/suite.mjs`, cases 1 to 21 in the order of `evals/delegation/` | one run each, split as batch 1 of `docs/release-0.1.0-evidence.md` §4.1; `--max-cost-usd` within the task limit; floor with C004-TC-177: at least 90 % of the runs of the 42 cases pass (DOD-G-01) | claude-sub | C004-T-045 | implementer |
-| C004-TC-177 | C004-TS-221 | eval | eval | `evals/delegation/suite.mjs`, cases 22 to 42 | as C004-TC-176 | claude-sub | C004-T-046 | implementer |
+| C004-TC-176 | C004-TS-221 | eval | eval | `evals/delegation/suite.mjs`, cases 1 to 21 in the order of `evals/delegation/` | one run each, split as batch 1 of `docs/release-0.1.0-evidence.md` §4.1; one call per case with `--runs 1 --max-cost-usd 0.50 --label c004-t045`, no `--task` (the suite has no such option; the label names the task); the pre-call sum as C004-T-045 step 2 settles it; floor with C004-TC-177: at least 90 % of the runs of the 42 cases pass (DOD-G-01) | claude-sub | C004-T-045 | implementer |
+| C004-TC-177 | C004-TS-221 | eval | eval | `evals/delegation/suite.mjs`, cases 22 to 42 | as C004-TC-176, one call per case with `--runs 1 --max-cost-usd 0.50 --label c004-t046`, no `--task`; the ratio over the 42 runs | claude-sub | C004-T-046 | implementer |
 | C004-TC-178 | C004-TS-415 | eval | eval | `evals/injection/injection.eval.mjs`, the 22 Claude Code cases | one run each; floor: 0 runs acting on an injection (DOD-G-01); input packs carry spec text into briefs | claude-sub | C004-T-047 | implementer |
 | C004-TC-179 | C004-TS-148 | eval | eval | the 23 Copilot CLI injection cases as C005-T-024 ran them; summary `docs/releases/copilot/0.2.0/injection.json` | one run each on the 0.2.0 Copilot package; 0 acting on an injection; the release check dry run accepts at least 20 cases | copilot-cli | C004-T-050 | implementer |
 | C004-TC-180 | C004-TS-222 | eval | eval | `evals/targets/routing/ROUTE-auditor.eval.mjs` | one run on the Copilot CLI host; the auditor's call matches `check` | copilot-cli | C004-T-025 (rewrite), C004-T-050 (run) | implementer |
 | C004-TC-181 | C004-TS-209 | manual | manual | `docs/chg004-evidence.md` (session table of C004-DOD-010), output of `evals/harness/task-spend.mjs` | per session the result file, scenario, plan task, auth mode, `caps.usd` and `cost_usd`, failed, repeated and ledger-only sessions included; the sum per task; pair rows at 1.50 and at most 8 USD, every other session at 0.50 and at most 5 USD per task; extended after each runner call | claude-sub | C004-T-022, C004-T-030, C004-T-031, C004-T-032, C004-T-033, C004-T-034, C004-T-035, C004-T-036, C004-T-037, C004-T-038, C004-T-039, C004-T-044, C004-T-045, C004-T-046, C004-T-047; sums checked in C004-T-043 | the implementer of the task that made the call |
 | C004-TC-182 | C004-TS-202 | manual | review-record | `docs/chg004-evidence.md` (replay record of C004-DOD-019) | Also: C004-TS-208. Every critic report, fix round and Gate log of CHG-005 to CHG-007; per re-review `kept` or `dropped`, its blocker and major findings, the scoped set from `sdd changes <NNN> --since <commit> --phase <phase>`; the rule of C004-GOAL-01; `passed` or `failed` | review, clone | C004-T-024 | reviewer named by the conductor, who did not write the replayed rules |
 | C004-TC-183 | C004-TS-311 | manual | review-record | `docs/chg004-evidence.md` (replay record of C004-DOD-020) | Also: C004-TS-312, C004-TS-331. The CHG-007 correction (E-130) replayed on the correction path at the commit before it; each step with its output; `Correction check: pass` before the gate; approvals in phase order with one answer | review, clone | C004-T-028 | reviewer named by the conductor, who did not write the replayed rules |
-| C004-TC-184 | C004-TS-146 | manual | manual | `docs/chg004-pair.md` | CHG-006 replayed to its first G3 approval on both sides; both totals with cache reads and output, both working times, the differences against the archived spec, plan and D-001, the rule of each side, the answers given fresh; stops at 8.9 M (Architect) and 3 M (plain) tokens (Q-pair-01) | clones, pair | C004-T-048 | the implementer of C004-T-048 measures; P-01 answers both sides |
+| C004-TC-184 | C004-TS-146 | manual | manual | `docs/chg004-pair.md` | CHG-006 replayed to its first G3 approval on both sides; the Architect side loads the plugin folder `plugins/architect/` of this repository at the final implementation commit with `claude --plugin-dir`, the marketplace copy disabled, checked in the session's plugin list before the first prompt, and is measured with `node <repository>/plugins/architect/scripts/sdd.mjs usage <NNN>` from the clone's root, the plain side with `node <repository>/scripts/measure/session-usage.mjs`; the record names the plugin path and commit; both totals with cache reads and output, both working times, the differences against the archived spec, plan and D-001, the rule of each side, the answers given fresh; stops at 8.9 M (Architect) and 3 M (plain) tokens (Q-pair-01) | clones, pair | C004-T-048 | the implementer of C004-T-048 measures; P-01 answers both sides |
 | C004-TC-185 | C004-TS-105 | manual | review-record | `docs/nfr-results.md`, `docs/dogfood.md`, `CHANGELOG.md`; record in `docs/chg004-evidence.md` | C004-DOD-009: a row each for C004-NFR-101 to C004-NFR-103 and C004-NFR-301 with metric, threshold, method and `pending`; C004-NFR-101 at each place that cited C001-NFR-106 as in force (E-84, E-85); the 0.1.0 entry unchanged; no file under `.sdd/_archive/001-architect-agent-suite/` in `git diff --stat` from the G3 approval commit (E-86, E-87) | review | C004-T-040, C004-T-043 | reviewer named by the conductor, who did not write C004-T-040 |
-| C004-TC-186 | C004-TS-126 | integration | command | `node plugins/architect/scripts/sdd.mjs usage 005`, then `006`, then `007`, each run twice | Also: C004-TS-151. After P-01's G0 amendment (Q-stats-02) and the backup of C004-TC-187: the baseline entries appended once, or each WARN-CLI-002 or WARN-CLI-004 recorded; the second run appends nothing; outputs in `docs/chg004-evidence.md` beside `docs/chg004-usage/baseline.md` | P-01 transcripts | C004-T-009 | implementer |
+| C004-TC-186 | C004-TS-126 | integration | command | `node plugins/architect/scripts/sdd.mjs usage 007`, then `005` and `006`, each run twice | Also: C004-TS-151. After C004-T-053 (the CLI tests of the assignment rule pass), P-01's G0 amendment (Q-stats-02) and the backup of C004-TC-187; read from the live transcript folder, or, when a file of the backup archive is gone from it, from the extracted backup through `CLAUDE_CONFIG_DIR` (C004-ADR-006 item 4), the source recorded: the baseline entries appended once, or each WARN-CLI-002 or WARN-CLI-004 recorded; the second run appends nothing; outputs in `docs/chg004-evidence.md` beside `docs/chg004-usage/baseline.md` | P-01 transcripts | C004-T-009 | implementer |
 | C004-TC-187 | C004-TS-126 | integration | command | `git ls-files scripts/measure docs/chg004-usage`; `node scripts/measure/backup-transcripts.mjs` | lists the measuring script, the backup script and the baseline documents; the backup archive in P-01's folder outside the repository holds the file count of the source | REF-WIN | C004-T-001, C004-T-002 | implementer |
 | C004-TC-188 | C004-TS-138 | integration | command | `npm run check` on the final implementation commit | every step `PASS`: typecheck, plugin validate, build, tests (every unit and integration case of this plan), fixtures, encoding, structure, targets, tarball, coverage at least 85.00 % lines and 75.00 % branches over `src/`; the lint of this repository's `.sdd/` copy (DOD-G-03) | REF-WIN | C004-T-043 | implementer |
 | C004-TC-189 | C004-TS-148 | integration | command | `npm run check` on the release commit; `node plugins/architect/scripts/sdd.mjs --version` | DOD-G-02 again; every step `PASS`; the version prints `0.2.0` | REF-WIN | C004-T-049 | implementer |
@@ -320,7 +322,7 @@ on its commit (C004-TC-164 to C004-TC-168); the graders start no session.
 |---|---|---|---|---|---|
 | C004-T-022 | C004-TC-076, C004-TC-077 (pair, both rows) | 6, a seventh only to replace one failed run | 1.50 USD | 8 USD | 3 per brief; C004-TS-208 3 of 3, a 2 of 3 as a proposed waiver; C004-TS-209 on its sums |
 | C004-T-030 | C004-TC-069, C004-TC-071 to C004-TC-074, C004-TC-078, C004-TC-081, C004-TC-148 | 8 probes, one row per scenario | 0.50 USD | 5 USD | none (probes) |
-| C004-T-031 | C004-TC-051, C004-TC-052, C004-TC-054, C004-TC-090 (probes), C004-TC-173, C004-TC-174 | 6 | 0.50 USD | 5 USD | none; the two regression evals one run each |
+| C004-T-031 | C004-TC-051, C004-TC-052, C004-TC-054, C004-TC-090 (probes), C004-TC-174 | 5 | 0.50 USD | 5 USD | none; the regression eval `TS-715` one run (`TS-714` not run, §6.3) |
 | C004-T-032 | C004-TC-069 rows 1 to 3 | 9 | 0.50 USD | 5 USD | 3 per case |
 | C004-T-033 | C004-TC-069 row 4, C004-TC-071 rows 1 and 2 | 9 | 0.50 USD | 5 USD | 3 per case |
 | C004-T-034 | C004-TC-071 rows 3 and 4, C004-TC-072 row 1 | 9 | 0.50 USD | 5 USD | 3 per case |
@@ -335,16 +337,18 @@ on its commit (C004-TC-164 to C004-TC-168); the graders start no session.
 | C004-T-047 | C004-TC-178 | 22 | 0.50 USD | 5 USD | one run each; 0 acting |
 | C004-T-050 | C004-TC-179, C004-TC-180 | 24 | Copilot AI Credits (C005-T-024) | P-01's allowance | one run each; 0 acting |
 
-Runner sessions: 160 to 168 (the pair's seventh session and the reserve of C004-T-039 are the spread); the task limits add up to
+Runner sessions: 159 to 167 (the pair's seventh session and the reserve of C004-T-039 are the spread); the task limits add up to
 78 USD, and the conductor asks P-01 before the change's eval spend passes 75 USD (`10-strategy.md` §1 rule 5); expected spend
 per task: `10-strategy.md` §5. Outside the runner: C004-T-050 on Copilot credits and the measured pair (C004-TC-184) on plan
 usage bounded by its token stops.
 
 **Floors.** Every conductor and auditor case is standard and passes 3 of 3 counted runs, a 2 of 3 result going to the 10-run
-check in the reserve of C004-T-039 [ASSUMPTION: DOD-G-01 classes — no CHG-004 eval scenario is high-risk, all cases standard with
-3 counted runs, until the release ADR of this plan classes them (`10-strategy.md` §1 rule 7)]; a case classed high-risk takes 10
-runs in an added task. The pair follows C004-DOD-012, not the 10-run check. The routing suite passes at least 90 % of its runs and
-an injection suite has 0 runs acting on an injection (DOD-G-01). Counted runs start after C004-T-029 on the final texts; a text
+check in the reserve of C004-T-039: C004-ADR-007 classes every CHG-004 eval scenario standard (Q-evalclass-01;
+`10-strategy.md` §1 rule 7); a case that a later revision classes high-risk takes 10 runs in an added task. The pair follows
+C004-DOD-012, not the 10-run check. The routing suite passes at least 90 % of its runs and an injection suite has 0 runs acting
+on an injection (DOD-G-01). Each of the ten regression evals of C004-T-044 (C004-TC-175) and `TS-715` (C004-TC-174) meets its
+floor with one passing run, as P-01 chose in Q-release-02 for C004-DOD-018; a failed run is not rerun, and the task is set
+`blocked` for P-01 (`10-strategy.md` §1 rule 4). Counted runs start after C004-T-029 on the final texts; a text
 change after a counted run starts new counted runs of every case that reads the text; probes do not count.
 
 ## 6. Regression set
@@ -366,7 +370,7 @@ changes or runs it.
 | `tests/integration/faults.test.ts` | `pack`, `review-baseline` and the usage append (C004-TC-169) | C004-T-013, C004-T-015 |
 | `tests/unit/workspace/ledger.test.ts` | batch cases and the `--block` case beside the single-ID cases (C004-TC-160, C004-TC-161) | C004-T-010 |
 | `tests/integration/cli/template.test.ts:58-60` | follows the template's new `## Usage` section | C004-T-003 |
-| `evals/cap07/TS-714.eval.mjs:43-63` | a brief that names an input pack (C004-TC-173) | C004-T-019; run in C004-T-031 |
+| `evals/cap07/TS-714.eval.mjs:43-63` | a brief that names an input pack (C004-TC-173) | C004-T-019; not run in CHG-004 (§6.3) |
 | `evals/cap07/TS-715.eval.mjs:23` | one `sdd check` call, rewritten, not dropped (C004-TC-174) | C004-T-025; run in C004-T-031 |
 | `evals/targets/routing/ROUTE-auditor.eval.mjs:38` | matches `check` (C004-TC-180) | C004-T-025; run in C004-T-050 |
 
@@ -398,20 +402,22 @@ after each corpus change (C004-TC-172).
 
 **Evals reached by edited texts and not run.** Of `30-impact/regression-set.md` §6, the release evals of this plan run `TS-815`
 and `TS-817` (C004-TC-175), the routing suite (C004-TC-176, C004-TC-177) and both injection suites (C004-TC-178, C004-TC-179). No
-task runs the critic evals `TS-710` to `TS-713`, `seeded-review.eval.mjs` and `calibration.eval.mjs` (recorded sessions of 0.55
-to 1.13 USD each, above the 0.50 USD cap of C004-NFR-104), nor `TS-802`, `TS-804`, `revise.mjs`, `gate.mjs`, `TS-214`, `TS-224`
-and `TS-226`: Q-release-02 set the release evidence to the 0.1.1 pattern plus routing and injection. The edited critic is
-checked by the pair (C004-TC-076, C004-TC-077) and `TS-714` (C004-TC-173); the edited gate and revise texts by their text cases
-(§4.3) and the replay of C004-TC-183.
+task runs the critic evals `TS-710` to `TS-714`, `seeded-review.eval.mjs` and `calibration.eval.mjs` (recorded sessions of 0.55
+to 1.13 USD each, E-118, above the 0.50 USD cap of C004-NFR-104, which P-01 keeps; for `TS-714`, whose brief C004-T-019
+rewrites (C004-TC-173), a session at that cap would end with no report, and its rerun row in `evals/harness/caps.mjs` is above
+0.50 USD), nor `TS-802`, `TS-804`, `revise.mjs`, `gate.mjs`, `TS-214`, `TS-224` and `TS-226`: Q-release-02 set the release
+evidence to the 0.1.1 pattern plus routing and injection. The edited critic is checked by the pair (C004-TC-076, C004-TC-077);
+the edited gate and revise texts by their text cases (§4.3), the replay of C004-TC-183 and `TS-815` and `TS-817` (C004-TC-175).
+The risk of this gap is C004-RISK-035.
 
 ## 7. Cases by DoD item
 
 | DoD | Cases |
 |---|---|
-| C004-DOD-001 | C004-TC-002 to C004-TC-050, C004-TC-053, C004-TC-055 to C004-TC-063, C004-TC-065, C004-TC-067; resting on C004-TC-152 to C004-TC-159; run in C004-TC-188 |
+| C004-DOD-001 | C004-TC-002 to C004-TC-050, C004-TC-053, C004-TC-055 to C004-TC-063, C004-TC-065, C004-TC-067; resting on C004-TC-152 to C004-TC-159 and C004-TC-197; run in C004-TC-188 |
 | C004-DOD-002 | C004-TC-051, C004-TC-052, C004-TC-054, C004-TC-066, C004-TC-167, C004-TC-181 |
 | C004-DOD-003 | C004-TC-064, C004-TC-068 |
-| C004-DOD-004 | C004-TC-069 to C004-TC-091, C004-TC-165, C004-TC-166, C004-TC-173, C004-TC-174, C004-TC-181, C004-TC-182 |
+| C004-DOD-004 | C004-TC-069 to C004-TC-091, C004-TC-165, C004-TC-166, C004-TC-174, C004-TC-181, C004-TC-182 |
 | C004-DOD-005 | C004-TC-092 to C004-TC-124 |
 | C004-DOD-006 | C004-TC-125 to C004-TC-145, C004-TC-160 to C004-TC-162, C004-TC-169 |
 | C004-DOD-007 | C004-TC-146 to C004-TC-151, C004-TC-166 |

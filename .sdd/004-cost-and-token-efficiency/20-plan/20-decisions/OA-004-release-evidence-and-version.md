@@ -37,7 +37,7 @@ What binds the choice:
 - **Copilot release check.** It needs an injection summary of at least 20 cases (`docs/release-0.1.1-evidence.md`, "Copilot
   injection").
 
-Out of scope: the risk classes of CHG-004's own scenarios (the release ADR of this plan), the measured pair (C004-OA-005), and the
+Out of scope: the risk classes of CHG-004's own scenarios (C004-ADR-007, the release ADR of this plan), the measured pair (C004-OA-005), and the
 deterministic release steps that every candidate shares as in 0.1.1: `npm run check` and coverage at the release commit, sizes
 (C004-DOD-015), benches (C004-DOD-016), interface review (DOD-G-04), npm smoke and tarball check, Copilot release check and
 `zip.sha256`, npm before the host packages, tag and GitHub release by P-01, review of the notes (C004-TS-148, C004-TS-149).
