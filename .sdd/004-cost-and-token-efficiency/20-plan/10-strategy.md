@@ -86,7 +86,7 @@ the final implementation commit, the release 0.2.0 (Q-release-02, C004-OA-004) a
    before the next call (C004-DOD-010).
 4. **Stop.** A counted run that fails is recorded in the table, and the case's remaining counted runs go on. The task is set
    `blocked` with the facts, and the conductor takes it to P-01, when a case can no longer reach its floor (2 of 3 for a
-   conductor case; for a release eval, the floor that its task states), or when the script prints a stop while sessions of
+   conductor case; for a release eval or the regression eval `TS-715` of C004-T-031, the floor that its task states), or when the script prints a stop while sessions of
    the task remain. A case that ends at 2 of 3: a standard case gets its 10-run check in the reserve of C004-T-039 or in a task
    that P-01 approves; C004-TS-208 goes to P-01 as a proposed waiver at the gate, with no 10-run check (C004-DOD-012).
    C004-T-022 is the one exception to the stop: it runs all its sessions and ends `done` with the condition result recorded

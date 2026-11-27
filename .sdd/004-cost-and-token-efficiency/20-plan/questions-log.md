@@ -104,3 +104,15 @@ status: draft
 - **Sources:** sdd-critic (plan critique, CR-9), DOD-G-01, C004-RISK-022, C004-OA-004, C004-DOD-004
 - **Answer:** All standard, in an ADR (Recommended)
 - **Extracted instructions:** none
+
+## Round 6 — 2026-11-27
+
+### Q-revise-01 — What is the reason for reopening the CHG-004 plan?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** `/architect:revise plan 004` needs a reason, recorded verbatim in the Gate log; it decides which files are reworked.
+- **Options:**
+  1. Fix critic minor CR-15 (Recommended) — reason: "Fix critic minor CR-15: RB-002 must revert every commit above the extraction; TC-173 out of T-019 evidence; ADR-007 and the test plan Floors without TS-714 and the 'blocked' rule."; one planner round, no re-review, then G3 again.
+  2. Other reason — free text, recorded verbatim.
+- **Sources:** conductor (`/architect:revise plan 004` without `--reason`), CR-15 of `90-critic-report.md`
+- **Answer:** Fix critic minor CR-15 (Recommended)
+- **Extracted instructions:** none

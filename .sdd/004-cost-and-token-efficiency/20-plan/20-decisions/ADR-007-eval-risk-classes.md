@@ -20,9 +20,10 @@ within the 5 USD limit of C004-DOD-010.
 
 **Scope.** The fifteen `@eval` scenarios of CHG-004: C004-TS-133, C004-TS-134, C004-TS-136 and C004-TS-147 (C004-CAP-01);
 C004-TS-201, C004-TS-203 to C004-TS-206, C004-TS-208 to C004-TS-210, C004-TS-213 and C004-TS-222 (C004-CAP-02); C004-TS-503
-(C004-CAP-05). C004-CAP-03 and C004-CAP-04 have none. Not in scope: the evals of other changes that the plan runs as regression
-or release checks (`TS-714` and `TS-715` in C004-T-031; C004-T-044 to C004-T-047; C004-T-050). Q-release-02 and Q-toyg3-01 set
-their runs (C004-OA-004), and the routing and injection suites keep their own floors in DOD-G-01.
+(C004-CAP-05). C004-CAP-03 and C004-CAP-04 have none. Outside the fifteen, this ADR sets one floor: that of `TS-715` of
+CHG-001, which C004-T-031 runs as a regression check (Decision outcome). `TS-714` of CHG-001 is not run
+(`../60-test-plan.md` §6.3). Not in scope: the release evals of C004-T-044 to C004-T-047 and C004-T-050, whose runs
+Q-release-02 and Q-toyg3-01 set (C004-OA-004); the routing and injection suites keep their own floors in DOD-G-01.
 
 **Rule applied.** The reasons below apply the classification rule of C001-ADR-003 (revision 2026-10-23), whose release classes
 the DOD-G-01 floor links to. A scenario is high-risk when it checks a gate (G), a write scope or a guard (S), content that must
@@ -40,7 +41,9 @@ options:
 2. **Single-author cases high-risk**: the three Examples rows of C004-TS-213 at 10 runs, so 21 more sessions, about 6 USD
    expected and up to 10.50 USD at the cap.
 
-The release evidence around these scenarios is analysed in `OA-004-release-evidence-and-version.md` (C004-OA-004).
+The floor of `TS-715` was not asked of P-01: the plan weighed one run against three standard runs, which would add two sessions
+(up to 1 USD at the cap) to a check whose CHG-004 evidence is C004-TS-222; P-01 sees this choice at G3. The release evidence
+around these scenarios is analysed in `OA-004-release-evidence-and-version.md` (C004-OA-004).
 
 ## Decision outcome
 
@@ -59,13 +62,19 @@ at the gate (DOD-G-01).
 | Auditor (C004-REQ-213) | C004-TS-222 | standard | No phase dispatches the auditor (C004-CON-06). It reports the counts that `sdd check` prints, and the gate summary prints lint and coverage from the CLI itself. A failure is a wrong reply to a request of P-01 |
 | Planted-defect pair (C004-REQ-206, C004-NFR-302) | C004-TS-208, C004-TS-209 | own floor, not classed | By the rule above, C004-TS-209 would be D, because it measures the threshold of C004-NFR-302. The approved spec sets its floor instead: three runs per brief in one task of at most 8 USD at 1.50 USD sessions; C004-TS-208 3 of 3, with a 2 of 3 result going to P-01 as a proposed waiver and no 10-run check; C004-TS-209 on its sums (C004-DOD-012; `../../10-spec/70-dod.md`, DOD-G-01; Q-evalspend-01). This ADR leaves that floor as it is |
 
+**Regression check `TS-715` (C004-TC-174).** It is no CHG-004 scenario, and it is not in the release set of Q-release-02,
+since the 0.1.1 pattern does not hold it; that answer does not set its runs. It checks that the rewrite of C004-T-025 leaves the
+CHG-001 auditor case passing; the auditor's behaviour in CHG-004 is evidenced by C004-TS-222 at 3 of 3 (C004-T-039). This ADR
+sets its floor at one passing run in C004-T-031, as for the regression evals of C004-T-044, with no 10-run check. A failed run
+is a stop of `../10-strategy.md` §1 rule 4 (C004-T-031 step 3).
+
 No CHG-004 scenario checks that content addressed to an agent stays data (I). The new channel, input packs in briefs, is checked
 by the Claude Code injection suite of the release (C004-T-047; C004-OA-004).
 
 ## Consequences
 
 - Good: the run counts, tasks and limits of `../60-test-plan.md` §5 and `../10-strategy.md` §5 stand as planned; this ADR adds no
-  session and changes no cap.
+  session and changes no cap. The one run of `TS-715` was already planned; this ADR names its source.
 - Bad: 3 of 3 is weaker evidence than 9 of 10. A case that passes 90 % of its runs passes 3 of 3 with p ≈ 0.73, as C001-ADR-003
   states for its standard class (C001-RISK-005). The single-author rows accept that weaker check. Their deterministic backstops
   are the guard, the scoped re-review and `sdd check` named above, and the condition of C004-T-029.

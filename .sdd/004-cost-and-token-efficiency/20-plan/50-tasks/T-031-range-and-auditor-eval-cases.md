@@ -22,7 +22,7 @@ report: { commit: null, completed_at: null, notes: null }
 
 Write the eval cases of the range rules (C004-TS-133, C004-TS-134, C004-TS-136, with C004-TS-147 graded on the transcripts of
 the first two) and of the auditor (C004-TS-222), probe each once, and run once the auditor regression eval that the change
-rewrote (`TS-715` of CHG-001). **Cap: 5 USD for the task, 0.50 USD per session.** The rules of `10-strategy.md` §1, "Paid
+rewrote (`TS-715` of CHG-001); its floor is one passing run (C004-ADR-007, Decision outcome). **Cap: 5 USD for the task, 0.50 USD per session.** The rules of `10-strategy.md` §1, "Paid
 runs", bind it. `TS-714` of CHG-001, whose brief C004-T-019 rewrote, is not run in CHG-004: its recorded sessions cost 0.55 to
 1.13 USD (E-118), above the 0.50 USD cap of C004-NFR-104, which P-01 keeps. The edited critic is checked by the planted-defect
 pair of C004-T-022; the gap is stated with the other critic evals that no task runs (`60-test-plan.md` §6.3).
@@ -46,7 +46,8 @@ pair of C004-T-022; the gap is stated with the other critic evals that no task r
 2. Run the four probes and `TS-715`, one session per call, each after the task-spend script prints `start` with
    `--limit 5 --next-cap 0.50`; copy the table after each call. Pass no `--cap-exception` and run no row whose session cap in
    `evals/harness/caps.mjs` is above 0.50 USD (`10-strategy.md` §1 rule 2).
-3. A failing regression eval is reported to the conductor with its result file; it is not rerun in this task.
+3. A failed run of `TS-715` is not rerun: it cannot reach its floor, so the task is set `blocked` with its result file and the
+   conductor takes it to P-01 (`10-strategy.md` §1 rule 4).
 4. Commit the cases, the tests, the results and the evidence.
 
 ## Verification
@@ -59,4 +60,4 @@ pair of C004-T-022; the gap is stated with the other critic evals that no task r
 
 - [ ] The four case files exist and their graders pass their unit tests
 - [ ] Five sessions ran at `caps.usd` 0.50; the task sum is at most 5 USD and every session stands in the table
-- [ ] The result of `TS-715` is recorded, and `TS-714` is recorded as not run with its reason
+- [ ] The one run of `TS-715` passed and its result is recorded, and `TS-714` is recorded as not run with its reason
