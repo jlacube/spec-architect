@@ -1,0 +1,141 @@
+{
+  "change": "CHG-008",
+  "generated_at": "2026-11-27T21:27:55.790Z",
+  "nodes": [
+    {
+      "id": "C008-DEC-001",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-001-working-route-full-rust-rewrite.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:5f301da8d93dfcbde4ee4e0fc02a2243e1a3881dbc2cb92760300616a82e4108",
+      "status": "draft"
+    },
+    {
+      "id": "C008-DEC-002",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-002-spike-hook-guard-three-arms.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:91008c130d2b541625e4a81315e4dfb51725f4b66b86a33f52367d1891b21ba2",
+      "status": "draft"
+    },
+    {
+      "id": "C008-OA-001",
+      "type": "OA",
+      "file": "00-ideation/options/OA-PENDING-1-migration-strategy.md",
+      "line": 1,
+      "title": "Migration strategy for the shipped runtime",
+      "content_hash": "sha256:34c522c7bc66b4e6604b276aaa113d5991567954600e83fbd48ec0a6bf6b17be",
+      "status": "draft"
+    },
+    {
+      "id": "C008-OA-002",
+      "type": "OA",
+      "file": "00-ideation/options/OA-PENDING-2-spike-target.md",
+      "line": 1,
+      "title": "Spike target and measures",
+      "content_hash": "sha256:aaff7ae96408183db820c0af551035317509c55206da8b911fd486c78c0fb45d",
+      "status": "draft"
+    },
+    {
+      "id": "C008-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-distribution-and-signing.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:b3ddc04db2121461d33aea3b98a3260361353c028157e1a1d1706f76bdf9638f",
+      "status": "draft"
+    },
+    {
+      "id": "C008-R-002",
+      "type": "R",
+      "file": "00-ideation/research/R-002-rust-ecosystem-fit.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:1f1118f446586f1f5e5ed8eb6737f445c8464c406eee9bb918c7d94e87b6cc87",
+      "status": "draft"
+    },
+    {
+      "id": "C008-R-003",
+      "type": "R",
+      "file": "00-ideation/research/R-003-prior-art-and-performance.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:80983edd27e04a940fd256117eb86ec9a03544696a9c94696f4ead6aa4370222",
+      "status": "draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C008-DEC-001",
+      "to": "C008-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-001",
+      "to": "C008-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-001",
+      "to": "C008-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-001",
+      "to": "C008-R-002",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-001",
+      "to": "C008-R-003",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-002",
+      "to": "C008-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-002",
+      "to": "C008-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-002",
+      "to": "C008-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C008-DEC-002",
+      "to": "C008-R-003",
+      "relation": "references"
+    },
+    {
+      "from": "C008-OA-001",
+      "to": "C008-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C008-OA-002",
+      "to": "C008-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C008-R-001",
+      "to": "C008-R-002",
+      "relation": "references"
+    },
+    {
+      "from": "C008-R-002",
+      "to": "C008-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C008-R-003",
+      "to": "C008-R-001",
+      "relation": "references"
+    }
+  ]
+}

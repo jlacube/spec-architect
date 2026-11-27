@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-11-27T07:00:08Z",
+  "generated_at": "2026-11-27T21:29:15Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3700,6 +3700,88 @@
           "in_progress": 1
         },
         "last_report": "2026-11-25T00:00:00Z"
+      },
+      "defects": [],
+      "waivers": []
+    },
+    {
+      "id": "CHG-008",
+      "slug": "008-rust-switch-assessment",
+      "title": "Rust switch assessment",
+      "kind": "brownfield",
+      "profile": "full",
+      "status": "active",
+      "phase": "00-ideation",
+      "phases": {
+        "00-ideation": {
+          "status": "approved",
+          "approved_hash": "sha256:886a172bce5ff128690090eb79d7d762ed9bbe32c992f9d07ce7cfa480889c0c",
+          "approved_at": "2026-11-27",
+          "approved_by": "Jerome LACUBE"
+        },
+        "10-spec": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "20-plan": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        }
+      },
+      "implementation": {
+        "status": "not-started",
+        "tasks": {
+          "total": 0,
+          "done": 0,
+          "blocked": 0,
+          "in_progress": 0
+        },
+        "last_report": null
+      },
+      "defects": [],
+      "waivers": []
+    },
+    {
+      "id": "CHG-009",
+      "slug": "009-harness-on-other-model-providers",
+      "title": "Harness on other model providers",
+      "kind": "brownfield",
+      "profile": "full",
+      "status": "active",
+      "phase": "00-ideation",
+      "phases": {
+        "00-ideation": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "10-spec": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "20-plan": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        }
+      },
+      "implementation": {
+        "status": "not-started",
+        "tasks": {
+          "total": 0,
+          "done": 0,
+          "blocked": 0,
+          "in_progress": 0
+        },
+        "last_report": null
       },
       "defects": [],
       "waivers": []
