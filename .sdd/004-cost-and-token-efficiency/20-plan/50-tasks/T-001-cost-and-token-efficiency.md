@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-01
-status: in-progress
+status: done
 depends_on: []
 implements: [C004-REQ-111]
 satisfies_ac: [C004-AC-111.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-187]
 components: [C004-COMP-006]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 197277f, completed_at: 2026-11-27, notes: "measuring script and baseline documents tracked unchanged; npm run check passes" }
 ---
 
 # C004-T-001 — Commit the measuring script and the baseline evidence
