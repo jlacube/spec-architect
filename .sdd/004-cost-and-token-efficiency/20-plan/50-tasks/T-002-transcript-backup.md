@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-01
-status: in-progress
+status: done
 depends_on: [C004-T-001]
 implements: [C004-REQ-111]
 satisfies_ac: [C004-AC-111.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-163, C004-TC-187]
 components: []
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 03c0954, completed_at: 2026-11-27, notes: "backup script committed (9d538c9); run once: 2,197 files, 310 MB zip in P-01's folder, count matches, none in the repo" }
 ---
 
 # C004-T-002 — Developer transcript backup script, run once before the extraction
