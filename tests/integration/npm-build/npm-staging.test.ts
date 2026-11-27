@@ -12,7 +12,7 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { npmCli, npmReadme, REPOSITORY_URL, stageNpm } from "../../../scripts/package.mjs";
@@ -207,8 +207,11 @@ test("C002-TS-502 (C002-TC-502): the installed sdd creates the same change folde
   const a = fxBootstrap();
   const b = fxBootstrap();
   try {
-    // fx-bootstrap copies the repository's .sdd/, so the next free number follows the changes it holds.
-    const taken = readdirSync(join(a.root, ".sdd")).filter((d) => /^\d{3}-/.test(d)).map((d) => Number(d.slice(0, 3)));
+    // fx-bootstrap copies the repository's .sdd/, so the next free number follows the changes it holds, active or archived.
+    const archive = join(a.root, ".sdd", "_archive");
+    const taken = [...readdirSync(join(a.root, ".sdd")), ...(existsSync(archive) ? readdirSync(archive) : [])]
+      .filter((d) => /^\d{3}-/.test(d))
+      .map((d) => Number(d.slice(0, 3)));
     const next = `${String(Math.max(0, ...taken) + 1).padStart(3, "0")}-export`;
     const args = ["change", "new", "Export", "--profile", "lite", "--kind", "greenfield"];
     const env = { CLAUDE_PLUGIN_ROOT: undefined, CLAUDE_PLUGIN_DATA: undefined };
