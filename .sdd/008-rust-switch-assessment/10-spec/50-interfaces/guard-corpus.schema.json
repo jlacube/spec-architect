@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:guard-corpus",
+  "title": "C008-IF-002 Guard corpus (input of the parity driver)",
+  "description": "The two existing JSON guard corpora, tests/guards/path-corpus.json and tests/guards/bash-corpus.json, as the parity driver (C008-COMP-006) reads them. The format is defined by the corpus files and their in-process tests (spec evidence E-18 to E-20: tests/guards/fixture.ts field lists, categories and host capabilities; tests/guards/corpus-format.test.ts); this schema restates it for the driver's input check (C008-ERR-003) and changes nothing in it (C008-CON-03). Where this schema and tests/guards/fixture.ts differ, fixture.ts is right and this schema is corrected.",
+  "oneOf": [
+    { "$ref": "#/$defs/pathCorpus" },
+    { "$ref": "#/$defs/shellCorpus" }
+  ],
+  "$defs": {
+    "pathCorpus": {
+      "title": "Path corpus (tests/guards/path-corpus.json)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "placeholders", "fixture", "cases"],
+      "properties": {
+        "description": { "type": "string" },
+        "placeholders": {
+          "description": "Placeholder names and their meaning; resolved by buildFixture's resolve (tests/guards/fixture.ts:218).",
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "fixture": {
+          "description": "Layout that buildFixture (tests/guards/fixture.ts:170) creates under <base>/repository-root.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["files", "dirs", "junctions", "hardlinks", "fileSymlinks"],
+          "properties": {
+            "files": { "type": "object", "additionalProperties": { "type": "string" } },
+            "dirs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "junctions": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } },
+            "hardlinks": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } },
+            "fileSymlinks": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "cases": { "type": "array", "items": { "$ref": "#/$defs/pathCase" } }
+      }
+    },
+    "shellCorpus": {
+      "title": "Shell corpus (tests/guards/bash-corpus.json)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "cases"],
+      "properties": {
+        "description": { "type": "string" },
+        "cases": { "type": "array", "items": { "$ref": "#/$defs/shellCase" } }
+      }
+    },
+    "decision": { "enum": ["allow", "deny"] },
+    "envStub": {
+      "description": "Variables set for the case, values with placeholders; null removes the variable (spec evidence E-24; C008-REQ-108).",
+      "type": "object",
+      "additionalProperties": { "type": ["string", "null"] }
+    },
+    "pathCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "tool", "agent", "expect"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^PG-[0-9]{3,}$" },
+        "category": {
+          "enum": ["inside", "outside", "prefix", "traversal", "relative", "cwd", "case", "separators", "symlink", "unc", "short-name", "windows-names", "drive", "memory", "identity", "tool", "malformed"]
+        },
+        "tool": { "description": "tool_name of the hook input; null leaves it out.", "type": ["string", "null"] },
+        "agent": { "description": "agent_type of the hook input, any JSON value; null leaves it out." },
+        "path": { "description": "Target path with placeholders, or another JSON value; null leaves tool_input out (tests/guards/fixture.ts:234)." },
+        "field": { "description": "tool_input field of the path; absent: file_path.", "type": "string", "minLength": 1 },
+        "cwd": { "description": "Absent: {repo}; null: no cwd key; a string: that folder with placeholders.", "type": ["string", "null"] },
+        "env": { "$ref": "#/$defs/envStub" },
+        "requires": { "description": "Host capability the fixture must provide (constitution glossary, Host capability).", "enum": ["file-symlink"] },
+        "dialect": { "enum": ["bash", "powershell"] },
+        "stdin": { "description": "Raw hook input used unchanged instead of the fields above.", "type": "string" },
+        "platforms": {
+          "description": "The case applies only on these platforms (constitution glossary, Platform rule).",
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["win32", "posix"] },
+          "uniqueItems": true
+        },
+        "expect": {
+          "description": "Expected decision, or per platform; the running platform picks the value (expected, tests/guards/fixture.ts:238).",
+          "oneOf": [
+            { "$ref": "#/$defs/decision" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["win32", "posix"],
+              "properties": {
+                "win32": { "$ref": "#/$defs/decision" },
+                "posix": { "$ref": "#/$defs/decision" }
+              }
+            }
+          ]
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "shellCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "tool", "agent", "command", "expect"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^BG-[0-9]{3,}$" },
+        "category": {
+          "enum": ["scenario", "sdd", "ripwire", "ast-grep", "git", "version", "pipe", "compound", "quoted", "powershell", "identity", "tool", "malformed"]
+        },
+        "tool": { "description": "tool_name of the hook input.", "type": "string" },
+        "agent": { "description": "agent_type of the hook input, any JSON value; null leaves it out." },
+        "command": { "description": "Command with the placeholders {sdd} and {repo}, or another JSON value used as is (BG-271, BG-276)." },
+        "cwd": { "description": "Absent: {repo}; null: no cwd key (BG-277); a string: that folder with placeholders.", "type": ["string", "null"] },
+        "env": { "$ref": "#/$defs/envStub" },
+        "requires": { "enum": ["file-symlink"] },
+        "dialect": { "enum": ["bash", "powershell"] },
+        "stdin": { "description": "Raw hook input used unchanged (BG-271 to BG-273).", "type": "string" },
+        "expect": { "$ref": "#/$defs/decision" },
+        "rule": {
+          "description": "Rule code of an expected deny (spec evidence E-9, E-23).",
+          "enum": ["GUARD-BASH-001", "GUARD-BASH-002"]
+        },
+        "note": { "type": "string" }
+      },
+      "if": { "properties": { "expect": { "const": "deny" } } },
+      "then": { "required": ["rule"] },
+      "else": { "not": { "required": ["rule"] } }
+    }
+  }
+}

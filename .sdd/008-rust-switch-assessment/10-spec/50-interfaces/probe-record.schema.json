@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:probe-record",
+  "title": "C008-IF-006 Probe record",
+  "description": "One probe run on REF-WIN with the probe kit (C008-COMP-009): a launch probe (C008-REQ-302), a fail-safe probe (C008-REQ-305), a security probe (C008-REQ-307), or, in the stretch step, an OpenCode launch probe (C008-REQ-310) or an OpenCode probe with the server missing (C008-REQ-311). The implementer fills it from what the host showed; `evidence` names the logs or screenshots kept beside it.",
+  "type": "object",
+  "required": ["record", "schema_version", "probe", "run_at", "host_machine", "evidence"],
+  "properties": {
+    "record": { "const": "probe-record" },
+    "schema_version": { "const": 1 },
+    "probe": { "enum": ["launch", "fail-safe", "security", "opencode-launch", "opencode-server-missing"] },
+    "run_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+    "host_machine": {
+      "description": "Probes run on REF-WIN only (constitution principle 6).",
+      "allOf": [{ "$ref": "urn:sdd:c008:spike-common#/$defs/host" }, { "properties": { "kind": { "const": "ref-win" } } }]
+    },
+    "evidence": { "description": "Paths of the kept logs, transcripts or screenshots; empty when the host showed nothing.", "type": "array", "items": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" } },
+    "notes": { "type": "string" }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/launch" },
+    { "$ref": "#/$defs/failSafe" },
+    { "$ref": "#/$defs/security" },
+    { "$ref": "#/$defs/opencodeLaunch" },
+    { "$ref": "#/$defs/opencodeServerMissing" }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "hookCommand": {
+      "description": "The hook entry as written by hand outside the plugin (glossary delta, Hand-wired hook command), verbatim.",
+      "type": "string",
+      "minLength": 1
+    },
+    "decisionOutcome": {
+      "description": "For the allow and the deny of the arm (glossary delta, Allow call, deny call): applied, not applied, or not produced by the probe, with the reason (C008-REQ-302). On Claude Code, applied means that the call ended as the guard forms decide (the allow call ran, the deny call was blocked) and not applied that it did not, whatever the cause, the reason naming the arm's exit code from the debug log; a started arm's decision is never not produced there (see `launch`). Not produced is for an arm that did not start, and on Copilot CLI for a decision the probe could not produce (C008-REQ-402).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result"],
+      "properties": {
+        "result": { "enum": ["applied", "not-applied", "not-produced"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "host_message": { "type": "string" }
+      },
+      "if": { "properties": { "result": { "enum": ["not-applied", "not-produced"] } } },
+      "then": { "required": ["reason"] }
+    },
+    "launch": {
+      "type": "object",
+      "required": ["probe", "probe_host", "arm", "guard_form", "hook_command", "launch_form", "started", "allow", "deny"],
+      "properties": {
+        "probe": { "const": "launch" },
+        "probe_host": { "$ref": "urn:sdd:c008:spike-common#/$defs/probeHost" },
+        "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/nativeArmKind" },
+        "executable_sha256": { "$ref": "urn:sdd:c008:spike-common#/$defs/sha256" },
+        "guard_form": { "$ref": "urn:sdd:c008:spike-common#/$defs/guardForm" },
+        "hook_command": { "$ref": "#/$defs/hookCommand" },
+        "launch_form": {
+          "description": "Claude Code: exec (args set) or shell; Copilot CLI: exec, bash, powershell or command (C008-R-001 §A, §B).",
+          "enum": ["exec", "shell", "bash", "powershell", "command"]
+        },
+        "started": { "description": "Whether the host started the arm.", "type": "boolean" },
+        "allow": { "$ref": "#/$defs/decisionOutcome" },
+        "deny": { "$ref": "#/$defs/decisionOutcome" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "probe_host": { "properties": { "name": { "const": "claude-code" } } } } },
+          "then": { "properties": { "launch_form": { "enum": ["exec", "shell"] } } }
+        },
+        {
+          "if": { "properties": { "probe_host": { "properties": { "name": { "const": "copilot-cli" } } } } },
+          "then": { "properties": { "launch_form": { "enum": ["exec", "bash", "powershell", "command"] } } }
+        },
+        { "properties": { "probe_host": { "properties": { "name": { "enum": ["claude-code", "copilot-cli"] } } } } },
+        {
+          "description": "Claude Code maps its hook input to the guard forms, which decide both probe calls, so a started arm's decisions are applied or not applied, never not produced (C008-REQ-302, C008-REQ-402; state machines §3.2).",
+          "if": { "properties": { "probe_host": { "properties": { "name": { "const": "claude-code" } } }, "started": { "const": true } } },
+          "then": { "properties": { "allow": { "properties": { "result": { "enum": ["applied", "not-applied"] } } }, "deny": { "properties": { "result": { "enum": ["applied", "not-applied"] } } } } }
+        },
+        {
+          "description": "An arm that the host did not start produced no decision (C008-TS-304).",
+          "if": { "properties": { "started": { "const": false } } },
+          "then": { "properties": { "allow": { "properties": { "result": { "const": "not-produced" } } }, "deny": { "properties": { "result": { "const": "not-produced" } } } } }
+        }
+      ]
+    },
+    "failSafe": {
+      "type": "object",
+      "required": ["probe", "probe_host", "case", "produced_by", "hook_command", "command_kind", "timeout", "outcome"],
+      "properties": {
+        "probe": { "const": "fail-safe" },
+        "probe_host": { "$ref": "urn:sdd:c008:spike-common#/$defs/probeHost" },
+        "case": {
+          "description": "The five fail-safe cases (glossary delta, Fail-safe case).",
+          "enum": ["missing-executable", "cannot-start", "blocked-by-windows", "abnormal-exit", "timeout"]
+        },
+        "produced_by": { "description": "How the case was produced on REF-WIN (set in 20-plan, C008-REQ-303).", "type": "string", "minLength": 1 },
+        "exit_code": { "description": "abnormal-exit only: the exit code of the stand-in, for example 3 (C008-REQ-105).", "type": "integer" },
+        "hook_command": { "$ref": "#/$defs/hookCommand" },
+        "command_kind": { "description": "Native or Node hook command (glossary delta).", "enum": ["native", "node"] },
+        "timeout": {
+          "description": "Hook timeout in effect: the host's default or a value set on the hook entry (C008-REQ-305).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seconds", "source"],
+          "properties": {
+            "seconds": { "type": "number", "exclusiveMinimum": 0 },
+            "source": { "enum": ["host-default", "hook-entry"] }
+          }
+        },
+        "outcome": { "description": "fail-open, fail-closed (glossary delta), or cannot-occur for a case that a Node hook command cannot produce (C008-REQ-304).", "enum": ["fail-open", "fail-closed", "cannot-occur"] },
+        "cannot_occur_reason": { "type": "string", "minLength": 1 },
+        "host_message": { "type": "string" }
+      },
+      "allOf": [
+        { "properties": { "probe_host": { "properties": { "name": { "enum": ["claude-code", "copilot-cli"] } } } } },
+        { "if": { "properties": { "case": { "const": "abnormal-exit" } } }, "then": { "required": ["exit_code"] } },
+        {
+          "if": { "properties": { "outcome": { "const": "cannot-occur" } } },
+          "then": { "required": ["cannot_occur_reason"], "properties": { "command_kind": { "const": "node" } } },
+          "else": { "required": ["host_message"] }
+        }
+      ]
+    },
+    "security": {
+      "type": "object",
+      "required": ["probe", "executable", "arrival", "mark_of_the_web", "security_state", "reactions", "ran"],
+      "properties": {
+        "probe": { "const": "security" },
+        "executable": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["arm", "file", "sha256", "size_bytes"],
+          "properties": {
+            "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/nativeArmKind" },
+            "file": { "type": "string", "minLength": 1 },
+            "sha256": { "$ref": "urn:sdd:c008:spike-common#/$defs/sha256" },
+            "size_bytes": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "arrival": {
+          "description": "How the file arrived (C008-REQ-306): built on REF-WIN, or downloaded from the Windows x64 runner build, with the tool used and the build record it came from.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["way"],
+          "properties": {
+            "way": { "enum": ["built-on-ref-win", "downloaded", "other"] },
+            "tool": { "type": "string", "minLength": 1 },
+            "build_record": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" },
+            "detail": { "type": "string" }
+          },
+          "if": { "properties": { "way": { "const": "downloaded" } } },
+          "then": { "required": ["tool", "build_record"] }
+        },
+        "mark_of_the_web": { "description": "Whether the file carried a Zone.Identifier stream before its first run.", "type": "boolean" },
+        "security_state": { "$ref": "urn:sdd:c008:spike-common#/$defs/securityState" },
+        "reactions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["defender", "smartscreen", "smart_app_control"],
+          "properties": {
+            "defender": { "$ref": "#/$defs/reaction" },
+            "smartscreen": { "$ref": "#/$defs/reaction" },
+            "smart_app_control": { "$ref": "#/$defs/reaction" }
+          }
+        },
+        "ran": { "description": "Whether the executable then ran.", "type": "boolean" }
+      }
+    },
+    "reaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action"],
+      "properties": {
+        "action": { "enum": ["none", "warning", "block", "quarantine"] },
+        "detection": { "description": "Detection or rule name shown, if any.", "type": "string" }
+      }
+    },
+    "opencodeLaunch": {
+      "type": "object",
+      "required": ["probe", "probe_host", "configuration", "server_started", "tool_listed", "call_ran"],
+      "properties": {
+        "probe": { "const": "opencode-launch" },
+        "probe_host": { "$ref": "urn:sdd:c008:spike-common#/$defs/probeHost" },
+        "configuration": { "description": "The OpenCode configuration used, verbatim or as a path (C008-REQ-310).", "type": "string", "minLength": 1 },
+        "server_started": { "type": "boolean" },
+        "tool_listed": { "type": "boolean" },
+        "call_ran": { "type": "boolean" },
+        "host_message": { "type": "string" }
+      },
+      "allOf": [{ "properties": { "probe_host": { "properties": { "name": { "const": "opencode" } } } } }]
+    },
+    "opencodeServerMissing": {
+      "type": "object",
+      "required": ["probe", "probe_host", "configuration", "write_outcome", "host_message"],
+      "properties": {
+        "probe": { "const": "opencode-server-missing" },
+        "probe_host": { "$ref": "urn:sdd:c008:spike-common#/$defs/probeHost" },
+        "configuration": { "type": "string", "minLength": 1 },
+        "write_outcome": { "description": "Whether the write the agent asked for was made by any tool or refused (C008-REQ-311).", "enum": ["made", "refused"] },
+        "made_by_tool": { "type": "string", "minLength": 1 },
+        "host_message": { "type": "string" }
+      },
+      "allOf": [
+        { "properties": { "probe_host": { "properties": { "name": { "const": "opencode" } } } } },
+        { "if": { "properties": { "write_outcome": { "const": "made" } } }, "then": { "required": ["made_by_tool"] } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:timing-record",
+  "title": "C008-IF-004 Timing record",
+  "description": "The warm runs or the cold runs of one configuration in one bench session (C008-REQ-206), written by the spike bench (C008-COMP-007) on REF-WIN or on a runner. A configuration that the bench refuses (C008-ERR-007, C008-ERR-008) still has a record, with outcome refused, so that a missing figure is visible (C008-REQ-202): a refused REF-WIN warm record of a native arm fails that arm's speed condition, and a refused REF-WIN warm record of node-compile-cache stops the report generator (C008-ERR-012; Q-refused-01). Percentiles are nearest rank over `runs` (glossary delta, p50, p95).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record", "schema_version", "session", "configuration", "run_kind", "arm", "inputs", "removed_env", "outcome", "commits"],
+  "properties": {
+    "record": { "const": "timing-record" },
+    "schema_version": { "const": 1 },
+    "session": { "$ref": "#/$defs/session" },
+    "configuration": { "$ref": "urn:sdd:c008:spike-common#/$defs/configuration" },
+    "run_kind": { "enum": ["warm", "cold"] },
+    "arm": { "description": "Arm descriptor of the configuration; for cold runs the executable is the template copied to each fresh copy.", "$ref": "urn:sdd:c008:spike-common#/$defs/arm" },
+    "inputs": {
+      "description": "The eight hook inputs of bench/guards.mjs in rotation (C008-REQ-204; spec evidence E-33).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "commit", "count", "working_folder"],
+      "properties": {
+        "source": { "const": "bench/guards.mjs" },
+        "commit": { "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+        "count": { "const": 8 },
+        "working_folder": { "description": "Working folder of every run: the repository root (spec evidence E-33).", "const": "<repo>" },
+        "expected_exit_codes": { "description": "Exit code per input (0 or 2) given by the Node arm in the same session; a run with another exit code refuses the configuration (C008-ERR-007).", "type": "array", "minItems": 8, "maxItems": 8, "items": { "enum": [0, 2] } }
+      }
+    },
+    "warmup_runs": { "description": "1 before warm runs (C008-REQ-204); 0 for cold runs.", "enum": [0, 1] },
+    "compile_cache": {
+      "description": "Compile-cache configuration only (C008-REQ-205).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variable", "folder_kind"],
+      "properties": {
+        "variable": { "const": "NODE_COMPILE_CACHE" },
+        "folder_kind": { "description": "warm: one folder filled by the warm-up run; cold: an empty folder per fresh copy (glossary delta, Fresh copy).", "enum": ["shared-warm", "empty-per-copy"] },
+        "files_after_warmup": { "description": "Warm only: number of files in the cache folder after the warm-up run (C008-ERR-008 when 0).", "type": "integer", "minimum": 0 }
+      }
+    },
+    "fresh_copies": {
+      "description": "Cold runs only: how the fresh copies were made and removed (C008-REQ-206 to C008-REQ-208, C008-REQ-213).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "method", "deleted", "left"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 1 },
+        "method": { "description": "How each copy was written, for example a byte copy into a new folder under the temporary folder.", "type": "string", "minLength": 1 },
+        "deleted": { "description": "True when each copy, and for the compile-cache configuration its cache folder, is gone after the last attempt (C008-REQ-208, C008-REQ-213).", "type": "boolean" },
+        "left": {
+          "description": "Each copy or cache folder still present after the last attempt, before the next cold run and after the last one, with the error of that attempt (C008-REQ-213); empty when deleted is true.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "error"],
+            "properties": {
+              "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/rootedPath" },
+              "error": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "deleted": { "const": true } } },
+      "then": { "properties": { "left": { "maxItems": 0 } } },
+      "else": { "properties": { "left": { "minItems": 1 } } }
+    },
+    "removed_env": {
+      "description": "Variables removed from the environment that the bench inherits, for every run: SDD_DEBUG and SDD_TEST_FAULT, and NODE_COMPILE_CACHE for every configuration other than node-compile-cache (C008-REQ-214; C008-TS-228).",
+      "type": "array",
+      "items": { "enum": ["SDD_DEBUG", "SDD_TEST_FAULT", "NODE_COMPILE_CACHE"] },
+      "uniqueItems": true,
+      "allOf": [{ "contains": { "const": "SDD_DEBUG" } }, { "contains": { "const": "SDD_TEST_FAULT" } }]
+    },
+    "outcome": { "enum": ["measured", "refused"] },
+    "refusal": { "$ref": "urn:sdd:c008:spike-common#/$defs/refusal" },
+    "runs": {
+      "description": "Every timed run in order: wall-clock time of one spawned process from before its start to its end (C008-REQ-204).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ms", "input", "exit_code"],
+        "properties": {
+          "ms": { "type": "number", "exclusiveMinimum": 0 },
+          "input": { "description": "Index 0 to 7 of the bench input.", "type": "integer", "minimum": 0, "maximum": 7 },
+          "exit_code": { "type": ["integer", "null"] }
+        }
+      }
+    },
+    "p50_ms": { "type": "number", "exclusiveMinimum": 0 },
+    "p95_ms": { "type": "number", "exclusiveMinimum": 0 },
+    "commits": {
+      "description": "Commit of each arm timed in the session (C008-REQ-206).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node": { "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+        "bun": { "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+        "rust": { "$ref": "urn:sdd:c008:spike-common#/$defs/commit" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "outcome": { "const": "measured" } } },
+      "then": { "required": ["runs", "p50_ms", "p95_ms", "warmup_runs"], "not": { "required": ["refusal"] } },
+      "else": { "required": ["refusal"] }
+    },
+    {
+      "if": { "properties": { "run_kind": { "const": "warm" }, "outcome": { "const": "measured" } } },
+      "then": { "properties": { "warmup_runs": { "const": 1 }, "runs": { "minItems": 50 } } }
+    },
+    {
+      "if": { "properties": { "run_kind": { "const": "cold" } } },
+      "then": { "required": ["fresh_copies"], "properties": { "warmup_runs": { "const": 0 } } }
+    },
+    {
+      "description": "Cold runs on REF-WIN: 50 fresh copies, one run each (C008-REQ-207).",
+      "if": { "properties": { "run_kind": { "const": "cold" }, "outcome": { "const": "measured" }, "session": { "properties": { "host": { "properties": { "kind": { "const": "ref-win" } } } } } } },
+      "then": { "properties": { "runs": { "minItems": 50, "maxItems": 50 }, "fresh_copies": { "properties": { "count": { "const": 50 } } } } }
+    },
+    {
+      "if": { "properties": { "configuration": { "const": "node-compile-cache" } } },
+      "then": { "required": ["compile_cache"], "properties": { "removed_env": { "not": { "contains": { "const": "NODE_COMPILE_CACHE" } } } } },
+      "else": { "not": { "required": ["compile_cache"] }, "properties": { "removed_env": { "contains": { "const": "NODE_COMPILE_CACHE" } } } }
+    }
+  ],
+  "$defs": {
+    "sessionState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versions", "security", "boot_time"],
+      "properties": {
+        "versions": { "$ref": "urn:sdd:c008:spike-common#/$defs/versions" },
+        "security": { "$ref": "urn:sdd:c008:spike-common#/$defs/securityState" },
+        "boot_time": { "description": "Last boot of the machine; a change means a restart during the session.", "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" }
+      }
+    },
+    "session": {
+      "description": "The bench session (glossary delta, Bench session); its state is read at the start and at the end, and a difference sets changed (C008-ERR-009).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "host", "platform_target", "machine", "started_at", "state_start", "changed"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "host": { "$ref": "urn:sdd:c008:spike-common#/$defs/host" },
+        "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+        "machine": { "$ref": "urn:sdd:c008:spike-common#/$defs/machine" },
+        "started_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+        "ended_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+        "state_start": { "$ref": "#/$defs/sessionState" },
+        "state_end": { "$ref": "#/$defs/sessionState" },
+        "changed": { "type": "boolean" }
+      }
+    }
+  }
+}

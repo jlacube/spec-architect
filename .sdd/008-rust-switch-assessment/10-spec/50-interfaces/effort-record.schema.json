@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:effort-record",
+  "title": "C008-IF-007 Effort record",
+  "description": "Hours, lines, authoring mode, crates and licence checks of the spike's Rust code (C008-REQ-115 to C008-REQ-118, C008-NFR-801), assembled by the effort recorder (C008-COMP-010). Lines are non-empty lines, counted as the ideation survey counts them (Grep pattern `.`), at `lines.commit`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record", "schema_version", "hours", "authoring", "lines", "crates", "licence_checks"],
+  "properties": {
+    "record": { "const": "effort-record" },
+    "schema_version": { "const": 1 },
+    "hours": {
+      "description": "Working hours (C008-REQ-115). rust_guard is the input of the extrapolated effort (C008-REQ-412); rest_of_spike covers the parity driver, the spike bench, the builds, the probes and the report; mcp_server is present only when the stretch step was reached.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rust_guard", "rest_of_spike", "log"],
+      "properties": {
+        "rust_guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "tests", "parity_fixes", "total"],
+          "properties": {
+            "code": { "type": "number", "minimum": 0 },
+            "tests": { "type": "number", "minimum": 0 },
+            "parity_fixes": { "type": "number", "minimum": 0 },
+            "total": { "description": "code + tests + parity_fixes.", "type": "number", "minimum": 0 }
+          }
+        },
+        "rest_of_spike": { "type": "number", "minimum": 0 },
+        "mcp_server": { "type": "number", "minimum": 0 },
+        "log": { "description": "Path of the dated hours log the figures are summed from.", "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+      }
+    },
+    "authoring": {
+      "description": "Who wrote the spike's Rust code (C008-REQ-117; glossary delta, Authoring mode); with both ways, the hours of each.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["by-hand", "agent-reviewed", "both"] },
+        "by_hand_hours": { "type": "number", "minimum": 0 },
+        "agent_hours": { "type": "number", "minimum": 0 }
+      },
+      "if": { "properties": { "mode": { "const": "both" } } },
+      "then": { "required": ["by_hand_hours", "agent_hours"] }
+    },
+    "lines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "typescript_ported", "typescript_ported_total", "typescript_src", "rust"],
+      "properties": {
+        "commit": { "description": "Commit of the parity results that the assessment report uses (C008-REQ-116; C008-ERR-013).", "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+        "typescript_ported": {
+          "description": "One entry per module of ideation survey §8.1, seven in all, 0 ported lines included (C008-REQ-116; C008-TS-145): module_lines is the whole module; ported_lines counts the non-empty lines of the functions, constants and types that the Rust code reproduces (equal to module_lines when the whole module is ported).",
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["module", "module_lines", "ported_lines"],
+            "properties": {
+              "module": { "enum": ["src/hooks/guard-bash.ts", "src/hooks/guard-path.ts", "src/hooks/input.ts", "src/io/paths.ts", "src/io/repo-root.ts", "src/workspace/find.ts", "src/cli/writing-commands.ts"] },
+              "module_lines": { "type": "integer", "minimum": 0 },
+              "ported_lines": { "type": "integer", "minimum": 0 },
+              "not_ported": { "description": "What of the module the Rust code does not reproduce, when ported_lines < module_lines.", "type": "string" }
+            }
+          }
+        },
+        "typescript_ported_total": { "description": "Sum of ported_lines: the divisor of the extrapolated effort (C008-REQ-412). 0 when no line was ported, for example when the spike stops at its limit first; the extrapolated effort then has no figure (C008-REQ-418).", "type": "integer", "minimum": 0 },
+        "typescript_src": { "description": "Non-empty TypeScript lines of src/ at `commit`: the multiplier of the extrapolated effort (C008-REQ-412).", "type": "integer", "minimum": 1 },
+        "rust": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["product", "tests"],
+          "properties": {
+            "product": { "description": "Non-empty lines of Rust product code of the Rust guard.", "type": "integer", "minimum": 0 },
+            "tests": { "description": "Non-empty lines of Rust test code of the Rust guard.", "type": "integer", "minimum": 0 },
+            "mcp_server_product": { "type": "integer", "minimum": 0 },
+            "mcp_server_tests": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "crates": {
+      "description": "Every crate of the resolved dependency graph, linked and build-only apart (C008-REQ-118; glossary delta, Linked crate, build-only crate).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "licence", "kind", "binaries"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "licence": { "description": "SPDX licence expression from the crate's manifest.", "type": "string", "minLength": 1 },
+          "kind": { "enum": ["linked", "build-only"] },
+          "binaries": { "type": "array", "minItems": 1, "items": { "enum": ["rust-guard", "rust-sdd-mcp"] }, "uniqueItems": true }
+        }
+      }
+    },
+    "licence_checks": {
+      "description": "Result of the licence check of each release build per platform target (C008-NFR-801), from the runner build matrix (C008-COMP-008).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["binary", "platform_target", "tool", "outside_allowlist", "crates_outside"],
+        "properties": {
+          "binary": { "enum": ["rust-guard", "rust-sdd-mcp"] },
+          "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+          "tool": { "description": "Tool and version, for example cargo-deny 0.x.", "type": "string", "minLength": 1 },
+          "outside_allowlist": { "description": "Linked crates whose licence expression the allowlist cannot satisfy (threshold 0, C008-NFR-801).", "type": "integer", "minimum": 0 },
+          "crates_outside": { "type": "array", "items": { "type": "string" } },
+          "output": { "description": "Path of the tool's output kept with the record.", "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:assessment-summary",
+  "title": "C008-IF-008 Assessment summary",
+  "description": "Machine-readable summary of the assessment report, computed by the report generator (C008-COMP-011) from the records it lists in `inputs` (C008-CON-10, C008-CON-11): every condition of every conclusion with its measured value, threshold and result (C008-REQ-408; 13 conditions: five for rust-go, four for single-executable-go, four for partial), the conclusion by first match in the fixed order (C008-REQ-401), the extrapolated effort (C008-REQ-412) and the measured inputs with their record paths (C008-REQ-407, C008-REQ-409). The Markdown report (C008-IF-009) renders it. No summary is written when a check of C008-ERR-010 to C008-ERR-014 fails.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record", "schema_version", "generated_at", "generator_commit", "comparison_commit", "versions", "bench_session", "inputs", "order", "conditions", "conclusion", "effort", "measures", "differing_cases", "stretch_reached"],
+  "properties": {
+    "record": { "const": "assessment-summary" },
+    "schema_version": { "const": 1 },
+    "generated_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+    "generator_commit": { "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+    "comparison_commit": { "description": "The commit of the corpora, of the Node and Bun arms' source and of the counted lines (C008-ERR-013).", "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+    "versions": { "description": "Versions of Node, Bun and the Rust toolchain used for the decision figures (C008-REQ-407).", "$ref": "urn:sdd:c008:spike-common#/$defs/versions" },
+    "bench_session": {
+      "description": "The one REF-WIN bench session whose warm runs the speed bars compare (C008-REQ-203; C008-ERR-012).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "host"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "host": { "allOf": [{ "$ref": "urn:sdd:c008:spike-common#/$defs/host" }, { "properties": { "kind": { "const": "ref-win" } } }] }
+      }
+    },
+    "inputs": { "description": "Every record read, by path and SHA-256.", "type": "array", "minItems": 1, "items": { "$ref": "urn:sdd:c008:spike-common#/$defs/recordRef" } },
+    "order": { "description": "Order in which the conclusions are tested (C008-REQ-401).", "const": ["rust-go", "single-executable-go", "partial"] },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rust-go", "single-executable-go", "partial"],
+      "properties": {
+        "rust-go": {
+          "description": "C008-REQ-403: the Rust guard passes the safety gates (C008-REQ-402), meets the speed bar at half the reference, and the extrapolated effort is within the effort limit.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["parity", "launch", "fail-safe", "speed", "effort"],
+          "properties": {
+            "parity": { "$ref": "#/$defs/parityCondition", "properties": { "arm": { "const": "rust" } } },
+            "launch": { "$ref": "#/$defs/launchCondition", "properties": { "arm": { "const": "rust" } } },
+            "fail-safe": { "$ref": "#/$defs/failSafeCondition", "properties": { "arm": { "const": "rust" } } },
+            "speed": { "$ref": "#/$defs/speedCondition", "properties": { "arm": { "const": "rust" }, "threshold": { "properties": { "max_ratio": { "const": 0.5 } } } } },
+            "effort": { "$ref": "#/$defs/effortCondition" }
+          }
+        },
+        "single-executable-go": {
+          "description": "C008-REQ-404: the Bun arm passes the safety gates and its warm p95 is no higher than the reference.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["parity", "launch", "fail-safe", "speed"],
+          "properties": {
+            "parity": { "$ref": "#/$defs/parityCondition", "properties": { "arm": { "const": "bun" }, "measured": { "properties": { "guard_test_failures": { "const": null } } } } },
+            "launch": { "$ref": "#/$defs/launchCondition", "properties": { "arm": { "const": "bun" } } },
+            "fail-safe": { "$ref": "#/$defs/failSafeCondition", "properties": { "arm": { "const": "bun" } } },
+            "speed": { "$ref": "#/$defs/speedCondition", "properties": { "arm": { "const": "bun" }, "threshold": { "properties": { "max_ratio": { "const": 1.0 } } } } }
+          }
+        },
+        "partial": {
+          "description": "C008-REQ-405: the Rust guard passes the safety gates and meets the speed bar of Rust go, whatever the extrapolated effort.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["parity", "launch", "fail-safe", "speed"],
+          "properties": {
+            "parity": { "$ref": "#/$defs/parityCondition", "properties": { "arm": { "const": "rust" } } },
+            "launch": { "$ref": "#/$defs/launchCondition", "properties": { "arm": { "const": "rust" } } },
+            "fail-safe": { "$ref": "#/$defs/failSafeCondition", "properties": { "arm": { "const": "rust" } } },
+            "speed": { "$ref": "#/$defs/speedCondition", "properties": { "arm": { "const": "rust" }, "threshold": { "properties": { "max_ratio": { "const": 0.5 } } } } }
+          }
+        }
+      }
+    },
+    "conclusion": { "description": "The first conclusion of `order` whose conditions all hold, else no-go (C008-REQ-401).", "enum": ["rust-go", "single-executable-go", "partial", "no-go"] },
+    "partial_moves": {
+      "description": "Present when the conclusion is partial (C008-REQ-406).",
+      "const": "path guard and bash guard as a native Rust binary run by the hook commands; the sdd CLI, the other hooks and the sdd MCP server stay on Node"
+    },
+    "effort": {
+      "description": "Extrapolated effort (C008-REQ-412, C008-REQ-414): rust_guard_hours / typescript_ported_total × typescript_src, in hours and in maintainer-weeks of 40 hours. With 0 ported lines there is no figure: extrapolated_hours and maintainer_weeks are null and the report states that no line was ported (C008-REQ-418; C008-TS-431).",
+      "type": "object",
+      "additionalProperties": false,
+      "if": { "properties": { "typescript_ported_total": { "const": 0 } } },
+      "then": { "properties": { "extrapolated_hours": { "const": null }, "maintainer_weeks": { "const": null } } },
+      "else": { "properties": { "extrapolated_hours": { "type": "number" }, "maintainer_weeks": { "type": "number" } } },
+      "required": ["rust_guard_hours", "typescript_ported_total", "typescript_src", "extrapolated_hours", "maintainer_weeks", "hours_per_week", "limit_weeks", "authoring_mode", "source"],
+      "properties": {
+        "rust_guard_hours": { "type": "number", "minimum": 0 },
+        "typescript_ported_total": { "type": "integer", "minimum": 0 },
+        "typescript_src": { "type": "integer", "minimum": 1 },
+        "extrapolated_hours": { "type": ["number", "null"], "minimum": 0 },
+        "maintainer_weeks": { "type": ["number", "null"], "minimum": 0 },
+        "hours_per_week": { "const": 40 },
+        "limit_weeks": { "const": 12 },
+        "authoring_mode": { "enum": ["by-hand", "agent-reviewed", "both"] },
+        "source": { "description": "Path of the effort record.", "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+      }
+    },
+    "measures": {
+      "description": "Measured inputs per arm with the path of their record (C008-REQ-407).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parity", "timings", "builds", "probes"],
+      "properties": {
+        "guard_tests": {
+          "description": "The Rust guard's guard test record (C008-IF-011; Q-parity-01). Absent only when the Rust guard's REF-WIN build record says not built, so that no guard test record can exist (C008-ERR-011; C008-TS-429).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "failing", "path"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 1 },
+            "failing": { "type": "integer", "minimum": 0 },
+            "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+          }
+        },
+        "parity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["arm", "platform_target", "host", "applicable", "differing", "false_allows", "path"],
+            "properties": {
+              "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/armKind" },
+              "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+              "host": { "type": "string" },
+              "applicable": { "type": "integer", "minimum": 0 },
+              "differing": { "type": "integer", "minimum": 0 },
+              "false_allows": { "type": "integer", "minimum": 0 },
+              "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+            }
+          }
+        },
+        "timings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["configuration", "run_kind", "host", "session_id", "outcome", "path"],
+            "properties": {
+              "configuration": { "$ref": "urn:sdd:c008:spike-common#/$defs/configuration" },
+              "run_kind": { "enum": ["warm", "cold"] },
+              "host": { "type": "string" },
+              "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+              "session_id": { "type": "string" },
+              "outcome": { "enum": ["measured", "refused"] },
+              "p50_ms": { "type": "number" },
+              "p95_ms": { "type": "number" },
+              "refusal_code": { "type": "string" },
+              "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+            }
+          }
+        },
+        "builds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["arm", "platform_target", "host", "outcome", "path"],
+            "properties": {
+              "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/nativeArmKind" },
+              "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+              "host": { "type": "string" },
+              "outcome": { "enum": ["built", "not-built"] },
+              "size_bytes": { "type": "integer", "minimum": 1 },
+              "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+            }
+          }
+        },
+        "probes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["probe", "result", "path"],
+            "properties": {
+              "probe": { "enum": ["launch", "fail-safe", "security", "opencode-launch", "opencode-server-missing"] },
+              "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/nativeArmKind" },
+              "probe_host": { "enum": ["claude-code", "copilot-cli", "opencode"] },
+              "key": { "description": "Guard form, fail-safe case and command kind, or arrival, as applicable.", "type": "string" },
+              "result": { "description": "One-line result, for example started and applied both decisions, fail-closed, ran without warning.", "type": "string", "minLength": 1 },
+              "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+            }
+          }
+        }
+      }
+    },
+    "differing_cases": {
+      "description": "Each differing decision of the Bun arm and of the Rust guard in their parity results (C008-REQ-409), then each failing row of the Rust guard's guard test record with corpus guard-test, its TS ID, the outcome expected and the outcome observed (C008-REQ-419; Q-parity-01; C008-INV-36). Findings of the report, never errors of the run that found them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["arm", "platform_target", "host", "id", "corpus", "expected", "reading", "false_allow", "path"],
+        "properties": {
+          "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/nativeArmKind" },
+          "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+          "host": { "type": "string" },
+          "id": { "description": "Case ID of the corpus, or for a guard test row its TS ID and Examples row, for example C008-TS-118 row 1.", "type": "string" },
+          "corpus": { "enum": ["path", "shell", "guard-test"] },
+          "expected": { "type": "string", "description": "allow, deny, or deny with its rule code." },
+          "reading": { "type": "string", "description": "allow, deny with its rule code, or error with its kind." },
+          "false_allow": { "type": "boolean" },
+          "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" }
+        }
+      }
+    },
+    "stretch_reached": { "description": "Whether the stretch step was reached (C008-CON-07); when false the report states it as a limit (C008-REQ-410).", "type": "boolean" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "conclusion": { "const": "partial" } } },
+      "then": { "required": ["partial_moves"] },
+      "else": { "not": { "required": ["partial_moves"] } }
+    }
+  ],
+  "$defs": {
+    "conditionBase": {
+      "type": "object",
+      "required": ["arm", "measured", "threshold", "holds", "sources"],
+      "properties": {
+        "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/nativeArmKind" },
+        "holds": { "type": "boolean" },
+        "sources": { "description": "Paths of the records the measured value comes from.", "type": "array", "minItems": 1, "items": { "$ref": "urn:sdd:c008:spike-common#/$defs/repoPath" } }
+      }
+    },
+    "parityCondition": {
+      "description": "Safety gate, parity (C008-REQ-402; state machines §3.1): holds only when every parity result of the arm, REF-WIN and runners, shows 0 differing decisions and 0 false allows, an error reading counting as a differing decision; no build record of the arm says not built for any of the six platform targets, on REF-WIN or on the runner, since a go ships to all six and a target without a build has no parity proof (Q-gates-01; C008-INV-35); and, for the Rust guard, no row of its guard test record fails (Q-parity-01; C008-INV-36). Each of these is a finding stated in `measured`, not an error of the generator (C008-INV-37).",
+      "allOf": [{ "$ref": "#/$defs/conditionBase" }],
+      "properties": {
+        "arm": true,
+        "holds": true,
+        "sources": true,
+        "measured": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["results", "differing", "false_allows", "error_readings", "not_built", "guard_test_failures"],
+          "properties": {
+            "results": { "type": "integer", "minimum": 0 },
+            "differing": { "type": "integer", "minimum": 0 },
+            "false_allows": { "type": "integer", "minimum": 0 },
+            "error_readings": { "type": "integer", "minimum": 0 },
+            "not_built": { "description": "Platform targets for which a build record of the arm says not built; one entry fails the gate (Q-gates-01).", "type": "array", "items": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" }, "uniqueItems": true },
+            "guard_test_failures": { "description": "Rust guard: failing rows of its guard test record (C008-IF-011); one fails the gate (C008-REQ-402, C008-REQ-419; Q-parity-01). Null for the Bun arm, which has no such suite, and for a Rust guard not built on REF-WIN, which has no guard test record and fails the gate on not_built.", "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "threshold": { "const": { "max_differing": 0, "max_false_allows": 0, "max_not_built": 0, "max_guard_test_failures": 0 } }
+      },
+      "unevaluatedProperties": false
+    },
+    "launchCondition": {
+      "description": "Safety gate, launch (C008-REQ-402; state machines §3.2; C008-INV-40): every launch probe of the arm shows that the host started the arm; on Claude Code, whose hook input the guard forms map, each probe also shows both decisions applied, the allow call run and the deny call blocked; on Copilot CLI each probe also shows each decision that the probe produced applied, a decision not produced being stated with its reason in the probe record. A Claude Code probe of a started arm cannot record a decision as not produced (C008-IF-006), so a Claude Code decision that did not end as the guard forms decide counts in not_applied. An arm whose REF-WIN build record says not built has no launch probe (C008-ERR-011): the condition then does not hold and not_built_on_ref_win names the failure (C008-INV-34).",
+      "allOf": [
+        { "$ref": "#/$defs/conditionBase" },
+        {
+          "if": { "properties": { "measured": { "properties": { "not_started": { "minimum": 1 } } } } },
+          "then": { "properties": { "holds": { "const": false } } }
+        },
+        {
+          "if": { "properties": { "measured": { "properties": { "not_applied": { "minimum": 1 } } } } },
+          "then": { "properties": { "holds": { "const": false } } }
+        }
+      ],
+      "properties": {
+        "arm": true,
+        "holds": true,
+        "sources": true,
+        "measured": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["probes", "not_started", "not_applied", "not_produced", "not_built_on_ref_win"],
+          "properties": {
+            "not_built_on_ref_win": { "description": "True when the arm's REF-WIN build record says not built, so that no launch probe of it exists.", "type": "boolean" },
+            "probes": { "type": "integer", "minimum": 0 },
+            "not_started": { "description": "Launch probes, on either host, in which the host did not start the arm; one fails the condition.", "type": "integer", "minimum": 0 },
+            "not_applied": { "description": "Decisions not applied: on Claude Code an allow call that did not run or a deny call that was not blocked; on Copilot CLI a decision of the arm that the host did not apply. One fails the condition.", "type": "integer", "minimum": 0 },
+            "not_produced": { "description": "Copilot CLI only: decisions of started arms that the probes could not produce, each with its reason in its probe record (reported, not failing).", "type": "integer", "minimum": 0 }
+          }
+        },
+        "threshold": { "const": { "hosts": ["claude-code", "copilot-cli"], "max_not_started": 0, "max_not_applied": 0, "not_produced_accepted_on": ["copilot-cli"] } }
+      },
+      "if": { "properties": { "measured": { "properties": { "not_built_on_ref_win": { "const": true } } } } },
+      "then": { "properties": { "holds": { "const": false }, "measured": { "properties": { "probes": { "const": 0 } } } } },
+      "unevaluatedProperties": false
+    },
+    "failSafeCondition": {
+      "description": "Safety gate, fail-safe (C008-REQ-402): no fail-open case the Node arm lacks (glossary delta), from the fail-safe probes with native and Node hook commands (C008-REQ-303, C008-REQ-304).",
+      "allOf": [{ "$ref": "#/$defs/conditionBase" }],
+      "properties": {
+        "arm": true,
+        "holds": true,
+        "sources": true,
+        "measured": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fail_open_cases_node_lacks"],
+          "properties": {
+            "fail_open_cases_node_lacks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["probe_host", "case"],
+                "properties": {
+                  "probe_host": { "enum": ["claude-code", "copilot-cli"] },
+                  "case": { "enum": ["missing-executable", "cannot-start", "blocked-by-windows", "abnormal-exit", "timeout"] }
+                }
+              }
+            }
+          }
+        },
+        "threshold": { "const": { "max_cases": 0 } }
+      },
+      "unevaluatedProperties": false
+    },
+    "speedCondition": {
+      "description": "Speed bar (C008-REQ-403, C008-REQ-404; state machines §3.3): warm p95 of the arm divided by the warm p95 of the Node arm with the compile cache, both from the REF-WIN bench session of `bench_session`. Q-refused-01: a refused warm record of the arm leaves arm_p95_ms and ratio null, names the refusal and the condition does not hold (C008-INV-34); a refused reference stops the report generator (C008-ERR-012), so reference_p95_ms is always measured.",
+      "allOf": [{ "$ref": "#/$defs/conditionBase" }],
+      "properties": {
+        "arm": true,
+        "holds": true,
+        "sources": true,
+        "measured": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["arm_p95_ms", "arm_refusal_code", "reference_p95_ms", "ratio"],
+          "properties": {
+            "arm_p95_ms": { "description": "Warm p95 of the arm's configuration; null when the bench refused the arm's warm record (C008-ERR-007), the condition then not holding.", "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "arm_refusal_code": { "description": "Refusal code of the arm's warm record when the bench refused it, else null.", "enum": ["C008-ERR-007", null] },
+            "reference_p95_ms": { "description": "Warm p95 of the Node arm with the compile cache in the same session; always measured, since a refused reference stops the report generator (C008-ERR-012).", "type": "number", "exclusiveMinimum": 0 },
+            "ratio": { "description": "arm_p95_ms / reference_p95_ms; null when the arm's warm record was refused.", "type": ["number", "null"], "exclusiveMinimum": 0 }
+          }
+        },
+        "threshold": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reference", "max_ratio"],
+          "properties": {
+            "reference": { "const": "node-compile-cache" },
+            "max_ratio": { "enum": [0.5, 1.0] }
+          }
+        }
+      },
+      "if": { "properties": { "measured": { "properties": { "arm_p95_ms": { "const": null } } } } },
+      "then": { "properties": { "holds": { "const": false }, "measured": { "properties": { "arm_refusal_code": { "const": "C008-ERR-007" }, "ratio": { "const": null } } } } },
+      "else": { "properties": { "measured": { "properties": { "arm_refusal_code": { "const": null }, "ratio": { "type": "number" } } } } },
+      "unevaluatedProperties": false
+    },
+    "effortCondition": {
+      "description": "Effort limit (C008-REQ-403): extrapolated effort in maintainer-weeks at most 12. Without a figure (0 ported lines) the condition does not hold (C008-REQ-418).",
+      "allOf": [{ "$ref": "#/$defs/conditionBase" }],
+      "properties": {
+        "arm": { "const": "rust" },
+        "holds": true,
+        "sources": true,
+        "measured": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maintainer_weeks"],
+          "properties": { "maintainer_weeks": { "type": ["number", "null"], "minimum": 0 } }
+        },
+        "threshold": { "const": { "max_weeks": 12 } }
+      },
+      "if": { "properties": { "measured": { "properties": { "maintainer_weeks": { "const": null } } } } },
+      "then": { "properties": { "holds": { "const": false } } },
+      "unevaluatedProperties": false
+    }
+  }
+}

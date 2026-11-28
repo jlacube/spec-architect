@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:parity-result",
+  "title": "C008-IF-003 Parity result",
+  "description": "One run of the parity driver (C008-COMP-006) for one arm on one platform (C008-REQ-112): every applicable case with its expected decision and its reading, the differing cases, and every case not run with the rule that excluded it. Counts follow the domain model (`40-domain/domain-model.md` §2.4): applicable = number of `cases`; differing = number of `differing_cases`; false_allows = number of differing cases with false_allow true; applicable + number of `not_run` = the case count of both corpora. A differing decision is a finding of this record, not a failure of the run: the driver writes the result whatever the readings and ends with exit 0 (Q-parity-01; C008-INV-13).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record", "schema_version", "arm", "platform_target", "host", "corpus_platform", "capabilities", "corpora", "driver", "started_at", "ended_at", "applicable", "differing", "false_allows", "cases", "differing_cases", "not_run"],
+  "properties": {
+    "record": { "const": "parity-result" },
+    "schema_version": { "const": 1 },
+    "arm": { "$ref": "urn:sdd:c008:spike-common#/$defs/arm" },
+    "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+    "host": { "$ref": "urn:sdd:c008:spike-common#/$defs/host" },
+    "corpus_platform": {
+      "description": "Platform whose expectations and platform rule apply: win32 on Windows, posix elsewhere (tests/guards/fixture.ts:238, :243).",
+      "enum": ["win32", "posix"]
+    },
+    "capabilities": {
+      "description": "Host capabilities the built fixtures provide, for example file-symlink (constitution glossary, Host capability).",
+      "type": "array",
+      "items": { "enum": ["file-symlink"] },
+      "uniqueItems": true
+    },
+    "corpora": {
+      "description": "The corpora at the commit of the comparison (C008-REQ-112, C008-REQ-113; C008-ERR-004).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "path", "shell"],
+      "properties": {
+        "commit": { "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+        "path": { "$ref": "#/$defs/corpusRef" },
+        "shell": { "$ref": "#/$defs/corpusRef" }
+      }
+    },
+    "driver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "per_case_limit_ms", "removed_env"],
+      "properties": {
+        "commit": { "description": "Commit of the parity driver's code.", "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+        "per_case_limit_ms": { "description": "Limit per case (C008-REQ-110).", "const": 60000 },
+        "removed_env": { "description": "Variables removed from the parent's environment (C008-REQ-108).", "const": ["SDD_DEBUG", "SDD_TEST_FAULT"] },
+        "working_folder": { "description": "Working folder of every case's process: the folder from which the in-process corpus tests run, the repository root (C008-REQ-107; spec evidence E-29).", "const": "<repo>" }
+      }
+    },
+    "started_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+    "ended_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+    "applicable": { "type": "integer", "minimum": 0 },
+    "differing": { "type": "integer", "minimum": 0 },
+    "false_allows": { "type": "integer", "minimum": 0 },
+    "cases": {
+      "description": "Every applicable case, run once (C008-REQ-106).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/caseRun", "unevaluatedProperties": false }
+    },
+    "differing_cases": {
+      "description": "The cases of `cases` whose reading differs from the expectation (glossary delta, Differing decision), repeated with the false-allow flag (C008-REQ-112, C008-REQ-409).",
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/caseRun" },
+          {
+            "type": "object",
+            "required": ["false_allow"],
+            "properties": { "false_allow": { "description": "Expected deny and read allow (glossary delta, False allow).", "type": "boolean" } }
+          }
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    "not_run": {
+      "description": "Every case not run on this platform, with the rule that excluded it (C008-REQ-112).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "corpus", "rule"],
+        "properties": {
+          "id": { "type": "string" },
+          "corpus": { "enum": ["path", "shell"] },
+          "rule": { "description": "platforms: the platform rule; requires: a host capability the fixture lacks (C008-REQ-106).", "enum": ["platforms", "requires"] },
+          "detail": { "description": "The platforms list or the missing capability.", "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "corpusRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "cases"],
+      "properties": {
+        "file": { "enum": ["tests/guards/path-corpus.json", "tests/guards/bash-corpus.json"] },
+        "sha256": { "$ref": "urn:sdd:c008:spike-common#/$defs/sha256" },
+        "cases": { "description": "Number of cases in the file.", "type": "integer", "minimum": 1 }
+      }
+    },
+    "reading": {
+      "description": "The driver's reading of one case's process (C008-REQ-109, C008-REQ-110; glossary delta, Error reading).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "exit_code", "duration_ms"],
+      "properties": {
+        "decision": { "enum": ["allow", "deny", "error"] },
+        "rule": { "description": "Deny only: text before the first colon of the standard-error line; recorded for path cases too, though they compare on the decision only.", "$ref": "urn:sdd:c008:spike-common#/$defs/ruleCode" },
+        "exit_code": { "description": "Exit code; null when the process could not start, was ended at the limit or ended by a signal.", "type": ["integer", "null"] },
+        "error": {
+          "description": "Error only: spawn-failed (the process could not start), timeout (ended at the per-case limit), exit-code (an exit code other than 0 and 2, or a signal), output (exit 0 or 2 with output other than the contract of C008-IF-001).",
+          "enum": ["spawn-failed", "timeout", "exit-code", "output"]
+        },
+        "stdout": { "description": "Error only: standard output, cut to 2,000 characters, with the fixture, temporary and profile folders replaced by their named roots (C008-IF-009 §1).", "type": "string", "maxLength": 2001 },
+        "stderr": { "description": "Error and deny: standard error, cut to 2,000 characters, with the same named roots.", "type": "string", "maxLength": 2001 },
+        "duration_ms": { "type": "number", "minimum": 0 }
+      },
+      "allOf": [
+        { "if": { "properties": { "decision": { "const": "deny" } } }, "then": { "required": ["rule"], "properties": { "exit_code": { "const": 2 } } } },
+        { "if": { "properties": { "decision": { "const": "allow" } } }, "then": { "properties": { "exit_code": { "const": 0 } }, "not": { "anyOf": [{ "required": ["rule"] }, { "required": ["error"] }] } } },
+        { "if": { "properties": { "decision": { "const": "error" } } }, "then": { "required": ["error"], "not": { "required": ["rule"] } } }
+      ]
+    },
+    "caseRun": {
+      "type": "object",
+      "required": ["id", "corpus", "guard_form", "expected", "reading"],
+      "properties": {
+        "id": { "type": "string" },
+        "corpus": { "enum": ["path", "shell"] },
+        "guard_form": { "$ref": "urn:sdd:c008:spike-common#/$defs/guardForm" },
+        "expected": { "description": "Expected decision for corpus_platform (tests/guards/fixture.ts:238).", "$ref": "urn:sdd:c008:spike-common#/$defs/decision" },
+        "expected_rule": { "description": "Shell cases expected to deny: the corpus rule.", "enum": ["GUARD-BASH-001", "GUARD-BASH-002"] },
+        "reading": { "$ref": "#/$defs/reading" }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:build-record",
+  "title": "C008-IF-005 Build record",
+  "description": "One build of a native arm for one platform target (C008-REQ-210, C008-REQ-211), written by the runner build matrix (C008-COMP-008) on a runner, or by the same build step on REF-WIN for the executables that the REF-WIN measures and the security probe use (host ref-win). On REF-WIN the build step also writes the record of the Node arm's sdd.mjs, taken from the same checkout, so that the Bun arm and the Node arm show one commit (C008-REQ-201). A record not built fails the arm's parity gate (Q-gates-01; C008-INV-35); it is a finding, and the build of the other arm goes on.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record", "schema_version", "arm", "platform_target", "host", "toolchain", "settings", "command", "checkout", "source_commit", "built_at", "outcome"],
+  "properties": {
+    "record": { "const": "build-record" },
+    "schema_version": { "const": 1 },
+    "arm": { "description": "The native arm built, or node for the record of the Node arm's sdd.mjs on REF-WIN: the committed bundle of the checkout, not built by the spike.", "$ref": "urn:sdd:c008:spike-common#/$defs/armKind" },
+    "platform_target": { "$ref": "urn:sdd:c008:spike-common#/$defs/platformTarget" },
+    "host": { "description": "The runner label of the platform target (C008-REQ-209), or REF-WIN.", "$ref": "urn:sdd:c008:spike-common#/$defs/host" },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "enum": ["rustc", "bun", "node"] },
+        "version": { "type": "string", "minLength": 1 },
+        "target_triple": { "description": "Rust only: the target triple built (C008-R-002).", "type": "string" }
+      }
+    },
+    "settings": {
+      "description": "The build settings that decide the size (C008-REQ-210): for the Rust guard the release profile (opt-level, lto, codegen-units, strip, panic); for the Bun arm the options of bun build, --compile included; for the Node arm the path of the bundle in the checkout.",
+      "type": "object",
+      "minProperties": 1
+    },
+    "command": { "description": "The build command line as run, with its entry and options, for example bun build --compile with the entry src/cli.ts (C008-REQ-201, C008-REQ-210); for the Node arm, the copy of the bundle.", "type": "string", "minLength": 1 },
+    "checkout": {
+      "description": "The checkout the build ran in: a clean checkout of source_commit (on REF-WIN a separate worktree, never the working tree, so uncommitted edits cannot reach the build), and the output of git status --porcelain -- src read in it just before the build, which is empty (C008-REQ-201).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "src_status"],
+      "properties": {
+        "path": { "$ref": "urn:sdd:c008:spike-common#/$defs/rootedPath" },
+        "src_status": { "const": "" }
+      }
+    },
+    "source_commit": { "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+    "built_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+    "run_url": { "description": "Runner builds: the URL of the workflow run.", "type": "string", "format": "uri" },
+    "outcome": { "enum": ["built", "not-built"] },
+    "executable": { "description": "Built: file name of the executable, or sdd.mjs for the Node arm.", "type": "string", "minLength": 1 },
+    "size_bytes": { "description": "Built: size in bytes of the executable (C008-REQ-210).", "type": "integer", "minimum": 1 },
+    "sha256": { "description": "Built: SHA-256 of the executable; identifies the file that the security probe downloads (C008-REQ-306).", "$ref": "urn:sdd:c008:spike-common#/$defs/sha256" },
+    "error_message": { "description": "Not built: the build's error message (C008-REQ-211).", "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "outcome": { "const": "built" } } },
+      "then": { "required": ["executable", "size_bytes", "sha256"], "not": { "required": ["error_message"] } },
+      "else": { "required": ["error_message"], "not": { "anyOf": [{ "required": ["size_bytes"] }, { "required": ["sha256"] }] } }
+    },
+    {
+      "if": { "properties": { "arm": { "const": "rust" } } },
+      "then": { "properties": { "toolchain": { "properties": { "name": { "const": "rustc" } }, "required": ["target_triple"] } } }
+    },
+    {
+      "if": { "properties": { "arm": { "const": "bun" } } },
+      "then": { "properties": { "toolchain": { "properties": { "name": { "const": "bun" } } } } }
+    },
+    {
+      "if": { "properties": { "arm": { "const": "node" } } },
+      "then": {
+        "properties": {
+          "toolchain": { "properties": { "name": { "const": "node" } } },
+          "host": { "properties": { "kind": { "const": "ref-win" } } },
+          "outcome": { "const": "built" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "host": { "properties": { "kind": { "const": "ref-win" } } } } },
+      "then": { "properties": { "platform_target": { "const": "windows-x64" }, "checkout": { "properties": { "path": { "not": { "const": "<repo>" } } } } } }
+    }
+  ]
+}

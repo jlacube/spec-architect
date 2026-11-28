@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sdd:c008:guard-test-record",
+  "title": "C008-IF-011 Guard test record",
+  "description": "One run of the Rust guard test suite (C008-COMP-015) on REF-WIN, read by C008-REQ-402 and C008-REQ-419: every Examples row of the Rust guard tests C008-TS-101 to C008-TS-120, C008-TS-149 and C008-TS-153 to C008-TS-155, other than the parity runs C008-TS-105 and C008-TS-112, with its outcome, run against the release build of the Rust guard and, for a comparing row (C008-TS-101, C008-TS-103, C008-TS-104, C008-TS-107, C008-TS-109 to C008-TS-111; glossary delta, Comparing row), the Node reference, whose reading the row keeps. A comparing row fails only when the Rust guard misses an expectation that the Node reference meets; when the Node reference misses a value that the row fixes, the outcome is reference-miss, a defect of the row that the report generator refuses (C008-ERR-014) and never a failing row (C008-INV-42). A failing row is a finding, not a failure of the run (Q-parity-01): the suite writes the record whatever the outcomes, reference misses included, and the report generator (C008-COMP-011) lists each failing row among the Rust guard's differing cases and counts it in the Rust guard's parity condition (C008-IF-008). total = number of rows; failing = number of rows with outcome fail; reference_misses = number of rows with outcome reference-miss (domain model C008-INV-14).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record", "schema_version", "arm", "reference", "platform_target", "host", "suite_commit", "started_at", "ended_at", "total", "failing", "reference_misses", "rows"],
+  "properties": {
+    "record": { "const": "guard-test-record" },
+    "schema_version": { "const": 1 },
+    "arm": {
+      "description": "The release build of the Rust guard under test; its executable_sha256 equals that of the Rust guard's REF-WIN parity result that the report reads (C008-REQ-419; C008-ERR-013).",
+      "allOf": [{ "$ref": "urn:sdd:c008:spike-common#/$defs/arm" }, { "properties": { "kind": { "const": "rust" } } }]
+    },
+    "reference": {
+      "description": "The Node reference: node with the sdd.mjs of the comparison commit (C008-ERR-013).",
+      "allOf": [{ "$ref": "urn:sdd:c008:spike-common#/$defs/arm" }, { "properties": { "kind": { "const": "node" } } }]
+    },
+    "platform_target": { "const": "windows-x64" },
+    "host": { "allOf": [{ "$ref": "urn:sdd:c008:spike-common#/$defs/host" }, { "properties": { "kind": { "const": "ref-win" } } }] },
+    "suite_commit": { "description": "Commit of the suite's code.", "$ref": "urn:sdd:c008:spike-common#/$defs/commit" },
+    "removed_env": { "description": "Variables removed from the parent's environment of every run; SDD_TEST_FAULT is set again, for the Rust guard only, in the rows that name it: C008-TS-119, C008-TS-154 and C008-TS-155 (C008-IF-001 Fault injection).", "const": ["SDD_DEBUG", "SDD_TEST_FAULT"] },
+    "started_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+    "ended_at": { "$ref": "urn:sdd:c008:spike-common#/$defs/timestamp" },
+    "total": { "type": "integer", "minimum": 1 },
+    "failing": { "type": "integer", "minimum": 0 },
+    "reference_misses": { "description": "Rows with outcome reference-miss; above 0, the report generator stops with C008-ERR-014 and C008-DOD-019 fails.", "type": "integer", "minimum": 0 },
+    "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ts", "example", "compares", "outcome", "expected", "reading", "false_allow"],
+      "properties": {
+        "ts": { "description": "TS ID of the scenario: C008-TS-101 to C008-TS-120 without C008-TS-105 and C008-TS-112, C008-TS-149, and C008-TS-153 to C008-TS-155.", "type": "string", "pattern": "^C008-TS-(10[1-46-9]|11[013-9]|120|149|15[3-5])$" },
+        "example": { "description": "1-based index of the Examples row; 1 for a scenario without Examples.", "type": "integer", "minimum": 1 },
+        "label": { "description": "The row's values as written in the scenario.", "type": "string" },
+        "guard_form": { "description": "The guard form the row runs; absent for a row whose argument vector is no single guard form (rows of C008-TS-149 and C008-TS-155 that test C008-ERR-001).", "$ref": "urn:sdd:c008:spike-common#/$defs/guardForm" },
+        "compares": { "description": "True for a comparing row, which runs the Node reference too: the rows of C008-TS-101, C008-TS-103, C008-TS-104, C008-TS-107, C008-TS-109, C008-TS-110 and C008-TS-111.", "type": "boolean" },
+        "outcome": { "description": "pass or fail for the Rust guard; reference-miss for a comparing row whose Node reference misses a value that the row fixes, whatever the Rust guard read (C008-INV-42).", "enum": ["pass", "fail", "reference-miss"] },
+        "expected": { "description": "What the row's Then steps expect: the values they fix, for example exit 2 with GUARD-BASH-001, or \"0 or 2\"; for a comparing row without a fixed value, the Node reference's exit code and rule code.", "type": "string", "minLength": 1 },
+        "reading": { "description": "What the Rust guard did: exit code, rule code, byte counts of the two streams and the number of standard-error lines (C008-IF-001 Output), or the error (spawn-failed, timeout).", "type": "string", "minLength": 1 },
+        "reference_reading": { "description": "Comparing rows only: what the Node reference did, in the form of reading.", "type": "string", "minLength": 1 },
+        "false_allow": { "description": "The row expects exit 2, the Node reference meets that expectation where the row compares, and the Rust guard ended with exit 0 (glossary delta, False allow).", "type": "boolean" },
+        "detail": { "description": "Fail and reference-miss only: the first Then step that failed, for the Rust guard or for the Node reference, with the streams cut to 2,000 characters and the fixture, temporary and profile folders replaced by their named roots (C008-IF-009 §1).", "type": "string", "maxLength": 2001 }
+      },
+      "allOf": [
+        { "if": { "properties": { "outcome": { "const": "pass" } } }, "then": { "properties": { "false_allow": { "const": false } }, "not": { "required": ["detail"] } } },
+        { "if": { "properties": { "false_allow": { "const": true } } }, "then": { "properties": { "outcome": { "const": "fail" } } } },
+        { "if": { "properties": { "compares": { "const": true } } }, "then": { "required": ["reference_reading"] }, "else": { "not": { "required": ["reference_reading"] }, "properties": { "outcome": { "enum": ["pass", "fail"] } } } },
+        { "if": { "properties": { "outcome": { "const": "reference-miss" } } }, "then": { "required": ["detail"], "properties": { "false_allow": { "const": false } } } }
+      ]
+    }
+  }
+}
