@@ -1,0 +1,37 @@
+---
+id: "CHG-010"
+title: "Reliable records and role tools"
+kind: "brownfield"
+profile: "full"
+status: active
+phase: 00-ideation
+phases:
+  00-ideation: { status: approved, approved_hash: "sha256:b68a5244aa9d24cdbbeaa542e1f6309b91b6fe790863ba58f52da7adb08ebd46", approved_at: 2026-12-09, approved_by: "Jerome LACUBE" }
+  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+implementation: { status: not-started }
+stopped: null
+owners: []
+defects: []
+waivers: []
+---
+# CHG-010 — Reliable records and role tools
+
+## Index
+- `00-ideation/` — ideation (gate G1)
+- `10-spec/` — specification (gate G2)
+- `20-plan/` — plan (gate G3; implementers start at `20-plan/handoff.md`)
+
+## Gate log
+| Date | Gate | Decision | Words of approver | Waivers | Usage |
+|---|---|---|---|---|---|
+| 2026-12-09 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
+
+## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
+Created on 2026-12-09 from P-01's request: "goal would be to start an ideation round after digesting this to address issues and improve behavior". P-01 chose "Three changes (Recommended)"; the other two are CHG-011 and CHG-012.
+
+- **Source:** `C:\Sandbox\ClaudeCode\rust-agents-sdk\.sdd\_feedback\conductor-pre-ideation.md` and its raw reviews A to D (another repository, plugin 0.1.1). Finding IDs in parentheses are theirs, not IDs of this change.
+- **Candidate directions (synthesis section 6):** 3, 6 (findings, waivers, decisions; delegations are in CHG-011), 8, 10, 11, 12, 14, and the three bug fixes (`C-02` with `C-03`, `C-06`, `B-09`).
+- **Also:** ID blocks (`C-27`), plugin IDs in user changes (`C-29`), guard refusals (`C-31`), archive moving files that code reads (`D-17`), errata for archived changes (`D-18`); the last two are only in raw D.
+- **Own observations, not in the report:** the archive task stays in-progress in CHG-005 to CHG-007; the auditor's definition conflicts with its permission to run `sdd status --write`.
+- **Overlap to settle:** CHG-004 plans usage at gates, the one-pass correction and the check command.
