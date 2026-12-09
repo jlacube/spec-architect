@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-02
-status: in-progress
+status: done
 depends_on: [C004-T-001]
 implements: [C004-REQ-101, C004-REQ-102]
 satisfies_ac: [C004-AC-101.1, C004-AC-102.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-101, C004-TS-102, C004-TS-103, C004-TS-104]
 components: [C004-COMP-001, C004-COMP-006, C004-COMP-009, C004-COMP-015]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 7b55213, completed_at: 2026-12-10, notes: "Usage setting, transcript folder, usage record and sdd usage with reading off; npm run check green; the four 0.0.1 replay reports regenerated for the three new corpus cases, with P-01's approval" }
 ---
 
 # C004-T-003 — Usage setting, transcript folder, usage record and `sdd usage` with reading off

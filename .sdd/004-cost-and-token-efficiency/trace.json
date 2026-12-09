@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-11-27T01:44:31.065Z",
+  "generated_at": "2026-12-09T23:18:07.883Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2333,7 +2333,7 @@
       "line": 1,
       "title": "Commit the measuring script and the baseline evidence",
       "content_hash": "sha256:6103bc34aa6b23ad7f4c10f77d3ffa7f7658413ef040b3e4ff8bfaf2d07d9857",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-002",
@@ -2342,7 +2342,7 @@
       "line": 1,
       "title": "Developer transcript backup script, run once before the extraction",
       "content_hash": "sha256:dc412859a134ee53afad2124bfaad8513704aa75c748ca0fe6b9b890788d768a",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-003",
@@ -2351,7 +2351,7 @@
       "line": 1,
       "title": "Usage setting, transcript folder, usage record and `sdd usage` with reading off",
       "content_hash": "sha256:e333fa6feabe61b93c4dc0e82bee8acda2d4a53b91839b0189fb66f2d8e60f44",
-      "status": "todo"
+      "status": "in-progress"
     },
     {
       "id": "C004-T-004",
