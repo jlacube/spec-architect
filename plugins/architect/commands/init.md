@@ -30,6 +30,7 @@ This command runs in the `architect:sdd-conductor` main session. If you are not 
 5. Write `.sdd/_constitution/constitution.md` from the template that
    `sdd template show constitution/constitution.md` prints, with every section filled:
    Principles, Quality bar, NFR defaults, Global DoD (items `DOD-G-01`, `DOD-G-02`, …), Forbidden
-   technologies, Profile thresholds, Version control, Language & conventions. Status `draft`.
+   technologies, Profile thresholds, Version control, Usage (`Read session usage`: `no` unless P-01 asks for
+   usage reading), Language & conventions. Status `draft`.
 6. Run `sdd status --write` and present gate G0: the constitution is approved through
    `/architect:gate constitution`; ideation cannot start before.

@@ -45,4 +45,6 @@ export const WRITING_COMMANDS: readonly WritingCommand[] = [
   { name: "serena-config", when: "always", guard: "serena" },
   { name: "serena-launch", when: "always", guard: "serena" },
   { name: "install copilot", when: "always", guard: "deny" },
+  // CHG-004 (C004-IF-006 §1.2): `usage` appends baseline entries to .sdd/usage.jsonl whatever its options.
+  { name: "usage", when: "always", guard: "cwd" },
 ];

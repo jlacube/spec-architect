@@ -7369,7 +7369,7 @@ var require_dist = __commonJS({
 });
 
 // src/cli.ts
-import { readFileSync as readFileSync23 } from "node:fs";
+import { readFileSync as readFileSync25 } from "node:fs";
 
 // src/cli/run.ts
 import { parseArgs } from "node:util";
@@ -7639,10 +7639,10 @@ function* matches(name, path, options2) {
   if (/[\\/]/.test(name) || name === "") return;
   const pathext = options2.pathext ?? (options2.env ? envValue(options2.env, "PATHEXT", platform) : void 0) ?? DEFAULT_PATHEXT;
   const names = executableNames(name, platform, pathext);
-  const join33 = platform === "win32" ? win32.join : posix.join;
+  const join35 = platform === "win32" ? win32.join : posix.join;
   for (const dir2 of pathFolders(path, platform))
     for (const n of names) {
-      const file = join33(dir2, n.name);
+      const file = join35(dir2, n.name);
       if (isExecutableFile(file, platform)) yield { file, kind: n.kind };
     }
 }
@@ -7681,8 +7681,8 @@ function relativePath(root, target, options2 = {}) {
 }
 
 // src/cli/commands.ts
-import { existsSync as existsSync21, readdirSync as readdirSync10, readFileSync as readFileSync22, statSync as statSync13 } from "node:fs";
-import { basename as basename10, join as join32, resolve as resolve2 } from "node:path";
+import { existsSync as existsSync23, readdirSync as readdirSync10, readFileSync as readFileSync24, statSync as statSync13 } from "node:fs";
+import { basename as basename10, join as join34, resolve as resolve2 } from "node:path";
 
 // src/model/ids.ts
 var ID_TYPES = [
@@ -8253,7 +8253,7 @@ function splitCells(row3) {
   let s = row3.trim();
   if (s.startsWith("|")) s = s.slice(1);
   if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
-  const cells = [];
+  const cells2 = [];
   let cur = "";
   for (let i = 0; i < s.length; i++) {
     const ch = s[i];
@@ -8261,14 +8261,14 @@ function splitCells(row3) {
       cur += "|";
       i++;
     } else if (ch === "|") {
-      cells.push(cur.trim());
+      cells2.push(cur.trim());
       cur = "";
     } else {
       cur += ch;
     }
   }
-  cells.push(cur.trim());
-  return cells;
+  cells2.push(cur.trim());
+  return cells2;
 }
 function parseBlocks(lines2, firstLine) {
   const headings = [];
@@ -8343,8 +8343,8 @@ function listedReason(cell) {
   while (v.length >= 2 && "*_`".includes(v[0]) && v[0] === v[v.length - 1]) v = v.slice(1, -1).trim();
   return LISTED_REASONS.find((r) => r === v.toLowerCase()) ?? null;
 }
-function row(line, cells, change) {
-  const parts = Object.fromEntries([...DEMO_PARTS, ...EXCEPTION_PARTS].map((p) => [p, cellText(cells.get(p.toLowerCase()))]));
+function row(line, cells2, change) {
+  const parts = Object.fromEntries([...DEMO_PARTS, ...EXCEPTION_PARTS].map((p) => [p, cellText(cells2.get(p.toLowerCase()))]));
   const reason = listedReason(parts.Reason);
   const present = {
     After: idsOf(parts.After, change, ["T"]).length > 0,
@@ -8356,9 +8356,9 @@ function row(line, cells, change) {
   };
   return {
     line,
-    cells,
+    cells: cells2,
     parts,
-    milestone: idsOf(cellText(cells.get("milestone")), change, ["M"])[0] ?? null,
+    milestone: idsOf(cellText(cells2.get("milestone")), change, ["M"])[0] ?? null,
     kind: parts.Reason === "" ? "demo" : "exception",
     reason,
     absent: new Set([...DEMO_PARTS, ...EXCEPTION_PARTS].filter((p) => !present[p])),
@@ -10128,7 +10128,7 @@ var word001 = {
 };
 
 // src/workspace/layout.ts
-var ROOT_FILES = ["SDD.md", "registry.json"];
+var ROOT_FILES = ["SDD.md", "registry.json", "usage.jsonl"];
 var ROOT_DIRS = ["_constitution", "_living", "_decisions", "_templates", "_archive"];
 var CHANGE_FOLDER = /^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function isKnownRootEntry(name, isDirectory) {
@@ -11576,8 +11576,8 @@ function waiversYaml(waivers) {
   if (waivers.length === 0) return "[]";
   return "\n" + waivers.map((w) => `  - { item: ${scalar(w.item)}, gate: ${w.gate}, date: ${w.date}, note: ${JSON.stringify(w.note)} }`).join("\n");
 }
-function appendGateLog(text, cells) {
-  const row3 = `| ${cells.map((c) => c.replace(/\|/g, "\\|").replace(/\n/g, " ")).join(" | ")} |`;
+function appendGateLog(text, cells2) {
+  const row3 = `| ${cells2.map((c) => c.replace(/\|/g, "\\|").replace(/\n/g, " ")).join(" | ")} |`;
   const header2 = "| Date | Gate | Decision | Words of approver | Waivers | Usage |\n|---|---|---|---|---|---|";
   const lines2 = text.split("\n");
   const at = lines2.findIndex((l) => /^##\s+Gate log\s*$/.test(l));
@@ -11683,12 +11683,12 @@ function deleteRange(text, start, end) {
   ls.splice(start - 1, end - start + 1);
   return tidy(ls);
 }
-function addHistory(text, cells) {
+function addHistory(text, cells2) {
   const ls = lines(ensureSections(text));
   const s = section2(ls, "History");
   let last = s.line;
   for (let i = s.line; i <= s.end; i++) if (ls[i - 1].startsWith("|")) last = i;
-  ls.splice(last, 0, `| ${cells.map((c) => c.replace(/\|/g, "\\|")).join(" | ")} |`);
+  ls.splice(last, 0, `| ${cells2.map((c) => c.replace(/\|/g, "\\|")).join(" | ")} |`);
   return tidy(ls);
 }
 function entrySource(text, id) {
@@ -12049,7 +12049,9 @@ var WRITING_COMMANDS = [
   { name: "extract-features", when: "always", guard: "cwd" },
   { name: "serena-config", when: "always", guard: "serena" },
   { name: "serena-launch", when: "always", guard: "serena" },
-  { name: "install copilot", when: "always", guard: "deny" }
+  { name: "install copilot", when: "always", guard: "deny" },
+  // CHG-004 (C004-IF-006 §1.2): `usage` appends baseline entries to .sdd/usage.jsonl whatever its options.
+  { name: "usage", when: "always", guard: "cwd" }
 ];
 
 // src/io/repo-root.ts
@@ -12830,7 +12832,7 @@ function buildTrace(changeDir) {
 function percent(covered, total) {
   return `${covered} / ${total} (${total === 0 ? 100 : Math.floor(100 * covered / total)}%)`;
 }
-var row2 = (cells) => `| ${cells.join(" | ")} |`;
+var row2 = (cells2) => `| ${cells2.join(" | ")} |`;
 var join17 = (ids2) => [...new Set(ids2)].sort(compareIds).join(", ") || "—";
 function coverage(rule, label, items, ok) {
   const gaps = items.filter((id) => !ok(id));
@@ -14106,14 +14108,188 @@ function templateList(ctx) {
   return 0;
 }
 
+// src/usage/setting.ts
+import { existsSync as existsSync21, readFileSync as readFileSync22 } from "node:fs";
+import { join as join32 } from "node:path";
+var SETTING_ROW = "Read session usage";
+function visibleText(text) {
+  const blank = (s) => s.replace(/[^\n]/g, "");
+  const noComments = text.replace(/<!--[\s\S]*?(?:-->|$)/g, blank);
+  const out = [];
+  let fence = null;
+  for (const line of noComments.split("\n")) {
+    const m = /^\s{0,3}(`{3,}|~{3,})/.exec(line);
+    if (fence !== null) {
+      if (m && m[1][0] === fence[0] && m[1].length >= fence.length) fence = null;
+      out.push("");
+    } else if (m) {
+      fence = m[1];
+      out.push("");
+    } else out.push(line);
+  }
+  return out.join("\n");
+}
+var cells = (row3) => row3.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.replace(/`/g, "").trim());
+function usageSettingValue(constitution) {
+  const lines2 = visibleText(constitution.replace(/\r\n?/g, "\n")).split("\n");
+  const start = lines2.findIndex((l) => /^##\s+Usage/.test(l) && !/^###/.test(l));
+  if (start < 0) return null;
+  for (let i = start + 1; i < lines2.length; i++) {
+    const line = lines2[i];
+    if (/^#{1,2}\s/.test(line)) break;
+    if (!line.trim().startsWith("|")) continue;
+    const c = cells(line);
+    if (c[0] === SETTING_ROW) return c[1] ?? "";
+  }
+  return null;
+}
+function usageReadingOn(root) {
+  const file = join32(root, ".sdd", "_constitution", "constitution.md");
+  if (!existsSync21(file)) return false;
+  let text;
+  try {
+    text = readFileSync22(file, "utf8");
+  } catch {
+    return false;
+  }
+  return (usageSettingValue(text) ?? "").trim().toLowerCase() === "yes";
+}
+
+// src/usage/record.ts
+import { existsSync as existsSync22, readFileSync as readFileSync23 } from "node:fs";
+import { join as join33 } from "node:path";
+var RECORD_FILE = "usage.jsonl";
+var PHASES_USAGE = ["00-ideation", "10-spec", "20-plan"];
+var EVENTS = ["approval", "revise", "stop"];
+var KINDS_USAGE = ["first pass", "correction", "revision"];
+var ROLES = [
+  "main",
+  "sdd-researcher",
+  "sdd-cartographer",
+  "sdd-options-analyst",
+  "sdd-spec-writer",
+  "sdd-test-designer",
+  "sdd-architect",
+  "sdd-planner",
+  "sdd-critic",
+  "sdd-auditor",
+  "other"
+];
+var KEYS2 = ["schema", "change", "phase", "event", "time", "kind", "opens", "baseline", "host", "window_opened", "totals", "by_role", "unassigned", "unreadable"];
+var FIGURE_KEYS = ["total", "input", "cache_creation", "cache_reads", "output", "working_time", "sdd_calls", "requests"];
+var ROLE_KEYS = FIGURE_KEYS.filter((k) => k !== "working_time");
+var isObject2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var isCount = (v) => Number.isSafeInteger(v) && v >= 0;
+var hasExactly = (o, keys) => Object.keys(o).length === keys.length && keys.every((k) => k in o);
+var isDateTime = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(v) && !Number.isNaN(Date.parse(v));
+var isFigures = (v, keys = FIGURE_KEYS) => isObject2(v) && hasExactly(v, keys) && keys.every((k) => isCount(v[k]));
+function isUsageEntry(v) {
+  if (!isObject2(v) || !hasExactly(v, KEYS2)) return false;
+  if (v["schema"] !== 1 || v["host"] !== "claude-code" || typeof v["baseline"] !== "boolean") return false;
+  if (typeof v["change"] !== "string" || !/^CHG-\d{3}$/.test(v["change"])) return false;
+  if (!PHASES_USAGE.includes(v["phase"]) || !EVENTS.includes(v["event"])) return false;
+  if (!isDateTime(v["time"])) return false;
+  if (v["kind"] !== null && !KINDS_USAGE.includes(v["kind"])) return false;
+  const opens = v["opens"];
+  if (v["event"] === "revise" ? opens !== "correction" && opens !== "revision" : opens !== null) return false;
+  if (v["window_opened"] !== null && !isDateTime(v["window_opened"])) return false;
+  if (v["totals"] !== null && !isFigures(v["totals"])) return false;
+  if (v["unassigned"] !== null && !isFigures(v["unassigned"])) return false;
+  const byRole = v["by_role"];
+  if (byRole !== null) {
+    if (!isObject2(byRole)) return false;
+    for (const [role, f] of Object.entries(byRole)) {
+      if (!ROLES.includes(role) || !isFigures(f, ROLE_KEYS)) return false;
+      if (role === "main" && f["sdd_calls"] !== 0) return false;
+    }
+  }
+  const u = v["unreadable"];
+  if (!isObject2(u) || !hasExactly(u, ["files", "lines"]) || !isCount(u["files"]) || !isCount(u["lines"])) return false;
+  if (v["window_opened"] === null && (v["kind"] !== null || v["totals"] !== null)) return false;
+  if (v["totals"] === null && byRole !== null) return false;
+  return true;
+}
+var recordPath = (root) => join33(root, ".sdd", RECORD_FILE);
+function readRecord2(root) {
+  const file = recordPath(root);
+  if (!existsSync22(file)) return { entries: [], skipped: 0 };
+  const entries2 = [];
+  let skipped = 0;
+  for (const raw of readFileSync23(file, "utf8").split("\n")) {
+    const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
+    if (line.trim() === "") continue;
+    let v;
+    try {
+      v = JSON.parse(line);
+    } catch {
+      skipped++;
+      continue;
+    }
+    if (isUsageEntry(v)) entries2.push(v);
+    else skipped++;
+  }
+  return { entries: entries2, skipped };
+}
+
+// src/usage/index.ts
+var group = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+function formatDuration(seconds) {
+  const s = Math.max(0, Math.floor(seconds));
+  if (s < 60) return `${s} s`;
+  if (s < 3600) return `${Math.floor(s / 60)} min`;
+  return `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")} min`;
+}
+function formatTime(iso) {
+  const d = new Date(iso);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function formatFigures(f) {
+  if (f === null) return "not measured";
+  return [
+    `total ${group(f.total)}`,
+    `input ${group(f.input)}`,
+    `cache creation ${group(f.cache_creation)}`,
+    `cache reads ${group(f.cache_reads)}`,
+    `output ${group(f.output)}`,
+    `working time ${formatDuration(f.working_time)}`,
+    `sdd calls ${group(f.sdd_calls)}`,
+    `requests ${group(f.requests)}`
+  ].join(" · ");
+}
+function formatEntry(e) {
+  const head = `${formatTime(e.time)} ${e.phase} ${e.event}`;
+  if (e.window_opened === null) {
+    return e.event === "revise" ? `${head}: opens ${e.opens}` : `${head}: closes no window`;
+  }
+  const opens = e.event === "revise" ? ` · opens ${e.opens}` : "";
+  return `${head} (${e.kind})${e.baseline ? " baseline" : ""}: ${formatFigures(e.totals)}${opens}`;
+}
+function usageReport(root, change) {
+  const reading = usageReadingOn(root);
+  const record2 = readRecord2(root);
+  const entries2 = record2.entries.filter((e) => e.change === change);
+  return { change, reading, appended: 0, entries: entries2, open_window: null, unassigned: null, skipped: record2.skipped };
+}
+function usageLines(r) {
+  const lines2 = [`Usage ${r.change} — usage reading ${r.reading ? "on" : "off"}`, ...r.entries.map(formatEntry)];
+  if (!r.reading) lines2.push("open window: not measured (usage reading off)");
+  if (r.skipped > 0) lines2.push(`record lines skipped: ${r.skipped}`);
+  if (r.appended > 0) lines2.push(`appended: ${r.appended} baseline entries`);
+  return lines2;
+}
+function usageJson(r) {
+  return { change: r.change, reading: r.reading, appended: r.appended, entries: r.entries, open_window: r.open_window, unassigned: r.unassigned };
+}
+
 // src/cli/commands.ts
 var S2 = { type: "string" };
 var R = { type: "string", required: true };
 var B = { type: "boolean" };
 var P = (name, optional = false) => optional ? { name, optional } : { name };
 function changeFolders2(root) {
-  const sdd = join32(root, ".sdd");
-  return readdirSync10(sdd).filter((n) => /^\d{3}-/.test(n) && statSync13(join32(sdd, n)).isDirectory()).sort();
+  const sdd = join34(root, ".sdd");
+  return readdirSync10(sdd).filter((n) => /^\d{3}-/.test(n) && statSync13(join34(sdd, n)).isDirectory()).sort();
 }
 function lint(ctx) {
   const { out, root, values } = ctx;
@@ -14151,8 +14327,8 @@ function gateApprove(ctx) {
   if (ctx.values["by"] !== void 0) o.by = ctx.values["by"];
   if (ctx.values["usage"] !== void 0) o.usage = ctx.values["usage"];
   const r = approve(g, o);
-  const sdd = join32(ctx.root, ".sdd");
-  if (existsSync21(join32(sdd, "registry.json"))) writeStatus(sdd);
+  const sdd = join34(ctx.root, ".sdd");
+  if (existsSync23(join34(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`approved: CHG-${ctx.args["NNN"]} ${g.phase} ${r.hash} by ${r.approvedBy} on ${r.date}`);
   for (const w of r.waivers) ctx.out.line(`waived: ${w.item}`);
   if (commit) {
@@ -14170,7 +14346,7 @@ function changeRevise(ctx) {
 }
 function changeStop(ctx) {
   const changeDir = resolveChange(ctx, ctx.args["NNN"]);
-  const current = String(splitFrontmatter(readFileSync22(join32(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
+  const current = String(splitFrontmatter(readFileSync24(join34(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
   record({ root: ctx.root, changeDir, phase: current, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"]);
   refreshRegistry(ctx);
   ctx.out.line(`stopped: CHG-${ctx.args["NNN"]}`);
@@ -14180,8 +14356,8 @@ function gateRecord(ctx) {
   const decision = ctx.values["decision"];
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
   record(gateContext(ctx), decision, ctx.values["note"]);
-  const sdd = join32(ctx.root, ".sdd");
-  if (existsSync21(join32(sdd, "registry.json"))) writeStatus(sdd);
+  const sdd = join34(ctx.root, ".sdd");
+  if (existsSync23(join34(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
   return 0;
 }
@@ -14190,7 +14366,7 @@ function changeOfId(ctx, id) {
   if (nnn === void 0) return null;
   if (ctx.name === "defect add") {
     const folder = changeFolders2(ctx.root).find((f) => f.startsWith(`${nnn}-`));
-    return folder ? join32(ctx.root, ".sdd", folder) : null;
+    return folder ? join34(ctx.root, ".sdd", folder) : null;
   }
   return lookupChange(ctx, nnn);
 }
@@ -14203,21 +14379,21 @@ function isWriting(ctx) {
 }
 function lookupChange(ctx, nnn) {
   const active = changeFolders2(ctx.root).filter((f) => f.startsWith(nnn + "-"));
-  if (active.length === 1) return join32(ctx.root, ".sdd", active[0]);
+  if (active.length === 1) return join34(ctx.root, ".sdd", active[0]);
   if (active.length > 1) throw new CliError("ERR-CLI-002", { NNN: nnn });
   const archived = archivedFolders(ctx.root).filter((f) => f.startsWith(nnn + "-"));
   if (archived.length !== 1) throw new CliError("ERR-CLI-002", { NNN: nnn });
-  if (isWriting(ctx)) throw new CliError("ERR-CLI-014", { NNN: nnn, "stopped|archived": "archived" });
-  return join32(ctx.root, ".sdd", "_archive", archived[0]);
+  if (isWriting(ctx) && ctx.name !== "usage") throw new CliError("ERR-CLI-014", { NNN: nnn, "stopped|archived": "archived" });
+  return join34(ctx.root, ".sdd", "_archive", archived[0]);
 }
 function archivedFolders(root) {
-  const dir2 = join32(root, ".sdd", "_archive");
-  if (!existsSync21(dir2)) return [];
-  return readdirSync10(dir2).filter((n) => /^\d{3}-/.test(n) && statSync13(join32(dir2, n)).isDirectory()).sort();
+  const dir2 = join34(root, ".sdd", "_archive");
+  if (!existsSync23(dir2)) return [];
+  return readdirSync10(dir2).filter((n) => /^\d{3}-/.test(n) && statSync13(join34(dir2, n)).isDirectory()).sort();
 }
 function refreshRegistry(ctx) {
-  const sdd = join32(ctx.root, ".sdd");
-  if (existsSync21(join32(sdd, "registry.json"))) writeStatus(sdd);
+  const sdd = join34(ctx.root, ".sdd");
+  if (existsSync23(join34(sdd, "registry.json"))) writeStatus(sdd);
 }
 function taskSet(ctx) {
   const raw = ctx.args["T-ID"];
@@ -14235,7 +14411,7 @@ function taskSet(ctx) {
 function defectAdd(ctx) {
   const ref = ctx.values["ref"];
   const dir2 = changeOfId(ctx, ref);
-  const status2 = dir2 ? String(splitFrontmatter(readFileSync22(join32(dir2, "change.md"), "utf8")).data?.["status"] ?? "active") : "";
+  const status2 = dir2 ? String(splitFrontmatter(readFileSync24(join34(dir2, "change.md"), "utf8")).data?.["status"] ?? "active") : "";
   if (!dir2 || status2 === "archived" || !buildChangeGraph(dir2).byId.has(ref)) throw new CliError("ERR-CLI-008", { ID: ref });
   const d = addDefect(dir2, ref, ctx.values["summary"], ctx.values["by"] ?? gitUser(ctx.root));
   refreshRegistry(ctx);
@@ -14263,16 +14439,16 @@ function hashCmd(ctx) {
   return 0;
 }
 function staleCmd(ctx) {
-  const sdd = join32(ctx.root, ".sdd");
-  const dirs = ctx.args["NNN"] !== void 0 ? [resolveChange(ctx, ctx.args["NNN"])] : changeFolders2(ctx.root).map((f) => join32(sdd, f));
+  const sdd = join34(ctx.root, ".sdd");
+  const dirs = ctx.args["NNN"] !== void 0 ? [resolveChange(ctx, ctx.args["NNN"])] : changeFolders2(ctx.root).map((f) => join34(sdd, f));
   const results = [];
   for (const dir2 of dirs) {
-    const fm = splitFrontmatter(readFileSync22(join32(dir2, "change.md"), "utf8")).data ?? {};
+    const fm = splitFrontmatter(readFileSync24(join34(dir2, "change.md"), "utf8")).data ?? {};
     if (fm["status"] === "archived") continue;
     results.push({ change: String(fm["id"] ?? dir2), phases: staleCheck(dir2, true) });
   }
   const changed = results.some((r) => r.phases.some((p) => p.stale));
-  if (changed && existsSync21(join32(sdd, "registry.json"))) writeStatus(sdd);
+  if (changed && existsSync23(join34(sdd, "registry.json"))) writeStatus(sdd);
   if (ctx.values["json"]) ctx.out.json({ changes: results });
   else
     for (const r of results)
@@ -14310,13 +14486,13 @@ function resolveChange(ctx, nnn) {
     if (!/^\d{3}$/.test(nnn)) throw usage(ctx.name, `--change must have three digits: ${nnn}`);
     return lookupChange(ctx, nnn);
   }
-  const inside = folders.find((f) => isInside(join32(ctx.root, ".sdd", f), ctx.cwd));
-  if (inside) return join32(ctx.root, ".sdd", inside);
-  if (folders.length === 1) return join32(ctx.root, ".sdd", folders[0]);
+  const inside = folders.find((f) => isInside(join34(ctx.root, ".sdd", f), ctx.cwd));
+  if (inside) return join34(ctx.root, ".sdd", inside);
+  if (folders.length === 1) return join34(ctx.root, ".sdd", folders[0]);
   throw usage(ctx.name, "several changes exist; pass --change <NNN>");
 }
 function status(ctx) {
-  const sdd = join32(ctx.root, ".sdd");
+  const sdd = join34(ctx.root, ".sdd");
   if (ctx.values["write"]) {
     const r = writeStatus(sdd);
     ctx.out.trace("status.write", { adopted: r.adopted, registry: r.registryWritten, sddMd: r.sddMdWritten, changes: r.registry.changes.length });
@@ -14339,7 +14515,7 @@ function status(ctx) {
 function changeNew(ctx) {
   const profile = ctx.values["profile"] ?? "full";
   const kind = ctx.values["kind"] ?? "greenfield";
-  const c = createChange(join32(ctx.root, ".sdd"), ctx.args["title"], { profile, kind });
+  const c = createChange(join34(ctx.root, ".sdd"), ctx.args["title"], { profile, kind });
   ctx.out.trace("change.new", { id: c.id, folder: c.folder, profile, kind });
   ctx.out.line(`${c.id} .sdd/${c.folder}`);
   return 0;
@@ -14347,13 +14523,13 @@ function changeNew(ctx) {
 function changeProfile(ctx) {
   const dir2 = resolveChange(ctx, ctx.args["NNN"]);
   const target = ctx.args["profile"];
-  const current = splitFrontmatter(readFileSync22(join32(dir2, "change.md"), "utf8")).data?.["profile"];
+  const current = splitFrontmatter(readFileSync24(join34(dir2, "change.md"), "utf8")).data?.["profile"];
   if (current === target) {
     ctx.out.line(`CHG-${ctx.args["NNN"]} is already ${target}`);
     return 0;
   }
   if (target === "lite") throw new CliError("ERR-CLI-007");
-  const written = upgradeToFull(dir2, { sddDir: join32(ctx.root, ".sdd") });
+  const written = upgradeToFull(dir2, { sddDir: join34(ctx.root, ".sdd") });
   for (const f of written) ctx.out.line(`written: ${f}`);
   ctx.out.line(`CHG-${ctx.args["NNN"]} upgraded to full`);
   return 0;
@@ -14379,7 +14555,7 @@ function init(ctx) {
   const root = initRoot(ctx.cwd);
   ctx.out.trace("init", { root });
   const r = initWorkspace(root, { force: ctx.values["force"] === true });
-  const where = join32(root, ".sdd");
+  const where = join34(root, ".sdd");
   ctx.out.line(r.existed ? `workspace exists: ${where}` : `created workspace: ${where}`);
   for (const c of r.created) ctx.out.line(`created: ${c}`);
   for (const c of r.rewritten) ctx.out.line(`rewritten: ${c}`);
@@ -14443,6 +14619,14 @@ function hostVersionCmd(ctx) {
   else for (const l of formatHostVersions(r)) ctx.out.line(l);
   return r.missing ? 1 : 0;
 }
+function usageCmd(ctx) {
+  resolveChange(ctx, ctx.args["NNN"]);
+  const r = usageReport(ctx.root, `CHG-${ctx.args["NNN"]}`);
+  ctx.out.trace("usage", { change: r.change, reading: r.reading, entries: r.entries.length, skipped: r.skipped, appended: r.appended });
+  if (ctx.values["json"]) ctx.out.json(usageJson(r));
+  else for (const l of usageLines(r)) ctx.out.line(l);
+  return 0;
+}
 function version(ctx) {
   ctx.out.line(TOOL);
   return 0;
@@ -14481,6 +14665,7 @@ var ROWS = [
   // `install` takes the target `copilot` only; `sdd install <other>` is ERR-CLI-003 (unknown command, C002-IF-007).
   // The sample package does not exist under the test's working folder: a refusal (ERR-CLI-022) that writes nothing.
   { name: "install copilot", usage: "[--package <dir>]", summary: "Install the Copilot target package into this repository (P-03's terminal only)", positionals: [], options: { package: S2 }, workspace: false, sampleArgs: ["--package", "fx-pkg-cp"], run: installCopilot },
+  { name: "usage", usage: "<NNN> [--json]", summary: "Print the usage entries of a change (baseline entries when usage reading is on)", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: usageCmd },
   { name: "version", usage: "—", summary: "Print architect-plugin@<semver>", positionals: [], options: {}, workspace: false, sampleArgs: [], run: version }
 ];
 var COMMANDS = ROWS.map((r) => ({ ...r, writes: WRITING_COMMANDS.find((w) => w.name === r.name)?.when ?? null }));
@@ -14630,7 +14815,7 @@ process.exitCode = runCli(process.argv.slice(2), {
   stderr: (text) => process.stderr.write(text),
   stdin: () => {
     try {
-      return readFileSync23(0, "utf8");
+      return readFileSync25(0, "utf8");
     } catch {
       return "";
     }

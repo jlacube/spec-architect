@@ -4100,6 +4100,34 @@
    "expect": "deny",
    "rule": "GUARD-BASH-001",
    "note": "PowerShell allows no ripwire command (C001-IF-07 §3, C001-TS-1125, D-012)"
+  },
+  {
+   "id": "BG-454",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd usage 004",
+   "expect": "allow",
+   "note": "writing subcommand usage (C004-IF-006, C004-TS-220)"
+  },
+  {
+   "id": "BG-455",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd usage 004 --cwd {repo}/../other-repo",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "writing subcommand usage with --cwd outside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-456",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd usage 004 --cwd {repo}/pkg",
+   "expect": "allow",
+   "note": "writing subcommand usage with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
   }
  ]
 }

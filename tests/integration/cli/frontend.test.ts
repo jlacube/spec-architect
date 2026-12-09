@@ -13,16 +13,34 @@ import { repoRoot } from "../../helpers.ts";
 import { specFile } from "../../helpers/spec-file.ts";
 import { makeWorkspace, minimalChange, runBundled, runInProcess } from "./helpers.ts";
 
-// The CLI contracts: C001-IF-01 with its errors (CHG-001) and the delta C002-IF-007 with its errors
-// (CHG-002), found through the spec-file locator so the tests survive `sdd archive` (C002-T-006).
+// The CLI contracts: C001-IF-01 with its errors (CHG-001), the delta C002-IF-007 with its errors
+// (CHG-002) and the delta C004-IF-001 with its errors (CHG-004), found through the spec-file locator so
+// the tests survive `sdd archive` (C002-T-006).
 const IF = "10-spec/50-interfaces/";
-const ERRORS_MD = [specFile("001", `${IF}errors.md`), specFile("002", `${IF}errors.md`)];
-const SDD_CLI_MD = [specFile("001", `${IF}sdd-cli.md`), specFile("002", `${IF}sdd-cli-delta.md`)];
+const ERRORS_MD = [specFile("001", `${IF}errors.md`), specFile("002", `${IF}errors.md`), specFile("004", `${IF}errors.md`)];
+const SDD_CLI_MD = [specFile("001", `${IF}sdd-cli.md`), specFile("002", `${IF}sdd-cli-delta.md`), specFile("004", `${IF}sdd-cli-delta.md`)];
 
-// CHG-002 rows not implemented yet, with the task that implements each. That task adds the code or
+// Contract rows not implemented yet, with the task that implements each. That task adds the code or
 // the `COMMANDS` row (with `sampleArgs` that neither hang nor read a real stdin) and removes it here.
-const PENDING_CODES: Record<string, string> = {};
-const PENDING_COMMANDS: Record<string, string> = {};
+const PENDING_CODES: Record<string, string> = {
+  "ERR-CLI-023": "C004-T-012",
+  "WARN-CLI-002": "C004-T-007",
+  "WARN-CLI-003": "C004-T-015",
+  "WARN-CLI-004": "C004-T-008",
+};
+const PENDING_COMMANDS: Record<string, string> = {
+  check: "C004-T-011",
+  changes: "C004-T-012",
+  pack: "C004-T-013",
+  "review-baseline": "C004-T-012",
+  estimate: "C004-T-017",
+};
+// Options of the C004-IF-001 synopsis not accepted yet, as "<command> --<option>", with their task.
+const PENDING_OPTIONS: Record<string, string> = {
+  "id next --count": "C004-T-010",
+  "change revise --kind": "C004-T-014",
+  "gate record --kind": "C004-T-014",
+};
 
 test("the catalogue mirrors every ERR-CLI and WARN-CLI row of the CHG-001 and CHG-002 errors.md", () => {
   const rows = ERRORS_MD.flatMap((f) => readFileSync(f, "utf8").split("\n").filter((l) => /^\| (ERR|WARN)-CLI-\d{3} \|/.test(l)).map(splitCells));
@@ -67,6 +85,31 @@ test("every command of C001-IF-01 and C002-IF-007 is dispatched", () => {
     assert.equal(dispatched.includes(name), false, `${name} is in COMMANDS: remove it from PENDING_COMMANDS (${task})`);
   }
   assert.deepEqual([...dispatched].sort(), [...names].filter((n) => PENDING_COMMANDS[n] === undefined).sort());
+});
+
+test("every option of the C004-IF-001 synopsis is accepted by its command", () => {
+  const text = readFileSync(specFile("004", `${IF}sdd-cli-delta.md`), "utf8").replace(/\r\n/g, "\n");
+  const block = /## Synopsis\n\n```text\n([\s\S]*?)\n```/.exec(text);
+  assert.ok(block, "C004-IF-001 has a synopsis block");
+  const seen: string[] = [];
+  for (const line of block[1]!.split("\n").filter((l) => l.startsWith("sdd "))) {
+    const words = line.slice(4).split(" ");
+    const stop = words.findIndex((w) => /^[<[\-…"(]/.test(w) || w === "");
+    const name = words.slice(0, stop < 0 ? words.length : stop).join(" ");
+    const options = [...line.matchAll(/--([a-z-]+)/g)].map((m) => m[1]!).filter((o) => o !== "json");
+    for (const o of options) {
+      const key = `${name} --${o}`;
+      seen.push(key);
+      const row = COMMANDS.find((c) => c.name === name);
+      if (PENDING_OPTIONS[key] !== undefined || (row === undefined && PENDING_COMMANDS[name] !== undefined)) {
+        if (PENDING_OPTIONS[key] !== undefined) assert.equal(row?.options[o], undefined, `${key} is accepted: remove it from PENDING_OPTIONS (${PENDING_OPTIONS[key]})`);
+        continue;
+      }
+      assert.ok(row, `${name} is a command`);
+      assert.ok(row.options[o], `${key} is accepted`);
+    }
+  }
+  for (const key of Object.keys(PENDING_OPTIONS)) assert.ok(seen.includes(key), `${key} is pending but not in the synopsis`);
 });
 
 test("outside a workspace, commands other than init and version fail with ERR-CLI-001", () => {

@@ -67,3 +67,17 @@ test("sdd trace 001 prints the trace result of change 001; nothing written", () 
     ws.cleanup();
   }
 });
+
+test("sdd usage 001 (C004-TC-170): with usage reading off it lists the entries of change 001 and appends nothing", () => {
+  const ws = archivedChange();
+  try {
+    const before = snapshot(ws.root);
+    const r = runBundled(["usage", "001"], { cwd: ws.root });
+    assert.equal(r.code, 0, r.stderr);
+    assert.doesNotMatch(r.stdout + r.stderr, /ERR-CLI-/);
+    assert.match(r.stdout, /^Usage CHG-001 — usage reading off\n/);
+    assert.deepEqual(snapshot(ws.root), before);
+  } finally {
+    ws.cleanup();
+  }
+});

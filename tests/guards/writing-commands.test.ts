@@ -20,6 +20,12 @@ import { loadBashCorpus } from "./fixture.ts";
 // Writing subcommands not registered in `COMMANDS` yet, with the task that registers each; that task
 // removes its entry here.
 const PENDING_COMMANDS: Record<string, string> = {};
+// Rows of the CHG-004 table (C004-IF-006 §1.2) not in src/cli/writing-commands.ts yet, with the task that adds each.
+const PENDING_SPEC_ROWS: Record<string, string> = {
+  check: "C004-T-011",
+  pack: "C004-T-013",
+  "review-baseline": "C004-T-012",
+};
 
 interface SpecRow {
   name: string;
@@ -27,12 +33,19 @@ interface SpecRow {
   guard: WritingCommand["guard"];
 }
 
-/** The rows of the C002-IF-008 §1.2 table, one per subcommand named in its first cell. */
+/** The rows of the §1.2 tables of C002-IF-008 and C004-IF-006, one per subcommand named in a first cell. */
 function specRows(): SpecRow[] {
-  const text = readFileSync(specFile("002", "10-spec/50-interfaces/hooks-contract-delta.md"), "utf8").replace(/\r\n/g, "\n");
+  const chg004 = tableRows("004", "C004-IF-006");
+  for (const name of Object.keys(PENDING_SPEC_ROWS)) assert.ok(chg004.some((r) => r.name === name), `${name} is pending but not in C004-IF-006 §1.2`);
+  return [...tableRows("002", "C002-IF-008"), ...chg004.filter((r) => PENDING_SPEC_ROWS[r.name] === undefined)];
+}
+
+function tableRows(nnn: string, label: string): SpecRow[] {
+  const text = readFileSync(specFile(nnn, "10-spec/50-interfaces/hooks-contract-delta.md"), "utf8").replace(/\r\n/g, "\n");
   const start = text.indexOf("### §1.2 Writing sdd subcommands");
-  assert.ok(start >= 0, "C002-IF-008 has a §1.2");
-  const section = text.slice(start, text.indexOf("\n## ", start));
+  assert.ok(start >= 0, `${label} has a §1.2`);
+  const end = text.indexOf("\n## ", start);
+  const section = text.slice(start, end < 0 ? undefined : end);
   const lines = section.split("\n").filter((l) => l.startsWith("| `"));
   const rows: SpecRow[] = [];
   for (const line of lines) {

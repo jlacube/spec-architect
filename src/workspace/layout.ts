@@ -1,5 +1,5 @@
 // Root entries of the workspace (C001-IF-06 §1).
-export const ROOT_FILES = ["SDD.md", "registry.json"] as const;
+export const ROOT_FILES = ["SDD.md", "registry.json", "usage.jsonl"] as const;
 export const ROOT_DIRS = ["_constitution", "_living", "_decisions", "_templates", "_archive"] as const;
 export const CHANGE_FOLDER = /^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

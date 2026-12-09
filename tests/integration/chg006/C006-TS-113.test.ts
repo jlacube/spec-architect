@@ -16,6 +16,7 @@ const COMMANDS = [
   "id next TS --change 004",
   "task set C004-T-001 --status done",
   "archive 004",
+  "usage 004",
 ];
 
 for (const command of COMMANDS) {

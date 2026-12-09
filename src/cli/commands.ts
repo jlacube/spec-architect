@@ -43,6 +43,7 @@ import { formatHostVersions, HOSTS, hostVersions, hostVersionsJson, type Host } 
 import { formatFinding, type Output } from "./output.ts";
 import { templateList, templateShow } from "./template-cmd.ts";
 import { WRITING_COMMANDS, type WriteWhen } from "./writing-commands.ts";
+import { usageJson, usageLines, usageReport } from "../usage/index.ts";
 
 export interface OptionSpec {
   type: "string" | "boolean";
@@ -238,7 +239,8 @@ function lookupChange(ctx: CommandContext, nnn: string): string {
   if (active.length > 1) throw new CliError("ERR-CLI-002", { NNN: nnn });
   const archived = archivedFolders(ctx.root).filter((f) => f.startsWith(nnn + "-"));
   if (archived.length !== 1) throw new CliError("ERR-CLI-002", { NNN: nnn });
-  if (isWriting(ctx)) throw new CliError("ERR-CLI-014", { NNN: nnn, "stopped|archived": "archived" });
+  // `usage` takes an active or archived change (C004-IF-001): it writes only .sdd/usage.jsonl, nothing of the change.
+  if (isWriting(ctx) && ctx.name !== "usage") throw new CliError("ERR-CLI-014", { NNN: nnn, "stopped|archived": "archived" });
   return join(ctx.root, ".sdd", "_archive", archived[0]!);
 }
 
@@ -546,6 +548,16 @@ function hostVersionCmd(ctx: CommandContext): number {
   return r.missing ? 1 : 0;
 }
 
+/** `sdd usage <NNN> [--json]` (C004-IF-001, C004-REQ-102): the change's usage entries; reading off opens no transcript. */
+function usageCmd(ctx: CommandContext): number {
+  resolveChange(ctx, ctx.args["NNN"]);
+  const r = usageReport(ctx.root, `CHG-${ctx.args["NNN"]}`);
+  ctx.out.trace("usage", { change: r.change, reading: r.reading, entries: r.entries.length, skipped: r.skipped, appended: r.appended });
+  if (ctx.values["json"]) ctx.out.json(usageJson(r));
+  else for (const l of usageLines(r)) ctx.out.line(l);
+  return 0;
+}
+
 function version(ctx: CommandContext): number {
   ctx.out.line(TOOL);
   return 0;
@@ -585,6 +597,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   // `install` takes the target `copilot` only; `sdd install <other>` is ERR-CLI-003 (unknown command, C002-IF-007).
   // The sample package does not exist under the test's working folder: a refusal (ERR-CLI-022) that writes nothing.
   { name: "install copilot", usage: "[--package <dir>]", summary: "Install the Copilot target package into this repository (P-03's terminal only)", positionals: [], options: { package: S }, workspace: false, sampleArgs: ["--package", "fx-pkg-cp"], run: installCopilot },
+  { name: "usage", usage: "<NNN> [--json]", summary: "Print the usage entries of a change (baseline entries when usage reading is on)", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: usageCmd },
   { name: "version", usage: "—", summary: "Print architect-plugin@<semver>", positionals: [], options: {}, workspace: false, sampleArgs: [], run: version },
 ];
 

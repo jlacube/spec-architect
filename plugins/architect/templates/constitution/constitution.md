@@ -53,6 +53,20 @@ A change is proposed as **lite** when all of these hold; otherwise **full**:
 `.sdd/SDD.md` and `.sdd/registry.json` (message "CHG-<NNN>: <gate> approved by <approver>"); refused when
 other changes are staged. no: you commit yourself. -->
 
+## Usage
+
+| Setting | Value |
+|---|---|
+| Read session usage | no |
+
+<!-- yes: at each gate approval, revise and stop, and in `sdd usage`, `sdd estimate` and `sdd gate show`, the sdd CLI reads
+the Claude Code session transcripts of this repository on this machine (local files under ~/.claude/projects/) and
+appends to .sdd/usage.jsonl only numbers: token totals by type (input, cache creation, cache reads, output) and by role
+(main session or Architect agent), working time and the count of sdd calls of the specialists, with the change, phase,
+revision kind and time of the gate event. It
+writes no prompt, file content or other text and sends nothing off the machine. no: the CLI opens no transcript and the
+Usage cell of the Gate log reads `unavailable`. -->
+
 ## Language & conventions
 
 <!-- Spec language, naming conventions, code style references, glossary location. -->

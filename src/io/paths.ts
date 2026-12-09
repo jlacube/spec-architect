@@ -9,6 +9,7 @@
 //   be written) are appended lexically.
 import { accessSync, constants, realpathSync, statSync } from "node:fs";
 import { posix, win32 } from "node:path";
+import { homedir } from "node:os";
 
 export type Platform = "win32" | "posix";
 
@@ -343,4 +344,27 @@ export function relativePath(root: string, target: string, options: PathOptions 
   const r = normalisePath(root, options);
   const t = normalisePath(target, options);
   return (platform === "win32" ? win32.relative(r, t) : posix.relative(r, t)).replace(/\\/g, "/");
+}
+
+/** True when `value` is an absolute path on `platform` (the test of `userDataFolder()`). */
+function isAbsoluteOn(value: string, platform: Platform): boolean {
+  return platform === "win32" ? /^([A-Za-z]:[\\/]|[\\/]{2}[^\\/])/.test(value) : value.startsWith("/");
+}
+
+/**
+ * The Claude Code transcript folder of a repository (C004-IF-003 §2, C004-ADR-002 item 1): `<config>/projects/<slug>`,
+ * `<config>` being `CLAUDE_CONFIG_DIR` when it is an absolute path, else `<home>/.claude`, and `<slug>` the normalised
+ * repository root with every character other than an ASCII letter or digit replaced by `-`. The home folder is read
+ * here only (C004-CON-07), and callers call this only once usage reading is on (C004-CON-08). Normalised (`/`).
+ */
+export function transcriptFolder(
+  env: Readonly<Record<string, string | undefined>>,
+  repositoryRoot: string,
+  home: string = homedir(),
+  platform: Platform = CURRENT,
+): string {
+  const configured = env["CLAUDE_CONFIG_DIR"];
+  const config = configured !== undefined && configured !== "" && isAbsoluteOn(configured, platform) ? configured : `${home}/.claude`;
+  const slug = normalisePath(repositoryRoot, { platform }).replace(/[^A-Za-z0-9]/g, "-");
+  return normalisePath(`${config}/projects/${slug}`, { platform });
 }
