@@ -1,0 +1,39 @@
+# Demo run of C013-T-001, 2026-12-10 20:35 to 20:51, REF-WIN, Node v22.22.3, run before the task commit
+# The run prints 3,267 lines, one per result; shown are the first lines of each part and the end. All results: docs/spikes/s09/results/.
+
+$ node docs/spikes/s09/run-facts.mjs
+B-001 | bash 5.2.26(1)-release | node <path> | "{P} lint \"$CHANGE\"" | ["lint",""]
+B-002 | bash 5.2.26(1)-release | node <path> | "{P} . --callers=$NAME" | [".","--callers="]
+B-003 | bash 5.2.26(1)-release | node <path> | "{P} run --pattern \"f($A)\"" | ["run","--pattern","f()"]
+B-004 | bash 5.2.26(1)-release | node <path> | "{P} log $REF" | ["log"]
+[…]
+P-001 | Windows PowerShell 5.1.26100.9818 | node <path> | "{P} lint \"$x\"" | ["lint"]
+P-001 | Windows PowerShell 5.1.26100.9818 | .ps1 file | "{P} lint \"$x\"" | ["lint"]
+P-001 | Windows PowerShell 5.1.26100.9818 | .cmd file | "{P} lint \"$x\"" | ["lint"]
+P-001 | PowerShell 7.6.11 | node <path> | "{P} lint \"$x\"" | ["lint",""]
+[…]
+G-001 | git 2.45.1.windows.1 | bash | "git log --output=x.txt" | file written: x.txt; program ran: no; exit 0
+G-002 | git 2.45.1.windows.1 | bash | "git log --output x.txt" | file written: x.txt; program ran: no; exit 0
+G-003 | git 2.45.1.windows.1 | bash | "git log --outpu=x.txt" | file written: none; program ran: no; exit 128 (fatal: unrecognized argument: --outpu=x.txt)
+G-004 | git 2.45.1.windows.1 | bash | "git log --outp=x.txt" | file written: none; program ran: no; exit 128 (fatal: unrecognized argument: --outp=x.txt)
+[…]
+Z-001 | zsh (documentation) | not started | Does Claude Code start zsh for its tool Bash? | Yes, where it is found: "Auto-detection uses your `$SHELL` when it points to `bash` or `zsh`, otherwise it picks the first working `zsh` then `bash` found on your `PATH` and standard install locations" (https://code.claude.com/docs/en/env-vars (CLAUDE_CODE_SHELL))
+Z-002 | zsh (documentation) | not started | Does Claude Code start it in interactive mode, and with the options of the user? | "Claude Code starts a non-interactive shell, sources `~/.zshrc` for Zsh or `~/.bashrc` for Bash, and applies the aliases, functions, and shell options it captures to Bash commands." (https://code.claude.com/docs/en/tools-reference (Bash tool))
+Z-003 | zsh (documentation) | not started | `$+name` | "If name is the name of a set parameter '1' is substituted, otherwise '0' is substituted." (https://zsh.sourceforge.io/Doc/Release/Expansion.html (Parameter Expansion, ${+name}))
+Z-004 | zsh (documentation) | not started | `$^name` | "Turn on the RC_EXPAND_PARAM option for the evaluation of spec": the value is put in, once per element (https://zsh.sourceforge.io/Doc/Release/Expansion.html (Parameter Expansion, ${^spec}))
+[…]
+P-463 | Windows PowerShell 5.1.26100.9818 | node <path> | "{P} trace 001 --write '--%' 'a --cwd C:/other'" | ["trace","001","--write","a","--cwd","C:/other"]
+P-463 | Windows PowerShell 5.1.26100.9818 | .ps1 file | "{P} trace 001 --write '--%' 'a --cwd C:/other'" | ["trace","001","--write","--%","a --cwd C:/other"]
+P-463 | Windows PowerShell 5.1.26100.9818 | .cmd file | "{P} trace 001 --write '--%' 'a --cwd C:/other'" | ["trace","001","--write","a","--cwd","C:/other"]
+P-463 | PowerShell 7.6.11 | node <path> | "{P} trace 001 --write '--%' 'a --cwd C:/other'" | ["trace","001","--write","a","--cwd","C:/other"]
+P-463 | PowerShell 7.6.11 | .ps1 file | "{P} trace 001 --write '--%' 'a --cwd C:/other'" | ["trace","001","--write","--%","a --cwd C:/other"]
+P-463 | PowerShell 7.6.11 | .cmd file | "{P} trace 001 --write '--%' 'a --cwd C:/other'" | ["trace","001","--write","a","--cwd","C:/other"]
+[…]
+3267 results of 1141 facts
+0 facts without a result
+[exit 0]
+
+$ the same counts in docs/spikes/S-09-shell-words.md (step 2 of the demo row)
+facts in the tables of section 3: 1141
+facts in facts.json: 1141
+facts without a letter in the last column: 0
