@@ -162,7 +162,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 ## Tasks
 
 ### C013-T-001 — Record of the shell facts, with its harmless script
-- **Status:** todo
+- **Status:** in-progress
 - **Depends on:** none
 - **Implements:** C013-NFR-002, C013-REQ-102, C013-REQ-103
 - **Satisfies AC:** C013-AC-102.2, C013-AC-103.2
@@ -202,6 +202,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] The DOD-G-03 baseline stands in `docs/chg013-evidence.md`
   - [ ] The commit changes no file under `src/`, `tests/` or `plugins/`, and the scratch folders are removed
   - [ ] Demo run gave its Expected result; evidence is in `docs/demos/013-git-option-hole-in-the-command-filter/C013-T-001/`
+- **Completed at:** —
 
 ### C013-T-002 — Git options refused in every spelling, with the allowed spellings pinned
 - **Status:** todo
