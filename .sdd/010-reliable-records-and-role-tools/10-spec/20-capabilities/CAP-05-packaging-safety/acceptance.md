@@ -369,7 +369,7 @@ The results:
 
 - "File form": denied with `GUARD-BASH-001`; the reason names the form in the last column and the file form of the option, here `--note-file <path>`.
 - "Advice n": denied with `GUARD-BASH-001`; the reason is the one of row n of C013-REQ-105 for the form in the last column, and names no file form.
-  Without a number it is the row that C013-REQ-105 gives for that form, whatever defect D-002 of CHG-013 makes of it.
+  Without a number it is the row that C013-REQ-105 gives for that form.
 - "Allowed": the last column holds `-`.
 
 ```gherkin
@@ -398,6 +398,16 @@ Scenario Outline: C010-TS-519 — Bash
     | /   | "read a,/b now"         | file form | ,/       |
     | /   | '$/x is read'           | file form | $/       |
     | /   | "-n/x is read"          | file form | n/       |
+    | /   | "(-n/x is read)"        | file form | n/       |
+    | /   | "a=-n/x is read"        | file form | n/       |
+    | /   | "é/x is read"           | file form | é/       |
+    | /   | "src/a:/b is read"      | file form | :/       |
+    | /   | "origin/main:.sdd/SDD.md is read" | file form | :. |
+    | /   | "- see a/b"             | file form | a/       |
+    | /   | "- done; log: /var/x"   | file form | {SP}/    |
+    | /   | "the '/x' flag"         | file form | '/       |
+    | /   | "(see src/a.ts)"        | file form | c/       |
+    | /   | "done{LF}/etc is read"  | file form | U+000A/  |
     | 8   | "done"{NBSP}            | advice 5  | U+00A0   |
     | 9   | 'a{NUL}b'               | advice 5  | U+0000   |
     | 1, 9 | "costs $5{NUL}"        | advice 5  | U+0000   |
@@ -421,6 +431,11 @@ Scenario Outline: C010-TS-519 — Bash
     | /   | "see http://x/y now"    | allowed   | -        |
     | /   | "HEAD:/x is read"       | allowed   | -        |
     | /   | "~/x is read"           | allowed   | -        |
+    | /   | "it's in src/a.ts, see b/c" | allowed | -      |
+    | /   | "mode=a/b; see (/c) @/x -n/x" | allowed | -    |
+    | /   | "see src/a.ts:42"       | allowed   | -        |
+    | /   | "see src/a.ts: fixed at http://x/y" | allowed | - |
+    | /   | "done (é)"              | allowed   | -        |
 ```
 
 ```gherkin

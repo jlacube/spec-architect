@@ -7,12 +7,13 @@ status: active
 phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:b68a5244aa9d24cdbbeaa542e1f6309b91b6fe790863ba58f52da7adb08ebd46", approved_at: 2026-12-09, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:c0423592c3f57e5537eec0193debc08553e005121023ac1dfad88c454b797e8b", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:459e706a2dfc5ffe3f7b37b368c65291ecb56f1a4268136ff9049b4a8a4cdd3c", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
 owners: []
-defects: []
+defects:
+  - { id: D-001, ref: C010-REQ-506, summary: "Row 3, places a to c, misses texts in which two shapes meet or a letter outside ASCII stands first, such as (-n/x, a=-n/x and é/x: Git Bash probably changes them, by reading from S-09, B-407 and B-423; CHG-013 solved the same for paths by naming what passes (C013-REQ-104)", reporter: "Jerome LACUBE", date: 2026-12-10, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-010 — Reliable records and role tools
@@ -28,6 +29,8 @@ waivers: []
 | 2026-12-09 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Revise** | "CHG-013 owns the refusal of words the shell rewrites" | none | unavailable |
+| 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-10 | G2 (spec) | **Revise** | "D-001" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)

@@ -119,7 +119,8 @@ the case belongs to:
 - **A later word that fails.** The second and the third case take the place of `<word> … is not on the allowlist` in step 3, before a pipe too, where the
   number stays GUARD-BASH-002. They hold where an entry of the dialect has the first word. In PowerShell `git --version` is such an entry, so the
   reason for `git log` there is `"log" is not allowed after "git"`.
-- **Free text.** `<form>` is written as C013-IF-001 says. For row 3 of C010-REQ-506 it is the `/` with the character directly before it, if
+- **Free text.** `<form>` is written as C013-IF-001 says. For row 3 of C010-REQ-506 it is, in the first part that does not pass, the
+  `:` of rule b with the character behind it, where that rule alone is broken, and else the first `/` with the character of the text directly before it, if
   there is one, such as `/` or `=/`. `--note` stands for the option of the text; for the title of `change new` the reason says `the title` and
   `--title-file`. `<path>` stands as written here.
 

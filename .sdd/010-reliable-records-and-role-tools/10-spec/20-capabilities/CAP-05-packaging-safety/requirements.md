@@ -82,7 +82,7 @@ next word and never joined to it by `=`. Without a number `gh` takes the pull re
 - **Delta:** ADDED
 - **Pattern:** unwanted-behaviour
 - **Statement:** IF a free text in the argument form of an `sdd` command that an Architect agent gives to a shell itself matches a row of the table below, and no other requirement on the bash guard than C013-REQ-102 and C013-REQ-103 refuses the command, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001` and a reason that names the matching part of the text and the file form of that text.
-- **Rationale:** C010-GOAL-06; `B-09` (`$0` became the name of the shell; survey E-30). C013-REQ-102 and C013-REQ-103 own the forms and refuse them in every word (Q-overlap-01 of CHG-013). For a free text the file form is a way out that needs no quoting, so the reason names it in place of the advice of C013-REQ-105. Row 3 is the one refusal that CHG-013 lacks: C013-REQ-106, row 7, lets a leading `/` pass where the bash guard judges no path, unless another requirement refuses it. It goes further than a leading `/`, because the shell record of CHG-013 (`docs/spikes/S-09-shell-words.md`, B-393 to B-424) shows Git Bash changing `a=/x`, `@/x`, `,/x`, `(/x)`, `$/x` and `-n/x` as well. The places are drawn wider than the shapes seen there: a text refused without need costs one file, a changed one damages a record. Only the argument that is the free text is judged, as it is typed, and no other word of the command; a word `--%` elsewhere in the command stays with C013-REQ-103. So in Bash `node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" gate approve 001 10-spec --note "Approve"` passes, although its path holds `${`. Place of the check and several free texts in one command: C010-IF-011 §4. The sdd MCP server starts the command without a shell, so nothing is refused there for this reason (C002-IF-008 §1.1 rule 2). Under the Copilot guard hook the rule holds as on Claude Code. Sources: C010-R-001 (Q4); C013-NFR-002 records what each shell makes of the forms. Its words with a `/` hold few blanks, so the plan gives Git Bash a text of several words for each place of row 3 and for each neighbour that passes, a list of paths such as `src/bin:/usr/bin` and the text `日本語/x` among them, before the check is written; a neighbour that is changed is a defect of this requirement.
+- **Rationale:** C010-GOAL-06; `B-09` (`$0` became the name of the shell; survey E-30). C013-REQ-102 and C013-REQ-103 own the forms and refuse them in every word (Q-overlap-01 of CHG-013). For a free text the file form is a way out that needs no quoting, so the reason names it in place of the advice of C013-REQ-105. Row 3 is the one refusal that CHG-013 lacks: C013-REQ-106, row 7, lets a leading `/` pass where the bash guard judges no path, unless another requirement refuses it. It goes further than a leading `/`, because the shell record of CHG-013 (`docs/spikes/S-09-shell-words.md`, B-393 to B-424) shows Git Bash changing `a=/x`, `@/x`, `,/x`, `(/x)`, `$/x` and `-n/x` as well, and nobody has tested how these shapes combine. So the row names what passes (D-001): a text refused without need, such as `(see a/b)`, costs one file, a changed one damages a record. Only the argument that is the free text is judged, as it is typed, and no other word of the command; a word `--%` elsewhere in the command stays with C013-REQ-103. So in Bash `node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" gate approve 001 10-spec --note "Approve"` passes, although its path holds `${`. Place of the check and several free texts in one command: C010-IF-011 §4. The sdd MCP server starts the command without a shell, so nothing is refused there for this reason (C002-IF-008 §1.1 rule 2). Under the Copilot guard hook the rule holds as on Claude Code. Sources: C010-R-001 (Q4); C013-NFR-002 records what each shell makes of the forms. Its words with a `/` hold few blanks, so the plan gives Git Bash each text that C010-TS-519 allows with a `/` in it before the check is written; one that is changed is a defect of this requirement.
 - **Stories:** C010-US-504
 - **Priority:** Must
 - **Acceptance:** C010-AC-506.1
@@ -91,15 +91,19 @@ next word and never joined to it by `=`. Without a number `gh` takes the pull re
 |---|---|---|
 | 1 | Bash | holds a form of rows 1 to 7 or 9 of C013-REQ-102, or a form that joins that table |
 | 2 | PowerShell | holds a form of C013-REQ-103, its rows 9, 14 and 15 excepted, or a form that joins that table |
-| 3 | Bash, on Windows | holds, as read, in quotes or not, a `/` at one of the places a to c below: Git Bash can turn it into a Windows path |
+| 3 | Bash, on Windows | holds, as read, in quotes or not, a part with a `/` that does not pass below: Git Bash can turn it into a Windows path |
 
-Places of row 3. The text is the argument alone; the `=` between option and text is no part of it:
+Row 3 names what passes, as C013-REQ-104 does for a path. The text is the argument alone; the `=` between option and text is no part of it. It is cut into
+parts behind each `=`, `,`, `;`, `'`, `"` and line break. A part that holds a `/` passes only if
 
-- a. a `/` with no letter, digit, `.`, `:` or `~` before it in the text, as in `/etc is read` or `(/x)`;
-- b. a `/` directly behind a character that is no letter, digit, `.`, `:`, `/`, `~` or blank, as in `a=/x` or `see @/x`;
-- c. a `/` before the first blank of a text that starts with `-`, as in `-n/x`.
+- a. its first character other than a blank is one of `A` to `Z`, `a` to `z`, `0` to `9`, `.` and `~`; and
+- b. behind its first `/` it holds no `:` that a `/` or a `.` follows directly, a `://` excepted.
 
-So `src/a.ts`, `../x`, `HEAD:/x`, `http://x/y` and `reads /etc` pass.
+A text whose first character other than a blank is `-` passes in no part that holds a `/`.
+
+| Passes | Does not pass |
+|---|---|
+| `see src/a.ts, and/or b/c`, `src/a.ts:42`, `../x`, `HEAD:/x`, `see http://x/y`, `reads /etc`, `~/x` | `/etc is read`, `(see a/b)`, `- see a/b`, `a=/x`, `a=-n/x`, `(-n/x`, `é/x`, `src/a:/b`, `../a:../b`, `- done; see a/b`, `the '/x' flag` |
 
 These texts match no row, because the sdd CLI refuses them in a file too (C010-REQ-402): a text without a visible character, the empty
 one included; a text that holds U+0000, alone or beside another form; and, for rows 1 and 2 only, a text with a line break for an option that

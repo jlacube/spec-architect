@@ -2,13 +2,13 @@
 artifact: critic-report
 change: CHG-010
 phase: 10-spec
-reviewed_ids: [C010-REQ-501, C010-REQ-505, C010-REQ-506, C010-US-503, C010-US-504, C010-AC-501.1, C010-AC-505.1, C010-AC-506.1, C010-TS-503, C010-TS-506, C010-TS-517, C010-TS-519, C010-TS-520, C010-TS-521, C010-TS-522, C010-IF-009, C010-IF-011, C010-COMP-012, C010-COMP-013, C010-COMP-019, C010-NFR-201, C010-NFR-301, C010-CON-01, C010-REQ-401, C010-REQ-402, C010-DOD-005, C010-DOD-008, C010-DOD-010]
+reviewed_ids: [C010-REQ-506, C010-US-504, C010-AC-506.1, C010-TS-519, C010-TS-520, C010-TS-521, C010-TS-522, C010-IF-011, C010-COMP-019, C010-NFR-201, C010-NFR-301, C010-DOD-005, C010-DOD-008, C010-DOD-010]
 ---
 # Critic report — CHG-010 10-spec
 
-First critique, re-review 1, re-review 2, the review of revision 1 and its re-review, all 2026-12-10. The first critique covered the whole specification; the sets of
-the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of the revision in "Revision 1", in "Revision 1, re-review" and in the frontmatter.
-`sdd lint 010 --phase 10-spec` reports 0 errors, 0 warnings, 0 info after both fix rounds, on the revised text and after the fixes of CR-28 to CR-32.
+First critique, re-review 1, re-review 2, the review of revision 1, its re-review and the review of revision 2, all 2026-12-10. The first critique covered the whole specification; the sets of
+the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of revision 1 in "Revision 1" and in "Revision 1, re-review", that of revision 2 in "Revision 2" and in the frontmatter.
+`sdd lint 010 --phase 10-spec` reports 0 errors, 0 warnings, 0 info after both fix rounds, on the revised text, after the fixes of CR-28 to CR-32 and on the text of revision 2.
 
 **Paths.** A path without a root is below `.sdd/010-reliable-records-and-role-tools/10-spec/`. `CAP-01/` to `CAP-06/` stand for the folders of
 `20-capabilities/`, `IF/` for `50-interfaces/`. `C4/` is `.sdd/004-cost-and-token-efficiency/10-spec/`, `C13/` is
@@ -17,9 +17,9 @@ the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of t
 ## Limitations
 - Nothing was run but the lint, the status and the gate summary. Statements on today's code were read in `src/` (working tree).
 - The evidence of CR-1 to CR-21 quotes the text of the first critique, that of CR-22 to CR-25 the text of re-review 1, that of CR-26 and CR-27 the text of
-  re-review 2, that of CR-28 to CR-32 the text of the review of revision 1; their lines have moved since.
+  re-review 2, that of CR-28 to CR-32 the text of the review of revision 1, that of CR-33 to CR-35 the text of its re-review; their lines have moved since.
 - The specification is not in git yet, so no diff was possible: what changed was taken from the briefs and from the quotes of the findings. (Up to
-  re-review 2. Revision 1 was read as a diff against commit `7f32341`, the approval of G2.)
+  re-review 2. Revision 1 was read as a diff against commit `7f32341`, the approval of G2, revision 2 as a diff against `be11b82`, the second approval.)
 - Statements on git itself rest on general knowledge and were neither run nor looked up here: that `git checkout <commit> -- <file>` also writes
   the index (CR-8) and that `git add -- <folder>` also records removed files (CR-23). The plan should test both.
 - The uncommitted files of the CHG-004 session were ignored.
@@ -29,13 +29,48 @@ the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of t
   words, not for the lines.
 - Re-review of revision 1: the record is complete by its own status (`docs/spikes/S-09-shell-words.md`) and still not committed. What Git Bash makes of a
   text that the record does not hold is general knowledge in CR-34 and CR-35, neither run nor looked up, and marked there.
+- Revision 2: again nothing was typed in a shell or sent to a guard. The record is committed now; its fact numbers (B-nnn) are quoted. What Git Bash makes of
+  the texts in CR-36 and CR-37 is general knowledge, neither run nor looked up, and marked there.
 
 ## Summary
-Open findings after the re-review of revision 1. CR-1 to CR-32 are resolved; CR-33 to CR-35 are new.
+Open findings after the review of revision 2. CR-1 to CR-35 are resolved; CR-36 to CR-38 are new.
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 3 |
+| 0 | 1 | 2 |
+
+## Revision 2
+
+**Reason.** Defect D-001 (`../change.md`): row 3 of C010-REQ-506 missed texts in which two shapes meet. The row now names what passes: the text is cut into parts, and
+a part with a `/` passes only under the rules a and b.
+
+**Set.** C010-REQ-506, C010-US-504, C010-AC-506.1, C010-TS-519 (rows `/`), C010-TS-520 (row `'/etc is read'`), C010-TS-521, C010-TS-522, C010-IF-011 §4 and §5,
+C010-COMP-019, C010-NFR-201, C010-NFR-301, C010-DOD-005, C010-DOD-008, C010-DOD-010. Read against C013-REQ-104, the Domain notes of CHG-013 and all facts of the shell record with a `/`.
+
+**Result.** The new form of the rule holds and closes D-001: `(-n/x`, `a=-n/x` and `é/x` are refused. One major is left: rule b looks for `:/` only, and a `:` before a
+`.` passes, which is the half of CR-35 that the revision leaves out (CR-36). Two minors follow (CR-37, CR-38). All three are a few words or rows.
+
+**Questions of the brief**
+
+1. **Recorded changes.**
+
+   | Where the changed text stands | Result |
+   |---|---|
+   | alone (all 24: B-166 to B-172, B-393, B-394, B-399 to B-402, B-406, B-407, B-409 to B-415, B-421, B-423) | each fails rule a |
+   | at the start of a longer text, or behind `=`, `,`, `;`, a quote or a line break | each fails rule a |
+   | behind a blank in the middle of a part: `a=/x`, `--x=/c/y`, `,/x`, `/^x$/,/y/` | each fails, because a part begins inside it |
+   | behind a blank in the middle of a part: `/x`, `(/x)`, `@/x`, `$/x`, `-n/x` | each passes. That is meant: only the first character of a part counts. The record shows it for `/x` only (B-424): CR-38 |
+
+   Of the recorded words that Git Bash leaves alone, one is refused without need, `x:/y:/z` (B-416, rule b). That costs one file and is accepted by the rationale.
+2. **Rows `/` of C010-TS-519.** All 27 agree with the rule and with C010-IF-011 §5: 17 refused ones with the right form, 10 allowed ones. The row of C010-TS-520, the four rows
+   of C010-TS-521 with a `/` in the text and all examples below the rule agree too.
+3. **Two readings.** None found. The cut is behind the mark, the marks are those of the text as read, rule b looks inside one part, and `://` is excepted as a single place. §5 gives one form
+   for each text: the first failing part, in it the first `/`, or the `/` of the `:/` where only rule b fails.
+4. **CR-33 to CR-35.** Resolved, CR-35 for one of its two texts; the other one is CR-36.
+5. **"Places a to c".** No sentence of the specification speaks of them any more. The words stand in the summary of D-001 and in earlier sections of this report, both as history.
+
+**Outside the set, for the conductor.** `10-context/current-state.md:69-71` still calls D-001 and D-002 of CHG-013 open. `sdd status` shows no open defect there, and C013-IF-001 names
+forms for both words (rows 16 and 17 of C013-REQ-103). Row 2 of C010-REQ-506 takes them in as it stands, so only the paragraph is out of date.
 
 ## Revision 1, re-review
 
@@ -450,7 +485,7 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 - **Evidence:** "These texts match no row, because the sdd CLI refuses them in a file too (C010-REQ-402): […] and a text with a line break for an option that takes one line" — `CAP-05/requirements.md:104-105`. No row means row 3 too. What is left to step 6 is refused there only "where it refuses" — `IF/hooks-contract-delta.md:97`, and in Bash a line feed in quotes is no form: row 9 of C013-REQ-102 takes "a control character other than tab and line feed" — `C13/10-spec/spec.md:143`. The sdd CLI does not stop it either: "The argument form is recorded as the CLI gets it, as before." — `IF/free-text.md:18-19`; today it writes the title with its line break — `src/workspace/change.ts:80`.
 - **Why it matters:** In Bash on Windows the command `sdd change new "/api answers{LF}with an error"` passes the whole guard, and the record gets a Windows path in the title. With one line the same text is refused by place a. The same holds for `--waive`, `--by`, `--usage`, `--item`, `--decision` and `--at`. That is against C010-NFR-301 (b), 0 altered texts among the allowed ones. It is minor because such a text is rare. The gap came with the fix of CR-29; before it only the empty text and one with U+0000 were excepted, and neither can be harmed by row 3.
 - **Suggested fix:** Let the exception for a line break hold for rows 1 and 2 only. For row 3 the command stays refused; the reason may name the file form or say that the text has to be one line. Add this command as a refused row to C010-TS-521.
-- **Status:** open
+- **Status:** resolved — the exception for a line break holds "for rows 1 and 2 only", and "Row 3 refuses such a text all the same" (C010-REQ-506, below its tables); C010-IF-011 §4 rule 5 points there; C010-TS-521 has the command as a refused row with the form `/`
 
 ### CR-34 — "Letter", "digit" and "blank" are not fixed, and two ordinary texts depend on them
 - **Severity:** minor
@@ -462,7 +497,7 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 
   No row of C010-TS-519 has either text, so the tests cannot decide.
 - **Suggested fix:** Add the three words to the sentence at the top of the file. For place a and b ASCII letters and digits are the safe choice, unless the test of the plan shows that Git Bash leaves `日本語/x` alone. Add one row for each of the two texts to C010-TS-519.
-- **Status:** open
+- **Status:** resolved — rule a names its characters one by one, `A` to `Z`, `a` to `z` and `0` to `9`; "blank" has the meaning of CHG-013 (top of `CAP-05/requirements.md`); a line break ends a part; C010-TS-519 has the refused rows `"é/x is read"` and `"done{LF}/etc is read"`
 
 ### CR-35 — A `/` behind `:` always passes, but the record covers it only where no path stands before the `:`
 - **Severity:** minor
@@ -470,6 +505,30 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 - **Evidence:** Place b excepts the `:` — `CAP-05/requirements.md:99`. The facts behind it are `HEAD:/x`, `-L1,5:/x`, `x:/y:/z`, `x:/c/y` and `http://x/y`, all unchanged — `docs/spikes/S-09-shell-words.md:558-577`. In none of them a path stands before the `:`, the drive letter in `x:/y:/z` apart. The plan is to test "each neighbour that passes" — `CAP-05/requirements.md:85`, and the neighbours named are "`src/a.ts`, `../x`, `HEAD:/x`, `http://x/y` and `reads /etc`" — `CAP-05/requirements.md:102`.
 - **Why it matters:** Two or more paths joined by `:` are a path list, as in `"src/bin:/usr/bin is set"` or `"../a:../b is set"`. By general knowledge, not tested here, Git Bash turns such a list into a Windows list with `;`. Both texts pass all three places. If it is so, a note on a search path reaches the record changed, and no planned test shows it.
 - **Suggested fix:** Name both texts among those that the plan gives to Git Bash before the check is written. If one is changed, add a place d: a `:` directly before `/` or `.` in a text that holds a `/` before it. Or take place d now; it costs a file for a text such as `see src/a.ts and http://x/y`.
+- **Status:** resolved — for the first text: rule b refuses a `:/` behind an earlier `/`, with the row `"src/a:/b is read"` in C010-TS-519. The second text, a `:` before a `.`, still passes: CR-36
+
+### CR-36 — A `:` before a `.` still passes behind a path, and no planned test would show what Git Bash makes of it
+- **Severity:** major
+- **Refs:** C010-REQ-506, C010-NFR-301, C010-TS-519, C010-TS-522, C013-REQ-104
+- **Evidence:** Rule b looks for one pair only: "it holds no `:/` behind an earlier `/`, a `://` excepted." — `CAP-05/requirements.md:100`. So `origin/main:.sdd/SDD.md is read` and `../a:../b is set` pass: the first character is allowed, and no `:/` stands in them. The second text is one of the two that CR-35 named; its fix covers the first one only. The tests of the plan are now a closed list: "the plan gives Git Bash each text that C010-TS-519 allows with a `/` in it before the check is written" — `CAP-05/requirements.md:85`, and C010-TS-522 takes the same texts — `CAP-05/acceptance.md:527`. No allowed row has a `:` before a `.` — `CAP-05/acceptance.md:425-434`. The shell record has no such text either. The twin rule is strict here: a relative path passes only if it "holds none of `=`, `,`, `;`, `:`, `'` and `"`" — `C13/10-spec/spec.md:222`.
+- **Why it matters:** By general knowledge, not run or looked up here, Git Bash takes `origin/main:.gitignore` for a list of two paths and hands on `origin\main;.gitignore`; git users know the error that follows. A file of a branch, written as git writes it, is an ordinary text in the notes of this project, whose records lie in `.sdd/`. If it is changed, the record is damaged without a message, against C010-NFR-301 (b), 0 altered texts. The rule claims to name what passes, so a shape that nobody has tested should not pass. It is major because the revision was opened for exactly such shapes and neither the plan nor C010-TS-522 would find this one.
+- **Suggested fix:** Widen rule b: no `:` directly before `/` or `.` behind an earlier `/`, a `://` excepted. Name the `.` in C010-IF-011 §5 too: the form is then the `:` with the character behind it, or keep the first `/` of the part. Add the refused row `"origin/main:.sdd/SDD.md is read"` to C010-TS-519. Add `"HEAD:.sdd/SDD.md is read"` as an allowed row, so that the plan tests the shape without a path before the `:`. Or have the first text tested once in the shell record now and decide by the result.
+- **Status:** open
+
+### CR-37 — A `-` at the start of the text is forgotten behind the first `;` or line break
+- **Severity:** minor
+- **Refs:** C010-REQ-506, C010-NFR-301, C010-TS-519
+- **Evidence:** The text "is cut into parts behind each `=`, `,`, `;`, `'`, `"` and line break. A part that holds a `/` passes only if" its own first character is allowed — `CAP-05/requirements.md:96-99`. In `- tests pass; log: /var/log/x` the first part holds no `/`, and the second one begins with `l`, so the text passes. The same holds for `- tests pass{LF}log: /var/log/x`. That a `-` at the start changes how Git Bash reads the rest is recorded: `-n/x` is changed (B-407), `a/b` is not (B-420). That a `;` or a line break ends this effect is recorded nowhere: the record has `;` only in texts without a `/` (B-205, B-253, B-344, B-502, B-509) and no line break beside a `/`. No allowed row of C010-TS-519 begins with `-`.
+- **Why it matters:** A note that begins as a list item is ordinary. By general knowledge, not run or looked up here, Git Bash looks for a path behind a `:` too when the word begins with `-`, and knows no new start at `;` or a line break; the note would then arrive with `C:/Program Files/Git/var/log/x`. It is minor because the text needs three things at once: the `-`, a `;` or a line break, and a `: /` behind it.
+- **Suggested fix:** Add to the rule: no part with a `/` passes behind a part that starts with `-`. Add the refused rows `"- tests pass; log: /var/log/x"` and `"- see a/b"` to C010-TS-519; the second is an example of the requirement that has no row yet. Or have the first text tested in the shell record before the rule relies on it.
+- **Status:** open
+
+### CR-38 — That only the first character of a part counts is tested for two of the five changed shapes
+- **Severity:** minor
+- **Refs:** C010-REQ-506, C010-TS-519, C010-TS-522, C010-NFR-301
+- **Evidence:** Rule a looks at "its first character other than a blank" — `CAP-05/requirements.md:99`, so `see (/x)`, `see $/x` and `see -n/x` pass, although Git Bash changes `(/x)`, `$/x` and `-n/x` when they stand alone (B-423, B-394, B-407). The record has one text of this kind, `a /x` (B-424). Among the allowed rows `"reads /etc"` repeats it, and `"mode=a/b; see (c/d) @/x"` — `CAP-05/acceptance.md:432` — adds `@/x`. Its `(c/d)` is not the changed shape: there a letter follows the bracket, not a `/`.
+- **Why it matters:** The whole rule rests on this one assumption, and a path in brackets, as in `see the hosts file (/etc/hosts)`, is the most ordinary text that depends on it. The assumption is probably right. If it is not, C010-TS-522 passes all the same and the plan finds nothing.
+- **Suggested fix:** Put the missing shapes into the row that is there: `'mode=a/b; see (/c/d) @/x $/x -n/x'`, in single quotes. No new row is needed.
 - **Status:** open
 
 ## Points of the brief (first critique)
@@ -484,7 +543,7 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 | Answers of P-01 that work against each other | Q-majors-01 and Q-fixedmajors-01 with Q-cap-01 of CHG-004 (CR-3); Q-approval-01 with Q-records-01 (CR-2, CR-9) |
 
 ## Rubric
-Results after the re-review of revision 1. "Was" names resolved findings; rows outside the sets of the re-reviews and of the revision keep their earlier result.
+Results after the review of revision 2. "Was" names resolved findings; rows outside the sets of the re-reviews and of the revisions keep their earlier result.
 
 | Rubric | Item | Result |
 |---|---|---|
@@ -496,12 +555,12 @@ Results after the re-review of revision 1. "Was" names resolved findings; rows o
 | stories | S6 Traces to the ideation | pass |
 | requirements | R1 Singular outcome | pass; was CR-17 |
 | requirements | R2 Testable | pass: duties of agents have an eval or a text scenario |
-| requirements | R3 Unambiguous | CR-34; was CR-18, CR-20, CR-24, CR-28 |
+| requirements | R3 Unambiguous | pass; was CR-18, CR-20, CR-24, CR-28, CR-34. The rule of row 3 and the form in C010-IF-011 §5 have one reading each |
 | requirements | R4 EARS pattern | pass |
 | requirements | R5 Implementation-free | pass: names and forms stand in the interfaces |
-| requirements | R6 Complete | CR-35; was CR-3, CR-5, CR-6, CR-8, CR-13, CR-18, CR-23, CR-25, CR-27, CR-28 |
-| requirements | R7 Consistent | CR-33 (with C010-NFR-301); was CR-1, CR-2, CR-4, CR-7, CR-9 to CR-12, CR-14 to CR-16, CR-22, CR-26, CR-29 |
-| requirements | R8 Feasible | pass: text encodings, shell rows and the `gh` alias have a test before they are relied on |
+| requirements | R6 Complete | CR-36, CR-37; was CR-3, CR-5, CR-6, CR-8, CR-13, CR-18, CR-23, CR-25, CR-27, CR-28, CR-35 |
+| requirements | R7 Consistent | pass; was CR-1, CR-2, CR-4, CR-7, CR-9 to CR-12, CR-14 to CR-16, CR-22, CR-26, CR-29, CR-33 |
+| requirements | R8 Feasible | pass: text encodings, shell rows and the `gh` alias have a test before they are relied on; for row 3 see CR-36 to CR-38 |
 | requirements | R9 Necessary | pass; was CR-21. Row 3 is the one refusal of its own in C010-REQ-506, the rest is the way out |
 | requirements | R10 Measurable values carry units | pass |
 | requirements | R11 Delta and evidence | pass; was CR-19. C010-REQ-501 cites C002-REQ-503, which CHG-013 leaves as it is |
@@ -512,13 +571,13 @@ Results after the re-review of revision 1. "Was" names resolved findings; rows o
 | NFRs | N4 Feasible method and environment | pass; was CR-30. The corpus has the case of CR-1 |
 | NFRs | N5 Covered by a DoD item | pass |
 | acceptance | A1 Criterion and scenario for every requirement | pass: lint TR-02, TR-03 |
-| acceptance | A2 Observable and concrete | pass; was CR-32. The 20 rows that the fixes added or changed (16 with `/`, one on `a --% b`, three behind the title row) were worked out again, none is wrong |
+| acceptance | A2 Observable and concrete | pass; was CR-32. All 27 rows `/` of C010-TS-519 were worked out again from the new rule, none is wrong |
 | acceptance | A3 One behaviour per scenario | pass |
-| acceptance | A4 Error and abuse cases | CR-33, CR-34, CR-35 (no row for their texts); was CR-1, CR-7, CR-10, CR-12, CR-15, CR-18, CR-22, CR-23, CR-24, CR-26, CR-28, CR-29 |
+| acceptance | A4 Error and abuse cases | CR-36, CR-37, CR-38 (no row for their texts); was CR-1, CR-7, CR-10, CR-12, CR-15, CR-18, CR-22, CR-23, CR-24, CR-26, CR-28, CR-29, CR-33, CR-34, CR-35 |
 | acceptance | A5 `n/a` cells justified | pass |
 | domain, interfaces, architecture | D1 Entities with owner and invariants | pass: the change questions log has an owner, its invariants are stated as none |
 | domain, interfaces, architecture | D2 Lifecycles complete | pass; was CR-10, CR-27. The schema was read again against the tables and agrees |
-| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass; was CR-1, CR-7, CR-22, CR-25, CR-27. C010-IF-011 fits the options, the order and the reasons of C013-IF-001 |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass; was CR-1, CR-7, CR-22, CR-25, CR-27. C010-IF-011 fits the options, the order and the reasons of C013-IF-001, and its §5 gives one form for each text that row 3 refuses |
 | domain, interfaces, architecture | D4 Components with ID and requirements | pass; was CR-31 |
 | domain, interfaces, architecture | D5 Decisions recorded | pass: the choices of the architect (chain with head, own index) are left for ADRs of the plan |
 | DoD and index | O1 Every requirement and NFR covered | pass: lint TR-05 |
@@ -527,7 +586,7 @@ Results after the re-review of revision 1. "Was" names resolved findings; rows o
 | DoD and index | X1 Index is navigation only | pass |
 
 ## Why no further findings
-For re-review 2, which has two new findings. What revision 1 and its re-review were checked for without a finding stands in their own sections.
+For re-review 2, which has two new findings. What the two revisions and the re-review of the first were checked for without a finding stands in their own sections.
 
 - **Requirements.** The thirteen requirements of the set were read against R1 to R12. The new conditions in C010-REQ-110, C010-REQ-217, C010-REQ-407 and
   C010-REQ-410 add no second outcome and contradict no requirement of CHG-004. The two limits on C004-REQ-202 and C004-REQ-502 stand in

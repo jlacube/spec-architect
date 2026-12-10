@@ -66,9 +66,8 @@ them (`../60-architecture/architecture.md` §9.3).
 | C013-TS-117 (C013-REQ-105) | the list of allowed commands is the one of commit `b72a877` | the list also holds the git forms and version probes that the caller gets: C010-REQ-501; C010-TS-518 |
 | C013-TS-127 (C013-REQ-107), first row on `SAFETY.md` | the statement is complete | it stays true for words that are no free text, and the added sentence stands beside it: C010-REQ-506 |
 
-**Open defects of CHG-013.** D-001 and D-002 say that PowerShell changes the words `'~/x'` and `'--%'` in quotes too. CHG-010 states no result of
-its own for them: if CHG-013 makes them forms, row 2 of C010-REQ-506 takes them in as it stands. If it changes the advice only, they stay a gap for part (b) of
-C010-NFR-301, and this spec is revised before its plan is approved.
+**Words that PowerShell changes in quotes too.** CHG-013 made `~/x` and `--%` forms of C013-REQ-103 (rows 16 and 17), in quotes or not. Row 2 of
+C010-REQ-506 takes them in as it stands.
 
 **Findings of the evidence that the ideation did not name**, with the story that takes each one up:
 
