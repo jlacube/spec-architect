@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-02
-status: in-progress
+status: done
 depends_on: [C004-T-007]
 implements: [C004-REQ-111, C004-REQ-102]
 satisfies_ac: [C004-AC-111.1, C004-AC-102.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-126, C004-TS-127, C004-TS-151, C004-TS-153, C004-TS-155, C
 components: [C004-COMP-001, C004-COMP-006]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 16193ac, completed_at: 2026-12-10, notes: "sdd usage with reading on: baseline entries all or none, open window and unassigned figures; seven scenario tests and nine further cases, eight deliberate breaks caught; demo as expected; full check green; no transcript of this repository read" }
 ---
 
 # C004-T-008 — Baseline entries through `sdd usage` with reading on
