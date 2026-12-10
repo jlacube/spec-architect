@@ -19,7 +19,11 @@ fixture: `../CAP-04-workspace/acceptance.md`.
 
 **Results.** "Allowed": the guard lets the call pass. "Denied": it refuses with rule `GUARD-BASH-001`; another rule is named in the
 row. Every row becomes at least one case of the shell corpus (`tests/guards/bash-corpus.json`), with the callers of the row, and
-is replayed by the corpus replay suite (C002-REQ-606). Commands stand as typed; `{repo}` is the root of the fixture repository.
+is replayed by the corpus replay suite (C002-REQ-606). A row on Linux is the exception: its test sets the option `windows` to false, as
+for C013-TS-113. The sdd MCP server runs a case that carries the mark of C013-IF-002, so such a case changes nothing when its words are taken as
+read (C013-NFR-001): where the command of a row would write, the case names a script that does not exist or ends in a usage error. Commands stand as typed; `{repo}` is the root of the fixture repository.
+`{NUL}`, `{TAB}`, `{LF}`, `{ESC}`, `{SP}`, `{NBSP}` and `{FEFF}` stand for one character each, as in the examples of CHG-013; every other brace is
+typed. A case that is refused only because a shell runs the command carries the mark of C013-IF-002.
 
 **Guard fixture.** The record fixture with the folder `pkg`; `vendor/lib`, a git repository of its own; and `vendor/bare`, a folder that
 git accepts as a repository although it holds no `.git` (a bare repository: `HEAD`, `objects`, `refs` and `config`), with the folder
@@ -78,7 +82,7 @@ Scenario Outline: C010-TS-502 — tags and branches are listed, never written
 
 ```gherkin
 Scenario Outline: C010-TS-503 — only-matching for git grep, no program and no file for any verb
-  Given the guard fixture, and the shell corpus with the cases that CHG-013 added for joined and shortened options
+  Given the guard fixture
   When the Claude hook, the Copilot hook and the MCP server each get the command "<command>"
   Then each result is <result>
   Examples:
@@ -86,16 +90,12 @@ Scenario Outline: C010-TS-503 — only-matching for git grep, no program and no 
     | git grep -o createIntent               | allowed |
     | git grep -n --only-matching x -- src   | allowed |
     | git log -o x.txt                       | denied  |
-    | git diff --output=x.txt                | denied  |
-    | git diff --outp=x.txt                  | denied  |
-    | git grep -Ovim x                       | denied  |
-    | git grep -nOvim x                      | denied  |
     | git grep -onOvim x                     | denied  |
-    | git grep --open-files-in-pager=vim x   | denied  |
-    | git grep --open=vim x                  | denied  |
-    | git log -p --ext-diff                  | denied  |
-    | git log -p --ext-di                    | denied  |
+    | git grep -o -Ovim x                    | denied  |
+    | git grep -o --outp=x.txt x             | denied  |
 ```
+
+The other spellings that C013-REQ-101 refuses are the cases of C013-TS-101 to C013-TS-104; C010-TS-506 runs them again.
 
 ```gherkin
 Scenario Outline: C010-TS-504 — version probes for every caller
@@ -147,10 +147,11 @@ Scenario Outline: C010-TS-505 — version probes for hook callers only
 
 ```gherkin
 Scenario: C010-TS-506 — every earlier decision stays
-  Given the shell corpus as it stood before the first task of CHG-010 that edits the guard
+  Given the shell corpus as it stood before the first task of CHG-010 that edits the guard, the cases of CHG-013 included
   When the corpus test and the corpus replay suite run over it
-  Then each case has the result and the rule that it had, the cases apart whose command a row of C010-REQ-501, C010-REQ-502 or C010-REQ-506 names
-  And a record lists each case whose result changed with the row that changed it
+  Then each case has the result and the rule that it had, the cases apart whose command a row of C010-REQ-501, a row of C010-REQ-502 or row 3 of C010-REQ-506 names
+  And a record lists each case whose result changed with the row that changed it, "git grep -o x" among them, now allowed by the row on "git grep"
+  And the record lists each earlier test whose expected reason changed, with C010-REQ-505 or C010-REQ-506 as the cause
 ```
 
 ## C010-REQ-502
@@ -314,12 +315,12 @@ Scenario: C010-TS-516 — the named permissions are enough
 
 ## C010-REQ-505
 
-#### C010-AC-505.1 — A refusal names the first word, option or character that no allowed form admits, or what is missing
+#### C010-AC-505.1 — A refusal that is not for a rewritten word names the first word, option or character that no allowed form admits, or what is missing
 
 ```gherkin
 Scenario Outline: C010-TS-517 — the cause in the message
   Given the guard fixture
-  When the Claude hook gets the command "<command>" from "architect:<agent>" and denies it with rule "<rule>"
+  When the Claude hook gets the command "<command>", with PowerShell where the agent column says so, from "architect:<agent>" and denies it with rule "<rule>"
   Then the reason in its message names "<cause>"
   Examples:
     | agent            | command                          | rule           | cause             |
@@ -330,6 +331,10 @@ Scenario Outline: C010-TS-517 — the cause in the message
     | sdd-cartographer | git tag --list v1 v2             | GUARD-BASH-001 | v2                |
     | sdd-cartographer | git log --oneline --output=x.txt | GUARD-BASH-001 | --output=x.txt    |
     | sdd-cartographer | git log -o x.txt                 | GUARD-BASH-001 | -o                |
+    | sdd-cartographer | git diff --output=$X             | GUARD-BASH-001 | --output=$X       |
+    | sdd-cartographer | git diff --output=$X \| head -5  | GUARD-BASH-002 | --output=$X       |
+    | sdd-cartographer, PowerShell | git log "$x"         | GUARD-BASH-001 | log               |
+    | sdd-cartographer, PowerShell | node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" lint 001 | GUARD-BASH-001 | ${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs |
     | sdd-cartographer | git -C pkg log                   | GUARD-BASH-001 | -C                |
     | sdd-cartographer | gh pr view 12                    | GUARD-BASH-001 | gh                |
     | sdd-conductor    | gh pr merge 12                   | GUARD-BASH-001 | merge             |
@@ -358,101 +363,122 @@ Scenario Outline: C010-TS-518 — the list of allowed commands fits the caller
 
 #### C010-AC-506.1 — Free text that the shell could alter is refused with the way out, other text passes
 
-In the outlines, `<note>` is the last word or words of `sdd task set C001-T-001 --status done --note <note>`, as typed.
+In the first two outlines, `<note>` is the end of `sdd task set C001-T-001 --status done --note <note>`, as typed. "Row" is the row of
+C013-REQ-102 (Bash) or C013-REQ-103 (PowerShell) whose form the note holds, or beside which an allowed note stands; `/` is row 3 of C010-REQ-506.
+The results:
+
+- "File form": denied with `GUARD-BASH-001`; the reason names the form in the last column and the file form of the option, here `--note-file <path>`.
+- "Advice n": denied with `GUARD-BASH-001`; the reason is the one of row n of C013-REQ-105 for the form in the last column, and names no file form.
+  Without a number it is the row that C013-REQ-105 gives for that form, whatever defect D-002 of CHG-013 makes of it.
+- "Allowed": the last column holds `-`.
 
 ```gherkin
 Scenario Outline: C010-TS-519 — Bash
-  Given the guard fixture
+  Given the guard fixture on Windows
   When the Claude hook gets the command "sdd task set C001-T-001 --status done --note <note>"
-  Then the result is <result>
+  Then the result is <result> with the form <form>
   Examples:
-    | note                    | result  |
-    | "costs $5"              | denied  |
-    | "run $0"                | denied  |
-    | "in $HOME"              | denied  |
-    | "the $_last one"        | denied  |
-    | "in ${HOME}"            | denied  |
-    | "sum $[1+1]"            | denied  |
-    | "all $@ of it"          | denied  |
-    | "all $* of it"          | denied  |
-    | "count $# now"          | denied  |
-    | "code $? now"           | denied  |
-    | "flags $- now"          | denied  |
-    | "process $$ now"        | denied  |
-    | "last $! now"           | denied  |
-    | in' '$HOME              | denied  |
-    | $'a\tb'                 | denied  |
-    | $"text"                 | denied  |
-    | 'costs $5 in $HOME'     | allowed |
-    | "costs \$5"             | allowed |
-    | "5 $ a day"             | allowed |
-    | "paid in $."            | allowed |
-    | "paid in $"             | allowed |
-    | "done!"                 | allowed |
-    | "not !done"             | allowed |
-    | fix*                    | denied  |
-    | why?                    | denied  |
-    | [ab]                    | denied  |
-    | {a,b}                   | denied  |
-    | {1..3}                  | denied  |
-    | ~                       | denied  |
-    | #12                     | denied  |
-    | "fix* why? [ab]"        | allowed |
-    | '{a,b} ~ #12'           | allowed |
-    | {a}                     | allowed |
-    | a~b                     | allowed |
-    | a#12                    | allowed |
-    | "/etc is read"          | denied  |
-    | '/etc is read'          | denied  |
-    | "reads /etc"            | allowed |
+    | row | note                    | result    | form     |
+    | 1   | "costs $5"              | file form | $5       |
+    | 1   | "run $0"                | file form | $0       |
+    | 2   | $'a\tb'                 | file form | $'       |
+    | 3   | "a\{LF}b"               | file form | \U+000A  |
+    | 4   | fix*                    | file form | *        |
+    | 5   | {a,b}                   | file form | {a,b}    |
+    | 6   | ~/notes                 | file form | ~        |
+    | 7   | #12                     | file form | #        |
+    | 9   | 'a{ESC}b'               | file form | U+001B   |
+    | /   | /etc                    | file form | /        |
+    | /   | "/etc is read"          | file form | /        |
+    | /   | '/etc is read'          | file form | /        |
+    | /   | " /etc is read"         | file form | {SP}/    |
+    | /   | "(/etc is read)"        | file form | (/       |
+    | /   | "@/lib is new"          | file form | @/       |
+    | /   | "PATH=/usr is set"      | file form | =/       |
+    | /   | "read a,/b now"         | file form | ,/       |
+    | /   | '$/x is read'           | file form | $/       |
+    | /   | "-n/x is read"          | file form | n/       |
+    | 8   | "done"{NBSP}            | advice 5  | U+00A0   |
+    | 9   | 'a{NUL}b'               | advice 5  | U+0000   |
+    | 1, 9 | "costs $5{NUL}"        | advice 5  | U+0000   |
+    | 1   | 'costs $5 in $HOME'     | allowed   | -        |
+    | 1   | "costs \$5"             | allowed   | -        |
+    | 1   | "5 $ a day"             | allowed   | -        |
+    | 1   | "paid in $."            | allowed   | -        |
+    | 1   | "done!"                 | allowed   | -        |
+    | 1   | "not !done"             | allowed   | -        |
+    | 2   | "paid in $"             | allowed   | -        |
+    | 3   | 'a\{LF}b'               | allowed   | -        |
+    | 4   | "fix* why? [ab]"        | allowed   | -        |
+    | 5   | '{a,b} ~ #12'           | allowed   | -        |
+    | 5   | {a}                     | allowed   | -        |
+    | 6   | a~b                     | allowed   | -        |
+    | 7   | a#12                    | allowed   | -        |
+    | 9   | "a{TAB}b"               | allowed   | -        |
+    | /   | "reads /etc"            | allowed   | -        |
+    | /   | "see src/a.ts and/or b" | allowed   | -        |
+    | /   | "../x is read"          | allowed   | -        |
+    | /   | "see http://x/y now"    | allowed   | -        |
+    | /   | "HEAD:/x is read"       | allowed   | -        |
+    | /   | "~/x is read"           | allowed   | -        |
 ```
 
 ```gherkin
 Scenario Outline: C010-TS-520 — PowerShell
-  Given the guard fixture
+  Given the guard fixture on Windows
   When the Claude hook with PowerShell gets the command "sdd task set C001-T-001 --status done --note <note>"
-  Then the result is <result>
+  Then the result is <result> with the form <form>
   Examples:
-    | note                    | result  |
-    | "costs $5"              | denied  |
-    | "costs \$5"             | denied  |
-    | "in $HOME"              | denied  |
-    | "the $_ value"          | denied  |
-    | "in ${HOME}"            | denied  |
-    | "in $env:TEMP"          | denied  |
-    | "a $: b"                | denied  |
-    | "a $$ b"                | denied  |
-    | "a $? b"                | denied  |
-    | "a $^ b"                | denied  |
-    | 'costs $5 in $HOME'     | allowed |
-    | "5 $ a day"             | allowed |
-    | "paid in $."            | allowed |
-    | "done!"                 | allowed |
-    | a,b                     | denied  |
-    | fix*                    | denied  |
-    | why?                    | denied  |
-    | [ab]                    | denied  |
-    | ~x                      | denied  |
-    | #12                     | denied  |
-    | @x                      | denied  |
-    | a --% b                 | denied  |
-    | 'a,b fix* why? [ab]'    | allowed |
-    | a~b                     | allowed |
-    | a#12                    | allowed |
-    | a@b                     | allowed |
-    | 'it’s done'             | denied  |
-    | "a “quoted” word"       | denied  |
-    | 'a «quoted» word'       | allowed |
-    | 'say "x"'               | denied  |
-    | 'in C:\tmp\'            | denied  |
-    | ''                      | denied  |
-    | 'in C:\tmp\a'           | allowed |
-    | '/etc is read'          | allowed |
+    | row | note                    | result    | form     |
+    | 1   | "costs $5"              | file form | $5       |
+    | 1   | "costs \$5"             | file form | $5       |
+    | 2   | a,b                     | file form | ,        |
+    | 3   | #12                     | file form | #        |
+    | 4   | --%                     | file form | --%      |
+    | 5   | -x:y                    | file form | -x:y     |
+    | 6   | 'a'b                    | file form | 'b       |
+    | 7a  | 'it’s done'             | file form | ’        |
+    | 7b  | "a “quoted” word"       | file form | “        |
+    | 8   | 'say "x"'               | file form | "        |
+    | 10  | 'in C:\tmp\'            | file form | \        |
+    | 11  | "R&D"                   | file form | &        |
+    | 12  | "from 50% to 80%"       | file form | % to 80% |
+    | 13  | "a{LF}b"                | file form | U+000A   |
+    | 4   | a --% b                 | advice    | --%      |
+    | 9   | ''                      | advice 4  | ''       |
+    | 14  | 'a{NUL}b'               | advice 5  | U+0000   |
+    | 1, 14 | "costs $5{NUL}"       | advice 5  | U+0000   |
+    | 15  | "done"{FEFF}            | advice 5  | U+FEFF   |
+    | 1   | 'costs $5 in $HOME'     | allowed   | -        |
+    | 1   | "5 $ a day"             | allowed   | -        |
+    | 1   | "paid in $."            | allowed   | -        |
+    | 1   | "done!"                 | allowed   | -        |
+    | 2   | 'a,b fix* why? [ab]'    | allowed   | -        |
+    | 3   | a~b                     | allowed   | -        |
+    | 3   | a#12                    | allowed   | -        |
+    | 3   | a@b                     | allowed   | -        |
+    | 4   | 'a --% b'               | allowed   | -        |
+    | 5   | a-x:y                   | allowed   | -        |
+    | 6   | 'it''s done'            | allowed   | -        |
+    | 7a  | "it’s done"             | allowed   | -        |
+    | 7b  | 'a “quoted” word'       | allowed   | -        |
+    | 7b  | 'a «quoted» word'       | allowed   | -        |
+    | 8   | "say 'x'"               | allowed   | -        |
+    | 10  | 'in C:\tmp\a'           | allowed   | -        |
+    | 10  | 'C:\tmp\'               | allowed   | -        |
+    | 11  | "R & D"                 | allowed   | -        |
+    | 11  | "5 > 3"                 | allowed   | -        |
+    | 12  | "done to 80%"           | allowed   | -        |
+    | 12  | 80%                     | allowed   | -        |
+    | 13  | "a{TAB}b"               | allowed   | -        |
+    | /   | '/etc is read'          | allowed   | -        |
 ```
+
+In the row `a --% b` the note is `a`, so the form stands outside the free text.
 
 ```gherkin
 Scenario Outline: C010-TS-521 — every caller and every kind of free text
-  Given the guard fixture
+  Given the guard fixture on Windows, or on Linux where the row says so
   When <caller> gets the command "<command>"
   Then <outcome>
   Examples:
@@ -460,6 +486,10 @@ Scenario Outline: C010-TS-521 — every caller and every kind of free text
     | the Claude hook from "architect:sdd-conductor"   | sdd defect add --ref C001-REQ-101 --summary "costs $5"                    | it is denied and the message names the file form of the summary                         |
     | the Claude hook from "architect:sdd-critic"      | sdd task set C001-T-001 --status done --note "costs $5"                   | it is denied and the message names the file form of the note                            |
     | the Claude hook from "architect:sdd-conductor"   | sdd change new "Costs $5" --profile lite                                  | it is denied and the message names the file form of the title                           |
+    | the Claude hook from "architect:sdd-conductor"   | sdd change new --title-file .sdd/_texts/title.txt --profile lite          | it is allowed: this is the command above, typed again as its message says               |
+    | the Claude hook, PowerShell, from "architect:sdd-conductor" | sdd change new "a{LF}b" --profile lite                         | it is denied with the reason of row 6 of C013-REQ-105, and the message names no file form, as a title takes one line |
+    | the Claude hook, PowerShell, from "architect:sdd-conductor" | sdd gate approve 001 10-spec --note "{LF}"                     | it is denied with the reason of row 6 of C013-REQ-105, and the message names no file form, as the text has no visible character |
+    | the Claude hook from "architect:sdd-conductor"   | sdd change new "/api answers{LF}with an error" --profile lite             | it is denied and the message names the form "/" and the file form of the title          |
     | the Claude hook from "architect:sdd-conductor"   | node C:/p/scripts/sdd.mjs change revise 001 10-spec --reason "costs $5"   | it is denied and the message names the file form of the reason                          |
     | the Copilot hook                                 | sdd task set C001-T-001 --status done --note "costs $5"                   | it is denied and the message names the file form of the note                            |
     | the MCP server                                   | sdd task set C001-T-001 --status done --note "costs $5"                   | the command runs, and the note read back is "costs $5"                                  |
@@ -468,6 +498,17 @@ Scenario Outline: C010-TS-521 — every caller and every kind of free text
     | the Claude hook from "architect:sdd-conductor"   | node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" gate approve 001 10-spec --note "Approve" | it is allowed, as only the text of the note is judged                       |
     | the Claude hook from "architect:sdd-conductor"   | node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" gate approve 001 10-spec --note "costs $5" | it is denied and the message names the file form of the note               |
     | the Claude hook, without an Architect agent      | sdd task set C001-T-001 --status done --note "costs $5"                   | it is allowed, as the guard binds Architect agents only                                 |
+    | the Claude hook from "architect:sdd-conductor"   | sdd gate approve 001 10-spec --note="costs $5"                            | it is denied and the message names the file form of the note                            |
+    | the Claude hook from "architect:sdd-conductor"   | sdd gate approve 001 10-spec "--note=/etc is read"                        | it is denied and the message names the form "/" and the file form of the note           |
+    | the Claude hook from "architect:sdd-conductor"   | sdd gate approve 001 10-spec --note=~/x                                   | it is allowed, as "~" does not start the word                                           |
+    | the Claude hook on Linux from "architect:sdd-conductor" | sdd gate approve 001 10-spec --note "/etc is read"                 | it is allowed, as only Git Bash on Windows changes a leading "/"                        |
+    | the Claude hook from "architect:sdd-conductor"   | sdd gate approve 001 10-spec --note "Approve" --reason "costs $5"         | it is denied and the message names the form "$5" and the file form of the reason        |
+    | the Claude hook from "architect:sdd-conductor"   | sdd gate approve 001 10-spec --note "costs $5" --reason "in $HOME"        | it is denied and the message names the form "$5" and the file form of the note, not of the reason |
+    | the Claude hook, PowerShell, from "architect:sdd-conductor" | sdd gate approve 001 10-spec --note "it’s $5"                  | it is denied and the message names the file form of the note, for a text that PowerShell has no spelling for |
+    | the Claude hook, PowerShell, from "architect:sdd-conductor" | node C:/p/scripts/sdd.mjs gate approve 001 10-spec --note "R&D" | it is allowed, as row 11 of C013-REQ-103 holds for the first word "sdd" only           |
+    | the Claude hook from "architect:sdd-conductor"   | sdd task set C001-T-00* --status done --note "done"                       | it is denied with the reason of row 9 of C013-REQ-105 for "*", and the message names no file form |
+    | the Claude hook from "architect:sdd-conductor"   | sdd task set C001-T-00* --status done --note "costs $5"                   | it is denied and the message names the form "$5" and the file form of the note          |
+    | the Claude hook from "architect:sdd-conductor"   | sdd task set C001-T-001 --status done --note "costs $5" --cwd C:/other    | it is denied with the reason "outside the repository", and the message names no file form |
 ```
 
 ```gherkin
@@ -549,8 +590,8 @@ Scenario Outline: C010-TS-524 — the same rule on every host
 | C010-REQ-502 | TS-507 | TS-510 | TS-507 (number, fields, state) | n/a: a refusal is the only failure, TS-517 | TS-509 | n/a | TS-508 |
 | C010-REQ-503 | TS-512 | TS-511 | TS-512 (state changed between turns) | TS-512 (not signed in) | TS-511 (hosts without the view) | n/a | TS-513 |
 | C010-REQ-504 | TS-514 | TS-515 | TS-516 | n/a: nothing is checked (Q-token-01) | TS-516 | n/a | TS-516 (no token in the record) |
-| C010-REQ-505 | TS-517 | TS-518 | TS-517 (second pattern, option after an allowed one, missing word) | TS-517 | TS-518 | n/a | n/a: the message repeats the caller's own command |
-| C010-REQ-506 | TS-521 | TS-522 | TS-519, TS-520 (allowed neighbours), TS-521 (a form outside the free text) | TS-519, TS-520 | TS-521 (by caller) | n/a | TS-519, TS-520 |
+| C010-REQ-505 | TS-517 | TS-518 | TS-517 (second pattern, option after an allowed one, missing word, refused option that also holds a form) | TS-517 | TS-518 | n/a | n/a: the message repeats the caller's own command |
+| C010-REQ-506 | TS-521 | TS-522 | TS-519, TS-520 (allowed neighbours, refusals that keep the reason of C013-REQ-105), TS-521 (form outside the free text, two free texts, other refusal first) | TS-519, TS-520 | TS-521 (by caller) | n/a | TS-519, TS-520 |
 | C010-REQ-507 | TS-523, TS-525 | TS-524, TS-525 (other hosts) | TS-523 (no state log yet; names that only look alike) | TS-523, TS-525 | TS-523 (conductor and critic), TS-524, TS-525 | n/a: two writers are C010-REQ-112 | TS-523 (letter case, short name, `..`, link) |
 
 Notes on `n/a`: **concurrency/idempotency** — a guard decides each call by itself and writes nothing; the texts of C010-REQ-504 and

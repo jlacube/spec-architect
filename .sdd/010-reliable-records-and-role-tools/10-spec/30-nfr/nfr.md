@@ -30,7 +30,7 @@ No threshold for performance or cost differs, so the block 1xx is empty. All NFR
 - **Category:** Security / integrity
 - **Statement:** WHEN the bash guard decides a command that the shell corpus marks as refused for the caller in question, THE bash guard SHALL deny it.
 - **Metric:** (a) refused cases that are allowed, counted for each caller: the hook of Claude Code in Bash and in PowerShell form, the Copilot guard hook, the sdd MCP server; (b) rules for `gh` in the generated OpenCode package; (c) starts of `gh` by a process of the sdd CLI or of the sdd MCP server
-- **Threshold:** (a) 0, (b) 0, (c) 0; over a corpus that holds, for each row of the tables of C010-REQ-501, C010-REQ-502 and C010-REQ-506, at least one allowed case where the row admits something, one refused case for each word, spelling and caller that the row or its requirement names as refused, and every case of today that the new rows do not change
+- **Threshold:** (a) 0, (b) 0, (c) 0; over a corpus that holds, for each row of the tables of C010-REQ-501, C010-REQ-502 and C010-REQ-506, at least one allowed case where the row admits something, one refused case for each word, spelling and caller that the row or its requirement names as refused, and every case from before CHG-010, those of CHG-013 included, that the new rows do not change. For rows 1 and 2 of C010-REQ-506 one refused case per row is enough, because C013-NFR-001 counts the forms themselves
 - **Method:** corpus test under `tests/guards/` and the corpus replay suite (C002-REQ-606); a search of the generated package; a stub `gh` on PATH that records each start, in the tests of the sdd CLI and of the sdd MCP server
 - **Environment:** REF-WIN, test suite, Git Bash and PowerShell 7
 - **Rationale:** the constitution sets this limit for the path guard only, and C002-NFR-202 for the generated targets; the new rows bring the first commands that reach a network. Ideation §9 (a wrong entry in the guard); C010-CON-03; C010-CON-07; finding F-9
@@ -52,8 +52,8 @@ No threshold for performance or cost differs, so the block 1xx is empty. All NFR
 - **Category:** Reliability / functional correctness
 - **Statement:** WHEN a command takes free text in the file form, THE sdd CLI SHALL record it unchanged under each shell of the environment.
 - **Metric:** (a) characters by which the text read back from the record differs from the text of the file, after the points that C010-REQ-401 names; (b) texts in the argument form that the bash guard allows and the shell alters
-- **Threshold:** (a) 0 for every option and positional that takes free text; (b) 0 over texts that stand just outside each row of the table of C010-REQ-506, at least one per row
+- **Threshold:** (a) 0 for every option and positional that takes free text; (b) 0 over allowed texts, for each row of the table of C010-REQ-506 at least one that stands just outside it
 - **Method:** test run that starts the sdd CLI from each shell with one set of texts: `$0`, `$HOME`, `$5`, backticks, single, double and typographic quotes, backslashes, `!`, `#`, `|`, `*`, a leading `/`, several lines, letters outside ASCII and characters outside the Basic Multilingual Plane; files in UTF-8 with and without a byte order mark and in UTF-16 with one, with both forms of line ends, written by the Write tool and by each shell
 - **Environment:** REF-WIN: Git Bash, Windows PowerShell 5.1 and PowerShell 7
-- **Rationale:** the check of ideation goal 6; C010-AS-04; `B-09`. C010-R-001 (Q4) found no source for letters outside ASCII in Git Bash arguments, so part (b) tests them
+- **Rationale:** the check of ideation goal 6; C010-AS-04; `B-09`. C010-R-001 (Q4) found no source for letters outside ASCII in Git Bash arguments, so part (b) tests them. C013-NFR-002 records what each shell makes of the forms; part (b) repeats none of it and checks from end to end what the bash guard allows
 - **DoD:** the item of `../70-dod.md` that names this NFR

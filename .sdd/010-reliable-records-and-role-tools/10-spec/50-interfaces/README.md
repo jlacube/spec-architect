@@ -8,7 +8,7 @@ status: draft
 # C010 — Interface registry
 
 Interfaces added or changed by CHG-010. The contracts of the earlier changes stay in force except where a delta below names a section;
-those of CHG-004 are the base (C010-CON-01). Components: `../60-architecture/architecture.md`. Error and warning codes: `errors.md`.
+those of CHG-004 and CHG-013 are the base (C010-CON-01). Components: `../60-architecture/architecture.md`. Error and warning codes: `errors.md`.
 
 | ID | Name | Kind | File | Provider | Consumers | REQs |
 |---|---|---|---|---|---|---|
@@ -45,4 +45,6 @@ neither needs a contract.
 | C004-IF-004 baseline and pack | §1, §2; §4 | C010-IF-005 §4, §5; C010-IF-004 §8 |
 | C004-IF-005 gate lines | §1, §2 | C010-IF-006 §4, §5 |
 | C005-IF-003 Reporting protocol | §3 | C010-IF-008 §5 |
+| C013-IF-001 bash guard | options, order of the checks, git words, reasons | C010-IF-011 §1, §4, §5, §6 |
+| C013-IF-002 shell corpus | mark `form_only` | C010-IF-011 §4 |
 | C001, C002 and C004 error catalogues | CLI errors, warnings, guard rules | `errors.md` |

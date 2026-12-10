@@ -162,8 +162,10 @@ reach a commit.
 ### C010-COMP-012 — Guard cores
 - **Name:** `src/hooks/guard-bash.ts` › `decideBash()`, `src/hooks/guard-path.ts` › `decidePath()`
 - **Status:** modified
-- **Responsibility:** decide the added git shapes, version probes and pull request rows per caller; refuse free text that a shell could
-  alter; name the cause of a refusal; close the files of the state log to every agent and the review files to every agent but the critic
+- **Responsibility:** as before, the bash guard core as C013-COMP-001 leaves it, plus: decide the added git shapes, version probes and pull
+  request rows per caller; name the file form where a free text holds a form that the shell could alter, and refuse a free text that Git Bash
+  would turn into a path; name the cause of a refusal; close the files of the state log to every agent and the review files to every agent
+  but the critic
 - **Realizes:** C010-REQ-501, C010-REQ-502, C010-REQ-505, C010-REQ-506, C010-REQ-507, C010-NFR-201
 - **Interfaces:** C010-IF-011
 - **Depends on:** C010-COMP-002
@@ -173,8 +175,8 @@ reach a commit.
 ### C010-COMP-013 — Guard callers
 - **Name:** `sdd guard-bash` and `sdd guard-path` (`src/cli/commands.ts`), `src/hooks/copilot.ts`, `src/mcp/tools/shell.ts`, `src/mcp/tools/files.ts`
 - **Status:** modified
-- **Responsibility:** pass their name to the bash guard core, and from the sdd MCP server to the path guard core that the agent is not known;
-  nothing else changes
+- **Responsibility:** pass their name to the bash guard core, as the Claude Code hook does since CHG-013 (C013-COMP-002), and from the sdd MCP
+  server to the path guard core that the agent is not known; nothing else changes
 - **Realizes:** C010-REQ-502, C010-REQ-507, C010-NFR-201
 - **Interfaces:** C010-IF-011
 - **Depends on:** C010-COMP-012
@@ -240,11 +242,13 @@ reach a commit.
 - **Evidence:** E-145 (`.sdd/_constitution/constitution.md:86` › `Version control`, one row, read by no source line, layer: grep); architect check (`plugins/architect/templates/full/20-plan/handoff.md:24` › `Reporting protocol`, note as an argument, layer: grep)
 
 ### C010-COMP-019 — User documentation and doctor text
-- **Name:** `plugins/architect/README.md`, `README.md`, `CHANGELOG.md`, `plugins/architect/commands/doctor.md`
+- **Name:** `plugins/architect/README.md`, `README.md`, `CHANGELOG.md`, `SAFETY.md`, `plugins/architect/commands/doctor.md`
 - **Status:** modified
 - **Responsibility:** recommend a GitHub token that can only read, without a check; describe review files, overview page, text files, the two
-  commits, that the `pre-commit` hook can stop them and that hooks on the message do not run; the release notes of C010-DOD-012
-- **Realizes:** C010-REQ-407, C010-REQ-504
+  commits, that the `pre-commit` hook can stop them and that hooks on the message do not run; the release notes of C010-DOD-012; one
+  sentence in `SAFETY.md` beside those of C013-REQ-107: for free text of an `sdd` command the message names the file form, and in Bash on
+  Windows a text that Git Bash takes for a path is refused in quotes too
+- **Realizes:** C010-REQ-407, C010-REQ-504, C010-REQ-506
 - **Interfaces:** C010-IF-011
 - **Depends on:** none
 - **Owned data:** documentation text
@@ -261,7 +265,7 @@ reach a commit.
 | F5 | `sdd stale check` and the change lists compare by the rule of the stored hash | C010-REQ-201, C010-REQ-202, C010-REQ-203, C010-REQ-204, C010-REQ-218; C010-TS-201 to C010-TS-214, C010-TS-256 |
 | F6 | A defect gets evidence and a cause; a revision names it, with P-01's words where the cause is not confirmed | C010-REQ-302, C010-REQ-305, C010-REQ-306, C010-REQ-307, C010-REQ-308, C010-REQ-310; C010-TS-305 to C010-TS-307, C010-TS-314 to C010-TS-327, C010-TS-329, C010-TS-330, C010-TS-332 |
 | F7 | Gate G0 recorded with the hash of the text; then records committed under its rule, a missing gate commit among them | C010-REQ-215, C010-REQ-216, C010-REQ-219, C010-REQ-406, C010-REQ-407, C010-REQ-408, C010-REQ-409, C010-NFR-202; C010-TS-249 to C010-TS-255, C010-TS-257, C010-TS-262, C010-TS-417 to C010-TS-436, C010-TS-442 to C010-TS-444, C010-TS-447 to C010-TS-451 |
-| F8 | A text with shell characters: refused as an argument, written to a file, read by the CLI, recorded unchanged | C010-REQ-401, C010-REQ-402, C010-REQ-403, C010-REQ-506, C010-NFR-301; C010-TS-401 to C010-TS-412, C010-TS-519 to C010-TS-522 |
+| F8 | A text with shell characters: refused as an argument with the file form as the way out, written to a file, read by the CLI, recorded unchanged | C010-REQ-401, C010-REQ-402, C010-REQ-403, C010-REQ-506, C010-NFR-301; C010-TS-401 to C010-TS-412, C010-TS-519 to C010-TS-522 |
 | F9 | The guards decide a command or a write by caller; the conductor answers on a pull request from the output | C010-REQ-501, C010-REQ-502, C010-REQ-503, C010-REQ-505, C010-REQ-507, C010-NFR-201; C010-TS-501 to C010-TS-513, C010-TS-517, C010-TS-518, C010-TS-523 to C010-TS-525 |
 
 No runtime flow of their own: C010-REQ-301, C010-REQ-303, C010-REQ-304 and C010-REQ-309 (one write by C010-COMP-010; C010-TS-301 to C010-TS-304, C010-TS-308
@@ -309,7 +313,7 @@ rule 1 stay valid (C010-REQ-108; C010-TS-162).
 | Concurrency | The lock covers the state log and, in a gate event, the write of `change.md`. C001-CON-11 stays for the other files. A commit checks that HEAD did not move and is made again on the new HEAD when it did; staged work of another session is neither taken nor a reason to refuse (C010-IF-010 §4, §5) |
 | Compatibility | Rule 1 stays for stored hashes without a number; the old reader stays for old reports; old defects and task reports stay valid; rows, waivers and reports written before are not touched (C010-CON-05); a minor release of the CLI in SemVer terms, apart from `defect add`, which needs `--by` |
 | Performance | The log check reads one file of some hundred lines per change; hashing by two rules reads each file once; the bash guard gains list lookups and the path guard two comparisons; limits as in `30-nfr/nfr.md` |
-| Portability | Link and path tests through `src/io/paths.ts`; shell rules by dialect, the one on a leading `/` by platform; git and its hook started through the executable lookup of C002-IF-007 |
+| Portability | Link and path tests through `src/io/paths.ts`; shell rules by dialect, the one on a `/` in free text by platform; git and its hook started through the executable lookup of C002-IF-007 |
 | Observability | `SDD_DEBUG` events: `state-log.lock` (waited ms), `state-log.append` (entries), `review.check` (departures), `text.read` (encoding, bytes), `commit.build` (files), `guard.rule` (row or rule) |
 | Configuration | Two rows of the constitution (C010-IF-010 §1); no other setting |
 | Size | Rules go into existing steps (C010-CON-06); the strict form takes the place of the old form in `critique-rubrics`, which keeps two lines on old-report changes |
@@ -611,11 +615,15 @@ sequenceDiagram
   participant C010_COMP_012 as Guard cores
   participant C010_COMP_001 as CLI front-end
   participant C010_COMP_002 as Text input
-  A->>C010_COMP_012: sdd task set T-ID --status done --note with a dollar sign in double quotes
+  Note over C010_COMP_012: step n is a row of the order of the checks in C013-IF-001
+  A->>C010_COMP_012: sdd task set T-ID --status done --note with a variable in double quotes
+  C010_COMP_012->>C010_COMP_012: steps 1 to 5, no refusal
   C010_COMP_012->>C010_COMP_002: free-text options of task set
-  C010_COMP_012-->>A: GUARD-BASH-001, the shell can alter it, use --note-file
+  C010_COMP_012->>C010_COMP_012: before step 6, the text of --note holds a form
+  C010_COMP_012-->>A: GUARD-BASH-001, names the form and --note-file
   A->>A: write the text to .sdd/_texts/name.txt
   A->>C010_COMP_012: sdd task set T-ID --status done --note-file path
+  C010_COMP_012->>C010_COMP_012: steps 1 to 5, no free text, step 6 finds no form in any word
   C010_COMP_012-->>C010_COMP_001: allowed, the shell starts the CLI
   C010_COMP_001->>C010_COMP_002: read the text file
   alt outside .sdd/, encoding, empty, too many lines or both forms
@@ -671,7 +679,7 @@ sequenceDiagram
 | Gate log | one cell for two voices (survey E-21, E-22) | two labelled texts; full texts in the log | C010-COMP-006 |
 | Gate G0 | edited by hand (survey E-50) | `sdd gate constitution` with a hash of the text | C010-COMP-006 |
 | Task and defect records | a note only with a status; text on a defect only at closing (survey E-31, E-33) | single values replaced; evidence, cause, failing run, role | C010-COMP-010 |
-| Free text | arguments only (survey E-25) | a file for every option; risky arguments refused to agents | C010-COMP-002, C010-COMP-012 |
+| Free text | arguments only (survey E-25); since CHG-013 one that the shell rewrites is refused to agents with advice on its spelling (C013-REQ-105) | a file for every option, and the refusal names it; a text that Git Bash takes for a path is refused too, in Bash on Windows | C010-COMP-002, C010-COMP-012 |
 | Commits | gate commit of the whole change folder through `git add` (E-106), refused while anything is staged (E-105) | gate commit of approved folders and records, record commit of named files, both from checked bytes and beside the staged work of others; a missing gate commit made later | C010-COMP-009 |
 | Guards | one allowlist for all callers, no file rule in the path guard (E-115, E-117) | rows per caller, causes named, state log closed, review files open to the critic only | C010-COMP-012, C010-COMP-013, C010-COMP-014 |
 | Clock | none | `sdd now` | C010-COMP-001 |
@@ -687,8 +695,10 @@ commit of the result of `sdd archive` by whoever runs it (Q-archivecommit-01).
 | Place | Why | Source |
 |---|---|---|
 | `tests/integration/cli/frontend.test.ts` | reads `errors.md` and the CLI delta of CHG-010 too; takes the texts of `errors.md` §3; its test on this repository's waivers reads the state log as well | E-138 |
-| `tests/guards/writing-commands.test.ts`, `tests/guards/bash-corpus.json`, `tests/guards/path-corpus.json` | rows of C010-IF-011 §1.2; new cases per row and caller | E-120, E-138 |
+| `tests/guards/writing-commands.test.ts`, `tests/guards/bash-corpus.json`, `tests/guards/path-corpus.json` | rows of C010-IF-011 §1.2; new cases per row and caller, those of §4 there with the fields of C013-IF-002; the case `git grep -o x` of CHG-013 becomes an allowed one | E-120, E-138 |
 | `tests/integration/cli/guard-message.test.ts`, `tests/integration/cap02/permissions.test.ts` | the `Allowed:` text per caller; the reason for `npm install`; generated rules | E-120, E-121 |
+| `tests/guards/shell-forms.test.ts`, `tests/guards/shell-reasons.test.ts` with their list `tests/guards/open-rows.ts`; `tests/integration/cap03/hook-adapter.test.ts` | the rows of C013-TS-101, C013-TS-114 and C013-TS-120 that `../10-context/current-state.md` lists as no longer true (C010-IF-011 §1, §5). The first two files pass over a row that stands in the list; the third, for C013-TS-120, does not read it. C013-TS-117 needs no edit there: its test compares the list of allowed commands with the one for `npm install` | plan of CHG-013, "How the rows are tested" and its Test mapping |
+| `tests/integration/contracts/claude-behaviour.test.ts` | edits of `decideBash()` keep `if (entry) {` and `const dialect = dialectOf(tool);` in `guard-bash.ts` exactly once each | architect check (`tests/integration/contracts/claude-behaviour.test.ts:55` › `plant`, counts the anchor, layer: grep) |
 | `scripts/check/tools.mjs`, `tests/integration/cap02/agents-if09.test.ts` | read C010-IF-012 after C001-IF-09 | E-123 |
 | `tests/integration/cap01/TS-101.test.ts` to `TS-105.test.ts` | registry schema with the defect of C010-IF-007 | E-104 |
 | `tests/integration/cap08/TS-801`, `TS-805`, `TS-808`, `TS-809`, `TS-810`, `TS-813`, `TS-814`, `TS-818`, `TS-819` | summary lines, required words, item forms (`TR-03:<ID>` in place of the ID alone, no waiver of a code that the lint does not report), waivers in the log, row texts, files of the commit, a staged `README.md` that refuses no more (C001-TS-819) | architect check (`tests/integration/cap08/TS-808.test.ts:24` › `test`, waives an ID alone, layer: grep) |

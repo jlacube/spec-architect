@@ -49,7 +49,7 @@ The rows of ideation §10 in order.
 ## 4. Constraints
 | ID | Constraint | Source |
 |---|---|---|
-| C010-CON-01 | CHG-010 extends the approved interfaces of CHG-004 (C004-IF-001, C004-IF-004, C004-IF-005, C004-IF-006) and replaces none. A Delta cites the C004 requirement where CHG-004 already modifies the living one, so CHG-010 is archived after CHG-004. CHG-013 is the second base: it changes C002-REQ-503 first, so CHG-010 is archived after it too | Q-order-01, Q-guardhole-01; ideation §8; `current-state.md` |
+| C010-CON-01 | CHG-010 extends the approved interfaces of CHG-004 (C004-IF-001, C004-IF-004, C004-IF-005, C004-IF-006) and replaces none. A Delta cites the C004 requirement where CHG-004 already modifies the living one, so CHG-010 is archived after CHG-004. CHG-013 is the second base: C010-REQ-501, C010-REQ-505 and C010-REQ-506 change what C013-REQ-101 and C013-REQ-105 set, so CHG-010 is built and archived after it too. CHG-013 does not change C002-REQ-503, which stays the base of the Delta of C010-REQ-501 | Q-order-01, Q-guardhole-01; Q-overlap-01 of CHG-013; ideation §8; `current-state.md` |
 | C010-CON-02 | At most 65 requirements; above that, the cut order of ideation §5 applies | Q-limit-01, which replaces the limit of 60 of Q-scope-01 |
 | C010-CON-03 | No sdd process opens a network connection or starts `gh`. The pull request view exists for hook callers only | constitution, Forbidden technologies; C001-NFR-202; C010-DEC-002 |
 | C010-CON-04 | No agent and no `sdd` subcommand pushes, and the commit verb amends nothing. Content that another session has staged is never committed | constitution, Language & conventions; C010-DEC-002; C010-OA-002 |

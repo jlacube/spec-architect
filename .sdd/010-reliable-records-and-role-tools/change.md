@@ -7,7 +7,7 @@ status: active
 phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:b68a5244aa9d24cdbbeaa542e1f6309b91b6fe790863ba58f52da7adb08ebd46", approved_at: 2026-12-09, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:62b8edd99b4f0bfefa3920e3898c6ed7b9fdc1e8e6eeecc148887d59a2353698", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:c0423592c3f57e5537eec0193debc08553e005121023ac1dfad88c454b797e8b", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
@@ -26,6 +26,8 @@ waivers: []
 | Date | Gate | Decision | Words of approver | Waivers | Usage |
 |---|---|---|---|---|---|
 | 2026-12-09 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-10 | G2 (spec) | **Revise** | "CHG-013 owns the refusal of words the shell rewrites" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)

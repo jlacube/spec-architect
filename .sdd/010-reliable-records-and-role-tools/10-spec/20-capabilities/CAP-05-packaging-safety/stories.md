@@ -41,7 +41,7 @@ What the guards admit and refuse: ideation §5, item 7, and the guard's part of 
 - **Value / outcome:** C010-GOAL-05
 - **Priority:** Should · **Size hint:** S · **Capability:** C010-CAP-05
 - **Context & notes:** the reason is the same text for every cause (survey E-44; `C-31`). One test fixes the list of allowed commands in the message byte for byte (E-120).
-- **Out of scope:** the messages of the path guard
+- **Out of scope:** the messages of the path guard; the reason for a word that the shell could alter (C013-REQ-105, C010-US-504)
 - **Requirements:** C010-REQ-505
 - **Traces to:** ideation §5 (item 7)
 
@@ -51,7 +51,7 @@ What the guards admit and refuse: ideation §5, item 7, and the guard's part of 
 - **So that** a damaged text never reaches a record
 - **Value / outcome:** C010-GOAL-06
 - **Priority:** Must · **Size hint:** S · **Capability:** C010-CAP-05
-- **Context & notes:** inside double quotes the guard stops `$(` and backticks but lets `$0` through (survey E-30), which damaged a defect record (`B-09`). The guard binds Architect agents only; the unguarded session is C010-US-402.
+- **Context & notes:** inside double quotes the guard stops `$(` and backticks but lets `$0` through (survey E-30), which damaged a defect record (`B-09`). CHG-013 refuses such a word in every command and says how to type it (C013-REQ-102, C013-REQ-103, C013-REQ-105); this story adds the file form to the reason and the refusal of a text that Git Bash takes for a path. The guard binds Architect agents only; the unguarded session is C010-US-402.
 - **Out of scope:** the argument form for text that no shell alters, which stays allowed
 - **Requirements:** C010-REQ-506
 - **Traces to:** ideation §4.1 (goal 6), §5 (item 4)

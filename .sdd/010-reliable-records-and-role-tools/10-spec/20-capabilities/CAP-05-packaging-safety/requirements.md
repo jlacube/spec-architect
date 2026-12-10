@@ -9,14 +9,15 @@ capability: "packaging-safety"
 # C010-CAP-05 — Requirements
 
 Terms: `../../40-domain/glossary-delta.md`. Evidence: `../../evidence/spec-evidence.md` (E-nnn), the baseline survey (survey
-E-nn). The tables of C010-REQ-501, C010-REQ-502 and C010-REQ-506 are complete: what they do not name is decided as before
-CHG-010. Each row brings its corpus cases (C010-CON-07; C010-NFR-201).
+E-nn). In C010-REQ-506, "form of C013-…", "form that joins a table", "typed", "as read", "letter", "digit" and "blank" have the meaning of the Domain notes in the
+specification of CHG-013. The tables of C010-REQ-501, C010-REQ-502 and C010-REQ-506 are complete: what they do not name is decided as
+before CHG-010, that is, with CHG-013 in place. Each row brings its corpus cases (C010-CON-07; C010-NFR-201).
 
 ### C010-REQ-501 — Allowlist with more read-only git forms, version probes and the pull request view
 - **Delta:** MODIFIED C002-REQ-503
 - **Pattern:** event-driven
 - **Statement:** WHEN an Architect agent requests a Bash or PowerShell command, THE bash guard SHALL allow it only if it matches an entry of the allowlist in C001-IF-07 §3, in which the sdd CLI entry also accepts a bare `sdd …` command, the tool-versions entry also accepts `node --version` and the version probes of the table below for their callers, and the git entry also accepts the git forms of the table below, or if it is a command of the pull request view that C010-REQ-502 does not refuse, and deny it otherwise with rule `GUARD-BASH-001`.
-- **Rationale:** ideation §5 (item 7); `C-31`, `A-23`; survey E-41, E-42, E-44. Exact rows, never a list of refused flags (C010-OA-002, Rejected, A). The list stays in the guard: a list in the project could be widened by the agents (`../../10-context/scope.md` §6). Languages (ideation §11): JavaScript, Python, Java, .NET, Rust and Go; a further one needs a row of its own. C001-REQ-1107 applies unchanged, and so does the PowerShell part of the allowlist, which holds the sdd CLI and the version probes only. `git -C` is no row and stays refused in every form, as today: git reads the configuration of the folder that it enters, and that can start a program; a repository without a `.git` folder of its own can lie anywhere among the files. Nobody needs the form, because the agents run from the repository root. CHG-013 is built first and refuses the joined and shortened spellings in the row on `git grep`; CHG-010 finds that part done and keeps its cases (`../../10-context/current-state.md`).
+- **Rationale:** ideation §5 (item 7); `C-31`, `A-23`; survey E-41, E-42, E-44. Exact rows, never a list of refused flags (C010-OA-002, Rejected, A). The list stays in the guard: a list in the project could be widened by the agents (`../../10-context/scope.md` §6). Languages (ideation §11): JavaScript, Python, Java, .NET, Rust and Go; a further one needs a row of its own. C001-REQ-1107 applies unchanged, and so does the PowerShell part of the allowlist, which holds the sdd CLI and the version probes only. `git -C` is no row and stays refused in every form, as today: git reads the configuration of the folder that it enters, and that can start a program; a repository without a `.git` folder of its own can lie anywhere among the files. Nobody needs the form, because the agents run from the repository root. CHG-013 is built first: C013-REQ-101 alone lists the refused words of the git entry, and the row on `git grep` changes its row 4 only (`../../10-context/current-state.md`).
 - **Stories:** C010-US-501, C010-US-502
 - **Priority:** Must
 - **Acceptance:** C010-AC-501.1
@@ -26,7 +27,7 @@ CHG-010. Each row brings its corpus cases (C010-CON-07; C010-NFR-201).
 |---|---|---|
 | git tags | `git tag`; `git tag --list` or `git tag -l`, with at most one pattern that does not start with `-` | no other word, since `git tag <name>` writes |
 | git branches | `git branch` with only `-a`, `-r`, `-v`, `-vv` or `--show-current` | no other word, since `git branch <name>` writes |
-| git grep | `-o` and `--only-matching` | for `git grep` only. An option that writes a file or starts a program stays refused for every git verb in each spelling that git accepts, joined to other short options (`-nO…`) or abbreviated (`--outp=…`); the refusal of these spellings is delivered by CHG-013 |
+| git grep | `-o` and `--only-matching` | for `git grep` only: row 4 of C013-REQ-101 no longer holds for this verb; `--only-matching` passes already (C013-REQ-106, row 9). Everything else in C013-REQ-101 stays, so `-onOvim` stays refused by its row 2 |
 | version probe, every caller | `npm --version`, `python --version`, `python3 --version`, `java --version`, `dotnet --version` | exact words |
 | version probe, hook callers only | `cargo --version`, `rustc --version`, `go version` | exact words. The tools of Rust and Go may fetch the toolchain that a project names before they answer, so the sdd MCP server does not start them (C010-CON-03); the plan tests this, and the row may then become one for every caller |
 
@@ -71,8 +72,8 @@ next word and never joined to it by `=`. Without a number `gh` takes the pull re
 ### C010-REQ-505 — A refusal names its cause
 - **Delta:** ADDED
 - **Pattern:** event-driven
-- **Statement:** WHEN the bash guard denies a command, THE bash guard SHALL name in its message the first word, option or character of that command that no allowed form admits, or, where the command ends before an allowed form is complete, the words given and what has to follow them.
-- **Rationale:** `gh run view` without a run number is the second case: each of its words is admitted, and the number is missing. Today every command that is not on the list gets the same reason (survey E-44; `C-31`, where one option was tried five times). Rule codes and the form of the message stay (C001-IF-07 §4). The list of allowed commands at its end changes with C010-REQ-501; one test fixes that text for all callers (E-120), so it must not offer the pull request view to a caller that C010-REQ-502 refuses.
+- **Statement:** WHEN the bash guard denies a command and neither C010-REQ-506 nor one of the rows 2 and 4 to 9 of C013-REQ-105 sets the reason, THE bash guard SHALL name in its message the first word, option or character of that command that no allowed form admits, or, where the command ends before an allowed form is complete, the words given and what has to follow them.
+- **Rationale:** `gh run view` without a run number is the second case: each of its words is admitted, and the number is missing. Today every command that is not on the list gets the same reason (survey E-44; `C-31`, where one option was tried five times). The rows 2 and 4 to 9 of C013-REQ-105 and C010-REQ-506 name the cause themselves, with the way out. Rows 1 and 3 of C013-REQ-105 take over what the other refusal names, so their wording changes with this requirement (`../../10-context/current-state.md`). Rule codes and the form of the message stay (C001-IF-07 §4). The list of allowed commands at its end changes with C010-REQ-501; one test fixes that text for all callers (E-120), so it must not offer the pull request view to a caller that C010-REQ-502 refuses.
 - **Stories:** C010-US-503
 - **Priority:** Should
 - **Acceptance:** C010-AC-505.1
@@ -80,25 +81,31 @@ next word and never joined to it by `=`. Without a number `gh` takes the pull re
 ### C010-REQ-506 — Free text that the shell could alter
 - **Delta:** ADDED
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF a free text in the argument form of an `sdd` command that an Architect agent gives to a shell itself holds a form of the table below, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001` and name the file form of that option.
-- **Rationale:** C010-GOAL-06; `B-09` (`$0` became the name of the shell; survey E-30). The test is whether the sdd CLI could get another text than the one that plain reading of quotes and escapes gives. Only the argument that is the free text is judged, as it is typed, and no other word of the command; the word `--%` is the one exception, because PowerShell stops reading there. So `node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" gate approve 001 10-spec --note "Approve"` passes, although its path holds `${`. Free text without such a form passes as today, and so does every `sdd` command without free text; the allowed cases of today's shell corpus hold none of the forms. The sdd MCP server starts the command without a shell, so nothing is refused there for this reason (C002-IF-008 §1.1 rule 2). Under the Copilot guard hook the rule holds as on Claude Code. Sources: C010-R-001 (Q4); the plan tests each row on Git Bash and both PowerShell versions, and adds a form that a test shows to be altered.
+- **Statement:** IF a free text in the argument form of an `sdd` command that an Architect agent gives to a shell itself matches a row of the table below, and no other requirement on the bash guard than C013-REQ-102 and C013-REQ-103 refuses the command, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001` and a reason that names the matching part of the text and the file form of that text.
+- **Rationale:** C010-GOAL-06; `B-09` (`$0` became the name of the shell; survey E-30). C013-REQ-102 and C013-REQ-103 own the forms and refuse them in every word (Q-overlap-01 of CHG-013). For a free text the file form is a way out that needs no quoting, so the reason names it in place of the advice of C013-REQ-105. Row 3 is the one refusal that CHG-013 lacks: C013-REQ-106, row 7, lets a leading `/` pass where the bash guard judges no path, unless another requirement refuses it. It goes further than a leading `/`, because the shell record of CHG-013 (`docs/spikes/S-09-shell-words.md`, B-393 to B-424) shows Git Bash changing `a=/x`, `@/x`, `,/x`, `(/x)`, `$/x` and `-n/x` as well. The places are drawn wider than the shapes seen there: a text refused without need costs one file, a changed one damages a record. Only the argument that is the free text is judged, as it is typed, and no other word of the command; a word `--%` elsewhere in the command stays with C013-REQ-103. So in Bash `node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" gate approve 001 10-spec --note "Approve"` passes, although its path holds `${`. Place of the check and several free texts in one command: C010-IF-011 §4. The sdd MCP server starts the command without a shell, so nothing is refused there for this reason (C002-IF-008 §1.1 rule 2). Under the Copilot guard hook the rule holds as on Claude Code. Sources: C010-R-001 (Q4); C013-NFR-002 records what each shell makes of the forms. Its words with a `/` hold few blanks, so the plan gives Git Bash a text of several words for each place of row 3 and for each neighbour that passes, a list of paths such as `src/bin:/usr/bin` and the text `日本語/x` among them, before the check is written; a neighbour that is changed is a defect of this requirement.
 - **Stories:** C010-US-504
 - **Priority:** Must
 - **Acceptance:** C010-AC-506.1
 
-| Command form | Counts as text that the shell could alter |
-|---|---|
-| Bash | outside single quotes, a `$` that no backslash escapes and that stands before a letter, a digit, `_`, `{`, `[` or one of `@ * # ? - $ !`; outside every quote also a `$` before a quote |
-| Bash | outside every quote: `*`, `?` or `[`; `{…}` with `,` or `..` inside; `~` or `#` at the start of the text |
-| Bash, on Windows | a free text that starts with `/`, in quotes or not: Git Bash turns it into a Windows path |
-| PowerShell | outside single quotes, a `$` before a letter, a digit, `_`, `{`, `:`, `$`, `?` or `^` |
-| PowerShell | outside every quote: `,`, `*`, `?` or `[`; `~`, `#` or `@` at the start of the text; the word `--%` anywhere in a command with free text |
-| PowerShell | a typographic quotation mark anywhere: PowerShell reads it as a quote |
-| PowerShell | a free text that holds `"`, ends with `\` or is empty: Windows PowerShell 5.1 hands it on changed |
+| Row | Command | The free text |
+|---|---|---|
+| 1 | Bash | holds a form of rows 1 to 7 or 9 of C013-REQ-102, or a form that joins that table |
+| 2 | PowerShell | holds a form of C013-REQ-103, its rows 9, 14 and 15 excepted, or a form that joins that table |
+| 3 | Bash, on Windows | holds, as read, in quotes or not, a `/` at one of the places a to c below: Git Bash can turn it into a Windows path |
 
-Not counted: a `$` before a space, a full stop or the end of the text; `!` before another character, since the shells that a
-host starts for a command do not expand it (to be tested with the rows above). Command substitution and the backtick stay with
-C001-REQ-1107.
+Places of row 3. The text is the argument alone; the `=` between option and text is no part of it:
+
+- a. a `/` with no letter, digit, `.`, `:` or `~` before it in the text, as in `/etc is read` or `(/x)`;
+- b. a `/` directly behind a character that is no letter, digit, `.`, `:`, `/`, `~` or blank, as in `a=/x` or `see @/x`;
+- c. a `/` before the first blank of a text that starts with `-`, as in `-n/x`.
+
+So `src/a.ts`, `../x`, `HEAD:/x`, `http://x/y` and `reads /etc` pass.
+
+These texts match no row, because the sdd CLI refuses them in a file too (C010-REQ-402): a text without a visible character, the empty
+one included; a text that holds U+0000, alone or beside another form; and, for rows 1 and 2 only, a text with a line break for an option that
+takes one line (C010-IF-009 §4). Row 3 refuses such a text all the same, since no other rule does. White space at the ends of the whole command is no part of the text. Each text is judged by itself, so a pair of `%` that
+is spread over two words (C013-REQ-103, row 12) matches no row. Where C013-REQ-102 or C013-REQ-103 refuses one of these, the reason of
+C013-REQ-105 stays. Command substitution and the backtick stay with C001-REQ-1107.
 
 ### C010-REQ-507 — State log closed to agents, review files open to the critic only
 - **Delta:** ADDED
