@@ -1,7 +1,7 @@
-// Assignment of turns and dispatches to changes (C004-IF-003 §5.3 and §5.4, C004-ADR-003 `assign.ts` row). Pure. The turn
-// rule lives in `changeOfTurn()` only, the naming rule in `namedChange()` of naming.ts only.
-import type { DispatchFacts, MainSessionFacts, PromptFact } from "./reader.ts";
-import { isOpenAt, type PhaseWindow } from "./windows.ts";
+// Assignment of turns, dispatches and requests to changes and windows (C004-IF-003 §5.3 to §5.6, C004-ADR-003 `assign.ts`
+// row). Pure. The turn rule lives in `changeOfTurn()` only, the naming rule in `namedChange()` of naming.ts only.
+import type { DispatchFacts, Interval, MainSessionFacts, PromptFact, RequestFact, ShellCallFact } from "./reader.ts";
+import { isOpenAt, type PhaseWindow, windowsAt } from "./windows.ts";
 
 /** A change number, or null for none, from a time on. */
 export interface Span {
@@ -76,3 +76,62 @@ export const turnAt = (turns: readonly Turn[], time: number): Turn | null => tur
  * its later requests (§5.4, C004-REQ-108). Null when the main session was not read or has no prompt yet.
  */
 export const turnOfDispatch = (d: DispatchFacts, turnsBySession: ReadonlyMap<string, readonly Turn[]>): Turn | null => turnAt(turnsBySession.get(d.session) ?? [], d.first);
+
+/** A request with the change and window it counts for (§5.5); `window` null: unassigned (§5.6). */
+export interface AssignedRequest {
+  request: RequestFact;
+  /** The dispatch that made it; null for a request of the main session. */
+  dispatch: DispatchFacts | null;
+  /** The turn it belongs to; null when it has none (before the first prompt, or a main session that was not read). */
+  turn: Turn | null;
+  change: string | null;
+  window: PhaseWindow | null;
+}
+
+/** A turn with what its working time needs (§6). */
+export interface TurnActivity {
+  turn: Turn;
+  /** Times of its records, its dispatches' records included, ascending. */
+  records: number[];
+  /** Its question tool calls; an unanswered one is open to the end of the turn. */
+  questions: Interval[];
+  /** The main session's sdd shell calls in the turn. */
+  calls: ShellCallFact[];
+}
+
+export interface Assignment {
+  requests: AssignedRequest[];
+  activity: Map<Turn, TurnActivity>;
+}
+
+/**
+ * Gives every request of the facts read to the active window, at its time, of the change that its turn has then; for the
+ * requests of a dispatch both are taken at the time of the dispatch's first record (§5.5). `nameOf` is `namedChange()` on
+ * the workspace, `windows` the windows of each change.
+ */
+export function assignRequests(facts: { mains: readonly MainSessionFacts[]; dispatches: readonly DispatchFacts[] }, nameOf: (p: PromptFact) => string | null, windows: ReadonlyMap<string, readonly PhaseWindow[]>): Assignment {
+  const requests: AssignedRequest[] = [];
+  const activity = new Map<Turn, TurnActivity>();
+  const bySession = new Map<string, Turn[]>();
+  const assign = (request: RequestFact, dispatch: DispatchFacts | null, turn: Turn | null, time: number) => {
+    const change = turn && changeAt(turn, time);
+    requests.push({ request, dispatch, turn, change, window: change === null ? null : windowsAt(windows.get(change) ?? [], time).active });
+  };
+  for (const s of facts.mains) {
+    const turns = turnsOf(s, nameOf, windows);
+    bySession.set(s.session, turns);
+    const within = (t: Turn, time: number) => t.start <= time && time < t.next;
+    for (const t of turns)
+      activity.set(t, { turn: t, records: s.times.filter((x) => within(t, x)), questions: s.questions.filter((q) => within(t, q.start)), calls: s.shellCalls.filter((c) => within(t, c.time)) });
+    for (const r of s.requests) assign(r, null, turnAt(turns, r.time), r.time);
+  }
+  for (const d of facts.dispatches) {
+    const turn = turnOfDispatch(d, bySession);
+    if (turn) {
+      const a = activity.get(turn)!;
+      a.records = [...a.records, ...d.times].sort((x, y) => x - y);
+    }
+    for (const r of d.requests) assign(r, d, turn, d.first);
+  }
+  return { requests, activity };
+}
