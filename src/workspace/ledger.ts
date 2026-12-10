@@ -33,6 +33,7 @@ export interface Tombstone {
 
 export interface LedgerDoc {
   change: string;
+  /** Highest number allocated per type, and per type and capability (`REQ CAP-05`) for a block that is not listed. */
   allocated: Record<string, number>;
   blocks: Block[];
   tombstones: Tombstone[];
@@ -119,37 +120,67 @@ function blockTypes(b: Block): string[] {
 
 export interface NextOptions {
   block?: string;
+  /** How many IDs to allocate, 1 (default) to 100. */
+  count?: number;
 }
 
-/** Allocates and persists the next ID of `type` in the change folder `dir`. */
-export function nextId(dir: string, type: string, options: NextOptions = {}): { id: string } {
+/** Types numbered by capability (user-stories skill, ID blocks): CAP-05 holds 501 to 599 when the ledger lists no block. */
+const CAPABILITY_TYPES: ReadonlySet<string> = new Set(["US", "REQ", "TS"]);
+
+/** The key of `allocated` that counts a type inside a derived block: `REQ CAP-05`. */
+const derivedKey = (type: string, cap: string) => `${type} ${cap.slice(5)}`;
+
+/**
+ * Allocates and persists the next `count` IDs of `type` in the change folder `dir`, ascending, in one read and one write
+ * of `ids.json` (C004-REQ-401; no lock, E-99). `--block <capability>` allocates inside the block that the ledger lists
+ * for the type; with none listed, US, REQ and TS take the range of the capability number, and other types ignore it.
+ */
+export function nextId(dir: string, type: string, options: NextOptions = {}): { id: string; ids: string[] } {
   if (!(LEDGER_TYPES as readonly string[]).includes(type)) throw new CliError("ERR-CLI-004", { TYPE: type, list: LEDGER_TYPES.join(", ") });
   if (type === "AC") throw usage("id next", "AC IDs derive from their requirement (AC-<req-seq>.<n>) and are not allocated");
+  const count = options.count ?? 1;
+  if (!Number.isInteger(count) || count < 1 || count > 100) throw usage("id next", `--count must be an integer from 1 to 100: ${count}`);
   const nnn = changeNumber(dir);
   const ledger = loadLedger(dir);
-  const blocks = ledger.blocks.filter((b) => blockTypes(b).includes(type));
+  const listed = ledger.blocks.filter((b) => blockTypes(b).includes(type));
   let block: Block | undefined;
-  if (blocks.length > 0) {
+  let derived: string | null = null;
+  if (listed.length > 0) {
     if (options.block === undefined) throw usage("id next", `${type} uses capability blocks; pass --block <capability>`);
     const cap = capabilityId(nnn, options.block);
-    block = blocks.find((b) => capabilityId(nnn, b.capability) === cap);
+    block = listed.find((b) => capabilityId(nnn, b.capability) === cap);
     if (!block) throw usage("id next", `no block for ${type} in capability ${cap}`);
+  } else if (options.block !== undefined && CAPABILITY_TYPES.has(type)) {
+    // Not saved in `blocks`: a type with a listed block refuses every call without `--block`.
+    const cap = capabilityId(nnn, options.block);
+    const n = Number(cap.slice(cap.lastIndexOf("-") + 1));
+    if (n < 1) throw usage("id next", `--block must name a capability such as CAP-01: ${options.block}`);
+    derived = derivedKey(type, cap);
+    block = { type, from: n * 100 + 1, to: n * 100 + 99, capability: cap };
   }
+  const inBlock = (n: number) => !block || (n >= block.from && n <= block.to);
   // Numbers already defined in the change's files (ERR codes are catalogue rows, not definitions).
   const defined = buildChangeGraph(dir)
     .nodes.filter((n) => n.type === (type as IdType))
-    .map((n) => Number(parseId(n.id)?.seq ?? 0))
-    .filter((n) => !block || (n >= block.from && n <= block.to));
-  const counter = block ? (block.allocated?.[type] ?? block.from - 1) : (ledger.allocated[type] ?? 0);
-  let seq = Math.max(counter, ...defined, block ? block.from - 1 : 0) + 1;
+    .map((n) => Number(parseId(n.id)?.seq ?? 0));
+  // Numbers recorded as allocated (C001-REQ-110): the counter of a listed block, or every counter of the type, since an
+  // allocation inside a derived block and one without `--block` can meet.
+  const counters = block && derived === null ? [block.allocated?.[type] ?? 0] : Object.entries(ledger.allocated).filter(([k]) => k === type || k.startsWith(`${type} `)).map(([, n]) => n);
+  const counter = Math.max(block ? block.from - 1 : 0, ...[...counters, ...defined].filter(inBlock));
   const width = TWO_DIGIT.has(type) ? 2 : 3;
   const idOf = (n: number) => formatId({ change: nnn, type: type as IdType, seq: String(n).padStart(width, "0") });
-  while (ledger.isTombstoned(idOf(seq))) seq++;
-  if (block && seq > block.to) throw usage("id next", `block ${capabilityId(nnn, block.capability)} for ${type} is full (${block.from}–${block.to})`);
-  if (block) block.allocated = { ...(block.allocated ?? {}), [type]: seq };
-  else ledger.allocated = { ...ledger.allocated, [type]: seq };
-  save(ledger); // persisted before the ID is printed (C001-REQ-109)
-  return { id: idOf(seq) };
+  const free: number[] = [];
+  for (let seq = counter + 1; free.length < count && inBlock(seq); seq++) if (!ledger.isTombstoned(idOf(seq))) free.push(seq);
+  if (block && free.length < count) {
+    const cap = capabilityId(nnn, block.capability);
+    throw usage("id next", options.count === undefined ? `block ${cap} for ${type} is full (${block.from}–${block.to})` : `block ${cap} for ${type} has room for ${free.length} of ${count}`);
+  }
+  const last = free.at(-1)!;
+  if (block && derived === null) block.allocated = { ...(block.allocated ?? {}), [type]: last };
+  else ledger.allocated = { ...ledger.allocated, [derived ?? type]: last };
+  save(ledger); // persisted before the IDs are printed (C001-REQ-109)
+  const ids = free.map(idOf);
+  return { id: ids[0]!, ids };
 }
 
 /** Records a tombstone for a full ID (C001-REQ-111). */

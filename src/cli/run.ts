@@ -118,7 +118,11 @@ function execute(spec: CommandSpec, rest: string[], io: CliIo, out: Output): num
   try {
     parsed = parseArgs({ args: rest, options: { ...GLOBAL_OPTIONS, ...spec.options }, allowPositionals: true, strict: true });
   } catch (e) {
-    throw usage(spec.name, (e instanceof Error ? e.message : String(e)).split(". ")[0]!.replace(/\.$/, ""));
+    const detail = (e instanceof Error ? e.message : String(e)).split(". ")[0]!.replace(/\.$/, "");
+    // A value that starts with `-`: Node's text has three lines and does not give the value.
+    const option = /^Option '(?:-\w, )?(--[\w-]+)' argument is ambiguous/.exec(detail)?.[1];
+    const at = option === undefined ? -1 : rest.indexOf(option);
+    throw usage(spec.name, at < 0 ? detail : `${option} got ${rest[at + 1]}; a value that starts with "-" is given as ${option}=<value>`);
   }
   const values = parsed.values as Record<string, string | boolean | string[] | undefined>;
   if (values["help"]) {

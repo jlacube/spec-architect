@@ -9,7 +9,7 @@ import { PHASES, type LintRule, type Phase } from "../lint/types.ts";
 import { buildChangeGraph } from "../model/graph.ts";
 import { TOOL } from "../version.ts";
 import { initRoot, initWorkspace } from "../workspace/init.ts";
-import { nextId, tombstoneId } from "../workspace/ledger.ts";
+import { nextId, type NextOptions, tombstoneId } from "../workspace/ledger.ts";
 import { createChange, isoDate, KINDS, PROFILES, type Kind } from "../workspace/change.ts";
 import { upgradeToFull } from "../workspace/upgrade.ts";
 import { splitFrontmatter } from "../model/frontmatter.ts";
@@ -435,10 +435,16 @@ function changeProfile(ctx: CommandContext): number {
 
 function idNext(ctx: CommandContext): number {
   const dir = resolveChange(ctx, ctx.values["change"] as string | undefined);
-  const opts = ctx.values["block"] !== undefined ? { block: ctx.values["block"] as string } : {};
-  const { id } = nextId(dir, ctx.args["TYPE"]!, opts);
-  ctx.out.trace("id.next", { id });
-  ctx.out.line(id);
+  const opts: NextOptions = {};
+  if (ctx.values["block"] !== undefined) opts.block = ctx.values["block"] as string;
+  const count = ctx.values["count"] as string | undefined;
+  if (count !== undefined) {
+    if (!/^\d{1,3}$/.test(count) || Number(count) < 1 || Number(count) > 100) throw usage(ctx.name, `--count must be an integer from 1 to 100: ${count}`);
+    opts.count = Number(count);
+  }
+  const { ids } = nextId(dir, ctx.args["TYPE"]!, opts);
+  ctx.out.trace("id.next", { id: ids[0], count: ids.length });
+  for (const id of ids) ctx.out.line(id);
   return 0;
 }
 
@@ -572,7 +578,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "change profile", usage: "<NNN> full", summary: "Upgrade lite → full", positionals: [P("NNN"), P("profile")], options: {}, workspace: true, sampleArgs: ["004", "full"], run: changeProfile },
   { name: "change revise", usage: '<NNN> <phase> --reason "<text>"', summary: "Phase → in-revision; downstream → stale", positionals: [P("NNN"), P("phase")], options: { reason: R }, workspace: true, sampleArgs: ["004", "10-spec", "--reason", "r"], run: changeRevise },
   { name: "change stop", usage: '<NNN> --reason "<text>"', summary: "Change → stopped", positionals: [P("NNN")], options: { reason: R }, workspace: true, sampleArgs: ["004", "--reason", "r"], run: changeStop },
-  { name: "id next", usage: "<TYPE> [--change NNN] [--block <capability>]", summary: "Allocate and print the next ID", positionals: [P("TYPE")], options: { change: S, block: S }, workspace: true, sampleArgs: ["REQ", "--change", "004"], run: idNext },
+  { name: "id next", usage: "<TYPE> [--change NNN] [--block <capability>] [--count <n>]", summary: "Allocate and print the next ID, or the next n", positionals: [P("TYPE")], options: { change: S, block: S, count: S }, workspace: true, sampleArgs: ["REQ", "--change", "004"], run: idNext },
   { name: "id tombstone", usage: '<ID> --reason "<text>"', summary: "Retire an ID", positionals: [P("ID")], options: { reason: R }, workspace: true, sampleArgs: ["C004-REQ-012", "--reason", "r"], run: idTombstone },
   { name: "status", usage: "[--write] [--brief] [--json]", summary: "Print status; --write rebuilds registry and SDD.md block", positionals: [], options: { write: B, brief: B }, workspace: true, sampleArgs: [], run: status },
   { name: "lint", usage: "[<NNN>] [--phase <phase>] [--json] [--quick --file <path>]", summary: "Run lint rules", positionals: [P("NNN", true)], options: { phase: S, quick: B, file: S }, workspace: true, sampleArgs: [], run: lint },

@@ -35,7 +35,6 @@ const PENDING_COMMANDS: Record<string, string> = {
 };
 // Options of the C004-IF-001 synopsis not accepted yet, as "<command> --<option>", with their task.
 const PENDING_OPTIONS: Record<string, string> = {
-  "id next --count": "C004-T-010",
   "change revise --kind": "C004-T-014",
   "gate record --kind": "C004-T-014",
 };

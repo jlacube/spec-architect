@@ -10590,30 +10590,48 @@ function capabilityId(nnn, name) {
 function blockTypes(b) {
   return b.type.split("|").map((t) => t.trim());
 }
+var CAPABILITY_TYPES = /* @__PURE__ */ new Set(["US", "REQ", "TS"]);
+var derivedKey = (type, cap) => `${type} ${cap.slice(5)}`;
 function nextId(dir2, type, options2 = {}) {
   if (!LEDGER_TYPES.includes(type)) throw new CliError("ERR-CLI-004", { TYPE: type, list: LEDGER_TYPES.join(", ") });
   if (type === "AC") throw usage("id next", "AC IDs derive from their requirement (AC-<req-seq>.<n>) and are not allocated");
+  const count = options2.count ?? 1;
+  if (!Number.isInteger(count) || count < 1 || count > 100) throw usage("id next", `--count must be an integer from 1 to 100: ${count}`);
   const nnn = changeNumber(dir2);
   const ledger = loadLedger(dir2);
-  const blocks2 = ledger.blocks.filter((b) => blockTypes(b).includes(type));
+  const listed = ledger.blocks.filter((b) => blockTypes(b).includes(type));
   let block;
-  if (blocks2.length > 0) {
+  let derived = null;
+  if (listed.length > 0) {
     if (options2.block === void 0) throw usage("id next", `${type} uses capability blocks; pass --block <capability>`);
     const cap = capabilityId(nnn, options2.block);
-    block = blocks2.find((b) => capabilityId(nnn, b.capability) === cap);
+    block = listed.find((b) => capabilityId(nnn, b.capability) === cap);
     if (!block) throw usage("id next", `no block for ${type} in capability ${cap}`);
+  } else if (options2.block !== void 0 && CAPABILITY_TYPES.has(type)) {
+    const cap = capabilityId(nnn, options2.block);
+    const n = Number(cap.slice(cap.lastIndexOf("-") + 1));
+    if (n < 1) throw usage("id next", `--block must name a capability such as CAP-01: ${options2.block}`);
+    derived = derivedKey(type, cap);
+    block = { type, from: n * 100 + 1, to: n * 100 + 99, capability: cap };
   }
-  const defined = buildChangeGraph(dir2).nodes.filter((n) => n.type === type).map((n) => Number(parseId(n.id)?.seq ?? 0)).filter((n) => !block || n >= block.from && n <= block.to);
-  const counter = block ? block.allocated?.[type] ?? block.from - 1 : ledger.allocated[type] ?? 0;
-  let seq = Math.max(counter, ...defined, block ? block.from - 1 : 0) + 1;
+  const inBlock = (n) => !block || n >= block.from && n <= block.to;
+  const defined = buildChangeGraph(dir2).nodes.filter((n) => n.type === type).map((n) => Number(parseId(n.id)?.seq ?? 0));
+  const counters = block && derived === null ? [block.allocated?.[type] ?? 0] : Object.entries(ledger.allocated).filter(([k]) => k === type || k.startsWith(`${type} `)).map(([, n]) => n);
+  const counter = Math.max(block ? block.from - 1 : 0, ...[...counters, ...defined].filter(inBlock));
   const width = TWO_DIGIT2.has(type) ? 2 : 3;
   const idOf = (n) => formatId({ change: nnn, type, seq: String(n).padStart(width, "0") });
-  while (ledger.isTombstoned(idOf(seq))) seq++;
-  if (block && seq > block.to) throw usage("id next", `block ${capabilityId(nnn, block.capability)} for ${type} is full (${block.from}–${block.to})`);
-  if (block) block.allocated = { ...block.allocated ?? {}, [type]: seq };
-  else ledger.allocated = { ...ledger.allocated, [type]: seq };
+  const free = [];
+  for (let seq = counter + 1; free.length < count && inBlock(seq); seq++) if (!ledger.isTombstoned(idOf(seq))) free.push(seq);
+  if (block && free.length < count) {
+    const cap = capabilityId(nnn, block.capability);
+    throw usage("id next", options2.count === void 0 ? `block ${cap} for ${type} is full (${block.from}–${block.to})` : `block ${cap} for ${type} has room for ${free.length} of ${count}`);
+  }
+  const last = free.at(-1);
+  if (block && derived === null) block.allocated = { ...block.allocated ?? {}, [type]: last };
+  else ledger.allocated = { ...ledger.allocated, [derived ?? type]: last };
   save(ledger);
-  return { id: idOf(seq) };
+  const ids2 = free.map(idOf);
+  return { id: ids2[0], ids: ids2 };
 }
 function tombstoneId(dir2, id, reason, date = /* @__PURE__ */ new Date()) {
   const ledger = loadLedger(dir2);
@@ -15421,10 +15439,16 @@ function changeProfile(ctx) {
 }
 function idNext(ctx) {
   const dir2 = resolveChange(ctx, ctx.values["change"]);
-  const opts = ctx.values["block"] !== void 0 ? { block: ctx.values["block"] } : {};
-  const { id } = nextId(dir2, ctx.args["TYPE"], opts);
-  ctx.out.trace("id.next", { id });
-  ctx.out.line(id);
+  const opts = {};
+  if (ctx.values["block"] !== void 0) opts.block = ctx.values["block"];
+  const count = ctx.values["count"];
+  if (count !== void 0) {
+    if (!/^\d{1,3}$/.test(count) || Number(count) < 1 || Number(count) > 100) throw usage(ctx.name, `--count must be an integer from 1 to 100: ${count}`);
+    opts.count = Number(count);
+  }
+  const { ids: ids2 } = nextId(dir2, ctx.args["TYPE"], opts);
+  ctx.out.trace("id.next", { id: ids2[0], count: ids2.length });
+  for (const id of ids2) ctx.out.line(id);
   return 0;
 }
 function idTombstone(ctx) {
@@ -15524,7 +15548,7 @@ var ROWS = [
   { name: "change profile", usage: "<NNN> full", summary: "Upgrade lite → full", positionals: [P("NNN"), P("profile")], options: {}, workspace: true, sampleArgs: ["004", "full"], run: changeProfile },
   { name: "change revise", usage: '<NNN> <phase> --reason "<text>"', summary: "Phase → in-revision; downstream → stale", positionals: [P("NNN"), P("phase")], options: { reason: R }, workspace: true, sampleArgs: ["004", "10-spec", "--reason", "r"], run: changeRevise },
   { name: "change stop", usage: '<NNN> --reason "<text>"', summary: "Change → stopped", positionals: [P("NNN")], options: { reason: R }, workspace: true, sampleArgs: ["004", "--reason", "r"], run: changeStop },
-  { name: "id next", usage: "<TYPE> [--change NNN] [--block <capability>]", summary: "Allocate and print the next ID", positionals: [P("TYPE")], options: { change: S2, block: S2 }, workspace: true, sampleArgs: ["REQ", "--change", "004"], run: idNext },
+  { name: "id next", usage: "<TYPE> [--change NNN] [--block <capability>] [--count <n>]", summary: "Allocate and print the next ID, or the next n", positionals: [P("TYPE")], options: { change: S2, block: S2, count: S2 }, workspace: true, sampleArgs: ["REQ", "--change", "004"], run: idNext },
   { name: "id tombstone", usage: '<ID> --reason "<text>"', summary: "Retire an ID", positionals: [P("ID")], options: { reason: R }, workspace: true, sampleArgs: ["C004-REQ-012", "--reason", "r"], run: idTombstone },
   { name: "status", usage: "[--write] [--brief] [--json]", summary: "Print status; --write rebuilds registry and SDD.md block", positionals: [], options: { write: B, brief: B }, workspace: true, sampleArgs: [], run: status },
   { name: "lint", usage: "[<NNN>] [--phase <phase>] [--json] [--quick --file <path>]", summary: "Run lint rules", positionals: [P("NNN", true)], options: { phase: S2, quick: B, file: S2 }, workspace: true, sampleArgs: [], run: lint },
@@ -15658,7 +15682,10 @@ function execute(spec, rest, io, out) {
   try {
     parsed = parseArgs({ args: rest, options: { ...GLOBAL_OPTIONS, ...spec.options }, allowPositionals: true, strict: true });
   } catch (e) {
-    throw usage(spec.name, (e instanceof Error ? e.message : String(e)).split(". ")[0].replace(/\.$/, ""));
+    const detail = (e instanceof Error ? e.message : String(e)).split(". ")[0].replace(/\.$/, "");
+    const option = /^Option '(?:-\w, )?(--[\w-]+)' argument is ambiguous/.exec(detail)?.[1];
+    const at = option === void 0 ? -1 : rest.indexOf(option);
+    throw usage(spec.name, at < 0 ? detail : `${option} got ${rest[at + 1]}; a value that starts with "-" is given as ${option}=<value>`);
   }
   const values = parsed.values;
   if (values["help"]) {
