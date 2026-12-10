@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-10T00:53:23.731Z",
+  "generated_at": "2026-12-10T01:44:38.192Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2369,7 +2369,7 @@
       "line": 1,
       "title": "Gate history, state of a change at a time, and phase windows",
       "content_hash": "sha256:399bbd4e3e9c93a2c2b3ce1d3ca9c87da2e7df451c85fcfdedc7c8a0531575ea",
-      "status": "in-progress"
+      "status": "done"
     },
     {
       "id": "C004-T-006",
@@ -2378,7 +2378,7 @@
       "line": 1,
       "title": "Naming rule and turn rule, each behind one function with its own scenario table",
       "content_hash": "sha256:8b6f97a6b1a7854be95c11730c7d3b34d849d7ae90ad92eebfc6048bf13669d4",
-      "status": "todo"
+      "status": "in-progress"
     },
     {
       "id": "C004-T-007",

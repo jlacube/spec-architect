@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-02
-status: in-progress
+status: done
 depends_on: [C004-T-004, C004-T-005]
 implements: [C004-REQ-107, C004-REQ-108]
 satisfies_ac: [C004-AC-107.1, C004-AC-108.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-117, C004-TS-156, C004-TS-161, C004-TS-162, C004-TS-163, C
 components: [C004-COMP-006]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 2cd1fb2, completed_at: 2026-12-10, notes: "Naming rule only in namedChange(), turn rule only in changeOfTurn(), each with its own scenario table; npm run check green" }
 ---
 
 # C004-T-006 — Naming rule and turn rule, each behind one function with its own scenario table
