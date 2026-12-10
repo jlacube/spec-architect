@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-02
-status: in-progress
+status: done
 depends_on: [C004-T-003]
 implements: [C004-REQ-109, C004-REQ-111, C004-REQ-107]
 satisfies_ac: [C004-AC-109.1, C004-AC-111.1, C004-AC-107.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-120, C004-TS-121, C004-TS-122, C004-TS-160, C004-TS-127, C
 components: [C004-COMP-006]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 4954ba1, completed_at: 2026-12-10, notes: "One git log call per command; all 17 approvals of CHG-005 to CHG-007 get their commit time; an ideate prompt after the first approval of 00-ideation opens no first-pass window; npm run check green" }
 ---
 
 # C004-T-005 — Gate history, state of a change at a time, and phase windows
