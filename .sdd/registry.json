@@ -3958,7 +3958,28 @@
         },
         "last_report": null
       },
-      "defects": [],
+      "defects": [
+        {
+          "id": "D-001",
+          "ref": "C013-REQ-105",
+          "summary": "Row 8 advises single quotes for a ~ at the start of a word in PowerShell (form of row 3 of C013-REQ-103), but PowerShell 7 hands the quoted words '~', '~/x' and '~\\x' on as the home folder when sdd starts from its .ps1 file (S-09, P-292 to P-294; in double quotes P-318); they arrive unchanged in Windows PowerShell 5.1, from a .cmd file and with node <path>/sdd.mjs",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-10",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        },
+        {
+          "id": "D-002",
+          "ref": "C013-REQ-105",
+          "summary": "Row 8 advises single quotes for --% in PowerShell (form of row 4 of C013-REQ-103), but the quoted word '--%' is dropped and the words behind it are split and their %NAME% replaced, in both PowerShell versions, with node <path> and from a .cmd file (S-09, P-299, P-302; in double quotes P-321); so a quoted word behind it can hide --cwd or install; no quotes keep the word",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-10",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        }
+      ],
       "waivers": []
     },
     {

@@ -35,7 +35,7 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 010 | Reliable records and role tools | 10-spec | approved | 0/0 | 0 | 2026-12-10 |
 | 011 | Implementation phase and coordination | 00-ideation | not-started | 0/0 | 0 | — |
 | 012 | Change size limits and class-wide checks | 00-ideation | not-started | 0/0 | 0 | — |
-| 013 | Git option hole in the command filter | 20-plan | approved | 0/7 | 0 | 2026-12-10 |
+| 013 | Git option hole in the command filter | 20-plan | approved | 0/7 | 2 | 2026-12-10 |
 | 014 | Project setup: commits and G0 approval | 00-ideation | not-started | 0/1 | 0 | — |
 | 015 | Compaction and session state | 00-ideation | not-started | 0/0 | 0 | — |
 | 016 | Code review and smallest blast radius | 00-ideation | not-started | 0/0 | 0 | — |
