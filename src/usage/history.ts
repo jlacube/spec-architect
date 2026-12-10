@@ -71,8 +71,9 @@ export function readGitHistory(root: string, run: RunGit = runGit): GitHistory {
   // No `--diff-filter`: it would drop the commits that add no file, which most gate commits are. Renames are off, so a
   // folder moved to `_archive/` reads as added there, later than its first commit.
   const out = run(root, ["-c", "core.quotepath=false", "-c", "log.showSignature=false", "log", "--topo-order", "--reverse", "--no-renames", "--name-status", "--relative", "--format=%x01%cI%x02%s", "--", ".sdd"]);
+  // `git log` also fails in a repository without a commit, which holds no gate commit but is one.
+  h.repository = out !== null || run(root, ["rev-parse", "--git-dir"]) !== null;
   if (out === null) return h;
-  h.repository = true;
   for (const commit of out.split("\u0001").slice(1)) {
     const [head = "", ...files] = commit.split("\n");
     const [iso = "", subject = ""] = head.split("\u0002");

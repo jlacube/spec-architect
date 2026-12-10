@@ -31,6 +31,9 @@ const TAKES: Record<string, (s: ChangeState) => boolean> = {
   "/architect:revise": () => true,
 };
 
+/** True when `namedChange()` asks for the state of the changes at the prompt's time: a phase command without a number. */
+export const takesByState = (p: PromptFact): boolean => p.named === null && !p.several && p.command !== null && p.command in TAKES;
+
 /**
  * The change that a prompt names (§4 items 1, 2 and 4), or null: the one it names by number; else, when it names no change
  * at all and is a phase command, the single change that the command takes at the prompt's time. `stateOf` gives the state

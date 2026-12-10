@@ -1,0 +1,33 @@
+# Demo run of C004-T-008 (C004-M-02), 2026-12-10, REF-WIN, Node v22.22.3, run before the task commit
+# The workspace of C004-TS-126, written by writeBaselineWorkspace() of tests/integration/chg004/baseline-fixture.ts
+# into <workspace>/repo, its sample transcript below <workspace>/config; no transcript of this repository is read.
+
+$ size of .sdd/usage.jsonl
+no file
+
+$ CLAUDE_CONFIG_DIR=<workspace>/config node plugins/architect/scripts/sdd.mjs usage 005    (in <workspace>/repo)
+Usage CHG-005 — usage reading on
+2026-12-01 09:00 00-ideation approval (first pass) baseline: total 300 · input 300 · cache creation 0 · cache reads 0 · output 0 · working time 10 min · sdd calls 0 · requests 1
+2026-12-01 11:00 10-spec approval (first pass) baseline: total 500 · input 500 · cache creation 0 · cache reads 0 · output 0 · working time 10 min · sdd calls 0 · requests 1
+2026-12-01 13:00 20-plan approval (first pass) baseline: total 700 · input 700 · cache creation 0 · cache reads 0 · output 0 · working time 10 min · sdd calls 0 · requests 1
+no open window
+unassigned since 2026-12-01 13:00: total 0 · input 0 · cache creation 0 · cache reads 0 · output 0 · working time 0 s · sdd calls 0 · requests 0
+unreadable: 0 files · 0 lines
+appended: 3 baseline entries
+[exit 0]
+
+$ size of .sdd/usage.jsonl
+1873 bytes, 3 lines
+
+$ CLAUDE_CONFIG_DIR=<workspace>/config node plugins/architect/scripts/sdd.mjs usage 005    (in <workspace>/repo)
+Usage CHG-005 — usage reading on
+2026-12-01 09:00 00-ideation approval (first pass) baseline: total 300 · input 300 · cache creation 0 · cache reads 0 · output 0 · working time 10 min · sdd calls 0 · requests 1
+2026-12-01 11:00 10-spec approval (first pass) baseline: total 500 · input 500 · cache creation 0 · cache reads 0 · output 0 · working time 10 min · sdd calls 0 · requests 1
+2026-12-01 13:00 20-plan approval (first pass) baseline: total 700 · input 700 · cache creation 0 · cache reads 0 · output 0 · working time 10 min · sdd calls 0 · requests 1
+no open window
+unassigned since 2026-12-01 13:00: total 0 · input 0 · cache creation 0 · cache reads 0 · output 0 · working time 0 s · sdd calls 0 · requests 0
+unreadable: 0 files · 0 lines
+[exit 0]
+
+$ size of .sdd/usage.jsonl
+1873 bytes, 3 lines

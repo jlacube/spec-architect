@@ -24,9 +24,7 @@ const SDD_CLI_MD = [specFile("001", `${IF}sdd-cli.md`), specFile("002", `${IF}sd
 // the `COMMANDS` row (with `sampleArgs` that neither hang nor read a real stdin) and removes it here.
 const PENDING_CODES: Record<string, string> = {
   "ERR-CLI-023": "C004-T-012",
-  "WARN-CLI-002": "C004-T-007",
   "WARN-CLI-003": "C004-T-015",
-  "WARN-CLI-004": "C004-T-008",
 };
 const PENDING_COMMANDS: Record<string, string> = {
   check: "C004-T-011",

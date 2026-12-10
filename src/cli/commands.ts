@@ -548,11 +548,14 @@ function hostVersionCmd(ctx: CommandContext): number {
   return r.missing ? 1 : 0;
 }
 
-/** `sdd usage <NNN> [--json]` (C004-IF-001, C004-REQ-102): the change's usage entries; reading off opens no transcript. */
+/** `sdd usage <NNN> [--json]` (C004-IF-001, C004-REQ-102): the change's usage entries, the baseline ones appended first when it has none; reading off opens no transcript. */
 function usageCmd(ctx: CommandContext): number {
   resolveChange(ctx, ctx.args["NNN"]);
-  const r = usageReport(ctx.root, `CHG-${ctx.args["NNN"]}`);
+  const r = usageReport(ctx.root, `CHG-${ctx.args["NNN"]}`, ctx.env);
+  if (r.read) ctx.out.trace("usage.read", r.read);
   ctx.out.trace("usage", { change: r.change, reading: r.reading, entries: r.entries.length, skipped: r.skipped, appended: r.appended });
+  // With --json, standard output holds the one document (C001-REQ-703): warnings go to standard error.
+  for (const w of r.warnings) ctx.values["json"] ? ctx.out.error(w) : ctx.out.warn(w);
   if (ctx.values["json"]) ctx.out.json(usageJson(r));
   else for (const l of usageLines(r)) ctx.out.line(l);
   return 0;

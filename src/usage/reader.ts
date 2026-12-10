@@ -77,6 +77,8 @@ export interface ReadFacts {
   mains: MainSessionFacts[];
   dispatches: DispatchFacts[];
   unreadable: Unreadable;
+  /** The main sessions whose file was read or tried: the `skip` of a later pass. */
+  sessions: string[];
   files: number;
   lines: number;
 }
@@ -345,7 +347,7 @@ export interface ReadOptions {
   allMainSessions?: boolean;
   /** Read no dispatch file: the second pass of C004-ADR-002 item 2, `since` then being the day of the Gate log row. */
   mainSessionsOnly?: boolean;
-  /** Main sessions already read by an earlier pass, skipped. */
+  /** Main sessions already read or tried by an earlier pass, skipped. */
   skip?: ReadonlySet<string>;
   /** Change numbers of the workspace (`.sdd/` and `.sdd/_archive/`), for the naming rule. */
   numbers: ReadonlySet<string>;
@@ -383,6 +385,7 @@ export function readTranscripts(folder: string, o: ReadOptions): ReadFacts {
   const counts = { lines: 0, unreadable: { files: 0, lines: 0 } };
   const mains: MainSessionFacts[] = [];
   const dispatches: DispatchFacts[] = [];
+  const sessions: string[] = [];
   let files = 0;
   const inPeriod = (m: number | null) => o.since === null || m === null || m >= o.since;
   const names = readdirSync(folder).filter((n) => n.endsWith(".jsonl")).sort();
@@ -392,6 +395,7 @@ export function readTranscripts(folder: string, o: ReadOptions): ReadFacts {
     const file = join(folder, name);
     if (!o.allMainSessions && !inPeriod(mtimeOf(file))) continue;
     files++;
+    sessions.push(session);
     const facts = readMain(file, session, o.numbers, counts);
     if (facts) mains.push(facts);
   }
@@ -405,11 +409,11 @@ export function readTranscripts(folder: string, o: ReadOptions): ReadFacts {
       if (facts) dispatches.push(facts);
     }
   }
-  return { mains, dispatches, unreadable: counts.unreadable, files, lines: counts.lines };
+  return { mains, dispatches, unreadable: counts.unreadable, sessions, files, lines: counts.lines };
 }
 
 /** The data of the one `SDD_DEBUG` event `usage.read` of a command, over all its passes (C004-ADR-002 item 5). */
-export function readTrace(passes: readonly ReadFacts[], ms: number): { files: number; lines: number; unreadable_files: number; unreadable_lines: number; ms: number } {
-  const sum = (f: (p: ReadFacts) => number) => passes.reduce((n, p) => n + f(p), 0);
+export function readTrace(passes: readonly Pick<ReadFacts, "files" | "lines" | "unreadable">[], ms: number): { files: number; lines: number; unreadable_files: number; unreadable_lines: number; ms: number } {
+  const sum = (f: (p: (typeof passes)[number]) => number) => passes.reduce((n, p) => n + f(p), 0);
   return { files: sum((p) => p.files), lines: sum((p) => p.lines), unreadable_files: sum((p) => p.unreadable.files), unreadable_lines: sum((p) => p.unreadable.lines), ms: Math.round(ms) };
 }
