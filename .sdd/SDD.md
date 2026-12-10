@@ -29,11 +29,14 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | Change | Title | Phase | Status | Tasks done | Open defects | Updated |
 |---|---|---|---|---|---|---|
 | 003 | OpenCode release | 00-ideation | not-started | 0/1 | 0 | — |
-| 004 | Cost and token efficiency | 20-plan | approved | 10/53 | 1 | 2026-12-10 |
+| 004 | Cost and token efficiency | 20-plan | approved | 10/53 | 0 | 2026-12-10 |
 | 008 | Rust switch assessment | 20-plan | approved | 0/37 | 0 | 2026-11-28 |
 | 009 | Harness on other model providers | 00-ideation | not-started | 0/0 | 0 | — |
 | 010 | Reliable records and role tools | 10-spec | approved | 0/0 | 0 | 2026-12-10 |
 | 011 | Implementation phase and coordination | 00-ideation | not-started | 0/0 | 0 | — |
 | 012 | Change size limits and class-wide checks | 00-ideation | not-started | 0/0 | 0 | — |
-| 013 | Git option hole in the command filter | 00-ideation | not-started | 0/1 | 0 | — |
+| 013 | Git option hole in the command filter | 00-ideation | approved | 0/1 | 0 | 2026-12-10 |
+| 014 | Project setup: commits and G0 approval | 00-ideation | not-started | 0/1 | 0 | — |
+| 015 | Compaction and session state | 00-ideation | not-started | 0/0 | 0 | — |
+| 016 | Code review and smallest blast radius | 00-ideation | not-started | 0/0 | 0 | — |
 <!-- sdd:status:end -->

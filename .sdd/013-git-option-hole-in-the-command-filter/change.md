@@ -1,0 +1,37 @@
+---
+id: "CHG-013"
+title: "Git option hole in the command filter"
+kind: "brownfield"
+profile: "lite"
+status: active
+phase: 00-ideation
+phases:
+  00-ideation: { status: approved, approved_hash: "sha256:4968328e9c2fe164db8633bb637642907b0d5adcf29a86d118e3000c1052cb57", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
+  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+implementation: { status: not-started }
+stopped: null
+owners: []
+defects: []
+waivers: []
+---
+# CHG-013 — Git option hole in the command filter
+
+## Index
+- `00-ideation/` — ideation (gate G1)
+- `10-spec/` — specification (gate G2)
+- `20-plan/` — plan (gate G3; implementers start at `20-plan/handoff.md`)
+
+## Gate log
+| Date | Gate | Decision | Words of approver | Waivers | Usage |
+|---|---|---|---|---|---|
+| 2026-12-10 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
+
+## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
+Created on 2026-12-10. P-01 chose "Small change, in 0.2.0 (Recommended)" (Q-guardhole-01, `.sdd/010-reliable-records-and-role-tools/10-spec/questions-log.md`, round 2) and "lite, brownfield (Recommended)" for profile and kind.
+
+- **Fault:** `gitRead` in `src/hooks/guard-bash.ts` refuses the git options that write a file or start a program (`GIT_OUTPUT_OPTIONS`) only when a word starts with them. A refused short option joined to other short options passes (`-nO<program>` of `git grep`), and so does a shortened long option (`--outp=<file>`). Read in the code, not run; whether git accepts each shortened form is to be checked.
+- **Scope:** the refusal of these options in every spelling that git accepts, with guard corpus cases. The other rows of C010-REQ-501 stay in CHG-010, which then finds this part done.
+- **Order:** beside CHG-004, whose tasks do not change `guard-bash.ts`; both add rows to `tests/guards/bash-corpus.json`, so the tasks must not run at the same time on that file.
+- **CHG-008:** its comparison commit takes the guard and the corpus as they are then; it should be cut after this fix.
+- **Publication:** the repository is public. The fix should be on `main` before or together with the push that publishes this description.

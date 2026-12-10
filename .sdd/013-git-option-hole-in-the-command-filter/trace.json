@@ -1,0 +1,115 @@
+{
+  "change": "CHG-013",
+  "generated_at": "2026-12-10T12:06:23.721Z",
+  "nodes": [
+    {
+      "id": "C013-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 37,
+      "title": "Git option hole in the command filter",
+      "content_hash": "sha256:cfc066e490d101a787f870f713d74a894d29ed349e29eae0805bb53451559aca"
+    },
+    {
+      "id": "C013-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-option-spellings.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:3aa92228ca9a226671a1ceea9d3e39038c8f0d002e585e737b290d1d66c988c4",
+      "status": "draft"
+    },
+    {
+      "id": "C013-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 27,
+      "title": "Git option hole in the command filter",
+      "content_hash": "sha256:20fd7de9b1dd3746c94ca7d87c6f5f0af293d2fc4b1b747eaabd54eb3d00324d"
+    },
+    {
+      "id": "C013-T-001",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 14,
+      "title": "Git option hole in the command filter",
+      "content_hash": "sha256:1de1b5c9b3e2d9dc2b92c1478955d51cf8577bea74d768b76bd12627ce94a057"
+    },
+    {
+      "id": "C013-TC-001",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 28,
+      "title": "C013-TS-101",
+      "content_hash": "sha256:d265f3dffe0bd9abb8553880ccd6a91b081eef5d70fd4a7f7ecc8043639281b3"
+    },
+    {
+      "id": "C013-TS-101",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 39,
+      "title": "Git option hole in the command filter",
+      "content_hash": "sha256:7457f3cbc7cd3224feed1ae6475649dcacfc0d04478c7b0e51dd232bb7b59f6e"
+    },
+    {
+      "id": "C013-US-101",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 16,
+      "title": "Git option hole in the command filter",
+      "content_hash": "sha256:8f509b3ed2920632c5a0a3441a5c26ec7cfad0d21f59b66bcfe8a381400f6288"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C013-AC-101.1",
+      "to": "C013-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C013-AC-101.1",
+      "to": "C013-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C013-AC-101.1",
+      "to": "C013-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C013-REQ-101",
+      "to": "C013-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C013-REQ-101",
+      "to": "C013-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C013-T-001",
+      "to": "C013-AC-101.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C013-T-001",
+      "to": "C013-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C013-T-001",
+      "to": "C013-TC-001",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C013-T-001",
+      "to": "C013-TS-101",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C013-TC-001",
+      "to": "C013-TS-101",
+      "relation": "references"
+    }
+  ]
+}
