@@ -212,7 +212,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** 1,141 facts (3,267 results), 0 without a result; lists: B no whole row harmless (41 single forms), C 2 forms, now rows 16 and 17 of the revision, D 4 defects (D-001 to D-004); reviewed in two rounds; npm run check green
 
 ### C013-T-002 — Git options refused in every spelling, with the allowed spellings pinned
-- **Status:** in-progress
+- **Status:** done
 - **Depends on:** C013-T-001
 - **Implements:** C013-REQ-101, C013-REQ-106, C013-REQ-108
 - **Satisfies AC:** C013-AC-101.1, C013-AC-101.2, C013-AC-106.1, C013-AC-106.2, C013-AC-108.1
@@ -253,7 +253,9 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] `GIT_OUTPUT_OPTIONS` has its five entries in their order, and the tests of the OpenCode rules pass unchanged
   - [ ] Guard, tests, corpus, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result; evidence is in `docs/demos/013-git-option-hole-in-the-command-filter/C013-T-002/`
-- **Completed at:** —
+- **Completed at:** 2026-12-10
+- **Commit:** 7bde8a4
+- **Notes:** git options refused in every spelling, an option of node is no script; 96 corpus cases (BG-460 to BG-555), 197 allowed cases pinned; replays 0 differing for Copilot hooks and sdd MCP server, 181 for the OpenCode native rules; npm run check green
 
 ### C013-T-003 — Bash forms and Git Bash paths refused, with the corpus mark and the replay rule
 - **Status:** todo
