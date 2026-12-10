@@ -298,13 +298,13 @@ Scenario: C004-TS-332 — switch from the correction path to the full revision p
 
 ```gherkin
 Scenario Outline: C004-TS-320 — changed IDs and linked IDs per phase in the gate summary
-  Given the approved fixture with "10-spec" in revision and "20-plan" stale, and since the approvals "C001-REQ-101" modified, "C001-TS-103" added and "C001-REQ-102" removed in "10-spec", and "C001-T-001" modified in "20-plan"
+  Given the approved fixture with "10-spec" in revision and "20-plan" stale, and since the approvals "C001-REQ-101" modified, "C001-TS-103" added under "C001-AC-101.1" and "C001-REQ-102" removed in "10-spec", and "C001-T-001" modified in "20-plan"
   When "sdd gate show 001 <phase>" runs
   Then the line "Impact since last approval:" lists <changed>
   And the line "Downstream:" lists the linked IDs, among them <linked>
   Examples:
     | phase   | changed                                                                      | linked                                                       |
-    | 10-spec | modified "C001-REQ-101", added "C001-TS-103", removed "C001-REQ-102"         | "C001-T-001" and "C001-DOD-001", linked to "C001-REQ-101"; "C001-T-002" and "C001-DOD-002", linked to "C001-REQ-102" |
+    | 10-spec | modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103", removed "C001-REQ-102" | "C001-T-001" and "C001-DOD-001", linked to "C001-REQ-101"; "C001-T-002" and "C001-DOD-002", linked to "C001-REQ-102" |
     | 20-plan | modified "C001-T-001"                                                        | "C001-REQ-101" and "C001-TS-101", linked to "C001-T-001"     |
 ```
 

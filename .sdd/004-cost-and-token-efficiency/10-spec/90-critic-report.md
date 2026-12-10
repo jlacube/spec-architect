@@ -2,7 +2,7 @@
 artifact: critic-report
 change: CHG-004
 phase: 10-spec
-reviewed_ids: [C004-REQ-107, C004-REQ-108, C004-REQ-109, C004-REQ-110, C004-REQ-111, C004-REQ-117, C004-REQ-206, C004-AC-107.1, C004-AC-109.1, C004-AC-111.1, C004-AC-206.1, C004-TS-117, C004-TS-121, C004-TS-122, C004-TS-126, C004-TS-127, C004-TS-151, C004-TS-153, C004-TS-155, C004-TS-156, C004-TS-159, C004-TS-160, C004-TS-161, C004-TS-162, C004-TS-163, C004-TS-164, C004-TS-208, C004-TS-209, C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-104, C004-NFR-301, C004-NFR-302, C004-INV-05, C004-IF-001, C004-IF-003, C004-IF-007, C004-COMP-006, C004-DOD-001, C004-DOD-004, C004-DOD-008, C004-DOD-009, C004-DOD-010, C004-DOD-012, C004-US-103, C004-US-202]
+reviewed_ids: [C004-TS-320, C004-TS-405, C004-TS-406, C004-TS-410, C004-TS-415, C004-AC-311.1, C004-AC-402.1, C004-AC-403.1, C004-AC-405.1, C004-IF-004, C004-REQ-311, C004-REQ-402, C004-REQ-403, C004-REQ-405, C004-US-402, C004-US-403, C004-IF-001, C004-IF-005, C004-COMP-003, C004-DOD-005, C004-DOD-006, C004-TS-208, C004-TS-304, C004-TS-305, C004-TS-306, C004-TS-407, C004-TS-408, C004-TS-409, C004-TS-411, C004-TS-412, C004-TS-416, C004-TS-417, C004-TS-421, C004-T-012, C004-T-013, C004-T-016, C004-T-026, C004-T-047, C004-T-052, C004-M-03, C004-M-04, C004-TC-115, C004-TC-129, C004-TC-130, C004-TC-134, C004-TC-139, C004-TC-162, C004-TC-169, C004-TC-178, C004-REQ-107, C004-REQ-111, C004-AC-107.1, C004-INV-05, C004-IF-003, C004-TS-126, C004-TS-153, C004-TS-162, C004-TS-163, C004-TS-165, C004-TS-166, C004-TS-167]
 ---
 # Critic report — CHG-004 10-spec
 
@@ -28,7 +28,7 @@ critique; only a fixed blocker would get another). What stays open goes to P-01 
 CR-13 and CR-14, as the brief names it (C004-REQ-107 and C004-REQ-111; C004-AC-107.1, C004-TS-122, C004-TS-127,
 C004-TS-153 and C004-TS-161 to C004-TS-164; the test kinds, C004-TS-208 and C004-TS-209 of CAP-02; C004-IF-003 §3, §4,
 §5.3, §7 and §9; C004-IF-007 §1; the glossary entry Phase window; flow F2; C004-NFR-302; C004-DOD-008, C004-DOD-009 and the
-DOD-G-01 note; the index) and the IDs linked to it (`reviewed_ids` above). In it I looked for blockers and majors only,
+DOD-G-01 note; the index) and the IDs linked to it (listed under "Reviewed sets" below). In it I looked for blockers and majors only,
 majors only for wrong behaviour, a broken contract or a test that cannot pass; minors are grouped in one finding.
 `sdd lint 004 --phase 10-spec` reports 0 errors, 0 warnings and 0 infos; `sdd trace 004` reports TR-01 to TR-05 at 100 %.
 Read outside the changed text, each to settle one point: `plugins/architect/commands/new.md`, `ideate.md`, `specify.md`
@@ -39,16 +39,26 @@ CR-17); `10-spec/50-interfaces/sdd-cli-delta.md:50` (the usage verb); `10-spec/6
 (major) and CR-17 (minor) are new. CR-16 rests on the naming rule of C004-IF-003 §4, which predates this round and which
 the first critique and re-review 1 did not catch; I raise it now because the fixes of CR-13 and CR-14 depend on it.
 
+Re-review 3, 2026-12-10: the revision of the approved phase for defect D-001 (`.sdd/004-cost-and-token-efficiency/change.md:16`).
+Scope: the working-tree diff of `10-spec` (C004-TS-320, C004-TS-405, C004-TS-406, C004-TS-410, C004-TS-415, the "Fix-round
+edits" of CAP-04 and C004-IF-004 §2), the IDs linked to it, and the Status of CR-15 to CR-17 against the text approved on
+2026-11-27 (`reviewed_ids` above). I checked the expectations by hand against `src/model/graph.ts` and the committed fixture
+`tests/integration/chg004/change-fixture.ts`; `sdd changes` and `sdd pack` do not exist yet, so nothing was run.
+`sdd lint 004 --phase 10-spec` reports 0 errors, 0 warnings and 0 infos; `sdd trace 004` reports TR-01 to TR-08 at 100 %.
+Paths that start with `20-plan/` are below `.sdd/004-cost-and-token-efficiency/` too. Result: the fix of D-001 holds; CR-15
+and CR-16 are `resolved` by the approved text; CR-17 stays open; CR-18 (minor) is new.
+
 ## Summary
 
-Open after re-review 2, the last re-review under the round cap (Q-cap-01); these go to P-01 at the gate:
+Open after re-review 3 (the revision for D-001):
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 2 | 1 |
+| 0 | 0 | 2 |
 
-All findings of this report: 0 blocker, 12 major, 5 minor. The first critique found 0 / 9 / 3 and re-review 1 found
-0 / 1 / 1, all now resolved; re-review 2 found 0 / 2 / 1, all open (CR-15, CR-16, CR-17).
+All findings of this report: 0 blocker, 12 major, 6 minor. The first critique found 0 / 9 / 3 and re-review 1 found
+0 / 1 / 1, all resolved; re-review 2 found 0 / 2 / 1, of which CR-15 and CR-16 are resolved and CR-17 is open; re-review 3
+found 0 / 0 / 1 (CR-18, open).
 
 ## Findings
 
@@ -170,7 +180,7 @@ All findings of this report: 0 blocker, 12 major, 5 minor. The first critique fo
 - **Evidence:** "A `/architect:new` prompt, whatever its text, names the change that the first `/architect:ideate` prompt after it in the same main session names, when no other `/architect:` prompt stands between them, and no change otherwise" — `10-spec/50-interfaces/usage-reading.md:95-97`; "The window of `00-ideation` opens at the first prompt of a main session whose command is `/architect:new` or `/architect:ideate` and that names the change" — same file:169-170; "Its `unassigned` figures hold the unassigned requests whose time lies in its interval and in the interval of no entry written before it" — same file:180-181; "no command edits, removes or reorders a line" — same file:152; "A request is never in two windows." — same file:109; "A request is counted in at most one phase window or in the unassigned totals, never in both." (the text of C004-INV-05) — `10-spec/40-domain/domain-model.md:56`; "so the requests of the `/architect:new` turn (size estimate, profile, change folder) go to the new change" — `10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/requirements.md:72`; "End as that section ends: the change ID, folder and profile, and the next action (`/architect:ideate <NNN>`)." — `plugins/architect/commands/new.md:12-13`; "whose turn at 09:30 has the prompt "/architect:ideate 003"" and "When "sdd gate approve 002 10-spec --note Approve --by p01" runs at 10:00" — `10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md:310-311`.
 - **Why it matters:** `/architect:new` ends by naming `/architect:ideate <NNN>` as the next action, so P-01 may run it later in the same session. An entry written in that gap does not see the `/architect:ideate` prompt yet. For that entry, the `/architect:new` turn names no change and belongs to the previous turn's change. Its requests are counted in that change's window, if this gate event closes it, or else in the entry's unassigned figures. Once P-01 runs `/architect:ideate`, the same turn names the new change and opens its `00-ideation` window at the `/architect:new` prompt. The new change's G1 entry then counts the same requests again. The record is append-only, so the first count stays. The guard of the interval rule covers the unassigned figures only, not window totals. Example: TS-163 with `sdd gate approve 002 10-spec` run at 09:25 from another main session in place of 10:00. The entry of 002 then has total 1200, and the G1 entry of 003 later counts the 200 a second time. The forward reference moves other turns as well: in another session, a turn that names 003 between 09:20 and 09:30 finds no window of 003 at a gate in that gap, and an open one afterwards. C004-INV-05 and §5.2 therefore do not follow from the rules of §4 and §7. No scenario writes an entry between the two prompts: in TS-163 the approval comes after the `/architect:ideate` prompt. The first option that CR-14 (1) suggested causes this; its second option does not.
 - **Suggested fix:** Remove the forward reference. Option (a), the simpler one: the `/architect:new` turn keeps the previous turn's change, and the `00-ideation` window opens at the first `/architect:ideate` prompt that names the change. This is the second option of CR-14 (1); it gives up only the few requests of the `/architect:new` turn, and baseline and live entries keep using one rule. Option (b): keep §4. Then state that a request counted by an earlier entry of the record, in a window or in its unassigned figures, counts in no later entry, each earlier entry's count being recomputed from the records up to its own `time`. Either way, add a scenario: TS-163 with the approval of 002 at 09:25 from another session and a G1 approval of 003 at 11:00, in which the 200 stand in exactly one entry of `.sdd/usage.jsonl`.
-- **Status:** open
+- **Status:** resolved — re-review 3: the G2 correction approved on 2026-11-27 (commit `1a82a36`) took option (a). A `/architect:new` prompt names a change only by number and opens no window, so its turn keeps the previous turn's change (C004-REQ-107; C004-IF-003 §4 item 4 and §7, `10-spec/50-interfaces/usage-reading.md:135-140`, `:219-221`; the glossary entry Phase window). C004-TS-163 now gives the 200 to the entry of 002, and C004-TS-165 is the scenario asked for: an approval at 09:25, each request in exactly one entry.
 
 ### CR-16 — A phase command typed without its change number names no change, so a whole phase can go unmeasured or count for another change
 - **Severity:** major
@@ -178,7 +188,7 @@ All findings of this report: 0 blocker, 12 major, 5 minor. The first critique fo
 - **Evidence:** "argument-hint: "[<NNN>]"" and "Change: the `<NNN>` given; without one, the single active change whose current phase is `00-ideation`." — `plugins/architect/commands/ideate.md:3`, `:10-11`; "Change: the `<NNN>` given; without one, the single active change whose ideation is approved and whose spec is not approved." — `plugins/architect/commands/specify.md:10-11`; "argument-hint: "<ideation|spec|plan> [<NNN>] --reason \"<text>\""" — `plugins/architect/commands/revise.md:3`; "A prompt names change `NNN` when it contains `CHG-NNN` (any letter case), a full ID `C<NNN>-<TYPE>-…`, or a word of exactly three digits" — `10-spec/50-interfaces/usage-reading.md:91-92`; "names the change that the first `/architect:ideate` prompt after it in the same main session names" — same file:95-96; "Else the turn belongs to the change of the previous turn of that session; else to none" — same file:118-119; "when that fails too, or the transcript folder is missing, the window is not measured and its `totals` are null" — same file:175-176; "Approval of a phase with no open window" — same file:159; "THE sdd CLI SHALL assign each turn of a main session to the change that its prompt names where a phase window of that change is open at the prompt's time or the turn itself opens one, by its prompt or by a revise command that a shell call of that main session runs in the turn, and otherwise to the change of the previous turn of the same session." — `10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/requirements.md:71`.
 - **Why it matters:** The phase commands document a form without the number, and the command then picks the change itself. After `/architect:new`, a bare `/architect:ideate` names no change, so neither prompt names the new change. Its `00-ideation` window never opens, and its G1 entry is the null entry of an approval with no open window. Every turn of its ideation that names no change goes to the previous turn's change: into that change's open window if it has one, where nothing shows it, or else to the unassigned totals. The CR-14 (1) fix does not reach this case. A new session that starts with a bare `/architect:specify` or `/architect:plan` leaves all its turns unassigned. A bare `/architect:revise spec --reason …` turn that runs `sdd change revise 008 10-spec …` does not take change 008, because C004-REQ-107 counts a revise command only for the change that the prompt names. After the last G3 approval, the correction's dispatch then counts for the previous turn's change or as unassigned, which is the case that CR-13 closed for a prompt with a number. The G3 target line of C004-NFR-101 (C004-REQ-117) then misses whole phases of the change and comes out too low. Adopters who turn usage reading on get the same gaps in their ranges.
 - **Suggested fix:** Let a prompt whose command is a phase command of the suite (`/architect:ideate`, `/architect:specify`, `/architect:plan`, `/architect:revise`) and that names no change name the change that the command takes without a number. That is the single active change in that command's phase at the prompt's time, as the commands define it (`ideate.md:10-11`, `specify.md:10-11`), derived from the Gate log and the gate commits; it is none when zero or several changes qualify. Also, or at least, let a turn take the change of a revise command that it runs from that command on, whatever its prompt names (§5.3). If neither is wanted, record an assumption, with a README note, that the figures need the change number in every phase command, and make the conductor's next-action texts carry it. Add scenarios: a bare `/architect:ideate` after `/architect:new` opens the new change's `00-ideation` window; a bare `/architect:revise` turn after G3 takes the change of its revise command.
-- **Status:** open
+- **Status:** resolved — re-review 3: the same G2 correction (commit `1a82a36`) applies both parts of the fix. A phase command without a number names the single change that qualifies at the prompt's time, and none when zero or several do (C004-REQ-107; C004-IF-003 §4 items 2 and 3, `10-spec/50-interfaces/usage-reading.md:99-134`); from its own revise call on, a turn takes the change of that call (§5.3, same file:167-174). Both scenarios asked for exist: C004-TS-166 (bare `/architect:ideate` after `/architect:new`) and C004-TS-167 (bare `/architect:revise` after G3).
 
 ### CR-17 — Fixture details of four scenarios, the flow lists and one warning text
 - **Severity:** minor
@@ -186,6 +196,14 @@ All findings of this report: 0 blocker, 12 major, 5 minor. The first critique fo
 - **Evidence:** (1) "And turns that name 005 with a request of 300 at 08:30, 500 at 10:00 and 700 at 12:00" and "And they have the times 09:00, 11:00 and 13:00 and the totals 300, 500 and 700" — `10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md:422`, `:425`, against the opening of the `00-ideation` window at a `/architect:new` or `/architect:ideate` prompt — `10-spec/50-interfaces/usage-reading.md:169-170`, and "the window is not measured and its `totals` are null" — same file:176; (2) "the Revise row of that call in the Gate log of change 005, and the gate commit "CHG-005: G2 (spec) approved by p01" at 15:00" — acceptance.md:439, against "extended by a Revise row of G2 and then a second approval row of G2 after the G3 row" — acceptance.md:430 and :472, and "the k-th approval row of a gate takes the committer time (`git log --format=%cI`) of the k-th commit" — usage-reading.md:218-219; (3) "another main session whose turn at 09:25 has the prompt "/architect:ideate 003", which opens the 00-ideation window of 003, and a request of 50" and "Then the entry has total 1500 and an unassigned total of 0" — acceptance.md:300, :302, against "the open windows of a change are those whose interval (opened, closed] holds t" — usage-reading.md:105; (4) F2 realizes "C004-TS-156, C004-TS-157, C004-TS-158, C004-TS-160, C004-TS-322" and F3 realizes "C004-TS-153, C004-TS-155, C004-TS-159" — `10-spec/60-architecture/architecture.md:265`, `:266`, also `:408` and `:444`; (5) "or a warning that names the change and what is missing" — requirements.md:107, against "`no session transcripts at <folder>; usage not measured`" — `10-spec/50-interfaces/errors.md:26`.
 - **Why it matters:** (1) No prompt of TS-126 opens the `00-ideation` window of 005. Built literally, its G1 entry has null totals, not 300. TS-127, TS-153 and TS-164 start from this workspace. (2) Without a second approval row of G2, the 15:00 commit times no row, and TS-153 finds no approval at 15:00. (3) If the request of 50 has the time 09:25, it falls at the opening instant, outside the window, and the unassigned total of the entry becomes 50. (4) The flows that realize C004-REQ-107 and C004-REQ-111 do not name C004-TS-161 to C004-TS-164. (5) For a missing folder, `sdd usage` prints a warning that names the folder, not the change.
 - **Suggested fix:** (1) Give TS-126 a turn at 08:20 with the prompt "/architect:ideate 005". (2) In TS-153, write "a Revise row of G2 and then a second approval row of G2 after the G3 row", as TS-127 does. (3) Give the request of 50 the time 09:26. (4) Add C004-TS-161 to C004-TS-163 to F2 and C004-TS-164 to F3, in §3 and §8. (5) In C004-REQ-111, write "a warning that names what is missing", or let WARN-CLI-002 name the change when `sdd usage` prints it.
+- **Status:** open — re-review 3: the approved text settles none of the five items. They stand today at `10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md:462` (1), `:479` (2) and `:300` (3); `10-spec/60-architecture/architecture.md:265-266`, `:408`, `:444` (4), where C004-TS-165 to C004-TS-167 are missing too; `10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/requirements.md:107` (5). For (1) and (2) the committed test fixture already has the missing prompt and approval row (`tests/integration/chg004/baseline-fixture.ts:46`, `:43`), so only the text is behind. (3) still matters for the CLI test of C004-TS-162, which is not written yet.
+
+### CR-18 — The fix-round edits do not say that the added scenario gets a fenced block of its own
+- **Severity:** minor
+- **Refs:** C004-TS-410, C004-TS-405, C004-TS-415, C004-IF-004
+- **Evidence:** "the statement of `C001-REQ-101` reworded, `C001-TS-103` added under" and "The added scenario stands in the block of" — `10-spec/20-capabilities/CAP-04-workspace/acceptance.md:15`, `:16`; "and no other ID" — same file:124; "And for "C001-AC-101.1" the linked IDs include "C001-TS-101"" — same file:75; "The hash of an ID covers its whole" — `10-spec/50-interfaces/input-pack.md:44`; "Gherkin scenario titles: the block is the enclosing fence." — `src/model/graph.ts:181`.
+- **Why it matters:** The block of a scenario is its whole fence. If the test writes `C001-TS-103` into the fence of `C001-TS-101`, then `C001-TS-101` is modified as well. There are then five changed IDs, so C004-TS-410 fails, and C004-TS-405 and C004-TS-415 no longer find `C001-TS-101` among the linked IDs. This is the cause of D-001 once more, one level down. Only one placement gives the expected lists, and the fixture writes one fence per scenario (`tests/integration/chg004/change-fixture.ts:42`), so an implementer can find it without a new defect; hence minor.
+- **Suggested fix:** In the "Fix-round edits", write "`C001-TS-103` added in a fenced block of its own under `C001-AC-101.1`". No expectation and no plan text changes.
 - **Status:** open
 
 ## Checked without finding
@@ -214,9 +232,18 @@ Re-review 2:
 - C004-NFR-302 (`nfr.md:91`), C004-IF-007 §1, C004-DOD-012, the DOD-G-01 note (`70-dod.md:46-47`) and the test kinds of CAP-02 (`acceptance.md:22-26`) agree: three runs per brief, the 2 of 3 rule only for C004-TS-208 on the scoped-brief row, C004-TS-209 on its sums. C004-DOD-009 and `nfr.md:17` name the same measured changes.
 - The index: TS 101–164 (64) for CAP-01 and the total 147 = 64 + 23 + 33 + 21 + 6.
 
+Re-review 3:
+
+- **Changed IDs.** In the fixture, `C001-AC-101.1` is a level-4 heading whose block runs to the next heading (`src/model/graph.ts:173-180`; `tests/integration/chg004/change-fixture.ts:42`, `:54-56`), so a fence added under it changes its hash. The three edits then give four changed IDs and no fifth: modified `C001-AC-101.1` and `C001-REQ-101`, added `C001-TS-103`, removed `C001-REQ-102`. The blocks of the stories, of `C001-AC-102.1` (which holds the coverage table), of the NFRs and of the DoD rows hold no edited line. C004-TS-405, C004-TS-406, C004-TS-410 and row 1 of C004-TS-320 expect this set, provided the scenario has its own fence (CR-18).
+- **Linked IDs.** `C001-REQ-101` is named in the text of `C001-US-101`, `C001-NFR-101` and `C001-DOD-001`; `C001-AC-101.1` holds `C001-TS-101` (the scenario edge, `src/model/graph.ts:241`). `C001-AC-101.1` is itself changed, so C004-IF-004 §3 leaves it out of every list. `C001-NFR-102` names `C001-REQ-101` in a code span only, and `C001-DOD-002` names no added or modified ID, so the pack of C004-TS-415 holds the text of neither. In row 1 of C004-TS-320, `C001-T-001` and `C001-T-002` reach the two requirements through `implements`.
+- **No text denies the rule.** C004-TS-304 to C004-TS-306 add the same scenario, but the correction check lists added and removed IDs only. C004-TS-407, C004-TS-411, C004-TS-412, C004-TS-416 and C004-TS-421 reword one requirement, which lies in no other ID's block. C004-TS-408 has no edit, C004-TS-409 compares two runs, and C004-TS-417 refers to C004-TS-415. C004-TS-208 takes its set from the pack. C004-IF-001, C004-IF-005 §1, C004-COMP-003 and the glossary (Changed IDs, Linked IDs) state no contrary rule. The example of C001-IF-13 §1 already shows a modified criterion beside an added scenario (`.sdd/_archive/001-architect-agent-suite/10-spec/50-interfaces/gate.md:30`), and today's `sdd gate show 004 10-spec` does the same for this revision: it lists C004-AC-311.1, C004-AC-402.1, C004-AC-403.1 and C004-AC-405.1 as modified because a scenario inside each changed.
+- **The planned plan edit is right and complete.** "exactly the three IDs" (`20-plan/60-test-plan.md:237`, C004-TC-134) becomes four. It is the only plan text that counts the changed IDs of these edits. "approved fixture with three 10-spec edits and one 20-plan edit" (`20-plan/60-test-plan.md:213`, C004-TC-115) counts edits, and there are still three. C004-TC-129, C004-TC-130, C004-TC-139, C004-TC-162, C004-TC-169 and C004-TC-178 name no set that changed. C004-T-012, C004-T-013 and C004-T-016 name the scenarios by ID only, and C004-T-026, C004-T-047 and C004-T-052 name the criteria only in `satisfies_ac`. The demo after C004-T-013 (`20-plan/10-strategy.md:160`) changes one word of a requirement and adds no scenario. The `report` field of C004-T-012 names D-001; the CLI writes that field, so it is no plan edit.
+
 ## Reviewed sets
 
-Re-review 1 (re-review 2's set is in the frontmatter `reviewed_ids`): C004-REQ-107, C004-REQ-108, C004-REQ-109,
+Re-review 3's set is in the frontmatter `reviewed_ids`.
+
+Re-review 1: C004-REQ-107, C004-REQ-108, C004-REQ-109,
 C004-REQ-110, C004-REQ-111, C004-REQ-112, C004-REQ-117, C004-REQ-118, C004-REQ-206, C004-REQ-209, C004-REQ-302,
 C004-REQ-303, C004-REQ-305, C004-REQ-306, C004-REQ-307, C004-REQ-308, C004-REQ-309, C004-REQ-310, C004-REQ-311,
 C004-REQ-312, C004-AC-107.1, C004-AC-108.1, C004-AC-109.1, C004-AC-110.1, C004-AC-111.1, C004-AC-112.1, C004-AC-117.1,
@@ -229,6 +256,13 @@ C004-NFR-104, C004-NFR-301, C004-NFR-302, C004-INV-05, C004-AS-05, C004-IF-001, 
 C004-IF-007, C004-COMP-002, C004-COMP-006, C004-COMP-007, C004-COMP-011, C004-COMP-017, C004-DOD-008, C004-DOD-009,
 C004-DOD-010, C004-DOD-011, C004-DOD-012, C004-DOD-013, C004-DOD-019, C004-DOD-020, C004-US-103, C004-US-105,
 C004-US-202, C004-US-203, C004-US-301, C004-US-302, C004-US-303, C004-US-304, C004-GOAL-01, C004-GOAL-02.
+
+Re-review 2: C004-REQ-107, C004-REQ-108, C004-REQ-109, C004-REQ-110, C004-REQ-111, C004-REQ-117, C004-REQ-206,
+C004-AC-107.1, C004-AC-109.1, C004-AC-111.1, C004-AC-206.1, C004-TS-117, C004-TS-121, C004-TS-122, C004-TS-126,
+C004-TS-127, C004-TS-151, C004-TS-153, C004-TS-155, C004-TS-156, C004-TS-159, C004-TS-160, C004-TS-161, C004-TS-162,
+C004-TS-163, C004-TS-164, C004-TS-208, C004-TS-209, C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-104, C004-NFR-301,
+C004-NFR-302, C004-INV-05, C004-IF-001, C004-IF-003, C004-IF-007, C004-COMP-006, C004-DOD-001, C004-DOD-004, C004-DOD-008,
+C004-DOD-009, C004-DOD-010, C004-DOD-012, C004-US-103, C004-US-202.
 
 ## Rubric
 
@@ -309,7 +343,7 @@ C004-US-202, C004-US-203, C004-US-301, C004-US-302, C004-US-303, C004-US-304, C0
 | DoD and index | O3 Global items referenced | pass: DOD-G-01 and DOD-G-04 updated |
 | DoD and index | X1 Index is navigation only | pass |
 
-### Re-review 2 (the set in `reviewed_ids`; the last re-review under Q-cap-01)
+### Re-review 2 (the set under "Reviewed sets"; the last re-review under Q-cap-01)
 | Rubric | Item | Result |
 |---|---|---|
 | stories | S1 to S6 | n/a: no story text changed; C004-REQ-107 and C004-REQ-111 name C004-US-103, C004-REQ-206 names C004-US-202 (TR-01 20/20) |
@@ -345,6 +379,24 @@ C004-US-202, C004-US-203, C004-US-301, C004-US-302, C004-US-303, C004-US-304, C0
 | DoD and index | O3 Global items referenced | pass: the DOD-G-01 note agrees with C004-NFR-302 and C004-DOD-012 |
 | DoD and index | X1 Index is navigation only | pass: TS 101–164 (64) and the total 147 match the scenarios |
 
+### Re-review 3 (the set in `reviewed_ids`; revision for D-001)
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 to S6 | n/a: no story text changed; C004-US-402 and C004-US-403 still list the linked requirements (TR-01 20/20) |
+| requirements | R1 to R6, R8 to R12 | n/a: no requirement text changed |
+| requirements | R7 Consistent | pass: C004-REQ-311, C004-REQ-402, C004-REQ-403 and C004-REQ-405 agree with the new sentence of C004-IF-004 §2 and the new expectations |
+| NFRs | N1 to N5 | n/a: no NFR text changed and none names a changed scenario |
+| acceptance | A1 Every REQ has an AC, every AC a scenario | pass: TR-02 and TR-03 58/58 |
+| acceptance | A2 Observable and concrete | CR-18 (placement of the added scenario); CR-17 (1) to (3), still open |
+| acceptance | A3 One behaviour per scenario | pass |
+| acceptance | A4 Error and abuse cases | pass: the code-span mention (C004-TS-405) and the ID linked only to a removed ID (C004-TS-415) are kept |
+| acceptance | A5 `n/a` justified | pass: no coverage row changed |
+| domain, interfaces, architecture | D1, D2, D5 | n/a: no entity, lifecycle or decision changed |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass: the sentence added to C004-IF-004 §2 follows from C001-IF-13 §2 step 5 and agrees with §3 and §4 and with C004-IF-005 §1 |
+| domain, interfaces, architecture | D4 Components with ID, responsibilities, requirements | pass: C004-COMP-003 unchanged and consistent; flow lists: CR-17 (4), still open |
+| DoD and index | O1 to O3 | pass: C004-DOD-005 and C004-DOD-006 cover every scenario of CAP-03 and CAP-04 (TR-05 58/58) |
+| DoD and index | X1 Index is navigation only | n/a: no ID added or removed |
+
 ## Why no further findings (re-review 1)
 
 **Requirements.** I read the twenty changed requirements against their criteria, scenarios and interfaces, and against
@@ -370,3 +422,18 @@ G0 amendment as Q-stats-02 does.
 **DoD and index.** C004-DOD-019 and C004-DOD-020 close CR-8 with review records, and their pass rules match C004-GOAL-01
 and C004-GOAL-02. C004-DOD-013 and DOD-G-04 list every new verb and option. The index carries the AC and TS ranges and 11
 constraints. The only gap left is the note of C004-DOD-009 (CR-14 (2)).
+
+## Why no further findings (re-review 3)
+
+**Requirements.** No requirement changed. C004-REQ-402, C004-REQ-403 and C004-REQ-405 speak of IDs and their hashes without
+saying which IDs a given edit changes, so the new expectations contradict none of them.
+
+**Acceptance.** I derived the changed and the linked IDs of the fix-round edits from the fixture files, block by block and
+edge by edge, and compared them with each changed step; the result is under "Checked without finding". Every other scenario
+of CAP-02 to CAP-04 that adds, removes or rewords a fixture ID was read against the same rule. The one gap is the placement
+of the added scenario (CR-18).
+
+**Interfaces and architecture.** The sentence added to C004-IF-004 §2 restates what the hash of C001-IF-13 §2 step 5 gives.
+The `Impact` and `Downstream` lines of C004-IF-005 §1 take their IDs from §2 and §3, so they follow without a change.
+
+**DoD.** The items cover the scenarios by capability, so no item names an expectation that changed.

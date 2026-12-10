@@ -12,8 +12,9 @@ Terms: `../../40-domain/glossary-delta.md`. Test kinds and the fixtures of chang
 critic report): `../CAP-02-quality/acceptance.md`. Fixture IDs are examples, not IDs of this repository. Every scenario
 here is an untagged CLI test.
 
-**Fix-round edits.** After the named baseline: the statement of `C001-REQ-101` reworded, `C001-TS-103` added under
-`C001-AC-101.1`, and the heading block of `C001-REQ-102` removed, all in `10-spec`.
+**Fix-round edits.** After the named baseline: the statement of `C001-REQ-101` reworded, `C001-TS-103` added in a
+fenced block of its own under `C001-AC-101.1`, and the heading block of `C001-REQ-102` removed, all in `10-spec`. The added scenario stands in the block of
+`C001-AC-101.1`, so these edits modify that criterion too (C004-IF-004 §2).
 
 ## C004-REQ-401
 
@@ -69,8 +70,10 @@ Scenario Outline: C004-TS-404 — invalid count refused
 Scenario: C004-TS-405 — changes since the last approval
   Given the spec fixture with "10-spec" approved, then the fix-round edits
   When the changed-IDs verb runs for "10-spec" against its last approval
-  Then it lists modified "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102"
-  And for "C001-REQ-101" the linked IDs include "C001-US-101", "C001-AC-101.1", "C001-NFR-101" and "C001-DOD-001"
+  Then it lists modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102"
+  And for "C001-REQ-101" the linked IDs include "C001-US-101", "C001-NFR-101" and "C001-DOD-001"
+  And for "C001-AC-101.1" the linked IDs include "C001-TS-101"
+  And no linked ID list holds "C001-AC-101.1", which is itself changed
   And for "C001-REQ-102" the linked IDs include "C001-DOD-002"
   And no linked ID list holds "C001-NFR-102"
 ```
@@ -79,7 +82,7 @@ Scenario: C004-TS-405 — changes since the last approval
 Scenario Outline: C004-TS-406 — other baselines
   Given the spec fixture with "10-spec" approved and the approval committed, then <setup>, then the fix-round edits
   When the changed-IDs verb runs for "10-spec" against <baseline>
-  Then it lists modified "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102"
+  Then it lists modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102"
   Examples:
     | setup                                         | baseline                      |
     | no further step                               | the commit of the approval    |
@@ -118,7 +121,7 @@ Scenario: C004-TS-410 — review baseline of a draft phase
   Given the spec fixture, never approved, after "sdd review-baseline 001 10-spec" ran
   And then the fix-round edits
   When the changed-IDs verb runs for "10-spec" against its review baseline
-  Then it lists modified "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102", and no other ID
+  Then it lists modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102", and no other ID
 ```
 
 ```gherkin
@@ -173,8 +176,8 @@ Scenario: C004-TS-415 — pack of a first-pass fix round
   Given the spec fixture with the critic report, after "sdd review-baseline 001 10-spec" ran, then the fix-round edits
   When the input-pack verb runs for "10-spec" against its review baseline
   Then it writes one input pack
-  And the pack holds the text, the file and the line of "C001-REQ-101" and "C001-TS-103"
-  And the text, the file and the line of the linked IDs "C001-US-101", "C001-AC-101.1", "C001-NFR-101" and "C001-DOD-001"
+  And the pack holds the text, the file and the line of the changed IDs "C001-AC-101.1", "C001-REQ-101" and "C001-TS-103"
+  And the text, the file and the line of the linked IDs "C001-US-101", "C001-TS-101", "C001-NFR-101" and "C001-DOD-001"
   And the removed ID "C001-REQ-102"
   And the findings "CR-1" and "CR-2", and not "CR-3"
   And not the text of "C001-NFR-102"

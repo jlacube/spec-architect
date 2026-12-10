@@ -297,7 +297,7 @@ Scenario: C004-TS-162 — an ideation opened in another session during a turn do
   Given a fixture workspace with usage reading on, the 10-spec window of change 002 opened at 09:00, and change 003 created with "00-ideation" not started, no entry in ".sdd/usage.jsonl" and no row in its Gate log
   And a main session whose turn at 09:10 has the prompt "/architect:specify 002" and a request of 1000
   And whose turn at 09:20 has the prompt "after this we take 003" and requests of 200 at 09:21 and 300 at 09:30
-  And another main session whose turn at 09:25 has the prompt "/architect:ideate 003", which opens the 00-ideation window of 003, and a request of 50
+  And another main session whose turn at 09:25 has the prompt "/architect:ideate 003", which opens the 00-ideation window of 003, and a request of 50 at 09:26
   When "sdd gate approve 002 10-spec --note Approve --by p01" runs at 10:00
   Then the entry has total 1500 and an unassigned total of 0
 ```

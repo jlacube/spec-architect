@@ -41,7 +41,9 @@ written atomically, two-space indentation, LF, final newline (C004-REQ-403).
 | `<commit>` | the IDs of the phase's files at that commit, hashed by the same rule; the files are read with read-only git (`git ls-tree`, `git show <commit>:<path>`), `git` started by the executable lookup of C002-IF-007 | the revision does not resolve to a commit, or the folder is not in a git repository; a phase folder absent at the commit has an empty baseline |
 
 Against the current hashes of the same ID set: **added** = defined now and not in the baseline; **removed** = in the
-baseline and not defined now; **modified** = in both with different hashes (C004-REQ-402).
+baseline and not defined now; **modified** = in both with different hashes (C004-REQ-402). The hash of an ID covers its whole
+block (C001-IF-13 §2 step 5), so an ID is also modified when an ID inside its block is added, changed or removed: a scenario
+added under a criterion modifies the criterion.
 
 ## §3 Linked IDs
 
