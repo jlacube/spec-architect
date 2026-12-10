@@ -6,8 +6,9 @@
 //                   REC-01, REC-02, no host, no caps), a ledger whose general pool has the limit 30 USD and
 //                   OpenRouter entries totalling 17.14 USD, none partial, the latest ended more than an
 //                   hour before the test;
-//   key-usage-stub  `deps.keyUsage` with `intervalMs` 10 and `limitMs` 200, whose `read` returns or throws
-//                   per call in the row's order and logs each call's time;
+//   key-usage-stub  `deps.keyUsage` with `intervalMs` 50 and `limitMs` 1,000 (the real 60 s and 20 minutes,
+//                   shortened at the same ratio of 1 to 20), whose `read` returns or throws per call in the
+//                   row's order and logs each call's time;
 //   stub-host       the stub OpenCode host (runners/stub.mjs) in `deps.runners`, or, for C002-TC-924 and
 //                   C002-TC-925, the OpenCode runner's paid-session entry (`paidOpenCodeRunner`) with its
 //                   host start stubbed, so that no `opencode serve` and no network request runs;
@@ -47,8 +48,12 @@ const BEFORE_UNSETTLED = "the key usage did not settle before the session";
 const AFTER_UNSETTLED = "the key usage did not settle within 20 minutes";
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const near = (a: unknown, b: number) => typeof a === "number" && Math.abs(a - b) < 5e-7;
-/** The runner takes a read's time just before it calls `read`, the stub when the call starts: within 3 ms (reads are 10 ms apart). */
-const sameMs = (a: number, b: number) => Math.abs(a - b) <= 3;
+/** The key-usage stub's times: 200 ms in all let the load of a full check decide the result. */
+const INTERVAL_MS = 50;
+const LIMIT_MS = 1_000;
+/** The runner takes a read's time just before it calls `read`, the stub when the call starts: within 3 ms (reads are 50 ms apart). */
+const CLOCK_GAP_MS = 3;
+const sameMs = (a: number, b: number) => Math.abs(a - b) <= CLOCK_GAP_MS;
 
 // --- fx-evals-caps and the run -------------------------------------------------------------------------
 
@@ -164,7 +169,7 @@ function runMain(rows: string, sessions: Partial<Record<string, Kind>>, { reads 
       `let n = 0, then = 0;`,
       `const value = (item, j) => { if (typeof item === "number") return item; if (item.throw) throw new Error(item.throw); return item.rising[0] + item.rising[1] * j; };`,
       `const read = async () => { const k = n++; appendFileSync(c.readLog, JSON.stringify({ t: Date.now() }) + "\\n"); return k < c.reads.length ? value(c.reads[k], 0) : value(c.then, then++); };`,
-      `const deps = { runners: c.runners ? { opencode } : {}, stopRule: true, ledger: c.ledger, root: c.root, log: (s) => console.log(s), error: (s) => console.error(s), ...(c.keyUsage ? { keyUsage: { read, intervalMs: 10, limitMs: 200 } } : {}) };`,
+      `const deps = { runners: c.runners ? { opencode } : {}, stopRule: true, ledger: c.ledger, root: c.root, log: (s) => console.log(s), error: (s) => console.error(s), ...(c.keyUsage ? { keyUsage: { read, intervalMs: ${INTERVAL_MS}, limitMs: ${LIMIT_MS} } } : {}) };`,
       `process.exitCode = await main(JSON.parse(process.argv[2]), deps);`,
     ].join("\n"),
   );
@@ -278,8 +283,8 @@ for (const row of [
     assert.ok(r.reads.length <= 21 && r.reads.length >= 2, `${r.reads.length} reads`);
     const ended = Date.parse(entryOf(r, "REC-01")!["ended_at"]);
     const afterReads = r.reads.slice(1);
-    assert.ok(afterReads[0]!.t >= ended + 10, `the first after-read ${afterReads[0]!.t - ended} ms after the end`);
-    for (const a of afterReads) assert.ok(a.t <= ended + 200, `an after-read ${a.t - ended} ms after the end, past the limit`);
+    assert.ok(afterReads[0]!.t >= ended + INTERVAL_MS, `the first after-read ${afterReads[0]!.t - ended} ms after the end`);
+    for (const a of afterReads) assert.ok(a.t <= ended + LIMIT_MS + CLOCK_GAP_MS, `an after-read ${a.t - ended} ms after the end, past the limit`);
     assertLeftPartial(r);
     assertNextStopped(r);
   });
@@ -420,7 +425,7 @@ for (const row of [
     const ended0 = Date.parse(entryOf(r, "REC-00")!["ended_at"]);
     const wait = r.reads.slice(1);
     assert.ok(wait.length >= 1 && wait.length <= 21, `${wait.length} reads in the wait`);
-    for (const w of wait) assert.ok(w.t <= ended0 + 200, `a wait read ${w.t - ended0} ms after the end of REC-00, past the limit`);
+    for (const w of wait) assert.ok(w.t <= ended0 + LIMIT_MS + CLOCK_GAP_MS, `a wait read ${w.t - ended0} ms after the end of REC-00, past the limit`);
     assert.ok(r.stdout.includes("stub start REC-01"), "the session of REC-01 runs");
     assert.equal(count(r.stderr, STAYS("REC-01", r.ledgerFile, row.reason)), 1, out(r));
     assertLeftPartial(r);
