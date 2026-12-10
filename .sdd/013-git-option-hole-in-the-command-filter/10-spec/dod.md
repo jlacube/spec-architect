@@ -11,7 +11,7 @@ status: draft
 
 | ID | Statement | Evidence type | Covers |
 |---|---|---|---|
-| C013-DOD-001 | Every scenario from C013-TS-101 to C013-TS-126 and from C013-TS-128 to C013-TS-130 is automated and passes on REF-WIN at the final commit; the Linux rows of C013-TS-113 are asked through the option `windows` of C013-IF-001. The report says for C013-TS-108 and C013-TS-111 which form of the record each one ran with, or that the record shows none | test-report | C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-105, C013-REQ-106 |
+| C013-DOD-001 | Every scenario from C013-TS-101 to C013-TS-126 and from C013-TS-128 to C013-TS-131 is automated and passes on REF-WIN at the final commit; the Linux rows of C013-TS-113 are asked through the option `windows` of C013-IF-001. The report says for C013-TS-108 and C013-TS-111 which form of the record each one ran with, or that the record shows none | test-report | C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-105, C013-REQ-106, C013-REQ-108 |
 | C013-DOD-002 | The measurement of C013-NFR-001 reports 0 for each of its counts (a), (b) and (c): the corpus test for the Claude Code hook, the replay for the Copilot guard hook and the sdd MCP server. A list gives for each row that (c) names the IDs of its corpus cases | test-report | C013-NFR-001 |
 | C013-DOD-003 | The record of the shell facts is in the repository in a commit before the first commit of CHG-013 that changes `src/hooks/guard-bash.ts`. A reviewer who did not write it has held it against the method of C013-NFR-002: 0 facts have no result, and each result names shell, version, typed word and received words. Each form that joins a table (`spec.md`, Domain notes) has a refused corpus case. Any other spelling that the record shows to be rewritten, and that no table of C013-REQ-102 to C013-REQ-104 names, has a defect of this spec; a path that row 7 of C013-REQ-106 allows needs none | review-record | C013-NFR-002 |
 | C013-DOD-004 | C013-TS-127 is executed at the final commit: a reviewer has found each statement of the table of C013-REQ-107 in its document and has compared it with the behaviour that C013-DOD-001 proves, with no contradiction | review-record | C013-REQ-107 |
@@ -27,5 +27,5 @@ status: draft
 - **DOD-G-04** — applies to C013-IF-001 and C013-IF-002 in `spec.md`, which stand in for `50-interfaces/` in a lite change.
 - **DOD-G-05** — applies to C013-NFR-001 (C013-DOD-002), to C013-NFR-002 (C013-DOD-003) and to the inherited decision time of a hook, measured by
   `bench/guards.mjs` on REF-WIN with the new check in the bundle.
-- **DOD-G-06** — applies: `sdd archive 013` adds the seven ADDED requirements to `../../_living/CAP-packaging-safety.md`.
+- **DOD-G-06** — applies: `sdd archive 013` adds the eight ADDED requirements to `../../_living/CAP-packaging-safety.md`.
 - **DOD-G-07** — applies, also to a defect that a result of the record of C013-NFR-002 opens (C013-REQ-103, C013-REQ-106).

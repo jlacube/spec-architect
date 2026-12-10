@@ -24,6 +24,7 @@ that the bash guard judged.
 | Goal | Story | Requirements |
 |---|---|---|
 | G-1, git options | C013-US-101 | C013-REQ-101 |
+| A gap found after the ideation: an option of node taken for the script (Q-nodeoption-01) | C013-US-101 | C013-REQ-108 |
 | G-2, Bash, and paths in Git Bash | C013-US-101 | C013-REQ-102, C013-REQ-104 |
 | G-3, PowerShell | C013-US-101 | C013-REQ-103 |
 | G-4, nothing useful lost | C013-US-102 | C013-REQ-106 |
@@ -68,12 +69,12 @@ The number alone then does not tell a form from a command that is not on the all
 - **As a** P-01 spec owner and maintainer
 - **I want** the bash guard to refuse each spelling in which a git option that writes a file or starts a program, or a word that the shell rewrites, passes it today
 - **So that** an agent that is misled by text it reads cannot write outside `.sdd/` or start a program by spelling a command in another way
-- **Value / outcome:** closes gap 1 and gap 2 (ideation §2) before 0.2.0, and gives CHG-008 a reference without the two gaps
+- **Value / outcome:** closes gap 1 and gap 2 (ideation §2) and the gap of C013-REQ-108 before 0.2.0, and gives CHG-008 a reference without them
 - **Priority:** Must · **Size hint:** M · **Capability:** C013-CAP-01
-- **Context & notes:** Both gaps were found by reading; no such command was run. Q-scope-01, Q-guardscope-01, Q-overlap-01 and Q-pathform-01 are decided and not reopened. The shell facts are tested before the rules are written (C013-NFR-002). `tokenise()` and the cases of `GUARD-BASH-002` stay as they are (ideation §8; E-15, E-39).
+- **Context & notes:** All gaps were found by reading; no such command was run. The third one, an option of `node` taken for the script of the sdd CLI, came up after the ideation. Q-scope-01, Q-guardscope-01, Q-overlap-01 and Q-pathform-01 are decided and not reopened. The shell facts are tested before the rules are written (C013-NFR-002). `tokenise()` and the cases of `GUARD-BASH-002` stay as they are (ideation §8; E-15, E-39).
 - **Out of scope:** ideation §4.2, among them programs that the git configuration starts without an option, new allowed commands, and the file form for free text (C010-REQ-506).
-- **Requirements:** C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104
-- **Traces to:** ideation §2, §4.1 G-1 to G-3, §8; Q-scope-01, Q-guardscope-01, Q-overlap-01, Q-pathform-01; critic CR-1, CR-2, CR-3, CR-7
+- **Requirements:** C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-108
+- **Traces to:** ideation §2, §4.1 G-1 to G-3, §8; Q-scope-01, Q-guardscope-01, Q-overlap-01, Q-pathform-01; Q-quotedforms-01, Q-nodeoption-01, Q-midslash-01 (`questions-log.md`); critic CR-1, CR-2, CR-3, CR-7
 
 ### C013-US-102 — Everyday commands pass, and a refusal says how to type the command
 - **As a** P-01 spec owner and maintainer
@@ -93,13 +94,13 @@ number a refusal has; both stay true. C001-REQ-1107 keeps its cases and its numb
 and now hold for rewritten spellings too. C002-REQ-405 refers to the decision of the bash guard core, which C013-REQ-106 states for the server.
 C010-REQ-501 already stands as the one MODIFIED delta of C002-REQ-503.
 
-**Callers.** C013-REQ-101 holds for every caller of the bash guard, the sdd MCP server included. C013-REQ-102 to C013-REQ-104 hold for Bash commands
+**Callers.** C013-REQ-101 and C013-REQ-108 hold for every caller of the bash guard, the sdd MCP server included. C013-REQ-102 to C013-REQ-104 hold for Bash commands
 and PowerShell commands only (Domain notes).
 
 | Rule number | Used for |
 |---|---|
-| `GUARD-BASH-001` | every refusal of C013-REQ-101 to C013-REQ-104, the next row excepted |
-| `GUARD-BASH-002` | a command that C001-REQ-1107 refuses, and a `git` command of C013-REQ-101 before a pipe; both as today |
+| `GUARD-BASH-001` | every refusal of C013-REQ-101 to C013-REQ-104 and C013-REQ-108, the next row excepted |
+| `GUARD-BASH-002` | a command that C001-REQ-1107 refuses, and a command of C013-REQ-101 or C013-REQ-108 before a pipe; as today for each first command that is not on the allowlist |
 
 ### C013-REQ-101 — Git options that write a file or start a program, in every spelling
 - **Delta:** ADDED
@@ -155,7 +156,7 @@ Examples of row 1: `--outp=x.txt`, `--output x.txt`, `--ext-di`, `--open=vim`. E
 - **Delta:** ADDED
 - **Pattern:** unwanted-behaviour
 - **Statement:** IF a PowerShell command that no other rule of the bash guard refuses holds a form of the table below, or a form that joins this table, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001`.
-- **Rationale:** G-3; E-12; critic CR-3, hints 1 and 2. The rule reads the typed command alone, because the bash guard cannot know which start file `sdd` runs or which PowerShell the host uses. Rows 11 to 13 hold for `sdd …` only: in `node <path>/sdd.mjs …` the start file is named, and it is no `.cmd` file (review CR-8). All other rows hold for both. Row 2 turns the list round: outside quotes only known characters pass, so a form that nobody listed is refused. Row 14 keeps for `node …` the one control character that does harm without a `.cmd` file. Row 15 is row 8 of C013-REQ-102 for PowerShell: U+FEFF belongs to the last word there, the other white space is refused between words by row 2 (review CR-2). What the column Basis calls "documented" rests on C010-R-001, question 4, the rest on general knowledge (ideation §10, PowerShell facts). C013-NFR-002 tests every row. The two plugin variables have no exception here: in PowerShell `${…}` names a variable of PowerShell, which is another one.
+- **Rationale:** G-3; E-12; critic CR-3, hints 1 and 2. The rule reads the typed command alone, because the bash guard cannot know which start file `sdd` runs or which PowerShell the host uses. Rows 11 to 13 and 16 hold for `sdd …` only: in `node <path>/sdd.mjs …` the start file is named, and it is no `.cmd` and no `.ps1` file (review CR-8). All other rows hold for both. Row 2 turns the list round: outside quotes only known characters pass, so a form that nobody listed is refused. Row 14 keeps for `node …` the one control character that does harm without a `.cmd` file. Row 15 is row 8 of C013-REQ-102 for PowerShell: U+FEFF belongs to the last word there, the other white space is refused between words by row 2 (review CR-2). What the column Basis calls "documented" rests on C010-R-001, question 4, the rest on general knowledge (ideation §10, PowerShell facts). C013-NFR-002 tests every row. The two plugin variables have no exception here: in PowerShell `${…}` names a variable of PowerShell, which is another one.
 - **Stories:** C013-US-101
 - **Priority:** Must
 - **Acceptance:** C013-AC-103.1, C013-AC-103.2
@@ -178,6 +179,8 @@ Examples of row 1: `--outp=x.txt`, `--output x.txt`, `--ext-di`, `--open=vim`. E
 | 13 | first word `sdd`; in quotes | a line break or another control character, tab and U+0000 excepted | if `sdd` starts from a `.cmd` file, `cmd.exe` stops reading there, so later words such as `--dry-run` are lost | to be tested |
 | 14 | anywhere | the character U+0000 | the command line of the program ends there, so later words are lost | to be tested |
 | 15 | at the beginning or the end of the whole command | white space other than space, tab and line breaks, also with spaces around it | a part of the first or last word, or a separator | to be tested |
+| 16 | first word `sdd`; a word as read without a blank, in quotes or not | `~` alone, or `~/` or `~\` at its start | if `sdd` starts from a `.ps1` file, PowerShell 7 puts the home folder there, since the start file hands the word on without its quotes | tested: S-09, P-292 to P-294, P-318, P-455 to P-457 |
+| 17 | anywhere; a word as read, in quotes or not | `--%` | with `node <path>` and from a `.cmd` file, in both versions: the word is dropped, and the words behind it are split at their blanks and their `%NAME%` replaced, in quotes or not. Only a `.ps1` file hands it on unchanged | tested: S-09, P-299, P-302, P-321, P-463 to P-466 |
 
 **Characters that pass outside quotes:** letters, digits, `-`, `_`, `.`, `/`, `\`, `:`, `=`, `+`, `!`, `%`, `^`, and `~`, `#` and `@` inside a word.
 A straight quote opens a quoted part. Line breaks at the beginning and the end of the command are no form.
@@ -189,6 +192,10 @@ A straight quote opens a quoted part. Line breaks at the beginning and the end o
   `%`, so row 12 has no such condition: "done to 80%" passes, "from 50% to 80%" does not. With `node <path>/sdd.mjs` all of these texts pass.
 - **`node` is taken for a program.** On a machine where `node` is itself a `.cmd` file, rows 11 to 13 would be true for `node …` as well. The bash guard
   cannot see that. The limit is accepted, because the rows would cost everyday texts on every other machine, and `SAFETY.md` names it (C013-REQ-107).
+- **Rows 16 and 17** come from the record of C013-NFR-002, `docs/spikes/S-09-shell-words.md` (D-001 to D-003; Q-quotedforms-01). Row 16 also takes
+  the word of D-003, `"~/it’s"`, which holds a mark of row 7a: the advice of row 6 of C013-REQ-105 comes first there, and it works. Without quotes the two
+  words are forms of rows 3 and 4 as well. Row 17 closes a gap: behind a quoted `--%` one quoted word can hold `--cwd` and a folder, and the bash guard
+  would see one word of text. `'~x'`, `'~/a b'` and `'--%x'` arrive unchanged and pass, and so does `'~/x'` with `node <path>/sdd.mjs`.
 - **Row 8 and everyday text.** The quotes around a word are no form: `sdd change new "Export"` passes (BG-359).
 - **A row that proves harmless.** If the test shows that every start file and both PowerShell versions hand a form on unchanged, its row may go, by a
   defect of this spec, because acceptance rows go with it. Until then it stays refused.
@@ -196,7 +203,7 @@ A straight quote opens a quoted part. Line breaks at the beginning and the end o
 ### C013-REQ-104 — Paths that Git Bash changes
 - **Delta:** ADDED
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF a Bash command on Windows that C001-REQ-1107 does not refuse names, at a place of the table below, a path that starts with `/` once its quotes and escapes are taken away, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001`.
+- **Statement:** IF a Bash command on Windows that C001-REQ-1107 does not refuse names, at a place of the table below, a path that Git Bash can change (see below the table), THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001`.
 - **Rationale:** G-2; Q-pathform-01; critic CR-1. Git Bash turns `/c/repo/x` into `C:/repo/x` (C010-R-001, question 4), in quotes or not and also behind a `=` (tested with C013-NFR-002), while the bash guard reads `C:/c/repo/x` (`src/io/paths.ts:76`). A script below `.sdd/`, where agents may write, could so run as the sdd CLI. The places are found by the same tests that admit a command of the sdd CLI, so `node.exe` or a `\` before `sdd.mjs` does not lead past this rule (review CR-1). Only the places where the bash guard judges a path are concerned; elsewhere a leading `/` is text, such as a search for `/api`. For `--cwd` most such paths are refused today, as a folder outside the repository; the rule covers the rest and gives the better reason (C013-REQ-105).
 - **Stories:** C013-US-101
 - **Priority:** Must
@@ -207,6 +214,19 @@ A straight quote opens a quoted part. Line breaks at the beginning and the end o
 | script | the script word |
 | `--cwd` of a writing subcommand (C002-REQ-521) | the word after each `--cwd`, and the part after each `--cwd=`, before the first word `--` |
 | data folder of `serena-config` and `serena-launch` (C002-REQ-517) | the folder argument before the first word `--` |
+
+Once its quotes and escapes are taken away, a path that holds a `/` counts as one that Git Bash can change, unless it (here only `A` to `Z`, `a` to `z` and `0` to `9` are letters and digits, since Git
+Bash may pass over another letter as it passes over a `(`)
+
+- a. starts with a letter, `:` and `/` or `\`, as `C:/repo/x` does;
+- b. starts with a letter, a digit or `.`, and holds none of `=`, `,`, `;`, `:`, `'` and `"`, as `pkg/x` and `../x` do; or
+- c. starts with `~` or `$`: Git Bash leaves a word with `~` at its start alone, and a path with `$` is refused by the entry of the sdd CLI and by the rules on its
+  folders, the two plugin variables excepted. An unquoted `~` is a form of C013-REQ-102.
+
+The list names what passes, not what is refused, because Git Bash changes more than a leading `/` (S-09, B-394, B-406, B-407, B-412, B-415, B-423; D-004), and
+nobody has tested how these shapes combine. They matter for a path with `..`: by reading, `(/c/../../other` is `other` in the working folder for the bash guard,
+and a folder beside the repository once `/c` has become `C:`. A relative path of another shape, such as `_x/y` or `é/x`, is refused too; it passes when typed from its drive
+letter on. P-01's decision: Q-midslash-01.
 
 On other systems `/c/repo/x` is an ordinary path, and nothing changes.
 
@@ -223,10 +243,10 @@ On other systems `/c/repo/x` is an ordinary path, and nothing changes.
 |---|---|---|---|
 | 1 | C001-REQ-1107 refuses it | `GUARD-BASH-002` | what it names without the form |
 | 2 | it names a path of C013-REQ-104 | `GUARD-BASH-001` | the path, and that it is typed from its drive letter on: `C:/…` |
-| 3 | another rule refuses it as well: no entry of the allowlist admits it, C013-REQ-101, C002-REQ-325, C002-REQ-517 or C002-REQ-521 | that of the other rule | what it names without the form |
-| 4 | it holds a form of rows 8 to 10 of C013-REQ-103, or a mark of row 7a there in a word that no kind of quotes keeps | `GUARD-BASH-001` | the form; that PowerShell has no spelling that hands it on unchanged in this command; that the text is to be written without it. In the Claude Code hook also the Bash tool, where the session has it, as the way for the text as it stands |
+| 3 | another rule refuses it as well: no entry of the allowlist admits it, C013-REQ-101, C013-REQ-108, C002-REQ-325, C002-REQ-517 or C002-REQ-521 | that of the other rule | what it names without the form |
+| 4 | it holds a form of rows 8 to 10 or 17 of C013-REQ-103, or a mark of row 7a there in a word that no kind of quotes keeps | `GUARD-BASH-001` | the form; that PowerShell has no spelling that hands it on unchanged in this command; that the text is to be written without it. In the Claude Code hook also the Bash tool, where the session has it, as the way for the text as it stands |
 | 5 | it holds a form of row 8 or 9 of C013-REQ-102, or of row 14 or 15 of C013-REQ-103 | `GUARD-BASH-001` | the form; that the command is to be written without it |
-| 6 | it holds a form of rows 11 to 13 of C013-REQ-103 | `GUARD-BASH-001` | the form; that the start file of `sdd` can change it; that the command is to be typed with `node <path>/sdd.mjs` in place of `sdd`, or the text written without the form |
+| 6 | it holds a form of rows 11 to 13 or 16 of C013-REQ-103 | `GUARD-BASH-001` | the form; that the start file of `sdd` can change it; that the command is to be typed with `node <path>/sdd.mjs` in place of `sdd`, or the text written without the form |
 | 7 | it holds a form of row 7a of C013-REQ-103, or one of rows 2 to 6 there in a word with a mark of row 7a | `GUARD-BASH-001` | the form; that the whole word goes in double quotes |
 | 8 | it holds a form of rows 1 to 6 or of row 7b of C013-REQ-103 | `GUARD-BASH-001` | the form; that the whole word goes in single quotes, with each `'` in it doubled |
 | 9 | it holds a form of rows 1 to 7 of C013-REQ-102 | `GUARD-BASH-001` | the form; that the whole word goes in single quotes or, if it holds a `'`, that a backslash goes before the character |
@@ -236,7 +256,8 @@ On other systems `/c/repo/x` is an ordinary path, and nothing changes.
   or before a character that row 1 names, or a backtick. A word as read that holds a mark of row 7a and one of these has no spelling in PowerShell.
 - Of several forms in one row, the reason names the first in the command; in row 4, for such a word, the mark of row 7a. It shows the form as it was
   typed.
-- A command typed again as rows 5 to 9 say is allowed, unless it holds a further form.
+- A command typed again as rows 5 to 9 say is allowed, unless it holds a further form. A `~/x` without quotes is one: with `node <path>/sdd.mjs` row 3 of
+  C013-REQ-103 still refuses it, and row 8 here then names the single quotes, which keep it there.
 - A form that joins a table belongs to the row whose advice keeps it unchanged by the record: rows 7 to 9 for quotes or a backslash, row 6 for another
   start file, else row 4 in PowerShell and row 5 in Bash.
 - Through the Copilot guard hook no reason names a tool. The frame of the message and its list of allowed commands stay (C001-IF-07 §4; E-34).
@@ -258,13 +279,22 @@ On other systems `/c/repo/x` is an ordinary path, and nothing changes.
 | 4 | Bash | a `$` that rows 1 and 2 of C013-REQ-102 do not name, such as one before a blank, a full stop, a closing quote or the end of the word | `git grep "foo$"`, `git log --grep="5 $ a day"` |
 | 5 | Bash | a brace group without `,` and `..`, also with `..` between two groups | `git show HEAD@{1}`, `git diff HEAD@{2}..HEAD@{1}` |
 | 6 | Bash | `~`, `#` and `=` inside a word, except where row 6 of C013-REQ-102 names the `~`; `%`, `^`, `!` and `@` anywhere, except behind a `$` as row 1 of C013-REQ-102 says; `,` outside a brace group | `git show HEAD~1`, `git show HEAD^`, `git log --format=%h,%s` |
-| 7 | Bash on Windows | a leading `/` at any other place than those of C013-REQ-104 | `git grep '/api'`, `sdd lint 001 --cwd /c/repo` |
+| 7 | Bash on Windows | at any other place than those of C013-REQ-104: a leading `/`, and a `/` behind another character inside a word; at those places a path that cases a to c below that table name. Git Bash changes some of these words too (S-09, letter E and D-004); that can spoil a search or a text, and the bash guard judges none of them as a path | `git grep '/api'`, `sdd lint 001 --cwd /c/repo`, `git grep '(/x)'` |
 | 8 | Bash | the two exceptions of C013-REQ-102 | `node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" lint 001` |
 | 9 | `git` | an option that only looks like a refused one; `-O` and `-o` joined behind other short options where they write nothing and start nothing (C013-REQ-101, rows 3 and 4); the options that start `gpg` to check a signature (Q-signature-01) | `git log -SOAuth`, `git grep -eOAuth x`, `git log --oneline`, `git grep --only-matching x`, `git log --extended-regexp --grep=x`, `git diff --no-ext-diff`; `git diff -pOorder.txt`, `git ls-files -co`; `git log --show-signature`, `git log '--format=%G?'` |
-| 10 | PowerShell | a title or note in quotes without a form of C013-REQ-103; its rows 11 to 13 name none where the first word is not `sdd` | `sdd change new "Export"`, `sdd change new "it’s done"`, `sdd change new "R & D"`, `node C:/p/scripts/sdd.mjs change new "R&D"`, `sdd change stop 001 --reason 'costs $5'`, `sdd change stop 001 --reason "done to 80%"` |
+| 10 | PowerShell | a title or note in quotes without a form of C013-REQ-103; its rows 11 to 13 and 16 name none where the first word is not `sdd` | `sdd change new "Export"`, `sdd change new "it’s done"`, `sdd change new "R & D"`, `node C:/p/scripts/sdd.mjs change new "R&D"`, `sdd change stop 001 --reason 'costs $5'`, `sdd change stop 001 --reason "done to 80%"` |
 | 11 | PowerShell | outside quotes the characters on the list of C013-REQ-103, except where one of its rows names them | `sdd lint 001 --cwd C:/work/Prüfung/repo`, `sdd lint 001 --cwd C:\PROGRA~1\repo` |
 | 12 | PowerShell | a `\` at the end of a word without white space; the word `--` in quotes | `sdd status --cwd C:\repo\`, `sdd serena-launch --user-data '--' start-mcp-server` |
 | 13 | command tool of the sdd MCP server | every form of C013-REQ-102 to C013-REQ-104: the server starts the program with the words as read, and white space at both ends of the command is no part of them | `git grep x -- *.ts` |
+
+### C013-REQ-108 — An option of node is no script
+- **Delta:** ADDED
+- **Pattern:** unwanted-behaviour
+- **Statement:** IF an Architect agent requests a command whose first word is `node`, or `node.exe` in any letter case, and whose second word as read starts with `-`, and the command is no version probe, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001`, or with rule `GUARD-BASH-002` where a pipe follows it or C001-REQ-1107 refuses it.
+- **Rationale:** Q-nodeoption-01; found by the review of revision 1, by reading. The entry of the sdd CLI looks only at the part behind the last `/` of the second word (`src/hooks/guard-bash.ts:151`), so `--import=<folder>/sdd.mjs` is taken for its script. node then loads that file as a program, and the test for a script below `.sdd/` sees a folder named `--import=.` and lets it pass. Agents may write below `.sdd/`, so an agent could run a program of its own. The rule holds for every caller and system, the sdd MCP server included, and costs no command of today: the allowed cases of the corpus have `-` there in version probes only.
+- **Stories:** C013-US-101
+- **Priority:** Must
+- **Acceptance:** C013-AC-108.1
 
 ### C013-REQ-107 — Rules and limits written down
 - **Delta:** ADDED
@@ -277,11 +307,11 @@ On other systems `/c/repo/x` is an ordinary path, and nothing changes.
 
 | Document | States |
 |---|---|
-| `SAFETY.md`, section on the shell guard | 1. Words that the shell would rewrite are refused in Bash and PowerShell unless they are quoted as the message says, and so is a path with a leading `/` where the guard judges a path, on Windows. |
+| `SAFETY.md`, section on the shell guard | 1. Words that the shell would rewrite are refused in Bash and PowerShell unless they are quoted as the message says, and so is, on Windows, a path that Git Bash can change, such as one with a leading `/`, where the guard judges a path. |
 | | 2. These git options, which write a file or start a program, are refused in every spelling that git accepts: `--output`, `--ext-diff` and, for `git grep`, `-O` with its long name `--open-files-in-pager`. |
 | | 3. Limits: the guard sees the words of a command only. It does not stop programs that the user's git configuration names (an external diff, a text converter, a file monitor), nor the index refresh of `git status`. In PowerShell it takes `node` for a program, not for a `.cmd` file. In the fallback mode of Copilot, where Copilot's own terminal tool runs the commands, it judges them as PowerShell, which is sound on Windows only. |
 | | 4. Accepted exception: the options that start `gpg` to check a signature, `--show-signature` and `%G` in a format, stay allowed. |
-| `plugins/architect/skills/sdd-conventions/SKILL.md`, section "The CLI" | One sentence: put a word with `$`, `*`, `?`, `[`, `{`, or a leading `~` or `#` in single quotes, and on Windows type a path as `C:/…`. |
+| `plugins/architect/skills/sdd-conventions/SKILL.md`, section "The CLI" | One sentence: put a word with `$`, `*`, `?`, `[`, `{` or a leading `#` in single quotes, and type a path in full, not with `~`, on Windows as `C:/…`. |
 
 ## Acceptance
 
@@ -294,7 +324,7 @@ On other systems `/c/repo/x` is an ordinary path, and nothing changes.
   backslash and brace is typed.
 - **"row"** is the row of the table in the requirement that the criterion belongs to. A rule number in short form, such as 001, means `GUARD-BASH-001`.
 - **The mark `form_only`** goes to each refused row that C013-IF-002 describes, the PowerShell rows with the plugin variable included. The refused rows
-  with the folder `/c/repo` behind `--cwd` have none, because the sdd MCP server refuses them too.
+  with the folder `/c/repo` alone behind `--cwd` have none, and neither has the one with `@/c/fx-data`, because the sdd MCP server refuses them too.
 - **Existing cases** of the corpus are reused where they hold the command: BG-027, BG-028, BG-142, BG-143, BG-144, BG-232, BG-374, BG-403.
 - **A refused row changes nothing when its words are taken as read** (C013-NFR-001, method). If its subcommand writes, it names the script
   `C:/p/scripts/sdd.mjs`, which does not exist, or ends in a usage error, or the sdd MCP server refuses it as well. An allowed row runs in the replay
@@ -524,7 +554,7 @@ If the record shows no such form, the test report says so, and the scenario coun
 #### C013-AC-103.1 — Each form that PowerShell or the start file rewrites is refused
 
 ```gherkin
-Scenario Outline: C013-TS-109 — rows 1 to 6, which single quotes keep unchanged
+Scenario Outline: C013-TS-109 — rows 1 to 6, which single quotes keep unchanged but for the words of rows 16 and 17
   Given the guard fixture
   When the Claude Code hook gets the PowerShell command "<command>"
   Then the command is denied with rule GUARD-BASH-001
@@ -565,7 +595,7 @@ Scenario Outline: C013-TS-109 — rows 1 to 6, which single quotes keep unchange
 ```
 
 ```gherkin
-Scenario Outline: C013-TS-110 — rows 7a to 15: marks, quotes, the start file, and characters that do not show
+Scenario Outline: C013-TS-110 — rows 7a to 17: marks, quotes, the start file, characters that do not show, and words that quotes do not keep
   Given the guard fixture
   When the Claude Code hook gets the PowerShell command "<command>"
   Then the command is denied with rule GUARD-BASH-001
@@ -601,6 +631,14 @@ Scenario Outline: C013-TS-110 — rows 7a to 15: marks, quotes, the start file, 
     | 14  | node C:/p/scripts/sdd.mjs lint 'a{NUL}b'                     |
     | 15  | sdd lint 001{FEFF}                                           |
     | 15  | sdd lint 001{NBSP}                                           |
+    | 16  | sdd lint '~/repo'                                            |
+    | 16  | sdd lint "~/repo"                                            |
+    | 16  | sdd lint '~'                                                 |
+    | 16  | sdd lint '~\repo'                                            |
+    | 16  | sdd lint "~/it’s"                                            |
+    | 17  | sdd lint '--%'                                               |
+    | 17  | sdd lint "--%" x                                             |
+    | 17  | node C:/p/scripts/sdd.mjs trace 001 --write '--%' 'x --cwd C:/other' |
 ```
 
 #### C013-AC-103.2 — A PowerShell form that only the record shows is refused too
@@ -614,7 +652,7 @@ Scenario: C013-TS-111 — the record names a PowerShell form that no row has
   And the shell corpus holds this command as a refused case whose note names the form
 ```
 
-#### C013-AC-104.1 — On Windows a leading "/" is refused at the three places where the guard judges a path
+#### C013-AC-104.1 — On Windows a path that Git Bash can change is refused at the three places where the guard judges a path
 
 ```gherkin
 Scenario Outline: C013-TS-112 — each place, in quotes or not, escaped and behind "="
@@ -638,6 +676,15 @@ Scenario Outline: C013-TS-112 — each place, in quotes or not, escaped and behi
     | --cwd        | sdd trace 001 --write --cwd="/c/repo"                                          |
     | --cwd        | sdd trace 001 --write --cwd {repo} --cwd /c/repo                               |
     | --cwd        | node.exe C:/p/scripts/sdd.mjs trace 001 --write --cwd /c/repo                  |
+    | script       | node '(/c/p/scripts/sdd.mjs' lint 001                                          |
+    | script       | node @/c/p/scripts/sdd.mjs lint 001                                            |
+    | --cwd        | node C:/p/scripts/sdd.mjs trace 001 --write --cwd '(/c/../../other'            |
+    | --cwd        | node C:/p/scripts/sdd.mjs trace 001 --write --cwd -n/c/repo                    |
+    | --cwd        | node C:/p/scripts/sdd.mjs trace 001 --write --cwd a=/c/repo                    |
+    | --cwd        | node C:/p/scripts/sdd.mjs trace 001 --write --cwd '(-n/c/../../other'          |
+    | --cwd        | node C:/p/scripts/sdd.mjs trace 001 --write --cwd 'a=(/c/../../other'          |
+    | --cwd        | node C:/p/scripts/sdd.mjs trace 001 --write --cwd é/c/../../other              |
+    | data folder  | sdd serena-config @/c/fx-data -- x                                             |
     | data folder  | sdd serena-config /c/fx-data -- x                                              |
     | data folder  | node.exe C:/p/scripts/sdd.mjs serena-config /c/fx-data -- x                    |
     | data folder  | node C:/p/scripts/sdd.mjs serena-launch "/c/fx-data" -- start-mcp-server       |
@@ -707,6 +754,9 @@ Scenario Outline: C013-TS-115 — row 4: PowerShell has no spelling, the Bash to
     | 8                       | sdd lint 'say "hi"'                      | "           |
     | 9                       | sdd lint ''                              | ''          |
     | 10                      | sdd lint 001 --cwd 'C:\my repo\'         | \           |
+    | 17                      | sdd lint '--%'                           | --%         |
+    | 17, also 4              | sdd lint 001 --% x                       | --%         |
+    | 17, behind 16           | sdd lint '~/x' '--%'                     | --%         |
     | 9, behind 11            | sdd lint "R&D" ''                        | ''          |
     | 9, before 11            | sdd lint '' "R&D"                        | ''          |
     | 1, in a word with 7a    | sdd lint "it’s $5"                       | ’           |
@@ -747,6 +797,9 @@ Scenario Outline: C013-TS-129 — row 6: PowerShell, the start file of sdd
     | 12              | sdd lint "from 50% to 80%"     | % to 80%    |
     | 13              | sdd lint "a{LF}b"              | U+000A      |
     | 11, behind 1    | sdd lint "$x" "R&D"            | &           |
+    | 16              | sdd lint '~/x'                 | ~           |
+    | 16, also 3      | sdd lint 001 --cwd ~/repo      | ~           |
+    | 16, with a 7a mark | sdd lint "~/it’s"           | ~           |
 ```
 
 In C013-TS-129 `node <path>/sdd.mjs` is the text of the reason; `<path>` is no column of the table.
@@ -824,7 +877,10 @@ Scenario Outline: C013-TS-118 — the command typed again as the reason says
     | 5   | Bash       | sdd lint 001{NBSP}                      | sdd lint 001                            |
     | 5   | Bash       | git log --grep='a{ESC}b'                | git log --grep='ab'                     |
     | 6   | PowerShell | sdd lint "R&D"                          | node C:/p/scripts/sdd.mjs lint "R&D"    |
+    | 6   | PowerShell | sdd lint '~/x'                          | node C:/p/scripts/sdd.mjs lint '~/x'    |
+    | 6   | PowerShell | sdd lint "~/it’s"                       | node C:/p/scripts/sdd.mjs lint "~/it’s" |
     | 7   | PowerShell | sdd lint 'it’s'                         | sdd lint "it’s"                         |
+    | 8   | PowerShell | node C:/p/scripts/sdd.mjs lint ~/x      | node C:/p/scripts/sdd.mjs lint '~/x'    |
     | 8   | PowerShell | sdd lint "“x”"                          | sdd lint '“x”'                          |
     | 8   | PowerShell | sdd lint "$x"                           | sdd lint '$x'                           |
     | 8   | PowerShell | sdd lint "it's $5"                      | sdd lint 'it''s $5'                     |
@@ -942,6 +998,10 @@ Scenario Outline: C013-TS-122 — Bash on Windows, row 7
     | row | command                                                                    |
     | 7   | git grep '/api'                                                            |
     | 7   | git log -- /c/repo/a.ts                                                    |
+    | 7   | git grep '(/x)'                                                            |
+    | 7   | git log --grep @/x                                                         |
+    | 7   | node "C:/Program Files (x86)/p/sdd.mjs" lint 001                           |
+    | 7   | node ../p/scripts/sdd.mjs lint 001                                         |
     | 7   | ripwire /c/repo --callers=createIntent                                     |
     | 7   | sdd lint 001 --cwd /c/repo                                                 |
     | 7   | sdd archive 001 --dry-run --cwd /c/repo                                    |
@@ -967,6 +1027,9 @@ Scenario Outline: C013-TS-123 — PowerShell, rows 10 to 12
     | 10  | sdd change stop 001 --reason "done to 80%"                                 |
     | 10  | sdd change stop 001 --reason 'it''s done'                                  |
     | 10  | sdd change stop 001 --reason "5 $ for a, b? [c] {d} #1 ~ *"                |
+    | 10  | sdd lint '~x'                                                              |
+    | 10  | sdd lint '~/a b'                                                           |
+    | 10  | sdd lint '--%x'                                                            |
     | 11  | sdd lint 001 --cwd C:/work/Prüfung/repo                                    |
     | 11  | sdd lint 001 --cwd C:\PROGRA~1\repo                                        |
     | 11  | sdd lint 001 --phase=10-spec                                               |
@@ -1031,6 +1094,25 @@ Scenario Outline: C013-TS-126 — what another rule refuses stays refused on the
     | C001-REQ-1107| git log $REF; git status                      | GUARD-BASH-002 |
 ```
 
+#### C013-AC-108.1 — A command in which an option of node stands in the place of the script is refused for every caller
+
+```gherkin
+Scenario Outline: C013-TS-131 — an option of node that ends in "/sdd.mjs"
+  Given the guard fixture
+  When the Claude Code hook, the Copilot guard hook and the command tool of the sdd MCP server each get the <shell> command "<command>"
+  Then each time the command is denied with rule <rule>
+  Examples:
+    | shell      | command                                                  | rule           |
+    | Bash       | node --import=./.sdd/tools/sdd.mjs                       | GUARD-BASH-001 |
+    | Bash       | node "--import=./.sdd/tools/sdd.mjs" lint 001            | GUARD-BASH-001 |
+    | Bash       | node.exe --require=./.sdd/tools/sdd.mjs lint 001         | GUARD-BASH-001 |
+    | Bash       | node -r/x/sdd.mjs lint 001                               | GUARD-BASH-001 |
+    | Bash       | node --import=./.sdd/tools/sdd.mjs \| head -5            | GUARD-BASH-002 |
+    | PowerShell | node --import=./.sdd/tools/sdd.mjs lint 001              | GUARD-BASH-001 |
+```
+
+The version probes `node -v` and `node --version` stay allowed, as the corpus holds them (C013-TS-124).
+
 #### C013-AC-107.1 — The documents state the rules and the limits
 
 ```gherkin
@@ -1041,26 +1123,27 @@ Scenario Outline: C013-TS-127 — each statement stands in its document
   Examples:
     | document                                         | section                       | statement                                                                                                                                          |
     | SAFETY.md                                        | Layer 3 — the shell guard     | that words which the shell would rewrite are refused in Bash and PowerShell unless quoted as the message says                                       |
-    | SAFETY.md                                        | Layer 3 — the shell guard     | that on Windows a path with a leading "/" is refused where the guard judges a path                                                                  |
+    | SAFETY.md                                        | Layer 3 — the shell guard     | that on Windows a path that Git Bash can change, such as one with a leading "/", is refused where the guard judges a path                                                                  |
     | SAFETY.md                                        | Layer 3 — the shell guard     | that the git options "--output", "--ext-diff" and, for "git grep", "-O" with its long name "--open-files-in-pager", which write a file or start a program, are refused in every spelling that git accepts |
     | SAFETY.md                                        | Layer 3 — the shell guard     | the limits: an external diff, a text converter and a file monitor of the git configuration, and the index refresh of "git status"                   |
     | SAFETY.md                                        | Layer 3 — the shell guard     | the limit that in PowerShell the guard takes "node" for a program, not for a ".cmd" file                                                            |
     | SAFETY.md                                        | Layer 3 — the shell guard     | the limit that in the fallback mode of Copilot the guard judges the commands of Copilot's own terminal tool as PowerShell, which is sound on Windows only |
     | SAFETY.md                                        | Layer 3 — the shell guard     | the accepted exception: "--show-signature" and "%G" in a format, which start "gpg", stay allowed                                                    |
-    | plugins/architect/skills/sdd-conventions/SKILL.md | The CLI                      | in one sentence, that a word with "$", "*", "?", "[", "{", or a leading "~" or "#" goes in single quotes, and that a path is typed "C:/…" on Windows |
+    | plugins/architect/skills/sdd-conventions/SKILL.md | The CLI                      | in one sentence, that a word with "$", "*", "?", "[", "{" or a leading "#" goes in single quotes, and that a path is typed in full, not with "~", on Windows as "C:/…" |
 ```
 
 ### Coverage
-For C013-REQ-101 to C013-REQ-104 "happy" is the refusal that the requirement asks for, and "error" is a command that another rule refuses as well.
+For C013-REQ-101 to C013-REQ-104 and C013-REQ-108 "happy" is the refusal that the requirement asks for, and "error" is a command that another rule refuses as well.
 
 | REQ | happy | alternate | boundary | error | authorization | concurrency/idempotency | abuse |
 |---|---|---|---|---|---|---|---|
 | C013-REQ-101 | TS-101 | TS-102 | TS-121 (row 9) | TS-103 | TS-104, TS-105 | n/a | TS-102 (quotes, behind a path and `--`) |
 | C013-REQ-102 | TS-106 | TS-107, TS-108 | TS-107, TS-121 | TS-114 | TS-105, TS-125 | n/a | TS-106 (hidden `install`, `--update-all`, `--output`, `--dry-run`; row 8, a last word longer than the one judged, review CR-2; row 9, `--output` split by a carriage return, review CR-4), TS-107 (row 1 with `$é`, review CR-3; rows 3 and 9 together, review CR-4) |
-| C013-REQ-103 | TS-109, TS-110 | TS-111 | TS-123 | TS-114 | TS-105, TS-125 | n/a | TS-109 (hidden `install`, `--cwd`, `--dry-run`; row 1 with `$é`, review CR-3), TS-110 (row 15, review CR-2) |
+| C013-REQ-103 | TS-109, TS-110 | TS-111 | TS-123 | TS-114 | TS-105, TS-125 | n/a | TS-109 (hidden `install`, `--cwd`, `--dry-run`; row 1 with `$é`, review CR-3), TS-110 (row 15, review CR-2; row 17, `--cwd` hidden behind a quoted `--%`, D-002) |
 | C013-REQ-104 | TS-112 | TS-113 | TS-113, TS-122 | TS-114 | TS-105, TS-125, TS-126 | n/a | TS-112 (script below `.sdd/`; `node.exe`, `NODE.EXE` and a `\` before `sdd.mjs`, review CR-1) |
 | C013-REQ-105 | TS-115, TS-128, TS-129, TS-130, TS-116, TS-117 | TS-118 | TS-115 to TS-117 and TS-128 to TS-130 (two forms), TS-119 | TS-114 | TS-120 | n/a | n/a: the reason repeats words of the caller's own command and starts nothing |
 | C013-REQ-106 | TS-121, TS-123 | TS-122, TS-125 | TS-121 to TS-123, TS-124 | n/a: the result is "allowed"; the refused neighbours are the rows of C013-REQ-101 to C013-REQ-104 | TS-125, TS-126 | n/a | TS-126 |
+| C013-REQ-108 | TS-131 | TS-131 (`node.exe`, quotes, PowerShell) | TS-124 (version probes) | TS-131 (before a pipe) | TS-131 (every caller) | n/a | TS-131 (program below `.sdd/`) |
 | C013-REQ-107 | TS-127 | n/a: each statement has one place | n/a: a statement is there or not | n/a: a text does not fail at run time | n/a: public documents without roles | n/a | n/a: a text takes no input |
 
 Notes on `n/a`: **concurrency/idempotency** — the bash guard decides each call by itself, keeps nothing between two calls and writes nothing; the
@@ -1073,9 +1156,9 @@ The NFR defaults of `../../_constitution/constitution.md` apply unchanged, among
 ### C013-NFR-001 — No wrong decision over a corpus that holds every form
 - **Category:** Security / integrity
 - **Statement:** WHEN the bash guard decides a case of the shell corpus, THE bash guard SHALL give the decision and the rule number that the case expects for the caller in question, within the threshold.
-- **Metric:** (a) cases with another decision or rule number than expected, counted for the Claude Code hook, and cases with another decision for the Copilot guard hook and the sdd MCP server; (b) of the 197 cases that the corpus allows at commit `b72a877`, those that are no longer allowed; (c) rows without a case: for C013-REQ-101 a refused case per row and each of `log`, `diff` and `grep` that the row names; for C013-REQ-102 a refused case per row and each of `sdd`, ripwire, ast-grep and `git`; for C013-REQ-103 a refused case per row, with a command of the sdd CLI, and for rows 11 to 13 one whose first word is `sdd`; for C013-REQ-104 a refused case per place, and for the script one each with `node` and `node.exe`; for rows 1 to 12 of C013-REQ-106 an allowed case per row, and for its row 13 a case with `form_only` (C013-IF-002) for each of C013-REQ-102, C013-REQ-103 and C013-REQ-104
+- **Metric:** (a) cases with another decision or rule number than expected, counted for the Claude Code hook, and cases with another decision for the Copilot guard hook and the sdd MCP server; (b) of the 197 cases that the corpus allows at commit `b72a877`, those that are no longer allowed; (c) rows without a case: for C013-REQ-101 a refused case per row and each of `log`, `diff` and `grep` that the row names; for C013-REQ-102 a refused case per row and each of `sdd`, ripwire, ast-grep and `git`; for C013-REQ-103 a refused case per row, with a command of the sdd CLI, and for rows 11 to 13 and 16 one whose first word is `sdd`; for C013-REQ-104 a refused case per place, and for the script one each with `node` and `node.exe`; for C013-REQ-108 a refused case each in Bash and PowerShell; for rows 1 to 12 of C013-REQ-106 an allowed case per row, and for its row 13 a case with `form_only` (C013-IF-002) for each of C013-REQ-102, C013-REQ-103 and C013-REQ-104
 - **Threshold:** (a) 0, (b) 0, (c) 0
-- **Method:** the corpus test and the corpus replay suite (C002-REQ-606). Each new case names its requirement and row in its `note`. A case of C013-REQ-104 is limited to `win32`, as path cases are. A case that is refused only for a form carries a mark of its own, and for a marked case the replay for the sdd MCP server expects `allow` by C013-REQ-106, row 13; the command text is not searched for forms. The `--cwd` case of C013-REQ-104 is not marked, because the server refuses it too, by C002-REQ-521. The replay runs what the server allows, so a marked case changes nothing in the fixture when its words are taken as read
+- **Method:** the corpus test and the corpus replay suite (C002-REQ-606). Each new case names its requirement and row in its `note`. A case of C013-REQ-104 is limited to `win32`, as path cases are. A case that is refused only for a form carries a mark of its own, and for a marked case the replay for the sdd MCP server expects `allow` by C013-REQ-106, row 13; the command text is not searched for forms. A `--cwd` case of C013-REQ-104 with the folder `/c/repo` alone is not marked, because the server refuses it too, by C002-REQ-521. The replay runs what the server allows, so a marked case changes nothing in the fixture when its words are taken as read
 - **Environment:** REF-WIN, test suite; replay host `win32` (C002-REQ-634)
 - **Rationale:** the checks of G-1 to G-4; ideation §9 (a spelling or a kind of rewriting is missed); C002-NFR-202 sets the same limit for the generated targets; critic CR-4, hint 3. The OpenCode permission rules are no part of the count: that target uses the sdd MCP server (E-33)
 - **DoD:** the item of `dod.md` that names this NFR
@@ -1110,11 +1193,11 @@ No entity and no state machine. The system names in the statements stand in `../
 | Word as typed | A word of the command with its quotes and escapes |
 | Word as read | The same word once its quotes and escapes are taken away; the rules of today judge this one |
 | Command of the sdd CLI | A command that the sdd CLI entry of the allowlist can admit: the first word is `sdd`, or the command has a script word |
-| Script word | The second word, as read, of a command whose first word is `node`, or `node.exe` in any letter case, if the part of the second word behind its last `/` or `\` is `sdd.mjs`. This is the test of the sdd CLI entry itself (`src/hooks/guard-bash.ts:146` and `:151`, `src/io/paths.ts:170`) |
+| Script word | The second word, as read, of a command whose first word is `node`, or `node.exe` in any letter case, if the part of the second word behind its last `/` or `\` is `sdd.mjs` and the word does not start with `-` (C013-REQ-108). But for that last condition this is the test of the sdd CLI entry itself today (`src/hooks/guard-bash.ts:146` and `:151`, `src/io/paths.ts:170`) |
 | Form | A spelling in the tables of C013-REQ-102 to C013-REQ-104, or one that joins a table: the word that runs is another than the word as read, or the word is split, dropped or cut, or the bash guard cannot tell |
 | Form that joins a table | A form that no row of C013-REQ-102 or C013-REQ-103 names and that the record of C013-NFR-002 shows to be rewritten: in a Bash command by Bash or zsh, in a PowerShell command anywhere between the typed command and the program. It joins only if no row of C013-REQ-106 and no case that the corpus allows at commit `b72a877` holds it. Otherwise the command stays allowed, and a defect of this spec decides. Row 10 of C013-REQ-106 holds only its own examples and those of C013-TS-123 here, so a form in another quoted text joins. A form that only a `.cmd` file changes joins for the first word `sdd` only, as in rows 11 to 13 of C013-REQ-103. A path that row 7 of C013-REQ-106 allows is settled (Q-pathform-01): it does not join and needs no defect |
 | Special character | A character or word that a table of C013-REQ-101 to C013-REQ-104 names |
-| Letter, digit | A letter or digit of every language, in every table of this spec; an accent that is a character of its own counts as a letter. Where a table names single letters, only these count |
+| Letter, digit | A letter or digit of every language, in every table of this spec, but not in cases a and b of C013-REQ-104; an accent that is a character of its own counts as a letter. Where a table names single letters, only these count |
 | White space | Space, tab, line feed, vertical tab, form feed, carriage return, U+0085, every other space character of Unicode (category Zs) such as the no-break space, U+2028, U+2029 and U+FEFF. `trim()` of JavaScript removes all of them but U+0085 |
 | Line break | A line feed, a carriage return, or a carriage return with a line feed |
 | Control character | U+0000 to U+001F and U+007F to U+009F |
@@ -1135,7 +1218,7 @@ table "Order of the checks".
 - **Kind:** hook protocol, delta to C001-IF-07 §3 and §4 and to C002-IF-008 §1
 - **Provider:** C013-COMP-001
 - **Consumers:** C013-COMP-002, C013-COMP-003; the Architect agents, which read the reason
-- **Realizes:** C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-105, C013-REQ-106
+- **Realizes:** C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-105, C013-REQ-106, C013-REQ-108
 
 #### Options of `decideBash()`
 | Option | Value | When absent | Meaning |
@@ -1166,7 +1249,7 @@ The first refusal ends the decision. Steps 1, 3, 4 and 5 are the checks of today
 |---|---|---|---|---|
 | 1 | `tokenise()` finds a compound command | always | `GUARD-BASH-002` | 1 |
 | 2 | a path that Git Bash changes (C013-REQ-104) | Bash command, `expands` and `windows` true, every later part of the pipe a pipe-only entry | `GUARD-BASH-001` | 2 |
-| 3 | the first command matches no entry of the allowlist; the `git` entry refuses the words of "Git words" below | always | `GUARD-BASH-001`, before a pipe `GUARD-BASH-002` | 3 |
+| 3 | the first command matches no entry of the allowlist; the `git` entry refuses the words of "Git words" below, and the sdd CLI entry takes no word that starts with `-` as its script (C013-REQ-108) | always | `GUARD-BASH-001`, before a pipe `GUARD-BASH-002` | 3 |
 | 4 | a later part of the pipe is no pipe-only entry | always | `GUARD-BASH-002` | 1 |
 | 5 | `install`, Serena folder, `--cwd` (C002-REQ-325, C002-REQ-517, C002-REQ-521) | command of the sdd CLI | `GUARD-BASH-001` | 3 |
 | 6 | a form of C013-REQ-102 or C013-REQ-103 | `expands` true | `GUARD-BASH-001` | 4 to 9 |
@@ -1208,7 +1291,7 @@ The frame stays: `<RULE>: <tool> on "<command>" denied — <reason>. Allowed: <s
 others, by row:
 
 ```text
-2                         the shell changes the path `<path>`, which starts with "/"; type it from its drive letter on: C:/…
+2                         the shell can change the path `<path>` at a "/"; type it from its drive letter on: C:/…
 4                         PowerShell has no spelling that passes `<form>` on unchanged in this command; write the text without it
 4, caller "claude-hook"   PowerShell has no spelling that passes `<form>` on unchanged in this command; write the text without it, or give it as it stands to the Bash tool, where this session has it
 5                         the shell may not read `<form>` as the guard does; write the command without it
@@ -1221,7 +1304,7 @@ others, by row:
 - `<path>` is the path as read. In the reason of row 6 `node <path>/sdd.mjs` stands as written here: the bash guard does not know the path.
 - `<form>` is the first form of its row of C013-REQ-105, as typed: a `$` with the name, number, bracket, quote or sign that belongs to it, such as
   `$HOME`, `${x}` or `$5`; a brace group; the text from one `%` to the next; the word `--`, a word of row 5 of C013-REQ-103 or one that begins with
-  `--%`; an empty word; a closing quote with the character behind it; else the character or the pair that the row names. In row 4 it is the mark of row
+  `--%`; the `~` alone of a word of row 16 there, and the `--%` of row 17 without its quotes; an empty word; a closing quote with the character behind it; else the character or the pair that the row names. In row 4 it is the mark of row
   7a where no kind of quotes keeps the word.
 - The message stays one line: a control character, and white space other than a space, is shown by its code, such as `U+000A` or `U+00A0`, and a form of
   more than 40 characters is cut with `…`.
@@ -1278,8 +1361,8 @@ argument. The tracked bundle is built again (E-19). C013-REQ-107 changes two doc
 - **Name:** `src/hooks/guard-bash.ts` › `decideBash()`
 - **Status:** modified
 - **Responsibility:** as before (part of C002-COMP-012), plus: refuse in every spelling the git options that write a file or start a program, the paths
-  that Git Bash changes and the words that a shell rewrites, in the order of C013-IF-001, and say how the command is to be typed
-- **Realizes:** C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-105, C013-REQ-106, C013-NFR-001
+  that Git Bash changes, an option of `node` in the place of the script and the words that a shell rewrites, in the order of C013-IF-001, and say how the command is to be typed
+- **Realizes:** C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-105, C013-REQ-106, C013-REQ-108, C013-NFR-001
 - **Interfaces:** C013-IF-001
 - **Depends on:** `src/io/paths.ts` for `IS_WINDOWS` and `isCommand()`, unchanged; no component of this change
 - **Owned data:** the exported lists of allowed commands and refused git options, unchanged
@@ -1360,6 +1443,6 @@ flowchart TD
 - **Two lines stay.** `tests/integration/contracts/claude-behaviour.test.ts` looks in `guard-bash.ts` for `if (entry) {` and `const dialect = dialectOf(tool);`
   and needs each exactly once.
 - **CHG-010.** Its check of free text runs directly before step 6, so that the reason with the file form comes first (C010-REQ-506). Its list of gaps of the
-  OpenCode rules (C010-IF-011 §7) then names the forms of every word, not of free text only. C010-REQ-506 still refuses a typographic quotation mark
-  anywhere in a free text for PowerShell; unless it takes over rows 7a and 7b of C013-REQ-103, `"it’s done"` is refused again (review CR-5). All of
-  this belongs to the revision of CHG-010 that ideation §5 announces.
+  OpenCode rules (C010-IF-011 §7) then names the forms of every word, not of free text only. The revision of CHG-010 that ideation §5
+  announces was approved on 2026-12-10: C010-REQ-506 takes its forms from here, rows 16 and 17 of C013-REQ-103 included, and refuses the free texts with a `/`
+  that row 7 of C013-REQ-106 lets pass and Git Bash can change.

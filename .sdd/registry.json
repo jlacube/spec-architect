@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-10T19:49:21Z",
+  "generated_at": "2026-12-10T21:15:51Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3835,7 +3835,18 @@
         },
         "last_report": null
       },
-      "defects": [],
+      "defects": [
+        {
+          "id": "D-001",
+          "ref": "C010-REQ-506",
+          "summary": "Row 3, places a to c, misses texts in which two shapes meet or a letter outside ASCII stands first, such as (-n/x, a=-n/x and é/x: Git Bash probably changes them, by reading from S-09, B-407 and B-423; CHG-013 solved the same for paths by naming what passes (C013-REQ-104)",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-10",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        }
+      ],
       "waivers": []
     },
     {
@@ -3937,12 +3948,12 @@
         },
         "10-spec": {
           "status": "approved",
-          "approved_hash": "sha256:f6414e658270df3d1e0a9cef6287309321d07739c8fcc128226120f9be2cb54f",
+          "approved_hash": "sha256:5edad6644808a2ca941555fe2de684cccf588dcc8477342c2094a05ba9e99b6c",
           "approved_at": "2026-12-10",
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "approved",
+          "status": "in-review",
           "approved_hash": "sha256:fd7e5fef6517622af11c2bfae969852ec021b2f21532954209b434c1edc7444b",
           "approved_at": "2026-12-10",
           "approved_by": "Jerome LACUBE"

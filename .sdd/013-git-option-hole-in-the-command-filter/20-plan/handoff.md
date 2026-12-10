@@ -77,7 +77,7 @@ CHG-013 is a lite change, so its tasks are sections of `plan.md` without frontma
 - Every task other than C013-T-007 is `done` before C013-T-007 runs `sdd archive 013`.
 - `docs/chg013-evidence.md` holds the evidence of C013-DOD-001 to C013-DOD-005 and of DOD-G-01 to DOD-G-07.
 - No open defect of CHG-013.
-- `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-107.
+- `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-108.
 - C013-DOD-006 is proved after the push of P-01, which may come after the archive.
 
 ### After the last task

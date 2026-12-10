@@ -2,24 +2,26 @@
 artifact: critic-report
 change: CHG-013
 phase: 20-plan
-reviewed_ids: [C013-T-001, C013-T-002, C013-T-003, C013-T-004, C013-T-006, C013-RISK-001, C013-RISK-003, C013-RISK-010, C013-TC-001, C013-TC-006, C013-TC-010, C013-TC-024, C013-TC-031, C013-TC-033, C013-REQ-105, C013-REQ-106, C013-NFR-001, C013-NFR-002, C013-IF-001, C013-IF-002, C013-DOD-003, C013-DOD-005, C013-DOD-006]
+reviewed_ids: [C013-T-001, C013-T-002, C013-T-003, C013-T-004, C013-T-006, C013-T-007, C013-TC-012, C013-TC-022, C013-TC-031, C013-TC-035, C013-TS-112, C013-TS-122, C013-TS-131, C013-REQ-104, C013-REQ-108, C013-NFR-001, C013-DOD-001, C013-DOD-002, C013-RISK-003, C013-RISK-009]
 ---
 # Critic report — CHG-013 20-plan
 
 First review: all of `plan.md` and `handoff.md`, held against the approved `10-spec/spec.md` and `10-spec/dod.md`. Re-review 1: what the fixes changed or brought in,
-with the IDs linked to it (`reviewed_ids`). Everything was checked by reading at commit `580bf22` plus the uncommitted plan; no refused spelling was run.
+with the IDs linked to it (this file at commit `677e5a9`, `reviewed_ids`). Revision 1: the plan lines for rows 16 and 17 of C013-REQ-103 and what they touch. Re-review of Revision 1: CR-10, CR-11 and the lines for D-004.
+Closing check of Revision 1: CR-12 and the places of C013-REQ-108 (the set in `reviewed_ids`).
+Everything was checked by reading, the first two at commit `580bf22` plus the uncommitted plan; no refused spelling was run.
 `sdd lint 013 --phase 20-plan` gives 0 errors and 0 warnings with the released CLI 0.1.1 and with the CLI of this repository. `sdd trace 013` gives 100 % for TR-01 to
-TR-08 and an acyclic task graph.
+TR-08 and an acyclic task graph. Both hold for each version in revision too (released CLI).
 
-Line numbers in the Evidence of CR-1 to CR-7 and in "Checks of the first review" are those of the first version; those in the status lines, in CR-8, CR-9 and in
-"Re-review 1" are those of the present version.
+**Line numbers.** Evidence of CR-1 to CR-7: first version. Status lines of CR-1 to CR-7, evidence of CR-8 and CR-9: version of re-review 1. Status lines of CR-8 and CR-9, evidence of CR-10 and CR-11 and "Revision 1": version of that review.
+Status lines of CR-10 and CR-11, evidence of CR-12 and "Revision 1, re-review": version of that re-review. Status line of CR-12 and "Revision 1, closing check": the version now in revision, with the report lines of C013-T-001 in it.
 
 ## Summary
-Open after re-review 1. The first review had 0 blocker, 3 major and 4 minor; all seven are resolved.
+Open after the closing check of Revision 1. CR-1 to CR-12 (4 major, 8 minor) are resolved; there is no new finding.
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 2 |
+| 0 | 0 | 0 |
 
 ## Findings
 
@@ -149,7 +151,8 @@ Open after re-review 1. The first review had 0 blocker, 3 major and 4 minor; all
   knowledge the fact holds with every configuration, so no harm is expected; but three OpenCode runs rest on this proof.
 - **Suggested fix:** Put an untracked file that holds the searched word into the second repository, as in the fixture, and run the pager spellings there twice: with the configuration of the
   scratch repository and with the user's own. The first repository, where the file is tracked and the script starts, is then the counter-check.
-- **Status:** open
+- **Status:** resolved — as suggested, in step 5 of C013-T-001 (`plan.md:190`). The record shows both runs: no pager with the configuration of the repository (S-09, G-067 to G-072) and with the
+  user's own (G-076 to G-081), and the pager starts where the file is tracked (G-044 to G-051). Fixed before G3; checked in Revision 1.
 
 ### CR-9 — The safety rule leaves out the bench that C013-T-003 orders, and its reason does not hold there
 - **Severity:** minor
@@ -165,70 +168,111 @@ Open after re-review 1. The first review had 0 blocker, 3 major and 4 minor; all
   program starts with the words as read before the bench stops with its error. By reading the harm is small: the bench works in a temporary folder, and a marked case changes nothing.
 - **Suggested fix:** Add the bench to receiver 4 with its own reason: it takes only cases that the server refuses, in a temporary folder. Let C013-T-003 run it after closing step 4,
   because there the replay with stubs shows a missing mark first.
-- **Status:** open
+- **Status:** resolved — as suggested, in receiver 4 (`handoff.md:32-33`) and in the verification of C013-T-003 (`plan.md:286`). Fixed before G3; checked in Revision 1.
 
-## Re-review 1
-Version of 2026-12-10 after the fixes. Result: CR-1 to CR-7 resolved; new are 0 blocker, 0 major and 2 minor. Not read again: C013-T-005, C013-T-007 and the parts that the
-brief does not name.
+### CR-10 — The paragraph on the decided defects leaves out D-003, so the implementer has two orders for the same word
+- **Severity:** major
+- **Refs:** C013-T-004, C013-T-006, C013-REQ-103, C013-REQ-105, C013-RISK-001
+- **Evidence:**
+  - "D-001 and D-002 took a shorter way, because P-01 decided them before C013-T-002 started: rows 16 and 17 of C013-REQ-103 stand in the spec" — `20-plan/plan.md:68`
+  - letter D: "leaves the command allowed, and stops the work on this form only" — `20-plan/plan.md:53`
+  - D-003 is open: "PowerShell 7 hands \"~/it’s\" on with the home folder when sdd starts from its .ps1 file (S-09, P-455); same cause as D-001" — `change.md:18`; D-004 is open too — `change.md:19`
+  - "so it stays allowed until that defect is decided" — `docs/spikes/S-09-shell-words.md:1487`
+  - row 16: "a word as read without a blank, in quotes or not", with "`~/` or `~\` at its start" — `10-spec/spec.md:181`
+- **Why it matters:** Row 16 refuses `sdd lint "~/it’s"`. Letter D and the record, which C013-T-004 reads for its list C, say that this word stays allowed while D-003 is open. Both texts are in force, so the
+  implementer of C013-T-004 must guess or ask. C013-T-006 starts only with "every defect of CHG-013 closed" (`20-plan/plan.md:380`), so D-003 would go through the five steps, with G2 and G3 a third time, although
+  the answer of P-01 to Q-quotedforms-01 covers it ("a quoted '~' or '~/…' in commands that start with sdd", `10-spec/questions-log.md:16`). The paragraph also does not say that D-004 goes the
+  normal way, so "the list of open rows starts empty" can be read as "no defect is open".
+- **Suggested fix:** Write "D-001, D-002 and D-003 took a shorter way", with row 16 for D-001 and D-003. Add: "D-004 is open and takes the five steps; no Examples row holds its form, so the list is empty all
+  the same", or decide D-004 within this revision. Close the three defects when G2 and G3 are approved. The spec side is CR-15 of `10-spec/90-critic-report.md`.
+- **Status:** resolved — the paragraph names all four defects, what each became and which task builds it (`plan.md:68-71`); D-004 is decided within this revision. The record no longer says that the word of D-003 stays allowed
+  (`docs/spikes/S-09-shell-words.md:1493`). The four defects are still open in `change.md`; C013-T-006 waits for their closing.
 
-**Is the check before the OpenCode replay sufficient?** Yes, for the rows of today.
+### CR-11 — What list C of the record means for C013-T-004 after the revision is not said
+- **Severity:** minor
+- **Refs:** C013-T-004, C013-T-001, C013-TC-011, C013-DOD-001
+- **Evidence:**
+  - "4. Add each form of list C for PowerShell." — `20-plan/plan.md:321`, and "C013-TS-111 runs with each form of list C for PowerShell; with none, the test reports this and passes." — `20-plan/plan.md:323`
+  - C013-TC-011 reads "the list of joined forms at the end of `docs/spikes/S-09-shell-words.md`" — `20-plan/plan.md:495`
+  - the list still holds both words in double quotes: "C013-TS-108 and C013-TS-111 run with the forms of this table." — `docs/spikes/S-09-shell-words.md:1479`
+  - the scenario: "and no row of C013-REQ-103 names it" — `10-spec/spec.md:623`
+  - "C013-T-001 does not run again." — `20-plan/plan.md:69`, while its status is "in-progress" — `20-plan/plan.md:168`
+- **Why it matters:** The two forms of list C are rows 16 and 17 now, so by the spec nothing joins and C013-TS-111 reports "none". By the record and C013-TC-011 the test finds two joined forms and wants a case whose `note`
+  names each. Either way ends in the same refusals, but C013-DOD-001 asks the report to say which of the two it was. The last sentence adds to this: C013-T-001 is still running and its record is not committed, so
+  its lists can follow the decision, and "does not run again" seems to forbid it.
+- **Suggested fix:** Replace the last sentence by: "C013-T-001 ends as planned; no fact is run again. Its list C says 'none' for PowerShell and names rows 16 and 17 as the place of the two forms, and list D names the
+  decision. So step 4 of C013-T-004 adds nothing, and C013-TS-111 reports that the record shows none."
+- **Status:** resolved — "no form of list C is left to join by itself" (`plan.md:70`), and the record gives the two tests a line of their own: "Bash: none. PowerShell: none." (`docs/spikes/S-09-shell-words.md:1490`). The last sentence now says that C013-T-001 ends with the record
+  (`plan.md:71`).
 
-- **What runs.** The rules let through `sdd`, ripwire, ast-grep, the version calls, the eight git verbs and five pipe programs (`plugins/architect/targets/opencode.json:282-320`). The first
-  three are stubs, and the pipe programs are let through only in forms that read. No row without `git` has a redirection outside quotes, also when Git Bash reads a PowerShell row.
-- **No tracked file.** The committed report shows it for a real run, after all path cases: "nothing added to commit but untracked files present"
-  (`docs/releases/opencode/0.0.1/replay-opencode-permissions.json:6639`). No case with `git add` or `git commit` belongs to a caller that the rules let pass. OpenCode's own snapshots are off
-  (`tests/replay/fixtures/opencode/global.json:5`).
-- **The user's git configuration.** It is not isolated, but neither fact depends on it: a pager needs a match in a tracked file, an external diff a changed one. What the configuration starts without an
-  option, such as a file monitor at `git status` or a hook at the commit of the fixture, starts in today's replay as well, and the spec names the limit (`10-spec/spec.md:282`). Only the proof has a gap (CR-8).
-- **The selection.** `decide()` on the whole command keeps at least what OpenCode allows. OpenCode ignores case on Windows, which for these rows makes only its deny rules match more; commands of several
-  parts are always kept. A no-break space around `git log` may be judged otherwise there, but Bash then finds no such program or verb.
+### CR-12 — Step 2 of C013-T-003 leaves the mark off two rows that need it
+- **Severity:** minor
+- **Refs:** C013-T-003, C013-TC-012, C013-RISK-009
+- **Evidence:**
+  - "The mark `form_only` goes to the rows that "How to read the examples" of the spec names, so not to the cases with `/c/repo` behind `--cwd`." — `20-plan/plan.md:278`
+  - the spec now: "with the folder `/c/repo` alone behind `--cwd` have none, and neither has the one with `@/c/fx-data`" — `10-spec/spec.md:314`
+  - the new rows: "sdd trace 001 --write --cwd -n/c/repo" and "sdd trace 001 --write --cwd a=/c/repo" — `10-spec/spec.md:669-670`
+- **Why it matters:** Both rows hold `/c/repo` behind `--cwd`, lie inside the repository as read, and are allowed by the server, so they need the mark. The step says that they get none, and it does not name the one new row that really gets none. The second decision of the corpus test, built in step 1, finds
+  the mistake, so it costs one failed run. Two sentences of the spec have the same fault (CR-20 of the spec report).
+- **Suggested fix:** End the sentence after "of the spec names", or repeat the words of the spec: "so not to the cases with `/c/repo` alone behind `--cwd`, nor to the one with `@/c/fx-data`".
+- **Status:** resolved — the sentence ends with "of the spec names, and to no other" (`plan.md:281`), so the spec alone says which rows get the mark.
 
-**Is it buildable?** Yes. `globMatch()`, `decide()` and the corpus are in the file (`tests/integration/cap02/permissions.test.ts:90`, `:96`, `:257`). The stub host gets the project folder
-after the adapter has set up the repository (`tests/replay/adapters/opencode-permissions.ts:577-589`), so it can ask git there. For `git log --outp=x.txt > y.txt` the list needs two file names.
+## Revision 1, closing check
+Version of 2026-12-10 after round 2 of the questions log of the spec. Reviewed: CR-12, the lines for C013-REQ-108 and the counts (`reviewed_ids`). Result: CR-12 resolved; no new finding. The plan changed while it was read: C013-T-001 got its report lines (`plan.md:170`, `:210-212`).
 
-**Does the way with the open rows keep every commit green?** Yes. Followed for an allowed row that gets refused, an advice that changes, a harmless row that goes, and one of the 197 cases:
+- **C013-REQ-108.** C013-T-002 implements it, with a target in `sddCli()` (`plan.md:226`), the six cases (`:232`), C013-TS-131 and C013-TC-035 (`:219`, `:473`). The Verification of the task runs the three test files of C013-TC-035. C013-T-003 then makes one function of the test for the script word; the condition on `-` belongs to it by the definition of "Script word". C013-T-007 and
+  `handoff.md:80` name C013-REQ-101 to C013-REQ-108.
+- **Numbers.** 316 rows in the twelve outlines and 84 places are right (count by scenario: spec report, "Revision 1, closing check").
+- **Replays.** The native rules of OpenCode let `node` pass for `node -v` and `node --version` only (`plugins/architect/targets/opencode.json:309-310`), so none of the six new cases runs there. The server refuses them, so they have no mark and start nothing.
+- **For the implementer, no finding.** Step 3 of C013-T-002 runs the new tests on the guard of today. There the server still lets `node --import=./.sdd/tools/sdd.mjs` pass and starts it. That is harmless as long as no test creates this file; today none does. C013-TC-035 should keep it so.
+- **What the open findings of the spec report would change here.** CR-21: one more row in C013-TS-112, so 317 rows (`plan.md:505`). CR-22: four facts more; C013-T-001 is done, so C013-T-003 would run them before its step 4, and "its facts are not run again for this" (`plan.md:71`) stays true for the old ones.
 
-- Before the edit of the spec the old row is listed. After it the new row is listed too, and a listed row may be missing in the spec. The guard commit then takes both off the list.
-- `examplesOf()` and `differences()` (`tests/integration/chg007/outline.ts:33`, `:42`) compare rows in order, so leaving listed rows out on both sides works. Count (c) reads the same list.
-- The plan lets only `shell-forms.test.ts` and `shell-reasons.test.ts` read the Examples. The files of C013-TS-104, C013-TS-120, C013-TS-125 and C013-TS-126 read no spec file today, so an edit of the spec cannot break them.
-- **For the conductor, no finding.** One test of `npm test` lints a copy of `.sdd/`: a change whose current phase is approved must have no error and no warning
-  (`tests/integration/cli/frontend.test.ts:211`). While the spec is in revision, CHG-013 is left out. From G2 on the stale plan is linted too. New or moved rows in an existing outline give no
-  finding there, and neither does an open defect or a reopened task. A new scenario would: it needs its row in the Test mapping before G2 is recorded.
+## Revision 1, re-review
+Version of 2026-12-10 after the fixes of Revision 1, with the answer to D-004. Reviewed: the changed lines of `plan.md` and the IDs linked to them. Result: CR-10 and CR-11 resolved; new are 0 blocker, 0 major and 1 minor.
 
-**Does `tests/guards/open-rows.ts` fit the copy of `claude-behaviour.test.ts`?** Yes. The copy takes the whole folder (`claude-behaviour.test.ts:27`). It runs only files whose path has `path-corpus`, `serena`
-or `bash-corpus`, and by the plan none of them imports the list (`plan.md:487-488`). The name does not match either, and it is no `.test.ts` file, so the runner does not pick it up (`scripts/test.mjs:30`).
+- **D-004.** C013-T-003 builds the wider paths in step 2 of the guard, as `plan.md:70` says, and needs no new target: the rule compares text, and the rows stand in C013-TS-112 and C013-TS-122, which the task already has. Row 7 makes the facts letter E.
+- **Numbers.** 306 rows in the eleven outlines is right (count by scenario: spec report, "Revision 1, re-review"). The 82 places of count (c) do not change, because C013-REQ-104 keeps its three places and the script its two spellings of `node`.
+- **Replays.** The new refused rows have `node` or `sdd` as their first word, and the two new allowed rows with `git` only read, so "Check before the OpenCode replay" stays as it is.
 
-## Checks of the first review
-- **Paths, scripts, options.** Every target file, npm script, test filter and replay option exists; `--version 0.0.1` writes to the four report paths named, and without it the default is
-  the version of `plugin.json` (0.1.1).
-- **Counts.** The corpus at `b72a877` has 197 allowed cases. The eleven outlines have 287 rows. Count (c) gives 9 + 36 + 16 + 4 + 12 + 3 = 80 places.
-- **Tests that the new cases break.** All readers of the shell corpus were searched; beyond the three files in the plan's table none breaks (`writing-commands.test.ts`, `permissions.test.ts`,
-  `expect.test.ts`, `TS-1125.test.ts`, `opencode-decision.test.ts` read fixed IDs or only look for the presence of cases).
-- **State between C013-T-003 and C013-T-004.** PowerShell commands are judged as today, and the second decision with `expands: false` equals today's rules, so no existing refused case needs a mark.
-- **Order.** Facts stand before rules; C013-TS-121 and C013-TS-124 pass on the guard of today; the corpus tasks of CHG-004 are named in preconditions, risk and hand-off; no remote branch
-  holds a commit of the two spec folders today.
-- **Two lines that must stay** (`if (entry) {`, `const dialect = dialectOf(tool);`) and the copy without `.sdd/` in `claude-behaviour.test.ts` are described correctly.
+## Revision 1
+Version of 2026-12-10 in revision. Reviewed: the changed lines of `plan.md` and the IDs linked to them: C013-T-001, C013-T-003 to C013-T-006, C013-RISK-001, C013-RISK-003, C013-TC-009 to C013-TC-011, C013-TC-015, C013-TC-018, C013-TC-023, C013-TC-027, C013-TC-029, C013-TC-031, C013-TC-032,
+C013-REQ-103, C013-REQ-105, C013-REQ-106, C013-NFR-001, C013-NFR-002, C013-DOD-001, C013-DOD-003; `handoff.md` has no change. Result: CR-8 and CR-9 resolved; new are 0 blocker, 1 major
+and 1 minor.
+
+- **Numbers.** All three are right. The eleven outlines named under "How the rows are tested" have 32 + 10 + 4 + 36 + 46 + 32 + 37 + 18 + 52 + 7 + 23 = 297 rows (C013-TS-101, 102, 103, 106, 107, 109, 110, 112, 121, 122,
+  123): 287 before, 7 new in C013-TS-110 and 3 in C013-TS-123. The seven new rows of C013-TS-115, C013-TS-118 and C013-TS-129 belong to the reasons and need no corpus case. C013-REQ-103 has 18 rows (1 to 6, 7a, 7b,
+  8 to 17), and 9 + 36 + 18 + 4 + 12 + 3 = 82.
+- **Is it clear that nothing is reopened?** Yes for D-001 and D-002: C013-T-002 to C013-T-004 are `todo`, rows 16 and 17 are built by C013-T-004 in step 3, and the list of open rows starts empty. That is true for D-003 and
+  D-004 as well, since no Examples row holds their forms. What is not clear is the word of D-003 (CR-10), list C and the end of C013-T-001 (CR-11).
+- **Step 3 of C013-T-004.** Agrees with the rows: 16 for the first word `sdd` only, 17 for every command, both on the word as read. `tokenise()` returns the word as read, so nothing else is needed. Step 5 takes the order
+  from the table of C013-REQ-105 and needs no change.
+- **Commits.** The edited spec breaks no test of today: the two test files that read the Examples do not exist before C013-T-002. The new refused rows start nothing in the replays: the server gets a script
+  that does not exist or a usage error, and no new row has `git` as its first word, so the list of "Check before the OpenCode replay" stays as it is.
+- **C013-T-005.** It writes the sentence of C013-REQ-107 as the spec gives it. CR-14 of the spec report changes that sentence, not the task.
+
+## Re-review 1 and checks of the first review
+Both sections stand unchanged in this file at commit `677e5a9`, the version that P-01 approved with G3, under "Re-review 1" and "Checks of the first review".
 
 ## Rubric
-State after re-review 1. "First review" marks a row that the fixes do not touch.
+State after the closing check of Revision 1. "First review" marks a row that neither the fixes nor the revision touch.
 
 | Rubric | Item | Result |
 |---|---|---|
-| plan | P1 Every requirement covered by a task | pass: first review |
-| plan | P2 Each task has targets, verification and done-checks | CR-9 |
-| plan | P3 Dependency graph acyclic, milestones coherent | pass: a defect of letter D no longer stops the chain |
-| plan | P4 Every scenario maps to a planned test | pass: 30 of 30; the sample cases stand in the right tasks |
-| plan | P5 Risks cover the hotspots touched | CR-8 |
-| plan | P6 Rollout and rollback stated | pass |
-| plan | P7 ADRs for every remaining technical decision | n/a: the decisions stand in C013-IF-001 and C013-IF-002 of the approved spec; the plan adds none |
-| dod | O1 Every REQ and NFR covered | pass: first review |
-| dod | O2 Evidence types fit the statements | pass: C013-DOD-005 and C013-DOD-006 have their evidence now |
-| dod | O3 Global items referenced | pass: first review |
+| plan | P1 Every requirement covered by a task | pass: C013-REQ-108 by C013-T-002; rows 16 and 17 of C013-REQ-103 by C013-T-004, the paths of C013-REQ-104 by C013-T-003 |
+| plan | P2 Each task has targets, verification and done-checks | pass: CR-9, CR-11 and CR-12 resolved |
+| plan | P3 Dependency graph acyclic, milestones coherent | pass: CR-10 resolved; `sdd trace 013` gives an acyclic graph |
+| plan | P4 Every scenario maps to a planned test | pass: 31 of 31, C013-TS-131 by C013-TC-035 |
+| plan | P5 Risks cover the hotspots touched | pass: CR-8 resolved; C013-RISK-009 covers a wrong mark |
+| plan | P6 Rollout and rollback stated | pass: the rule on pushes waits for C013-T-002, so it covers the third gap too |
+| plan | P7 ADRs for every remaining technical decision | n/a: the decisions stand in C013-IF-001 and C013-IF-002 of the spec; the plan adds none |
+| dod | O1 Every REQ and NFR covered | pass: C013-DOD-001 covers C013-REQ-108 |
+| dod | O2 Evidence types fit the statements | pass: C013-DOD-005 and C013-DOD-006 have their evidence now; CR-11 resolved |
+| dod | O3 Global items referenced | pass: DOD-G-06 counts eight requirements |
 
 ## Why no further findings
-**Plan.** The changed parts of five tasks, the closing steps, the new check, the way of a defect and the two risks were held against the adapter, the session driver, the test runner, `npm run check`, the bench
-and the approved spec. Targets, verification and "Done when" name the same files and rows. The two new tests run before the replay that they protect, in each of the three guard commits. What is left is the proof
-of one fact (CR-8) and one receiver that the safety rule forgets (CR-9).
+**Plan, closing check.** Every line of the plan and the hand-off that names C013-REQ-108, C013-TS-131, C013-TC-035, the mark, a row count or a range of requirements was read against the spec. The new requirement is one more condition in a function that C013-T-002 changes anyway, so it needs no task, file or order of its own. The strategy and the intent of C013-T-002 name gap 1 only,
+but target, cases, tests and "Done when" leave nothing to guess.
 
-**DoD.** Only C013-DOD-003, C013-DOD-005 and C013-DOD-006 are touched. The review of the record covers lists C and D, the reports come from the committed bundle, and the state before the push is recorded
-beside the state after it.
+**DoD, closing check.** C013-DOD-001 takes C013-TS-131 into its range, and count (c) of C013-DOD-002 can be met: C013-TS-131 has refused rows in Bash and in PowerShell.
+
+**Plan and DoD, earlier versions.** What Revision 1 and its re-review checked stands in their own sections; the paragraphs for re-review 1 stand in this file at commit `677e5a9`.

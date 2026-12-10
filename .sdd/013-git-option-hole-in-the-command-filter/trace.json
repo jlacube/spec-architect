@@ -1,12 +1,12 @@
 {
   "change": "CHG-013",
-  "generated_at": "2026-12-10T17:32:52.479Z",
+  "generated_at": "2026-12-10T20:53:32.496Z",
   "nodes": [
     {
       "id": "C013-AC-101.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 303,
+      "line": 333,
       "title": "Each spelling of a git option that writes a file or starts a program is refused",
       "content_hash": "sha256:da9f48a42c20310ced693d8ce37099de4be6964ec1433bfeae486efcc3e51ca4"
     },
@@ -14,7 +14,7 @@
       "id": "C013-AC-101.2",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 380,
+      "line": 410,
       "title": "Every caller for Architect agents refuses them, and only Architect agents are judged",
       "content_hash": "sha256:55b1c209dd898893f12808a94c58fa9bc1d874cd5f265bbc54d440e4469bcd55"
     },
@@ -22,7 +22,7 @@
       "id": "C013-AC-102.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 409,
+      "line": 439,
       "title": "Each form of the table is refused, whatever program it names",
       "content_hash": "sha256:a7f64789e8b7ef5c934eec198c5574583d179a340890a8d4d6dce36c59f221e6"
     },
@@ -30,7 +30,7 @@
       "id": "C013-AC-102.2",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 511,
+      "line": 541,
       "title": "A form that only the record shows is refused too",
       "content_hash": "sha256:6eadcff05416b02e5e28118d92f5b2d90569a1c1fa8f094b2d53a3bd37f6170d"
     },
@@ -38,15 +38,15 @@
       "id": "C013-AC-103.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 524,
+      "line": 554,
       "title": "Each form that PowerShell or the start file rewrites is refused",
-      "content_hash": "sha256:22bd88949cfa479e3fa55d5897e0cb6d7cb5840f03d05bb37a2ea7b19b42545e"
+      "content_hash": "sha256:273975646f6bc2d7ba3fa261c9c76eb4d5b76211e0c228aa738ed71c4623ba87"
     },
     {
       "id": "C013-AC-103.2",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 606,
+      "line": 644,
       "title": "A PowerShell form that only the record shows is refused too",
       "content_hash": "sha256:ed980353408b74cc435ff0378494bdc7dd46ce968634c243b3be050f4ba00aba"
     },
@@ -54,15 +54,15 @@
       "id": "C013-AC-104.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 617,
-      "title": "On Windows a leading \"/\" is refused at the three places where the guard judges a path",
-      "content_hash": "sha256:8142ea1e294c280a3a6ed0430233ec87286d4183487fb64cef297dd4c0b4a0b8"
+      "line": 655,
+      "title": "On Windows a path that Git Bash can change is refused at the three places where the guard judges a path",
+      "content_hash": "sha256:44d80b7006b7fd30aee0aada12e158dd3a5a265da4601ee434547b85b646dae3"
     },
     {
       "id": "C013-AC-104.2",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 646,
+      "line": 693,
       "title": "Elsewhere nothing changes",
       "content_hash": "sha256:5f78769423b35846635175acc57db2519cdaebe5703b8994ca00686e2b84eb3b"
     },
@@ -70,23 +70,23 @@
       "id": "C013-AC-105.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 661,
+      "line": 708,
       "title": "The refusal has the number and the reason of the first row that applies",
-      "content_hash": "sha256:60fb11efc3b1d3745c6d9fd5300756f8812185efc4aeda2ad7144ad8fd5b3feb"
+      "content_hash": "sha256:b296cb280c7383275f68f4a3db66aa96de598eb111618fb154c91b77bf212a23"
     },
     {
       "id": "C013-AC-105.2",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 813,
+      "line": 866,
       "title": "The spelling that the refusal names passes",
-      "content_hash": "sha256:b8e84797a17f78d0a2bf3b56f01c702c17265aa15570933c8b2756631228a65d"
+      "content_hash": "sha256:3d5d14d39b0f18a4cd43ec3d6dc681bdd837d66ce8b056ad5c59602153e00f3e"
     },
     {
       "id": "C013-AC-105.3",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 855,
+      "line": 911,
       "title": "Through the Copilot guard hook no reason names a tool",
       "content_hash": "sha256:25bc0bb10b22c68edfaec0cac2ecc04d43e0af78c0d22372a3fa89ffa42c3f6d"
     },
@@ -94,15 +94,15 @@
       "id": "C013-AC-106.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 872,
+      "line": 928,
       "title": "The spellings of the table pass",
-      "content_hash": "sha256:22b1757f42f9d8d7837be6871f6d297a8cd41760d65c22457be9e04c3a461ff2"
+      "content_hash": "sha256:9b3e78deac8e42b5c098451ed6b1eee9c576602a267125f10db9f41c0a183e67"
     },
     {
       "id": "C013-AC-106.2",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 981,
+      "line": 1044,
       "title": "No command that the corpus allows today is lost",
       "content_hash": "sha256:334a9d46124f3d0e94317a99e1420e4e24c58b477a6df955c4e96b8a792dd6cf"
     },
@@ -110,7 +110,7 @@
       "id": "C013-AC-106.3",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 990,
+      "line": 1053,
       "title": "The sdd MCP server refuses nothing for a form alone",
       "content_hash": "sha256:fd28500da82b3417121c3580a9771ca94af0d3d7daaad891dc668cc62b90f25c"
     },
@@ -118,9 +118,17 @@
       "id": "C013-AC-107.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 1034,
+      "line": 1116,
       "title": "The documents state the rules and the limits",
-      "content_hash": "sha256:765fd2458ddf9b34066c60d6a1da28331344d2c39e7a6d9519405e8841763391"
+      "content_hash": "sha256:60bf93236e757e4f917229bcf664c4bf589c7e44209ac304a4a01bfcc8771943"
+    },
+    {
+      "id": "C013-AC-108.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1097,
+      "title": "A command in which an option of node stands in the place of the script is refused for every caller",
+      "content_hash": "sha256:73279a24e9145db465b8c8e44bf23d553d88e3daff799414a7ce24c8306b0a03"
     },
     {
       "id": "C013-CAP-01",
@@ -128,21 +136,21 @@
       "file": "10-spec/spec.md",
       "line": 20,
       "title": "Commands judged as they run",
-      "content_hash": "sha256:e5a15b41f9a68ffaaea5984c5cc8b319f1ff2f2c9a1d4224183ac6b3b25a995e"
+      "content_hash": "sha256:bd29de08c86cef28bb8f4a6e7300bf7114c5d67b453a42ce2657ff32a69220dd"
     },
     {
       "id": "C013-COMP-001",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1277,
+      "line": 1360,
       "title": "Bash guard core",
-      "content_hash": "sha256:b50b141b9becaeb1b7b4cd1220168d753ec04805559971b6a6e52c4d538d42a2"
+      "content_hash": "sha256:b511277e7be23067d080c3824440b72d0d3601ee271ec149327646bae04c4676"
     },
     {
       "id": "C013-COMP-002",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1289,
+      "line": 1372,
       "title": "Guard callers",
       "content_hash": "sha256:5c7d4414871920f45f3353c2155bceb7599ab6f0723f88261ed714ef1ab7ccb7"
     },
@@ -150,7 +158,7 @@
       "id": "C013-COMP-003",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1301,
+      "line": 1384,
       "title": "Shell corpus and replay expectation",
       "content_hash": "sha256:5b07e0df8e0cc8e4f831973d5a7a78cb03c95e2337c6dc3effa6ce57867f74dc"
     },
@@ -159,8 +167,8 @@
       "type": "DOD",
       "file": "10-spec/dod.md",
       "line": 14,
-      "title": "Every scenario from C013-TS-101 to C013-TS-126 and from C013-TS-128 to C013-TS-130 is automated and passes on REF-WIN at the final commit; the Linux rows of C013-TS-113 are asked through the option `windows` of C013-IF-001. The report says for C013-TS-108 and C013-TS-111 which form of the record each one ran with, or that the record shows none",
-      "content_hash": "sha256:c837717af0903885832803a4daa1f630e7c263f21fff6dbb6e4424ef0be9bde0"
+      "title": "Every scenario from C013-TS-101 to C013-TS-126 and from C013-TS-128 to C013-TS-131 is automated and passes on REF-WIN at the final commit; the Linux rows of C013-TS-113 are asked through the option `windows` of C013-IF-001. The report says for C013-TS-108 and C013-TS-111 which form of the record each one ran with, or that the record shows none",
+      "content_hash": "sha256:8e6f6bb5f48b715416824fdf94a883dc56b2f3bf91c4ddca89602c88b4ae6966"
     },
     {
       "id": "C013-DOD-002",
@@ -206,15 +214,15 @@
       "id": "C013-IF-001",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1134,
+      "line": 1217,
       "title": "Bash guard: options, order of the checks, git words, reasons",
-      "content_hash": "sha256:d1f97259bf613a071e37c3970d273b55c571a5a371bda63238b5cca59d989b5e"
+      "content_hash": "sha256:ea6fd06a7a45c2807840614f4c8d2c0bc6e3352487379b2c31200c83bbfcff49"
     },
     {
       "id": "C013-IF-002",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1231,
+      "line": 1314,
       "title": "Shell corpus and replay: platform field, mark for a form, expectation",
       "content_hash": "sha256:a956bc6103ea4284f0207c88b233d367f1dbdb95bf91bd8bc8bd491f9c959ac8"
     },
@@ -222,15 +230,15 @@
       "id": "C013-NFR-001",
       "type": "NFR",
       "file": "10-spec/spec.md",
-      "line": 1073,
+      "line": 1156,
       "title": "No wrong decision over a corpus that holds every form",
-      "content_hash": "sha256:f2f0ed54e327bd3b972c32da58e0d31313e0cec0f48369e1d149bef5bab52cde"
+      "content_hash": "sha256:a2cbaee95fd87d3dc89982d5f541d5bfec366d3c653e1ee6fe089e854ba97c3e"
     },
     {
       "id": "C013-NFR-002",
       "type": "NFR",
       "file": "10-spec/spec.md",
-      "line": 1083,
+      "line": 1166,
       "title": "Shell facts tested before the rules are written",
       "content_hash": "sha256:9f33ed308c9d90e08db32e65ba4598ee9ab83b835b3958e5e72fd7befa205380"
     },
@@ -247,7 +255,7 @@
       "id": "C013-REQ-101",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 104,
+      "line": 105,
       "title": "Git options that write a file or start a program, in every spelling",
       "content_hash": "sha256:bead3a1c19cdb3cdf09fcea7b0672df900af5ab19d068bdc38ee5a79bd8531c8"
     },
@@ -255,7 +263,7 @@
       "id": "C013-REQ-102",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 124,
+      "line": 125,
       "title": "Words that Bash or zsh rewrites",
       "content_hash": "sha256:27756fc456a3d4fa6581a2efc2561e6b8631d1905cc82399303c80fbc1c67f39"
     },
@@ -263,47 +271,55 @@
       "id": "C013-REQ-103",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 154,
+      "line": 155,
       "title": "Words that PowerShell or the start file of the CLI rewrites",
-      "content_hash": "sha256:1d177c4258facd9ad6b623895b2a84438ffbb9ec823e95b4e111bd254ccef67b"
+      "content_hash": "sha256:af2242a8e9de863d0129f3ceaaf4760d517d1bbb951e4dbaaed48a58b48b10e5"
     },
     {
       "id": "C013-REQ-104",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 196,
+      "line": 203,
       "title": "Paths that Git Bash changes",
-      "content_hash": "sha256:43636f1cf2a24c533fee2e50f45cf72d139705c70d64c39def0fb4e580e0c44f"
+      "content_hash": "sha256:f4938467e4c182cab7235739f88a94c74aff43bd76bf05ec0da9b72f19725192"
     },
     {
       "id": "C013-REQ-105",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 213,
+      "line": 233,
       "title": "The refusal names the form and the spelling that passes",
-      "content_hash": "sha256:9a31cc6e74ef0414472ba39417ae65d284f048175ad9b3da2b4bbc7a852b843b"
+      "content_hash": "sha256:4faf93f1fb2d055799b16c5645f5057934cc7fe708edb7c82434739522ac8b9a"
     },
     {
       "id": "C013-REQ-106",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 244,
+      "line": 265,
       "title": "Spellings that stay allowed",
-      "content_hash": "sha256:c16947c2814aaf1d27d3da692376d4dbd54b5bc36670cfaf856175be6dad7628"
+      "content_hash": "sha256:da945b937fae4507464683b517c677fc830de34ad7c0478ac0e384d4b94b39d0"
     },
     {
       "id": "C013-REQ-107",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 269,
+      "line": 299,
       "title": "Rules and limits written down",
-      "content_hash": "sha256:7c23daa3452c25b1423d8e5bd39078346d06f37e4ae4a68e554ba69922d42994"
+      "content_hash": "sha256:a88a1e5f1659a1e3b94df3a1a661eb3cd85c26855064f039a50d512901d83a36"
+    },
+    {
+      "id": "C013-REQ-108",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 290,
+      "title": "An option of node is no script",
+      "content_hash": "sha256:cf8333c391e0b1ecbc4da896b2e31dadb0bf0985aa6b90a6c86d49f7223f1fa0"
     },
     {
       "id": "C013-RISK-001",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 533,
+      "line": 545,
       "title": "The record contradicts the spec: an allowed spelling such as an unquoted `001` is rewritten, or an advice does not work. Concerns C013-COMP-001",
       "content_hash": "sha256:14e7dba32689ee57191fa91c3edc5fc3b9a02deb94eb32f21cdecc8bb53f0a32"
     },
@@ -311,7 +327,7 @@
       "id": "C013-RISK-002",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 534,
+      "line": 546,
       "title": "A spelling of a git option or a form is missed, so a gap stays open in part",
       "content_hash": "sha256:b2b90b4df192f48ba6b2647c5537a2019ce714c56140188d4ef99400a56e3272"
     },
@@ -319,7 +335,7 @@
       "id": "C013-RISK-003",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 535,
+      "line": 547,
       "title": "A refused spelling is run for real and writes a file or starts a program",
       "content_hash": "sha256:6c2880dc5a25c57444838dcaeb7700ed00e8451c4d0fb517992e52060b6cce7b"
     },
@@ -327,7 +343,7 @@
       "id": "C013-RISK-004",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 536,
+      "line": 548,
       "title": "Hotspot `tests/guards/bash-corpus.json`: C004-T-012 and C004-T-013 change the same file, the bundle and the reports in another session on the same branch",
       "content_hash": "sha256:0204f01ac5464ae1c74df6fafeb7f10de586d1647f72b06bf1281f8a03e3e61f"
     },
@@ -335,7 +351,7 @@
       "id": "C013-RISK-005",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 537,
+      "line": 549,
       "title": "Hotspot `plugins/architect/scripts/sdd.mjs`: the build takes uncommitted source of another session into the bundle",
       "content_hash": "sha256:f3e72dc76eca3586b68c2950af47c0812b26f1c04d55dd1b1d96a456aac5f950"
     },
@@ -343,7 +359,7 @@
       "id": "C013-RISK-006",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 538,
+      "line": 550,
       "title": "A replay without `--version 0.0.1` overwrites the released reports of version 0.1.1",
       "content_hash": "sha256:41b4db6e2d32dc635cca940057a30dfc4c1891bc2c8c2db8e8d10c47068fcf07"
     },
@@ -351,7 +367,7 @@
       "id": "C013-RISK-007",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 539,
+      "line": 551,
       "title": "A stricter rule refuses a command that passes today",
       "content_hash": "sha256:27d69cb762aacb146a6568ab021435c76740fa377138ed0a1b2f5c0e5f688b6a"
     },
@@ -359,7 +375,7 @@
       "id": "C013-RISK-008",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 540,
+      "line": 552,
       "title": "Hotspot `src/hooks/guard-bash.ts`: a test that reads or copies the source breaks, or CHG-010 and the OpenCode rules lose a list they build on",
       "content_hash": "sha256:3f8821ecf8ecc71501aa928edec443d84a949191999c5625b6c04f1bb1d8911d"
     },
@@ -367,7 +383,7 @@
       "id": "C013-RISK-009",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 541,
+      "line": 553,
       "title": "A wrong mark `form_only`: the server runs a case that changes the replay fixture, or a differing decision blocks the release check",
       "content_hash": "sha256:c14b229f3d357ced7e9631129f225926060e07198f369e7df5c7580da6f90edc"
     },
@@ -375,7 +391,7 @@
       "id": "C013-RISK-010",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 542,
+      "line": 554,
       "title": "A push of any session publishes the description of the gaps before the fix",
       "content_hash": "sha256:6ce94ea245fa7de8243330d964a99c13aaa11fd84978e4be79db7557591a9641"
     },
@@ -383,7 +399,7 @@
       "id": "C013-RISK-011",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 543,
+      "line": 555,
       "title": "The new sentence in the conventions moves fixed lines or exceeds a size limit of the packages",
       "content_hash": "sha256:6c86dfa25e5b91f5a6c374d79c5163a7f42f0b8c04c4b2671653649959305dcc"
     },
@@ -391,7 +407,7 @@
       "id": "C013-RISK-012",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 544,
+      "line": 556,
       "title": "Long check and replay runs fail for a reason of the machine: full disk, virus scanner, load during the timing",
       "content_hash": "sha256:519417cd26a4884840a42c52f12bd6c98156a0a2850294eb06208c66c6eea2d5"
     },
@@ -399,39 +415,39 @@
       "id": "C013-T-001",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 164,
+      "line": 169,
       "title": "Record of the shell facts, with its harmless script",
-      "content_hash": "sha256:4610aa164217bdcc34eca96f5b846bcbf1e97e997dfc324e1ac8b1d863f7e2ea"
+      "content_hash": "sha256:cae6eba3944f995656c16edb8e957a1da63a9be5d5050b4299813c21404dde74"
     },
     {
       "id": "C013-T-002",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 206,
+      "line": 214,
       "title": "Git options refused in every spelling, with the allowed spellings pinned",
-      "content_hash": "sha256:2b92f8bcd3c9f5ee4f2339e1c01b4726ac02c8b1041bb79bb15b45c2be9c9876"
+      "content_hash": "sha256:63d4c268842fb924c3a11076f92fe2b5e017ed4171b62c2de141a14b5cd3bb51"
     },
     {
       "id": "C013-T-003",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 247,
+      "line": 257,
       "title": "Bash forms and Git Bash paths refused, with the corpus mark and the replay rule",
-      "content_hash": "sha256:a23bf17b434a31561bf8e95f06e7e41e8a81504aaa3dda1486ac80443d954231"
+      "content_hash": "sha256:9f329c2bf255174eae7040d88a334eb165749f404fb5abb6cb586782c53ce98e"
     },
     {
       "id": "C013-T-004",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 294,
+      "line": 305,
       "title": "PowerShell forms refused, with the reasons and the caller name",
-      "content_hash": "sha256:ad5f873f433d72af0ce07b974e2daa91e4aac11c6a6e17e92a44c90bee6475d1"
+      "content_hash": "sha256:670bb7eceb3c33f93107cfa75581f537ccd5975f55cc47194f7855b2bb46ebd4"
     },
     {
       "id": "C013-T-005",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 337,
+      "line": 348,
       "title": "Rules and limits in `SAFETY.md` and in the conventions of the agents",
       "content_hash": "sha256:a5d7e42afc3b55c62fb632d8e4e84f705fe084a5caf0af13642e6ca173377958"
     },
@@ -439,7 +455,7 @@
       "id": "C013-T-006",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 362,
+      "line": 373,
       "title": "Measurements, reviews and DoD evidence on the final implementation commit",
       "content_hash": "sha256:841294bba3d48c63d7532a6fbba3725e43cd84cc62b2f7bc00aacf29ecb988d2"
     },
@@ -447,15 +463,15 @@
       "id": "C013-T-007",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 399,
+      "line": 410,
       "title": "Archive CHG-013 into the living specs",
-      "content_hash": "sha256:18b68c892531524c70eb131cc7e3af24571e22685d88f991533530dbd590c974"
+      "content_hash": "sha256:2df24d621d3b9b6b3f91fe99fe580aeae0d3ba745461b6d0b572c333648ff2d2"
     },
     {
       "id": "C013-TC-001",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 430,
+      "line": 441,
       "title": "C013-TS-101",
       "content_hash": "sha256:346b6eb3dbb1c467f5377bdb782168d11cac1b034f0df3e0a6a81a4e8f0c2800"
     },
@@ -463,7 +479,7 @@
       "id": "C013-TC-002",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 431,
+      "line": 442,
       "title": "C013-TS-102",
       "content_hash": "sha256:d6b27ef2c36611ca63f41459c58888a55f6861ad1118b6c5d2b4d5c57d8c8531"
     },
@@ -471,7 +487,7 @@
       "id": "C013-TC-003",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 432,
+      "line": 443,
       "title": "C013-TS-103",
       "content_hash": "sha256:9bd62ff0cf0ce43028d17d4f110a1eb1d5049d169e3e6011d111a02a2ff122d1"
     },
@@ -479,7 +495,7 @@
       "id": "C013-TC-004",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 433,
+      "line": 444,
       "title": "C013-TS-104",
       "content_hash": "sha256:3a75c286a5ea839a995d84b89efc7f5023882f9840ffeb3ee7348b83990df4a9"
     },
@@ -487,7 +503,7 @@
       "id": "C013-TC-005",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 434,
+      "line": 445,
       "title": "C013-TS-105",
       "content_hash": "sha256:144003a58ae2726befa72663fd72f8f265b420e23457651f0768d3dd18623c38"
     },
@@ -495,7 +511,7 @@
       "id": "C013-TC-006",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 435,
+      "line": 446,
       "title": "C013-TS-106",
       "content_hash": "sha256:8a12fc2bf563f1a3e27229921e0d7f8cb2c1314ac82a233824251c993a292ac2"
     },
@@ -503,7 +519,7 @@
       "id": "C013-TC-007",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 436,
+      "line": 447,
       "title": "C013-TS-107",
       "content_hash": "sha256:9c32551d668560322e660f202f7bed60be8fd67592446b2693f5a236d7283484"
     },
@@ -511,7 +527,7 @@
       "id": "C013-TC-008",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 437,
+      "line": 448,
       "title": "C013-TS-108",
       "content_hash": "sha256:2137686ba8a37e5e8c72a9d81050521fb8823363b1a3cb20fa643b92a9bf276f"
     },
@@ -519,7 +535,7 @@
       "id": "C013-TC-009",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 438,
+      "line": 449,
       "title": "C013-TS-109",
       "content_hash": "sha256:16e5e817083bbcba246164b6b4d71d5761137264c349f0c34ee28f000a1ca7ac"
     },
@@ -527,7 +543,7 @@
       "id": "C013-TC-010",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 439,
+      "line": 450,
       "title": "C013-TS-110",
       "content_hash": "sha256:ef044ef4670b335750d21cdd67f1c25ce3b5460f97d700a19651efe83d6b2824"
     },
@@ -535,7 +551,7 @@
       "id": "C013-TC-011",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 440,
+      "line": 451,
       "title": "C013-TS-111",
       "content_hash": "sha256:9bed0f57b7a9ed5eed650aecdd8041608927df86b5ca657bc2835de9f0946359"
     },
@@ -543,7 +559,7 @@
       "id": "C013-TC-012",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 441,
+      "line": 452,
       "title": "C013-TS-112",
       "content_hash": "sha256:d3a3bda0f8c9d811a0aa8b047d002c7a11c4cda6b42cad505520f9eef0c4f1a3"
     },
@@ -551,7 +567,7 @@
       "id": "C013-TC-013",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 442,
+      "line": 453,
       "title": "C013-TS-113",
       "content_hash": "sha256:6320fcfa9279e3bb77c395bc670b56a0186e232f3f0fa42e923e4d26c5f7b809"
     },
@@ -559,7 +575,7 @@
       "id": "C013-TC-014",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 443,
+      "line": 454,
       "title": "C013-TS-114",
       "content_hash": "sha256:d9a82b181ae8956041f4520ef4c236ce2751c1736dc70e029c5c6e43fa24e897"
     },
@@ -567,7 +583,7 @@
       "id": "C013-TC-015",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 444,
+      "line": 455,
       "title": "C013-TS-115",
       "content_hash": "sha256:6a2fd377435f0a07beb06d6f9c8053163b7a639af6b653eff7d4409fcd2e04e8"
     },
@@ -575,7 +591,7 @@
       "id": "C013-TC-016",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 445,
+      "line": 456,
       "title": "C013-TS-116",
       "content_hash": "sha256:ad579cb0bf5871ea1b5f87937dfd3ef921762394df041dfbfc4537beca87ab82"
     },
@@ -583,7 +599,7 @@
       "id": "C013-TC-017",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 446,
+      "line": 457,
       "title": "C013-TS-117",
       "content_hash": "sha256:4654e4ed206f07428e1a3ab7b02acbd4984cd1daad416b1d844ef04e2dd3844a"
     },
@@ -591,7 +607,7 @@
       "id": "C013-TC-018",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 447,
+      "line": 458,
       "title": "C013-TS-118",
       "content_hash": "sha256:2dd389323cc0c522a3bcce6f08211b9086d386dea15104b01706b7d394e7e0d8"
     },
@@ -599,7 +615,7 @@
       "id": "C013-TC-019",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 448,
+      "line": 459,
       "title": "C013-TS-119",
       "content_hash": "sha256:3cb1260743db5bf9048720cf88de3e228ee937823514ec76fcfd113704b253d7"
     },
@@ -607,7 +623,7 @@
       "id": "C013-TC-020",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 449,
+      "line": 460,
       "title": "C013-TS-120",
       "content_hash": "sha256:60303d9519eca7e4e57defb3fd09f7aa9ac1de952c92020d4e1d7f38a3bca573"
     },
@@ -615,7 +631,7 @@
       "id": "C013-TC-021",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 450,
+      "line": 461,
       "title": "C013-TS-121",
       "content_hash": "sha256:936df318cb06b6be5b4eb48f6e635957156115be8b839f6d58d210621eed3ed1"
     },
@@ -623,7 +639,7 @@
       "id": "C013-TC-022",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 451,
+      "line": 462,
       "title": "C013-TS-122",
       "content_hash": "sha256:c24f4d066a8418de9bd14042fe390f6512d8ea49b497de28f982327e456c22ae"
     },
@@ -631,7 +647,7 @@
       "id": "C013-TC-023",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 452,
+      "line": 463,
       "title": "C013-TS-123",
       "content_hash": "sha256:94bb81d6c8081358d88c98a7b98e64cb57281e893f1adc3eb8850c400c5290d8"
     },
@@ -639,7 +655,7 @@
       "id": "C013-TC-024",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 453,
+      "line": 464,
       "title": "C013-TS-124",
       "content_hash": "sha256:58e05e85a3934a401374bdce86d8e1ece15d6f98cce676b2c7cb0ea40dcd2b07"
     },
@@ -647,7 +663,7 @@
       "id": "C013-TC-025",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 454,
+      "line": 465,
       "title": "C013-TS-125",
       "content_hash": "sha256:c949ce3889fbfaae1a61267fa799a4c678d39f7a464d4cacfa8bf35fa699a630"
     },
@@ -655,7 +671,7 @@
       "id": "C013-TC-026",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 455,
+      "line": 466,
       "title": "C013-TS-126",
       "content_hash": "sha256:38b1c1000eaa5f6b7f076a5e95cb730c8d73a5c0df1b0b31bc366998e552a07c"
     },
@@ -663,7 +679,7 @@
       "id": "C013-TC-027",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 456,
+      "line": 467,
       "title": "C013-TS-127",
       "content_hash": "sha256:6e2b1fcbf194339c0cea00ede6c83032d99db0fe41a4494ef7c9b8106055cd3b"
     },
@@ -671,7 +687,7 @@
       "id": "C013-TC-028",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 457,
+      "line": 468,
       "title": "C013-TS-128",
       "content_hash": "sha256:ab7c2db647c33db60a8266b3ee42afbab626e123a80155ee4c1b5ede63ddc09d"
     },
@@ -679,7 +695,7 @@
       "id": "C013-TC-029",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 458,
+      "line": 469,
       "title": "C013-TS-129",
       "content_hash": "sha256:44a7f3197fbf7531b838ff964a8202ed69e7d6af9f4a61fdfe4d7a4a2605b689"
     },
@@ -687,7 +703,7 @@
       "id": "C013-TC-030",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 459,
+      "line": 470,
       "title": "C013-TS-130",
       "content_hash": "sha256:324b8c6b58dc3ceee929f0318865b25da8dc4582f36542d5590b5ec1916fe8c8"
     },
@@ -695,7 +711,7 @@
       "id": "C013-TC-031",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 460,
+      "line": 471,
       "title": "C013-TS-124",
       "content_hash": "sha256:ec13cb4335d8b6ee83cf75bb412705399e8d33938d5005883790a3b15e021e99"
     },
@@ -703,7 +719,7 @@
       "id": "C013-TC-032",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 461,
+      "line": 472,
       "title": "C013-TS-108",
       "content_hash": "sha256:f5848d8c71a81e7ffeb5a6ff8b719d09e24336e3bf4fcdf75d807199e50a461c"
     },
@@ -711,7 +727,7 @@
       "id": "C013-TC-033",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 462,
+      "line": 473,
       "title": "C013-TS-125",
       "content_hash": "sha256:a088bd4322566ec2e45aa40a075096468d747861e573938e86f77e16ce5549b3"
     },
@@ -719,15 +735,23 @@
       "id": "C013-TC-034",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 463,
+      "line": 474,
       "title": "C013-TS-121",
       "content_hash": "sha256:06eb09cb4b4ad24df92cf54f21493af1cec06eb2b1051e8a1833211f7c7d0ce7"
+    },
+    {
+      "id": "C013-TC-035",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 475,
+      "title": "C013-TS-131",
+      "content_hash": "sha256:7c69d7bb7740b1fad6e40f00d3049dbb99f424959bb96aba01a4119b022de632"
     },
     {
       "id": "C013-TS-101",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 306,
+      "line": 336,
       "title": "every row, shortened, joined, with \"=\" and with a separate value",
       "content_hash": "sha256:2731299b15ffcb4fc369ce704e640aeebf9b177dae1f90c5a5cf9fa25a3fb1b2"
     },
@@ -735,7 +759,7 @@
       "id": "C013-TS-102",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 349,
+      "line": 379,
       "title": "the word as read counts, at any place after the verb",
       "content_hash": "sha256:5f0a1bbbe050c4ddc7cbfbd3dd43b69ebfe55f6f69d05ebc3fcef4d6ca61a28c"
     },
@@ -743,7 +767,7 @@
       "id": "C013-TS-103",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 368,
+      "line": 398,
       "title": "before a pipe and in a compound command the number is the one of today",
       "content_hash": "sha256:d5b721cbde7212d8507f63b20cd9e478b0c5690cea8119151178f623ad5bb9e6"
     },
@@ -751,7 +775,7 @@
       "id": "C013-TS-104",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 383,
+      "line": 413,
       "title": "the Copilot guard hook and the sdd MCP server refuse the same words",
       "content_hash": "sha256:d5545ce9e2b1951e368e10132878dfb507e2efd6628c2519eb1506258bf85ce3"
     },
@@ -759,7 +783,7 @@
       "id": "C013-TS-105",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 397,
+      "line": 427,
       "title": "the user's own session is not judged",
       "content_hash": "sha256:a6953a31728a78b8a5b5353754e64396e8ccb96c32beefeefb518d54cf9101f2"
     },
@@ -767,7 +791,7 @@
       "id": "C013-TS-106",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 412,
+      "line": 442,
       "title": "each row for sdd, ripwire, ast-grep and git",
       "content_hash": "sha256:75ac6b3875bf19e3084a0c117aaed0a9105f207f9659ae43d03eee887c888907"
     },
@@ -775,7 +799,7 @@
       "id": "C013-TS-107",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 457,
+      "line": 487,
       "title": "every character and place that a row names",
       "content_hash": "sha256:9809fcab5142aef90fdc5bec362091839f6e5dafe73fdcb7df4e934d8aa76087"
     },
@@ -783,7 +807,7 @@
       "id": "C013-TS-108",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 514,
+      "line": 544,
       "title": "the record names a Bash form that no row has",
       "content_hash": "sha256:5a199fcdb4f213b331bf93cc55f7fa0c63ef7348a17907aa08ee936533fc0593"
     },
@@ -791,23 +815,23 @@
       "id": "C013-TS-109",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 527,
-      "title": "rows 1 to 6, which single quotes keep unchanged",
-      "content_hash": "sha256:feaf55d963cb8267ae85460cfaa32e0789c4f8534ae5e09c794eeed3fe73547c"
+      "line": 557,
+      "title": "rows 1 to 6, which single quotes keep unchanged but for the words of rows 16 and 17",
+      "content_hash": "sha256:810dc850fe6ccb4e23a7ca8c503155a6a39c08c4b959bfc0b5fee78f5d78d57f"
     },
     {
       "id": "C013-TS-110",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 568,
-      "title": "rows 7a to 15: marks, quotes, the start file, and characters that do not show",
-      "content_hash": "sha256:6e9951a3fdc0ec9c7ed7dc16490649ac643ec3f74d7ab3f5a124bc75ecf84026"
+      "line": 598,
+      "title": "rows 7a to 17: marks, quotes, the start file, characters that do not show, and words that quotes do not keep",
+      "content_hash": "sha256:9b6fcd6d0424b2eeb79e52f278798c7f33a84080ea142d91c0feb279ce1dce78"
     },
     {
       "id": "C013-TS-111",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 609,
+      "line": 647,
       "title": "the record names a PowerShell form that no row has",
       "content_hash": "sha256:4f8f924df341252cb4a830a2e623733d3090810514b4aefdb1eac473e983d672"
     },
@@ -815,15 +839,15 @@
       "id": "C013-TS-112",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 620,
+      "line": 658,
       "title": "each place, in quotes or not, escaped and behind \"=\"",
-      "content_hash": "sha256:288dee53d677beb60e75c84afb607b7fabd551447fd3ba8353b5906c0835c74e"
+      "content_hash": "sha256:320309318fa7201c10c9efa94d686cef7ff19d45d109092f8e00c69d9cc13e6a"
     },
     {
       "id": "C013-TS-113",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 649,
+      "line": 696,
       "title": "PowerShell and other systems",
       "content_hash": "sha256:4493492d15cb142ffd971c1013d8d5122e86c4f6e0eb0a1de10cc68b2557982b"
     },
@@ -831,7 +855,7 @@
       "id": "C013-TS-114",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 667,
+      "line": 714,
       "title": "rows 1 to 3: the other refusal goes first and gives no advice on quoting",
       "content_hash": "sha256:ed2145ad9fd9db833f8d830d1a8fe26a5a0fe335a016a2459adbb9899a63d28b"
     },
@@ -839,15 +863,15 @@
       "id": "C013-TS-115",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 697,
+      "line": 744,
       "title": "row 4: PowerShell has no spelling, the Bash tool has",
-      "content_hash": "sha256:a53f064f689b7d4009ea11a275e22de906ec2993f0e22a82f50c134c377432c8"
+      "content_hash": "sha256:1be6ac7d4e0b7c6bc3b61d80d72d2d4539fd73251abb74e1b165150bffb94d8c"
     },
     {
       "id": "C013-TS-116",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 771,
+      "line": 824,
       "title": "row 8: PowerShell, single quotes",
       "content_hash": "sha256:75b4881496e02674ba00f5b29a6df77a9653d334e8728245e0a5523a5490d26f"
     },
@@ -855,7 +879,7 @@
       "id": "C013-TS-117",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 792,
+      "line": 845,
       "title": "row 9: Bash, single quotes or a backslash",
       "content_hash": "sha256:0a0595b1d696771e8ca799924ab6f7302e245f17bcc3f8b2e0a89e6a317290ee"
     },
@@ -863,15 +887,15 @@
       "id": "C013-TS-118",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 816,
+      "line": 869,
       "title": "the command typed again as the reason says",
-      "content_hash": "sha256:6be67cde4dfa558f034430790ddbbd08444258211e5af324fae25caf7806aabf"
+      "content_hash": "sha256:a8b85fce88af1bfbb8423317cbca8e300d09df03658e1abeda4e8d984517273c"
     },
     {
       "id": "C013-TS-119",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 847,
+      "line": 903,
       "title": "a further form is refused with its own reason",
       "content_hash": "sha256:76ff8fdfca518cd2eb5d96c4c0a4362720197a69f91acf74b6bca476e338cc5e"
     },
@@ -879,7 +903,7 @@
       "id": "C013-TS-120",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 858,
+      "line": 914,
       "title": "the tool \"Bash\" of Copilot is judged as PowerShell",
       "content_hash": "sha256:945a0e6469317b73df81e3fc87b2f228a75bf64cee433aa0e63b246ce9bdc128"
     },
@@ -887,7 +911,7 @@
       "id": "C013-TS-121",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 875,
+      "line": 931,
       "title": "Bash, rows 1 to 6, 8 and 9",
       "content_hash": "sha256:e8eacddd53dc0de5e56fcacb7f02a23fa239c4965fa997536afcc563010ac3f7"
     },
@@ -895,23 +919,23 @@
       "id": "C013-TS-122",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 937,
+      "line": 993,
       "title": "Bash on Windows, row 7",
-      "content_hash": "sha256:0e53c09adcb2101ce44cbf043ce93cc2bda9424a0843636593d538a3b841f1a9"
+      "content_hash": "sha256:6e7feff21fad0afd495cfd5f374e0c10b5fd2d604443aa642c6af7aec77b6c9d"
     },
     {
       "id": "C013-TS-123",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 953,
+      "line": 1013,
       "title": "PowerShell, rows 10 to 12",
-      "content_hash": "sha256:7f8331e7f8cfcf33414a526bccbef43cf6cb1d3859c2b6c1052cce70994a70c1"
+      "content_hash": "sha256:ef39ac87c17c0904c885161f7f2f414a05bf2dcd22fe3d656d9d33bec4fdbc3f"
     },
     {
       "id": "C013-TS-124",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 984,
+      "line": 1047,
       "title": "the allowed cases of commit b72a877",
       "content_hash": "sha256:ef893f58c2d0b256c866160e0fd006886c283c24457516610236904ec9267735"
     },
@@ -919,7 +943,7 @@
       "id": "C013-TS-125",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 993,
+      "line": 1056,
       "title": "row 13: the words run as read",
       "content_hash": "sha256:07cc03ab7caaeb836f76a633bbae9422971bde85b05b4a022bdb7921678d9105"
     },
@@ -927,7 +951,7 @@
       "id": "C013-TS-126",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 1020,
+      "line": 1083,
       "title": "what another rule refuses stays refused on the server",
       "content_hash": "sha256:e59bef838325f258f15eac7cf7fa79498126d85503fa4432a9ac5c223c4daab6"
     },
@@ -935,15 +959,15 @@
       "id": "C013-TS-127",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 1037,
+      "line": 1119,
       "title": "each statement stands in its document",
-      "content_hash": "sha256:86d652621024a007664098117ab143a24de6472c518fded1a293d4a9f33c7809"
+      "content_hash": "sha256:24094a107e83d40c839ca7e23c6dcf480c5755a5419cf5bc9868ec52fcfdc01d"
     },
     {
       "id": "C013-TS-128",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 718,
+      "line": 768,
       "title": "row 5: write the command without the form",
       "content_hash": "sha256:49b91436aaee05c3c853c34c9896837739651a1dcfa80c5ba2419ef9e6544796"
     },
@@ -951,31 +975,39 @@
       "id": "C013-TS-129",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 736,
+      "line": 786,
       "title": "row 6: PowerShell, the start file of sdd",
-      "content_hash": "sha256:26b02155c7ab43c96620b06fd205a1a2a612ebe31980d726e84d461bc09b892e"
+      "content_hash": "sha256:dbde28183970bcfba01f207325f5b073e1475443804d290468476a43d700f919"
     },
     {
       "id": "C013-TS-130",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 755,
+      "line": 808,
       "title": "row 7: PowerShell, double quotes",
       "content_hash": "sha256:64ecc4d866d47378c4587df39f1d20a29e6502c6379a29c1422cb1a0850d1aa4"
+    },
+    {
+      "id": "C013-TS-131",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1100,
+      "title": "an option of node that ends in \"/sdd.mjs\"",
+      "content_hash": "sha256:507bbb7c01cb9c911f052023f1c2b29b1c0501436d547fb79221b4d148570b76"
     },
     {
       "id": "C013-US-101",
       "type": "US",
       "file": "10-spec/spec.md",
-      "line": 67,
+      "line": 68,
       "title": "No command runs as another than the one judged",
-      "content_hash": "sha256:043e1a83ad83fc6441cc8290b61f35eb45fc3fbcba74206e472cc0ece9c8bd1f"
+      "content_hash": "sha256:a462384483ce1750853ed2af9e835eb87b9661e8850e870cd28f750605c49cde"
     },
     {
       "id": "C013-US-102",
       "type": "US",
       "file": "10-spec/spec.md",
-      "line": 78,
+      "line": 79,
       "title": "Everyday commands pass, and a refusal says how to type the command",
       "content_hash": "sha256:b0429f0b7d5f1a16ddbf413f226a1ed4f7d51330f7daccbee43fc32bd2108dfb"
     }
@@ -1162,6 +1194,16 @@
       "relation": "scenario-of"
     },
     {
+      "from": "C013-AC-108.1",
+      "to": "C013-TS-124",
+      "relation": "references"
+    },
+    {
+      "from": "C013-AC-108.1",
+      "to": "C013-TS-131",
+      "relation": "scenario-of"
+    },
+    {
       "from": "C013-CAP-01",
       "to": "C013-REQ-101",
       "relation": "references"
@@ -1194,6 +1236,11 @@
     {
       "from": "C013-CAP-01",
       "to": "C013-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C013-CAP-01",
+      "to": "C013-REQ-108",
       "relation": "references"
     },
     {
@@ -1244,6 +1291,11 @@
     {
       "from": "C013-COMP-001",
       "to": "C013-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C013-COMP-001",
+      "to": "C013-REQ-108",
       "relation": "realizes"
     },
     {
@@ -1328,6 +1380,11 @@
     },
     {
       "from": "C013-DOD-001",
+      "to": "C013-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C013-DOD-001",
       "to": "C013-TS-101",
       "relation": "references"
     },
@@ -1358,7 +1415,7 @@
     },
     {
       "from": "C013-DOD-001",
-      "to": "C013-TS-130",
+      "to": "C013-TS-131",
       "relation": "references"
     },
     {
@@ -1477,6 +1534,16 @@
       "relation": "references"
     },
     {
+      "from": "C013-IF-001",
+      "to": "C013-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C013-IF-001",
+      "to": "C013-REQ-108",
+      "relation": "references"
+    },
+    {
       "from": "C013-IF-002",
       "to": "C013-COMP-003",
       "relation": "references"
@@ -1529,6 +1596,11 @@
     {
       "from": "C013-NFR-001",
       "to": "C013-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C013-NFR-001",
+      "to": "C013-REQ-108",
       "relation": "references"
     },
     {
@@ -1653,6 +1725,11 @@
     },
     {
       "from": "C013-REQ-104",
+      "to": "C013-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C013-REQ-104",
       "to": "C013-REQ-105",
       "relation": "references"
     },
@@ -1694,6 +1771,11 @@
     {
       "from": "C013-REQ-105",
       "to": "C013-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C013-REQ-105",
+      "to": "C013-REQ-108",
       "relation": "references"
     },
     {
@@ -1754,6 +1836,16 @@
     {
       "from": "C013-REQ-107",
       "to": "C013-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C013-REQ-108",
+      "to": "C013-AC-108.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C013-REQ-108",
+      "to": "C013-US-101",
       "relation": "story-of"
     },
     {
@@ -1993,6 +2085,11 @@
     },
     {
       "from": "C013-T-002",
+      "to": "C013-AC-108.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C013-T-002",
       "to": "C013-COMP-001",
       "relation": "references"
     },
@@ -2024,6 +2121,16 @@
     {
       "from": "C013-T-002",
       "to": "C013-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C013-T-002",
+      "to": "C013-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C013-T-002",
+      "to": "C013-REQ-108",
       "relation": "references"
     },
     {
@@ -2123,6 +2230,11 @@
     },
     {
       "from": "C013-T-002",
+      "to": "C013-TC-035",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C013-T-002",
       "to": "C013-TS-101",
       "relation": "verified-by"
     },
@@ -2169,6 +2281,16 @@
     {
       "from": "C013-T-002",
       "to": "C013-TS-124",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C013-T-002",
+      "to": "C013-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C013-T-002",
+      "to": "C013-TS-131",
       "relation": "verified-by"
     },
     {
@@ -3028,7 +3150,7 @@
     },
     {
       "from": "C013-T-007",
-      "to": "C013-REQ-107",
+      "to": "C013-REQ-108",
       "relation": "references"
     },
     {
@@ -3252,6 +3374,11 @@
       "relation": "references"
     },
     {
+      "from": "C013-TC-035",
+      "to": "C013-TS-131",
+      "relation": "references"
+    },
+    {
       "from": "C013-US-101",
       "to": "C013-CAP-01",
       "relation": "references"
@@ -3279,6 +3406,16 @@
     {
       "from": "C013-US-101",
       "to": "C013-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C013-US-101",
+      "to": "C013-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C013-US-101",
+      "to": "C013-REQ-108",
       "relation": "traces-to"
     },
     {

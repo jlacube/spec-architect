@@ -2,30 +2,34 @@
 artifact: critic-report
 change: CHG-013
 phase: 10-spec
-reviewed_ids: [C013-REQ-101, C013-REQ-102, C013-REQ-103, C013-REQ-104, C013-REQ-105, C013-REQ-106, C013-REQ-107, C013-NFR-001, C013-NFR-002, C013-IF-001, C013-IF-002, C013-COMP-001, C013-COMP-002, C013-COMP-003, C013-US-101, C013-US-102, C013-AC-101.1, C013-AC-101.2, C013-AC-102.1, C013-AC-102.2, C013-AC-103.1, C013-AC-103.2, C013-AC-104.1, C013-AC-104.2, C013-AC-105.1, C013-AC-105.2, C013-AC-105.3, C013-AC-106.1, C013-AC-106.2, C013-AC-106.3, C013-AC-107.1, C013-TS-101, C013-TS-102, C013-TS-103, C013-TS-104, C013-TS-105, C013-TS-106, C013-TS-107, C013-TS-108, C013-TS-109, C013-TS-110, C013-TS-111, C013-TS-112, C013-TS-113, C013-TS-114, C013-TS-115, C013-TS-116, C013-TS-117, C013-TS-118, C013-TS-119, C013-TS-120, C013-TS-121, C013-TS-122, C013-TS-123, C013-TS-124, C013-TS-125, C013-TS-126, C013-TS-127, C013-TS-128, C013-TS-129, C013-TS-130, C013-DOD-001, C013-DOD-002, C013-DOD-003, C013-DOD-004]
+reviewed_ids: [C013-REQ-104, C013-REQ-106, C013-REQ-108, C013-NFR-001, C013-IF-001, C013-IF-002, C013-COMP-001, C013-US-101, C013-AC-104.1, C013-AC-104.2, C013-AC-106.1, C013-AC-106.2, C013-AC-108.1, C013-TS-107, C013-TS-112, C013-TS-113, C013-TS-114, C013-TS-118, C013-TS-121, C013-TS-122, C013-TS-124, C013-TS-131, C013-DOD-001, C013-DOD-002]
 ---
 # Critic report — CHG-013 10-spec
 
-First review of `spec.md` and `dod.md` (all IDs), then re-review 1 of the fixes (the set in `reviewed_ids`). The line numbers in the evidence of
-CR-1 to CR-11 and in "Checks of the first review" are those of the first version; those in the status lines, in CR-12, CR-13 and in "Re-review 1" are those of
-the version of re-review 1.
+First review of `spec.md` and `dod.md` (all IDs), then re-review 1 of the fixes (its set of IDs: this file at commit `580bf22`), then Revision 1, the focused
+review of rows 16 and 17 of C013-REQ-103, then the re-review of Revision 1 (CR-14 to CR-17 and the answer to D-004), then the closing check of Revision 1: the two decisions of round 2 in
+`questions-log.md` and CR-18 to CR-20 (the set in `reviewed_ids`).
+
+**Line numbers.** Evidence of CR-1 to CR-11: first version. Status lines of CR-1 to CR-11, evidence of CR-12 and CR-13: version of re-review 1. Status lines of CR-12 and CR-13, evidence of CR-14 to CR-17 and
+"Revision 1": version of that review. Status lines of CR-14 to CR-17, evidence of CR-18 to CR-20 and "Revision 1, re-review": version of that re-review. Status lines of CR-18 to CR-20, CR-21 to CR-23 and
+"Revision 1, closing check": the version now in revision.
 
 Read against the ideation and its critic report, C013-R-001, the baseline survey, C010-R-001, C010-REQ-501, C010-REQ-505, C010-REQ-506, C010-IF-011,
 `src/hooks/guard-bash.ts`, `src/hooks/copilot.ts`, `src/mcp/tools/shell.ts`, `src/io/paths.ts`, the shell corpus, its fixture and the replay
-expectation. `src/` and `tests/` have no change since commit `b72a877`. `sdd lint 013 --phase 10-spec`: 0 errors, 0 warnings for both versions.
+expectation. `src/` and `tests/` have no change since commit `b72a877`. `sdd lint 013 --phase 10-spec`: 0 errors, 0 warnings for both versions, and `sdd lint 013`
+the same for each version in revision.
 
 No command was run in a shell to test a spelling. A statement on the guard is a reading of its code. A statement on a shell that names no source is
 general knowledge and marked "untested".
 
 ## Summary
-Open findings after re-review 1:
+Open findings after the closing check of Revision 1:
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 2 |
+| 0 | 1 | 2 |
 
-13 findings in total (0 blocker, 6 major, 7 minor). CR-1 to CR-11 are resolved. CR-12 and CR-13 are new; both come from the rule on a form that
-joins a table.
+23 findings in total (0 blocker, 9 major, 14 minor). CR-1 to CR-20 are resolved. CR-21 to CR-23 are new: two concern cases a and b of C013-REQ-104, one the places that C013-REQ-108 has not reached.
 
 ## Findings
 ### CR-1 — The path rule finds the script by a narrower test than the entry that admits it
@@ -122,7 +126,7 @@ joins a table.
 - **Evidence:** "Any other spelling that the record shows to be rewritten, and that no table of C013-REQ-102 to C013-REQ-104 names, has a defect of this spec" — `10-spec/dod.md:16`, and "Otherwise the command stays allowed, and a defect of this spec decides" — `10-spec/spec.md:1115`. The method tests "each example of C013-REQ-106 that the shell gets" — `10-spec/spec.md:1098`, and one of them is "`git grep '/api'`, `sdd lint 001 --cwd /c/repo`" — `10-spec/spec.md:261`. That Git Bash rewrites both is known: "Git Bash (MSYS2) converts arguments that look like Unix paths when it starts a native Windows program" — `.sdd/010-reliable-records-and-role-tools/00-ideation/research/R-001-review-records-and-agent-tools.md:68`.
 - **Why it matters:** The record will show the two examples as rewritten, and no table names them, because C013-REQ-104 names three places only. By the DoD item a defect of this spec is then due, and by "What the plan must know" the work on that form stops until it is decided (`10-spec/spec.md:1358-1359`). But P-01 has decided it: by the option chosen in Q-pathform-01 "searches such as git grep '/api' keep working" (`00-ideation/questions-log.md:63`). The implementer either opens a defect with nothing to decide, or leaves it out and fails C013-DOD-003.
 - **Suggested fix:** Add to "Form that joins a table" and to C013-DOD-003: except a path with a leading `/` at another place than those of C013-REQ-104, which row 7 of C013-REQ-106 allows although Git Bash changes it (Q-pathform-01); the record notes the fact, and no defect follows.
-- **Status:** open
+- **Status:** resolved — as suggested, in "Form that joins a table" (`spec.md:1138`, last sentence) and in C013-DOD-003 ("a path that row 7 of C013-REQ-106 allows needs none", `dod.md:16`). Fixed before G2; checked in Revision 1.
 
 ### CR-13 — Whether a rewritten text in quotes joins in PowerShell can be read both ways
 - **Severity:** minor
@@ -130,98 +134,213 @@ joins a table.
 - **Evidence:** "a title or note in quotes without a form of C013-REQ-103" — `10-spec/spec.md:264`; "A spelling in the tables of C013-REQ-102 to C013-REQ-104, or one that joins a table" — `10-spec/spec.md:1114`; "It joins only if no row of C013-REQ-106 and no case that the corpus allows at commit `b72a877` holds it" — `10-spec/spec.md:1115`. The method looks for such forms: "`(`, `)` and `!`, each in a quoted word without a blank" — `10-spec/spec.md:1097`.
 - **Why it matters:** The definitions go in a circle. A form joins if row 10 does not hold it, and row 10 does not hold it if it is a form, that is, if it joins. Suppose the record shows that `sdd lint "a(b)"` is changed by a `.cmd` file. One implementer refuses it, as C013-TS-111 and the words "row 6 for another start file" (`10-spec/spec.md:240-241`) suggest; another leaves it allowed and opens a defect. C013-DOD-003 asks for a refused case in the first reading and for a defect in the second. If row 10 does hold every quoted text, nothing is left in PowerShell that could join. A second point is open: if the form joins for every command, `node <path>/sdd.mjs lint "a(b)"` is refused too, although the reason just advised it.
 - **Suggested fix:** Say in "Form that joins a table" that row 10 of C013-REQ-106 holds only its examples and the texts of C013-TS-123, so that another quoted text can join. Add that a form which only the `.cmd` file changes joins for the first word `sdd` only, as rows 11 to 13 do.
+- **Status:** resolved — both sentences stand in "Form that joins a table" (`spec.md:1138`). The record shows `(`, `)` and `!` unchanged (S-09, P-252 to P-257), so the example case did not arise. Fixed before G2; checked in Revision 1.
+
+### CR-14 — The sentence for the agents still says that single quotes keep a leading `~`
+- **Severity:** major
+- **Refs:** C013-REQ-107, C013-TS-127, C013-DOD-004, C013-REQ-103
+- **Evidence:** "One sentence: put a word with `$`, `*`, `?`, `[`, `{`, or a leading `~` or `#` in single quotes, and on Windows type a path as `C:/…`." — `10-spec/spec.md:290`, and "in one sentence, that a word with "$", "*", "?", "[", "{", or a leading "~" or "#" goes in single quotes" — `10-spec/spec.md:1073`; against row 16: "first word `sdd`; a word as read without a blank, in quotes or not" — `10-spec/spec.md:181`, and its example "sdd lint '~/repo'" — `10-spec/spec.md:610`
+- **Why it matters:** The sentence goes into the skill that every Architect agent reads before its first command. With `sdd` as the first word in PowerShell, the spelling that it teaches is the one that row 16 refuses. The agents of the Copilot package type exactly this: "`sdd` is the bare `sdd` command of the `architect-sdd` package on PATH" (`plugins/architect/targets/copilot/wiring/cli-conventions.md:1`). On Claude Code the sentence holds, because `sdd` stands for `node <path>/sdd.mjs` there. C013-DOD-004 asks the reviewer to compare the sentence with the proved behaviour "with no contradiction" (`10-spec/dod.md:17`), so the item cannot be met as written. No other sentence of the spec has this fault (see "Revision 1").
+- **Suggested fix:** Take the `~` out of the list for single quotes and give it an advice that holds in both shells and for both ways to start the CLI, in both places: "put a word with `$`, `*`, `?`, `[`, `{` or a leading `#` in single quotes, and type a path in full, not with `~`; on Windows as `C:/…`". This keeps one sentence and names no host tool, as the checks of the skill text ask.
+- **Status:** resolved — as suggested, in both places (`spec.md:301`, `spec.md:1095`).
+
+### CR-15 — Row 16 also decides D-003, but nothing says so and no example shows it
+- **Severity:** minor
+- **Refs:** C013-REQ-103, C013-REQ-105, C013-TS-110, C013-TS-129, C013-TS-118
+- **Evidence:** "**Rows 16 and 17** come from the record of C013-NFR-002, `docs/spikes/S-09-shell-words.md` (D-001, D-002; Q-quotedforms-01)." — `10-spec/spec.md:194`; the open defect: "Row 7 advises double quotes for a PowerShell word that begins with ~ and holds a mark of row 7a of C013-REQ-103, but PowerShell 7 hands \"~/it’s\" on with the home folder" — `change.md:18`; the record: "so it stays allowed until that defect is decided" — `docs/spikes/S-09-shell-words.md:1487`
+- **Why it matters:** `"~/it’s"` is a word as read without a blank that begins with `~/`, so row 16 refuses it behind `sdd`. Row 6 of C013-REQ-105 stands before row 7, so the reason names `node <path>/sdd.mjs`, and typed that way the word arrives unchanged (P-460). The answer of P-01 covers it too: "a quoted '~' or '~/…' in commands that start with sdd" (`10-spec/questions-log.md:16`). But the spec names two defects only, and the third stays open with a text that says the opposite. It is also the one word for which rows 6 and 7 of C013-REQ-105 compete because of this revision, and no example fixes which row wins.
+- **Suggested fix:** Name D-003 in line 194 and P-455 to P-457 in the basis of row 16. Add `sdd lint "~/it’s"` as a row 16 of C013-TS-110, to C013-TS-129 ("16, also 7a", form `~`) and to C013-TS-118 (row 6, typed again with `node C:/p/scripts/sdd.mjs`). Close D-003 with this revision. The plan side is CR-10 of `20-plan/90-critic-report.md`.
+- **Status:** resolved — D-003 and its word stand in `spec.md:194-197`, the facts in the basis of row 16 (`spec.md:181`), and the three examples in C013-TS-110, C013-TS-129 and C013-TS-118 (`spec.md:625`, `:786`, `:865`) give the expected result. The record says so too (`docs/spikes/S-09-shell-words.md:1493`). The defect itself is still open in `change.md`.
+
+### CR-16 — Row 17 leaves out that a `.ps1` file hands the word on unchanged
+- **Severity:** minor
+- **Refs:** C013-REQ-103
+- **Evidence:** "the word is dropped, and the words behind it are split at their blanks and their `%NAME%` replaced, in quotes or not" — `10-spec/spec.md:182`; the record: "No quotes keep it; only a `.ps1` file does" — `docs/spikes/S-09-shell-words.md:1484` (P-299, P-302, P-321: unchanged from `.ps1` in both versions)
+- **Why it matters:** The rows with a limited effect name their condition, such as "if `sdd` starts from a `.cmd` file" or "Windows PowerShell 5.1 drops it". Row 17 does not, so it is the one new row that refuses a spelling which the record shows unchanged without saying so. `sdd lint '--%'` behind `sdd.ps1` is such a case. The refusal is right all the same, because the guard cannot know the start file, and `node <path>` drops the word in both versions. A later reader of the living spec cannot see that from the row.
+- **Suggested fix:** Begin the cell with "with `node <path>` and from a `.cmd` file, in both versions:" and add P-463 and P-465 to the basis. They are the facts for the example in line 616.
+- **Status:** resolved — as suggested, with "Only a `.ps1` file hands it on unchanged" at the end of the cell (`spec.md:182`).
+
+### CR-17 — The rule for `<form>` gives another text for row 16 than the examples
+- **Severity:** minor
+- **Refs:** C013-IF-001, C013-REQ-103, C013-TS-129, C013-TS-115
+- **Evidence:** "else the character or the pair that the row names" — `10-spec/spec.md:1247`; row 16 names "`~` alone, or `~/` or `~\` at its start" — `10-spec/spec.md:181`; the example expects "| 16              | sdd lint '~/x'                 | ~           |" — `10-spec/spec.md:766`
+- **Why it matters:** By the interface the form of `'~/x'` is the pair `~/`; by C013-TS-129 it is `~`. For row 17 the list says "one that begins with `--%`", as typed; the word `'--%'` begins with a quote as typed, and C013-TS-115 expects `--%` without it, while the empty word is shown with its quotes. The tests decide both, so the cost is one failed run, but C013-IF-001 stays as the contract on which CHG-010 builds.
+- **Suggested fix:** Add to the list in lines 1245 to 1248: the `~` of a word of row 16; the word `--%` of row 17 without its quotes.
+- **Status:** resolved — as suggested (`spec.md:1269`). The rows of C013-TS-115 and C013-TS-129 agree with it.
+
+### CR-18 — Cases a to c name each recorded shape, but not two of them in one path
+- **Severity:** major
+- **Refs:** C013-REQ-104, C013-TS-112, C013-NFR-002
+- **Evidence:**
+  - "a. has a `/` with no letter, digit, `.`, `:` or `~` before it" — `10-spec/spec.md:219`; "b. starts with `-` and holds a `/`; or" — `:220`; "c. holds a `/` directly behind `=` or `,` and does not start with a letter and `:`." — `:221`
+  - The record shows three effects one by one: a sign at the start is passed over (`$/x`, `@/x`, `,/x`, `'(/x)'`: B-394, B-412, B-415, B-423, `docs/spikes/S-09-shell-words.md:560`, `:578`, `:581`, `:589`), the text behind a `=` is read anew (`--x=/c/y`, `a=/x`: B-401, B-406, `:567`, `:572`), and a `/` behind `-` and a letter is changed (`-n/x`: B-407, `:573`).
+  - "by reading, `(/c/../../other` is `other` in the working folder for the bash guard, and a folder beside the repository once `/c` has become `C:`" — `10-spec/spec.md:224`
+- **Why it matters:** Put together, these effects give paths that no case names: `(-n/c/../../other` (a letter stands before the `/`, the path starts with `(`, no `=`), `a=(/c/../../other` (the `/` stands behind `(`, not behind `=`) and `a=-n/c/../../other`. The guard reads each as `other` in the
+  working folder, and nothing else refuses them: `unresolvable()` looks for `~`, `$%*?[]`, a backtick and a colon only (`src/hooks/guard-bash.ts:199`). If Git Bash changes them as it changes the parts, `sdd trace 001 --write --cwd` writes beside the repository, and the same trick on the script word reaches a file below
+  `.sdd/`. That is the gap which the revision closes for `(/c/../../other`, and C013-TS-112 would pass with it open. That the combined words are changed follows from the facts; it is not recorded, and nobody ran it. By general knowledge (untested) three more kinds belong here: a quotation mark inside the word, as in
+  `'x"/c/x'`; and for the script word, which no check for a colon protects, a list of paths such as `src/x:/c/x`, which C010-REQ-506 already wants tested, and `C:a=/c/x`, which case c excepts because it starts with a letter and `:`.
+- **Suggested fix:** Judge the path in parts in place of a to c: "Cut the path behind each `=`, `,`, `'` and `"`, and take from each part the leading characters other than a letter, a digit, `.`, `:`, `~`, `/` and `-`. Git Bash can change the path if a part then starts with `/`, or starts with `-` and holds a `/`, or if a `:` stands behind a `/`. A path that
+  starts with a letter, `:` and `/` or `\` is left alone." This names every recorded change, keeps `${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs`, `../x`, `my-repo/x` and `C:/Program Files (x86)/x` allowed, and settles CR-19. Add `'(-n/c/../../other'` and `'a=(/c/../../other'` behind `--cwd` to C013-TS-112. Let C013-T-001, which is still running, give the six words to the print
+  script; if one arrives unchanged, its part of the rule can go.
+- **Status:** resolved — by another way than suggested, and a simpler one: cases a to c now name what passes (`spec.md:218-226`). Each of the six words is refused: `(-n/c/…` starts with a sign, the others hold `=`, `"` or `:` and do not start with a drive letter and a separator. The two example rows stand in C013-TS-112 (`spec.md:683-684`). Two kinds of path at the edge of
+  cases a and b are CR-21 and CR-22.
+
+### CR-19 — "Before it" in case a can mean directly before or anywhere before
+- **Severity:** minor
+- **Refs:** C013-REQ-104, C013-REQ-106, C013-TS-121, C013-TS-124
+- **Evidence:** "has a `/` with no letter, digit, `.`, `:` or `~` before it" — `10-spec/spec.md:219`, beside "holds a `/` directly behind `=` or `,`" — `:221`, and "No everyday path has one of these shapes." — `:225`. The twin rule says which: "a `/` with no letter, digit, `.`, `:` or `~` before it in the text" — `.sdd/010-reliable-records-and-role-tools/10-spec/20-capabilities/CAP-05-packaging-safety/requirements.md:98`.
+- **Why it matters:** Read as "directly before", case a refuses `node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs" lint 001`, because a `}` stands before the `/`. That is the command of the agents, allowed by row 8 of C013-REQ-106, C013-TS-121, BG-027 and BG-028, and those tests would show the mistake. They would not show it for `C:/Program Files (x86)/…/sdd.mjs`, `C:/work_/repo` or
+  `C:/repo//pkg`: each is refused with the advice to type it from its drive letter on, which it already is. Read as "anywhere before", all of them pass, and the facts `'a /x'` and `"a$/b"`, which arrive unchanged (B-424, B-274), agree.
+- **Suggested fix:** Write "anywhere before it in the path", and add an allowed row with `C:/Program Files (x86)/p/sdd.mjs` as the script to C013-TS-122. With the fix of CR-18 the first part is not needed.
+- **Status:** resolved — the words are gone; the cases look at the start of the path and at single characters in it. The allowed row stands in C013-TS-122, with a second one for `../p/scripts/sdd.mjs` (`spec.md:1001-1002`).
+
+### CR-20 — Two sentences on the marked cases do not fit the new `--cwd` rows
+- **Severity:** minor
+- **Refs:** C013-NFR-001, C013-IF-002, C013-TS-112
+- **Evidence:**
+  - "The `--cwd` case of C013-REQ-104 is not marked, because the server refuses it too, by C002-REQ-521." — `10-spec/spec.md:1123`, against "The refused rows" "with the folder `/c/repo` alone behind `--cwd` have none" — `:313-314`
+  - "If its subcommand writes, it names the script" "`C:/p/scripts/sdd.mjs`, which does not exist, or ends in a usage error, or the sdd MCP server refuses it as well." — `:316-317`, against "sdd trace 001 --write --cwd '(/c/../../other'" — `:668` and "sdd trace 001 --write --cwd a=/c/repo" — `:670`
+- **Why it matters:** Three of the new rows with `--cwd` lie inside the repository as read, so the server allows them and they need the mark (`:668` to `:670`). The method of C013-NFR-001 still says that such a case has none. The second decision of the corpus test finds a wrong mark, so the cost is one failed run. The second sentence
+  promises more than two of these rows keep: they start the real CLI on the server with a writing subcommand and valid options. The CLI looks for the workspace upward and finds that of the fixture. Nothing is written only because the fixture has no change 001 (`tests/guards/path-corpus.json:19-27`), so the CLI stops with "Change not found". `-n/c/repo` (`:669`) does end in a usage error.
+- **Suggested fix:** Let C013-NFR-001 say "A `--cwd` case with the folder `/c/repo` alone is not marked". Type the two rows with `node C:/p/scripts/sdd.mjs trace …`, as C013-TS-110 does for row 17, so that the rule on harmless cases holds without a condition on the fixture.
+- **Status:** resolved — both parts as suggested: the method says "with the folder `/c/repo` alone" (`spec.md:1159`), and the five `--cwd` rows that the server allows name the script that does not exist (`spec.md:680-684`).
+
+### CR-21 — "A letter" in cases a and b takes in letters that Git Bash may pass over
+- **Severity:** major
+- **Refs:** C013-REQ-104, C013-TS-112
+- **Evidence:**
+  - "b. starts with a letter, a digit or `.`, and holds none of `=`, `,`, `;`, `:`, `'` and `"`, as `pkg/x` and `../x` do; or" — `10-spec/spec.md:221`
+  - "A letter or digit of every language, in every table of this spec" — `10-spec/spec.md:1198`
+  - The record: Git Bash passes over a sign in front of a path (`@/x`, `'(/x)'`: B-412, B-423, `docs/spikes/S-09-shell-words.md:578`, `:589`). The words with a letter before the `/` that arrive unchanged all begin with a to z (B-418, B-420, `:584`, `:586`). The letter `é` was given without a `/` only (B-223, B-364, `:374`, `:525`).
+- **Why it matters:** By the definition `é/c/../../other` starts with a letter, so case b lets it pass. By general knowledge (untested) Git Bash looks at single bytes and takes only A to Z, a to z and 0 to 9 for letters and digits, so it passes over `é` as it passes over `(`. Then the path is the twin of the refused
+  `'(/c/../../other'`: `other` in the working folder for the guard, a folder beside the repository for the CLI. In the same way `node 'é/c/../.sdd/tools/sdd.mjs' lint 001` reaches a program below `.sdd/`. Nothing else refuses the two: no later check looks at such a letter (`src/hooks/guard-bash.ts:151-156`, `:199`). C013-TS-112 passes with this open, because none of
+  its rows begins with such a letter. The list is meant to pass only what is known ("nobody has tested how these shapes combine", `10-spec/spec.md:226`), and this letter is not known. In case a only A to Z can be a drive letter.
+- **Suggested fix:** Add below the cases: "Here a letter is one of A to Z in either case, and a digit one of 0 to 9", and except the three cases in the definition of "Letter, digit". Add the row `node C:/p/scripts/sdd.mjs trace 001 --write --cwd 'é/c/../../other'` to C013-TS-112, with the mark; the outlines of the plan then have 317 rows. No test of the shell is needed. The cost: a
+  relative path that begins with such a letter is typed from its drive letter on, as for `_x/y`. No allowed case of today has one.
 - **Status:** open
 
-## Re-review 1
-Version of 2026-12-10 after the fixes. Reviewed: the IDs of the brief and those linked to them (`reviewed_ids`). Not read again: the stories
-beyond their links, C013-DOD-005 and C013-DOD-006. Result: CR-1 to CR-11 resolved, 0 blocker, 0 major and 2 minor new.
+### CR-22 — Case a lets a path with a drive letter pass whatever stands behind it, and no fact covers that
+- **Severity:** minor
+- **Refs:** C013-REQ-104, C013-NFR-002
+- **Evidence:** "a. starts with a letter, `:` and `/` or `\`, as `C:/repo/x` does;" — `10-spec/spec.md:220`, beside "nobody has tested how these shapes combine" — `:226`. The record shows that the text behind a `=` is read anew (`a=/x`: B-406, `docs/spikes/S-09-shell-words.md:572`). Its words with a drive letter are plain paths, `x:/y:/z` and `x:/c/y` (B-110, B-416, B-422, `:246`, `:582`, `:588`); none holds `=`, `,`, `;` or a quotation mark.
+- **Why it matters:** `--cwd '{repo}/a=/c/../../other'` is `other` in the repository for the guard. If Git Bash read the text behind the `=` anew here too, it would be a folder beside the repository. By general knowledge (untested) Git Bash leaves a path with a drive letter alone, and the two facts with a second colon support that; hence minor. But the rule rests on it at all three
+  places, and the spec states it as if it were recorded.
+- **Suggested fix:** Give four words to the print script of S-09, now or as the first step of C013-T-003: `C:/x/a=/c/y`, `C:/x/a,/c/y`, `'C:/x/a;/c/y'` and `"C:/x/a'/c/y"`. If all arrive unchanged, name the facts in the text below the cases. If one changes, case a excludes that character behind the drive letter. Excluding all of them without a test would cost paths that have no other spelling.
+- **Status:** open
 
-What the brief asked to look at in particular:
+### CR-23 — The story and the component still speak of two gaps
+- **Severity:** minor
+- **Refs:** C013-US-101, C013-COMP-001, C013-REQ-108
+- **Evidence:** "closes gap 1 and gap 2 (ideation §2) before 0.2.0, and gives CHG-008 a reference without the two gaps" — `10-spec/spec.md:72`; "ideation §2, §4.1 G-1 to G-3, §8; Q-scope-01, Q-guardscope-01, Q-overlap-01, Q-pathform-01;" — `:77`; "refuse in every spelling the git options that write a file or start a program, the paths" — `:1361`
+- **Why it matters:** C013-REQ-108 stands in both lists of IDs, but the want, the value and the sources of the story do not hold it, and the responsibility of the component leaves it out. The goal table says that the gap was found after the ideation, so the story is the place where P-01 sees at G2 that the scope has grown. The decisions Q-quotedforms-01 and Q-midslash-01 are missing
+  among the sources too.
+- **Suggested fix:** Add "or an option of node in the place of the script" to the want, "and the gap of Q-nodeoption-01" to the value, the three question IDs to "Traces to", and "a command with an option of node in the place of the script" to the responsibility of C013-COMP-001.
+- **Status:** open
 
-- **Reasons in rows 4 to 9 of C013-REQ-105.** Each form of both tables lands in exactly one row: rows 1 to 7 of C013-REQ-102 in row 9, its rows 8
-  and 9 in row 5; rows 1 to 6 and 7b of C013-REQ-103 in row 8, 7a in row 7, 8 to 10 in row 4, 11 to 13 in row 6, 14 and 15 in row 5. The mixed
-  words are covered: 7a with one of rows 2 to 6 in row 7, 7a with 7b, `$x`, `$(` or a backtick in row 4. Typing the command again as advised ends in an allowed
-  command in each combination tried, also where two rows apply one after the other, such as `sdd lint 'it’s&x'` (row 6, then row 7).
-- **Considered and not a finding.** The sentence that a word with a mark of row 7a and a `$x` "has no spelling" is not true for a word that begins
-  without a quote and mixes both kinds, such as `--x="it’s "'$5'`. No decision and no test depends on it, and the advice still leads to a command that passes.
-- **Rows 11 to 13 for the first word `sdd`.** No everyday text is refused for `node <path>/sdd.mjs` any more. What becomes possible needs a `node` that is a
-  `.cmd` file; the spec accepts this limit and names it in `SAFETY.md`. For the conductor: P-01 should hear it at G2, since it narrows "Refuse unless
-  quoted" by a case that the guard cannot see.
-- **Row 14.** Needed, because row 13 leaves `node …` out and excepts U+0000. Its reason (row 5) stands before rows 6 to 8, so `'a{NUL}b'` never gets the
-  advice to change the quotes. On the server the case starts no process and is read as allowed (`tests/replay/adapters/sdd-mcp-server.ts:176`).
-- **Rows read before `trim()`.** The definition of white space agrees with what `trim()` removes; U+0085, which it keeps, is refused by row 9 of C013-REQ-102 and
-  by rows 2 and 15 of C013-REQ-103. A backslash before the end of a Bash command stays a "line continuation" (`src/hooks/guard-bash.ts:104`). A line break at the end
-  is no form in either shell, as today. The two checks of step 6 do not touch `tokenise()`.
-- **"Form that joins a table".** Agrees in both statements, C013-REQ-106, C013-REQ-105, the two scenarios, C013-NFR-002, C013-DOD-003 and the plan notes. Its
-  edges are CR-12 and CR-13. A rewritten spelling that stays allowed cannot ship unseen, because DOD-G-07 asks for no open defect.
-- **Example rows.** Each changed or new row of C013-TS-106 to C013-TS-130 was followed through the six steps: decision, number, reason and shown form agree with the
-  tables. The new refused rows that run on the server change nothing: `lint`, an unknown word, an unknown git option, a script that does not exist, or no start at
-  all. `form_only` fits each of them.
-- **Allowed cases of today.** The rows that are new in this version (rows 8 and 9 and the added characters of rows 1 and 6 in C013-REQ-102; rows 14 and 15 in
-  C013-REQ-103) were held against the allowed corpus cases: none is refused.
-- **CHG-010.** `spec.md:1363-1365` names what rows 7a and 7b change for C010-REQ-506.
+## Revision 1, closing check
+Version of 2026-12-10 after round 2 of the questions log (Q-nodeoption-01, Q-midslash-01). Reviewed: cases a to c of C013-REQ-104, C013-REQ-108, CR-18 to CR-20 and the IDs linked to them (`reviewed_ids`). Result: CR-18 to CR-20 resolved; new are 0 blocker, 1 major and 2 minor.
 
-## Checks of the first review
-- **Allowed corpus cases.** The count of 197 at `b72a877` is right. The allowed Bash cases were held against C013-REQ-101, C013-REQ-102 and C013-REQ-104, the ten allowed PowerShell cases against C013-REQ-103: none is refused. Closest are BG-234 (`a\;b`), BG-257 (`'it''s/sdd.mjs'`, closing quote last), BG-379 and BG-402 to BG-404 (both exceptions).
-- **Example rows.** The rows of C013-TS-101 to C013-TS-126 were followed through the six steps. Decision, number and reason agree with the tables, except those that CR-5 changes. The refused rows that run on the server change nothing: unknown word, usage error or a script that does not exist.
-- **Order of the steps.** It gives the first row of C013-REQ-105 in every combination tried, pipes included: step 2 is skipped before a bad later part, and step 3 gives `GUARD-BASH-002` before a pipe.
-- **"Step 6 misses no form."** Holds for the splitting: every quote, escape and comment found that `tokenise()` reads differently stands behind a form of either table, and the pipe-only entries compare whole words. It does not hold for what is cut off before `tokenise()` (CR-2) or for characters that no Bash row names (CR-4).
-- **`form_only` and the second decision.** Consistent. Every refused case of today stays refused with `expands: false`; the PowerShell case with the plugin variable is allowed then, as the mark says; the `--cwd` case is rightly unmarked. A command with a form and the variable of the Serena folder is refused on the server too, so it stays unmarked, and the row order in `expectationOf()` fits.
-- **CHG-010.** Row lists, the name and value of `caller` and the unchanged `GIT_OUTPUT_OPTIONS` fit C010-IF-011 §1 and §6. No number or reason of C010-REQ-506 is blocked by step 6 if its check runs before it.
+- **Another path judged than the one used, Bash on Windows.** At the three places two kinds are left: a path that begins with a letter outside A to Z (CR-21), and, less likely, one with a drive letter and a `=`, `,`, `;` or quotation mark behind it (CR-22). Held against every changed word of the record: each starts with `/`, `-` or a sign, or holds `=`, so none passes a or b.
+  `$/x` passes by case c, and other checks refuse it at each place: the script by `src/hooks/guard-bash.ts:150`, the two folders by `:199`. For `~` the record agrees (B-143, B-181). In `--cwd=<path>` the part behind the `=` is judged, and Git Bash reads that part anew, so both look at the same text.
+- **A path without a `/`.** `'\\x'`, `'\\x\y'` and `'C:\x\y'` arrive unchanged (B-395, B-396, B-398), so the condition "holds a `/`" loses nothing.
+- **Allowed cases of today.** None fails. The Bash cases with a script or a folder hold `C:/…`, `C:\…`, `{sdd}`, `{repo}…` (case a), `./scripts/sdd.mjs` (case b), the two plugin variables (case c) or a name without `/`. Of C013-REQ-108 only `node -v` and `node --version` have a `-` there, and both are version probes.
+- **Example rows.** All give their result. C013-TS-112: 26 rows refused; the rows for `'(-n/c/…'` and `'a=(/c/…'` fail case b by their first character and by the `=`. C013-TS-122: 11 rows allowed, the two new ones by cases a and b. `~/sdd.mjs`, `~/data` and `~/repo` in C013-TS-107 and C013-TS-114 pass case c and keep the reason of step 5 or the form of step 6.
+  C013-TS-121 with the plugin variables passes by case c, C013-TS-113 does not reach the rule.
+- **The gap of C013-REQ-108.** Closed for every option: node takes options only before the script, each begins with `-`, and `-` and `--` alone are covered too. Behind the script every word belongs to the script. `NODE_OPTIONS=… node …` is refused as today, because its first word is not `node`. A word that the shell first turns into an option (`$'--import=…'`, a brace group) is refused by
+  step 3 or by C013-REQ-102. The six rows of C013-TS-131 give their rule number, before a pipe and in PowerShell too; none needs the mark.
+- **Other programs of the allowlist.** None is open in this way, by reading. ripwire and ast-grep refuse each unknown word with `-` (`src/hooks/guard-bash.ts:331`, `:355`); the one word that ast-grep does not check, the one behind `--pattern`, is taken as the pattern or ends in an error. `git` needs its verb as the second word, the version probes and the pipe entries compare whole words, and the
+  folder of the Serena commands takes no word with `-` (`:227`).
+- **Numbers.** 316 rows is right: C013-TS-101 32, C013-TS-102 10, C013-TS-103 4, C013-TS-106 36, C013-TS-107 46, C013-TS-109 32, C013-TS-110 38, C013-TS-112 26, C013-TS-121 52, C013-TS-122 11, C013-TS-123 23, C013-TS-131 6. 84 places is right: 9 + 36 + 18 + 4 + 2 + 12 + 3.
+- **Places of C013-REQ-108.** Goal table, callers, rule numbers, row 3 of C013-REQ-105, coverage, C013-NFR-001, "Script word", step 3, C013-DOD-001 and DOD-G-06 agree. What is missing is CR-23.
+
+For the conductor, no findings:
+
+- D-001 to D-004 are still open in `change.md`; Q-midslash-01 is the answer for D-004. The record still asks "whether Q-pathform-01 settles it" (`docs/spikes/S-09-shell-words.md:1502`).
+- Case b of C010-REQ-506 excepts "letter" in the same way as CR-21. There only a text can be spoiled, so nothing follows for safety.
+
+## Revision 1, re-review
+Version of 2026-12-10 after the fixes of Revision 1, with the answer to D-004. Reviewed: CR-14 to CR-17, cases a to c of C013-REQ-104, row 7 of C013-REQ-106 and the IDs linked to them.
+Result: CR-14 to CR-17 resolved; new are 0 blocker, 1 major and 2 minor.
+
+- **Changed words of the record.** All fall under a case, read with "anywhere before it". Case a: B-099 to B-113 (for `--cwd=` the part behind the `=` is judged), B-166 to B-172, B-393, B-399, B-400, B-409 to B-411, B-413, B-414, B-421, and beyond a leading `/` B-394, B-412, B-415, B-423.
+  Case b: B-401, B-402, B-407. Case c: B-401, B-402, B-406, B-415. At other places row 7 covers each of them. What the record does not hold is CR-18.
+- **Unchanged words.** `HEAD:/x`, `x:/y:/z`, `s/a/b/`, `../x`, `a/b` and `'a /x'` pass at the three places too. `-L1,5:/x` and `--x=~/y` fall under case b there; no path looks like this, so nothing is lost.
+- **Example rows with a path.** All give their result and reason. `~/repo`, `~/data` and `~/sdd.mjs` in C013-TS-107 and C013-TS-114 are no path of C013-REQ-104, because case a excepts the `~`, so they keep the reason of step 5 or the form of step 6. `{repo}` is a path with a drive letter. The four rows of C013-TS-113
+  do not reach step 2 or are judged with `windows: false`. The nine rows of C013-TS-122 name none of the three places. The six new rows of C013-TS-112 fall under a (four), b and c (one each).
+- **The mark `form_only`.** The opening of Acceptance (`spec.md:313-314`) agrees with C013-IF-002: the two script rows and the three `--cwd` rows are allowed without a shell and get the mark; `@/c/fx-data` lies inside the repository as read, so C002-REQ-517 refuses it and it has none. C013-NFR-001 lags behind (CR-20).
+- **Allowed cases of today.** None falls under a, b or c at one of the three places, if "before it" means anywhere (CR-19).
+- **Number of rows.** 306 is right: C013-TS-101 32, C013-TS-102 10, C013-TS-103 4, C013-TS-106 36, C013-TS-107 46, C013-TS-109 32, C013-TS-110 38, C013-TS-112 24, C013-TS-121 52, C013-TS-122 9, C013-TS-123 23.
+
+For the conductor, no findings (both settled in round 2 of the questions log):
+
+- D-004 had no answer in the questions log of this phase.
+- **A gap outside that review, by reading, not run.** The test of the script word takes `--import=./.sdd/tools/sdd.mjs` for a script, because only the part behind the last `/` counts, and looks for it in a folder named `--import=.`, not in `.sdd/` (`src/hooks/guard-bash.ts:147-156`). Node.js would load the file below `.sdd/`.
+  `--require=` has the same shape. It deserved a decision of its own, which is now C013-REQ-108.
+
+## Revision 1
+Version of 2026-12-10 in revision, after "Refuse both forms" (Q-quotedforms-01). Reviewed: rows 16 and 17 of C013-REQ-103 and the IDs linked to them: C013-REQ-103, C013-REQ-105 to C013-REQ-107, C013-NFR-001, C013-IF-001, C013-US-101, C013-US-102,
+C013-AC-103.1, C013-AC-103.2, C013-AC-105.1 to C013-AC-105.3, C013-AC-106.1, C013-AC-107.1, C013-TS-109 to C013-TS-111, C013-TS-115, C013-TS-116, C013-TS-118, C013-TS-120, C013-TS-123, C013-TS-125, C013-TS-127, C013-TS-129, C013-TS-130, C013-DOD-001 to C013-DOD-004.
+Result: CR-12 and CR-13 resolved; new are 0 blocker, 1 major and 3 minor.
+
+- **Facts of letters C and D.** All facts of PowerShell are covered: P-292 to P-294, P-318 and P-455 to P-457 by row 16, P-299, P-302, P-321 and P-463 to P-466 by row 17. The
+  five facts of D-004 (B-394, B-407, B-412, B-415, B-423) concern Git Bash and are not part of this revision. The neighbours that arrive unchanged pass: `'~x'`, `'~x/y'`, `'~/a b'`,
+  `'a ~/b'`, `'--%x'` (P-295 to P-298, P-303, P-458), and `'~/x'` with `node <path>` (P-459 to P-462).
+- **Refused although unchanged in places.** Row 16 says it ("if `sdd` starts from a `.ps1` file, PowerShell 7"). Row 17 does not (CR-16).
+- **New example rows.** All 17 give the expected result and reason. C013-TS-110: 7 rows denied with `GUARD-BASH-001` in step 6; step 5 finds no `--cwd` in the last one, because
+  `x --cwd C:/other` is one word as read. C013-TS-115: row 4 stands before rows 6 and 8, so `--%` is named in each of the three. C013-TS-129: row 6 before row 8.
+  C013-TS-118: both words typed again pass, since row 16 does not hold for `node`. C013-TS-123: none of the three words is a form.
+- **Existing rows with `~` or `--%`.** C013-TS-109 asserts no reason, so its rows 3 and 4 stay true. C013-TS-116 holds `#` for row 3 and `--` for row 4, not the two words. C013-TS-120, C013-TS-125 and
+  C013-TS-130 hold neither. The `~` in C013-TS-123 stands inside a word or a text with blanks. `sdd lint 001 --%x` keeps the advice of row 8, and `'--%x'` works (P-303).
+- **Sentences on single quotes.** Searched in `spec.md`, `dod.md`, `plan.md` and `handoff.md`. Row 8 of C013-REQ-105 is reached by neither word behind `sdd`, and by `~` only behind
+  `node <path>`, where the quotes keep it. Only C013-REQ-107 with C013-TS-127 is wrong (CR-14).
+- **C010-REQ-506 and C010-TS-520.** They agree and need no change. Row 2 there takes every row of C013-REQ-103 "its rows 9, 14 and 15 excepted", so rows 16 and 17 come in by themselves and get
+  the file form. `--%` as the note stays "file form"; `a --% b` is "the row that C013-REQ-105 gives", now row 4; `'a --% b'` stays allowed, because the word as read is not `--%`.
+- **Counts.** None of the 197 allowed cases holds one of the two words in PowerShell. Count (c) asks for row 16 with the first word `sdd`, and C013-TS-110 has it.
+- **Considered and not a finding.** An unquoted `~/x` behind `sdd` now takes two tries: first `node <path>`, then single quotes. The spec says so (`spec.md:244-245`), and other
+  commands with two forms behave alike (C013-TS-119).
+
+## Re-review 1 and checks of the first review
+Both sections stand unchanged in this file at commit `580bf22`, the version that P-01 approved with G2, under "Re-review 1" and "Checks of the first review".
 
 ## Rubric
-State after re-review 1. "First review" marks a row that the fixes do not touch.
+State after the closing check of Revision 1. "First review" marks a row that neither the fixes nor the revision touch.
 
 | Rubric | Item | Result |
 |---|---|---|
 | stories | S1 Persona defined | pass: first review |
-| stories | S2 Value stated | pass: first review |
+| stories | S2 Value stated | CR-23 |
 | stories | S3 INVEST | pass: first review |
 | stories | S4 At least one requirement | pass |
 | stories | S5 Out of scope stated | pass: first review |
-| stories | S6 Traces to the ideation | pass: first review |
-| requirements | R1 Singular outcome | pass |
+| stories | S6 Traces to the ideation | CR-23 |
+| requirements | R1 Singular outcome | pass: C013-REQ-108 has one outcome, the refusal, with the two numbers of today |
 | requirements | R2 Testable | pass |
-| requirements | R3 Unambiguous | CR-13; CR-1, CR-3, CR-4 and CR-10 resolved |
+| requirements | R3 Unambiguous | CR-21; CR-1, CR-3, CR-4, CR-10, CR-13, CR-17 and CR-19 resolved |
 | requirements | R4 EARS pattern | pass |
 | requirements | R5 Implementation-free | pass: code names stand in rationale, notes and interfaces only |
-| requirements | R6 Complete | pass: CR-2, CR-4 and CR-9 resolved |
-| requirements | R7 Consistent | CR-12; CR-6 and CR-7 resolved |
-| requirements | R8 Feasible | pass |
-| requirements | R9 Necessary | pass: CR-5 and CR-8 resolved |
+| requirements | R6 Complete | CR-21, CR-22; CR-2, CR-4, CR-9 and CR-18 resolved |
+| requirements | R7 Consistent | pass: CR-6, CR-7, CR-12, CR-14, CR-15 and CR-20 resolved |
+| requirements | R8 Feasible | pass: cases a to c and C013-REQ-108 compare text only |
+| requirements | R9 Necessary | pass: CR-5 and CR-8 resolved; C013-REQ-108 rests on Q-nodeoption-01, cases a to c on Q-midslash-01 |
 | requirements | R10 Units and limits | pass: the only values are counts |
-| requirements | R11 Delta and evidence | pass: all ADDED; no living statement becomes false by the fixes |
+| requirements | R11 Delta and evidence | pass: CR-16 resolved; all ADDED, no living statement becomes false, C013-REQ-108 included |
 | requirements | R12 Priority | pass |
 | NFRs | N1 Category | pass |
-| NFRs | N2 Metric with unit | pass: CR-11 resolved |
+| NFRs | N2 Metric with unit | pass: CR-11 resolved; count (c) names C013-REQ-108 |
 | NFRs | N3 Threshold | pass |
-| NFRs | N4 Method and environment feasible | pass: CR-4 resolved; zsh from documentation, as REF-WIN has none |
+| NFRs | N4 Method and environment feasible | pass: CR-4 and CR-20 resolved; zsh from documentation, as REF-WIN has none |
 | NFRs | N5 Covered by a DoD item | pass |
-| acceptance | A1 Criterion and scenario for each requirement | pass |
+| acceptance | A1 Criterion and scenario for each requirement | pass: C013-AC-108.1 with C013-TS-131 |
 | acceptance | A2 Observable and concrete | pass: characters that do not show have names |
 | acceptance | A3 One behaviour per scenario | pass: one outline for each row of reasons |
-| acceptance | A4 Error and abuse cases | pass: CR-1, CR-2 and CR-3 resolved |
+| acceptance | A4 Error and abuse cases | CR-21 (no row that begins with such a letter); CR-1, CR-2, CR-3, CR-15 and CR-18 resolved |
 | acceptance | A5 `n/a` cells justified | pass |
 | domain, interfaces, architecture | D1 Entities | n/a: no entity |
 | domain, interfaces, architecture | D2 Lifecycles | n/a: no state machine |
-| domain, interfaces, architecture | D3 Interfaces parse and name errors | pass: CR-1 and CR-2 resolved |
-| domain, interfaces, architecture | D4 Components | pass |
+| domain, interfaces, architecture | D3 Interfaces parse and name errors | pass: CR-1, CR-2 and CR-17 resolved; step 3 holds C013-REQ-108 |
+| domain, interfaces, architecture | D4 Components | CR-23 |
 | domain, interfaces, architecture | D5 Decisions with alternatives | pass: "Points settled in this spec" and Q-ids, enough for the lite profile |
-| DoD and index | O1 Every REQ and NFR covered | pass: C013-DOD-001 counts the three new scenarios |
-| DoD and index | O2 Evidence types fit | CR-12: C013-DOD-003 asks for a defect where nothing is to decide; CR-6 and CR-11 resolved |
-| DoD and index | O3 Global items referenced | pass |
+| DoD and index | O1 Every REQ and NFR covered | pass: C013-DOD-001 counts C013-TS-131 and covers C013-REQ-108 |
+| DoD and index | O2 Evidence types fit | pass: CR-6, CR-11, CR-12 and CR-14 resolved |
+| DoD and index | O3 Global items referenced | pass: DOD-G-06 counts eight requirements |
 | DoD and index | X1 Index is navigation only | n/a: a lite change has no index |
-
-## Why no further findings
-- **Stories.** Their requirement lists did not change, and the fixes add no outcome that no story has. The value of C013-US-102 grows with CR-5 and CR-8.
-- **Requirements.** Each new row was read in three ways: does it refuse a word that runs as judged, does it let a rewritten word pass, does another statement
-  disagree. The added zsh characters and the wide meaning of "letter" refuse slightly more than Bash needs, with working advice and no everyday command lost. The
-  two statements on forms, the table of reasons and C013-REQ-106 give one answer for every form that a row names; only forms that the record may add leave the
-  question of CR-13.
-- **NFRs.** The counts can be met by the example rows. The method names shells, start files and characters one by one, and a character that a shell cannot be given
-  counts as a result, so 0 open facts is reachable.
-- **Acceptance.** Every new or changed row of a table has a refused example and a neighbour that passes, and each row of reasons has an outline and a repeated command
-  in C013-TS-118 (row 4 has none, rightly: it names no spelling for this shell).
-- **Interfaces and architecture.** The options of `decideBash()`, the step numbers, the mark `form_only` and the replay row did not change their meaning. The lines of
-  code that the fixes cite say what the text says.
-- **DoD.** C013-DOD-001 and C013-DOD-003 follow the new scenarios and the new rule; besides CR-12 no item asks for something that the spec does not give.

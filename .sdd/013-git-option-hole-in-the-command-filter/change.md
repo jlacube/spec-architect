@@ -7,8 +7,8 @@ status: active
 phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4968328e9c2fe164db8633bb637642907b0d5adcf29a86d118e3000c1052cb57", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:f6414e658270df3d1e0a9cef6287309321d07739c8fcc128226120f9be2cb54f", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:fd7e5fef6517622af11c2bfae969852ec021b2f21532954209b434c1edc7444b", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:5edad6644808a2ca941555fe2de684cccf588dcc8477342c2094a05ba9e99b6c", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
+  20-plan: { status: in-review, approved_hash: "sha256:fd7e5fef6517622af11c2bfae969852ec021b2f21532954209b434c1edc7444b", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -32,6 +32,9 @@ waivers: []
 | 2026-12-10 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-10 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-10 | G2 (spec) | **Revise** | "D-001, D-002: Refuse both forms (Recommended)" | none | unavailable |
+| 2026-12-10 | G3 (plan) | **Revise** | "D-001, D-002: Refuse both forms (Recommended)" | none | unavailable |
+| 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created on 2026-12-10. P-01 chose "Small change, in 0.2.0 (Recommended)" (Q-guardhole-01, `.sdd/010-reliable-records-and-role-tools/10-spec/questions-log.md`, round 2) and "lite, brownfield (Recommended)" for profile and kind.

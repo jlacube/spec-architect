@@ -65,6 +65,11 @@ C013-T-001 writes one of these letters beside each fact; the rules come from `..
    list without these rows, bundle and reports, with all closing steps.
 5. The conductor closes the defect.
 
+D-001 to D-004 took a shorter way, because they were decided before C013-T-002 started. The spec holds the result, and the letters C and D of their facts
+lead to nothing more: rows 16 and 17 of C013-REQ-103 refuse the words of D-001 to D-003, in single and in double quotes, and C013-T-004 builds them with the
+others; D-004 widens the paths of C013-REQ-104, which C013-T-003 builds in step 2 of the guard, and elsewhere row 7 of C013-REQ-106 lets its words pass, so they are letter E. The list of open rows starts empty, no form of list C is left to join by itself,
+and no task is reopened. C013-T-001 ends with the record as it stands; its facts are not run again for this.
+
 If the decision refuses one of the 197 cases, that case stays in the fixed list of C013-TC-024 and is named there as an exception with its defect ID; the same
 revision changes the count in C013-NFR-001 and C013-TS-124.
 
@@ -209,21 +214,22 @@ The guard writes no log and no metric; the reason in its message is its only sig
 ### C013-T-002 — Git options refused in every spelling, with the allowed spellings pinned
 - **Status:** todo
 - **Depends on:** C013-T-001
-- **Implements:** C013-REQ-101, C013-REQ-106
-- **Satisfies AC:** C013-AC-101.1, C013-AC-101.2, C013-AC-106.1, C013-AC-106.2
-- **Verified by:** C013-TS-101, C013-TC-001, C013-TS-102, C013-TC-002, C013-TS-103, C013-TC-003, C013-TS-104, C013-TC-004, C013-TS-105, C013-TC-005, C013-TS-121, C013-TC-021, C013-TS-124, C013-TC-024, C013-TC-033
+- **Implements:** C013-REQ-101, C013-REQ-106, C013-REQ-108
+- **Satisfies AC:** C013-AC-101.1, C013-AC-101.2, C013-AC-106.1, C013-AC-106.2, C013-AC-108.1
+- **Verified by:** C013-TS-131, C013-TC-035, C013-TS-101, C013-TC-001, C013-TS-102, C013-TC-002, C013-TS-103, C013-TC-003, C013-TS-104, C013-TC-004, C013-TS-105, C013-TC-005, C013-TS-121, C013-TC-021, C013-TS-124, C013-TC-024, C013-TC-033
 - **Components:** C013-COMP-001, C013-COMP-003
 - **Risk refs:** C013-RISK-002, C013-RISK-003, C013-RISK-004, C013-RISK-005, C013-RISK-006, C013-RISK-007, C013-RISK-008
 - **Estimate:** M
 - **Intent:** close gap 1 from the typed command to the answer of the Claude Code hook, the Copilot guard hook and the sdd MCP server, and fix the allowed spellings in tests before the stricter rules of the next tasks come.
 - **Targets:**
   - modify `src/hooks/guard-bash.ts` › `gitRead()`: the words after the read verb are judged by a function that takes the read verb and the word (C013-IF-001, Git words)
+  - modify `src/hooks/guard-bash.ts` › `sddCli()`: a second word that starts with `-` is no script (C013-REQ-108)
   - modify `src/hooks/guard-bash.ts` › comment of `GIT_OUTPUT_OPTIONS`: `prefix` now says only how the generator writes its pattern. The five entries and their order stay
   - modify `src/hooks/guard-bash.ts` › `decideBash()`: the option type gets `caller` (C013-IF-001), because the new tests pass it. Nothing reads it before C013-T-004
   - add `tests/guards/open-rows.ts`: the list of open rows, empty unless the record gives a letter D ("From a defect … to the built rule")
   - modify `tests/guards/corpus-format.test.ts`: the text of `bash-corpus.json` holds no raw control character but the line feed, and no raw U+00A0 or U+FEFF. The corpus of today passes
   - modify `tests/integration/cap02/permissions.test.ts` and `tests/unit/replay/opencode-decision.test.ts`: one new test each ("Check before the OpenCode replay"); their present tests stay as they are
-  - modify `tests/guards/bash-corpus.json`: a refused case per row and verb of C013-REQ-101 from the Examples, and the allowed cases of C013-REQ-106, rows 1 to 6, 8 and 9
+  - modify `tests/guards/bash-corpus.json`: a refused case per row and verb of C013-REQ-101 from the Examples, the six of C013-TS-131, and the allowed cases of C013-REQ-106, rows 1 to 6, 8 and 9
   - add or extend the test files that the Test mapping names for the scenarios above
   - modify `tests/integration/cap06/release-check.test.ts`: the reports under `0.0.1` cite the corpus as it is, and the check finds nothing at all for `copilot-hooks` and `sdd-mcp-server` (C013-TC-033)
   - modify `plugins/architect/scripts/sdd.mjs` (build) and the four reports `docs/releases/{copilot,opencode}/0.0.1/replay-*.json` (replay)
@@ -232,6 +238,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Steps:**
   1. Take the 197 cases that the corpus allows at commit `b72a877` as a fixed list for C013-TS-124, so that a later edit of the corpus cannot shrink it.
   2. Write the tests and the corpus cases: IDs from the next free `BG-` number, `note` with requirement and row. Reuse BG-142, BG-143, BG-144 and the other cases that the spec names. C013-TS-105 and C013-TS-121 pass before and after. An example that the record of C013-T-001 shows to be rewritten stays allowed (letter D).
+     No fixture holds a file `.sdd/tools/sdd.mjs` or `/x/sdd.mjs`: before the guard is changed, the sdd MCP server really starts node for the rows of C013-TS-131, and node then only reports a missing file.
   3. Run the new tests: the refused rows that are new today fail, the others pass. Name the failing rows in the commit message.
   4. Write the function from the table of C013-REQ-101. The long names come from the entries of `GIT_OUTPUT_OPTIONS` that start with `--`. Every word after the read verb counts, also after a path and after `--`; the word `--` itself is none of row 1.
   5. Run the closing steps of a guard commit.
@@ -272,8 +279,9 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Preconditions:** C013-T-002 committed. Read lists B to D of the record. No open work of another change on the files of closing step 1.
 - **Steps:**
   1. Case format first: the two fields, their checks, the second decision and the replay row, each with its test. With no case that uses them everything stays green.
-  2. Write the corpus cases and the test files. A case of C013-REQ-104 and of row 7 of C013-REQ-106 gets `platforms` with `win32`. The mark `form_only` goes to the rows that "How to read the examples" of the spec names, so not to the cases with `/c/repo` behind `--cwd`. Characters that do not show stand as JSON escapes. A refused case must change nothing when its words run as read: the sdd MCP server really runs the marked cases in the replay.
+  2. Write the corpus cases and the test files. A case of C013-REQ-104 and of row 7 of C013-REQ-106 gets `platforms` with `win32`. The mark `form_only` goes to the rows that "How to read the examples" of the spec names, and to no other. Characters that do not show stand as JSON escapes. A refused case must change nothing when its words run as read: the sdd MCP server really runs the marked cases in the replay.
   3. Run them: the refused rows fail, the allowed rows pass.
+     Before step 2 is built, give the print script of S-09 four words, each a path from a drive letter with one of `=`, `,`, `;` and `'` in it and a `/c/x` behind that sign, and add the facts to the record. A changed word is a defect of C013-REQ-104, case a.
   4. Build step 2, then step 6 with rows 1 to 9 and each form of list C for Bash. Step 6 reads the words of the first command as typed and as read from `tokenise()`, and the command as it came in for rows 8 and 9. The two exceptions go by place, not by text.
   5. Build the reasons with the texts of C013-IF-001, and one function that shows a form: codes for characters that do not show, cut after 40 characters. C013-T-004 uses it too.
   6. C013-TS-108 runs with each form of list C for Bash; with none, the test reports this and passes.
@@ -316,7 +324,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Steps:**
   1. Write the corpus cases and the test files. The refused cases with the plugin variable in the script word are marked `form_only` too. An allowed row runs in the replay fixture, as BG-359 does today.
   2. Run them: the refused rows fail, the allowed rows pass.
-  3. Build the rows of C013-REQ-103. Outside quotes only the characters of the list below its table pass. Rows 11 to 13 hold for the first word `sdd` only. Rows 14 and 15 read the command as it came in. Letters and digits are those of every language.
+  3. Build the rows of C013-REQ-103. Outside quotes only the characters of the list below its table pass. Rows 11 to 13 and 16 hold for the first word `sdd` only. Rows 14 and 15 read the command as it came in. Rows 16 and 17 take the word as read, so quotes do not matter there. Letters and digits are those of every language.
   4. Add each form of list C for PowerShell. A form that only a `.cmd` file changes joins for the first word `sdd` only.
   5. Build the reasons in the order of the table of C013-REQ-105: rows 4 and 5 before rows 6 to 8, and the word that no kind of quotes keeps in row 4. Only the line for the caller `claude-hook` names a tool.
   6. C013-TS-111 runs with each form of list C for PowerShell; with none, the test reports this and passes.
@@ -408,7 +416,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Verified by:** C013-TS-127, C013-TC-027
 - **Risk refs:** C013-RISK-004
 - **Estimate:** S
-- **Intent:** run `sdd archive 013`, which adds the seven requirements to the living spec of packaging safety. This task carries the archive-task marker, so its own status does not block the archive.
+- **Intent:** run `sdd archive 013`, which adds the eight requirements to the living spec of packaging safety. This task carries the archive-task marker, so its own status does not block the archive.
 - **Targets:**
   - modify `.sdd/_living/CAP-packaging-safety.md`; move the change folder to `.sdd/_archive/013-git-option-hole-in-the-command-filter/`; both written by `sdd archive`
   - modify `docs/chg013-evidence.md`: DOD-G-03 and DOD-G-06
@@ -423,7 +431,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - `node plugins/architect/scripts/sdd.mjs archive 013 --dry-run`: exit 0 before step 3 goes on
   - `node plugins/architect/scripts/sdd.mjs status` lists CHG-013 as archived
 - **Done when:**
-  - [ ] `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-107, and the change folder stands under `.sdd/_archive/`
+  - [ ] `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-108, and the change folder stands under `.sdd/_archive/`
   - [ ] DOD-G-03 and DOD-G-06 have their evidence
   - [ ] The final report names the follow-up work of `handoff.md`, "After the last task"
 
@@ -464,6 +472,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 | C013-TC-032 | C013-TS-108 | manual | C013-NFR-002. `docs/spikes/S-09-shell-words.md` with `docs/spikes/s09/results/` (new); review record of C013-DOD-003 in `docs/chg013-evidence.md` |
 | C013-TC-033 | C013-TS-125 | integration | C013-DOD-005. `tests/integration/cap06/release-check.test.ts` (grows); output of the closing steps in `docs/chg013-evidence.md` |
 | C013-TC-034 | C013-TS-121 | integration | Decision time of a hook, p95 ≤ 300 ms. `bench/guards.mjs` (unchanged), result in `bench/results/guards-<time>.json` |
+| C013-TC-035 | C013-TS-131 | integration | `tests/guards/shell-forms.test.ts` (new) with cases in `tests/guards/bash-corpus.json` for the Claude Code hook; `tests/integration/mcp/shell.test.ts` and `tests/integration/cap03/hook-adapter.test.ts` (both grow) for the two other callers |
 <!-- Guidance: one row per test case, defining every TC that a task lists under Verified by; Level is unit, integration, e2e, eval or manual. -->
 
 | Manual test case | Executor |
@@ -476,7 +485,7 @@ C013-TC-031 to C013-TC-034 measure an NFR or a DoD item; their TS is the scenari
 ### How the rows are tested
 - **`tests/guards/shell-forms.test.ts`** has one test per Examples row, named `C013-TS-<nnn> row <n>`. It reads the rows from `10-spec/spec.md` through
   `specFile()` (`tests/helpers/spec-file.ts`), which also finds the archived change, and `examplesOf()` (`tests/integration/chg007/outline.ts`). For
-  C013-TS-101 to C013-TS-103, C013-TS-106, C013-TS-107, C013-TS-109, C013-TS-110, C013-TS-112 and C013-TS-121 to C013-TS-123 it looks for the corpus case with the
+  C013-TS-101 to C013-TS-103, C013-TS-106, C013-TS-107, C013-TS-109, C013-TS-110, C013-TS-112, C013-TS-121 to C013-TS-123 and C013-TS-131 it looks for the corpus case with the
   same tool, command, decision and rule, and decides it in process as the hook does, with `caller: "claude-hook"`. An example without a case fails.
 - **Open rows.** `tests/guards/open-rows.ts` lists the rows that `shell-forms.test.ts` and `shell-reasons.test.ts` pass over, on the side of the spec and on their
   own, each with the defect that is to decide it or the requirement of a later change that lifts it. Both print them, and count (c) takes the place of such a
@@ -495,7 +504,7 @@ C013-TC-031 to C013-TC-034 measure an NFR or a DoD item; their TS is the scenari
   case whose `note` names it. They print the forms, or "the record shows none".
 
 ### Test data
-- **Corpus.** The eleven outlines named above have 287 rows. The eight existing cases that the spec names hold some of them; every other row becomes a case of its own from
+- **Corpus.** The twelve outlines named above have 317 rows. The eight existing cases that the spec names hold some of them; every other row becomes a case of its own from
   the next free `BG-` number on, with requirement and row in `note`. C013-TC-021 sets `CLAUDE_PLUGIN_DATA` through `env` of BG-374 and BG-403.
 - **New fields** `platforms` and `form_only` (C013-IF-002) stand in `tests/guards/fixture.ts`; `tests/guards/corpus-format.test.ts` grows by accepted and refused values.
   `bash-corpus.test.ts` skips a case of another system and decides each refused Bash or PowerShell case again with `expands: false`.
@@ -524,8 +533,8 @@ C013-TC-031 to C013-TC-034 measure an NFR or a DoD item; their TS is the scenari
   the guard allows each. So no case can leave the list, change its command or turn into a refusal unseen. The test itself calls no git. It passes before the guard
   is changed, and it prints the count.
 - **Count (a).** For the hook the corpus test lists each case with another decision or rule; for the two other callers the field `differing` of the reports is 0.
-- **Count (c).** `shell-forms.test.ts` takes the `row` and place columns of the Examples and the cases found for them, and prints the case IDs for each of the 80 places
-  that the metric asks for: 9 for C013-REQ-101, 36 for C013-REQ-102, 16 for C013-REQ-103, 4 for C013-REQ-104, 12 for rows 1 to 12 of C013-REQ-106 and 3 for its row 13. A
+- **Count (c).** `shell-forms.test.ts` takes the `row` and place columns of the Examples and the cases found for them, and prints the case IDs for each of the 84 places
+  that the metric asks for: 9 for C013-REQ-101, 36 for C013-REQ-102, 18 for C013-REQ-103, 4 for C013-REQ-104, 2 for C013-REQ-108, 12 for rows 1 to 12 of C013-REQ-106 and 3 for its row 13. A
   place without a case fails. C013-T-004 switches the full count on.
 - **Environment.** REF-WIN with Node.js 22, and at least 2 GB free on C:. `npm run build` comes before C013-TC-004, C013-TC-015, C013-TC-020,
   C013-TC-025 and C013-TC-026, which start the bundle or the built server, and before the bench; `npm run package` before the server replays. The bench runs alone.
