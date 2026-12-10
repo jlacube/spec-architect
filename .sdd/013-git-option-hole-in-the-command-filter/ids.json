@@ -1,6 +1,8 @@
 {
   "change": "CHG-013",
-  "allocated": { "US": 102, "REQ": 107, "NFR": 2, "IF": 2, "COMP": 3, "TS": 130, "DOD": 6 },
+  "allocated": { "US": 102, "REQ": 107, "NFR": 2, "IF": 2, "COMP": 3, "TS": 130, "DOD": 6, "TC": 34, "T": 8, "RISK": 12 },
   "blocks": [],
-  "tombstones": []
+  "tombstones": [
+    { "id": "C013-T-008", "reason": "allocated in one block, not needed: the plan has seven tasks", "date": "2026-12-10" }
+  ]
 }
