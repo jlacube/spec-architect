@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-03
-status: in-progress
+status: done
 depends_on: [C004-T-008]
 implements: [C004-REQ-401]
 satisfies_ac: [C004-AC-401.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-401, C004-TS-402, C004-TS-403, C004-TS-404]
 components: [C004-COMP-001, C004-COMP-004]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 8a3f215, completed_at: 2026-12-10, notes: "nextId() allocates 1 to 100 IDs in one write; --block without a listed block takes CAP-nn = nn01 to nn99 for US, REQ and TS, counted per block under allocated as REQ CAP-nn, blocks stays empty; C004-TC-161 failed before the fix; full check green on the second run, the first failed on an MCP shell test that timed out under parallel load" }
 ---
 
 # C004-T-010 — `sdd id next --count` and the `--block` fix
