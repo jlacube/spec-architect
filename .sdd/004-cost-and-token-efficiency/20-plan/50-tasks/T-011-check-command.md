@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-03
-status: in-progress
+status: done
 depends_on: [C004-T-010]
 implements: [C004-REQ-210]
 satisfies_ac: [C004-AC-210.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-215, C004-TS-216, C004-TS-217, C004-TS-218, C004-TS-219]
 components: [C004-COMP-001, C004-COMP-005]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: ff571ec, completed_at: 2026-12-10, notes: "four steps in order, each after findings too, exit 1 on a lint or trace error; a phase marked stale earlier is listed again; five scenario tests and four further cases; four replay reports regenerated, no decision changed, OpenCode permissions 156 known differences (BG-459 added); full check green" }
 ---
 
 # C004-T-011 — `sdd check`

@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-10T04:19:45.550Z",
+  "generated_at": "2026-12-10T06:21:06.013Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2387,7 +2387,7 @@
       "line": 1,
       "title": "Request assignment, measures and usage entries",
       "content_hash": "sha256:5773a6e37c61884e72724231f69d02d732889c0f4fe99a9903c246dbeb1e1eed",
-      "status": "in-progress"
+      "status": "done"
     },
     {
       "id": "C004-T-008",
@@ -2396,7 +2396,7 @@
       "line": 1,
       "title": "Baseline entries through `sdd usage` with reading on",
       "content_hash": "sha256:d5d4416493c9783f1d6166ae93a36caf2a473c30417ebb4d710290c7104a27d8",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-009",
@@ -2414,7 +2414,7 @@
       "line": 1,
       "title": "`sdd id next --count` and the `--block` fix",
       "content_hash": "sha256:3888b8b273c0277f755afaad2fe1c8e82dfbcdbb6baf99c3ffb578ed0951685c",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-011",
@@ -2423,7 +2423,7 @@
       "line": 1,
       "title": "`sdd check`",
       "content_hash": "sha256:3a2718ddf1a97b93741c598c97f5f8553f8c0e54e088c677cef17a73e8eb51bd",
-      "status": "todo"
+      "status": "in-progress"
     },
     {
       "id": "C004-T-012",
