@@ -12242,6 +12242,7 @@ var num2 = (s) => s !== void 0 && /^\d+$/.test(s);
 function sddCli(words, raw, cwd) {
   if (!exe(words[0], "node") || words.length < 2) return false;
   const script = words[1];
+  if (script.startsWith("-")) return false;
   if (/^"?\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs"?$/.test(raw[1])) return true;
   if (/[$*?[\]]/.test(raw[1])) return false;
   if (script.split(/[\\/]/).pop() !== "sdd.mjs") return false;
@@ -12392,9 +12393,19 @@ var GIT_OUTPUT_OPTIONS = [
   { option: "--open-files-in-pager", prefix: true },
   { option: "--ext-diff", prefix: false }
 ];
+var GIT_OUTPUT_LONG = GIT_OUTPUT_OPTIONS.map((o) => o.option).filter((o) => o.startsWith("--"));
+function refusedGitWord(verb, word) {
+  if (word.startsWith("--")) {
+    if (word === "--") return false;
+    const name = word.split("=", 1)[0];
+    return GIT_OUTPUT_LONG.some((o) => o.startsWith(name) || name.startsWith(o));
+  }
+  if (word === "-o") return true;
+  return verb === "grep" ? /^-[^ABCefmO]*O/.test(word) : word.startsWith("-O");
+}
 function gitRead(words) {
   if (!exe(words[0], "git") || !GIT_READ.includes(words[1] ?? "")) return false;
-  return words.slice(2).every((w) => !GIT_OUTPUT_OPTIONS.some((o) => o.prefix ? w.startsWith(o.option) : w === o.option));
+  return words.slice(2).every((w) => !refusedGitWord(words[1], w));
 }
 function pipeOnly(words) {
   const [cmd, ...args] = words;

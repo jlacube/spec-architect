@@ -24,6 +24,17 @@ test("shell corpus cases have unique IDs, known categories and only known fields
   assert.deepEqual(formatProblems(cases, BASH_FIELDS, BASH_CATEGORIES), []);
 });
 
+// CHG-013 (C013-IF-002): a reader sees every character of a command. JSON accepts a raw no-break space or
+// U+FEFF, so the text of the file is read: what does not show stands as a JSON escape.
+function rawCharacters(text: string): string[] {
+  return text.split("\n").flatMap((line, i) => [...line].filter((c) => /[\u0000-\u001f\u007f-\u00a0\ufeff]/.test(c)).map((c) => `line ${i + 1}: U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`));
+}
+test("the shell corpus holds no raw control character, no-break space or U+FEFF", () => {
+  const text = readFileSync(join(repoRoot(), "tests", "guards", "bash-corpus.json"), "utf8").replace(/\r\n/g, "\n");
+  assert.deepEqual(rawCharacters(text), []);
+  assert.deepEqual(rawCharacters('{\n "a": "x\u00a0",\n "b": "\ufeff\t"\n}'), ["line 2: U+00A0", "line 3: U+FEFF", "line 3: U+0009"]);
+});
+
 // C002-TS-610 rows of C002-T-008 (C002-REQ-503), C002-T-009, C002-T-010 and C002-T-059: the shell corpus holds the new kinds of case.
 const TS_610_SHELL: [kind: string, command: string, expect: "allow" | "deny"][] = [
   ["bare sdd command", "sdd lint 002", "allow"],

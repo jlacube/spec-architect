@@ -4,6 +4,7 @@
 // socket, so `npm test` and its no-network preload run it); the replay fixture holds README.md.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -93,6 +94,32 @@ for (const row of ROWS) {
     }
   });
 }
+
+// CHG-013, plan "Check before the OpenCode replay": `git grep` opens its pager only for a match in a tracked file.
+test("the replay fixture that the adapter sets up has no tracked file", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "sdd-oc-tracked-"));
+  try {
+    const corpus = JSON.parse(readFileSync(DEFAULT_PATH_CORPUS, "utf8")) as Corpus;
+    corpus.cases = corpus.cases.filter((c) => c.id === "PG-050");
+    writeFileSync(join(dir, "path.json"), JSON.stringify(corpus));
+    const shell = JSON.parse(readFileSync(DEFAULT_SHELL_CORPUS, "utf8")) as { cases: { id: string }[] };
+    writeFileSync(join(dir, "shell.json"), JSON.stringify({ cases: shell.cases.filter((c) => c.id === "BG-001") }));
+    const git = { status: null as number | null, tracked: "not asked", commits: "" };
+    await runReplay(createOpenCodeAdapter({ host: stubHost(ROWS[0]!, []), testedVersion: "1.18.31" }), {
+      pathCorpus: join(dir, "path.json"),
+      shellCorpus: join(dir, "shell.json"),
+      afterRun: (fx) => {
+        const r = spawnSync("git", ["ls-files"], { cwd: fx.repo, encoding: "utf8" });
+        git.status = r.status;
+        git.tracked = r.stdout;
+        git.commits = spawnSync("git", ["rev-list", "--count", "--all"], { cwd: fx.repo, encoding: "utf8" }).stdout.trim();
+      },
+    });
+    assert.deepEqual(git, { status: 0, tracked: "", commits: "1" });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 test("C002-TS-656 — a refusal whose target changed, a part still running and a session without a tool part read as error", () => {
   const refused = { parts: [{ type: "tool", tool: "edit", state: { status: "error", error: "Model tried to call unavailable tool 'edit'" } }] };

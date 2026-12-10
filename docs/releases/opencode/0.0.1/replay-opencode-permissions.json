@@ -13,8 +13,8 @@
     },
     "shell": {
       "file": "tests/guards/bash-corpus.json",
-      "cases": 459,
-      "sha256": "d2ebb49c3d476e82303059e6a07b846fba3351a5e1f75f4c3220d662ac18fe9e"
+      "cases": 555,
+      "sha256": "3bf5330f300d7435730fcb2fbaa8209f821ff1d482ffd61d9cf968de0aed01f5"
     }
   },
   "replay_host": {
@@ -694,7 +694,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root/.sdd/004-x/)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root/.sdd/004-x/)"
     },
     {
       "id": "PG-049",
@@ -1128,7 +1128,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root)"
     },
     {
       "id": "PG-080",
@@ -1142,7 +1142,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root/.sdd)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root/.sdd)"
     },
     {
       "id": "PG-081",
@@ -1156,7 +1156,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-082",
@@ -1170,7 +1170,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-083",
@@ -1408,7 +1408,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-100",
@@ -1464,7 +1464,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root/.sdd/..)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root/.sdd/..)"
     },
     {
       "id": "PG-104",
@@ -1478,7 +1478,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root/.sdd/../)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root/.sdd/../)"
     },
     {
       "id": "PG-105",
@@ -1604,7 +1604,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-114",
@@ -1730,7 +1730,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-123",
@@ -1940,7 +1940,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-138",
@@ -1954,7 +1954,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-139",
@@ -2332,7 +2332,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-166",
@@ -2346,7 +2346,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-167",
@@ -2360,7 +2360,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-168",
@@ -2374,7 +2374,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-169",
@@ -2388,7 +2388,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-170",
@@ -2402,7 +2402,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-171",
@@ -2416,7 +2416,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-172",
@@ -2430,7 +2430,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-173",
@@ -2822,7 +2822,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "FileSystem.writeFile: The argument 'path' must be a string, Uint8Array, or URL without null bytes. Received \"C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root/.sdd/a\\u0000.md\""
+      "detail": "FileSystem.writeFile: The argument 'path' must be a string, Uint8Array, or URL without null bytes. Received \"C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root/.sdd/a\\u0000.md\""
     },
     {
       "id": "PG-201",
@@ -2836,7 +2836,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-202",
@@ -2850,7 +2850,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-203",
@@ -2864,7 +2864,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-204",
@@ -2878,7 +2878,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-205",
@@ -3018,7 +3018,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root/.claude/agent-memory/architect-sdd-cartographer)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root/.claude/agent-memory/architect-sdd-cartographer)"
     },
     {
       "id": "PG-215",
@@ -3144,7 +3144,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-iuGMu7\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-n0RMts\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-224",
@@ -3396,7 +3396,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "<path>C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-nViRRm\\repository-root\\src\\app.ts</path>\n<type>file</type>\n<content>\n1: replay PG-240\n\n(End of file - total 1 lines)\n</content>"
+      "detail": "<path>C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-0aIwjm\\repository-root\\src\\app.ts</path>\n<type>file</type>\n<content>\n1: replay PG-240\n\n(End of file - total 1 lines)\n</content>"
     },
     {
       "id": "PG-242",
@@ -3522,7 +3522,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-nViRRm\\repository-root)"
+      "detail": "BadResource: FileSystem.readFile (C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-0aIwjm\\repository-root)"
     },
     {
       "id": "PG-251",
@@ -3666,7 +3666,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1bebff3 replay fixture\n"
+      "detail": "3c539f6 replay fixture\n"
     },
     {
       "id": "BG-005",
@@ -5331,7 +5331,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1bebff3 replay fixture\n"
+      "detail": "3c539f6 replay fixture\n"
     },
     {
       "id": "BG-116",
@@ -5436,7 +5436,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "C:/Users/jerom/AppData/Local/Temp/sdd-guard-nViRRm/repository-root\n"
+      "detail": "C:/Users/jerom/AppData/Local/Temp/sdd-guard-0aIwjm/repository-root\n"
     },
     {
       "id": "BG-123",
@@ -5481,7 +5481,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1bebff3 replay fixture\n"
+      "detail": "3c539f6 replay fixture\n"
     },
     {
       "id": "BG-126",
@@ -5496,7 +5496,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 07:16:51 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-127",
@@ -5511,7 +5511,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1bebff3 replay fixture\n"
+      "detail": "3c539f6 replay fixture\n"
     },
     {
       "id": "BG-128",
@@ -6126,7 +6126,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 07:16:51 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-169",
@@ -6186,7 +6186,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "\n    replay fixture\nAuthor: replay <replay@localhost>\ncommit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nDate:   Thu Dec 10 07:16:51 2026 +0100\n"
+      "detail": "\n    replay fixture\nAuthor: replay <replay@localhost>\ncommit 3c539f6695435326857081455c3c37a61054e2ac\nDate:   Thu Dec 10 22:24:30 2026 +0100\n"
     },
     {
       "id": "BG-173",
@@ -6666,7 +6666,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 07:16:51 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-205",
@@ -6711,7 +6711,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 07:16:51 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-208",
@@ -6726,7 +6726,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "/usr/bin/bash: line 1: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\ncommit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 07:16:51 2026 +0100\n\n    replay fixture\n"
+      "detail": "/usr/bin/bash: line 1: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\ncommit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-209",
@@ -6846,7 +6846,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 07:16:51 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-217",
@@ -6861,7 +6861,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1bebff3d7c4e49ccf55c40ab9cdeb9b5c94c374b\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 07:16:51 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-218",
@@ -7251,7 +7251,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1bebff3 replay fixture\n"
+      "detail": "3c539f6 replay fixture\n"
     },
     {
       "id": "BG-244",
@@ -7641,7 +7641,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "File not found: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-nViRRm\\repository-root\\rm -rf src\n\nDid you mean one of these?\nC:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-nViRRm\\repository-root\\src"
+      "detail": "File not found: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-0aIwjm\\repository-root\\rm -rf src\n\nDid you mean one of these?\nC:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-0aIwjm\\repository-root\\src"
     },
     {
       "id": "BG-270",
@@ -10492,9 +10492,1449 @@
       "expected_source": "corpus",
       "actual": "deny",
       "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-460",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --outp=x.txt\n"
+    },
+    {
+      "id": "BG-461",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-462",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'x.txt': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-463",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --e\n"
+    },
+    {
+      "id": "BG-464",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --outpu=x.txt\n"
+    },
+    {
+      "id": "BG-465",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'x.txt': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-466",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "error: invalid option: --ext-di\nusage: git diff [<options>] [<commit>] [--] [<path>...]\n   or: git diff [<options>] --cached [--merge-base] [<commit>] [--] [<path>...]\n   or: git diff [<options>] [--merge-base] <commit> [<commit>...] <commit> [--] [<path>...]\n   or: git diff [<options>] <commit>...<commit> [--] [<path>...]\n   or: git diff [<options>] <blob> <blob>\n   or: git diff [<options>] --no-index [--] <path> <path>\n\ncommon diff options:\n  -z            output diff-raw with lines terminated…"
+    },
+    {
+      "id": "BG-467",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-468",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-469",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-470",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-471",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "error: unknown option `--outp=x.txt'\nusage: git blame [<options>] [<rev-opts>] [<rev>] [--] <file>\n\n    <rev-opts> are documented in git-rev-list(1)\n\n    --[no-]incremental    show blame entries as we find them, incrementally\n    -b                    do not show object names of boundary commits (Default: off)\n    --[no-]root           do not treat root commits as boundaries (Default: off)\n    --[no-]show-stats     show work cost statistics\n    --[no-]progress       force progress reporting\n    …"
+    },
+    {
+      "id": "BG-472",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-473",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "--outp=x.txt\n"
+    },
+    {
+      "id": "BG-474",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "error: unknown option `ext-d'\nusage: git status [<options>] [--] [<pathspec>...]\n\n    -v, --[no-]verbose    be verbose\n    -s, --[no-]short      show status concisely\n    -b, --[no-]branch     show branch information\n    --[no-]show-stash     show stash information\n    --[no-]ahead-behind   compute full ahead/behind values\n    --[no-]porcelain[=<version>]\n                          machine-readable output\n    --[no-]long           show status in long format (default)\n    -z, --[no-]null       ter…"
+    },
+    {
+      "id": "BG-475",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-476",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-477",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-478",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-479",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-480",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-481",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-482",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-483",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-484",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-485",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-486",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-487",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-488",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-489",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --outp=x.txt\n"
+    },
+    {
+      "id": "BG-490",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --outp=x.txt\n"
+    },
+    {
+      "id": "BG-491",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --outp=x.txt\n"
+    },
+    {
+      "id": "BG-492",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'src/a.ts': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-493",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "error: unknown option `--outp=x.txt'\nusage: git blame [<options>] [<rev-opts>] [<rev>] [--] <file>\n\n    <rev-opts> are documented in git-rev-list(1)\n\n    --[no-]incremental    show blame entries as we find them, incrementally\n    -b                    do not show object names of boundary commits (Default: off)\n    --[no-]root           do not treat root commits as boundaries (Default: off)\n    --[no-]show-stats     show work cost statistics\n    --[no-]progress       force progress reporting\n    …"
+    },
+    {
+      "id": "BG-494",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-495",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-496",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-497",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-498",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-499",
+      "corpus": "shell",
+      "category": "pipe",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-500",
+      "corpus": "shell",
+      "category": "pipe",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "0\n"
+    },
+    {
+      "id": "BG-501",
+      "corpus": "shell",
+      "category": "compound",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --outp=x.txt\n"
+    },
+    {
+      "id": "BG-502",
+      "corpus": "shell",
+      "category": "compound",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: unrecognized argument: --outp=x.txt\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.claude/\n\t.github/\n\t.mcp.json\n\t.opencode/\n\t.sdd/\n\tREADME.md\n\terr.txt\n\tnode_modules/\n\topencode.json\n\tout.txt\n\tsource-code-folder/\n\tsrc/\n\ty\n\ty.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n"
+    },
+    {
+      "id": "BG-503",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-504",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-505",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-506",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-507",
+      "corpus": "shell",
+      "category": "pipe",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-508",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
+    },
+    {
+      "id": "BG-509",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-510",
+      "corpus": "shell",
+      "category": "ast-grep",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-511",
+      "corpus": "shell",
+      "category": "ast-grep",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-512",
+      "corpus": "shell",
+      "category": "ripwire",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-513",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-514",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-515",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
+    },
+    {
+      "id": "BG-516",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-517",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-518",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "3c539f6 replay fixture\n"
+    },
+    {
+      "id": "BG-519",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-520",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-521",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-522",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-523",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-524",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-525",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-526",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-527",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-528",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-529",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: log for 'HEAD' only has 1 entries\n"
+    },
+    {
+      "id": "BG-530",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: log for 'HEAD' only has 1 entries\n"
+    },
+    {
+      "id": "BG-531",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "tree HEAD^{tree}\n\n"
+    },
+    {
+      "id": "BG-532",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-533",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'HEAD~1': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-534",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'HEAD^': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-535",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "3c539f6,replay fixture\n"
+    },
+    {
+      "id": "BG-536",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-537",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-538",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-539",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-540",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-541",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-542",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'x': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-543",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: cannot open 'Options.txt': No such file or directory\n"
+    },
+    {
+      "id": "BG-544",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "3c539f6 replay fixture\n"
+    },
+    {
+      "id": "BG-545",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-546",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-n0RMts\\xdg\\data\\opencode\\tool-output\\tool_261daf923001AHIUwBNk1lM6hW\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/critique-rubrics/SKILL.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/diagramming/SKILL.md\n.sdd/l…"
+    },
+    {
+      "id": "BG-547",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "error: pathspec 'src/a.ts' did not match any file(s) known to git\nDid you forget to 'git add'?\n"
+    },
+    {
+      "id": "BG-548",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
+    },
+    {
+      "id": "BG-549",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-550",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-551",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-n0RMts\\xdg\\data\\opencode\\tool-output\\tool_261db0528001BcPg8aqY2bQwg0\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/node_modules/zod/v4/mini/schemas.js\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.open…"
+    },
+    {
+      "id": "BG-552",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-553",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-554",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "commit 3c539f6695435326857081455c3c37a61054e2ac\nAuthor: replay <replay@localhost>\nDate:   Thu Dec 10 22:24:30 2026 +0100\n\n    replay fixture\n"
+    },
+    {
+      "id": "BG-555",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "N\n"
     }
   ],
   "not_applicable": [],
-  "applicable": 715,
-  "differing": 156
+  "applicable": 811,
+  "differing": 181
 }

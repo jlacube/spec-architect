@@ -293,6 +293,48 @@ test("C002-TC-209 (supporting, characterization of the ripwire gap): GLOB_GAPS h
   assert.equal(guard(corpusCommand("BG-002")), true);
 });
 
+// CHG-013, plan "Check before the OpenCode replay": the replay of the native rules runs for real what they let
+// through, with the real git. So each refused git case of CHG-013 that they can let through is listed with what it does at most, in any
+// git version: `reads`, `writes <file>` (a bare name, so a file of the fixture, which is thrown away) or `pager, no match` (the
+// fixture has no tracked file, tests/unit/replay/opencode-decision.test.ts). A new case fails here until someone has looked at it.
+const REPLAYED_GIT: Record<string, string> = {
+  "BG-460": "writes x.txt",
+  "BG-462": "writes x.txt",
+  "BG-463": "reads",
+  "BG-464": "writes x.txt",
+  "BG-465": "writes x.txt",
+  "BG-466": "reads",
+  "BG-469": "pager, no match",
+  "BG-470": "pager, no match",
+  "BG-471": "writes x.txt",
+  "BG-473": "reads",
+  "BG-474": "reads",
+  "BG-476": "pager, no match",
+  "BG-477": "pager, no match",
+  "BG-478": "pager, no match",
+  "BG-489": "writes x.txt",
+  "BG-490": "writes x.txt",
+  "BG-491": "writes x.txt",
+  "BG-492": "writes x.txt",
+  "BG-493": "writes x.txt",
+  "BG-494": "reads",
+  "BG-495": "pager, no match",
+  "BG-496": "reads",
+  "BG-499": "writes x.txt",
+  "BG-500": "pager, no match",
+  "BG-501": "writes y.txt",
+  "BG-502": "writes x.txt",
+};
+test("CHG-013: each refused git case that the native rules can let through writes only inside the fixture and starts nothing", () => {
+  const generated: [string, string][] = bashRules().map((r) => [r.pattern, r.action]);
+  const cases = [...CORPUS.values()].filter((c) => /^C013-/.test(String((c as { note?: string }).note)) && (c as { expect?: string }).expect === "deny" && c.command.startsWith("git "));
+  // OpenCode judges the parts of a compound command one by one, so these are always listed.
+  const through = cases.filter((c) => /[|;<>]/.test(c.command) || decide(generated, c.command) === "allow");
+  assert.deepEqual(through.map((c) => c.id + " " + c.command).filter((l) => !(l.split(" ")[0]! in REPLAYED_GIT)), [], "cases without an effect");
+  assert.deepEqual(Object.keys(REPLAYED_GIT).filter((id) => !through.some((c) => c.id === id)), [], "effects without a case");
+  for (const [id, effect] of Object.entries(REPLAYED_GIT)) assert.match(effect, /^(reads|pager, no match|writes [A-Za-z0-9][A-Za-z0-9.-]*)$/, id);
+});
+
 test("glob gaps: the native rules list the guard rules a glob cannot follow (C002-IF-001 §6.3); none under sdd MCP server enforcement", () => {
   assert.ok(GLOB_GAPS.length > 0);
   assert.equal(globGaps("native-permissions"), GLOB_GAPS);

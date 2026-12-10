@@ -145,6 +145,8 @@ const num = (s: string | undefined) => s !== undefined && /^\d+$/.test(s);
 function sddCli(words: string[], raw: string[], cwd: string): boolean {
   if (!exe(words[0], "node") || words.length < 2) return false;
   const script = words[1]!;
+  // An option of node is no script (C013-REQ-108): node would load the file that --import=<path>/sdd.mjs names.
+  if (script.startsWith("-")) return false;
   // The plugin's own spelling (agent bodies): Claude Code sets the variable; agents cannot.
   if (/^"?\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs"?$/.test(raw[1]!)) return true;
   if (/[$*?[\]]/.test(raw[1]!)) return false;
@@ -358,7 +360,11 @@ function astGrep(words: string[]): boolean {
 }
 
 export const GIT_READ: readonly string[] = ["log", "show", "diff", "blame", "ls-files", "rev-parse", "status", "grep"];
-/** Git options that write files or run a pager or external command: an exact word, or a word prefix. */
+/**
+ * Git options that write files or run a pager or external command (C013-REQ-101): the one list of them.
+ * How a word is compared with them is `refusedGitWord()`; `prefix` only says how the generator of the
+ * OpenCode rules writes the pattern (C013-IF-001, "Git words").
+ */
 export const GIT_OUTPUT_OPTIONS: readonly { readonly option: string; readonly prefix: boolean }[] = [
   { option: "-o", prefix: false },
   { option: "--output", prefix: true },
@@ -366,10 +372,28 @@ export const GIT_OUTPUT_OPTIONS: readonly { readonly option: string; readonly pr
   { option: "--open-files-in-pager", prefix: true },
   { option: "--ext-diff", prefix: false },
 ];
+const GIT_OUTPUT_LONG = GIT_OUTPUT_OPTIONS.map((o) => o.option).filter((o) => o.startsWith("--"));
+
+/**
+ * True for a word after the read verb that can be one of GIT_OUTPUT_OPTIONS in any spelling (C013-REQ-101).
+ * Every word counts, also after a path and after `--`. Short names of long options are refused for every
+ * verb, because git versions differ in which verbs take them.
+ */
+function refusedGitWord(verb: string, word: string): boolean {
+  if (word.startsWith("--")) {
+    if (word === "--") return false;
+    const name = word.split("=", 1)[0]!;
+    return GIT_OUTPUT_LONG.some((o) => o.startsWith(name) || name.startsWith(o));
+  }
+  if (word === "-o") return true;
+  // `git grep` joins short options: -O<pager> can stand behind others, but not behind one that takes the rest as its value.
+  return verb === "grep" ? /^-[^ABCefmO]*O/.test(word) : word.startsWith("-O");
+}
+
 /** `git <read verb> …` without output files or pager/external commands. */
 function gitRead(words: string[]): boolean {
   if (!exe(words[0], "git") || !GIT_READ.includes(words[1] ?? "")) return false;
-  return words.slice(2).every((w) => !GIT_OUTPUT_OPTIONS.some((o) => (o.prefix ? w.startsWith(o.option) : w === o.option)));
+  return words.slice(2).every((w) => !refusedGitWord(words[1]!, w));
 }
 
 /**
@@ -397,7 +421,14 @@ function deny(rule: string, tool: string, cmd: string, reason: string): BashDeci
   return { allow: false, message: `${rule}: ${tool} on ${JSON.stringify(shown)} denied — ${reason}. Allowed: ${ALLOWED}.` };
 }
 
-export function decideBash(input: HookInput | null, options: { expands?: boolean } = {}): BashDecision {
+export interface BashOptions {
+  /** True (default): a shell of the host runs the command. False: the caller starts the words as read. */
+  expands?: boolean;
+  /** Who asks (C013-IF-001); only the wording of a reason depends on it. Not read before C013-T-004. */
+  caller?: "claude-hook";
+}
+
+export function decideBash(input: HookInput | null, options: BashOptions = {}): BashDecision {
   if (input === null) return deny(RULE_ALLOWLIST, "tool call", "", "the hook input is not a JSON object");
   if (!isArchitectAgent(input)) return { allow: true };
   const tool = input.tool_name;

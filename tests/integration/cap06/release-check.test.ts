@@ -502,6 +502,8 @@ test("C002-IF-004: a package generated with --mode is refused (ERR-REL-008, with
 
 test("C002-T-063 reports under docs/releases/*/0.0.1/ pass the replay recomputation", () => {
   const corpora = loadCorpora(ROOT) as Record<"path" | "shell", Corpus>;
+  // C013-TC-033 (C013-DOD-005): each report cites the corpora as they are, and nothing at all is found for the
+  // two mechanisms that the packages use.
   let n = 0;
   for (const target of readdirSync(join(ROOT, "docs", "releases"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
     const dir = join(ROOT, "docs", "releases", target, "0.0.1");
@@ -512,6 +514,8 @@ test("C002-T-063 reports under docs/releases/*/0.0.1/ pass the replay recomputat
       const path = `docs/releases/${target}/0.0.1/${f}`;
       const r = checkReport(target, report.mechanism as Mechanism, path, report, corpora);
       assert.deepEqual(r.refusals.filter((x) => x.code === "ERR-REL-012"), [], path);
+      if (report.mechanism === "copilot-hooks" || report.mechanism === "sdd-mcp-server") assert.deepEqual(r.refusals, [], path);
+      for (const name of ["path", "shell"] as const) assert.equal(report.corpora[name].sha256, corpora[name].sha256, `${path} cites the ${name} corpus as it is`);
       n++;
     }
   }

@@ -16,6 +16,7 @@
 // {repo}/link-out to a folder outside it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -73,6 +74,46 @@ test("the bash guard corpus is decided 100% as expected, with the expected rule"
   } finally {
     rmSync(base, { recursive: true, force: true });
     rmSync(outside, { recursive: true, force: true });
+  }
+});
+
+// C013-TC-024 (C013-TS-124, C013-NFR-001 (b)): the numbers of the 197 cases that the corpus allowed at commit b72a877, and the
+// SHA-256 of their text (ID, tool, agent, command, cwd, env, stdin), both taken once from that commit. So no
+// case can leave the list, change its command or turn into a refusal unseen.
+const ALLOWED_AT_B72A877 = `
+  001 002 003 004 005 010 015 016 017 018 019 020 021 022 023 024
+  025 026 027 028 045 046 047 048 049 050 051 052 053 054 055 056
+  057 058 059 060 061 062 063 064 065 066 068 070 072 074 076 077
+  078 079 094 095 096 097 098 099 100 115 116 117 118 119 120 121
+  122 123 124 125 126 127 128 129 154 155 156 157 158 159 167 168
+  169 170 171 172 173 174 226 227 228 229 230 231 232 233 234 237
+  238 239 240 242 257 258 259 260 261 262 263 264 268 269 270 278
+  279 280 281 289 290 293 295 296 298 299 301 302 304 305 307 308
+  310 311 313 314 316 317 319 320 322 323 325 326 328 329 331 332
+  334 335 337 338 340 341 343 344 346 347 349 357 358 359 360 361
+  362 363 364 371 372 374 376 377 379 381 382 384 386 387 389 391
+  392 393 394 402 403 404 414 432 433 434 435 436 437 438 439 440
+  441 454 456 457 459
+`.trim().split(/\s+/).map((n) => `BG-${n}`);
+const ALLOWED_SHA256 = "c9589612472415440575f7e6fd85266a7493984bf5d520434d416b7315d4a249";
+
+test("C013-TS-124 — the 197 cases that the corpus allowed at commit b72a877 are unchanged and allowed", (t) => {
+  const cases = loadBashCorpus();
+  const kept = ALLOWED_AT_B72A877.map((id) => cases.find((c) => c.id === id));
+  assert.equal(new Set(ALLOWED_AT_B72A877).size, 197);
+  assert.deepEqual(ALLOWED_AT_B72A877.filter((_, i) => kept[i]?.expect !== "allow"), [], "each case is in the corpus and expects allow");
+  const text = JSON.stringify(kept.map((c) => [c!.id, c!.tool, c!.agent, c!.command, c!.cwd, c!.env, c!.stdin]));
+  assert.equal(createHash("sha256").update(text).digest("hex"), ALLOWED_SHA256, "the text of the cases is the one of commit b72a877");
+  const base = realpathSync.native(mkdtempSync(join(tmpdir(), "sdd-bash-"))).split("\\").join("/");
+  const repo = `${base}/repository-root`;
+  mkdirSync(join(repo, ".sdd"), { recursive: true });
+  mkdirSync(join(repo, ".git"));
+  try {
+    const refused = kept.filter((c) => !withEnv(c!.env, bashResolver(repo), () => decideBash(parseHookInput(bashHookInput(c!, repo)), { caller: "claude-hook" })).allow);
+    t.diagnostic(`allowed at b72a877: ${kept.length}; no longer allowed: ${refused.length}`);
+    assert.deepEqual(refused.map((c) => `${c!.id} ${JSON.stringify(c!.command)}`), []);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
   }
 });
 

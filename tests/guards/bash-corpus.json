@@ -4156,6 +4156,919 @@
    "command": "sdd check 004 --cwd {repo}/pkg",
    "expect": "allow",
    "note": "writing subcommand check with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-460",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --outp=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-461",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --output x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-462",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --o x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-463",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --e",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-464",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git show --outpu=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-465",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff --outp x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-466",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff --ext-di",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-467",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff --ext-diff=x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-468",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff --output-indicator-new=x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-469",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep --open=vim x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-470",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep --op x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-471",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git blame --outp=x.txt src/a.ts",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-472",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git ls-files --output=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-473",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git rev-parse --outp=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-474",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git status --ext-d",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-101)"
+  },
+  {
+   "id": "BG-475",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -O x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 2 (C013-TS-101)"
+  },
+  {
+   "id": "BG-476",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -nOvim x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 2 (C013-TS-101)"
+  },
+  {
+   "id": "BG-477",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -5Ovim x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 2 (C013-TS-101)"
+  },
+  {
+   "id": "BG-478",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -inO x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 2 (C013-TS-101)"
+  },
+  {
+   "id": "BG-479",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log -Oorder.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-101)"
+  },
+  {
+   "id": "BG-480",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git show -O order.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-101)"
+  },
+  {
+   "id": "BG-481",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff -O/dev/null",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-101)"
+  },
+  {
+   "id": "BG-482",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git blame -Ox src/a.ts",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-101)"
+  },
+  {
+   "id": "BG-483",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git ls-files -Ox",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-101)"
+  },
+  {
+   "id": "BG-484",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git rev-parse -Ox",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-101)"
+  },
+  {
+   "id": "BG-485",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git status -Ox",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-101)"
+  },
+  {
+   "id": "BG-486",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff -o x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 4 (C013-TS-101)"
+  },
+  {
+   "id": "BG-487",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -o x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 4 (C013-TS-101)"
+  },
+  {
+   "id": "BG-488",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git ls-files -o",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 4 (C013-TS-101)"
+  },
+  {
+   "id": "BG-489",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log '--outp=x.txt'",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-102)"
+  },
+  {
+   "id": "BG-490",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --ou\"tp=x.txt\"",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-102)"
+  },
+  {
+   "id": "BG-491",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log \\--outp=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-102)"
+  },
+  {
+   "id": "BG-492",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff src/a.ts --outp=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-102)"
+  },
+  {
+   "id": "BG-493",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git blame src/a.ts --outp=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-102)"
+  },
+  {
+   "id": "BG-494",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log -- --outp=x.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 1 (C013-TS-102)"
+  },
+  {
+   "id": "BG-495",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep '-nOvim' x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 2 (C013-TS-102)"
+  },
+  {
+   "id": "BG-496",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep x -- -nOvim",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 2 (C013-TS-102)"
+  },
+  {
+   "id": "BG-497",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log -- -Oorder.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 3 (C013-TS-102)"
+  },
+  {
+   "id": "BG-498",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log -- -o",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-101, row 4 (C013-TS-102)"
+  },
+  {
+   "id": "BG-499",
+   "category": "pipe",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --outp=x.txt | head -5",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C013-REQ-101 (C013-TS-103)"
+  },
+  {
+   "id": "BG-500",
+   "category": "pipe",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -nOvim x | wc -l",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C013-REQ-101 (C013-TS-103)"
+  },
+  {
+   "id": "BG-501",
+   "category": "compound",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --outp=x.txt > y.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C013-REQ-101 (C013-TS-103)"
+  },
+  {
+   "id": "BG-502",
+   "category": "compound",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --outp=x.txt; git status",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C013-REQ-101 (C013-TS-103)"
+  },
+  {
+   "id": "BG-503",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node --import=./.sdd/tools/sdd.mjs",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-108 (C013-TS-131)"
+  },
+  {
+   "id": "BG-504",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node \"--import=./.sdd/tools/sdd.mjs\" lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-108 (C013-TS-131)"
+  },
+  {
+   "id": "BG-505",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node.exe --require=./.sdd/tools/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-108 (C013-TS-131)"
+  },
+  {
+   "id": "BG-506",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node -r/x/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-108 (C013-TS-131)"
+  },
+  {
+   "id": "BG-507",
+   "category": "pipe",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node --import=./.sdd/tools/sdd.mjs | head -5",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C013-REQ-108 (C013-TS-131)"
+  },
+  {
+   "id": "BG-508",
+   "category": "sdd",
+   "tool": "PowerShell",
+   "agent": "architect:sdd-cartographer",
+   "command": "node --import=./.sdd/tools/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-108 (C013-TS-131)"
+  },
+  {
+   "id": "BG-509",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep x -- '*.ts'",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-510",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-511",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern '$APP.$METHOD($$$ARGS)' --lang ts src",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-512",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire . --for='pay* {a,b}' --token-budget=4000",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-513",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 001 --phase '$x ~ #1'",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-514",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep='a\tb'",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-515",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep='a\nb'",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-516",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint '001\u00a0'",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 1 (C013-TS-121)"
+  },
+  {
+   "id": "BG-517",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=\"why? {a,b} #1\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 2 (C013-TS-121)"
+  },
+  {
+   "id": "BG-518",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --format=\"%h %s\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 2 (C013-TS-121)"
+  },
+  {
+   "id": "BG-519",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=\"it's ~ 5 * [3]\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 2 (C013-TS-121)"
+  },
+  {
+   "id": "BG-520",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep x -- \\*.ts",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 3 (C013-TS-121)"
+  },
+  {
+   "id": "BG-521",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd change stop 001 --reason \"costs \\$5\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 3 (C013-TS-121)"
+  },
+  {
+   "id": "BG-522",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=\\$x",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 3 (C013-TS-121)"
+  },
+  {
+   "id": "BG-523",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep={a\\,b}",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 3 (C013-TS-121)"
+  },
+  {
+   "id": "BG-524",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep \"foo$\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 4 (C013-TS-121)"
+  },
+  {
+   "id": "BG-525",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep foo$",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 4 (C013-TS-121)"
+  },
+  {
+   "id": "BG-526",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep \"a$|b\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 4 (C013-TS-121)"
+  },
+  {
+   "id": "BG-527",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=\"5 $ a day\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 4 (C013-TS-121)"
+  },
+  {
+   "id": "BG-528",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=\"paid in $.\"",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 4 (C013-TS-121)"
+  },
+  {
+   "id": "BG-529",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git show HEAD@{1}",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 5 (C013-TS-121)"
+  },
+  {
+   "id": "BG-530",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff HEAD@{2}..HEAD@{1}",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 5 (C013-TS-121)"
+  },
+  {
+   "id": "BG-531",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git show HEAD^{tree}",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 5 (C013-TS-121)"
+  },
+  {
+   "id": "BG-532",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep={a\",\"b}",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 5 (C013-TS-121)"
+  },
+  {
+   "id": "BG-533",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git show HEAD~1",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-534",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git show HEAD^",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-535",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --format=%h,%s",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-536",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=a#12",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-537",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=~/x",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-538",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep=done!",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-539",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --author=x@y.z",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-540",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --grep={a,b",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 6 (C013-TS-121)"
+  },
+  {
+   "id": "BG-541",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log -SOAuth",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-542",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -eOAuth x",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-543",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -fOptions.txt x",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-544",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --oneline",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-545",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep --only-matching x",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-546",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git ls-files --others --exclude-standard",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-547",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git ls-files --error-unmatch src/a.ts",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-548",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --extended-regexp --grep=x",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-549",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff --no-ext-diff",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-550",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git diff -pOorder.txt",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-551",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git ls-files -co",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-552",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git grep -no x",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-553",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log -- src/a.ts",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-554",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log --show-signature",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
+  },
+  {
+   "id": "BG-555",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log '--format=%G?'",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 9 (C013-TS-121)"
   }
  ]
 }

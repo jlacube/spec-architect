@@ -15,6 +15,8 @@ import { tmpdir } from "node:os";
 import { basename, delimiter, dirname, isAbsolute, join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import { repoRoot } from "../../helpers.ts";
+import { specFile } from "../../helpers/spec-file.ts";
+import { differences, examplesOf } from "../chg007/outline.ts";
 import { applyFilter, STREAM_CAP } from "../../../src/mcp/tools/shell.ts";
 import { errorText, McpSession, serverBundle, serverWorkspace, VERSION, type ErrorText } from "./client.ts";
 import { cleanupFxTgz, fxTgz } from "../../fixtures/fx-tgz.ts";
@@ -213,6 +215,48 @@ test("C002-TS-406: command decisions — allowed commands run, others refused wi
         assert.deepEqual(callsSince(s, mark), [], `${row.command}: a refused command started a process`);
       }
       assert.equal(fx.exists("src/marker.txt"), false, row.command);
+    }
+  });
+});
+
+// C013-TS-104 (C013-TC-004): the server refuses the git options of C013-REQ-101 in the spellings added by CHG-013.
+const TS104: [command: string, rule: string][] = [
+  ["git diff --outp=x.txt", "GUARD-BASH-001"],
+  ["git grep -nOvim x", "GUARD-BASH-001"],
+  ["git log --outp=x.txt | head -5", "GUARD-BASH-002"],
+];
+test("C013-TS-104: the command tool refuses a git option that writes a file or starts a program in every spelling; no process started", async () => {
+  const CALLER = "the command tool of the sdd MCP server";
+  const spec = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-104").rows.filter((r) => r[0] === CALLER);
+  assert.deepEqual(differences(spec, TS104.map((r) => [CALLER, ...r])), []);
+  await withServer(async (call, fx, s) => {
+    for (const [command, rule] of TS104) {
+      const mark = spawnCalls(s.stderr).length;
+      const r = await call({ command, dialect: "bash" });
+      assertRefused(r, rule);
+      assert.deepEqual(callsSince(s, mark), [], `${command}: a refused command started a process`);
+      assert.equal(fx.exists("x.txt"), false, command);
+    }
+  });
+});
+
+// C013-TS-131 (C013-TC-035): an option of node that ends in "/sdd.mjs" is no script of the sdd CLI.
+const TS131: [shell: string, command: string, rule: string][] = [
+  ["Bash", "node --import=./.sdd/tools/sdd.mjs", "GUARD-BASH-001"],
+  ["Bash", 'node "--import=./.sdd/tools/sdd.mjs" lint 001', "GUARD-BASH-001"],
+  ["Bash", "node.exe --require=./.sdd/tools/sdd.mjs lint 001", "GUARD-BASH-001"],
+  ["Bash", "node -r/x/sdd.mjs lint 001", "GUARD-BASH-001"],
+  ["Bash", "node --import=./.sdd/tools/sdd.mjs | head -5", "GUARD-BASH-002"],
+  ["PowerShell", "node --import=./.sdd/tools/sdd.mjs lint 001", "GUARD-BASH-001"],
+];
+test("C013-TS-131: the command tool refuses an option of node in the place of the script; no process started", async () => {
+  assert.deepEqual(differences(examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-131").rows, TS131), []);
+  await withServer(async (call, _fx, s) => {
+    for (const [shell, command, rule] of TS131) {
+      const mark = spawnCalls(s.stderr).length;
+      const r = await call({ command, dialect: shell === "PowerShell" ? "powershell" : "bash" });
+      assertRefused(r, rule);
+      assert.deepEqual(callsSince(s, mark), [], `${command}: a refused command started a process`);
     }
   });
 });

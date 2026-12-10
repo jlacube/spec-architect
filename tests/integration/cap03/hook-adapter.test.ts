@@ -23,6 +23,8 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { cleanupPackages, copilotPackage, preToolUse, splitHookCommand } from "../../fixtures/pkg-cp.ts";
+import { specFile } from "../../helpers/spec-file.ts";
+import { differences, examplesOf } from "../chg007/outline.ts";
 import { CLI, makeWorkspace, minimalChange, REBUILD } from "../cli/helpers.ts";
 
 const AGENTS = ["sdd-conductor", "sdd-researcher", "sdd-cartographer", "sdd-options-analyst", "sdd-spec-writer", "sdd-test-designer", "sdd-architect", "sdd-planner", "sdd-critic", "sdd-auditor"].join(",");
@@ -251,6 +253,23 @@ function cases(F: Form): void {
     // The memory folder is off on the generated targets (C002-IF-008 §5).
     const memory = F.guard("pkg-cp-hooks", input({ agent_type: "sdd-spec-writer", tool_name: "Write", tool_input: path(".claude/agent-memory/architect-sdd-spec-writer/m.md") }));
     assertDeny(memory, "Architect agents write only inside .sdd/", "memory folder");
+  });
+
+  t("C013-TS-104: the Copilot guard hook refuses a git option that writes a file or starts a program in every spelling (terminal tool with the dialect bash)", () => {
+    const CALLER = "the Copilot guard hook";
+    const rows = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-104").rows.filter((r) => r[0] === CALLER);
+    assert.deepEqual(differences(rows, [[CALLER, "git diff --outp=x.txt", "GUARD-BASH-001"], [CALLER, "git grep -nOvim x", "GUARD-BASH-001"]]), []);
+    for (const [, cmd, rule] of rows) assertDeny(F.guard("pkg-cp-hooks", input({ agent_type: "sdd-cartographer", tool_name: "Glob", tool_input: command(cmd!) }), "dupTerminal"), `${rule}: Bash on `, cmd!);
+  });
+
+  t("C013-TS-131: the Copilot guard hook refuses an option of node in the place of the script, in both dialects", () => {
+    const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-131");
+    assert.equal(rows.length, 6);
+    for (const [shell, cmd, rule] of rows) {
+      // The terminal tool of the package has the dialect powershell; the variant dupTerminal adds one with bash.
+      const bash = shell === "Bash";
+      assertDeny(F.guard("pkg-cp-hooks", input({ agent_type: "sdd-cartographer", tool_name: bash ? "Glob" : "Bash", tool_input: command(cmd!) }), bash ? "dupTerminal" : "base"), `${rule}: `, `${shell}: ${cmd}`);
+    }
   });
 
   t("C002-TC-314: faults of the Copilot guard hook under --mode copilot-hooks deny with GUARD-HOOK-001", () => {
