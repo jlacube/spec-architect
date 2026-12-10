@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:architect:sdd:registry-defect:1",
+  "title": "C010-IF-007 — Defect of change.md and registry.json",
+  "description": "Takes the place of $defs.defect in C001-IF-02 (registry.schema.json); the rest of that schema stays. The keys evidence and cause are new and optional, so defects recorded before CHG-010 stay valid. Conventions: C010-IF-008 §3.",
+  "type": "object",
+  "required": ["id", "ref", "summary", "reporter", "date", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^D-[0-9]{3}$" },
+    "ref": { "type": "string" },
+    "summary": { "type": "string", "minLength": 1 },
+    "reporter": { "type": "string", "description": "The role that found the defect; in defects recorded before CHG-010 also the git user name." },
+    "date": { "type": "string", "format": "date" },
+    "status": { "enum": ["open", "closed"] },
+    "resolution": { "type": ["string", "null"] },
+    "closed_at": { "type": ["string", "null"], "format": "date" },
+    "evidence": {
+      "type": "array",
+      "description": "Append only; n runs from 1 without a gap.",
+      "items": {
+        "type": "object",
+        "required": ["n", "kind", "at", "by", "date"],
+        "additionalProperties": false,
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "kind": { "enum": ["run", "reading", "test"] },
+          "at": { "type": "string", "minLength": 1, "description": "Where the evidence is: a run, a place with a line, a test or scenario ID." },
+          "by": { "type": "string", "minLength": 1, "description": "The role that gave the evidence." },
+          "date": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "cause": {
+      "type": "object",
+      "required": ["text", "state", "shown_by", "by", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "state": { "enum": ["suspected", "confirmed"] },
+        "shown_by": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "uniqueItems": true, "description": "Numbers of the evidence that shows the cause." },
+        "by": { "type": "string", "minLength": 1, "description": "The role that stated the cause." },
+        "date": { "type": "string", "format": "date" }
+      },
+      "if": { "properties": { "state": { "const": "confirmed" } } },
+      "then": { "properties": { "shown_by": { "minItems": 1 } } }
+    },
+    "history": {
+      "description": "Earlier closures of a reopened defect (C001-REQ-923)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["resolution", "closed_at"],
+        "additionalProperties": false,
+        "properties": {
+          "resolution": { "type": ["string", "null"] },
+          "closed_at": { "type": ["string", "null"], "format": "date" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:architect:sdd:state-log-entry:1",
+  "title": "C010-IF-002 — Entry: one line of state-log.jsonl",
+  "description": "One JSON object per line. Rules that the schema cannot express (the chain of prev, the head, the source of an answer, the state from which a change may start): C010-IF-003 and state-machines.md. A field that an event does not name is no field of it.",
+  "type": "object",
+  "required": ["schema", "prev", "time", "change", "event", "author", "source", "words", "reason"],
+  "properties": {
+    "schema": { "const": 1, "description": "Format version of the entry. A later version may add fields, for example for a delegated decision (CHG-011); lines of version 1 stay valid." },
+    "prev": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/hash" },
+      "uniqueItems": true,
+      "description": "Hashes of the lines that this entry follows (C010-IF-003 §2). Empty only for an entry that follows none."
+    },
+    "time": { "type": "string", "format": "date-time", "description": "Local date and time with offset, to the second, from the clock of the sdd CLI." },
+    "change": { "type": "string", "pattern": "^CHG-\\d{3}$" },
+    "event": { "enum": ["review", "item", "decision"] },
+    "author": { "enum": ["critic", "conductor", "P-01"] },
+    "source": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "description": "C010-IF-003 §5." },
+    "words": { "type": ["string", "null"], "pattern": "\\S", "description": "P-01's words, unchanged. Null for every other author." },
+    "reason": { "type": ["string", "null"], "pattern": "\\S", "description": "The conductor's reason, unchanged; for a fixed finding what was changed." }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/reviewEvent" },
+    { "$ref": "#/$defs/itemEvent" },
+    { "$ref": "#/$defs/decisionEvent" }
+  ],
+  "unevaluatedProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "author": { "const": "P-01" } } },
+      "then": {
+        "properties": {
+          "words": { "type": "string" },
+          "source": { "maxItems": 1, "items": { "type": "string", "pattern": "^(Q-[a-z0-9-]+-\\d+|G[123])$" } }
+        }
+      },
+      "else": { "properties": { "words": { "type": "null" } } }
+    }
+  ],
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "phase": { "enum": ["00-ideation", "10-spec", "20-plan"] },
+    "reviewEvent": {
+      "required": ["phase", "file", "hash"],
+      "properties": {
+        "event": { "const": "review" },
+        "author": { "const": "critic" },
+        "reason": { "type": "null" },
+        "phase": { "$ref": "#/$defs/phase" },
+        "file": { "type": "string", "pattern": "^reviews/[^/]+$", "description": "Path of the review file below the change folder." },
+        "hash": { "$ref": "#/$defs/hash", "description": "Content hash of the review file (C010-IF-004 §5)." }
+      }
+    },
+    "itemEvent": {
+      "required": ["phase", "item", "kind", "state", "severity", "accepted_as", "where", "covers"],
+      "properties": {
+        "event": { "const": "item" },
+        "phase": { "$ref": "#/$defs/phase" },
+        "item": { "type": "string", "minLength": 1, "description": "Form by kind: C010-IF-006 §2." },
+        "kind": { "enum": ["finding", "lint", "marker"] },
+        "state": { "enum": ["open", "fixed", "resolved", "rejected", "waived"] },
+        "severity": { "enum": ["blocker", "major", "minor", null], "description": "Severity of a finding; null for a lint finding and a marker, and for a waived finding of an old report whose severity the old reader does not know." },
+        "accepted_as": { "enum": ["open", "fixed, not re-checked", null], "description": "Waiver of a finding: the state that P-01 accepted. Null in every other entry." },
+        "where": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "State fixed: the IDs or paths that were changed. Empty in every other entry." },
+        "covers": { "type": "array", "items": { "$ref": "#/$defs/hash" }, "uniqueItems": true, "description": "Waiver of a lint finding that is named by its path: one hash per line that the lint reported there when the waiver was given (C010-IF-006 §2). Empty in every other entry." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "finding" } } },
+          "then": { "properties": { "item": { "pattern": "^CR-\\d+$" } } },
+          "else": { "properties": { "severity": { "type": "null" }, "state": { "enum": ["waived", "open"] }, "author": { "const": "P-01" } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "waived" } } },
+          "then": { "properties": { "author": { "const": "P-01" } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "waived" }, "kind": { "const": "finding" } } },
+          "then": { "properties": { "accepted_as": { "type": "string" } } },
+          "else": { "properties": { "accepted_as": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "waived" }, "kind": { "const": "lint" } } },
+          "else": { "properties": { "covers": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "author": { "const": "critic" } } },
+          "then": { "properties": { "state": { "enum": ["open", "resolved"] }, "severity": { "type": "string" }, "reason": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "fixed" } } },
+          "then": { "properties": { "author": { "const": "conductor" }, "where": { "minItems": 1 } } },
+          "else": { "properties": { "where": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "resolved" } } },
+          "then": { "properties": { "author": { "const": "critic" } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "rejected" } } },
+          "then": { "properties": { "author": { "enum": ["conductor", "P-01"] } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "rejected" }, "author": { "const": "conductor" } } },
+          "then": { "properties": { "severity": { "const": "minor" } } }
+        },
+        {
+          "if": { "properties": { "author": { "const": "conductor" } } },
+          "then": { "properties": { "reason": { "type": "string" } } }
+        }
+      ]
+    },
+    "decisionEvent": {
+      "required": ["gate", "phase", "revision_kind", "defects", "ref", "text"],
+      "properties": {
+        "event": { "const": "decision" },
+        "author": { "enum": ["conductor", "P-01"] },
+        "gate": { "enum": ["approve", "approve-with-waivers", "revise", "stop", null], "description": "The decision that a gate event records; null for a decision outside one." },
+        "phase": { "oneOf": [{ "$ref": "#/$defs/phase" }, { "type": "null" }], "description": "Phase of the gate event; null outside one." },
+        "revision_kind": { "enum": ["correction", "revision", null], "description": "Revise only." },
+        "defects": { "type": "array", "items": { "type": "string", "pattern": "^D-\\d{3}$" }, "uniqueItems": true, "description": "Revise: the defects that cause the revision. Empty otherwise." },
+        "ref": { "type": ["string", "null"], "pattern": "^C\\d{3}-(DEC|ADR)-\\d{3}$", "description": "ID of the DEC or ADR file that holds the decision." },
+        "text": { "type": ["string", "null"], "pattern": "\\S", "description": "The decision in one sentence, where no file holds it." }
+      },
+      "oneOf": [
+        { "properties": { "gate": { "type": "string" }, "phase": { "type": "string" }, "ref": { "type": "null" }, "text": { "type": "null" } } },
+        { "properties": { "gate": { "type": "null" }, "phase": { "type": "null" }, "ref": { "type": "string" }, "text": { "type": "null" } } },
+        { "properties": { "gate": { "type": "null" }, "phase": { "type": "null" }, "ref": { "type": "null" }, "text": { "type": "string" } } }
+      ],
+      "allOf": [
+        {
+          "if": { "properties": { "gate": { "const": "revise" } } },
+          "then": { "properties": { "revision_kind": { "type": "string" } } },
+          "else": { "properties": { "revision_kind": { "type": "null" }, "defects": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "gate": { "enum": ["approve", "approve-with-waivers"] } } },
+          "then": { "properties": { "author": { "const": "P-01" } } }
+        }
+      ]
+    }
+  }
+}

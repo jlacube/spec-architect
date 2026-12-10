@@ -1,0 +1,70 @@
+---
+id: "C010-SPEC-CTX-04"
+artifact: spec/context/current-state
+change: "CHG-010"
+phase: 10-spec
+status: draft
+---
+# Current state
+
+## Repository baseline (2026-12-09)
+
+| Record | Holds |
+|---|---|
+| [`00-ideation/evidence/baseline-survey.md`](../../00-ideation/evidence/baseline-survey.md) | The 17 claims of the feedback tested against commit 43c37dd, modules, pins; E-01 to E-56, cited in this spec as "survey E-nn" |
+| [`evidence/spec-evidence.md`](../evidence/spec-evidence.md) | The living, archived and CHG-004 statements per scope item (its §2), the formats in use (its §3), error codes; E-101 to E-147, cited as "E-nnn" |
+
+CHG-004 is being implemented in the same working tree. This spec takes its approved specification as the base, not its
+uncommitted files (C010-CON-01). CHG-013 ("Git option hole in the command filter", Q-guardhole-01) is the second base: a lite change,
+built beside CHG-004 for the same release, with no specification yet.
+
+## Implications for the spec
+
+**Base of a Delta.** Where CHG-004 modifies a living requirement, a MODIFIED Delta of this change cites CHG-004's requirement,
+which stands in `.sdd/_living/` once CHG-004 is archived:
+
+| Living requirement today | Cite instead |
+|---|---|
+| C001-REQ-714 | C004-REQ-206 |
+| C001-REQ-715 | C004-REQ-213 |
+| C001-REQ-805 | C004-REQ-312 |
+| C001-REQ-812 | C004-REQ-310 |
+| C001-REQ-813 | C004-REQ-311 |
+| C002-REQ-503 | C002-REQ-503 as long as CHG-013 has no requirement; then the one of CHG-013 that modifies it. C010-REQ-501 is aligned before its own archive |
+
+**What CHG-013 delivers.** Of C010-REQ-501 only the refusal of joined and shortened spellings of the git options that write a file or
+start a program, with its corpus cases. CHG-010 builds the other rows on it and repeats none of it in its plan.
+
+**Requirements of CHG-004 that CHG-010 limits without a Delta.** A Delta that cites a requirement of CHG-004 fails the lint as long as
+CHG-004 is not archived, so the limit stands here and is carried into the living text at the archive of CHG-010.
+
+| Requirement | Limited by |
+|---|---|
+| C004-REQ-202 (no further re-review after the second one) | C010-REQ-217: on P-01's word, one fix check of the fixed findings that he did not accept, at most once per finding and gate (Q-notticked-01). It is no re-review, and C004-REQ-202 goes on for every other dispatch |
+| C004-REQ-502 (review baseline before a critique) | C010-REQ-217: a fix check is no critique in this sense and records no review baseline (C010-IF-012 §2) |
+
+Which other living requirements a scope item touches: `evidence/spec-evidence.md` §2. C004-CON-11 keeps the approval hash
+algorithm unchanged for CHG-004; C010-DEC-003 then changes it.
+
+**Scenarios in force whose call or record changes.** They belong to requirements that CHG-010 modifies; their tests change with them
+(`../60-architecture/architecture.md` §9.3).
+
+| Scenario in force | What no longer holds | Now |
+|---|---|---|
+| C001-TS-808 (C001-REQ-807) | a lint finding is waived by its ID alone, `C004-AC-012.2` | the item is `TR-03:C004-AC-012.2`, and the ID alone is refused: C010-REQ-205, C010-REQ-212; C010-TS-218, C010-TS-258 |
+| C001-TS-810 (C001-REQ-809) | the waivers stand in the `waivers` lists of `change.md` and `registry.json`, and `TR-15` is waived although the lint does not report it | the waivers stand in the state log, and an item that does not exist is refused: C010-REQ-107, C010-REQ-212; C010-TS-125, C010-TS-241 |
+| C001-TS-819 (C001-REQ-817) | a staged `README.md` refuses the gate commit | only staged content of a file that the commit takes does: C010-REQ-411; C010-TS-440, C010-TS-445 |
+
+**Findings of the evidence that the ideation did not name**, with the story that takes each one up:
+
+| Finding (`evidence/spec-evidence.md` §1) | Story |
+|---|---|
+| F-1 agent tool lists pinned by an archived table | C010-US-601 |
+| F-2 per-ID hashes and the review baseline carry no rule number | C010-US-201, C010-US-202 |
+| F-3 registry schema closed for defects and waivers | C010-US-103, C010-US-301, C010-US-303, C010-US-304 |
+| F-4 one note for all waived items, and no check that an item exists | C010-US-103, C010-US-205 |
+| F-5 the usage record of CHG-004 is no pattern for reading the state log | C010-US-104 |
+| F-6 post-gate errors are counted from the text of Revise rows | C010-US-305 |
+| F-7 the subject of a gate commit is read back as the time of an approval | C010-US-404 |
+| F-8 number of new corpus cases (correction of the survey) | none needed |
+| F-9 `gh` rows must not reach the generated OpenCode rules or the MCP shell unmarked | C010-US-501 |

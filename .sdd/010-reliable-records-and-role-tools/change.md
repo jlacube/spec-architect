@@ -4,10 +4,10 @@ title: "Reliable records and role tools"
 kind: "brownfield"
 profile: "full"
 status: active
-phase: 00-ideation
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:b68a5244aa9d24cdbbeaa542e1f6309b91b6fe790863ba58f52da7adb08ebd46", approved_at: 2026-12-09, approved_by: "Jerome LACUBE" }
-  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: approved, approved_hash: "sha256:62b8edd99b4f0bfefa3920e3898c6ed7b9fdc1e8e6eeecc148887d59a2353698", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
@@ -26,6 +26,7 @@ waivers: []
 | Date | Gate | Decision | Words of approver | Waivers | Usage |
 |---|---|---|---|---|---|
 | 2026-12-09 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created on 2026-12-09 from P-01's request: "goal would be to start an ideation round after digesting this to address issues and improve behavior". P-01 chose "Three changes (Recommended)"; the other two are CHG-011 and CHG-012.

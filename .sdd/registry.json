@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-09T22:01:07Z",
+  "generated_at": "2026-12-10T06:58:47Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3804,7 +3804,7 @@
       "kind": "brownfield",
       "profile": "full",
       "status": "active",
-      "phase": "00-ideation",
+      "phase": "10-spec",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -3813,10 +3813,10 @@
           "approved_by": "Jerome LACUBE"
         },
         "10-spec": {
-          "status": "not-started",
-          "approved_hash": null,
-          "approved_at": null,
-          "approved_by": null
+          "status": "approved",
+          "approved_hash": "sha256:62b8edd99b4f0bfefa3920e3898c6ed7b9fdc1e8e6eeecc148887d59a2353698",
+          "approved_at": "2026-12-10",
+          "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
           "status": "not-started",
@@ -3911,6 +3911,47 @@
         "status": "not-started",
         "tasks": {
           "total": 0,
+          "done": 0,
+          "blocked": 0,
+          "in_progress": 0
+        },
+        "last_report": null
+      },
+      "defects": [],
+      "waivers": []
+    },
+    {
+      "id": "CHG-013",
+      "slug": "013-git-option-hole-in-the-command-filter",
+      "title": "Git option hole in the command filter",
+      "kind": "brownfield",
+      "profile": "lite",
+      "status": "active",
+      "phase": "00-ideation",
+      "phases": {
+        "00-ideation": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "10-spec": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "20-plan": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        }
+      },
+      "implementation": {
+        "status": "not-started",
+        "tasks": {
+          "total": 1,
           "done": 0,
           "blocked": 0,
           "in_progress": 0
