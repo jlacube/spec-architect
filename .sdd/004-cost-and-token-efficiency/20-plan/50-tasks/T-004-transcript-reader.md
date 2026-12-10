@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-02
-status: in-progress
+status: done
 depends_on: [C004-T-003]
 implements: [C004-REQ-106, C004-NFR-201]
 satisfies_ac: [C004-AC-106.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-114, C004-TS-115, C004-TS-116, C004-TS-113]
 components: [C004-COMP-006, C004-COMP-009]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: f8ccb1e, completed_at: 2026-12-10, notes: "Reader reduces each line to facts, counts unreadable files and lines, keeps no transcript text; npm run check green; the usage.read trace data is ready and is emitted by the first command that reads" }
 ---
 
 # C004-T-004 — Transcript reader: chunked lines, facts only, unreadable counts
