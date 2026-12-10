@@ -12,7 +12,8 @@ phases:
 implementation: { status: not-started }
 stopped: null
 owners: []
-defects: []
+defects:
+  - { id: D-001, ref: C004-TS-410, summary: "the fix-round edits add C001-TS-103 under C001-AC-101.1, which changes the hashed block of that AC (C001-IF-13 section 2 step 5), so by C004-IF-004 section 2 C001-AC-101.1 is modified too; C004-TS-410 expects no other ID, and C004-TS-405 and C004-TS-415 expect it among the linked IDs, from which C004-IF-004 section 3 excludes changed IDs", reporter: implementer, date: 2026-12-10, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-004 — Cost and token efficiency
