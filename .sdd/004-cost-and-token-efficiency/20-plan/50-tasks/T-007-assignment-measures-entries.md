@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-02
-status: in-progress
+status: done
 depends_on: [C004-T-006]
 implements: [C004-REQ-105, C004-REQ-109, C004-REQ-110]
 satisfies_ac: [C004-AC-105.1, C004-AC-109.1, C004-AC-110.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-109, C004-TS-110, C004-TS-111, C004-TS-112, C004-TS-150, C
 components: [C004-COMP-006]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: e90a072, completed_at: 2026-12-10, notes: "assignRequests(), measure() and buildEntry() in src/usage; unit tables of the CAP-01 scenarios, four deliberate breaks each caught; full check green after the separate test fix ab3163d (C002-TS-697 timing)" }
 ---
 
 # C004-T-007 — Request assignment, measures and usage entries

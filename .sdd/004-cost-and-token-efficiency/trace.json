@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-10T01:44:38.192Z",
+  "generated_at": "2026-12-10T04:19:45.550Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2378,7 +2378,7 @@
       "line": 1,
       "title": "Naming rule and turn rule, each behind one function with its own scenario table",
       "content_hash": "sha256:8b6f97a6b1a7854be95c11730c7d3b34d849d7ae90ad92eebfc6048bf13669d4",
-      "status": "in-progress"
+      "status": "done"
     },
     {
       "id": "C004-T-007",
@@ -2387,7 +2387,7 @@
       "line": 1,
       "title": "Request assignment, measures and usage entries",
       "content_hash": "sha256:5773a6e37c61884e72724231f69d02d732889c0f4fe99a9903c246dbeb1e1eed",
-      "status": "todo"
+      "status": "in-progress"
     },
     {
       "id": "C004-T-008",
