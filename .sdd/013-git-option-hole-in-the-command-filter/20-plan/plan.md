@@ -258,7 +258,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** git options refused in every spelling, an option of node is no script; 96 corpus cases (BG-460 to BG-555), 197 allowed cases pinned; replays 0 differing for Copilot hooks and sdd MCP server, 181 for the OpenCode native rules; npm run check green
 
 ### C013-T-003 — Bash forms and Git Bash paths refused, with the corpus mark and the replay rule
-- **Status:** in-progress
+- **Status:** done
 - **Depends on:** C013-T-002
 - **Implements:** C013-REQ-102, C013-REQ-104, C013-REQ-105, C013-REQ-106
 - **Satisfies AC:** C013-AC-102.1, C013-AC-102.2, C013-AC-104.1, C013-AC-104.2, C013-AC-105.1, C013-AC-105.2, C013-AC-106.1, C013-AC-106.2, C013-AC-106.3
@@ -304,7 +304,9 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] `tokenise()` and the list of allowed commands are unchanged
   - [ ] Guard, tests, corpus, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result; evidence is in `docs/demos/013-git-option-hole-in-the-command-filter/C013-T-003/`
-- **Completed at:** —
+- **Completed at:** 2026-12-11
+- **Commit:** da6c61d
+- **Notes:** Bash and zsh forms and Git Bash paths refused with a reason that says how to type them; 120 corpus cases (BG-556 to BG-675, 102 marked form_only); replays 0 differing for Copilot hooks and sdd MCP server, 263 for the OpenCode native rules; list C has no Bash form; npm run check green
 
 ### C013-T-004 — PowerShell forms refused, with the reasons and the caller name
 - **Status:** todo
