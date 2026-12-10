@@ -3978,6 +3978,26 @@
           "status": "open",
           "resolution": null,
           "closed_at": null
+        },
+        {
+          "id": "D-003",
+          "ref": "C013-REQ-105",
+          "summary": "Row 7 advises double quotes for a PowerShell word that begins with ~ and holds a mark of row 7a of C013-REQ-103, but PowerShell 7 hands \"~/it’s\" on with the home folder when sdd starts from its .ps1 file (S-09, P-455); same cause as D-001, and node <path>/sdd.mjs keeps it",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-10",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        },
+        {
+          "id": "D-004",
+          "ref": "C013-REQ-106",
+          "summary": "Git Bash also changes a / that stands inside a word, neither at its start nor behind its =, as in $/x, ,/x, @/x, -n/x and '(/x)' (S-09, B-394, B-407, B-412, B-415, B-423); C013-REQ-106 allows these spellings and its row 7 names a leading / only; does Q-pathform-01 settle them too?",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-10",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []
