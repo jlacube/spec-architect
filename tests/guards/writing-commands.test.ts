@@ -22,7 +22,6 @@ import { loadBashCorpus } from "./fixture.ts";
 const PENDING_COMMANDS: Record<string, string> = {};
 // Rows of the CHG-004 table (C004-IF-006 §1.2) not in src/cli/writing-commands.ts yet, with the task that adds each.
 const PENDING_SPEC_ROWS: Record<string, string> = {
-  check: "C004-T-011",
   pack: "C004-T-013",
   "review-baseline": "C004-T-012",
 };

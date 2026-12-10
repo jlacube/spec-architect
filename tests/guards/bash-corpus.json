@@ -4128,6 +4128,34 @@
    "command": "sdd usage 004 --cwd {repo}/pkg",
    "expect": "allow",
    "note": "writing subcommand usage with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-457",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd check 004",
+   "expect": "allow",
+   "note": "writing subcommand check (C004-IF-006, C004-TS-220)"
+  },
+  {
+   "id": "BG-458",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd check 004 --cwd {repo}/../other-repo",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "writing subcommand check with --cwd outside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-459",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd check 004 --cwd {repo}/pkg",
+   "expect": "allow",
+   "note": "writing subcommand check with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
   }
  ]
 }

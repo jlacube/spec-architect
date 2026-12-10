@@ -38,6 +38,7 @@ import { approvalBlockers, approve, gateSummary, gitUser, record, type ApproveOp
 import { setTask, type TaskSetOptions } from "../tracking/task.ts";
 import { addDefect, closeDefect, reopenDefect } from "../tracking/defect.ts";
 import { staleCheck, type PhaseCheck } from "../gate/stale.ts";
+import { checkExit, checkJson, checkLines, runCheck, traceFails } from "./check.ts";
 import { CliError, usage } from "./errors.ts";
 import { formatHostVersions, HOSTS, hostVersions, hostVersionsJson, type Host } from "./host-version.ts";
 import { formatFinding, type Output } from "./output.ts";
@@ -358,7 +359,7 @@ function traceCmd(ctx: CommandContext): number {
     out.line(`open items: ${r.markers.length}`);
     for (const w of r.written) out.line(`written: ${w}`);
   }
-  return r.coverage.some((c) => c.gaps.length > 0) || r.dagOk === false ? 1 : 0;
+  return traceFails(r) ? 1 : 0;
 }
 
 /**
@@ -369,6 +370,15 @@ function traceCmd(ctx: CommandContext): number {
 function traceActive(ctx: CommandContext): number {
   traceActiveChanges(ctx, ctx.cwd, ctx.values["write"] === true);
   return 0;
+}
+
+/** `sdd check <NNN> [--json]` (C004-REQ-210): lint, trace write, stale check and status write in one run; exit 1 on an error of the first two. */
+function checkCmd(ctx: CommandContext): number {
+  const dir = resolveChange(ctx, ctx.args["NNN"]);
+  const r = runCheck(ctx.root, dir, { cwd: ctx.cwd, rules: ctx.rules, tool: TOOL, change: ctx.args["NNN"]!, trace: (e, d) => ctx.out.trace(e, d) }, (step, data) => ctx.out.trace("check.step", { step, ...data }));
+  if (ctx.values["json"]) ctx.out.json(checkJson(r));
+  else for (const l of checkLines(r)) ctx.out.line(l);
+  return checkExit(r);
 }
 
 /**
@@ -583,6 +593,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "status", usage: "[--write] [--brief] [--json]", summary: "Print status; --write rebuilds registry and SDD.md block", positionals: [], options: { write: B, brief: B }, workspace: true, sampleArgs: [], run: status },
   { name: "lint", usage: "[<NNN>] [--phase <phase>] [--json] [--quick --file <path>]", summary: "Run lint rules", positionals: [P("NNN", true)], options: { phase: S, quick: B, file: S }, workspace: true, sampleArgs: [], run: lint },
   { name: "trace", usage: "<NNN> [--write] [--json]", summary: "Build the trace graph; write matrix, open items, trace.json", positionals: [P("NNN", true)], options: { write: B, active: B }, workspace: false, sampleArgs: ["004"], run: traceCmd },
+  { name: "check", usage: "<NNN> [--json]", summary: "Lint, trace --write, stale check and status --write in one run", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: checkCmd },
   { name: "gate show", usage: "<NNN> <phase>", summary: "Print the gate summary", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: gateShow },
   { name: "gate approve", usage: '<NNN> <phase> --note "<text>" [--waive <item>]… [--by <name>] [--usage "<text>"] [--commit]', summary: "Approve a phase", positionals: [P("NNN"), P("phase")], options: { note: S, waive: { type: "string", multiple: true }, by: S, usage: S, commit: B }, workspace: true, sampleArgs: ["004", "10-spec", "--note", "n"], run: gateApprove },
   { name: "gate record", usage: '<NNN> <phase> --decision revise|stop --note "<text>"', summary: "Log a non-approval decision", positionals: [P("NNN"), P("phase")], options: { decision: R, note: R }, workspace: true, sampleArgs: ["004", "10-spec", "--decision", "revise", "--note", "n"], run: gateRecord },

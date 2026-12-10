@@ -27,7 +27,6 @@ const PENDING_CODES: Record<string, string> = {
   "WARN-CLI-003": "C004-T-015",
 };
 const PENDING_COMMANDS: Record<string, string> = {
-  check: "C004-T-011",
   changes: "C004-T-012",
   pack: "C004-T-013",
   "review-baseline": "C004-T-012",

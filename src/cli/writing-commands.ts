@@ -47,4 +47,6 @@ export const WRITING_COMMANDS: readonly WritingCommand[] = [
   { name: "install copilot", when: "always", guard: "deny" },
   // CHG-004 (C004-IF-006 §1.2): `usage` appends baseline entries to .sdd/usage.jsonl whatever its options.
   { name: "usage", when: "always", guard: "cwd" },
+  // C004-IF-006 §1.2: `check` writes what the trace write, the stale check and the status write write.
+  { name: "check", when: "always", guard: "cwd" },
 ];
