@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-03
-status: todo
+status: blocked
 depends_on: [C004-T-011]
 implements: [C004-REQ-402, C004-REQ-403, C004-REQ-404]
 satisfies_ac: [C004-AC-402.1, C004-AC-403.1, C004-AC-404.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-405, C004-TS-406, C004-TS-407, C004-TS-408, C004-TS-409, C
 components: [C004-COMP-001, C004-COMP-003, C004-COMP-008]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "blocked: open defect D-001 on C004-TS-410 (also C004-TS-405, C004-TS-415): the fixture edit under C001-AC-101.1 modifies that AC by the hash rule, which the scenarios deny" }
 ---
 
 # C004-T-012 — Change-set engine: changed and linked IDs, review baselines and `sdd changes`
