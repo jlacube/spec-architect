@@ -4,11 +4,11 @@ title: "Cost and token efficiency"
 kind: "brownfield"
 profile: full
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:2baee512e6ccaf02f13b854392b9b61ae8e3a1bf9927ed97c83ff1d3ca228e96", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
-  20-plan: { status: stale, approved_hash: "sha256:9ae2e41400c859c3ff3af5a48715945b655557331d7e3d182aa3bd1bed830ae6", approved_at: 2026-11-27, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:bd4af6173f337805da6e1b58542478b6e8589466ad680d79bfeb22cc54a78b1c", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -35,6 +35,8 @@ waivers: []
 | 2026-11-27 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Revise** | "D-001" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-10 | G3 (plan) | **Revise** | "D-001" | none | unavailable |
+| 2026-12-10 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

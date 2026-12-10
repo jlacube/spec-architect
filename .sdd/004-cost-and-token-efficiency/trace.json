@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-10T07:13:55.505Z",
+  "generated_at": "2026-12-10T07:18:59.633Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -3865,7 +3865,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 237,
       "title": "C004-TS-410",
-      "content_hash": "sha256:254bc8483b7043782e06bbcc44eebf75085f8799c7f832cf405cdfc88690d87e"
+      "content_hash": "sha256:a8c5e54bfdbcca34d4ca74a6cc09fb074f4ffb161238481b2c9606fa6933ba8b"
     },
     {
       "id": "C004-TC-135",
