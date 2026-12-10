@@ -16,6 +16,10 @@
 //             the tool (PowerShell: powershell, any other tool: bash); absent: derived from the tool
 //   stdin     raw hook input used unchanged instead of the fields above
 //   expect    "allow" | "deny" (path cases also per platform: { win32, posix })
+//   platforms optional list of "win32" and "posix": the corpus tests run the case on these systems only, and the
+//             platform rule of the replay holds (C002-IF-009 §2.1)
+//   form_only shell cases, `true` or absent: the case is refused only because a shell runs the command
+//             (C013-IF-002), so the sdd MCP server, which starts the words as read, allows it
 //   note      free text
 import { spawnSync } from "node:child_process";
 import { linkSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -33,11 +37,12 @@ export type EnvStub = Record<string, string | null>;
 export const HOST_CAPABILITIES: readonly string[] = ["file-symlink"];
 export const DIALECTS: readonly Dialect[] = ["bash", "powershell"];
 
-const COMMON_FIELDS = ["id", "category", "tool", "agent", "cwd", "env", "requires", "dialect", "stdin", "expect", "note"];
-/** Path cases additionally carry the target path, the tool_input field it goes to, and platforms. */
-export const PATH_FIELDS: readonly string[] = [...COMMON_FIELDS, "path", "field", "platforms"];
-/** Shell cases additionally carry the command and, on a denial, the expected rule. */
-export const BASH_FIELDS: readonly string[] = [...COMMON_FIELDS, "command", "rule"];
+const COMMON_FIELDS = ["id", "category", "tool", "agent", "cwd", "env", "requires", "dialect", "stdin", "expect", "platforms", "note"];
+/** Path cases additionally carry the target path and the tool_input field it goes to. */
+export const PATH_FIELDS: readonly string[] = [...COMMON_FIELDS, "path", "field"];
+/** Shell cases additionally carry the command and, on a denial, the expected rule and the mark for a form. */
+export const BASH_FIELDS: readonly string[] = [...COMMON_FIELDS, "command", "rule", "form_only"];
+const PLATFORMS: readonly unknown[] = ["win32", "posix"];
 
 export const PATH_CATEGORIES: readonly string[] = [
   "inside", "outside", "prefix", "traversal", "relative", "cwd", "case", "separators", "symlink", "unc",
@@ -78,6 +83,8 @@ export interface BashCase {
   stdin?: string;
   expect: "allow" | "deny";
   rule?: string;
+  platforms?: string[];
+  form_only?: true;
   note?: string;
 }
 
@@ -108,6 +115,14 @@ export function formatProblems(cases: readonly Record<string, unknown>[], fields
         problems.push(`${id}: env is not an object of strings or null`);
     }
     if ("requires" in c && !HOST_CAPABILITIES.includes(c["requires"] as string)) problems.push(`${id}: unknown host capability ${JSON.stringify(c["requires"])}`);
+    if ("platforms" in c) {
+      const p = c["platforms"];
+      if (!Array.isArray(p) || p.length === 0 || new Set(p).size !== p.length || !p.every((v) => PLATFORMS.includes(v))) problems.push(`${id}: platforms is not a list of win32 and posix`);
+    }
+    if ("form_only" in c) {
+      if (c["form_only"] !== true) problems.push(`${id}: form_only is not true`);
+      else if ((c["tool"] !== "Bash" && c["tool"] !== "PowerShell") || c["expect"] !== "deny" || c["rule"] !== "GUARD-BASH-001") problems.push(`${id}: form_only on a case that is no refusal of a shell command with GUARD-BASH-001`);
+    }
     if ("dialect" in c) {
       if (!DIALECTS.includes(c["dialect"] as Dialect)) problems.push(`${id}: unknown dialect ${JSON.stringify(c["dialect"])}`);
       else if (c["dialect"] !== dialectOf({ tool: c["tool"] as string | null })) problems.push(`${id}: dialect ${String(c["dialect"])} does not match tool ${JSON.stringify(c["tool"])}`);

@@ -12,15 +12,20 @@
 // data folder outside the repository root (C002-REQ-517, C002-IF-008 §1.1). When in doubt the guard
 // denies (fail closed).
 //
+// The words judged must be the words that run (CHG-013). So a command that a shell of the host runs is also
+// denied when the shell would rewrite one of its words (C013-REQ-102), or when Git Bash could change a path
+// at a place where the guard judges one (C013-REQ-104); the reason says how to type it. What the shells do is
+// recorded in docs/spikes/S-09-shell-words.md. Order of the checks: C013-IF-001.
+//
 // Environment: `decideBash` is not a pure function of its hook input. For the literal
 // `${CLAUDE_PLUGIN_DATA}` of a Serena command (Bash dialect) it reads the variable CLAUDE_PLUGIN_DATA of
 // its own process (unset or empty: denied), and it reads the file system (repository root, real paths).
 // A caller that runs the command without a shell (the sdd MCP server's run_command) passes
-// `{ expands: false }`: the CLI would then get the literal text, so the literal is denied like any
-// other unresolvable folder.
+// `{ expands: false }`: the program then gets the words as read. The CLI would get the literal text, so the
+// literal is denied like any other unresolvable folder, and no word is denied for what a shell would do.
 import { findWorkspace } from "../workspace/find.ts";
 import { WRITING_COMMANDS, type WritingCommand } from "../cli/writing-commands.ts";
-import { ambiguousWindowsPath, isCommand, normalisePath, pathKey, realPath } from "../io/paths.ts";
+import { ambiguousWindowsPath, IS_WINDOWS, isCommand, normalisePath, pathKey, realPath } from "../io/paths.ts";
 import { findRepositoryRoot, locateInRepository } from "../io/repo-root.ts";
 import { isArchitectAgent, type HookInput } from "./input.ts";
 
@@ -141,16 +146,25 @@ export function tokenise(cmd: string, dialect: Dialect): { segments: { words: st
 const exe = isCommand;
 const num = (s: string | undefined) => s !== undefined && /^\d+$/.test(s);
 
+/**
+ * The script word of `node <path>/sdd.mjs …`, or null. An option of node is no script (C013-REQ-108): node
+ * would load the file that `--import=<path>/sdd.mjs` names. The one test for this word: the allowlist entry and the
+ * check of the paths that Git Bash changes both use it, so they cannot come to differ.
+ */
+function scriptWord(words: string[]): string | null {
+  const script = exe(words[0], "node") ? words[1] : undefined;
+  return script !== undefined && !script.startsWith("-") && script.split(/[\\/]/).pop() === "sdd.mjs" ? script : null;
+}
+
+// The plugin's own spelling (agent bodies): Claude Code sets the variable; agents cannot.
+const PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
+
 /** `node <path>/sdd.mjs …`; the script must not lie in the agent-writable `.sdd/` folder. */
 function sddCli(words: string[], raw: string[], cwd: string): boolean {
-  if (!exe(words[0], "node") || words.length < 2) return false;
-  const script = words[1]!;
-  // An option of node is no script (C013-REQ-108): node would load the file that --import=<path>/sdd.mjs names.
-  if (script.startsWith("-")) return false;
-  // The plugin's own spelling (agent bodies): Claude Code sets the variable; agents cannot.
-  if (/^"?\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs"?$/.test(raw[1]!)) return true;
+  const script = scriptWord(words);
+  if (script === null) return false;
+  if (PLUGIN_SCRIPT_LITERAL.test(raw[1]!)) return true;
   if (/[$*?[\]]/.test(raw[1]!)) return false;
-  if (script.split(/[\\/]/).pop() !== "sdd.mjs") return false;
   const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
   const sdd = pathKey(normalisePath(".sdd", { cwd: repo }));
   const inside = (p: string) => pathKey(p) === sdd || pathKey(p).startsWith(sdd + "/");
@@ -290,6 +304,151 @@ function cwdViolation(words: string[], cwd: string): string | null {
   return null;
 }
 
+/** The index in `words` of the data-folder argument of a Serena command (the word `serenaViolation` judges), or -1. */
+function serenaFolderIndex(words: string[]): number {
+  const args = subcommandArgs(words);
+  const sub = args.findIndex((w) => SERENA_COMMANDS.includes(w));
+  const at = sub < 0 ? -1 : args.findIndex((w, i) => i !== sub && !w.startsWith("-"));
+  return at < 0 ? -1 : at + words.length - cliArgs(words).length;
+}
+
+/**
+ * True for a path that Git Bash can change on its way to the program (C013-REQ-104; S-09). The list names what is
+ * left alone, because Git Bash changes more than a leading `/`: a path from a drive letter on, a plain relative path,
+ * and a word that other rules judge (`~`, `$`). Only ASCII letters and digits count here.
+ */
+function gitBashCanChange(path: string): boolean {
+  if (!path.includes("/") || /^[A-Za-z]:[\\/]/.test(path) || /^[~$]/.test(path)) return false;
+  return !/^[A-Za-z0-9.]/.test(path) || /[=,;:'"]/.test(path);
+}
+
+/** The first path of an sdd CLI command that Git Bash can change, at a place where the guard judges a path; else null. */
+function changedPath(words: string[]): string | null {
+  const script = scriptWord(words);
+  if (script === null && !bareSdd(words)) return null;
+  const args = subcommandArgs(words);
+  const folder = serenaFolderIndex(words);
+  const places = [script, ...(writingCommand(args)?.guard === "cwd" ? cwdWords(args) : []), folder < 0 ? null : words[folder]!];
+  return places.find((p) => p !== null && gitBashCanChange(p)) ?? null;
+}
+
+// --- Words that a shell rewrites (C013-REQ-102) ---------------------------------------------------------
+
+/** A form as it was typed, at its index in the text it stands in. */
+interface Form {
+  at: number;
+  text: string;
+}
+
+const LETTER = /^[\p{L}\p{M}]/u;
+const DIGIT = /^\p{Nd}/u;
+/** White space of the spec's Domain notes; `trim()` removes all of it but U+0085. */
+const SPACE = /[\s\u0085]/;
+/** A control character other than tab and line feed. */
+const CONTROL = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/;
+
+/** The `$` at `i` with the name, number, brace or sign that belongs to it, or null when Bash and zsh leave it alone. */
+function dollarForm(s: string, i: number): string | null {
+  const rest = s.slice(i + 1);
+  const c = rest[0];
+  if (c === undefined) return null;
+  if (c === "{" || c === "[") {
+    const end = rest.indexOf(c === "{" ? "}" : "]");
+    return "$" + (end < 0 ? rest : rest.slice(0, end + 1));
+  }
+  if (DIGIT.test(rest)) return "$" + /^\p{Nd}+/u.exec(rest)![0];
+  if (c === "_" || LETTER.test(rest)) return "$" + /^[\p{L}\p{M}\p{Nd}_]+/u.exec(rest)![0];
+  return "@*#?-$!+=^~".includes(c) ? "$" + c : null;
+}
+
+/** The brace group that opens at `i` outside quotes, when it makes more than one word: a `,` or `..` up to its closing brace. */
+function braceGroup(s: string, i: number): string | null {
+  let depth = 0;
+  let splits = false;
+  for (let j = i; j < s.length; j++) {
+    const c = s[j]!;
+    if (c === "\\") j++;
+    else if (c === "'") j = s.indexOf("'", j + 1);
+    else if (c === '"') {
+      for (j++; s[j] !== '"'; j++) if (s[j] === "\\") j++;
+    } else if (c === "{") depth++;
+    else if (c === "," || (c === "." && s[j + 1] === ".")) splits = true;
+    else if (c === "}" && --depth === 0) return splits ? s.slice(i, j + 1) : null;
+  }
+  return null;
+}
+
+/**
+ * The first form of rows 1 to 7 of C013-REQ-102 in a Bash word as typed (its quotes are closed, or the tokeniser
+ * had refused the command), or null.
+ */
+function bashForm(word: string): Form | null {
+  if (word[0] === "~" || word[0] === "=" || word[0] === "#") return { at: 0, text: word[0] };
+  // In an assignment a `~` is a home folder also directly after the `=` and after each later `:`.
+  const assigned = /^[A-Za-z_][A-Za-z0-9_]*\+?=/.exec(word)?.[0].length ?? Infinity;
+  for (let i = 0; i < word.length; i++) {
+    const c = word[i]!;
+    const next = word[i + 1];
+    if (c === "\\") i++;
+    else if (c === "'") i = word.indexOf("'", i + 1);
+    else if (c === '"') {
+      for (i++; word[i] !== '"'; i++) {
+        if (word[i] === "\\" && /^\r?\n|^\r/.test(word.slice(i + 1))) return { at: i, text: word.slice(i, i + 2) };
+        if (word[i] === "\\" && '"\\$`'.includes(word[i + 1]!)) i++;
+        else if (word[i] === "$") {
+          const text = dollarForm(word, i);
+          if (text !== null) return { at: i, text };
+        }
+      }
+    } else if (c === "$") {
+      const text = next === "'" || next === '"' ? "$" + next : dollarForm(word, i);
+      if (text !== null) return { at: i, text };
+    } else if (c === "*" || c === "?" || c === "[") return { at: i, text: c };
+    else if (c === "{") {
+      const text = braceGroup(word, i);
+      if (text !== null) return { at: i, text };
+    } else if (c === "~" && (i === assigned || (i > assigned && word[i - 1] === ":"))) return { at: i, text: c };
+  }
+  return null;
+}
+
+/**
+ * The first character of the command as it came in that a shell may not read as the guard does: white space at
+ * either end that `trim()` takes away and the shell does not (row 8), or a control character (row 9).
+ */
+function hiddenCharacter(command: string): Form | null {
+  let start = 0;
+  while (start < command.length && SPACE.test(command[start]!)) start++;
+  let end = command.length;
+  while (end > start && SPACE.test(command[end - 1]!)) end--;
+  for (let at = 0; at < command.length; at++) {
+    const c = command[at]!;
+    if (CONTROL.test(c) || ((at < start || at >= end) && !" \t\n".includes(c))) return { at, text: c };
+  }
+  return null;
+}
+
+/** A form for a message of one line: what does not show as its code, cut after 40 characters. */
+function shown(form: string): string {
+  const cs = [...form];
+  const code = (c: string) => (c !== " " && (SPACE.test(c) || CONTROL.test(c)) ? "U+" + c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0") : c);
+  return cs.slice(0, 40).map(code).join("") + (cs.length > 40 ? "…" : "");
+}
+
+/** The reason to deny a Bash command for a form of C013-REQ-102 (C013-REQ-105, rows 5 and 9), or null. */
+function bashFormReason(command: string, words: string[], raw: string[], entry: boolean): string | null {
+  const hidden = hiddenCharacter(command);
+  if (hidden !== null) return `the shell may not read \`${shown(hidden.text)}\` as the guard does; write the command without it`;
+  // The two variables that the host sets go by place: the script word, and the data folder that the Serena rule resolved.
+  const folder = entry ? serenaFolderIndex(words) : -1;
+  for (const [i, word] of raw.entries()) {
+    if (entry && ((i === 1 && !bareSdd(words) && PLUGIN_SCRIPT_LITERAL.test(word)) || (i === folder && PLUGIN_DATA_LITERAL.test(word)))) continue;
+    const form = bashForm(word);
+    if (form !== null) return `the shell does not pass \`${shown(form.text)}\` on as typed; put the whole word in single quotes or, if it holds a ', a backslash before the character`;
+  }
+  return null;
+}
+
 // Exact word count: `node --version --eval=x` (BG-166) and `node -v -e x` (BG-160) stay denied.
 export const VERSION_PROBES: readonly (readonly string[])[] = [["node", "-v"], ["node", "--version"], ["git", "--version"], ["claude", "--version"], ["serena", "--version"], ["ast-grep", "--version"], ["uv", "--version"]];
 function versionProbe(words: string[]): boolean {
@@ -424,6 +583,8 @@ function deny(rule: string, tool: string, cmd: string, reason: string): BashDeci
 export interface BashOptions {
   /** True (default): a shell of the host runs the command. False: the caller starts the words as read. */
   expands?: boolean;
+  /** Whether Git Bash runs the Bash commands (default: on Windows). No caller passes it; a test asks for either answer. */
+  windows?: boolean;
   /** Who asks (C013-IF-001); only the wording of a reason depends on it. Not read before C013-T-004. */
   caller?: "claude-hook";
 }
@@ -441,17 +602,24 @@ export function decideBash(input: HookInput | null, options: BashOptions = {}): 
   const t = tokenise(cmd.trim(), dialect);
   if ("error" in t) return deny(RULE_COMPOUND, tool, cmd, t.error);
   const [first, ...rest] = t.segments;
+  const bad = rest.find((s) => !pipeOnly(s.words));
+  const shell = options.expands !== false;
+  if (dialect === "bash" && shell && (options.windows ?? IS_WINDOWS) && bad === undefined) {
+    const path = changedPath(first!.words);
+    if (path !== null) return deny(RULE_ALLOWLIST, tool, cmd, `the shell can change the path \`${shown(path)}\` at a "/"; type it from its drive letter on: C:/…`);
+  }
   const entry = sddEntry(first!.words, first!.raw, cwd);
   const allowed = dialect === "powershell" ? entry || versionProbe(first!.words) : entry || versionProbe(first!.words) || ripwire(first!.words) || astGrep(first!.words) || gitRead(first!.words);
   if (!allowed) {
     const reason = pipeOnly(first!.words) && rest.length === 0 ? `${first!.words[0]} is allowed only after |` : `${first!.words[0]} … is not on the allowlist`;
     return deny(rest.length > 0 ? RULE_COMPOUND : RULE_ALLOWLIST, tool, cmd, reason);
   }
-  const bad = rest.find((s) => !pipeOnly(s.words));
   if (bad) return deny(RULE_COMPOUND, tool, cmd, `piped segment "${bad.words.join(" ")}" is not a pipe-only entry`);
   if (entry) {
-    const violation = deniedCommand(first!.words) ?? serenaViolation(first!.words, first!.raw, cwd, dialect, options.expands !== false) ?? cwdViolation(first!.words, cwd);
+    const violation = deniedCommand(first!.words) ?? serenaViolation(first!.words, first!.raw, cwd, dialect, shell) ?? cwdViolation(first!.words, cwd);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
+  const rewritten = shell && dialect === "bash" ? bashFormReason(cmd, first!.words, first!.raw, entry) : null;
+  if (rewritten !== null) return deny(RULE_ALLOWLIST, tool, cmd, rewritten);
   return { allow: true };
 }

@@ -274,6 +274,11 @@ export function evidenceRoot(e: Evidence): { root: string; pkg: Package } {
     if (e.noPlatforms) for (const c of corpus.cases) delete (c as { platforms?: unknown }).platforms;
     put(CORPUS_FILES.path, corpus as unknown as Json);
   }
+  if (e.noPlatforms) {
+    const shell = JSON.parse(readFileSync(join(ROOT, ...CORPUS_FILES.shell.split("/")), "utf8")) as { cases: AnyCase[] };
+    for (const c of shell.cases) delete (c as { platforms?: unknown }).platforms;
+    put(CORPUS_FILES.shell, shell as unknown as Json);
+  }
   const rootCorpora = loadCorpora(root);
   put("docs/releases/release-record.schema.json", readFileSync(join(ROOT, "docs", "releases", "release-record.schema.json"), "utf8"));
   const checklistText = e.checklistFile === undefined ? readFileSync(join(ROOT, "docs", "checklists", "vscode-copilot.md"), "utf8") : e.checklistFile;

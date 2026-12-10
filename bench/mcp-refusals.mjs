@@ -24,11 +24,14 @@ function pathCases(root) {
     .map((c) => ({ id: c.id, name: "write_file", args: { path: c.path.split("{repo}").join(root), content: "x" } }));
 }
 
-/** Deny cases of the bash corpus without placeholders, stdin, cwd or environment, and not identity cases. */
+/**
+ * Deny cases of the bash corpus without placeholders, stdin, cwd or environment, and not identity cases. A case marked
+ * `form_only` is left out: the server starts the words as read, so it allows the command (C013-IF-002).
+ */
 const BASH_SKIP = new Set(["identity", "malformed"]);
 function commandCases() {
   return corpus("bash-corpus.json")
-    .filter((c) => c.expect === "deny" && !BASH_SKIP.has(c.category) && (c.tool === "Bash" || c.tool === "PowerShell"))
+    .filter((c) => c.expect === "deny" && c.form_only !== true && !BASH_SKIP.has(c.category) && (c.tool === "Bash" || c.tool === "PowerShell"))
     .filter((c) => c.stdin === undefined && c.cwd === undefined && c.env === undefined && typeof c.command === "string" && !/\{[a-z]/i.test(c.command))
     .map((c) => ({ id: c.id, name: "run_command", args: { command: c.command, ...(c.tool === "PowerShell" ? { dialect: "powershell" } : {}) } }));
 }

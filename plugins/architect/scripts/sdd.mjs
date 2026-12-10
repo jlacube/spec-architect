@@ -8037,20 +8037,20 @@ var arch001 = {
     for (const c of ctx.changes) {
       const catalogue = c.graph.nodes.filter((n) => n.type === "COMP" && n.form === "heading");
       const known = new Set(catalogue.map((n) => n.id));
-      const shown = /* @__PURE__ */ new Set();
+      const shown2 = /* @__PURE__ */ new Set();
       for (const b of mermaidBlocks(architectureDocs(c))) {
         if (!COMPONENT_DIAGRAMS.test(b.kind)) continue;
         b.lines.forEach((text, i) => {
           for (const m of text.matchAll(DIAGRAM_ID)) {
             const id = formatId({ change: m[1] ?? c.change, type: "COMP", seq: m[2] });
-            if (shown.has(id)) continue;
-            shown.add(id);
+            if (shown2.has(id)) continue;
+            shown2.add(id);
             if (!known.has(id)) out.push({ path: `${c.folder}/${b.path}`, line: b.line + 1 + i, ids: [id], message: `${id} is in a component diagram but not in the catalogue` });
           }
         });
       }
       for (const n of catalogue)
-        if (!shown.has(n.id) && componentStatus(n.fields.find((f) => f.name === "Status")?.value ?? "") !== "removed")
+        if (!shown2.has(n.id) && componentStatus(n.fields.find((f) => f.name === "Status")?.value ?? "") !== "removed")
           out.push({ path: `${c.folder}/${n.file}`, line: n.line, ids: [n.id], message: `${n.id} is in the catalogue but in no component diagram` });
     }
     return out;
@@ -12239,13 +12239,16 @@ function tokenise(cmd, dialect) {
 }
 var exe = isCommand;
 var num2 = (s) => s !== void 0 && /^\d+$/.test(s);
+function scriptWord(words) {
+  const script = exe(words[0], "node") ? words[1] : void 0;
+  return script !== void 0 && !script.startsWith("-") && script.split(/[\\/]/).pop() === "sdd.mjs" ? script : null;
+}
+var PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
 function sddCli(words, raw, cwd) {
-  if (!exe(words[0], "node") || words.length < 2) return false;
-  const script = words[1];
-  if (script.startsWith("-")) return false;
-  if (/^"?\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs"?$/.test(raw[1])) return true;
+  const script = scriptWord(words);
+  if (script === null) return false;
+  if (PLUGIN_SCRIPT_LITERAL.test(raw[1])) return true;
   if (/[$*?[\]]/.test(raw[1])) return false;
-  if (script.split(/[\\/]/).pop() !== "sdd.mjs") return false;
   const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
   const sdd = pathKey(normalisePath(".sdd", { cwd: repo }));
   const inside = (p) => pathKey(p) === sdd || pathKey(p).startsWith(sdd + "/");
@@ -12338,6 +12341,110 @@ function cwdViolation(words, cwd) {
   }
   return null;
 }
+function serenaFolderIndex(words) {
+  const args = subcommandArgs(words);
+  const sub = args.findIndex((w) => SERENA_COMMANDS.includes(w));
+  const at = sub < 0 ? -1 : args.findIndex((w, i) => i !== sub && !w.startsWith("-"));
+  return at < 0 ? -1 : at + words.length - cliArgs(words).length;
+}
+function gitBashCanChange(path) {
+  if (!path.includes("/") || /^[A-Za-z]:[\\/]/.test(path) || /^[~$]/.test(path)) return false;
+  return !/^[A-Za-z0-9.]/.test(path) || /[=,;:'"]/.test(path);
+}
+function changedPath(words) {
+  const script = scriptWord(words);
+  if (script === null && !bareSdd(words)) return null;
+  const args = subcommandArgs(words);
+  const folder = serenaFolderIndex(words);
+  const places = [script, ...writingCommand(args)?.guard === "cwd" ? cwdWords(args) : [], folder < 0 ? null : words[folder]];
+  return places.find((p) => p !== null && gitBashCanChange(p)) ?? null;
+}
+var LETTER = /^[\p{L}\p{M}]/u;
+var DIGIT = new RegExp("^\\p{Nd}", "u");
+var SPACE = /[\s\u0085]/;
+var CONTROL = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/;
+function dollarForm(s, i) {
+  const rest = s.slice(i + 1);
+  const c = rest[0];
+  if (c === void 0) return null;
+  if (c === "{" || c === "[") {
+    const end = rest.indexOf(c === "{" ? "}" : "]");
+    return "$" + (end < 0 ? rest : rest.slice(0, end + 1));
+  }
+  if (DIGIT.test(rest)) return "$" + new RegExp("^\\p{Nd}+", "u").exec(rest)[0];
+  if (c === "_" || LETTER.test(rest)) return "$" + /^[\p{L}\p{M}\p{Nd}_]+/u.exec(rest)[0];
+  return "@*#?-$!+=^~".includes(c) ? "$" + c : null;
+}
+function braceGroup(s, i) {
+  let depth = 0;
+  let splits = false;
+  for (let j = i; j < s.length; j++) {
+    const c = s[j];
+    if (c === "\\") j++;
+    else if (c === "'") j = s.indexOf("'", j + 1);
+    else if (c === '"') {
+      for (j++; s[j] !== '"'; j++) if (s[j] === "\\") j++;
+    } else if (c === "{") depth++;
+    else if (c === "," || c === "." && s[j + 1] === ".") splits = true;
+    else if (c === "}" && --depth === 0) return splits ? s.slice(i, j + 1) : null;
+  }
+  return null;
+}
+function bashForm(word) {
+  if (word[0] === "~" || word[0] === "=" || word[0] === "#") return { at: 0, text: word[0] };
+  const assigned = /^[A-Za-z_][A-Za-z0-9_]*\+?=/.exec(word)?.[0].length ?? Infinity;
+  for (let i = 0; i < word.length; i++) {
+    const c = word[i];
+    const next = word[i + 1];
+    if (c === "\\") i++;
+    else if (c === "'") i = word.indexOf("'", i + 1);
+    else if (c === '"') {
+      for (i++; word[i] !== '"'; i++) {
+        if (word[i] === "\\" && /^\r?\n|^\r/.test(word.slice(i + 1))) return { at: i, text: word.slice(i, i + 2) };
+        if (word[i] === "\\" && '"\\$`'.includes(word[i + 1])) i++;
+        else if (word[i] === "$") {
+          const text = dollarForm(word, i);
+          if (text !== null) return { at: i, text };
+        }
+      }
+    } else if (c === "$") {
+      const text = next === "'" || next === '"' ? "$" + next : dollarForm(word, i);
+      if (text !== null) return { at: i, text };
+    } else if (c === "*" || c === "?" || c === "[") return { at: i, text: c };
+    else if (c === "{") {
+      const text = braceGroup(word, i);
+      if (text !== null) return { at: i, text };
+    } else if (c === "~" && (i === assigned || i > assigned && word[i - 1] === ":")) return { at: i, text: c };
+  }
+  return null;
+}
+function hiddenCharacter(command) {
+  let start = 0;
+  while (start < command.length && SPACE.test(command[start])) start++;
+  let end = command.length;
+  while (end > start && SPACE.test(command[end - 1])) end--;
+  for (let at = 0; at < command.length; at++) {
+    const c = command[at];
+    if (CONTROL.test(c) || (at < start || at >= end) && !" 	\n".includes(c)) return { at, text: c };
+  }
+  return null;
+}
+function shown(form) {
+  const cs = [...form];
+  const code = (c) => c !== " " && (SPACE.test(c) || CONTROL.test(c)) ? "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") : c;
+  return cs.slice(0, 40).map(code).join("") + (cs.length > 40 ? "…" : "");
+}
+function bashFormReason(command, words, raw, entry) {
+  const hidden = hiddenCharacter(command);
+  if (hidden !== null) return `the shell may not read \`${shown(hidden.text)}\` as the guard does; write the command without it`;
+  const folder = entry ? serenaFolderIndex(words) : -1;
+  for (const [i, word] of raw.entries()) {
+    if (entry && (i === 1 && !bareSdd(words) && PLUGIN_SCRIPT_LITERAL.test(word) || i === folder && PLUGIN_DATA_LITERAL.test(word))) continue;
+    const form = bashForm(word);
+    if (form !== null) return `the shell does not pass \`${shown(form.text)}\` on as typed; put the whole word in single quotes or, if it holds a ', a backslash before the character`;
+  }
+  return null;
+}
 var VERSION_PROBES = [["node", "-v"], ["node", "--version"], ["git", "--version"], ["claude", "--version"], ["serena", "--version"], ["ast-grep", "--version"], ["uv", "--version"]];
 function versionProbe(words) {
   return VERSION_PROBES.some((p) => p.length === words.length && exe(words[0], p[0]) && words[1] === p[1]);
@@ -12420,8 +12527,8 @@ function pipeOnly(words) {
   return false;
 }
 function deny(rule, tool, cmd, reason) {
-  const shown = cmd.length > 200 ? cmd.slice(0, 200) + "…" : cmd;
-  return { allow: false, message: `${rule}: ${tool} on ${JSON.stringify(shown)} denied — ${reason}. Allowed: ${ALLOWED2}.` };
+  const shown2 = cmd.length > 200 ? cmd.slice(0, 200) + "…" : cmd;
+  return { allow: false, message: `${rule}: ${tool} on ${JSON.stringify(shown2)} denied — ${reason}. Allowed: ${ALLOWED2}.` };
 }
 function decideBash(input, options2 = {}) {
   if (input === null) return deny(RULE_ALLOWLIST, "tool call", "", "the hook input is not a JSON object");
@@ -12436,18 +12543,25 @@ function decideBash(input, options2 = {}) {
   const t = tokenise(cmd.trim(), dialect);
   if ("error" in t) return deny(RULE_COMPOUND, tool, cmd, t.error);
   const [first, ...rest] = t.segments;
+  const bad = rest.find((s) => !pipeOnly(s.words));
+  const shell = options2.expands !== false;
+  if (dialect === "bash" && shell && (options2.windows ?? IS_WINDOWS) && bad === void 0) {
+    const path = changedPath(first.words);
+    if (path !== null) return deny(RULE_ALLOWLIST, tool, cmd, `the shell can change the path \`${shown(path)}\` at a "/"; type it from its drive letter on: C:/…`);
+  }
   const entry = sddEntry(first.words, first.raw, cwd);
   const allowed = dialect === "powershell" ? entry || versionProbe(first.words) : entry || versionProbe(first.words) || ripwire(first.words) || astGrep(first.words) || gitRead(first.words);
   if (!allowed) {
     const reason = pipeOnly(first.words) && rest.length === 0 ? `${first.words[0]} is allowed only after |` : `${first.words[0]} … is not on the allowlist`;
     return deny(rest.length > 0 ? RULE_COMPOUND : RULE_ALLOWLIST, tool, cmd, reason);
   }
-  const bad = rest.find((s) => !pipeOnly(s.words));
   if (bad) return deny(RULE_COMPOUND, tool, cmd, `piped segment "${bad.words.join(" ")}" is not a pipe-only entry`);
   if (entry) {
-    const violation = deniedCommand(first.words) ?? serenaViolation(first.words, first.raw, cwd, dialect, options2.expands !== false) ?? cwdViolation(first.words, cwd);
+    const violation = deniedCommand(first.words) ?? serenaViolation(first.words, first.raw, cwd, dialect, shell) ?? cwdViolation(first.words, cwd);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
+  const rewritten = shell && dialect === "bash" ? bashFormReason(cmd, first.words, first.raw, entry) : null;
+  if (rewritten !== null) return deny(RULE_ALLOWLIST, tool, cmd, rewritten);
   return { allow: true };
 }
 
@@ -12598,8 +12712,8 @@ function sessionBrief(input, fallbackCwd) {
     const active = rebuildRegistry(join15(root, ".sdd")).changes.filter((c) => c.status !== "archived" && c.status !== "stopped");
     const head = `SDD workspace: ${active.length} active change(s)`;
     if (active.length < MAX_LINES) return [head, ...active.map(changeLine)];
-    const shown = MAX_LINES - 2;
-    return [head, ...active.slice(0, shown).map(changeLine), `… ${active.length - shown} more: run sdd status`];
+    const shown2 = MAX_LINES - 2;
+    return [head, ...active.slice(0, shown2).map(changeLine), `… ${active.length - shown2} more: run sdd status`];
   } catch (e) {
     return [`SDD workspace: status unavailable (${e instanceof Error ? e.message.split("\n")[0] : String(e)}); run sdd status`];
   }
@@ -12713,8 +12827,8 @@ function decideSubagent(input, tool, opts) {
   if (c === null) return hookDeny(RULE_FAULT, name, `tool ${name} is not in the tool classes`);
   if (c.kind === "read_only") return { allow: true };
   const at = input["agent_type"];
-  const shown = typeof at === "string" ? at : JSON.stringify(at);
-  return { allow: false, message: `${RULE_SUBAGENT}: ${name} denied — subagent ${shown} is not an Architect agent, and this repository contains .sdd/. Allowed: read-only tools.` };
+  const shown2 = typeof at === "string" ? at : JSON.stringify(at);
+  return { allow: false, message: `${RULE_SUBAGENT}: ${name} denied — subagent ${shown2} is not an Architect agent, and this repository contains .sdd/. Allowed: read-only tools.` };
 }
 function decideArchitect(input, agent, tool, opts) {
   const cwd = input["cwd"];
@@ -13406,15 +13520,15 @@ function installCopilot(ctx) {
     return 2;
   }
   const written = [];
-  const write2 = (abs, shown, bytes) => {
+  const write2 = (abs, shown2, bytes) => {
     try {
       mkdirSync5(dirname11(abs), { recursive: true });
       writeFileAtomic(abs, bytes);
     } catch {
       const already = written.length > 0 ? written.join(", ") : "none";
-      throw new CliError("ERR-CLI-017", { file: `${shown} (already written: ${already})` });
+      throw new CliError("ERR-CLI-017", { file: `${shown2} (already written: ${already})` });
     }
-    written.push(shown);
+    written.push(shown2);
   };
   for (const f of p.files) {
     if (f.changed) write2(f.abs, f.shown, f.bytes);

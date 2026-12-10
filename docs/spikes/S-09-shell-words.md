@@ -770,6 +770,15 @@ words as read. Typed commands and words stand as in a JSON text, so `\"` is a `"
 |---|---|---|---|---|---|
 | B-585 | 104 --cwd | `{P} trace 001 --write --cwd \"/c/repo\"` | `["trace","001","--write","--cwd","/c/repo"]` | `["trace","001","--write","--cwd","C:/repo"]` | A |
 
+**Paths from a drive letter on with another sign in them (C013-T-003)**
+
+| Fact | Belongs to | Typed | Words as read | Received | |
+|---|---|---|---|---|---|
+| B-586 | 104 case a | `{P} C:/a=/c/x/sdd.mjs lint` | `["C:/a=/c/x/sdd.mjs","lint"]` | = | A |
+| B-587 | 104 case a | `{P} C:/a,/c/x/sdd.mjs lint` | `["C:/a,/c/x/sdd.mjs","lint"]` | = | A |
+| B-588 | 104 case a | `{P} 'C:/a;/c/x/sdd.mjs' lint` | `["C:/a;/c/x/sdd.mjs","lint"]` | = | A |
+| B-589 | 104 case a | `{P} \"C:/a'/c/x/sdd.mjs\" lint` | `["C:/a'/c/x/sdd.mjs","lint"]` | = | A |
+
 ### PowerShell
 
 **Rows of C013-REQ-103**
@@ -1446,7 +1455,7 @@ words as read. Typed commands and words stand as in a JSON text, so `\"` is a `"
 
 | Letter | Facts | Which |
 |---|---|---|
-| A | 965 | all others |
+| A | 969 | all others |
 | B | 41 | B-035, B-039, B-065, B-081, B-097, B-098, P-014, P-015, P-016, P-017, P-018, P-024, P-026, P-029, P-055, P-057, P-059, P-062, P-070, P-071, P-072, P-073, P-075, P-076, P-077, P-078, P-084, P-085, P-086, P-087, P-088, P-178, P-241, P-421, P-423, P-425, P-427, P-429, P-431, P-433, P-445 |
 | C | 6 | P-318, P-321, P-456, P-457, P-464, P-466 |
 | D | 13 | B-394, B-407, B-412, B-415, B-423, P-292, P-293, P-294, P-299, P-302, P-455, P-463, P-465 |
@@ -1504,6 +1513,11 @@ The first form changes only with a `.ps1` file, so it is handled as the plan say
 **D-002 is more than a wrong advice.** Behind a quoted `--%` one quoted word can hold `--cwd` and a folder: `'a --cwd C:/other'` arrives as `a`, `--cwd`, `C:/other` (P-463), while
 the guard reads one word and sees no `--cwd`. The guard of today lets this pass. Row 17 of the revision closes it in every kind of
 quotes.
+
+### Added by C013-T-003 on 2026-12-10
+
+Four paths that begin with a drive letter and hold a `=`, `,`, `;` or `'` before a `/c/x` arrive unchanged (B-586 to B-589). So case a of C013-REQ-104 is
+right: Git Bash leaves a path alone that starts with a letter, `:` and `/`. They ran with `run-facts.mjs --missing`, which runs only what `results/` lacks.
 
 ## 5. Observations beyond the method
 

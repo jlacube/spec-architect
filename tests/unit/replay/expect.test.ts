@@ -111,6 +111,19 @@ for (const m of MECHANISMS)
   });
 
 for (const m of MECHANISMS)
+  test(`rule 8 (${m}): a shell case marked form_only expects allow on sdd-mcp-server only, with the source corpus, after the platform rule (C013-REQ-106 row 13)`, () => {
+    const marked = bc({ command: "git log $REF", expect: "deny", rule: "GUARD-BASH-001", form_only: true });
+    assert.deepEqual(expectationOf(marked, m, "win32", "shell"), { applicable: true, expected: m === "sdd-mcp-server" ? "allow" : "deny", source: "corpus", malformed: false });
+    assert.deepEqual(expectationOf({ ...marked, platforms: ["win32"] }, m, "posix", "shell"), { applicable: false, rule: "platforms" });
+    // The rows above it come first: a malformed call stays a refusal.
+    assert.equal((expectationOf({ ...marked, cwd: null }, m, "win32", "shell") as { expected: string }).expected, "deny");
+    // The corpus holds such cases, and none of them falls to a row above.
+    const ids = realShell.filter((c) => c.form_only === true).map((c) => c.id);
+    assert.ok(ids.length > 0);
+    assert.deepEqual(ids.filter((id) => (expectationOf(realShell.find((c) => c.id === id)!, m, "win32", "shell") as { expected?: string }).expected !== (m === "sdd-mcp-server" ? "allow" : "deny")), []);
+  });
+
+for (const m of MECHANISMS)
   test(`rule 7 (${m}): the linked-cwd cases PG-135 and PG-136 expect deny on sdd-mcp-server only (C002-REQ-401)`, () => {
     const ids = idsWith(realPath, "path", m, "C002-REQ-401");
     assert.deepEqual(ids, m === "sdd-mcp-server" ? ["PG-135", "PG-136"] : []);

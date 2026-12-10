@@ -11,6 +11,8 @@
 //   requires   host capability; the case is skipped here when the fixture lacks it (none is probed yet)
 //   dialect    bash or powershell, must match the tool (PowerShell: powershell); absent: from the tool
 //   stdin      raw hook input used unchanged
+//   platforms  the case runs on these systems only (C013-IF-002)
+//   form_only  the case is refused only because a shell runs the command; the second test below checks the mark
 //   note       free text
 // The fixture repository has .sdd and .git, so {repo} is its repository root, and the folder link
 // {repo}/link-out to a folder outside it.
@@ -42,7 +44,11 @@ export function bashHookInput(c: BashCase, repo: string): string {
   return JSON.stringify(doc);
 }
 
-test("the bash guard corpus is decided 100% as expected, with the expected rule", (t) => {
+const HERE = process.platform === "win32" ? "win32" : "posix";
+const runsHere = (c: BashCase) => c.platforms === undefined || c.platforms.includes(HERE);
+
+/** Builds the fixture repository, runs `fn` in it, and removes it. */
+function inRepository(fn: (repo: string) => void): void {
   // {repo} is <base>/repository-root, so a case can leave the root and come back by its name (C002-TS-527).
   const base = realpathSync.native(mkdtempSync(join(tmpdir(), "sdd-bash-"))).split("\\").join("/");
   const repo = `${base}/repository-root`;
@@ -54,14 +60,23 @@ test("the bash guard corpus is decided 100% as expected, with the expected rule"
   symlinkSync(outside, join(repo, "link-out"), linkType);
   // {repo}-link: a folder link from outside the root to the root (C002-TS-527 "C:/repo-link").
   symlinkSync(repo, `${repo}-link`, linkType);
-  const capabilities = new Set<string>();
   try {
+    fn(repo);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+    rmSync(outside, { recursive: true, force: true });
+  }
+}
+
+test("the bash guard corpus is decided 100% as expected, with the expected rule", (t) => {
+  const capabilities = new Set<string>();
+  inRepository((repo) => {
     const cases = loadBashCorpus();
     const wrong: string[] = [];
     const matrix = { "allow/allow": 0, "allow/deny": 0, "deny/allow": 0, "deny/deny": 0 };
     let run = 0;
     for (const c of cases) {
-      if (c.requires && !capabilities.has(c.requires)) continue;
+      if ((c.requires && !capabilities.has(c.requires)) || !runsHere(c)) continue;
       run++;
       const d = withEnv(c.env, bashResolver(repo), () => decideBash(parseHookInput(bashHookInput(c, repo))));
       const got = d.allow ? "allow" : "deny";
@@ -71,10 +86,18 @@ test("the bash guard corpus is decided 100% as expected, with the expected rule"
     }
     t.diagnostic(`cases run ${run} of ${cases.length}; expected/decided ${JSON.stringify(matrix)}`);
     assert.deepEqual(wrong, [], wrong.join("\n"));
-  } finally {
-    rmSync(base, { recursive: true, force: true });
-    rmSync(outside, { recursive: true, force: true });
-  }
+  });
+});
+
+// C013-IF-002: a caller that starts the words as read (the sdd MCP server) allows a marked case and refuses every other
+// refused case, so a wrong or a missing mark fails here and not only in the replay.
+test("each refused Bash or PowerShell case, decided again without a shell: allowed if it is marked form_only, else refused", (t) => {
+  inRepository((repo) => {
+    const refused = loadBashCorpus().filter((c) => c.expect === "deny" && (c.tool === "Bash" || c.tool === "PowerShell") && runsHere(c));
+    const wrong = refused.filter((c) => withEnv(c.env, bashResolver(repo), () => decideBash(parseHookInput(bashHookInput(c, repo)), { expands: false })).allow !== (c.form_only === true));
+    t.diagnostic(`refused cases: ${refused.length}, marked form_only: ${refused.filter((c) => c.form_only).length}`);
+    assert.deepEqual(wrong.map((c) => `${c.id} ${JSON.stringify(c.command)}: ${c.form_only ? "marked, but refused without a shell" : "allowed without a shell, but not marked"}`), []);
+  });
 });
 
 // C013-TC-024 (C013-TS-124, C013-NFR-001 (b)): the numbers of the 197 cases that the corpus allowed at commit b72a877, and the

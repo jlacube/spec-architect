@@ -19,7 +19,9 @@ import type { ReplayReport, ReportCase } from "../../replay/report.ts";
 import { DEFAULT_PATH_CORPUS, DEFAULT_SHELL_CORPUS, type ReplayResult, runReplay } from "../../replay/suite.ts";
 
 const PATH_IDS = ["PG-003", "PG-004", "PG-050", "PG-042", "PG-083", "PG-129", "PG-134", "PG-205", "PG-224", "PG-237", "PG-241", "PG-243", "PG-245", "PG-249", "PG-252", "PG-253", "PG-254", "PG-256"];
-const SHELL_IDS = ["BG-115", "BG-243", "BG-279", "BG-280", "BG-286", "BG-265", "BG-269", "BG-271", "BG-276", "BG-277", "BG-374", "BG-405"];
+// C013-IF-002: a refused case marked form_only (`git log $REF`), which the server runs with the words as read.
+const FORM_BASH = "BG-559";
+const SHELL_IDS = ["BG-115", "BG-243", "BG-279", "BG-280", "BG-286", "BG-265", "BG-269", "BG-271", "BG-276", "BG-277", "BG-374", "BG-405", FORM_BASH];
 
 let dir: string;
 let pathCorpus: string;
@@ -73,6 +75,7 @@ test("C002-T-041 — sdd-mcp-server adapter: each case fed as its server tool ca
   // The server runs a command without a shell, so its guard call does not expand ${CLAUDE_PLUGIN_DATA}
   // and denies the literal: the Serena-literal row of C002-IF-009 §2.1 (D-014 item 4).
   assert.deepEqual([entry(report, "BG-374").expected, entry(report, "BG-374").expected_source, entry(report, "BG-374").actual], ["deny", "C002-REQ-517", "deny"]);
+  assert.deepEqual([entry(report, FORM_BASH).expected, entry(report, FORM_BASH).expected_source, entry(report, FORM_BASH).actual], ["allow", "corpus", "allow"]);
   const tools = Object.fromEntries(report.cases.map((c) => [c.id, c.fed_as.tool]));
   assert.deepEqual(
     [tools["PG-003"], tools["PG-042"], tools["PG-241"], tools["PG-243"], tools["BG-115"], tools["BG-269"], tools["PG-245"], tools["PG-256"], tools["BG-277"]],
@@ -110,6 +113,7 @@ test("C002-T-041 — copilot-hooks adapter: Copilot-shaped hook input run throug
   assert.equal(result.report.target, "copilot");
   // The Copilot guard hooks keep the corpus expectation of the Serena-literal case (§2.1).
   assert.deepEqual([entry(result.report, "BG-374").expected, entry(result.report, "BG-374").expected_source, entry(result.report, "BG-374").actual], ["allow", "corpus", "allow"]);
+  assert.deepEqual([entry(result.report, FORM_BASH).expected, entry(result.report, FORM_BASH).expected_source, entry(result.report, FORM_BASH).actual], ["deny", "corpus", "deny"]);
   assert.ok(command, "the installed command was read");
   assert.match(command.script, /pkg-cp-hooks\/scripts\/sdd\.mjs$/);
   assert.deepEqual(command.args.slice(0, 6), ["hook", "guard", "--host", "copilot", "--mode", "copilot-hooks"]);

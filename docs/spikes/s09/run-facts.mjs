@@ -2,6 +2,7 @@
 //
 //   node docs/spikes/s09/run-facts.mjs             run every fact, write results/, print one line per result
 //   node docs/spikes/s09/run-facts.mjs --part git  only one part (bash, powershell, git, zsh); results/ is not written
+//   node docs/spikes/s09/run-facts.mjs --missing   only the facts that results/ does not hold yet, and add them there
 //   node docs/spikes/s09/run-facts.mjs --tables    print the tables of the record from results/, start nothing
 //
 // Each command of facts.json is given to its shell as Claude Code gives it (record, section 1), in a scratch folder
@@ -57,6 +58,7 @@ async function main() {
   const scratch = mkdtempSync(join(tmpdir(), "s09-"));
   let missing = 0;
   let done = 0;
+  let count = 0;
   try {
     const env = setUp(scratch);
     const version = (exe, args) => spawnSync(exe, args, { encoding: "utf8", env }).stdout.trim();
@@ -67,7 +69,11 @@ async function main() {
       ps7: version(SHELLS.ps7.exe, ["-NoProfile", "-NonInteractive", "-Command", "$PSVersionTable.PSVersion.ToString()"]),
       node: process.versions.node,
     };
-    const selected = facts.filter((f) => part === undefined || f.part === part);
+    const missingOnly = process.argv.includes("--missing");
+    const stored = missingOnly ? readdirSync(resultsDir).map((n) => JSON.parse(readFileSync(join(resultsDir, n), "utf8"))) : [];
+    const known = new Set(stored.flatMap((s) => s.results.map((r) => r.fact)));
+    const selected = facts.filter((f) => (part === undefined || f.part === part) && !known.has(f.id));
+    count = selected.length;
     const jobs = [];
     for (const f of selected) {
       if (f.part === "bash") jobs.push({ f, shell: "bash", start: "node" });
@@ -98,20 +104,23 @@ async function main() {
         console.log(`${f.id} | no shell | - | - | NO RESULT`);
       }
     if (part === undefined) {
-      rmSync(resultsDir, { recursive: true, force: true });
+      if (!missingOnly) rmSync(resultsDir, { recursive: true, force: true });
       mkdirSync(resultsDir, { recursive: true });
       const files = { bash: `bash-${versions.bash.replace(/[^\d.].*$/, "")}`, ps51: `windows-powershell-${versions.ps51}`, ps7: `powershell-${versions.ps7}`, git: `git-${versions.git}`, zsh: "zsh-documentation" };
       for (const [shell, file] of Object.entries(files)) {
         const of = all.filter((j) => j.shell === shell);
+        if (missingOnly && of.length === 0) continue;
         const head = { shell: label[shell], start_line: SHELLS[shell]?.start ?? (shell === "git" ? `"${BASH}" -c <command>, in the scratch repository` : "not started"), ...(shell === "zsh" ? {} : { node: versions.node }) };
-        const rows = of.map((j) => "    " + ascii({ fact: j.f.id, start: STARTS[j.start] ?? j.start, typed: j.f.command ?? j.f.question, ...j.result }));
+        const before = stored.find((s) => s.head.shell === head.shell);
+        if (missingOnly && before === undefined) throw new Error(`results/ holds no file of ${head.shell}; run every fact again`);
+        const rows = [...(before?.results ?? []), ...of.map((j) => ({ fact: j.f.id, start: STARTS[j.start] ?? j.start, typed: j.f.command ?? j.f.question, ...j.result }))].map((r) => "    " + ascii(r));
         writeFileSync(join(resultsDir, `${file}.json`), `{\n  "head": ${ascii(head)},\n  "results": [\n${rows.join(",\n")}\n  ]\n}\n`);
       }
     }
   } finally {
     rmSync(scratch, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
-  console.log(`${done} results of ${new Set(facts.filter((f) => part === undefined || f.part === part).map((f) => f.id)).size} facts`);
+  console.log(`${done} results of ${count} facts`);
   console.log(`${missing} facts without a result`);
   process.exitCode = missing === 0 ? 0 : 1;
 }

@@ -585,6 +585,10 @@
     {"fact":"B-582","start":"node <path>","typed":"{P} usage 004 --cwd C:/fx/repo/pkg","received":[["usage","004","--cwd","C:/fx/repo/pkg"]],"exit":0},
     {"fact":"B-583","start":"node <path>","typed":"{P} check 004","received":[["check","004"]],"exit":0},
     {"fact":"B-584","start":"node <path>","typed":"{P} check 004 --cwd C:/fx/repo/pkg","received":[["check","004","--cwd","C:/fx/repo/pkg"]],"exit":0},
-    {"fact":"B-585","start":"node <path>","typed":"{P} trace 001 --write --cwd \"/c/repo\"","received":[["trace","001","--write","--cwd","C:/repo"]],"exit":0}
+    {"fact":"B-585","start":"node <path>","typed":"{P} trace 001 --write --cwd \"/c/repo\"","received":[["trace","001","--write","--cwd","C:/repo"]],"exit":0},
+    {"fact":"B-586","start":"node <path>","typed":"{P} C:/a=/c/x/sdd.mjs lint","received":[["C:/a=/c/x/sdd.mjs","lint"]],"exit":0},
+    {"fact":"B-587","start":"node <path>","typed":"{P} C:/a,/c/x/sdd.mjs lint","received":[["C:/a,/c/x/sdd.mjs","lint"]],"exit":0},
+    {"fact":"B-588","start":"node <path>","typed":"{P} 'C:/a;/c/x/sdd.mjs' lint","received":[["C:/a;/c/x/sdd.mjs","lint"]],"exit":0},
+    {"fact":"B-589","start":"node <path>","typed":"{P} \"C:/a'/c/x/sdd.mjs\" lint","received":[["C:/a'/c/x/sdd.mjs","lint"]],"exit":0}
   ]
 }

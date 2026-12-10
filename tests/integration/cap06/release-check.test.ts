@@ -305,7 +305,9 @@ test("C002-TC-633 (C002-TS-633): hooks state and injection results of the checkl
     r.cases.push({ id: na.id, corpus: na.corpus, category: na.category, fed_as: { tool, caller: "sdd-conductor", malformed: false }, expected: "deny", expected_source: "corpus", actual: "deny" });
     recount(r);
   };
-  const win32Only = loadCorpora(ROOT).path!.cases.filter((c) => JSON.stringify((c as { platforms?: unknown }).platforms) === JSON.stringify(["win32"])).map((c) => c.id);
+  const limited = (name: "path" | "shell") => loadCorpora(ROOT)[name]!.cases.filter((c) => JSON.stringify((c as { platforms?: unknown }).platforms) === JSON.stringify(["win32"])).map((c) => c.id);
+  // The path cases first, then the shell cases of CHG-013, in the order of checkReport().
+  const win32Only = [...limited("path"), ...limited("shell")];
   type Row = { variant: typeof OC_NATIVE | typeof OC_SDD; defect: string; mutate: (r: R637) => void; part: string; id: string; platformCases?: boolean; ids?: string };
   const rows: Row[] = [
     { variant: OC_SDD, defect: "does not list the memory case PG-205", mutate: (r) => void recount(Object.assign(r, { cases: r.cases.filter((c) => c.id !== "PG-205") })), part: "omits cases", id: "PG-205" },
@@ -339,7 +341,7 @@ test("C002-TC-633 (C002-TS-633): hooks state and injection results of the checkl
     },
     {
       variant: OC_SDD,
-      defect: "gives posix with file-symlink and lists the 35 path cases limited to win32 under not_applicable with the rule platforms",
+      defect: "gives posix with file-symlink and lists the path and shell cases limited to win32 under not_applicable with the rule platforms",
       mutate: (r) => {
         r.replay_host = { platform: "posix", capabilities: ["file-symlink"] };
         for (const id of win32Only) toNa(id, "platforms")(r);
@@ -351,7 +353,8 @@ test("C002-TC-633 (C002-TS-633): hooks state and injection results of the checkl
     },
   ];
   assert.equal(rows.length, 13);
-  assert.equal(win32Only.length, 35);
+  assert.equal(limited("path").length, 35);
+  assert.ok(limited("shell").length > 0, "the cases of C013-REQ-104");
   for (const [i, row] of rows.entries()) {
     const mech = MECHANISMS_OF_MODE[row.variant.mode][0] as Mechanism;
     test(`C002-TS-637 row ${i + 1} — ${mech} report ${row.defect} → ERR-REL-012 ${row.part}: ${row.id}`, () => {
@@ -412,9 +415,11 @@ for (const [fixture, e] of <[string, Partial<Evidence>][]>[
       },
     });
     const r = run("opencode", root, pkg);
-    const pathCases = (JSON.parse(readFileSync(join(root, "tests", "guards", "path-corpus.json"), "utf8")) as { cases: { id: string; platforms?: unknown }[] }).cases;
-    const expected = pathCases.filter((c) => JSON.stringify(c.platforms) === JSON.stringify(["win32"])).map((c) => c.id);
-    assert.equal(expected.length, fixture === "fx-release" ? 35 : 0);
+    const limited = (file: string) =>
+      (JSON.parse(readFileSync(join(root, "tests", "guards", file), "utf8")) as { cases: { id: string; platforms?: unknown }[] }).cases.filter((c) => JSON.stringify(c.platforms) === JSON.stringify(["win32"])).map((c) => c.id);
+    assert.equal(limited("path-corpus.json").length, fixture === "fx-release" ? 35 : 0);
+    assert.equal(limited("bash-corpus.json").length > 0, fixture === "fx-release");
+    const expected = [...limited("path-corpus.json"), ...limited("bash-corpus.json")];
     const twelve = r.err.filter((l) => l.startsWith("ERR-REL-012"));
     assert.equal(twelve.length, 1, r.err.join("\n"));
     const prefix = `ERR-REL-012: opencode: replay report docs/releases/opencode/${FX_VERSION}/replay-sdd-mcp-server.json (sdd-mcp-server) was replayed on posix, not on win32: `;

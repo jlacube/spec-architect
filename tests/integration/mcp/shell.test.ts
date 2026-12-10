@@ -17,6 +17,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import { repoRoot } from "../../helpers.ts";
 import { specFile } from "../../helpers/spec-file.ts";
 import { differences, examplesOf } from "../chg007/outline.ts";
+import { typed } from "../../guards/forms.ts";
 import { applyFilter, STREAM_CAP } from "../../../src/mcp/tools/shell.ts";
 import { errorText, McpSession, serverBundle, serverWorkspace, VERSION, type ErrorText } from "./client.ts";
 import { cleanupFxTgz, fxTgz } from "../../fixtures/fx-tgz.ts";
@@ -259,6 +260,45 @@ test("C013-TS-131: the command tool refuses an option of node in the place of th
       assert.deepEqual(callsSince(s, mark), [], `${command}: a refused command started a process`);
     }
   });
+});
+
+// C013-TS-125 (C013-TC-025): the server starts the words as read, so it refuses nothing for a form alone. "Allowed" is a
+// command that ran, or one whose program could not be started (ERR-MCP-006).
+const BUILT_SHELLS = ["Bash"];
+test("C013-TS-125: the command tool allows a command that only a shell would rewrite", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
+  const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-125");
+  const built = rows.filter((r) => BUILT_SHELLS.includes(r[1]!));
+  assert.ok(built.length >= 12, `${built.length} rows`);
+  await withServer(async (call) => {
+    for (const [form, shell, cell] of built) {
+      const r = await call({ command: typed(cell!), dialect: shell === "PowerShell" ? "powershell" : "bash" });
+      if (r.isError === true) assertRefused(r, "ERR-MCP-006");
+      else assertCompleted(r);
+      assert.ok(!/GUARD-/.test(r.content[0]!.text), `${form}: ${r.content[0]!.text}`);
+    }
+  });
+});
+
+// C013-TS-126 (C013-TC-026): what another rule refuses stays refused, and no process starts.
+test("C013-TS-126: the command tool keeps the refusals of the other rules for a command with a form", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
+  const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-126");
+  assert.equal(rows.length, 4);
+  const data = stubDir();
+  try {
+    await withServer(
+      async (call, _fx, s) => {
+        for (const [by, cell, rule] of rows) {
+          const mark = spawnCalls(s.stderr).length;
+          const r = await call({ command: typed(cell!), dialect: "bash" });
+          assertRefused(r, rule!);
+          assert.deepEqual(callsSince(s, mark), [], `${by}: a refused command started a process`);
+        }
+      },
+      { env: { CLAUDE_PLUGIN_DATA: data.dir.replace(/\\/g, "/") } },
+    );
+  } finally {
+    data.cleanup();
+  }
 });
 
 test("C002-TS-406: node --version runs the PATH node without a shell and returns its version", async () => {

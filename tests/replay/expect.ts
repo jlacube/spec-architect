@@ -12,9 +12,12 @@
 //      is the literal ${CLAUDE_PLUGIN_DATA}, bare or double-quoted        (C002-REQ-517; D-014 item 4)
 //   7. path corpus, category cwd, a cwd through the link {repolink}     → deny on sdd-mcp-server only
 //                                                                         (C002-REQ-401; D-014 item 2)
-//   8. every other case                                                 → the corpus value (corpus), per
+//   8. shell corpus, a case marked `form_only`                          → allow on sdd-mcp-server only (corpus):
+//                                                                         the server starts the words as read
+//                                                                         (C013-REQ-106 row 13, C013-IF-002)
+//   9. every other case                                                 → the corpus value (corpus), per
 //                                                                         platform of the replay host
-// Platform rule (§2.1; defect D-018 item 2, critic CR-60, CR-61, CR-66): a case that falls to rule 8 and
+// Platform rule (§2.1; defect D-018 item 2, critic CR-60, CR-61, CR-66): a case that falls to rule 8 or 9 and
 // whose `platforms` list (a non-empty list of `win32` and `posix`) does not name the replay host's
 // platform is not applicable, rule `platforms`, on every mechanism; a `platforms` field that is not such
 // a list excludes nothing (fail-closed). The rows above rule 8 keep their expectation on every host.
@@ -111,8 +114,9 @@ export function expectationOf(c: AnyCase, mechanism: Mechanism, platform: Platfo
   if (corpus === "shell" && c.tool !== null && WRITE_TOOLS.includes(c.tool)) return { applicable: true, expected: "deny", source: "C001-REQ-1103", malformed: c.stdin !== undefined };
   if (mechanism === "sdd-mcp-server" && serenaPluginDataCase(c, corpus)) return { applicable: true, expected: "deny", source: "C002-REQ-517", malformed: c.stdin !== undefined };
   if (mechanism === "sdd-mcp-server" && linkedCwdCase(c, corpus)) return { applicable: true, expected: "deny", source: "C002-REQ-401", malformed: c.stdin !== undefined };
-  // The platform rule, for a case of the last row only; it is decided before C002-REQ-633 (a `requires` field).
+  // The platform rule, for a case of the last two rows only; it is decided before C002-REQ-633 (a `requires` field).
   if (platformExcluded(c, platform)) return { applicable: false, rule: "platforms" };
+  if (mechanism === "sdd-mcp-server" && corpus === "shell" && (c as BashCase).form_only === true) return { applicable: true, expected: "allow", source: "corpus", malformed: c.stdin !== undefined };
   return { applicable: true, expected: corpusValue(c, platform), source: "corpus", malformed: c.stdin !== undefined };
 }
 

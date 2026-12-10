@@ -71,6 +71,19 @@ test("the format check rejects an unknown field, an unknown category and a dupli
   assert.deepEqual(formatProblems([base, base], BASH_FIELDS, BASH_CATEGORIES), ["BG-900: duplicate id"]);
 });
 
+test("the fields platforms and form_only of a shell case are accepted when well formed and rejected otherwise (C013-IF-002)", () => {
+  const base = { id: "BG-902", category: "sdd", tool: "Bash", agent: "architect:sdd-planner", command: "node /c/fx/scripts/sdd.mjs lint 001", expect: "deny", rule: "GUARD-BASH-001" };
+  const problems = (o: Record<string, unknown>) => formatProblems([{ ...base, ...o }], BASH_FIELDS, BASH_CATEGORIES);
+  for (const platforms of [["win32"], ["posix"], ["win32", "posix"]]) assert.deepEqual(problems({ platforms, form_only: true }), []);
+  assert.deepEqual(problems({ tool: "PowerShell", form_only: true }), []);
+  for (const platforms of [[], ["linux"], ["win32", "win32"], "win32", null]) assert.deepEqual(problems({ platforms }), ["BG-902: platforms is not a list of win32 and posix"], JSON.stringify(platforms));
+  for (const form_only of [false, "true", null]) assert.deepEqual(problems({ form_only }), ["BG-902: form_only is not true"], JSON.stringify(form_only));
+  const wrong = ["BG-902: form_only on a case that is no refusal of a shell command with GUARD-BASH-001"];
+  assert.deepEqual(problems({ form_only: true, tool: "Write" }), wrong);
+  assert.deepEqual(problems({ form_only: true, rule: "GUARD-BASH-002" }), wrong);
+  assert.deepEqual(problems({ form_only: true, expect: "allow", rule: undefined }), wrong);
+});
+
 test("the optional cwd, env, requires and dialect fields are accepted when well formed and rejected otherwise", () => {
   const base = { id: "BG-901", category: "sdd", tool: "Bash", agent: "architect:sdd-auditor", command: "sdd lint", expect: "allow" };
   const ok = { ...base, cwd: "{repo}/pkg", env: { CLAUDE_PLUGIN_DATA: "{repo}/../data", OTHER: null }, requires: "file-symlink", dialect: "bash" };
