@@ -383,7 +383,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** four statements in SAFETY.md section 4 and one sentence in the skill sdd-conventions (lines 1 to 18 unchanged); C:/… stands there in a marked example block, because C001-REQ-1120 allows a drive-letter path in a plugin file only there; npm run check green
 
 ### C013-T-006 — Measurements, reviews and DoD evidence on the final implementation commit
-- **Status:** todo
+- **Status:** in-progress
 - **Depends on:** C013-T-005
 - **Implements:** C013-NFR-001, C013-REQ-106, C013-REQ-107
 - **Satisfies AC:** C013-AC-106.2, C013-AC-107.1
@@ -418,6 +418,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] The three reviews are recorded, by someone who wrote none of it
   - [ ] Every DoD item but C013-DOD-006, DOD-G-03 and DOD-G-06 has its evidence
   - [ ] Demo run gave its Expected result; evidence is in `docs/demos/013-git-option-hole-in-the-command-filter/C013-T-006/`
+- **Completed at:** —
 
 ### C013-T-007 — Archive CHG-013 into the living specs
 - **Status:** todo
