@@ -3937,7 +3937,7 @@
       "title": "Git option hole in the command filter",
       "kind": "brownfield",
       "profile": "lite",
-      "status": "active",
+      "status": "archived",
       "phase": "20-plan",
       "phases": {
         "00-ideation": {

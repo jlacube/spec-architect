@@ -1,6 +1,6 @@
 # CHG-013 — Evidence
 
-Evidence of the DoD items of CHG-013 (`.sdd/013-git-option-hole-in-the-command-filter/10-spec/dod.md`). C013-T-001 wrote the DOD-G-03
+Evidence of the DoD items of CHG-013 (`.sdd/_archive/013-git-option-hole-in-the-command-filter/10-spec/dod.md`). C013-T-001 wrote the DOD-G-03
 baseline and the entry C013-DOD-003; C013-T-006 completes the file.
 
 ## DOD-G-03 — Baseline of the workspace lint before CHG-013
@@ -213,9 +213,11 @@ State on 2026-12-11, before any push: `git log --oneline --remotes` for the fold
 
 `npm run check` at `0fe6cc3` in the clean checkout: exit 0, 10 of 10 steps pass (08:56 to 09:30). In the work tree it passed before each implementation commit.
 
-## DOD-G-03 — Workspace lint: open until the archive
+## DOD-G-03 — Workspace lint
 
-`node plugins/architect/scripts/sdd.mjs lint --json` on 2026-12-11 gives the 26 error-severity findings of the baseline and no other; `sdd lint 013` gives 0. C013-T-007 repeats it after the archive.
+`node plugins/architect/scripts/sdd.mjs lint --json` on 2026-12-11 gives the 26 error-severity findings of the baseline and no other; `sdd lint 013` gives 0.
+
+After the archive (C013-T-007, 2026-12-11) the same command gives the same 26 errors, 2 warnings and 2 infos, compared by code, path, ID and message: no new finding, none gone, and none in a file of CHG-013 or in a file that the archive wrote.
 
 ## DOD-G-04 — Contracts
 
@@ -227,7 +229,14 @@ C013-IF-001 and C013-IF-002 against the code: passed, see "Reviews of C013-T-006
 - **C013-NFR-002:** 0 facts without a result; see C013-DOD-003.
 - **Decision time of a hook:** p95 161 ms over 50 runs, limit 300 ms; `node bench/guards.mjs` at `0fe6cc3` with nothing else running, `bench/results/guards-2026-12-11T07-21-22-770Z.json`.
 
-## DOD-G-06 — Living specs: open until the archive (C013-T-007)
+## DOD-G-06 — Living specs
+
+`node plugins/architect/scripts/sdd.mjs archive 013`, 2026-12-11, on P-01's go-ahead after the preview (`--dry-run`, exit 0, 12 operations): exit 0, the same 12 operations.
+
+- `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-109 with their acceptance criteria and scenarios. No requirement that stood there before was changed or removed.
+- The change folder stands under `.sdd/_archive/013-git-option-hole-in-the-command-filter/`; in `change.md` only the status changed, to `archived`.
+- `.sdd/registry.json` gives CHG-013 the status `archived`. `sdd status` and `SDD.md` list active changes only, so CHG-013 no longer stands there; the plan expected `sdd status` to list it as archived.
+- C013-T-007 keeps the status `in-progress` in the archive, as the plan says.
 
 ## DOD-G-07 — Open spec defects
 

@@ -3,7 +3,7 @@ id: "CHG-013"
 title: "Git option hole in the command filter"
 kind: "brownfield"
 profile: "lite"
-status: active
+status: archived
 phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4968328e9c2fe164db8633bb637642907b0d5adcf29a86d118e3000c1052cb57", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
