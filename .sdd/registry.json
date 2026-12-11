@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-11T05:38:47Z",
+  "generated_at": "2026-12-11T05:39:15Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3953,9 +3953,9 @@
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "in-review",
-          "approved_hash": "sha256:e580c5e5be724c4eff05b6f7261ccecfbeb02bc56a5191864acba1b63086a817",
-          "approved_at": "2026-12-10",
+          "status": "approved",
+          "approved_hash": "sha256:60242c9cea03f62f4ab1b070c72ada025bacbf3fd299e8ac8b040581f16abd55",
+          "approved_at": "2026-12-11",
           "approved_by": "Jerome LACUBE"
         }
       },
@@ -4016,9 +4016,9 @@
           "summary": "The sentence for the conventions skill says to put a word with $ in single quotes, but the line above it in the same section gives the CLI as node \"${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs\" in double quotes; an agent that follows the sentence types that word in single quotes, and the guard refuses it as not on the allowlist, without a hint; the sentence needs an exception for the path of the CLI (review in C013-T-006)",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-11",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "C013-REQ-107: the sentence of the conventions excepts the path of the CLI itself, which is typed as the section gives it; C013-T-005 writes it",
+          "closed_at": "2026-12-11"
         }
       ],
       "waivers": []
