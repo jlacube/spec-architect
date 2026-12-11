@@ -391,7 +391,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** first built in 241ad69; reopened for D-005 and statement 5 of C013-REQ-107: SAFETY.md names .sdd/ and .claude/agent-memory/ of any repository, the sentence of the conventions excepts the path of the CLI; npm run check green
 
 ### C013-T-006 — Measurements, reviews and DoD evidence on the final implementation commit
-- **Status:** blocked
+- **Status:** in-progress
 - **Depends on:** C013-T-005
 - **Implements:** C013-NFR-001, C013-REQ-106, C013-REQ-107
 - **Satisfies AC:** C013-AC-106.2, C013-AC-107.1
