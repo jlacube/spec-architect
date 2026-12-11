@@ -72,6 +72,7 @@ options of `~/.bashrc`, which Claude Code takes over (Z-002):
 - **Paths (C013-REQ-104).** Git Bash rewrites a leading `/` in quotes or not, escaped, and behind `=` (B-099 to B-113). It also does so for a `/`
   that stands inside a word behind `$`, `,`, `@`, `(` or an option letter, as in `-n/x` (B-394, B-407, B-412, B-415, B-423; defect D-004). Behind a `:`, as in
   `HEAD:/x` and `-L1,5:/x`, and behind a letter or a `.` it arrives unchanged.
+- **Brace groups (row 5).** A `}` closes a group only behind a `,` or `..`; Bash reads past an earlier one (B-590 to B-594).
 - **`!`** arrives unchanged in every spelling (B-082 to B-086), as ideation §10 assumes.
 - **`$+`, `$=`, `$^`, `$~` and a leading `=`** arrive unchanged in Bash. They are rewritten by zsh only (section 3, zsh).
 
@@ -84,7 +85,7 @@ options of `~/.bashrc`, which Claude Code takes over (Z-002):
 - **`~` (row 3)** is replaced by PowerShell 7 only, from every start file.
 - **`--` (row 4)** is dropped in front of a `.ps1` file only (P-023). `--%` is dropped with `node` and before a `.cmd` file.
 - **`-x.y`** is split into `-x` and `.y` everywhere, `-x:y` from a `.ps1` file only, and `-x:` alone is a syntax error (row 5).
-- **Quotes inside a word (row 6)** split only a word that begins with a quote. `a'b'c`, `--x='y z'` and `--x="y"` arrive whole.
+- **Quotes inside a word (row 6)** split only a word that begins with a quote, or with a full stop directly before one (P-467 to P-470). `a'b'c`, `--x='y z'` and `--x="y"` arrive whole.
 - **Typographic quotation marks (rows 7a, 7b)** end a quoted part of their own kind; in the other kind they arrive unchanged.
 - **`"` in the text, the empty word, `\` at the end (rows 8 to 10).** Windows PowerShell 5.1 loses them. PowerShell 7 hands all three on unchanged
   to `node` and to a `.ps1` file; before a `.cmd` file it still loses the `"` and the empty word.
@@ -1521,7 +1522,7 @@ Single forms that arrived unchanged although their row refuses them. They stay r
 | PowerShell | the word `--%` in double quotes | any | 4 | P-321, P-464, P-466 | the word is dropped, and the words behind it are split at their blanks and their `%NAME%` is replaced, quoted or not. No quotes keep it; only a `.ps1` file does |
 
 **Both forms became rows of their own:** on D-001 and D-002 P-01 chose on 2026-12-10 to refuse both in every kind of quotes, and the revision of the spec
-gives them rows 16 and 17 of C013-REQ-103. Once that revision is approved, no form is left to join a table by itself.
+gives them rows 16 and 17 of C013-REQ-103. Since that revision is approved (G2 of commit `2ceb1b4`), these two are rows like the others. The next table holds the form that still joins by itself.
 
 | Shell | Form found later (review in C013-T-006) | First word | Row | Facts | What happens |
 |---|---|---|---|---|---|

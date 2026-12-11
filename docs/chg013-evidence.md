@@ -52,4 +52,19 @@ baseline and the entry C013-DOD-003; C013-T-006 completes the file.
 | 1 | failed: 0 facts without a result, but wrong letters and one check that proved too little | 9, among them: rewritten `/` inside a word given as settled (now D-004); `"~/x"` and `"--%"` not in list C; the empty repository without an untracked file and without an external diff; `"~/it’s"` not tested (now D-003); a run that does not start counted as a result |
 | 2, after all facts were run again | **passed after fixes** | the 9 closed; 4 smaller ones: the revision of the spec named in the record, one wrong mark in `facts.json` (P-203), one sentence on the configuration of the user, this entry. All worked in; none changes a result |
 
-Still open here: each form of list C has its refused corpus case (C013-T-004), and D-001 to D-004 are closed. C013-T-006 completes this entry.
+- **Letters of all 1,162 facts:** A 982, B 41, C 10, D 13, E 19, F 95, and 2 on a start line that no host uses.
+
+## Reviews of C013-T-006
+
+- **Reviewer:** a second independent review agent (model Claude Opus 5.5), started by the implementer for these reviews, who wrote no code, document or record of CHG-013. P-01 or the conductor can name another one.
+- **Date:** 2026-12-11, two rounds: at commit `241ad69` and, after two faults were fixed, at commit `3588474`.
+
+| Review | Round 1 | Round 2 |
+|---|---|---|
+| C013-DOD-003, the record of the shell facts | passed on its conditions; two forms were missing in it | **passed after fixes**: 0 of 1,162 facts without a result; the record stands before the first change of the guard (`62d1ed0` before `7bde8a4`); each form of list C has a refused case (BG-739, BG-742, BG-744, BG-777 to BG-779); D-001 to D-004 are closed, and the guard decides their words as the spec says |
+| C013-DOD-004, the documents (C013-TS-127) | failed: two sentences of `SAFETY.md` were not true while the two spellings passed | **passed after fixes** for the statements in `SAFETY.md`. The sentence in the skill is open: D-005 |
+| DOD-G-04, the contracts C013-IF-001 and C013-IF-002 | passed, no deviation | **passed**; the 8 reason texts agree word for word |
+
+- **Faults found and fixed:** a `}` without a `,` or `..` before it was taken for the end of a brace group (C013-T-003), and PowerShell splits a word at a full stop directly before a quote (C013-T-004).
+- **Tests of the reviewer in round 2:** 80,153 allowed random words in Bash and 2,400 allowed texts in each of the 6 combinations of PowerShell version and start file; none arrives otherwise than the guard reads it.
+- **Outside the spec of CHG-013:** one further finding is with P-01.
