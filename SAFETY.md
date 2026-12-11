@@ -52,8 +52,9 @@ A PreToolUse hook on Bash and PowerShell. A quote-aware tokeniser splits the com
   here-strings, subshells `( )`, line breaks; command substitution `$(…)` and backticks outside
   single quotes; in PowerShell also `{ }`, `@( )` and any pipe.
 - **The first segment must be on the allowlist (GUARD-BASH-001):**
-  - `node <path>/sdd.mjs …` — but not an `sdd.mjs` inside `.sdd/` (the only place agents can write,
-    so a planted script cannot run) and not a path built from variables or wildcards;
+  - `node <path>/sdd.mjs …` — but not an `sdd.mjs` below a folder `.sdd/` or `.claude/agent-memory/`, of
+    this repository or of another one (the places where agents can write, so a planted script cannot
+    run), and not a path built from variables or wildcards;
   - `ripwire [<path>] <one read verb> [bounding flags] [--json]` — never the span-editing verbs;
   - `ast-grep run --pattern … [--lang] [paths] [--json]` — never `--rewrite`, `-U`, `-i`;
   - `git log|show|diff|blame|ls-files|rev-parse|status|grep …` — but not with the options that write a
