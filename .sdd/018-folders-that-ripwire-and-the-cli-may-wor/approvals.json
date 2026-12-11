@@ -1,0 +1,10 @@
+{
+  "00-ideation": {
+    "hash": "sha256:56368e6a2f304d61aebac5d1ae0cd95b7326ebb445849d44ff3a90bac293d6b3",
+    "approved_at": "2026-12-11",
+    "files": 5,
+    "ids": {
+      "C018-R-001": "sha256:6e7b68b335edc6409c9cc3dcf9559122afcc5251caeaac2a9d0e00a1b6e4e60f"
+    }
+  }
+}

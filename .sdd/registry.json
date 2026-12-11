@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-11T05:39:15Z",
+  "generated_at": "2026-12-11T17:14:54Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4178,6 +4178,47 @@
         "status": "not-started",
         "tasks": {
           "total": 0,
+          "done": 0,
+          "blocked": 0,
+          "in_progress": 0
+        },
+        "last_report": null
+      },
+      "defects": [],
+      "waivers": []
+    },
+    {
+      "id": "CHG-018",
+      "slug": "018-folders-that-ripwire-and-the-cli-may-wor",
+      "title": "Folders that ripwire and the CLI may work in",
+      "kind": "brownfield",
+      "profile": "lite",
+      "status": "active",
+      "phase": "00-ideation",
+      "phases": {
+        "00-ideation": {
+          "status": "approved",
+          "approved_hash": "sha256:56368e6a2f304d61aebac5d1ae0cd95b7326ebb445849d44ff3a90bac293d6b3",
+          "approved_at": "2026-12-11",
+          "approved_by": "Jerome LACUBE"
+        },
+        "10-spec": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "20-plan": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        }
+      },
+      "implementation": {
+        "status": "not-started",
+        "tasks": {
+          "total": 1,
           "done": 0,
           "blocked": 0,
           "in_progress": 0

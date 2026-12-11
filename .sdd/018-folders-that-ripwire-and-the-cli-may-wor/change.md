@@ -1,0 +1,43 @@
+---
+id: "CHG-018"
+title: "Folders that ripwire and the CLI may work in"
+kind: "brownfield"
+profile: "lite"
+status: active
+phase: 00-ideation
+phases:
+  00-ideation: { status: approved, approved_hash: "sha256:56368e6a2f304d61aebac5d1ae0cd95b7326ebb445849d44ff3a90bac293d6b3", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
+  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+implementation: { status: not-started }
+stopped: null
+owners: []
+defects: []
+waivers: []
+---
+# CHG-018 — Folders that ripwire and the CLI may work in
+
+## Index
+- `00-ideation/` — ideation (gate G1)
+- `10-spec/` — specification (gate G2)
+- `20-plan/` — plan (gate G3; implementers start at `20-plan/handoff.md`)
+
+## Gate log
+| Date | Gate | Decision | Words of approver | Waivers | Usage |
+|---|---|---|---|---|---|
+| 2026-12-11 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
+
+## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
+Created on 2026-12-11. P-01 chose "lite (Recommended)" and "brownfield (Recommended)". Do not push before the release of 0.2.0 (Q-fixrelease-01): the repository is public.
+
+- **Fault:** the guard lets an agent choose the folder in which a program runs git: `--cwd` of the writing subcommands takes any folder inside the repository
+  (`cwdViolation()` in `src/hooks/guard-bash.ts`), and `ripwire()` there does not judge its path word. Agents may write any file below `.sdd/` and, on Claude Code, in their own memory folder, the files of a git folder included.
+- **Shown by the implementer's test of 2026-12-11** (scratch folder, programs that only write a word; the git command lines of the code, not the whole gate command):
+  the git sequence of `sdd gate approve --commit` (`src/gate/commit.ts`) started the `pre-commit` hook and the program of `gpg.program`. Nothing started for the `git log` of `sdd usage` and for the default map of ripwire.
+- **Not tested:** the other verbs of ripwire, such as `--quality-delta`; content filters and other settings that start a program in reading git commands; `core.fsmonitor` (no result in the control either); a real bare repository
+  (the test used a `.git` file that points to another folder); macOS and Linux.
+- **Direction to examine:** neither `sdd` nor ripwire works in a folder where agents can write, as written and after links are resolved, for every caller of the guard; reading subcommands with `--cwd` included.
+  A ban on writing `.git` files alone is not enough, because a bare repository needs no such name. Hooks and commit signing of the user's own repository keep working.
+- **Also:** ripwire takes a web address and downloads that repository (read in its source, version 0.6.5, not run); the guard allows it.
+- **Correct while here:** the critic of CHG-013 wrote that no agent can choose the working folder. That holds for `cd` and `git -C`, not for `--cwd`.
+- **Order:** in release 0.2.0, before the next push. CHG-004 changes `src/cli/` and the guard corpus too, so tasks on the same files do not run at the same time. The comparison commit of CHG-008 and the code of CHG-010, whose record commit runs git as well, come after it.

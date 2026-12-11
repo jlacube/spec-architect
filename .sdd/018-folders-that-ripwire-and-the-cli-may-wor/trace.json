@@ -1,0 +1,115 @@
+{
+  "change": "CHG-018",
+  "generated_at": "2026-12-11T16:55:48.759Z",
+  "nodes": [
+    {
+      "id": "C018-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 37,
+      "title": "Folders that ripwire and the CLI may work in",
+      "content_hash": "sha256:c5b20fd53f69a5cfd6fa37212c16523d6679d7f757433902f2ba4533d65e5382"
+    },
+    {
+      "id": "C018-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-git-and-ripwire-folders.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:6e7b68b335edc6409c9cc3dcf9559122afcc5251caeaac2a9d0e00a1b6e4e60f",
+      "status": "draft"
+    },
+    {
+      "id": "C018-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 27,
+      "title": "Folders that ripwire and the CLI may work in",
+      "content_hash": "sha256:8e5531baaf0effe37b4f4e5f3f2f35731d01bbe90530af82ebfb5aa75061e173"
+    },
+    {
+      "id": "C018-T-001",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 14,
+      "title": "Folders that ripwire and the CLI may work in",
+      "content_hash": "sha256:4b4c4418511cf833e1447f09ac478fb4cc05aa9660b92c963c051b1f5d4af658"
+    },
+    {
+      "id": "C018-TC-001",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 28,
+      "title": "C018-TS-101",
+      "content_hash": "sha256:19e0faa0ea4a920753796dd7f9824c01212046ee3071d0bff90358f6fac85a95"
+    },
+    {
+      "id": "C018-TS-101",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 39,
+      "title": "Folders that ripwire and the CLI may work in",
+      "content_hash": "sha256:261e00eb7b207e6abd822ac545b4e4b6f9e3a02764aa3816dc5588fd68e0a5f9"
+    },
+    {
+      "id": "C018-US-101",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 16,
+      "title": "Folders that ripwire and the CLI may work in",
+      "content_hash": "sha256:6ce24b9eb5f982d29101cfd8c32b126f2b09cb535b4f81f986c1a3644fb41fa8"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C018-AC-101.1",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-101.1",
+      "to": "C018-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-101.1",
+      "to": "C018-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-REQ-101",
+      "to": "C018-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-101",
+      "to": "C018-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-T-001",
+      "to": "C018-AC-101.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C018-T-001",
+      "to": "C018-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C018-T-001",
+      "to": "C018-TC-001",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C018-T-001",
+      "to": "C018-TS-101",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C018-TC-001",
+      "to": "C018-TS-101",
+      "relation": "references"
+    }
+  ]
+}
