@@ -160,8 +160,13 @@ function scriptWord(words: string[]): string | null {
 // The plugin's own spelling (agent bodies): Claude Code sets the variable; agents cannot.
 const PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
 
+// The folders in which the path guard lets agents write (guard-path.ts), by name and wherever they lie: the workspace
+// that guard sees is the nearest one above the working folder, so it can be another repository or a worktree.
+const AGENT_FOLDER = /\/(\.sdd|\.claude\/agent-memory)\//;
+
 /**
- * `node <path>/sdd.mjs …`; the script must not lie in the agent-writable `.sdd/` folder. `literal`: the plugin's own
+ * `node <path>/sdd.mjs …`; the script must not lie in a folder where agents can write, as written or after links are
+ * resolved (C013-REQ-109), nor in the folder that a linked one of this repository leads to. `literal`: the plugin's own
  * spelling counts; a PowerShell that runs the command reads another variable there (C013-IF-001, step 3).
  */
 function sddCli(words: string[], raw: string[], cwd: string, literal: boolean): boolean {
@@ -170,10 +175,10 @@ function sddCli(words: string[], raw: string[], cwd: string, literal: boolean): 
   if (literal && PLUGIN_SCRIPT_LITERAL.test(raw[1]!)) return true;
   if (/[$*?[\]]/.test(raw[1]!)) return false;
   const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
-  const sdd = pathKey(normalisePath(".sdd", { cwd: repo }));
-  const inside = (p: string) => pathKey(p) === sdd || pathKey(p).startsWith(sdd + "/");
-  const lexical = normalisePath(script, { cwd });
-  return !inside(lexical) && !inside(realPath(lexical)) && !pathKey(realPath(lexical)).startsWith(pathKey(realPath(sdd)) + "/");
+  const written = normalisePath(script, { cwd });
+  const real = pathKey(realPath(written));
+  if (AGENT_FOLDER.test(pathKey(written)) || AGENT_FOLDER.test(real)) return false;
+  return ![".sdd", ".claude/agent-memory"].some((folder) => real.startsWith(pathKey(realPath(normalisePath(folder, { cwd: repo }))) + "/"));
 }
 
 /** `sdd …` with `sdd` as the whole first word (C002-REQ-503): the sdd that PATH resolves, as for git. */

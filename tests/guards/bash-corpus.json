@@ -6039,8 +6039,7 @@
    "platforms": [
     "win32"
    ],
-   "form_only": true,
-   "note": "C013-REQ-104, script (C013-TS-112)"
+   "note": "C013-REQ-104, script (C013-TS-112); without a form C013-REQ-109 refuses it"
   },
   {
    "id": "BG-643",
@@ -6081,8 +6080,7 @@
    "platforms": [
     "win32"
    ],
-   "form_only": true,
-   "note": "C013-REQ-104, script (C013-TS-112)"
+   "note": "C013-REQ-104, script (C013-TS-112); without a form C013-REQ-109 refuses it"
   },
   {
    "id": "BG-646",
@@ -7570,6 +7568,85 @@
    "rule": "GUARD-BASH-001",
    "form_only": true,
    "note": "C013-REQ-103, a form that only the record names: a full stop directly before the quote at the start of a word (C013-TS-111)"
+  },
+  {
+   "id": "BG-780",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node .claude/agent-memory/architect-sdd-cartographer/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-781",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node \"{repo}/.claude/agent-memory/architect-sdd-researcher/x/sdd.mjs\" status",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-782",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node src/../.claude/agent-memory/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-783",
+   "category": "pipe",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node .claude/agent-memory/sdd.mjs lint 001 | head -5",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-784",
+   "category": "powershell",
+   "tool": "PowerShell",
+   "agent": "architect:sdd-cartographer",
+   "command": "node .claude/agent-memory/architect-sdd-cartographer/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-785",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node .claude/worktrees/a/.sdd/tools/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-786",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node ../other-repo/.claude/agent-memory/sdd.mjs lint 001",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-787",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node .claude/plugins/architect/scripts/sdd.mjs lint 001",
+   "expect": "allow",
+   "note": "C013-REQ-109 (C013-TS-132)"
   }
  ]
 }

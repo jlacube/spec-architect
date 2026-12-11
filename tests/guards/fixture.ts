@@ -168,7 +168,7 @@ export function loadCorpus(): Corpus {
 const fwd = (p: string) => p.split("\\").join("/");
 
 /** 8.3 short spelling of an existing path (the long path when short names are not generated). */
-function shortPath(p: string): string {
+export function shortPath(p: string): string {
   const r = spawnSync("cmd.exe", ["/d", "/s", "/c", `"for %I in ("${p.split("/").join("\\")}") do @echo %~sI"`], { encoding: "utf8", windowsVerbatimArguments: true });
   const out = r.stdout.trim();
   return out ? fwd(out) : p;

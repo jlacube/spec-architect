@@ -290,6 +290,18 @@ function cases(F: Form): void {
     }
   });
 
+  t("C013-TS-132: the Copilot guard hook refuses a script from a folder where agents can write, in both dialects", () => {
+    const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-132");
+    assert.equal(rows.length, 8);
+    for (const [shell, cell, result] of rows) {
+      const bash = shell === "Bash";
+      const cmd = cell!.split("{repo}").join(fx.cp.split("\\").join("/"));
+      const r = F.guard("pkg-cp-hooks", input({ agent_type: "sdd-cartographer", tool_name: bash ? "Glob" : "Bash", tool_input: command(cmd) }), bash ? "dupTerminal" : "base");
+      if (result === "allowed") assertAllow(r, `${shell}: ${cmd}`);
+      else assertDeny(r, `${result!.replace("denied with rule ", "")}: `, `${shell}: ${cmd}`);
+    }
+  });
+
   t("C002-TC-314: faults of the Copilot guard hook under --mode copilot-hooks deny with GUARD-HOOK-001", () => {
     const w = (o: Parameters<typeof input>[0]) => input({ agent_type: "sdd-spec-writer", ...o });
     const rows: [string, string, string, Variant?, Record<string, string>?][] = [

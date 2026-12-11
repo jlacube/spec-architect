@@ -262,6 +262,26 @@ test("C013-TS-131: the command tool refuses an option of node in the place of th
   });
 });
 
+// C013-TS-132 (C013-TC-036): no script from a folder where agents can write. No fixture holds one of these files.
+test("C013-TS-132: the command tool refuses a script below .claude/agent-memory/ or the .sdd/ of another copy; no process started", async () => {
+  const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-132");
+  assert.equal(rows.length, 8);
+  await withServer(async (call, fx, s) => {
+    for (const [shell, cell, result] of rows) {
+      const command = cell!.split("{repo}").join(fx.root.replace(/\\/g, "/"));
+      const mark = spawnCalls(s.stderr).length;
+      const r = await call({ command, dialect: shell === "PowerShell" ? "powershell" : "bash" });
+      if (result === "allowed") {
+        // node starts and reports that it finds no such file.
+        assertCompleted(r);
+        continue;
+      }
+      assertRefused(r, result!.replace("denied with rule ", ""));
+      assert.deepEqual(callsSince(s, mark), [], `${command}: a refused command started a process`);
+    }
+  });
+});
+
 // C013-TS-125 (C013-TC-025): the server starts the words as read, so it refuses nothing for a form alone. "Allowed" is a
 // command that ran, or one whose program could not be started (ERR-MCP-006).
 test("C013-TS-125: the command tool allows a command that only a shell would rewrite", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {

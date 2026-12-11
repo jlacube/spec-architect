@@ -1,4 +1,5 @@
-# Demo run of C013-T-002, 2026-12-10, REF-WIN, Node v22.22.3, run before the task commit with the bundle of the commit
+# Demo run of C013-T-002, 2026-12-11, REF-WIN, Node v22.22.3, run before the task commit with the bundle of the commit
+# Run again after the task was reopened for C013-REQ-109. Steps 1 and 2 are the demo table; steps 3 and 4 show C013-REQ-109.
 # Each call is a JSON file outside the repository, given to the hook on standard input. The hook decides and starts nothing.
 
 1. tool Bash, command "git log --outp=x.txt"
@@ -9,6 +10,18 @@ standard error: GUARD-BASH-001: Bash on "git log --outp=x.txt" denied — git �
 
 2. tool Bash, command "git log --oneline -3"
 $ node plugins/architect/scripts/sdd.mjs guard-bash < call2.json
+standard output: (empty)
+standard error: (empty)
+[exit 0]
+
+3. tool Bash, command "node .claude/agent-memory/architect-sdd-cartographer/sdd.mjs lint 001"
+$ node plugins/architect/scripts/sdd.mjs guard-bash < call3.json
+standard output: (empty)
+standard error: GUARD-BASH-001: Bash on "node .claude/agent-memory/architect-sdd-cartographer/sdd.mjs lint 001" denied — node … is not on the allowlist. Allowed: sdd … or node <path>/sdd.mjs … (not install; serena-config and serena-launch only with --user-data or a data folder outside the repository; --cwd of a writing subcommand only with a folder inside the repository), ripwire read verbs or the bounded default map, ast-grep run --pattern, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |.
+[exit 2]
+
+4. tool Bash, command "node plugins/architect/scripts/sdd.mjs lint 001"
+$ node plugins/architect/scripts/sdd.mjs guard-bash < call4.json
 standard output: (empty)
 standard error: (empty)
 [exit 0]

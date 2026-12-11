@@ -12244,16 +12244,17 @@ function scriptWord(words) {
   return script !== void 0 && !script.startsWith("-") && script.split(/[\\/]/).pop() === "sdd.mjs" ? script : null;
 }
 var PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
+var AGENT_FOLDER = /\/(\.sdd|\.claude\/agent-memory)\//;
 function sddCli(words, raw, cwd, literal) {
   const script = scriptWord(words);
   if (script === null) return false;
   if (literal && PLUGIN_SCRIPT_LITERAL.test(raw[1])) return true;
   if (/[$*?[\]]/.test(raw[1])) return false;
   const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
-  const sdd = pathKey(normalisePath(".sdd", { cwd: repo }));
-  const inside = (p) => pathKey(p) === sdd || pathKey(p).startsWith(sdd + "/");
-  const lexical = normalisePath(script, { cwd });
-  return !inside(lexical) && !inside(realPath(lexical)) && !pathKey(realPath(lexical)).startsWith(pathKey(realPath(sdd)) + "/");
+  const written = normalisePath(script, { cwd });
+  const real = pathKey(realPath(written));
+  if (AGENT_FOLDER.test(pathKey(written)) || AGENT_FOLDER.test(real)) return false;
+  return ![".sdd", ".claude/agent-memory"].some((folder) => real.startsWith(pathKey(realPath(normalisePath(folder, { cwd: repo }))) + "/"));
 }
 function bareSdd(words) {
   return words[0] === "sdd";
