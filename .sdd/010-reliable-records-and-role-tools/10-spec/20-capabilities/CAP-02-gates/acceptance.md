@@ -450,6 +450,7 @@ Scenario Outline: C010-TS-230 — what stops a gate commit
     | "10-spec/70-dod.md" staged                                       | yes   | the staged "10-spec/70-dod.md" as a cause that stops only the gate commit                          |
     | "10-spec/70-dod.md" staged                                       | no    | no cause of refusal                                                                                |
     | a detached HEAD                                                  | yes   | the detached HEAD as a cause that stops only the gate commit                                       |
+    | a "pre-commit" hook and a stand-in for git on PATH that has no "hook run" | yes | what git said about it as a cause that stops only the gate commit                           |
     | one word changed in the approved "00-ideation/ideation.md"       | yes   | "00-ideation" as changed since its approval, and not as a cause that stops only the gate commit    |
 ```
 

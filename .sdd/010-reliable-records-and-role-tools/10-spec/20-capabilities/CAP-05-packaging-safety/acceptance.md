@@ -434,6 +434,7 @@ Scenario Outline: C010-TS-519 — Bash
     | /   | "it's in src/a.ts, see b/c" | allowed | -      |
     | /   | "mode=a/b; see (/c) @/x -n/x" | allowed | -    |
     | /   | "see src/a.ts:42"       | allowed   | -        |
+    | /   | 'HEAD:.sdd/SDD.md is read, see $/x' | allowed | - |
     | /   | "see src/a.ts: fixed at http://x/y" | allowed | - |
     | /   | "done (é)"              | allowed   | -        |
 ```

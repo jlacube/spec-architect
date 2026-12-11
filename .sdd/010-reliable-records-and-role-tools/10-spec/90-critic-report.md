@@ -2,13 +2,14 @@
 artifact: critic-report
 change: CHG-010
 phase: 10-spec
-reviewed_ids: [C010-REQ-506, C010-US-504, C010-AC-506.1, C010-TS-519, C010-TS-520, C010-TS-521, C010-TS-522, C010-IF-011, C010-COMP-019, C010-NFR-201, C010-NFR-301, C010-DOD-005, C010-DOD-008, C010-DOD-010]
+reviewed_ids: [C010-AS-04, C010-IF-010, C010-IF-012, C010-REQ-402, C010-REQ-407, C010-REQ-409, C010-REQ-410, C010-REQ-411, C010-REQ-506, C010-AC-402.1, C010-AC-407.1, C010-AC-409.1, C010-AC-410.1, C010-AC-411.1, C010-AC-506.1, C010-TS-102, C010-TS-103, C010-TS-230, C010-TS-433, C010-TS-440, C010-TS-441, C010-TS-444, C010-TS-445, C010-TS-519, C010-TS-522, C010-NFR-202, C010-COMP-009, C010-DOD-007, C010-DOD-009, C010-DOD-012, C010-US-404, C010-US-405, C010-US-504]
 ---
 # Critic report — CHG-010 10-spec
 
-First critique, re-review 1, re-review 2, the review of revision 1, its re-review and the review of revision 2, all 2026-12-10. The first critique covered the whole specification; the sets of
-the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of revision 1 in "Revision 1" and in "Revision 1, re-review", that of revision 2 in "Revision 2" and in the frontmatter.
-`sdd lint 010 --phase 10-spec` reports 0 errors, 0 warnings, 0 info after both fix rounds, on the revised text, after the fixes of CR-28 to CR-32 and on the text of revision 2.
+First critique, re-review 1, re-review 2, the review of revision 1, its re-review and the review of revision 2, all 2026-12-10; the review of revision 3 and its re-review, 2026-12-11. The first critique covered the whole specification; the sets of
+the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of revision 1 in "Revision 1" and in "Revision 1, re-review", that of revision 2 in "Revision 2", those of revision 3 in "Revision 3" and in "Revision 3, re-review", the last one also in the
+frontmatter. `sdd lint 010 --phase 10-spec` reports 0 errors, 0 warnings, 0 info after both fix rounds, on the revised text, after the fixes of CR-28 to CR-32, on the text of revision 2 and on that of revision 3; after the fixes of CR-39 to CR-44 the
+lint of the whole change does.
 
 **Paths.** A path without a root is below `.sdd/010-reliable-records-and-role-tools/10-spec/`. `CAP-01/` to `CAP-06/` stand for the folders of
 `20-capabilities/`, `IF/` for `50-interfaces/`. `C4/` is `.sdd/004-cost-and-token-efficiency/10-spec/`, `C13/` is
@@ -17,9 +18,10 @@ the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of r
 ## Limitations
 - Nothing was run but the lint, the status and the gate summary. Statements on today's code were read in `src/` (working tree).
 - The evidence of CR-1 to CR-21 quotes the text of the first critique, that of CR-22 to CR-25 the text of re-review 1, that of CR-26 and CR-27 the text of
-  re-review 2, that of CR-28 to CR-32 the text of the review of revision 1, that of CR-33 to CR-35 the text of its re-review; their lines have moved since.
+  re-review 2, that of CR-28 to CR-32 the text of the review of revision 1, that of CR-33 to CR-35 the text of its re-review, that of CR-36 to CR-38 the text of the review of revision 2, that of CR-39 to CR-44 the text of the review
+  of revision 3; their lines have moved since.
 - The specification is not in git yet, so no diff was possible: what changed was taken from the briefs and from the quotes of the findings. (Up to
-  re-review 2. Revision 1 was read as a diff against commit `7f32341`, the approval of G2, revision 2 as a diff against `be11b82`, the second approval.)
+  re-review 2. Revision 1 was read as a diff against commit `7f32341`, the approval of G2, revision 2 as a diff against `be11b82`, the second approval, revision 3 as a diff against `1cc0822`, the third.)
 - Statements on git itself rest on general knowledge and were neither run nor looked up here: that `git checkout <commit> -- <file>` also writes
   the index (CR-8) and that `git add -- <folder>` also records removed files (CR-23). The plan should test both.
 - The uncommitted files of the CHG-004 session were ignored.
@@ -31,13 +33,58 @@ the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of r
   text that the record does not hold is general knowledge in CR-34 and CR-35, neither run nor looked up, and marked there.
 - Revision 2: again nothing was typed in a shell or sent to a guard. The record is committed now; its fact numbers (B-nnn) are quoted. What Git Bash makes of
   the texts in CR-36 and CR-37 is general knowledge, neither run nor looked up, and marked there.
+- Revision 3 and its re-review: nothing was typed in a shell or sent to a guard. Which git version a Linux release ships (CR-39) is general knowledge, not looked up.
 
 ## Summary
-Open findings after the review of revision 2. CR-1 to CR-35 are resolved; CR-36 to CR-38 are new.
+Open findings after the re-review of revision 3. CR-1 to CR-44 are resolved.
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 1 | 2 |
+| 0 | 0 | 0 |
+
+## Revision 3, re-review
+
+**Set.** CR-39 to CR-44 with their Refs (frontmatter), and the two new rows of `10-context/current-state.md`. Read as a diff against `1cc0822`, and against C010-ADR-003, C010-T-001, C010-T-002, C010-T-022 to C010-T-024 and C010-T-028 of the plan.
+
+**Result.** The six fixes hold and brought no new fault. No requirement was added and no statement of a requirement changed.
+
+| Point of the brief | Result |
+|---|---|
+| git 2.36 only with a `pre-commit` hook | C010-IF-010 §4, section 5 of the scope, C010-REQ-407, C010-DOD-012 and the rows of C010-TS-230, C010-TS-440, C010-TS-444 and C010-TS-445 say the same. The case without a hook has its row for the gate commit |
+| WARN-CLI-006 told to P-01 | C010-REQ-409, step 6 of C010-IF-010 §4 and C010-TS-433 agree; C010-T-028 builds it through that scenario |
+| C010-AS-04 | Names the requirement that would change, and both gates |
+| The row in C010-TS-519 | Worked out again: both parts pass rule a, and the `:` stands before the first `/`, so rule b does not see it. "Allowed" is right |
+| Cap in the test kinds, Method of C010-NFR-202 | Both hold. The other test kinds that name a cap (C010-CAP-04) have no critic case |
+| Two rows in `10-context/current-state.md` | Hold; the point "Outside the set" of "Revision 3" is settled |
+
+**For G2.** P-01 should hear two things, neither of them a finding: in a repository with a `pre-commit` hook and a git older than 2.36 the gate commit, which works there today, is refused after the update; and the test of C010-AS-04 moves behind G3.
+
+## Revision 3
+
+**Reason.** The spec was reopened on 2026-12-11 with "Q-criticcap-01: 1.50 USD for these two (Recommended); gaps found while planning: C010-ADR-003, corpus field callers, C010-AS-04" (`../change.md`).
+
+**Set.** C010-AS-04 and section 5 of `10-context/scope.md`; C010-IF-001, C010-IF-010 and C010-IF-011 §4; ERR-CLI-018, ERR-CLI-035 and WARN-CLI-006 in the error catalogue; C010-TS-440, C010-TS-441, C010-TS-444; C010-DOD-007 and
+C010-DOD-012; linked: C010-REQ-401, C010-REQ-402, C010-REQ-406, C010-REQ-407, C010-REQ-409 to C010-REQ-411 with their criteria and stories, C010-TS-102, C010-TS-103, C010-TS-230, C010-TS-433, C010-NFR-202, C010-COMP-009, C010-IF-012,
+C010-DOD-004, C010-DOD-009. For CR-36 to CR-38: C010-REQ-506, C010-TS-519, C010-TS-522, C010-IF-011 §5. Read against the plan (C010-ADR-003 and the tasks that build the two commits) and `src/gate/commit.ts`.
+
+**Result.** The correction fits C010-ADR-003, and CR-36 to CR-38 are resolved. One major is new: the two commits now need git 2.36 also where no hook could run (CR-39). Five minors follow (CR-40 to CR-44). None needs a new requirement.
+
+| Point of the brief | Result |
+|---|---|
+| `git: <detail>` in ERR-CLI-018 | Holds before and after the approval. The sections that say when it comes do not agree: CR-41 |
+| WARN-CLI-006 | Code, exit code and condition agree in the catalogue, C010-IF-001 and C010-IF-010. Nobody who reads it can act on it: CR-42 |
+| git 2.36 | CR-39 |
+| Corpus field `callers` | Holds. It says what the corpus test, the replay and the format check do with it, and C010-TS-501 to C010-TS-509 can be written with it. Which caller the native OpenCode rules stand for is left to C010-T-031, which sets it |
+| Cap in C010-DOD-007 | As P-01 decided. One old reference is left: CR-44 |
+| C010-DOD-012 | Both points are right and belong there. The plan still counts five points: CR-5 of its report |
+| C010-AS-04 | The reason given for the later test is not true: CR-43 |
+| New rows of C010-TS-440, C010-TS-441, C010-TS-444 | Each states one observable result. The twelve cases of C010-TS-441 stand for both commands |
+
+**For G2.** CR-39 should be fixed before the gate. If the text stays as it is, the minimum version is P-01's to decide. CR-41 and CR-42 are one sentence or row each and best go with it. P-01 should hear that the test of C010-AS-04
+moves behind G3 (CR-43).
+
+**Outside the set, for the conductor.** "Scenarios in force whose call or record changes" (`10-context/current-state.md:54-67`) lacks C007-TS-158 and C007-TS-159 (the waiver stands in `change.md`) and C001-TS-908 and C001-TS-909
+(`defect add` without a role). The tests behind them are CR-1 of the report on the plan.
 
 ## Revision 2
 
@@ -513,7 +560,7 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 - **Evidence:** Rule b looks for one pair only: "it holds no `:/` behind an earlier `/`, a `://` excepted." — `CAP-05/requirements.md:100`. So `origin/main:.sdd/SDD.md is read` and `../a:../b is set` pass: the first character is allowed, and no `:/` stands in them. The second text is one of the two that CR-35 named; its fix covers the first one only. The tests of the plan are now a closed list: "the plan gives Git Bash each text that C010-TS-519 allows with a `/` in it before the check is written" — `CAP-05/requirements.md:85`, and C010-TS-522 takes the same texts — `CAP-05/acceptance.md:527`. No allowed row has a `:` before a `.` — `CAP-05/acceptance.md:425-434`. The shell record has no such text either. The twin rule is strict here: a relative path passes only if it "holds none of `=`, `,`, `;`, `:`, `'` and `"`" — `C13/10-spec/spec.md:222`.
 - **Why it matters:** By general knowledge, not run or looked up here, Git Bash takes `origin/main:.gitignore` for a list of two paths and hands on `origin\main;.gitignore`; git users know the error that follows. A file of a branch, written as git writes it, is an ordinary text in the notes of this project, whose records lie in `.sdd/`. If it is changed, the record is damaged without a message, against C010-NFR-301 (b), 0 altered texts. The rule claims to name what passes, so a shape that nobody has tested should not pass. It is major because the revision was opened for exactly such shapes and neither the plan nor C010-TS-522 would find this one.
 - **Suggested fix:** Widen rule b: no `:` directly before `/` or `.` behind an earlier `/`, a `://` excepted. Name the `.` in C010-IF-011 §5 too: the form is then the `:` with the character behind it, or keep the first `/` of the part. Add the refused row `"origin/main:.sdd/SDD.md is read"` to C010-TS-519. Add `"HEAD:.sdd/SDD.md is read"` as an allowed row, so that the plan tests the shape without a path before the `:`. Or have the first text tested once in the shell record now and decide by the result.
-- **Status:** open
+- **Status:** resolved — rule b refuses a `:` before `/` or `.` behind the first `/`; C010-IF-011 §5 gives the `:` with the character behind it as the form; C010-TS-519 has the refused row `"origin/main:.sdd/SDD.md is read"` with the form `:.`. The allowed row that the fix names too is missing: CR-40
 
 ### CR-37 — A `-` at the start of the text is forgotten behind the first `;` or line break
 - **Severity:** minor
@@ -521,7 +568,7 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 - **Evidence:** The text "is cut into parts behind each `=`, `,`, `;`, `'`, `"` and line break. A part that holds a `/` passes only if" its own first character is allowed — `CAP-05/requirements.md:96-99`. In `- tests pass; log: /var/log/x` the first part holds no `/`, and the second one begins with `l`, so the text passes. The same holds for `- tests pass{LF}log: /var/log/x`. That a `-` at the start changes how Git Bash reads the rest is recorded: `-n/x` is changed (B-407), `a/b` is not (B-420). That a `;` or a line break ends this effect is recorded nowhere: the record has `;` only in texts without a `/` (B-205, B-253, B-344, B-502, B-509) and no line break beside a `/`. No allowed row of C010-TS-519 begins with `-`.
 - **Why it matters:** A note that begins as a list item is ordinary. By general knowledge, not run or looked up here, Git Bash looks for a path behind a `:` too when the word begins with `-`, and knows no new start at `;` or a line break; the note would then arrive with `C:/Program Files/Git/var/log/x`. It is minor because the text needs three things at once: the `-`, a `;` or a line break, and a `: /` behind it.
 - **Suggested fix:** Add to the rule: no part with a `/` passes behind a part that starts with `-`. Add the refused rows `"- tests pass; log: /var/log/x"` and `"- see a/b"` to C010-TS-519; the second is an example of the requirement that has no row yet. Or have the first text tested in the shell record before the rule relies on it.
-- **Status:** open
+- **Status:** resolved — "A text whose first character other than a blank is `-` passes in no part that holds a `/`." (C010-REQ-506, below rule b); C010-TS-519 has the refused rows `"- see a/b"` with the form `a/` and `"- done; log: /var/x"` with the form `{SP}/`, both worked out again and right
 
 ### CR-38 — That only the first character of a part counts is tested for two of the five changed shapes
 - **Severity:** minor
@@ -529,7 +576,57 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 - **Evidence:** Rule a looks at "its first character other than a blank" — `CAP-05/requirements.md:99`, so `see (/x)`, `see $/x` and `see -n/x` pass, although Git Bash changes `(/x)`, `$/x` and `-n/x` when they stand alone (B-423, B-394, B-407). The record has one text of this kind, `a /x` (B-424). Among the allowed rows `"reads /etc"` repeats it, and `"mode=a/b; see (c/d) @/x"` — `CAP-05/acceptance.md:432` — adds `@/x`. Its `(c/d)` is not the changed shape: there a letter follows the bracket, not a `/`.
 - **Why it matters:** The whole rule rests on this one assumption, and a path in brackets, as in `see the hosts file (/etc/hosts)`, is the most ordinary text that depends on it. The assumption is probably right. If it is not, C010-TS-522 passes all the same and the plan finds nothing.
 - **Suggested fix:** Put the missing shapes into the row that is there: `'mode=a/b; see (/c/d) @/x $/x -n/x'`, in single quotes. No new row is needed.
-- **Status:** open
+- **Status:** resolved — the allowed row of C010-TS-519 reads `"mode=a/b; see (/c) @/x -n/x"`, so `(/x)`, `@/x` and `-n/x` behind a blank are tested. `$/x` is left: CR-40
+
+### CR-39 — Both commits now need git 2.36, also in a repository in which no hook could run
+- **Severity:** major
+- **Refs:** C010-REQ-410, C010-REQ-411, C010-REQ-407, C010-IF-010, C010-TS-440, C010-TS-444, C010-DOD-012
+- **Evidence:** "2.36 or later for the two commits, because of `git hook run` (C010-IF-010 §4)" — `10-context/scope.md:64`. "The CLI needs `git hook run`, which git has since version 2.36; a missing one counts as such a failure and never as a veto of the hook." — `IF/record-commit.md:93-94`, whether or not the repository has a `pre-commit` hook. C010-ADR-003, item 4, looks for the command at the start of every attempt. C010-TS-440 then refuses the approval with a commit — `CAP-04/acceptance.md:732`. Today's gate commit runs `git add` and `git commit` — `src/gate/commit.ts:36`, `:38` — and needs no such version. No questions log of the change holds a question on it.
+- **Why it matters:** Gate commits exist today, and the update takes them away from everyone with an older git, though most repositories have no `pre-commit` hook and nothing would have to run there. By general knowledge, not looked up, Ubuntu 22.04 ships git 2.34 and Debian 11 git 2.30. These users get ERR-CLI-018 at their first gate after the update and no record commits at all. A minimum version of a dependency is a material decision; P-01 would meet it for the first time in the release notes.
+- **Suggested fix:** Ask for the command only where the repository has a `pre-commit` hook that can run, and leave the step out where it has none. With such a hook and an old git refuse as written. Then say in section 5 of the scope, in C010-IF-010 §4 and in C010-DOD-012 "git 2.36 or later where a `pre-commit` hook exists", give the two new stand-in rows such a hook, and add one row without a hook in which the commit is made. C010-T-022 and C010-T-024 build it. If the text stays as it is, P-01 has to decide it before G2.
+- **Status:** resolved — C010-IF-010 §4, "Hook and version of git", leaves the step out where no hook can run and does not ask for the command; scope and C010-DOD-012 say the same; C010-TS-440 and C010-TS-444 have the hook in their row, and C010-TS-445 has the commit that is made without one. How the builder finds the hook is a matter of the ADR: CR-11 of the report on the plan
+
+### CR-40 — The plan gives Git Bash no text with a `:` before a `.` although the rule lets one pass
+- **Severity:** minor
+- **Refs:** C010-REQ-506, C010-TS-519, C010-TS-522, C010-NFR-301
+- **Evidence:** Rule b refuses such a `:` only "behind its first `/`" — `CAP-05/requirements.md:100`. In `HEAD:.sdd/SDD.md is read` the `:` stands before the first `/`, so the text passes. Git Bash gets "each text that C010-TS-519 allows with a `/` in it" — `CAP-05/requirements.md:85`, and none of the allowed rows has a `:` before a `.` — `CAP-05/acceptance.md:428-438`. The shell record has `HEAD:/x` and `HEAD:src/a.ts` (B-403, B-405) and no such text. The fix of CR-36 named this row. Of the shapes of CR-38, `$/x` behind a blank stands in no allowed row either (`:435`).
+- **Why it matters:** A file of a commit, written as git writes it, is an ordinary text in a project whose records lie in `.sdd/`. If Git Bash changes it, a record is damaged, and neither C010-T-002 nor C010-TS-522 finds it.
+- **Suggested fix:** One allowed row in C010-TS-519: `'HEAD:.sdd/SDD.md is read, see $/x'`, in single quotes. C010-T-002 and C010-TS-522 then take it by themselves.
+- **Status:** resolved — the row stands in C010-TS-519 (`CAP-05/acceptance.md:437`), in single quotes, and "allowed" follows from the rules
+
+### CR-41 — A missing `git hook run` stops the commit before the approval in one place and after it in another
+- **Severity:** minor
+- **Refs:** C010-REQ-411, C010-REQ-407, C010-IF-010, C010-TS-440, C010-TS-230
+- **Evidence:** C010-IF-010 §4 has a closed list of what is checked first: "**Git can make no commit:** no git work tree; no committer identity; a detached HEAD, […]; a merge, rebase or cherry-pick in progress. This is checked before step 1." — `IF/record-commit.md:96-97`. The missing command stands in the paragraph above it, among "Other git failures", which end the call where they happen, so at step 3, after the approval. §5 puts `git: <detail>` under "git can make no commit (§4)", before the approval — `:123`, and C010-TS-440 wants it there — `CAP-04/acceptance.md:732`. C010-REQ-411 points to the list of C010-REQ-407 — `CAP-04/requirements.md:125`, which has no such cause (`:72`). `gate show` "names the same causes" — `IF/record-commit.md:119`; C010-TS-230 has no row for it.
+- **Why it matters:** An implementer who builds §4 as it stands fails C010-TS-440. One who follows the scenario cannot tell whether `gate show` has to name it too, and P-01 would be asked at a gate whose commit is known to fail.
+- **Suggested fix:** Add "a git that lacks a command that the CLI needs" to the list in §4 and to that of C010-REQ-407, and a row to C010-TS-230. With the fix of CR-39 it reads "for a repository with a `pre-commit` hook".
+- **Status:** resolved — the case stands in the list of §4 that is checked before step 1 and in that of C010-REQ-407, the paragraph on other git failures no longer has it, and C010-TS-230 has its row as a cause that stops only the commit
+
+### CR-42 — WARN-CLI-006 asks for a repair that its reader cannot make, and no text says who makes it
+- **Severity:** minor
+- **Refs:** C010-REQ-409, C010-REQ-407, C010-REQ-410, C010-IF-010, C010-IF-012, C010-TS-433, C010-TS-441
+- **Evidence:** "Run `git restore --staged -- <paths>` before the next commit" — `IF/errors.md:37`, in a call that ends with exit code 0 — `IF/sdd-cli-delta.md:72`. The call comes from the conductor, whose bash guard takes the read verbs of git only (C010-IF-011 §1). The duty to tell P-01 covers a refusal: "When the verb refuses, the conductor tells P-01 the file and the cause." — `CAP-04/requirements.md:106`, and so does C010-TS-433 — `CAP-04/acceptance.md:595`. C010-IF-012 says nothing on it.
+- **Why it matters:** Until somebody repairs the index, it holds the old text of the record. The next plain `git commit` of the implementer takes the record back without a message, which is the case that C010-NFR-202 exists for, and the next record commit on that file refuses for staged content. The one who could run the command does not see the warning.
+- **Suggested fix:** One sentence in the Rationale of C010-REQ-409 and in C010-IF-012 §2: on this warning the conductor gives P-01 the files and the command at once, and says that nobody may commit before. One more line in C010-TS-433. C010-T-028 writes the text.
+- **Status:** resolved — the duty stands in C010-REQ-409, in step 6 of C010-IF-010 §4 (in place of C010-IF-012, which is enough) and as a line of C010-TS-433, for both kinds of commit
+
+### CR-43 — C010-AS-04 says that a wrong assumption would change no requirement; it would change C010-REQ-402
+- **Severity:** minor
+- **Refs:** C010-AS-04, C010-REQ-401, C010-REQ-402, C010-IF-009
+- **Evidence:** "Ideation §10 asked for it before G3; C010-IF-009 §2 already says how the CLI reads each form, so a wrong assumption would change the reader and no requirement" — `10-context/scope.md:47`. C010-REQ-402 refuses a text file that "is neither UTF-8 nor UTF-16 with a byte order mark" — `CAP-04/requirements.md:26`. The plan sees it as the requirement does: "Open a defect per contradiction: a file form that C010-IF-009 §2 does not read (C010-REQ-401)" — `../20-plan/50-tasks/T-002-host-shell-and-gh-facts.md:45`. The ideation that P-01 approved: "not tested yet, to be tested before G3" — `../00-ideation/ideation.md:147`.
+- **Why it matters:** If a host writes another encoding, the requirement and the contract change, and G2 and G3 come again. The sentence tells P-01 the opposite, as the reason for moving a test that he had approved for an earlier date.
+- **Suggested fix:** Run step 1 of C010-T-002 before G3. It changes only `docs/` and waits for no other change. Or write what would follow, and tell P-01 at G2 that the test moves behind G3.
+- **Status:** resolved — the assumption now says that the test moves behind the gate and that another encoding "would be a defect of C010-REQ-402, with G2 and G3 again". That P-01 hears it stands in "Revision 3, re-review", For G2
+
+### CR-44 — Two places still hold the figures from before the correction
+- **Severity:** minor
+- **Refs:** C010-TS-102, C010-TS-103, C010-DOD-007, C010-NFR-202, C010-DOD-009, C010-TS-441
+- **Evidence:**
+  1. The test kinds of C010-CAP-01 give every eval the "session cap of C004-NFR-104" — `CAP-01/acceptance.md:21`. That NFR gives 1.50 USD to the eval pair of CHG-004 only and 0.50 USD to every other session — `C4/30-nfr/nfr.md`, its Threshold. C010-DOD-007 now gives C010-TS-102 and C010-TS-103, which stand in this very file, 1.50 USD.
+  2. The Method of C010-NFR-202 lists eleven cases, the last "a commit hook that stages another file" — `30-nfr/nfr.md:44`. C010-TS-441 has twelve, with the held lock and the index that cannot be replaced as new ones, and counts two of the eleven as one. C010-DOD-009 measures "over every case of its method".
+- **Why it matters:** Whoever takes the cap from the test kinds writes the critic cases with 0.50 USD, and the sessions end without a result, as before. A measurement by the Method leaves out the two cases that this revision adds.
+- **Suggested fix:** "session cap of C010-DOD-007" in the test kinds of C010-CAP-01. In the Method of C010-NFR-202 add the two cases.
+- **Status:** resolved — `CAP-01/acceptance.md:21` names C010-DOD-007, and the Method of C010-NFR-202 has both cases, so that it covers the twelve of C010-TS-441
 
 ## Points of the brief (first critique)
 | Point | Result |
@@ -543,7 +640,7 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 | Answers of P-01 that work against each other | Q-majors-01 and Q-fixedmajors-01 with Q-cap-01 of CHG-004 (CR-3); Q-approval-01 with Q-records-01 (CR-2, CR-9) |
 
 ## Rubric
-Results after the review of revision 2. "Was" names resolved findings; rows outside the sets of the re-reviews and of the revisions keep their earlier result.
+Results after the re-review of revision 3. "Was" names resolved findings; rows outside the sets of the re-reviews and of the revisions keep their earlier result.
 
 | Rubric | Item | Result |
 |---|---|---|
@@ -555,12 +652,12 @@ Results after the review of revision 2. "Was" names resolved findings; rows outs
 | stories | S6 Traces to the ideation | pass |
 | requirements | R1 Singular outcome | pass; was CR-17 |
 | requirements | R2 Testable | pass: duties of agents have an eval or a text scenario |
-| requirements | R3 Unambiguous | pass; was CR-18, CR-20, CR-24, CR-28, CR-34. The rule of row 3 and the form in C010-IF-011 §5 have one reading each |
+| requirements | R3 Unambiguous | pass; was CR-18, CR-20, CR-24, CR-28, CR-34, CR-41. The rule of row 3 and the form in C010-IF-011 §5 have one reading each |
 | requirements | R4 EARS pattern | pass |
 | requirements | R5 Implementation-free | pass: names and forms stand in the interfaces |
-| requirements | R6 Complete | CR-36, CR-37; was CR-3, CR-5, CR-6, CR-8, CR-13, CR-18, CR-23, CR-25, CR-27, CR-28, CR-35 |
-| requirements | R7 Consistent | pass; was CR-1, CR-2, CR-4, CR-7, CR-9 to CR-12, CR-14 to CR-16, CR-22, CR-26, CR-29, CR-33 |
-| requirements | R8 Feasible | pass: text encodings, shell rows and the `gh` alias have a test before they are relied on; for row 3 see CR-36 to CR-38 |
+| requirements | R6 Complete | pass; was CR-3, CR-5, CR-6, CR-8, CR-13, CR-18, CR-23, CR-25, CR-27, CR-28, CR-35, CR-36, CR-37, CR-42 |
+| requirements | R7 Consistent | pass; was CR-1, CR-2, CR-4, CR-7, CR-9 to CR-12, CR-14 to CR-16, CR-22, CR-26, CR-29, CR-33, CR-41, CR-43 |
+| requirements | R8 Feasible | pass; was CR-39, CR-40. Text encodings, shell rows and the `gh` alias have a test before they are relied on |
 | requirements | R9 Necessary | pass; was CR-21. Row 3 is the one refusal of its own in C010-REQ-506, the rest is the way out |
 | requirements | R10 Measurable values carry units | pass |
 | requirements | R11 Delta and evidence | pass; was CR-19. C010-REQ-501 cites C002-REQ-503, which CHG-013 leaves as it is |
@@ -568,25 +665,34 @@ Results after the review of revision 2. "Was" names resolved findings; rows outs
 | NFRs | N1 Category | pass |
 | NFRs | N2 Metric with unit | pass |
 | NFRs | N3 Threshold | pass: C010-NFR-201 and C010-NFR-301 name what the corpus of CHG-013 already counts |
-| NFRs | N4 Feasible method and environment | pass; was CR-30. The corpus has the case of CR-1 |
+| NFRs | N4 Feasible method and environment | pass; was CR-30, CR-44. The corpus has the case of CR-1 |
 | NFRs | N5 Covered by a DoD item | pass |
 | acceptance | A1 Criterion and scenario for every requirement | pass: lint TR-02, TR-03 |
-| acceptance | A2 Observable and concrete | pass; was CR-32. All 27 rows `/` of C010-TS-519 were worked out again from the new rule, none is wrong |
+| acceptance | A2 Observable and concrete | pass; was CR-32. The rows of C010-TS-519 that CR-36 to CR-38 and CR-40 brought were worked out again, none is wrong |
 | acceptance | A3 One behaviour per scenario | pass |
-| acceptance | A4 Error and abuse cases | CR-36, CR-37, CR-38 (no row for their texts); was CR-1, CR-7, CR-10, CR-12, CR-15, CR-18, CR-22, CR-23, CR-24, CR-26, CR-28, CR-29, CR-33, CR-34, CR-35 |
-| acceptance | A5 `n/a` cells justified | pass |
+| acceptance | A4 Error and abuse cases | pass; was CR-1, CR-7, CR-10, CR-12, CR-15, CR-18, CR-22, CR-23, CR-24, CR-26, CR-28, CR-29, CR-33 to CR-38, CR-40, CR-41 |
+| acceptance | A5 `n/a` cells justified | pass: the coverage cells of C010-REQ-407 and C010-REQ-410 name the new rows |
 | domain, interfaces, architecture | D1 Entities with owner and invariants | pass: the change questions log has an owner, its invariants are stated as none |
 | domain, interfaces, architecture | D2 Lifecycles complete | pass; was CR-10, CR-27. The schema was read again against the tables and agrees |
-| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass; was CR-1, CR-7, CR-22, CR-25, CR-27. C010-IF-011 fits the options, the order and the reasons of C013-IF-001, and its §5 gives one form for each text that row 3 refuses |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass; was CR-1, CR-7, CR-22, CR-25, CR-27, CR-41, CR-42. C010-IF-011 fits the options, the order and the reasons of C013-IF-001, and its §5 gives one form for each text that row 3 refuses |
 | domain, interfaces, architecture | D4 Components with ID and requirements | pass; was CR-31 |
-| domain, interfaces, architecture | D5 Decisions recorded | pass: the choices of the architect (chain with head, own index) are left for ADRs of the plan |
+| domain, interfaces, architecture | D5 Decisions recorded | pass; was CR-39. The minimum version of git is left for repositories with a `pre-commit` hook, and P-01 hears it at G2; the choices of the architect (chain with head, own index) stand in the ADRs of the plan |
 | DoD and index | O1 Every requirement and NFR covered | pass: lint TR-05 |
 | DoD and index | O2 Evidence types fit | pass |
 | DoD and index | O3 Global items referenced | pass |
 | DoD and index | X1 Index is navigation only | pass |
 
 ## Why no further findings
-For re-review 2, which has two new findings. What the two revisions and the re-review of the first were checked for without a finding stands in their own sections.
+**Re-review of revision 3,** which has no new finding:
+
+- **Stories.** C010-US-404, C010-US-405 and C010-US-504 were not edited, and none of them speaks of a git version, a warning or a text with a `:`.
+- **Requirements.** Only the Rationales of C010-REQ-407 and C010-REQ-409 changed. The list of states in which git can make no commit is now the same in C010-REQ-407, in C010-IF-010 §4 and §5 and in the scenarios, and C010-REQ-411 points to it.
+- **NFRs.** The thirteen cases of the Method of C010-NFR-202 were held one by one against the rows of C010-TS-441; staged and unstaged code count as two there, edited prose and a changed row as one in the scenario.
+- **Acceptance.** Each new row names a state that the stand-in of the plan can make, and one result. The commit verb has no row of its own for an old git without a hook; both commands use one builder, and C010-T-022 tests that case on it.
+- **Domain, interfaces, architecture.** ERR-CLI-018, ERR-CLI-035, WARN-CLI-006 and the exit codes were read against C010-IF-010 §4 and §5 once more and agree.
+- **DoD and index.** C010-DOD-007 and C010-DOD-012 fit the texts that refer to them, the plan included.
+
+**Re-review 2,** which has two new findings. What the two revisions and the re-review of the first were checked for without a finding stands in their own sections.
 
 - **Requirements.** The thirteen requirements of the set were read against R1 to R12. The new conditions in C010-REQ-110, C010-REQ-217, C010-REQ-407 and
   C010-REQ-410 add no second outcome and contradict no requirement of CHG-004. The two limits on C004-REQ-202 and C004-REQ-502 stand in

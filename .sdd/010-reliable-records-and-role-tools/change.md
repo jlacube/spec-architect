@@ -7,13 +7,13 @@ status: active
 phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:b68a5244aa9d24cdbbeaa542e1f6309b91b6fe790863ba58f52da7adb08ebd46", approved_at: 2026-12-09, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:459e706a2dfc5ffe3f7b37b368c65291ecb56f1a4268136ff9049b4a8a4cdd3c", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
-  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: approved, approved_hash: "sha256:bcc243a209b6b4b0ad4427a8661755889d980ad5f4f0668d04e3d4ea5370364a", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
+  20-plan: { status: in-review, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
 owners: []
 defects:
-  - { id: D-001, ref: C010-REQ-506, summary: "Row 3, places a to c, misses texts in which two shapes meet or a letter outside ASCII stands first, such as (-n/x, a=-n/x and é/x: Git Bash probably changes them, by reading from S-09, B-407 and B-423; CHG-013 solved the same for paths by naming what passes (C013-REQ-104)", reporter: "Jerome LACUBE", date: 2026-12-10, status: open, resolution: null, closed_at: null }
+  - { id: D-001, ref: C010-REQ-506, summary: "Row 3, places a to c, misses texts in which two shapes meet or a letter outside ASCII stands first, such as (-n/x, a=-n/x and é/x: Git Bash probably changes them, by reading from S-09, B-407 and B-423; CHG-013 solved the same for paths by naming what passes (C013-REQ-104)", reporter: "Jerome LACUBE", date: 2026-12-10, status: closed, resolution: "Row 3 of C010-REQ-506 names what passes, part by part, instead of the shapes that Git Bash changes; examples in C010-TS-519", closed_at: 2026-12-10 }
 waivers: []
 ---
 # CHG-010 — Reliable records and role tools
@@ -32,6 +32,8 @@ waivers: []
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Revise** | "D-001" | none | unavailable |
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-11 | G2 (spec) | **Revise** | "Q-criticcap-01: 1.50 USD for these two (Recommended); gaps found while planning: C010-ADR-003, corpus field callers, C010-AS-04" | none | unavailable |
+| 2026-12-11 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created on 2026-12-09 from P-01's request: "goal would be to start an ideation round after digesting this to address issues and improve behavior". P-01 chose "Three changes (Recommended)"; the other two are CHG-011 and CHG-012.

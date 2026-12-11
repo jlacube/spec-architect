@@ -69,7 +69,7 @@ C010-IF-010 §3. All other commands decide as before.
 
 | Code | Meaning |
 |---|---|
-| 0 | Success; also `commit` when no named file has an open edit, and a call that ends with WARN-CLI-005 |
+| 0 | Success; also `commit` when no named file has an open edit, and a call that ends with WARN-CLI-005 or WARN-CLI-006 |
 | 2 | Usage error or refused operation; nothing is written, no commit is made. One exception, as before: a gate commit that fails after the approval leaves the approval recorded (C010-IF-010 §5) |
 | 3 | Internal error (ERR-CLI-016) or failed write (ERR-CLI-017) |
 

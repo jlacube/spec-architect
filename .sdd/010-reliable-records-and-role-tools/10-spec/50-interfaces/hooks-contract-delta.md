@@ -101,6 +101,10 @@ This check runs before it, for the free text alone: its reason names the file fo
 
 In the shell corpus a case that this check refuses carries `form_only`, as for step 6, and one of row 3 also `platforms` with `win32` (C013-IF-002).
 
+**Corpus field `callers`,** a delta to C013-IF-002 and C002-IF-009 §2: an optional list with `claude-hook`, `copilot-hook` or `mcp-server`. Without it a case holds for all
+three. A command whose result differs by caller stands as two cases. The corpus test decides a case once for each of its callers, the replay runs it only through their
+mechanisms, and the format check refuses another value or an empty list.
+
 ## §5 Refusal message
 
 The form of C001-IF-07 §4 stays. The reason names the word, option or character (C010-REQ-505). The second column gives the row of C013-REQ-105 that

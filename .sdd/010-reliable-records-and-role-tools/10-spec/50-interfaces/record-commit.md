@@ -87,9 +87,17 @@ A named file without an open edit is left out of the commit and printed as uncha
    again, makes the checks of the call again on the new HEAD and goes on at step 1, three times at most; then the call ends with "the
    branch moved during the call". Nothing of the other commit is lost, because the new tree starts from it.
 5. Nothing is amended, no reference but the branch is written, and nothing is pushed.
+6. When the branch has moved and only the index cannot take over the committed paths, the commit stands and the call ends with WARN-CLI-006. Until somebody
+   repairs the index, the next plain `git commit` would take the record back, so the conductor gives P-01 the files and the command at once (C010-REQ-409).
+
+**Other git failures,** such as an index that another git process holds or a signature that fails, end the call where they happen with `git: <detail>` in ERR-CLI-035 or
+ERR-CLI-018. The detail names what git said.
+
+**Hook and version of git.** The hook runs through `git hook run`, which git has since version 2.36. Where the repository has no `pre-commit` hook that can run, step 3 is left out
+and the CLI does not ask for the command. Where it has one and git lacks the command, git can make no commit (next paragraph); this is never read as a veto of the hook.
 
 **Git can make no commit:** no git work tree; no committer identity; a detached HEAD, since no branch could take the commit; a merge, rebase
-or cherry-pick in progress. This is checked before step 1. After a refusal at any step the index, the branch and the working tree are as
+or cherry-pick in progress; a `pre-commit` hook and a git without `git hook run` (`git: <detail>`). This is checked before step 1. After a refusal at any step the index, the branch and the working tree are as
 before.
 
 **Message of a record commit.** Subject `sdd records CHG-<NNN>: <n> files` (`1 file` for one; several changes as `CHG-004, CHG-010`; without
@@ -115,7 +123,7 @@ match `CHG-<NNN>: <gate> approved by <name>`, which C004-IF-003 §9 reads back.
 
 | Reason in the message | When | Stops only the commit |
 |---|---|---|
-| `not a git repository`, `git has no committer identity …`, `HEAD is detached: switch to a branch`, `a merge, rebase or cherry-pick is in progress` | git can make no commit (§4) | yes |
+| `not a git repository`, `git has no committer identity …`, `HEAD is detached: switch to a branch`, `a merge, rebase or cherry-pick is in progress`, `git: <detail>` | git can make no commit (§4) | yes |
 | `staged content: <path>, …` | a file of the list above has an index entry other than HEAD. Staged content of every other path stays staged and stops nothing | yes |
 | `ignored by git: <path>, …` | an untracked file in one of these phase folders that git ignores. The approval covers it, and the project keeps it out of git | yes |
 | `<phase> changed since its approval` | the present content of an earlier phase with the status `approved` differs from its `approved_hash` | no: the phase needs `sdd stale check` and a new approval, or its text back |
@@ -124,7 +132,7 @@ match `CHG-<NNN>: <gate> approved by <name>`, which C004-IF-003 §9 reads back.
 new commit holds them, so over what a fresh checkout gets, by the rule of its record (C010-IF-005 §5). A difference from `approved_hash`
 refuses the commit: `approval recorded, but <phase> changed since its approval`.
 
-**After the approval** the commit can still fail: by that difference, by the `pre-commit` hook, or because the branch kept moving. As today,
+**After the approval** the commit can still fail: by that difference, by the `pre-commit` hook, by another git failure (§4), or because the branch kept moving. As today,
 the approval then stands. The command names each file that the commit would have held or taken out (`not committed: <path>`), the conductor
 tells P-01 the cause, and makes the commit with `sdd commit` on these files once the cause is gone; after a difference the approved text has
 to be back first, or the phase is approved again. Where the constitution has no rule on record commits, P-01 makes it. The time of the

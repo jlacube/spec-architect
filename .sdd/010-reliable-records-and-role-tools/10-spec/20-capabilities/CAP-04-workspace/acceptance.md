@@ -496,6 +496,7 @@ Scenario Outline: C010-TS-444 — where git can make no commit
     | without a committer identity                             | the missing committer identity                           |
     | with a merge in progress                                 | that a merge, rebase or cherry-pick is in progress       |
     | with a detached HEAD                                     | that HEAD is detached                                    |
+    | with a "pre-commit" hook and a stand-in for git on PATH that has no "hook run" | what git said about it, after "git: ", and no veto of a hook |
 ```
 
 ```gherkin
@@ -592,6 +593,7 @@ Scenario: C010-TS-433 — the duty in the conductor text
   Then it tells the conductor to commit with the commit verb, before it ends its turn, the records that an "sdd" command changed in a change that awaits no gate, and the constitution after an approval at gate G0
   And it says that this holds only where the constitution allows record commits
   And it tells the conductor to give P-01 the file and the cause when the verb refuses
+  And it tells the conductor, after a commit whose index could not follow, to give P-01 the files and the command of the warning at once and to say that nobody may commit before
   And no text tells the conductor to ask P-01 to commit records, or to push
 ```
 
@@ -703,6 +705,10 @@ Scenario Outline: C010-TS-441 — another session's work in both kinds of commit
     | a commit hook that stages "dist/out.js"                                   | the gate commit of "10-spec" of 002 | the call fails, or the commit does not hold "dist/out.js"            |
     | a commit of "src/b.ts" by the second session between check and commit     | the commit verb on "change.md" of 001 | the commit holds that file only                                    |
     | a commit of "src/b.ts" by the second session between check and commit     | the gate commit of "10-spec" of 002 | the commit holds no file of "src/"                                   |
+    | the index lock taken by another git process between check and commit, and kept | the commit verb on "change.md" of 001 | no commit is made, and the call fails with "ERR-CLI-035" and a cause that starts with "git: " |
+    | the index lock taken by another git process between check and commit, and kept | the gate commit of "10-spec" of 002 | no commit is made, the approval is recorded, and the call fails with "ERR-CLI-018", a cause that starts with "git: " and the name of each file that is not committed |
+    | an index file that another program holds open, so that it cannot be replaced | the commit verb on "change.md" of 001 | the commit holds that file only, and the call ends with exit code 0 and "WARN-CLI-006", which names that file |
+    | an index file that another program holds open, so that it cannot be replaced | the gate commit of "10-spec" of 002 | the commit holds no file of "src/", and the call ends with exit code 0 and "WARN-CLI-006", which names the committed files |
 ```
 
 ## C010-REQ-411
@@ -724,15 +730,20 @@ Scenario Outline: C010-TS-440 — refused before the approval
     | a detached HEAD                                                        | the detached HEAD                              |
     | a merge in progress                                                    | that a merge, rebase or cherry-pick is in progress |
     | its folder ".git" removed                                              | that the folder is no git repository           |
+    | a "pre-commit" hook and a stand-in for git on PATH that has no "hook run" | what git said about it, after "git: ", and no veto of a hook |
 ```
 
 ```gherkin
-Scenario: C010-TS-445 — staged work of the other session stops nothing
-  Given the gate fixture with the second session at work and "README.md" staged
+Scenario Outline: C010-TS-445 — staged work of the other session, and an old git without a hook, stop nothing
+  Given the gate fixture with the second session at work and "README.md" staged, <git>
   When "sdd gate approve 002 10-spec --commit" runs with P-01's words "Approve"
   Then "10-spec" has the status "approved" and the gate commit is made
   And the commit holds no file outside ".sdd/"
   And "src/a.ts" and "README.md" are still staged with the same content
+  Examples:
+    | git                                                                                  |
+    | and the installed git                                                                |
+    | no "pre-commit" hook and a stand-in for git on PATH that has no "hook run"           |
 ```
 
 ## Coverage
@@ -745,10 +756,10 @@ Scenario: C010-TS-445 — staged work of the other session stops nothing
 | C010-REQ-404 | TS-413 | TS-414 | TS-413, TS-414 (both profiles) | n/a: a refused file is C010-REQ-402, TS-407 | n/a | n/a: a text | TS-414 (text with shell characters) |
 | C010-REQ-405 | TS-415 | TS-416 | TS-415 (half-hour, zero and negative offset) | n/a: no failure mode | n/a | n/a: reads only | n/a: takes no input |
 | C010-REQ-406 | TS-417 | TS-418 | TS-422 (title like a gate subject), TS-443 (no open edit) | TS-421 | n/a | TS-418, TS-420, TS-447 (commit in between) | TS-419, TS-422 |
-| C010-REQ-407 | TS-423 to TS-428 (rows taken) | TS-424 (lite plan), TS-448 and TS-450 (gate commit made later), TS-449 (README) | TS-423 to TS-428 (neighbours refused), TS-448 and TS-429 (removed file), TS-451 (file left out of the call) | TS-430, TS-444 | TS-428 | TS-423 and TS-425 (records of another session), TS-429 (staged) | TS-429 |
+| C010-REQ-407 | TS-423 to TS-428 (rows taken) | TS-424 (lite plan), TS-448 and TS-450 (gate commit made later), TS-449 (README) | TS-423 to TS-428 (neighbours refused), TS-448 and TS-429 (removed file), TS-451 (file left out of the call) | TS-430, TS-444, TS-441 (lock held, index not replaced) | TS-428 | TS-423 and TS-425 (records of another session), TS-429 (staged) | TS-429 |
 | C010-REQ-408 | TS-442 (verb open again) | TS-432 | TS-431 (rule set to not allowed), TS-442 (another section edited) | TS-431, TS-442 | TS-431 (approval by hand) | n/a: reads only before the refusal | TS-431 (rule added without G0) |
 | C010-REQ-409 | TS-434 | TS-433 | TS-435 | TS-436 | TS-435 (no rule) | TS-434 | n/a: misuse of the verb is C010-REQ-407, TS-429 |
-| C010-REQ-410 | TS-437 | TS-438 (new, removed and renamed file), TS-450 (without the commit) | TS-439, TS-446 (first commit) | TS-447 (approval recorded, no commit) | n/a | TS-441, TS-447 | TS-441 (link, commit hook) |
+| C010-REQ-410 | TS-437 | TS-438 (new, removed and renamed file), TS-450 (without the commit) | TS-439, TS-446 (first commit) | TS-447 (approval recorded, no commit), TS-441 (lock held, index not replaced) | n/a | TS-441, TS-447 | TS-441 (link, commit hook) |
 | C010-REQ-411 | TS-445 | TS-440 (state of git, file, earlier phase) | TS-440 (part of a file staged, ignored file) | TS-440 | n/a | TS-445 (second session) | n/a: a refusal before any write |
 
 Notes on `n/a`: **authorization** — the sdd CLI has no roles, and the author of a call is a recorded claim (C010-NG-07); where

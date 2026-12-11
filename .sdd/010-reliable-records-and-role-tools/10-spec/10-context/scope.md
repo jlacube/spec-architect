@@ -44,7 +44,7 @@ The rows of ideation §10 in order.
 | C010-AS-01 | The faults found in rust-agents-sdk are typical for changes of this size | ideation §10, row 1 |
 | C010-AS-02 | CHG-004 is delivered with the interfaces of its approved specification, and `--block` works for every ID type that follows the capability number | ideation §10, row 2 |
 | C010-AS-03 | The estimates of ideation §5 are close enough to decide the cut | ideation §10, row 3 |
-| C010-AS-04 | The sdd CLI can read a text file as each host writes it, whatever its encoding mark and line ends; to be tested before G3 | ideation §10, row 4 |
+| C010-AS-04 | The sdd CLI can read a text file as each host writes it, whatever its encoding mark and line ends; to be tested by a first task of the plan, before the reader of text files is written. Ideation §10 asked for it before G3; it moves behind the gate, and a host that writes another encoding than C010-IF-009 §2 reads would be a defect of C010-REQ-402, with G2 and G3 again | ideation §10, row 4 |
 
 ## 4. Constraints
 | ID | Constraint | Source |
@@ -61,7 +61,7 @@ The rows of ideation §10 in order.
 ## 5. External dependencies
 | Dependency | Version policy | Required? | Used by | License |
 |---|---|---|---|---|
-| git | as today (C001-REQ-816 already runs it) | Only for commits | commit verb, gate commit | external tool, not bundled |
+| git | 2.36 or later for the two commits where the repository has a `pre-commit` hook, because of `git hook run` (C010-IF-010 §4); otherwise as today (C001-REQ-816 already runs it) | Only for commits | commit verb, gate commit | external tool, not bundled |
 | GitHub CLI (`gh`), installed and signed in | none set; the research read the manual of 2.106.1 (C010-R-001) | No: without it only the pull request view is missing | pull request view, started by the host's shell | external tool, not bundled |
 
 ## 6. Open questions of the ideation

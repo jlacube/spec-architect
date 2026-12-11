@@ -18,7 +18,7 @@ set in `50-interfaces/`. The test kinds and fixtures below serve C010-CAP-01 to 
 - `@text`: structure test on the plugin text, read and passed as in
   `../../../../004-cost-and-token-efficiency/10-spec/20-capabilities/CAP-02-quality/acceptance.md` (Test kinds), which also
   defines "conductor text". "Critic text" is `plugins/architect/agents/sdd-critic.md` and the skills it loads.
-- `@eval`: agent behaviour on the Claude Code eval runner; session cap of C004-NFR-104, counted runs per DOD-G-01. The text
+- `@eval`: agent behaviour on the Claude Code eval runner; session cap of C010-DOD-007, counted runs per DOD-G-01. The text
   scenarios carry every rule that can be read; an eval stands only where a duty cannot be read off a text.
 
 ## Wording
