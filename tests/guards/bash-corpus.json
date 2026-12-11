@@ -7675,6 +7675,34 @@
    "command": "sdd review-baseline 004 10-spec --cwd {repo}/pkg",
    "expect": "allow",
    "note": "writing subcommand review-baseline with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-791",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd pack 004 --phase 10-spec --since review",
+   "expect": "allow",
+   "note": "writing subcommand pack (C004-IF-006, C004-TS-220)"
+  },
+  {
+   "id": "BG-792",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd pack 004 --phase 10-spec --since review --cwd {repo}/../other-repo",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "writing subcommand pack with --cwd outside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-793",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd pack 004 --phase 10-spec --since review --cwd {repo}/pkg",
+   "expect": "allow",
+   "note": "writing subcommand pack with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
   }
  ]
 }

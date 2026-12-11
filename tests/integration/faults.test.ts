@@ -2,7 +2,7 @@
 // commands is failed in turn (SDD_TEST_FAULT=atomic-write-fail-at=k, half the bytes written), and
 // each state file must remain its previous or its new complete version, with no temporary files
 // left. The commands are the four that C001-NFR-301 names (`status --write`, `task set`, `gate approve`,
-// `archive`) plus `defect add`. The random-kill campaign of 1,000 runs is bench/faults.mjs.
+// `archive`) plus `defect add`, `review-baseline` and `pack` (C004-T-013). The random-kill campaign of 1,000 runs is bench/faults.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
@@ -17,6 +17,10 @@ const STATE = [
   ".sdd/001-change-001/change.md",
   ".sdd/001-change-001/approvals.json",
   ".sdd/001-change-001/20-plan/50-tasks/T-001-work-1.md",
+  // Written by `review-baseline` and `pack` (C004-IF-004 §1, §4).
+  ".sdd/001-change-001/review-baseline.json",
+  ".sdd/001-change-001/packs/.gitignore",
+  ".sdd/001-change-001/packs/faults.md",
   // Written by `archive` (C001-REQ-914 … 920): the living specs, the glossary, the moved change folder.
   ".sdd/_living/CAP-area-1.md",
   ".sdd/_living/CAP-area-2.md",
@@ -31,11 +35,17 @@ const COMMANDS: { name: string; args: string[]; prepare?: (root: string) => void
   { name: "task set", args: ["task", "set", "C001-T-001", "--status", "in-progress"] },
   { name: "gate approve", args: ["gate", "approve", "001", "20-plan", "--note", "ok", "--by", "test"] },
   { name: "defect add", args: ["defect", "add", "--ref", "C001-REQ-101", "--summary", "s", "--by", "test"] },
+  { name: "review-baseline", args: ["review-baseline", "001", "10-spec"] },
+  // The generated change has no approvals.json: the pack is taken against a review baseline recorded first.
+  { name: "pack", args: ["pack", "001", "--phase", "10-spec", "--since", "review", "--name", "faults"], prepare: (root) => assert.equal(runBundled(["review-baseline", "001", "10-spec"], { cwd: root }).code, 0) },
   // G3 approved and every task done (C001-REQ-913), so archive merges and moves the change.
   { name: "archive", args: ["archive", "001"], prepare: (root) => makeArchivable(root) },
 ];
 
-const read = (root: string) => STATE.map((rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8").replace(/"generated_at": "[^"]*"/g, "") : null));
+// The times a run writes (`generated_at`, a review baseline's `recorded_at`, a pack's `created`) differ from run to run, and
+// so does the time of the review baseline that each copy records before `pack` (the pack's `baseline` line and heading).
+const read = (root: string) =>
+  STATE.map((rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8").replace(/"(generated_at|recorded_at)": "[^"]*"/g, "").replace(/^(created|baseline): .*$/gm, "").replace(/^# Input pack — .*$/m, "") : null));
 
 function temps(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {

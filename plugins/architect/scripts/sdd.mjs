@@ -7369,7 +7369,7 @@ var require_dist = __commonJS({
 });
 
 // src/cli.ts
-import { readFileSync as readFileSync28 } from "node:fs";
+import { readFileSync as readFileSync29 } from "node:fs";
 
 // src/cli/run.ts
 import { parseArgs } from "node:util";
@@ -7640,10 +7640,10 @@ function* matches(name, path, options2) {
   if (/[\\/]/.test(name) || name === "") return;
   const pathext = options2.pathext ?? (options2.env ? envValue(options2.env, "PATHEXT", platform) : void 0) ?? DEFAULT_PATHEXT;
   const names = executableNames(name, platform, pathext);
-  const join39 = platform === "win32" ? win32.join : posix.join;
+  const join40 = platform === "win32" ? win32.join : posix.join;
   for (const dir2 of pathFolders(path, platform))
     for (const n of names) {
-      const file = join39(dir2, n.name);
+      const file = join40(dir2, n.name);
       if (isExecutableFile(file, platform)) yield { file, kind: n.kind };
     }
 }
@@ -7691,8 +7691,8 @@ function transcriptFolder(env, repositoryRoot, home = homedir(), platform = CURR
 }
 
 // src/cli/commands.ts
-import { existsSync as existsSync26, readdirSync as readdirSync12, readFileSync as readFileSync27, statSync as statSync15 } from "node:fs";
-import { basename as basename10, join as join38, resolve as resolve2 } from "node:path";
+import { existsSync as existsSync27, readdirSync as readdirSync12, readFileSync as readFileSync28, statSync as statSync15 } from "node:fs";
+import { basename as basename11, join as join39, resolve as resolve2 } from "node:path";
 
 // src/model/ids.ts
 var ID_TYPES = [
@@ -10473,9 +10473,9 @@ function parseText(text, rel, change, nodes, edges) {
   body.forEach((text2, i) => {
     const line = doc.bodyStartLine + i;
     const own = definedAt.get(line);
-    const fenced = blocks2.inFence(line);
+    const fenced2 = blocks2.inFence(line);
     for (const hit of findIds(text2, change)) {
-      const context = fenced ? "code" : inlineContext(text2, hit.column);
+      const context = fenced2 ? "code" : inlineContext(text2, hit.column);
       if (own?.has(hit.id)) {
         const d = defs.find((x) => x.node.id === hit.id && x.node.line === line);
         if (d?.node.form === "scenario") edges.push({ from: enclosing(line), to: hit.id, kind: "scenario", raw: hit.raw, file: rel, line, context: "text" });
@@ -10503,6 +10503,10 @@ function buildChangeGraph(changeDir) {
   const byId = /* @__PURE__ */ new Map();
   for (const n of nodes) byId.set(n.id, [...byId.get(n.id) ?? [], n]);
   return { change, dir: changeDir, files, nodes, byId, edges };
+}
+function loadWorkspace(root) {
+  const changes = readdirSync(root).filter((name) => /^\d{3}-/.test(name) && statSync3(join3(root, name)).isDirectory()).sort().map((name) => buildChangeGraph(join3(root, name)));
+  return { root, changes };
 }
 
 // src/workspace/ledger.ts
@@ -10608,34 +10612,34 @@ function nextId(dir2, type, options2 = {}) {
   const nnn = changeNumber(dir2);
   const ledger = loadLedger(dir2);
   const listed = ledger.blocks.filter((b) => blockTypes(b).includes(type));
-  let block;
+  let block2;
   let derived = null;
   if (listed.length > 0) {
     if (options2.block === void 0) throw usage("id next", `${type} uses capability blocks; pass --block <capability>`);
     const cap = capabilityId(nnn, options2.block);
-    block = listed.find((b) => capabilityId(nnn, b.capability) === cap);
-    if (!block) throw usage("id next", `no block for ${type} in capability ${cap}`);
+    block2 = listed.find((b) => capabilityId(nnn, b.capability) === cap);
+    if (!block2) throw usage("id next", `no block for ${type} in capability ${cap}`);
   } else if (options2.block !== void 0 && CAPABILITY_TYPES.has(type)) {
     const cap = capabilityId(nnn, options2.block);
     const n = Number(cap.slice(cap.lastIndexOf("-") + 1));
     if (n < 1) throw usage("id next", `--block must name a capability such as CAP-01: ${options2.block}`);
     derived = derivedKey(type, cap);
-    block = { type, from: n * 100 + 1, to: n * 100 + 99, capability: cap };
+    block2 = { type, from: n * 100 + 1, to: n * 100 + 99, capability: cap };
   }
-  const inBlock = (n) => !block || n >= block.from && n <= block.to;
+  const inBlock = (n) => !block2 || n >= block2.from && n <= block2.to;
   const defined = buildChangeGraph(dir2).nodes.filter((n) => n.type === type).map((n) => Number(parseId(n.id)?.seq ?? 0));
-  const counters = block && derived === null ? [block.allocated?.[type] ?? 0] : Object.entries(ledger.allocated).filter(([k]) => k === type || k.startsWith(`${type} `)).map(([, n]) => n);
-  const counter = Math.max(block ? block.from - 1 : 0, ...[...counters, ...defined].filter(inBlock));
+  const counters = block2 && derived === null ? [block2.allocated?.[type] ?? 0] : Object.entries(ledger.allocated).filter(([k]) => k === type || k.startsWith(`${type} `)).map(([, n]) => n);
+  const counter = Math.max(block2 ? block2.from - 1 : 0, ...[...counters, ...defined].filter(inBlock));
   const width = TWO_DIGIT2.has(type) ? 2 : 3;
   const idOf = (n) => formatId({ change: nnn, type, seq: String(n).padStart(width, "0") });
   const free = [];
   for (let seq = counter + 1; free.length < count && inBlock(seq); seq++) if (!ledger.isTombstoned(idOf(seq))) free.push(seq);
-  if (block && free.length < count) {
-    const cap = capabilityId(nnn, block.capability);
-    throw usage("id next", options2.count === void 0 ? `block ${cap} for ${type} is full (${block.from}–${block.to})` : `block ${cap} for ${type} has room for ${free.length} of ${count}`);
+  if (block2 && free.length < count) {
+    const cap = capabilityId(nnn, block2.capability);
+    throw usage("id next", options2.count === void 0 ? `block ${cap} for ${type} is full (${block2.from}–${block2.to})` : `block ${cap} for ${type} has room for ${free.length} of ${count}`);
   }
   const last = free.at(-1);
-  if (block && derived === null) block.allocated = { ...block.allocated ?? {}, [type]: last };
+  if (block2 && derived === null) block2.allocated = { ...block2.allocated ?? {}, [type]: last };
   else ledger.allocated = { ...ledger.allocated, [derived ?? type]: last };
   save(ledger);
   const ids2 = free.map(idOf);
@@ -10862,10 +10866,10 @@ function writeStatus(sddDir, now = /* @__PURE__ */ new Date()) {
     const raw = readFileSync4(sddPath, "utf8");
     if (readStatusBlock(raw.replace(/\r\n/g, "\n")) !== null) {
       const eol = raw.includes("\r\n") ? "\r\n" : "\n";
-      const block = renderStatusBlock(registry).split("\n").join(eol);
+      const block2 = renderStatusBlock(registry).split("\n").join(eol);
       const b = raw.indexOf(STATUS_BEGIN) + STATUS_BEGIN.length;
       const e = raw.indexOf(STATUS_END);
-      const next = raw.slice(0, b) + eol + block + eol + raw.slice(e);
+      const next = raw.slice(0, b) + eol + block2 + eol + raw.slice(e);
       if (next !== raw) {
         writeFileAtomic(sddPath, next);
         sddMdWritten = true;
@@ -11174,8 +11178,8 @@ function initWorkspace(root, options2 = {}) {
     writeTextAtomic(sddMd, renderSddMd(TOOL));
     created.push("SDD.md");
   } else if (options2.force) {
-    const block = readStatusBlock(readFileSync7(sddMd, "utf8"));
-    writeTextAtomic(sddMd, block === null ? renderSddMd(TOOL) : renderSddMd(TOOL, block));
+    const block2 = readStatusBlock(readFileSync7(sddMd, "utf8"));
+    writeTextAtomic(sddMd, block2 === null ? renderSddMd(TOOL) : renderSddMd(TOOL, block2));
     rewritten.push("SDD.md");
   }
   return { root, existed, created, rewritten };
@@ -11372,11 +11376,11 @@ function frontmatterOf(templateText, status2) {
   return { fm: fmLines.join("\n"), title };
 }
 var yamlList = (ids2) => `[${ids2.join(", ")}]`;
-function taskFile(heading, block, nnn) {
+function taskFile(heading, block2, nnn) {
   const m = /^(C\d{3}-T-(\d+))(?:\s+—\s+(.*))?$/.exec(heading);
   if (!m?.[1] || !m[2]) throw usage("change profile", `task heading without a task ID: ${heading}`);
   const fields = /* @__PURE__ */ new Map();
-  for (const l of block) {
+  for (const l of block2) {
     const f = /^\s*- \*\*([^*]+?):\*\*\s?(.*)$/.exec(l);
     if (f?.[1]) fields.set(f[1].trim().toLowerCase(), (f[2] ?? "").trim());
   }
@@ -11401,7 +11405,7 @@ function taskFile(heading, block, nnn) {
     "report: { commit: null, completed_at: null, notes: null }",
     "---"
   ].join("\n");
-  const body = block.join("\n").replace(/^\n+|\n+$/g, "");
+  const body = block2.join("\n").replace(/^\n+|\n+$/g, "");
   return { rel: `20-plan/50-tasks/T-${m[2]}-${slugify(title) || "task"}.md`, text: `${fm}
 # ${heading}
 
@@ -11461,8 +11465,8 @@ ${s.body}`)].filter(Boolean);
         if (starts.length > 0 && starts[0] > 0 && lines2.slice(0, starts[0]).some((l) => l.trim()))
           append("20-plan/00-index.md", plan2.status, lines2.slice(0, starts[0]).join("\n"));
         starts.forEach((st, k) => {
-          const block = lines2.slice(st + 1, starts[k + 1] ?? lines2.length);
-          const t = taskFile(lines2[st].replace(/^### /, ""), block, nnn);
+          const block2 = lines2.slice(st + 1, starts[k + 1] ?? lines2.length);
+          const t = taskFile(lines2[st].replace(/^### /, ""), block2, nnn);
           writes2.set(t.rel, t.text);
         });
         continue;
@@ -11775,13 +11779,13 @@ function acceptanceBlocks(text) {
   for (const h of b.headings) {
     const m = /^(C\d{3})-AC-(\d+)\.\d+\b/.exec(h.text);
     if (h.level !== 4 || !m) continue;
-    const block = [];
+    const block2 = [];
     for (let i = h.line; i <= b.sectionEnd(h.line); i++) {
       if (i > h.line && ls[i - 1].startsWith("|") && !b.inFence(i)) break;
-      block.push(ls[i - 1]);
+      block2.push(ls[i - 1]);
     }
     const key = `${m[1]}-REQ-${m[2]}`;
-    out.set(key, [...out.get(key) ?? [], trimBlank(block)]);
+    out.set(key, [...out.get(key) ?? [], trimBlank(block2)]);
   }
   return out;
 }
@@ -11793,11 +11797,11 @@ function requirements(reqText, accText, slug, kind, change, date) {
   for (const h of b.headings) {
     const m = REQ_HEADING.exec(h.text);
     if (h.level !== 3 || !m) continue;
-    const block = trimBlank(ls.slice(h.line - 1, b.sectionEnd(h.line)));
-    const deltaLine = block.find((l) => /^- \*\*Delta:\*\*/.test(l));
+    const block2 = trimBlank(ls.slice(h.line - 1, b.sectionEnd(h.line)));
+    const deltaLine = block2.find((l) => /^- \*\*Delta:\*\*/.test(l));
     const delta = deltaLine ? deltaLine.replace(/^- \*\*Delta:\*\*\s*/, "").trim() : kind === "greenfield" ? "ADDED" : "";
-    const body = block.slice(1).filter((l) => l !== deltaLine);
-    const entry = [block[0], `- **Source:** ${change}, archived ${date}`, ...body];
+    const body = block2.slice(1).filter((l) => l !== deltaLine);
+    const entry = [block2[0], `- **Source:** ${change}, archived ${date}`, ...body];
     for (const ac of acs.get(m[1]) ?? []) entry.push("", ...ac);
     out.push({ id: m[1], title: m[2].trim(), slug, delta, entry });
   }
@@ -12092,6 +12096,8 @@ var WRITING_COMMANDS = [
   { name: "usage", when: "always", guard: "cwd" },
   // C004-IF-006 §1.2: `check` writes what the trace write, the stale check and the status write write.
   { name: "check", when: "always", guard: "cwd" },
+  // C004-IF-006 §1.2: `packs/<label>.md` and `packs/.gitignore` of the change.
+  { name: "pack", when: "always", guard: "cwd" },
   // C004-IF-006 §1.2: `review-baseline.json` of the change.
   { name: "review-baseline", when: "always", guard: "cwd" }
 ];
@@ -13811,9 +13817,9 @@ function recordApproval(changeDir, phase, approvedAt) {
   return record2;
 }
 
-// src/gate/review-baseline.ts
-import { existsSync as existsSync20, readFileSync as readFileSync17 } from "node:fs";
-import { join as join26 } from "node:path";
+// src/gate/pack.ts
+import { existsSync as existsSync22, mkdirSync as mkdirSync7, readFileSync as readFileSync19 } from "node:fs";
+import { basename as basename9, dirname as dirname13, join as join28 } from "node:path";
 
 // src/usage/record.ts
 import { existsSync as existsSync19, readFileSync as readFileSync16 } from "node:fs";
@@ -14065,22 +14071,54 @@ function buildEntry(i) {
   };
 }
 
+// src/gate/critic-parse.ts
+import { existsSync as existsSync20, readFileSync as readFileSync17 } from "node:fs";
+import { join as join26 } from "node:path";
+function criticReportPath(changeDir, phase) {
+  for (const name of ["90-critic-report.md", "critic-report.md"]) {
+    const p = join26(changeDir, phase, name);
+    if (existsSync20(p)) return p;
+  }
+  return null;
+}
+function criticFindings(changeDir, phase) {
+  const path = criticReportPath(changeDir, phase);
+  if (!path) return [];
+  const lines2 = toLines(readFileSync17(path, "utf8"));
+  const blocks2 = parseBlocks(lines2, 1);
+  const file = `${phase}/${path.slice(path.lastIndexOf(path.includes("\\") ? "\\" : "/") + 1)}`;
+  const out = [];
+  for (const h of blocks2.headings) {
+    const m = /^(CR-\d+)\s*[—–-]\s*(.*)$/.exec(h.text);
+    if (!m) continue;
+    const end = blocks2.sectionEnd(h.line);
+    const field = (name) => blocks2.fields.find((f) => f.line > h.line && f.line <= end && f.name === name)?.value ?? "";
+    const status2 = (/^(open|resolved|waived)\b/i.exec(field("Status").replace(/[*_`]/g, "").trim())?.[1] ?? "open").toLowerCase();
+    out.push({ id: m[1], title: m[2].trim(), severity: field("Severity").replace(/[*_`]/g, "").trim().toLowerCase(), status: status2, file, line: h.line });
+  }
+  return out;
+}
+
+// src/gate/revise.ts
+import { spawnSync as spawnSync3 } from "node:child_process";
+
 // src/gate/review-baseline.ts
+import { existsSync as existsSync21, readFileSync as readFileSync18 } from "node:fs";
+import { join as join27 } from "node:path";
 var REVIEW_BASELINE_FILE = "review-baseline.json";
 function readReviewBaselines(changeDir) {
-  const p = join26(changeDir, REVIEW_BASELINE_FILE);
-  return existsSync20(p) ? JSON.parse(readFileSync17(p, "utf8")) : {};
+  const p = join27(changeDir, REVIEW_BASELINE_FILE);
+  return existsSync21(p) ? JSON.parse(readFileSync18(p, "utf8")) : {};
 }
 function recordReviewBaseline(changeDir, phase, now = /* @__PURE__ */ new Date()) {
   const record2 = { recorded_at: isoTime(Math.floor(now.getTime() / 1e3) * 1e3), ids: idHashes(changeDir, phase) };
   const all = { ...readReviewBaselines(changeDir), [phase]: record2 };
   const ordered = Object.fromEntries(PHASES2.filter((p) => p in all).map((p) => [p, all[p]]));
-  writeTextAtomic(join26(changeDir, REVIEW_BASELINE_FILE), JSON.stringify(ordered, null, 2) + "\n");
+  writeTextAtomic(join27(changeDir, REVIEW_BASELINE_FILE), JSON.stringify(ordered, null, 2) + "\n");
   return record2;
 }
 
 // src/gate/revise.ts
-import { spawnSync as spawnSync3 } from "node:child_process";
 var sorted = (xs) => [...xs].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
 function changedIds(changeDir, phase, baseline, graph = buildChangeGraph(changeDir)) {
   const now = nodeHashes(graph.nodes, phase);
@@ -14189,46 +14227,121 @@ function impactLines(i) {
   return [`Impact since last approval: ${changes.join(" · ") || "no ID changed"}`, `Downstream: ${i.downstream.join(", ") || "none"}`];
 }
 
+// src/gate/pack.ts
+var PACKS_DIR = "packs";
+var LABEL = /^[a-z0-9-]{1,40}$/;
+function defaultLabel(phase, since, now) {
+  const t = isoTime(Math.floor(now.getTime() / 1e3) * 1e3);
+  return `${phase}-${sinceKind(since)}-${t.slice(0, 10).replace(/-/g, "")}-${t.slice(11, 19).replace(/:/g, "")}`;
+}
+function namedIds(graph, entries2) {
+  const ids2 = /* @__PURE__ */ new Set();
+  for (const entry of entries2) {
+    const hits = findIds(entry, graph.change);
+    const id = hits.length === 1 && hits[0].raw === entry ? hits[0].id : null;
+    if (id === null || !graph.byId.has(id)) return { bad: entry };
+    ids2.add(id);
+  }
+  return { ids: [...ids2].sort(compareIds) };
+}
+var fenceFor = (text) => "`".repeat(Math.max(3, ...[...text.matchAll(/`+/g)].map((m) => m[0].length + 1)));
+var fenced = (text) => {
+  const fence = fenceFor(text);
+  return [`${fence}text`, text, fence];
+};
+function block(file, from, to) {
+  const lines2 = toLines(readFileSync19(file, "utf8")).slice(from - 1, to);
+  while (lines2.length > 0 && lines2.at(-1).trim() === "") lines2.pop();
+  return lines2.join("\n");
+}
+function writePack(changeDir, phase, since, named, label, now = /* @__PURE__ */ new Date()) {
+  const base = phaseBaseline(changeDir, phase, since);
+  if ("missing" in base) throw new CliError("ERR-CLI-023", { baseline: since, phase, reason: base.missing });
+  const graph = buildChangeGraph(changeDir);
+  const c = changedIds(changeDir, phase, base.ids, graph);
+  const changed = [...c.added, ...c.modified];
+  const inC = new Set(changed);
+  const n = named.filter((id) => !inC.has(id));
+  const links = linkedIds(graph, [...changed, ...n]);
+  const linkedTo = /* @__PURE__ */ new Map();
+  for (const [id, others2] of links) for (const other of others2) linkedTo.set(other, [...linkedTo.get(other) ?? [], id]);
+  let others;
+  const definition = (id, inPhase) => {
+    const own = graph.byId.get(id) ?? [];
+    const node = (inPhase ? own.find((x) => x.file.startsWith(`${phase}/`)) : void 0) ?? own[0];
+    if (node) return { node, folder: null, dir: changeDir };
+    others ??= loadWorkspace(dirname13(changeDir)).changes.filter((g) => g.dir !== changeDir);
+    for (const g of others) {
+      const x = g.byId.get(id)?.[0];
+      if (x) return { node: x, folder: basename9(g.dir), dir: g.dir };
+    }
+    return null;
+  };
+  const entry = (id, inPhase, suffix = "") => {
+    const d = definition(id, inPhase);
+    if (!d) return [`\`${id}\`${suffix}`];
+    const file = d.folder === null ? d.node.file : `.sdd/${d.folder}/${d.node.file}`;
+    return [`\`${id}\` — \`${file}:${d.node.line}\`${suffix}`, ...fenced(block(join28(d.dir, ...d.node.file.split("/")), d.node.startLine, d.node.endLine))];
+  };
+  const orNone = (lines2) => lines2.length > 0 ? lines2 : ["none"];
+  const sorted2 = (ids2) => [...ids2].sort(compareIds);
+  const linked = sorted2([...linkedTo.keys()]);
+  const findings = criticFindings(changeDir, phase).filter((f) => f.status === "open");
+  const report = criticReportPath(changeDir, phase);
+  const reportBlocks = report ? parseBlocks(toLines(readFileSync19(report, "utf8")), 1) : null;
+  const findingLines = findings.flatMap((f) => [`\`${f.id}\` — ${f.severity} — \`${f.file}:${f.line}\``, ...fenced(block(report, f.line, reportBlocks.sectionEnd(f.line)))]);
+  const kind = sinceKind(since);
+  const change = `CHG-${graph.change}`;
+  const text = [
+    "---",
+    "artifact: input-pack",
+    `change: ${change}`,
+    `phase: ${phase}`,
+    "generated: true",
+    `baseline: { kind: ${kind}, ref: ${JSON.stringify(base.ref)} }`,
+    `created: ${isoTime(Math.floor(now.getTime() / 1e3) * 1e3)}`,
+    `ids: [${named.join(", ")}]`,
+    "---",
+    `# Input pack — ${change} ${phase} since ${sinceLabel(kind, base.ref)}`,
+    "",
+    "Generated by `sdd pack`; outside every approval hash. Open the files for more context.",
+    "",
+    "## 1. Changed IDs",
+    "### Added",
+    ...orNone(sorted2(c.added).flatMap((id) => entry(id, true))),
+    "### Modified",
+    ...orNone(sorted2(c.modified).flatMap((id) => entry(id, true))),
+    "### Removed",
+    ...orNone(sorted2(c.removed).map((id) => `- \`${id}\``)),
+    "",
+    "## 2. Named IDs",
+    ...orNone(sorted2(n).flatMap((id) => entry(id, false))),
+    "",
+    "## 3. Linked IDs",
+    ...orNone(linked.flatMap((id) => entry(id, false, ` — linked to ${sorted2(linkedTo.get(id)).map((x) => `\`${x}\``).join(", ")}`))),
+    "",
+    "## 4. Open findings",
+    ...orNone(findingLines),
+    ""
+  ].join("\n");
+  const dir2 = join28(changeDir, PACKS_DIR);
+  mkdirSync7(dir2, { recursive: true });
+  const path = join28(dir2, `${label}.md`);
+  writeTextAtomic(path, text);
+  if (!existsSync22(join28(dir2, ".gitignore"))) writeTextAtomic(join28(dir2, ".gitignore"), "*\n");
+  return { path, bytes: Buffer.byteLength(text, "utf8"), changed: changed.length, named: n.length, linked: linked.length, removed: c.removed.length, findings: findings.length };
+}
+
 // src/gate/gate.ts
 import { execFileSync } from "node:child_process";
-import { readFileSync as readFileSync19 } from "node:fs";
-import { basename as basename9, join as join28 } from "node:path";
-
-// src/gate/critic-parse.ts
-import { existsSync as existsSync21, readFileSync as readFileSync18 } from "node:fs";
-import { join as join27 } from "node:path";
-function criticReportPath(changeDir, phase) {
-  for (const name of ["90-critic-report.md", "critic-report.md"]) {
-    const p = join27(changeDir, phase, name);
-    if (existsSync21(p)) return p;
-  }
-  return null;
-}
-function criticFindings(changeDir, phase) {
-  const path = criticReportPath(changeDir, phase);
-  if (!path) return [];
-  const lines2 = toLines(readFileSync18(path, "utf8"));
-  const blocks2 = parseBlocks(lines2, 1);
-  const file = `${phase}/${path.slice(path.lastIndexOf(path.includes("\\") ? "\\" : "/") + 1)}`;
-  const out = [];
-  for (const h of blocks2.headings) {
-    const m = /^(CR-\d+)\s*[—–-]\s*(.*)$/.exec(h.text);
-    if (!m) continue;
-    const end = blocks2.sectionEnd(h.line);
-    const field = (name) => blocks2.fields.find((f) => f.line > h.line && f.line <= end && f.name === name)?.value ?? "";
-    const status2 = (/^(open|resolved|waived)\b/i.exec(field("Status").replace(/[*_`]/g, "").trim())?.[1] ?? "open").toLowerCase();
-    out.push({ id: m[1], title: m[2].trim(), severity: field("Severity").replace(/[*_`]/g, "").trim().toLowerCase(), status: status2, file, line: h.line });
-  }
-  return out;
-}
-
-// src/gate/gate.ts
+import { readFileSync as readFileSync20 } from "node:fs";
+import { basename as basename10, join as join29 } from "node:path";
 function readChange(changeDir) {
-  const text = readFileSync19(join28(changeDir, "change.md"), "utf8");
+  const text = readFileSync20(join29(changeDir, "change.md"), "utf8");
   const fm = splitFrontmatter(text).data ?? {};
   return { text, fm, phases: fm["phases"] ?? {} };
 }
-var nnnOf = (changeDir) => basename9(changeDir).slice(0, 3);
+var nnnOf = (changeDir) => basename10(changeDir).slice(0, 3);
 var phaseStatus = (s, phase) => String(s.phases[phase]?.["status"] ?? "not-started");
 function lintPhase(ctx) {
   return lintWorkspace(ctx.root, { change: nnnOf(ctx.changeDir), phase: ctx.phase, cwd: ctx.root, rules: ctx.rules, tool: ctx.tool }).findings;
@@ -14246,7 +14359,7 @@ function revisionImpact(ctx) {
 function gateSummary(ctx) {
   const s = readChange(ctx.changeDir);
   const t = buildTrace(ctx.changeDir);
-  const files = phaseFiles(join28(ctx.changeDir, ctx.phase));
+  const files = phaseFiles(join29(ctx.changeDir, ctx.phase));
   const counts = /* @__PURE__ */ new Map();
   for (const n of t.doc.nodes) if (n.file.startsWith(`${ctx.phase}/`)) counts.set(n.type, (counts.get(n.type) ?? 0) + 1);
   const coverage2 = coverageFor(ctx.changeDir, ctx.phase);
@@ -14331,7 +14444,7 @@ function approve(ctx, o) {
     waivers.length > 0 ? waivers.map((w) => w.item).join(", ") : "none",
     o.usage ?? "unavailable"
   ]);
-  writeTextAtomic(join28(ctx.changeDir, "change.md"), text);
+  writeTextAtomic(join29(ctx.changeDir, "change.md"), text);
   return { hash: record2.hash, approvedBy, date, waivers };
 }
 function record(ctx, decision, note, today) {
@@ -14347,12 +14460,12 @@ function record(ctx, decision, note, today) {
     text = setTopLevel(text, "stopped", `{ reason: ${JSON.stringify(note)}, date: ${date} }`);
   }
   text = appendGateLog(text, [date, GATES[ctx.phase], decision === "revise" ? "**Revise**" : "**Stop**", `"${note}"`, "none", "unavailable"]);
-  writeTextAtomic(join28(ctx.changeDir, "change.md"), text);
+  writeTextAtomic(join29(ctx.changeDir, "change.md"), text);
 }
 
 // src/tracking/task.ts
-import { existsSync as existsSync22, readdirSync as readdirSync9, readFileSync as readFileSync20 } from "node:fs";
-import { join as join29 } from "node:path";
+import { existsSync as existsSync23, readdirSync as readdirSync9, readFileSync as readFileSync21 } from "node:fs";
+import { join as join30 } from "node:path";
 var TASK_STATUSES = ["todo", "in-progress", "blocked", "done", "dropped"];
 var TRANSITIONS = {
   todo: ["in-progress", "dropped", "done"],
@@ -14362,24 +14475,24 @@ var TRANSITIONS = {
   dropped: []
 };
 function findTask(changeDir, id) {
-  const dir2 = join29(changeDir, "20-plan", "50-tasks");
-  if (existsSync22(dir2))
+  const dir2 = join30(changeDir, "20-plan", "50-tasks");
+  if (existsSync23(dir2))
     for (const name of readdirSync9(dir2).filter((n) => n.endsWith(".md"))) {
-      const path = join29(dir2, name);
-      const text = readFileSync20(path, "utf8");
+      const path = join30(dir2, name);
+      const text = readFileSync21(path, "utf8");
       const fm = splitFrontmatter(text).data ?? {};
       if (fm["id"] !== id) continue;
       const deps = Array.isArray(fm["depends_on"]) ? fm["depends_on"].map(String) : [];
       return { path, text, status: String(fm["status"] ?? "todo"), report: fm["report"] ?? {}, dependsOn: deps, lite: false };
     }
-  const plan2 = join29(changeDir, "20-plan", "plan.md");
-  if (existsSync22(plan2)) {
+  const plan2 = join30(changeDir, "20-plan", "plan.md");
+  if (existsSync23(plan2)) {
     const node = buildChangeGraph(changeDir).nodes.find((n) => n.id === id && n.file === "20-plan/plan.md");
     if (node) {
       const field = (name) => node.fields.find((f) => f.name === name)?.value ?? "";
       return {
         path: plan2,
-        text: readFileSync20(plan2, "utf8"),
+        text: readFileSync21(plan2, "utf8"),
         status: field("Status") || "todo",
         report: { commit: field("Commit") || null, notes: field("Notes") || null, completed_at: field("Completed at") || null },
         dependsOn: field("Depends on").split(/[,\s]+/).filter((x) => /-T-/.test(x)),
@@ -14447,16 +14560,16 @@ function setTask(changeDir, id, o) {
 }
 
 // src/tracking/defect.ts
-import { readFileSync as readFileSync21 } from "node:fs";
-import { join as join30 } from "node:path";
+import { readFileSync as readFileSync22 } from "node:fs";
+import { join as join31 } from "node:path";
 function read(changeDir) {
-  const text = readFileSync21(join30(changeDir, "change.md"), "utf8");
+  const text = readFileSync22(join31(changeDir, "change.md"), "utf8");
   const fm = splitFrontmatter(text).data ?? {};
   const list = Array.isArray(fm["defects"]) ? fm["defects"] : [];
   return { text, defects: list.map((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v instanceof Date ? v.toISOString().slice(0, 10) : v]))) };
 }
 function write(changeDir, text, defects) {
-  writeTextAtomic(join30(changeDir, "change.md"), setTopLevel(text, "defects", listYaml(defects)));
+  writeTextAtomic(join31(changeDir, "change.md"), setTopLevel(text, "defects", listYaml(defects)));
 }
 function addDefect(changeDir, ref, summary, reporter, today = isoDate()) {
   const { text, defects } = read(changeDir);
@@ -14489,11 +14602,11 @@ function reopenDefect(changeDir, id) {
 }
 
 // src/gate/stale.ts
-import { readFileSync as readFileSync22 } from "node:fs";
-import { join as join31 } from "node:path";
+import { readFileSync as readFileSync23 } from "node:fs";
+import { join as join32 } from "node:path";
 function staleCheck(changeDir, write2) {
-  const path = join31(changeDir, "change.md");
-  const text = readFileSync22(path, "utf8");
+  const path = join32(changeDir, "change.md");
+  const text = readFileSync23(path, "utf8");
   const phases = splitFrontmatter(text).data?.["phases"] ?? {};
   const checks = [];
   let staleFrom = false;
@@ -14521,7 +14634,7 @@ function staleCheck(changeDir, write2) {
 }
 
 // src/cli/check.ts
-import { join as join32 } from "node:path";
+import { join as join33 } from "node:path";
 var traceFails = (r) => r.coverage.some((c) => c.gaps.length > 0) || r.dagOk === false;
 function staleStep(dir2) {
   return staleCheck(dir2, true).flatMap((p) => {
@@ -14546,7 +14659,7 @@ function runCheck(root, dir2, lintOptions, onStep) {
   const lint2 = step("lint", () => lintWorkspace(root, lintOptions), (r) => ({ errors: r.summary.error }));
   const traced = step("trace", () => trace(dir2, { write: true }), (r) => ({ written: r.written.length }));
   const stale = step("stale", () => staleStep(dir2), (r) => ({ stale: r.length }));
-  step("status", () => writeStatus(join32(root, ".sdd")), (r) => ({ changes: r.registry.changes.length }));
+  step("status", () => writeStatus(join33(root, ".sdd")), (r) => ({ changes: r.registry.changes.length }));
   return { lint: lint2, trace: traced, stale };
 }
 var errorsOf = (r) => r.lint.findings.filter((f) => f.severity === "error");
@@ -14567,9 +14680,9 @@ function checkJson(r) {
 
 // src/cli/host-version.ts
 import { spawnSync as spawnSync4 } from "node:child_process";
-import { readFileSync as readFileSync23, realpathSync as realpathSync2 } from "node:fs";
+import { readFileSync as readFileSync24, realpathSync as realpathSync2 } from "node:fs";
 import { homedir as homedir2 } from "node:os";
-import { dirname as dirname13, join as join33 } from "node:path";
+import { dirname as dirname14, join as join34 } from "node:path";
 var HOSTS = ["opencode", "vscode", "vscode-insiders"];
 var PROBES = {
   opencode: { command: "opencode", args: ["--version"] },
@@ -14582,7 +14695,7 @@ var VERSION2 = /\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?/;
 function runAt(p) {
   const match = findOnPath(p.command, pathValue(process.env), { env: process.env });
   if (match === null) return null;
-  const opts = { encoding: "utf8", windowsHide: true, timeout: 3e4, cwd: dirname13(match.file), stdio: ["ignore", "pipe", "pipe"] };
+  const opts = { encoding: "utf8", windowsHide: true, timeout: 3e4, cwd: dirname14(match.file), stdio: ["ignore", "pipe", "pipe"] };
   const r = match.kind === "shim" ? spawnSync4(windowsShell(), ["/d", "/s", "/c", `""${match.file}" ${p.args.join(" ")}"`], { ...opts, windowsVerbatimArguments: true }) : spawnSync4(match.file, [...p.args], opts);
   if (r.error || r.status !== 0) return null;
   return { stdout: r.stdout, file: match.file };
@@ -14611,14 +14724,14 @@ function builtinCopilotDirs(match, commit) {
     file = realpathSync2(match);
   } catch {
   }
-  const install = dirname13(dirname13(file));
+  const install = dirname14(dirname14(file));
   const tail = ["resources", "app", "extensions", "copilot"];
-  return [...commit === null ? [] : [join33(install, commit.slice(0, 10), ...tail)], join33(install, ...tail), join33(install, "extensions", "copilot")];
+  return [...commit === null ? [] : [join34(install, commit.slice(0, 10), ...tail)], join34(install, ...tail), join34(install, "extensions", "copilot")];
 }
 function readCopilotChatPackage(dir2) {
   let doc;
   try {
-    doc = JSON.parse(readFileSync23(join33(dir2, "package.json"), "utf8"));
+    doc = JSON.parse(readFileSync24(join34(dir2, "package.json"), "utf8"));
   } catch {
     return null;
   }
@@ -14677,12 +14790,12 @@ function parseJsonc(text) {
 }
 function userSettingsPath(insiders, env = process.env) {
   const home = env["HOME"] ?? env["USERPROFILE"] ?? homedir2();
-  return join33(userConfigDir(env, home), insiders ? "Code - Insiders" : "Code", "User", "settings.json");
+  return join34(userConfigDir(env, home), insiders ? "Code - Insiders" : "Code", "User", "settings.json");
 }
 function useHooks(file) {
   let text;
   try {
-    text = readFileSync23(file, "utf8");
+    text = readFileSync24(file, "utf8");
   } catch (err) {
     return err.code === "ENOENT" ? "missing" : "unusable";
   }
@@ -14693,7 +14806,7 @@ function useHooks(file) {
   return typeof v === "boolean" ? v : "unusable";
 }
 function hooksState(cwd, insiders, env = process.env) {
-  const workspace = useHooks(join33(findRepositoryRoot(cwd), ".vscode", "settings.json"));
+  const workspace = useHooks(join34(findRepositoryRoot(cwd), ".vscode", "settings.json"));
   const value2 = workspace === "missing" || workspace === "unset" ? useHooks(userSettingsPath(insiders, env)) : workspace;
   if (value2 === true) return { state: "enabled" };
   if (value2 === false) return { state: "disabled", source: "chat.useHooks" };
@@ -14728,13 +14841,13 @@ function hostVersionsJson(r) {
 }
 
 // src/cli/template-cmd.ts
-import { join as join34 } from "node:path";
+import { join as join35 } from "node:path";
 function isProfile(p) {
   return TEMPLATE_PROFILES.includes(p);
 }
 function options(cwd) {
   const root = findWorkspace(cwd);
-  return root === null ? {} : { sddDir: join34(root, ".sdd") };
+  return root === null ? {} : { sddDir: join35(root, ".sdd") };
 }
 function templateShow(ctx) {
   const arg = ctx.args["template"];
@@ -14755,8 +14868,8 @@ function templateList(ctx) {
 }
 
 // src/usage/index.ts
-import { existsSync as existsSync25, readdirSync as readdirSync11, readFileSync as readFileSync26 } from "node:fs";
-import { join as join37 } from "node:path";
+import { existsSync as existsSync26, readdirSync as readdirSync11, readFileSync as readFileSync27 } from "node:fs";
+import { join as join38 } from "node:path";
 
 // src/usage/assign.ts
 function changeOfTurn(t, previous, windows) {
@@ -14974,8 +15087,8 @@ function namedChange(p, changes, stateOf) {
 }
 
 // src/usage/reader.ts
-import { closeSync as closeSync2, existsSync as existsSync23, openSync as openSync2, readdirSync as readdirSync10, readFileSync as readFileSync24, readSync, statSync as statSync14 } from "node:fs";
-import { join as join35 } from "node:path";
+import { closeSync as closeSync2, existsSync as existsSync24, openSync as openSync2, readdirSync as readdirSync10, readFileSync as readFileSync25, readSync, statSync as statSync14 } from "node:fs";
+import { join as join36 } from "node:path";
 var BUFFER_SIZE = 1024 * 1024;
 var COMMANDS = new Set(["new", "ideate", "specify", "plan", "revise"].map((c) => `/architect:${c}`));
 var VERBS = /* @__PURE__ */ new Set(["change revise", "change stop", "gate record", "gate approve"]);
@@ -15157,9 +15270,9 @@ function roleOf(agentType) {
 function readDispatch(file, session, counts) {
   let role = "other";
   const meta = file.replace(/\.jsonl$/, ".meta.json");
-  if (existsSync23(meta)) {
+  if (existsSync24(meta)) {
     try {
-      role = roleOf(obj(JSON.parse(readFileSync24(meta, "utf8")))?.["agentType"]);
+      role = roleOf(obj(JSON.parse(readFileSync25(meta, "utf8")))?.["agentType"]);
     } catch {
       role = "other";
     }
@@ -15208,7 +15321,7 @@ function jsonlUnder(dir2, out = []) {
     return out;
   }
   for (const e of entries2) {
-    const p = join35(dir2, e.name);
+    const p = join36(dir2, e.name);
     if (e.isDirectory()) jsonlUnder(p, out);
     else if (e.name.endsWith(".jsonl")) out.push(p);
   }
@@ -15225,7 +15338,7 @@ function readTranscripts(folder, o) {
   for (const name of names) {
     const session = name.slice(0, -".jsonl".length);
     if (o.skip?.has(session)) continue;
-    const file = join35(folder, name);
+    const file = join36(folder, name);
     if (!o.allMainSessions && !inPeriod(mtimeOf(file))) continue;
     files++;
     sessions.push(session);
@@ -15233,8 +15346,8 @@ function readTranscripts(folder, o) {
     if (facts) mains.push(facts);
   }
   for (const session of o.mainSessionsOnly ? [] : readdirSync10(folder).filter((n) => !n.endsWith(".jsonl")).sort()) {
-    const sub = join35(folder, session, "subagents");
-    if (!existsSync23(sub)) continue;
+    const sub = join36(folder, session, "subagents");
+    if (!existsSync24(sub)) continue;
     for (const file of jsonlUnder(sub).sort()) {
       if (!inPeriod(mtimeOf(file))) continue;
       files++;
@@ -15250,8 +15363,8 @@ function readTrace(passes, ms) {
 }
 
 // src/usage/setting.ts
-import { existsSync as existsSync24, readFileSync as readFileSync25 } from "node:fs";
-import { join as join36 } from "node:path";
+import { existsSync as existsSync25, readFileSync as readFileSync26 } from "node:fs";
+import { join as join37 } from "node:path";
 var SETTING_ROW = "Read session usage";
 function visibleText(text) {
   const blank = (s) => s.replace(/[^\n]/g, "");
@@ -15285,11 +15398,11 @@ function usageSettingValue(constitution) {
   return null;
 }
 function usageReadingOn(root) {
-  const file = join36(root, ".sdd", "_constitution", "constitution.md");
-  if (!existsSync24(file)) return false;
+  const file = join37(root, ".sdd", "_constitution", "constitution.md");
+  if (!existsSync25(file)) return false;
   let text;
   try {
-    text = readFileSync25(file, "utf8");
+    text = readFileSync26(file, "utf8");
   } catch {
     return false;
   }
@@ -15350,9 +15463,9 @@ var Workspace = class {
     this.#folder = folder;
     this.#record = record2;
     for (const archived of [true, false]) {
-      const base = archived ? join37(root, ".sdd", "_archive") : join37(root, ".sdd");
-      if (!existsSync25(base)) continue;
-      for (const d of readdirSync11(base, { withFileTypes: true })) if (d.isDirectory() && /^\d{3}-/.test(d.name)) this.#dirs.set(d.name.slice(0, 3), { dir: join37(base, d.name), archived });
+      const base = archived ? join38(root, ".sdd", "_archive") : join38(root, ".sdd");
+      if (!existsSync26(base)) continue;
+      for (const d of readdirSync11(base, { withFileTypes: true })) if (d.isDirectory() && /^\d{3}-/.test(d.name)) this.#dirs.set(d.name.slice(0, 3), { dir: join38(base, d.name), archived });
     }
   }
   get mains() {
@@ -15388,8 +15501,8 @@ var Workspace = class {
   rows(nnn) {
     let rows = this.#rows.get(nnn);
     if (!rows) {
-      const file = join37(this.#dirs.get(nnn)?.dir ?? this.#root, "change.md");
-      this.#rows.set(nnn, rows = this.#dirs.has(nnn) && existsSync25(file) ? gateLogRows(readFileSync26(file, "utf8")) : []);
+      const file = join38(this.#dirs.get(nnn)?.dir ?? this.#root, "change.md");
+      this.#rows.set(nnn, rows = this.#dirs.has(nnn) && existsSync26(file) ? gateLogRows(readFileSync27(file, "utf8")) : []);
     }
     return rows;
   }
@@ -15492,8 +15605,8 @@ function usageReport(root, change, env) {
   const now = Date.now();
   const nnn = change.slice("CHG-".length);
   const folder = transcriptFolder(env, findRepositoryRoot(root));
-  const w = new Workspace(root, existsSync25(folder) ? folder : null, record2);
-  if (!existsSync25(folder)) {
+  const w = new Workspace(root, existsSync26(folder) ? folder : null, record2);
+  if (!existsSync26(folder)) {
     report.warnings.push(new CliError("WARN-CLI-002", { folder }));
     const events2 = w.events(nnn);
     const open3 = openWindow(events2, w.windows(nnn), now);
@@ -15557,8 +15670,8 @@ var R = { type: "string", required: true };
 var B = { type: "boolean" };
 var P = (name, optional = false) => optional ? { name, optional } : { name };
 function changeFolders2(root) {
-  const sdd = join38(root, ".sdd");
-  return readdirSync12(sdd).filter((n) => /^\d{3}-/.test(n) && statSync15(join38(sdd, n)).isDirectory()).sort();
+  const sdd = join39(root, ".sdd");
+  return readdirSync12(sdd).filter((n) => /^\d{3}-/.test(n) && statSync15(join39(sdd, n)).isDirectory()).sort();
 }
 function lint(ctx) {
   const { out, root, values } = ctx;
@@ -15596,8 +15709,8 @@ function gateApprove(ctx) {
   if (ctx.values["by"] !== void 0) o.by = ctx.values["by"];
   if (ctx.values["usage"] !== void 0) o.usage = ctx.values["usage"];
   const r = approve(g, o);
-  const sdd = join38(ctx.root, ".sdd");
-  if (existsSync26(join38(sdd, "registry.json"))) writeStatus(sdd);
+  const sdd = join39(ctx.root, ".sdd");
+  if (existsSync27(join39(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`approved: CHG-${ctx.args["NNN"]} ${g.phase} ${r.hash} by ${r.approvedBy} on ${r.date}`);
   for (const w of r.waivers) ctx.out.line(`waived: ${w.item}`);
   if (commit) {
@@ -15615,7 +15728,7 @@ function changeRevise(ctx) {
 }
 function changeStop(ctx) {
   const changeDir = resolveChange(ctx, ctx.args["NNN"]);
-  const current = String(splitFrontmatter(readFileSync27(join38(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
+  const current = String(splitFrontmatter(readFileSync28(join39(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
   record({ root: ctx.root, changeDir, phase: current, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"]);
   refreshRegistry(ctx);
   ctx.out.line(`stopped: CHG-${ctx.args["NNN"]}`);
@@ -15625,8 +15738,8 @@ function gateRecord(ctx) {
   const decision = ctx.values["decision"];
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
   record(gateContext(ctx), decision, ctx.values["note"]);
-  const sdd = join38(ctx.root, ".sdd");
-  if (existsSync26(join38(sdd, "registry.json"))) writeStatus(sdd);
+  const sdd = join39(ctx.root, ".sdd");
+  if (existsSync27(join39(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
   return 0;
 }
@@ -15635,7 +15748,7 @@ function changeOfId(ctx, id) {
   if (nnn === void 0) return null;
   if (ctx.name === "defect add") {
     const folder = changeFolders2(ctx.root).find((f) => f.startsWith(`${nnn}-`));
-    return folder ? join38(ctx.root, ".sdd", folder) : null;
+    return folder ? join39(ctx.root, ".sdd", folder) : null;
   }
   return lookupChange(ctx, nnn);
 }
@@ -15648,27 +15761,27 @@ function isWriting(ctx) {
 }
 function lookupChange(ctx, nnn) {
   const active = changeFolders2(ctx.root).filter((f) => f.startsWith(nnn + "-"));
-  if (active.length === 1) return join38(ctx.root, ".sdd", active[0]);
+  if (active.length === 1) return join39(ctx.root, ".sdd", active[0]);
   if (active.length > 1) throw new CliError("ERR-CLI-002", { NNN: nnn });
   const archived = archivedFolders(ctx.root).filter((f) => f.startsWith(nnn + "-"));
   if (archived.length !== 1) throw new CliError("ERR-CLI-002", { NNN: nnn });
   if (isWriting(ctx) && ctx.name !== "usage") throw new CliError("ERR-CLI-014", { NNN: nnn, "stopped|archived": "archived" });
-  return join38(ctx.root, ".sdd", "_archive", archived[0]);
+  return join39(ctx.root, ".sdd", "_archive", archived[0]);
 }
 function archivedFolders(root) {
-  const dir2 = join38(root, ".sdd", "_archive");
-  if (!existsSync26(dir2)) return [];
-  return readdirSync12(dir2).filter((n) => /^\d{3}-/.test(n) && statSync15(join38(dir2, n)).isDirectory()).sort();
+  const dir2 = join39(root, ".sdd", "_archive");
+  if (!existsSync27(dir2)) return [];
+  return readdirSync12(dir2).filter((n) => /^\d{3}-/.test(n) && statSync15(join39(dir2, n)).isDirectory()).sort();
 }
 function refreshRegistry(ctx) {
-  const sdd = join38(ctx.root, ".sdd");
-  if (existsSync26(join38(sdd, "registry.json"))) writeStatus(sdd);
+  const sdd = join39(ctx.root, ".sdd");
+  if (existsSync27(join39(sdd, "registry.json"))) writeStatus(sdd);
 }
 function taskSet(ctx) {
   const raw = ctx.args["T-ID"];
   const dir2 = /^C\d{3}-/.test(raw) ? changeOfId(ctx, raw) : resolveChange(ctx, void 0);
   if (!dir2) throw new CliError("ERR-CLI-002", { NNN: raw.slice(1, 4) });
-  const id = /^C\d{3}-/.test(raw) ? raw : `C${basename10(dir2).slice(0, 3)}-${raw}`;
+  const id = /^C\d{3}-/.test(raw) ? raw : `C${basename11(dir2).slice(0, 3)}-${raw}`;
   const o = { status: ctx.values["status"] };
   for (const k of ["commit", "note", "reason"]) if (ctx.values[k] !== void 0) o[k] = ctx.values[k];
   const r = setTask(dir2, id, o);
@@ -15680,11 +15793,11 @@ function taskSet(ctx) {
 function defectAdd(ctx) {
   const ref = ctx.values["ref"];
   const dir2 = changeOfId(ctx, ref);
-  const status2 = dir2 ? String(splitFrontmatter(readFileSync27(join38(dir2, "change.md"), "utf8")).data?.["status"] ?? "active") : "";
+  const status2 = dir2 ? String(splitFrontmatter(readFileSync28(join39(dir2, "change.md"), "utf8")).data?.["status"] ?? "active") : "";
   if (!dir2 || status2 === "archived" || !buildChangeGraph(dir2).byId.has(ref)) throw new CliError("ERR-CLI-008", { ID: ref });
   const d = addDefect(dir2, ref, ctx.values["summary"], ctx.values["by"] ?? gitUser(ctx.root));
   refreshRegistry(ctx);
-  ctx.out.line(`${d.id}: open on ${ref} (CHG-${basename10(dir2).slice(0, 3)})`);
+  ctx.out.line(`${d.id}: open on ${ref} (CHG-${basename11(dir2).slice(0, 3)})`);
   return 0;
 }
 function defectClose(ctx) {
@@ -15708,16 +15821,16 @@ function hashCmd(ctx) {
   return 0;
 }
 function staleCmd(ctx) {
-  const sdd = join38(ctx.root, ".sdd");
-  const dirs = ctx.args["NNN"] !== void 0 ? [resolveChange(ctx, ctx.args["NNN"])] : changeFolders2(ctx.root).map((f) => join38(sdd, f));
+  const sdd = join39(ctx.root, ".sdd");
+  const dirs = ctx.args["NNN"] !== void 0 ? [resolveChange(ctx, ctx.args["NNN"])] : changeFolders2(ctx.root).map((f) => join39(sdd, f));
   const results = [];
   for (const dir2 of dirs) {
-    const fm = splitFrontmatter(readFileSync27(join38(dir2, "change.md"), "utf8")).data ?? {};
+    const fm = splitFrontmatter(readFileSync28(join39(dir2, "change.md"), "utf8")).data ?? {};
     if (fm["status"] === "archived") continue;
     results.push({ change: String(fm["id"] ?? dir2), phases: staleCheck(dir2, true) });
   }
   const changed = results.some((r) => r.phases.some((p) => p.stale));
-  if (changed && existsSync26(join38(sdd, "registry.json"))) writeStatus(sdd);
+  if (changed && existsSync27(join39(sdd, "registry.json"))) writeStatus(sdd);
   if (ctx.values["json"]) ctx.out.json({ changes: results });
   else
     for (const r of results)
@@ -15769,11 +15882,26 @@ function changesCmd(ctx) {
   else for (const l of changesLines(since, phases)) ctx.out.line(l);
   return 0;
 }
+function packCmd(ctx) {
+  const since = sinceOf(ctx);
+  const dir2 = resolveChange(ctx, ctx.args["NNN"]);
+  const phase = ctx.values["phase"];
+  const name = ctx.values["name"];
+  if (name !== void 0 && !LABEL.test(name)) throw usage(ctx.name, `--name must match [a-z0-9-]{1,40}: ${name}`);
+  const list = ctx.values["ids"];
+  const named = list === void 0 ? { ids: [] } : namedIds(buildChangeGraph(dir2), list.split(","));
+  if ("bad" in named) throw usage(ctx.name, `--ids entry is not an ID that change ${ctx.args["NNN"]} defines: ${named.bad}`);
+  const now = /* @__PURE__ */ new Date();
+  const r = writePack(dir2, phase, since, named.ids, name ?? defaultLabel(phase, since, now), now);
+  ctx.out.trace("pack.write", { bytes: r.bytes, changed: r.changed, named: r.named, linked: r.linked, removed: r.removed, findings: r.findings });
+  ctx.out.line(relativePath(ctx.root, r.path));
+  return 0;
+}
 function reviewBaselineCmd(ctx) {
   const dir2 = resolveChange(ctx, ctx.args["NNN"]);
   const phase = ctx.args["phase"];
-  if (splitFrontmatter(readFileSync27(join38(dir2, "change.md"), "utf8")).data?.["status"] === "stopped") throw new CliError("ERR-CLI-014", { NNN: ctx.args["NNN"], "stopped|archived": "stopped" });
-  if (!existsSync26(join38(dir2, phase))) throw usage(ctx.name, `the change has no phase folder ${phase}`);
+  if (splitFrontmatter(readFileSync28(join39(dir2, "change.md"), "utf8")).data?.["status"] === "stopped") throw new CliError("ERR-CLI-014", { NNN: ctx.args["NNN"], "stopped|archived": "stopped" });
+  if (!existsSync27(join39(dir2, phase))) throw usage(ctx.name, `the change has no phase folder ${phase}`);
   const r = recordReviewBaseline(dir2, phase);
   ctx.out.line(`review baseline ${phase}: ${Object.keys(r.ids).length} IDs at ${r.recorded_at.slice(0, 16).replace("T", " ")}`);
   return 0;
@@ -15784,13 +15912,13 @@ function resolveChange(ctx, nnn) {
     if (!/^\d{3}$/.test(nnn)) throw usage(ctx.name, `--change must have three digits: ${nnn}`);
     return lookupChange(ctx, nnn);
   }
-  const inside = folders.find((f) => isInside(join38(ctx.root, ".sdd", f), ctx.cwd));
-  if (inside) return join38(ctx.root, ".sdd", inside);
-  if (folders.length === 1) return join38(ctx.root, ".sdd", folders[0]);
+  const inside = folders.find((f) => isInside(join39(ctx.root, ".sdd", f), ctx.cwd));
+  if (inside) return join39(ctx.root, ".sdd", inside);
+  if (folders.length === 1) return join39(ctx.root, ".sdd", folders[0]);
   throw usage(ctx.name, "several changes exist; pass --change <NNN>");
 }
 function status(ctx) {
-  const sdd = join38(ctx.root, ".sdd");
+  const sdd = join39(ctx.root, ".sdd");
   if (ctx.values["write"]) {
     const r = writeStatus(sdd);
     ctx.out.trace("status.write", { adopted: r.adopted, registry: r.registryWritten, sddMd: r.sddMdWritten, changes: r.registry.changes.length });
@@ -15813,7 +15941,7 @@ function status(ctx) {
 function changeNew(ctx) {
   const profile = ctx.values["profile"] ?? "full";
   const kind = ctx.values["kind"] ?? "greenfield";
-  const c = createChange(join38(ctx.root, ".sdd"), ctx.args["title"], { profile, kind });
+  const c = createChange(join39(ctx.root, ".sdd"), ctx.args["title"], { profile, kind });
   ctx.out.trace("change.new", { id: c.id, folder: c.folder, profile, kind });
   ctx.out.line(`${c.id} .sdd/${c.folder}`);
   return 0;
@@ -15821,13 +15949,13 @@ function changeNew(ctx) {
 function changeProfile(ctx) {
   const dir2 = resolveChange(ctx, ctx.args["NNN"]);
   const target = ctx.args["profile"];
-  const current = splitFrontmatter(readFileSync27(join38(dir2, "change.md"), "utf8")).data?.["profile"];
+  const current = splitFrontmatter(readFileSync28(join39(dir2, "change.md"), "utf8")).data?.["profile"];
   if (current === target) {
     ctx.out.line(`CHG-${ctx.args["NNN"]} is already ${target}`);
     return 0;
   }
   if (target === "lite") throw new CliError("ERR-CLI-007");
-  const written = upgradeToFull(dir2, { sddDir: join38(ctx.root, ".sdd") });
+  const written = upgradeToFull(dir2, { sddDir: join39(ctx.root, ".sdd") });
   for (const f of written) ctx.out.line(`written: ${f}`);
   ctx.out.line(`CHG-${ctx.args["NNN"]} upgraded to full`);
   return 0;
@@ -15859,7 +15987,7 @@ function init(ctx) {
   const root = initRoot(ctx.cwd);
   ctx.out.trace("init", { root });
   const r = initWorkspace(root, { force: ctx.values["force"] === true });
-  const where = join38(root, ".sdd");
+  const where = join39(root, ".sdd");
   ctx.out.line(r.existed ? `workspace exists: ${where}` : `created workspace: ${where}`);
   for (const c of r.created) ctx.out.line(`created: ${c}`);
   for (const c of r.rewritten) ctx.out.line(`rewritten: ${c}`);
@@ -15898,7 +16026,7 @@ function archiveCmd(ctx) {
   for (const o of plan2.ops) ctx.out.line(formatOp(o));
   if (dry) return 0;
   applyArchive(ctx.root, plan2);
-  ctx.out.line(`archived: ${plan2.change} → .sdd/_archive/${basename10(dir2)}`);
+  ctx.out.line(`archived: ${plan2.change} → .sdd/_archive/${basename11(dir2)}`);
   return 0;
 }
 function hookPostWrite(ctx) {
@@ -15950,6 +16078,7 @@ var ROWS = [
   { name: "trace", usage: "<NNN> [--write] [--json]", summary: "Build the trace graph; write matrix, open items, trace.json", positionals: [P("NNN", true)], options: { write: B, active: B }, workspace: false, sampleArgs: ["004"], run: traceCmd },
   { name: "check", usage: "<NNN> [--json]", summary: "Lint, trace --write, stale check and status --write in one run", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: checkCmd },
   { name: "changes", usage: "<NNN> --since approval|review|<commit> [--phase <phase>] [--json]", summary: "IDs changed since a baseline, with their linked IDs", positionals: [P("NNN")], options: { since: R, phase: S2 }, workspace: true, sampleArgs: ["004", "--since", "approval"], run: changesCmd },
+  { name: "pack", usage: "<NNN> --phase <phase> --since approval|review|<commit> [--ids <ID>[,<ID>…]] [--name <label>]", summary: "Write the input pack of a phase since a baseline", positionals: [P("NNN")], options: { phase: R, since: R, ids: S2, name: S2 }, workspace: true, sampleArgs: ["004", "--phase", "10-spec", "--since", "approval"], run: packCmd },
   { name: "review-baseline", usage: "<NNN> <phase>", summary: "Store the per-ID hashes of a phase as its review baseline", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: reviewBaselineCmd },
   { name: "gate show", usage: "<NNN> <phase>", summary: "Print the gate summary", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: gateShow },
   { name: "gate approve", usage: '<NNN> <phase> --note "<text>" [--waive <item>]… [--by <name>] [--usage "<text>"] [--commit]', summary: "Approve a phase", positionals: [P("NNN"), P("phase")], options: { note: S2, waive: { type: "string", multiple: true }, by: S2, usage: S2, commit: B }, workspace: true, sampleArgs: ["004", "10-spec", "--note", "n"], run: gateApprove },
@@ -16127,7 +16256,7 @@ process.exitCode = runCli(process.argv.slice(2), {
   stderr: (text) => process.stderr.write(text),
   stdin: () => {
     try {
-      return readFileSync28(0, "utf8");
+      return readFileSync29(0, "utf8");
     } catch {
       return "";
     }

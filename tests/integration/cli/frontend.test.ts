@@ -26,7 +26,6 @@ const PENDING_CODES: Record<string, string> = {
   "WARN-CLI-003": "C004-T-015",
 };
 const PENDING_COMMANDS: Record<string, string> = {
-  pack: "C004-T-013",
   estimate: "C004-T-017",
 };
 // Options of the C004-IF-001 synopsis not accepted yet, as "<command> --<option>", with their task.

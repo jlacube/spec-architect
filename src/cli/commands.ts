@@ -34,6 +34,7 @@ import { trace } from "../trace/write.ts";
 import { commitApproval, commitPreconditions } from "../gate/commit.ts";
 import { GATES } from "../workspace/change-md.ts";
 import { phaseHash } from "../gate/hash.ts";
+import { defaultLabel, LABEL, namedIds, writePack } from "../gate/pack.ts";
 import { recordReviewBaseline } from "../gate/review-baseline.ts";
 import { changesJson, changesLines, changesSince } from "../gate/revise.ts";
 import { approvalBlockers, approve, gateSummary, gitUser, record, type ApproveOptions, type GateContext } from "../gate/gate.ts";
@@ -400,6 +401,26 @@ function changesCmd(ctx: CommandContext): number {
   return 0;
 }
 
+/**
+ * `sdd pack <NNN> --phase <phase> --since approval|review|<commit> [--ids <ID>[,<ID>…]] [--name <label>]` (C004-REQ-405):
+ * writes the input pack of the phase and prints its repository-relative path.
+ */
+function packCmd(ctx: CommandContext): number {
+  const since = sinceOf(ctx);
+  const dir = resolveChange(ctx, ctx.args["NNN"]);
+  const phase = ctx.values["phase"] as string;
+  const name = ctx.values["name"] as string | undefined;
+  if (name !== undefined && !LABEL.test(name)) throw usage(ctx.name, `--name must match [a-z0-9-]{1,40}: ${name}`);
+  const list = ctx.values["ids"] as string | undefined;
+  const named = list === undefined ? { ids: [] } : namedIds(buildChangeGraph(dir), list.split(","));
+  if ("bad" in named) throw usage(ctx.name, `--ids entry is not an ID that change ${ctx.args["NNN"]} defines: ${named.bad}`);
+  const now = new Date();
+  const r = writePack(dir, phase, since, named.ids, name ?? defaultLabel(phase, since, now), now);
+  ctx.out.trace("pack.write", { bytes: r.bytes, changed: r.changed, named: r.named, linked: r.linked, removed: r.removed, findings: r.findings });
+  ctx.out.line(relativePath(ctx.root, r.path));
+  return 0;
+}
+
 /** `sdd review-baseline <NNN> <phase>` (C004-REQ-403). */
 function reviewBaselineCmd(ctx: CommandContext): number {
   const dir = resolveChange(ctx, ctx.args["NNN"]);
@@ -625,6 +646,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "trace", usage: "<NNN> [--write] [--json]", summary: "Build the trace graph; write matrix, open items, trace.json", positionals: [P("NNN", true)], options: { write: B, active: B }, workspace: false, sampleArgs: ["004"], run: traceCmd },
   { name: "check", usage: "<NNN> [--json]", summary: "Lint, trace --write, stale check and status --write in one run", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: checkCmd },
   { name: "changes", usage: "<NNN> --since approval|review|<commit> [--phase <phase>] [--json]", summary: "IDs changed since a baseline, with their linked IDs", positionals: [P("NNN")], options: { since: R, phase: S }, workspace: true, sampleArgs: ["004", "--since", "approval"], run: changesCmd },
+  { name: "pack", usage: "<NNN> --phase <phase> --since approval|review|<commit> [--ids <ID>[,<ID>…]] [--name <label>]", summary: "Write the input pack of a phase since a baseline", positionals: [P("NNN")], options: { phase: R, since: R, ids: S, name: S }, workspace: true, sampleArgs: ["004", "--phase", "10-spec", "--since", "approval"], run: packCmd },
   { name: "review-baseline", usage: "<NNN> <phase>", summary: "Store the per-ID hashes of a phase as its review baseline", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: reviewBaselineCmd },
   { name: "gate show", usage: "<NNN> <phase>", summary: "Print the gate summary", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: gateShow },
   { name: "gate approve", usage: '<NNN> <phase> --note "<text>" [--waive <item>]… [--by <name>] [--usage "<text>"] [--commit]', summary: "Approve a phase", positionals: [P("NNN"), P("phase")], options: { note: S, waive: { type: "string", multiple: true }, by: S, usage: S, commit: B }, workspace: true, sampleArgs: ["004", "10-spec", "--note", "n"], run: gateApprove },

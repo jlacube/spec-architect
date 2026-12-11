@@ -49,6 +49,8 @@ export const WRITING_COMMANDS: readonly WritingCommand[] = [
   { name: "usage", when: "always", guard: "cwd" },
   // C004-IF-006 §1.2: `check` writes what the trace write, the stale check and the status write write.
   { name: "check", when: "always", guard: "cwd" },
+  // C004-IF-006 §1.2: `packs/<label>.md` and `packs/.gitignore` of the change.
+  { name: "pack", when: "always", guard: "cwd" },
   // C004-IF-006 §1.2: `review-baseline.json` of the change.
   { name: "review-baseline", when: "always", guard: "cwd" },
 ];

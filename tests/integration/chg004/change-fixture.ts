@@ -1,6 +1,7 @@
 // The fixture change 001 of CHG-004 (test plan, change-001). idWorkspace(): its "ids.json" records the REQ sequence up
 // to 11 (C004-TS-401 to C004-TS-404). specFixture() and approvedFixture(): the fixtures of the same names of
 // `CAP-02-quality/acceptance.md`, made with the bundled CLI.
+import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { IDEATION_SECTIONS } from "../../../src/lint/rules/ide-001.ts";
@@ -196,3 +197,73 @@ export function changes(f: ChangeFixture, since: string): { doc: Changes; ids: {
 
 /** What the fix-round edits change: the scenario added in the block of C001-AC-101.1 modifies that criterion too (C004-IF-004 §2). */
 export const FIX_ROUND = { added: ["C001-TS-103"], modified: ["C001-AC-101.1", "C001-REQ-101"], removed: ["C001-REQ-102"] };
+
+const finding = (id: string, title: string, severity: string, ref: string, status: string) =>
+  `### ${id} — ${title}\n- **Severity:** ${severity}\n- **Refs:** ${ref}\n- **Status:** ${status}\n- **Finding:** ${title} in ${ref}.\n`;
+
+/** The critic report of `CAP-02-quality/acceptance.md` §Fixtures: CR-1 major open, CR-2 minor open, CR-3 minor resolved. */
+export function writeCriticReport(f: ChangeFixture): void {
+  writeFileSync(
+    join(f.dir, "10-spec", "90-critic-report.md"),
+    "---\nartifact: critic-report\nchange: CHG-001\nphase: 10-spec\n---\n# Critic report\n\n## Findings\n\n" +
+      [finding("CR-1", "Retention period unclear", "major", "C001-REQ-101", "open"), finding("CR-2", "Story value vague", "minor", "C001-US-102", "open"), finding("CR-3", "Threshold unmeasured", "minor", "C001-NFR-101", "resolved")].join("\n"),
+  );
+}
+
+export interface Pack {
+  /** The printed path, repository-relative. */
+  path: string;
+  text: string;
+  /** The body of section `n` (1 to 4), from its heading to the next `## ` heading. */
+  section: (n: 1 | 2 | 3 | 4) => string;
+  /** The entries of a section, keyed by ID or finding: their head line and the text of their fence (null when none). */
+  entries: (n: 1 | 2 | 3 | 4) => Map<string, { head: string; text: string | null }>;
+}
+
+/** Reads a pack file; `path` is repository-relative. */
+export function readPack(f: Pick<ChangeFixture, "root">, path: string): Pack {
+  const text = readFileSync(join(f.root, path), "utf8");
+  // Section headings outside the fences of the pack: a packed block may hold `## ` lines of its own (a task body).
+  const all = text.split("\n");
+  const heads: { n: number; line: number }[] = [];
+  for (let i = 0, fence: string | null = null; i < all.length; i++) {
+    const l = all[i]!;
+    if (fence !== null) fence = l === fence ? null : fence;
+    else if (/^`{3,}text$/.test(l)) fence = l.slice(0, -4);
+    else if (/^## \d\. /.test(l)) heads.push({ n: Number(l[3]), line: i });
+  }
+  const section = (n: number) => {
+    const k = heads.findIndex((h) => h.n === n);
+    if (k < 0) throw new Error(`no section ${n} in ${path}`);
+    return all.slice(heads[k]!.line, heads[k + 1]?.line ?? all.length).join("\n") + (heads[k + 1] ? "\n" : "");
+  };
+  const entries = (n: 1 | 2 | 3 | 4) => {
+    const out = new Map<string, { head: string; text: string | null }>();
+    const lines = section(n).split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      const m = /^`([^`]+)` — /.exec(lines[i]!);
+      if (!m) continue;
+      const fence = /^(`{3,})text$/.exec(lines[i + 1] ?? "");
+      if (!fence) {
+        out.set(m[1]!, { head: lines[i]!, text: null });
+        continue;
+      }
+      const end = lines.indexOf(fence[1]!, i + 2);
+      if (end < 0) throw new Error(`${path}: the fence of ${m[1]} in section ${n} is not closed`);
+      out.set(m[1]!, { head: lines[i]!, text: lines.slice(i + 2, end).join("\n") });
+      i = end;
+    }
+    return out;
+  };
+  return { path, text, section, entries };
+}
+
+/** `sdd pack 001 --phase 10-spec --since <since>` with further arguments; the pack it wrote. */
+export function pack(f: ChangeFixture, since: string, ...args: string[]): Pack {
+  const out = mustRun(f, "pack", "001", "--phase", "10-spec", "--since", since, ...args).stdout;
+  assert.match(out, /^\.sdd\/001-export-to-csv\/packs\/[a-z0-9-]{1,40}\.md\n$/);
+  return readPack(f, out.trim());
+}
+
+/** The pack files of change 001, without `.gitignore`. */
+export const packFiles = (f: ChangeFixture): string[] => (existsSync(join(f.dir, "packs")) ? readdirSync(join(f.dir, "packs")).filter((n) => n !== ".gitignore").sort() : []);
