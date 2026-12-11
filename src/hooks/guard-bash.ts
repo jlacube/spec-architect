@@ -13,9 +13,10 @@
 // denies (fail closed).
 //
 // The words judged must be the words that run (CHG-013). So a command that a shell of the host runs is also
-// denied when the shell would rewrite one of its words (C013-REQ-102), or when Git Bash could change a path
-// at a place where the guard judges one (C013-REQ-104); the reason says how to type it. What the shells do is
-// recorded in docs/spikes/S-09-shell-words.md. Order of the checks: C013-IF-001.
+// denied when the shell would rewrite one of its words (Bash and zsh: C013-REQ-102; PowerShell and the start file of
+// the CLI: C013-REQ-103), or when Git Bash could change a path at a place where the guard judges one
+// (C013-REQ-104); the reason says how to type it. What the shells do is recorded in
+// docs/spikes/S-09-shell-words.md. Order of the checks: C013-IF-001.
 //
 // Environment: `decideBash` is not a pure function of its hook input. For the literal
 // `${CLAUDE_PLUGIN_DATA}` of a Serena command (Bash dialect) it reads the variable CLAUDE_PLUGIN_DATA of
@@ -159,11 +160,14 @@ function scriptWord(words: string[]): string | null {
 // The plugin's own spelling (agent bodies): Claude Code sets the variable; agents cannot.
 const PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
 
-/** `node <path>/sdd.mjs …`; the script must not lie in the agent-writable `.sdd/` folder. */
-function sddCli(words: string[], raw: string[], cwd: string): boolean {
+/**
+ * `node <path>/sdd.mjs …`; the script must not lie in the agent-writable `.sdd/` folder. `literal`: the plugin's own
+ * spelling counts; a PowerShell that runs the command reads another variable there (C013-IF-001, step 3).
+ */
+function sddCli(words: string[], raw: string[], cwd: string, literal: boolean): boolean {
   const script = scriptWord(words);
   if (script === null) return false;
-  if (PLUGIN_SCRIPT_LITERAL.test(raw[1]!)) return true;
+  if (literal && PLUGIN_SCRIPT_LITERAL.test(raw[1]!)) return true;
   if (/[$*?[\]]/.test(raw[1]!)) return false;
   const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
   const sdd = pathKey(normalisePath(".sdd", { cwd: repo }));
@@ -178,8 +182,8 @@ function bareSdd(words: string[]): boolean {
 }
 
 /** The sdd CLI entry in either form (C002-IF-008 §1). */
-function sddEntry(words: string[], raw: string[], cwd: string): boolean {
-  return bareSdd(words) || sddCli(words, raw, cwd);
+function sddEntry(words: string[], raw: string[], cwd: string, literal: boolean): boolean {
+  return bareSdd(words) || sddCli(words, raw, cwd, literal);
 }
 
 /** The words after the CLI prefix (`sdd`, or `node <path>/sdd.mjs`) of an sdd CLI entry. */
@@ -332,7 +336,7 @@ function changedPath(words: string[]): string | null {
   return places.find((p) => p !== null && gitBashCanChange(p)) ?? null;
 }
 
-// --- Words that a shell rewrites (C013-REQ-102) ---------------------------------------------------------
+// --- Words that a shell rewrites (C013-REQ-102, C013-REQ-103) -------------------------------------------
 
 /** A form as it was typed, at its index in the text it stands in. */
 interface Form {
@@ -414,16 +418,17 @@ function bashForm(word: string): Form | null {
 
 /**
  * The first character of the command as it came in that a shell may not read as the guard does: white space at
- * either end that `trim()` takes away and the shell does not (row 8), or a control character (row 9).
+ * either end that `trim()` takes away and the shell does not (all but `plain`), or a character of `anywhere`.
+ * Bash: rows 8 and 9 of C013-REQ-102. PowerShell: rows 14 and 15 of C013-REQ-103.
  */
-function hiddenCharacter(command: string): Form | null {
+function hiddenCharacter(command: string, anywhere: RegExp, plain: string): Form | null {
   let start = 0;
   while (start < command.length && SPACE.test(command[start]!)) start++;
   let end = command.length;
   while (end > start && SPACE.test(command[end - 1]!)) end--;
   for (let at = 0; at < command.length; at++) {
     const c = command[at]!;
-    if (CONTROL.test(c) || ((at < start || at >= end) && !" \t\n".includes(c))) return { at, text: c };
+    if (anywhere.test(c) || ((at < start || at >= end) && !plain.includes(c))) return { at, text: c };
   }
   return null;
 }
@@ -435,10 +440,13 @@ function shown(form: string): string {
   return cs.slice(0, 40).map(code).join("") + (cs.length > 40 ? "…" : "");
 }
 
+/** C013-REQ-105, row 5, for both shells. */
+const hiddenReason = (form: Form) => `the shell may not read \`${shown(form.text)}\` as the guard does; write the command without it`;
+
 /** The reason to deny a Bash command for a form of C013-REQ-102 (C013-REQ-105, rows 5 and 9), or null. */
 function bashFormReason(command: string, words: string[], raw: string[], entry: boolean): string | null {
-  const hidden = hiddenCharacter(command);
-  if (hidden !== null) return `the shell may not read \`${shown(hidden.text)}\` as the guard does; write the command without it`;
+  const hidden = hiddenCharacter(command, CONTROL, " \t\n");
+  if (hidden !== null) return hiddenReason(hidden);
   // The two variables that the host sets go by place: the script word, and the data folder that the Serena rule resolved.
   const folder = entry ? serenaFolderIndex(words) : -1;
   for (const [i, word] of raw.entries()) {
@@ -446,6 +454,103 @@ function bashFormReason(command: string, words: string[], raw: string[], entry: 
     const form = bashForm(word);
     if (form !== null) return `the shell does not pass \`${shown(form.text)}\` on as typed; put the whole word in single quotes or, if it holds a ', a backslash before the character`;
   }
+  return null;
+}
+
+/** Typographic quotation marks, which PowerShell reads as a single or a double quote outside the other kind (rows 7a, 7b). */
+const SINGLE_MARK = /[\u2018\u2019\u201a\u201b]/;
+const DOUBLE_MARK = /[\u201c\u201d\u201e]/;
+/** A `$` that PowerShell replaces inside double quotes, with its name (row 1). */
+const PS_DOLLAR = /^\$(?:\{[^}]*\}?|\p{Nd}+|[\p{L}\p{M}_][\p{L}\p{M}\p{Nd}_]*|[:$?^])/u;
+/** What PowerShell hands on as it stands outside quotes; every other character is a form, known or not (row 2). */
+const PS_PLAIN = /^[\p{L}\p{M}\p{Nd}\-_./\\:=+!%^~#@]/u;
+
+/** A form in a PowerShell word: the row of C013-REQ-105 that its reason comes from, its place, and the text to show. */
+interface PowerShellForm extends Form {
+  row: 4 | 6 | 7 | 8;
+}
+
+/**
+ * The forms of C013-REQ-103 in one PowerShell word: `raw` as typed, `word` as read. `bare`: the first word of the command
+ * is `sdd`, so a start file runs that can be a `.cmd` or a `.ps1` file (rows 11, 13 and 16).
+ */
+function powershellForms(raw: string, word: string, bare: boolean): PowerShellForm[] {
+  const found: PowerShellForm[] = [];
+  const marked = SINGLE_MARK.test(word);
+  // Rows 1 to 6 and 7b: single quotes keep the word; with a mark of row 7a only double quotes do (rows 8 and 7 of C013-REQ-105).
+  const quote = (at: number, text: string) => found.push({ row: marked ? 7 : 8, at, text });
+  const blank = /[ \t]/.test(word);
+
+  // Forms of the word as a whole.
+  if (word === "") found.push({ row: 4, at: 0, text: raw });
+  if (word === "--%") found.push({ row: 4, at: 0, text: word });
+  if (word.endsWith("\\") && SPACE.test(word)) found.push({ row: 4, at: raw.length, text: "\\" });
+  if (marked && (DOUBLE_MARK.test(word) || word.includes("`") || /\$\(/.test(word) || [...word.matchAll(/\$/g)].some((m) => PS_DOLLAR.test(word.slice(m.index)))))
+    found.push({ row: 4, at: raw.search(SINGLE_MARK), text: SINGLE_MARK.exec(word)![0] });
+  if (bare && !blank && /^~(?:$|[/\\])/.test(word)) found.push({ row: 6, at: 0, text: "~" });
+  if (/^[~#@]/.test(raw)) quote(0, raw[0]!);
+  if (raw === "--" || raw.startsWith("--%")) quote(0, raw);
+  else if (/^-(?!-)/.test(raw) && !/^-[\p{L}\p{M}\p{Nd}]*$/u.test(raw)) quote(0, raw);
+
+  // Forms at a place of the word.
+  let quoted: "'" | '"' | null = null;
+  let parts = 0;
+  for (let i = 0; i < raw.length; ) {
+    const c = String.fromCodePoint(raw.codePointAt(i)!);
+    const next = raw[i + c.length];
+    if (quoted === null && (c === "'" || c === '"')) quoted = c;
+    else if (c === quoted && next === c) {
+      // A doubled quote inside its own kind of quotes is one quote of the text; a `"` there is row 8.
+      if (c === '"') found.push({ row: 4, at: i, text: c });
+      i++;
+    } else if (c === quoted) {
+      quoted = null;
+      // Row 6: a word that begins with a quote ends at the closing quote.
+      if (parts++ === 0 && /^['"]/.test(raw) && next !== undefined) quote(i, c + String.fromCodePoint(raw.codePointAt(i + 1)!));
+    } else {
+      if (c === '"') found.push({ row: 4, at: i, text: c });
+      if (quoted !== '"' && SINGLE_MARK.test(c)) found.push({ row: 7, at: i, text: c });
+      else if (quoted !== "'" && DOUBLE_MARK.test(c)) quote(i, c);
+      else if (quoted === '"' && c === "$" && PS_DOLLAR.test(raw.slice(i))) quote(i, PS_DOLLAR.exec(raw.slice(i))![0]);
+      else if (quoted === null && !PS_PLAIN.test(c)) quote(i, c === "$" ? (PS_DOLLAR.exec(raw.slice(i))?.[0] ?? c) : c);
+      if (bare && !blank && /[&|<>^]/.test(c)) found.push({ row: 6, at: i, text: c });
+      if (bare && quoted !== null && (CONTROL.test(c) || c === "\n") && c !== "\u0000") found.push({ row: 6, at: i, text: c });
+    }
+    i += c.length;
+  }
+  return found;
+}
+
+/** The reason to deny a PowerShell command for a form of C013-REQ-103 (C013-REQ-105, rows 4 to 8), or null. */
+function powershellFormReason(command: string, words: string[], raw: string[], caller: BashOptions["caller"]): string | null {
+  const bare = bareSdd(words);
+  const found: PowerShellForm[] = [];
+  let at = 0;
+  for (const [i, typed] of raw.entries()) {
+    // The words stand in the command in their order, with white space only between them.
+    at = command.indexOf(typed, at);
+    for (const f of powershellForms(typed, words[i]!, bare)) found.push({ ...f, at: at + f.at });
+    at += typed.length;
+  }
+  // Row 12: a `.cmd` start file looks for a `%` in the whole command line, in quotes or not.
+  const percent = bare ? command.indexOf("%") : -1;
+  const second = percent < 0 ? -1 : command.indexOf("%", percent + 1);
+  if (second >= 0) found.push({ row: 6, at: percent, text: command.slice(percent, second + 1) });
+  const firstOf = (row: PowerShellForm["row"]) => found.filter((f) => f.row === row).sort((a, b) => a.at - b.at)[0];
+
+  const lost = firstOf(4);
+  if (lost !== undefined) {
+    const way = caller === "claude-hook" ? ", or give it as it stands to the Bash tool, where this session has it" : "";
+    return `PowerShell has no spelling that passes \`${shown(lost.text)}\` on unchanged in this command; write the text without it${way}`;
+  }
+  const hidden = hiddenCharacter(command, /\u0000/, " \t\r\n");
+  if (hidden !== null) return hiddenReason(hidden);
+  const start = firstOf(6);
+  if (start !== undefined) return `the start file of \`sdd\` can change \`${shown(start.text)}\`; type \`node <path>/sdd.mjs …\` in place of \`sdd …\`, or write the text without it`;
+  const double = firstOf(7);
+  if (double !== undefined) return `the shell does not pass \`${shown(double.text)}\` on as typed; put the whole word in double quotes`;
+  const single = firstOf(8);
+  if (single !== undefined) return `the shell does not pass \`${shown(single.text)}\` on as typed; put the whole word in single quotes, with each ' in it doubled`;
   return null;
 }
 
@@ -585,7 +690,7 @@ export interface BashOptions {
   expands?: boolean;
   /** Whether Git Bash runs the Bash commands (default: on Windows). No caller passes it; a test asks for either answer. */
   windows?: boolean;
-  /** Who asks (C013-IF-001); only the wording of a reason depends on it. Not read before C013-T-004. */
+  /** Who asks (C013-IF-001): only the Claude Code hook names the Bash tool as a way out. */
   caller?: "claude-hook";
 }
 
@@ -608,7 +713,7 @@ export function decideBash(input: HookInput | null, options: BashOptions = {}): 
     const path = changedPath(first!.words);
     if (path !== null) return deny(RULE_ALLOWLIST, tool, cmd, `the shell can change the path \`${shown(path)}\` at a "/"; type it from its drive letter on: C:/…`);
   }
-  const entry = sddEntry(first!.words, first!.raw, cwd);
+  const entry = sddEntry(first!.words, first!.raw, cwd, dialect === "bash" || !shell);
   const allowed = dialect === "powershell" ? entry || versionProbe(first!.words) : entry || versionProbe(first!.words) || ripwire(first!.words) || astGrep(first!.words) || gitRead(first!.words);
   if (!allowed) {
     const reason = pipeOnly(first!.words) && rest.length === 0 ? `${first!.words[0]} is allowed only after |` : `${first!.words[0]} … is not on the allowlist`;
@@ -619,7 +724,9 @@ export function decideBash(input: HookInput | null, options: BashOptions = {}): 
     const violation = deniedCommand(first!.words) ?? serenaViolation(first!.words, first!.raw, cwd, dialect, shell) ?? cwdViolation(first!.words, cwd);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
-  const rewritten = shell && dialect === "bash" ? bashFormReason(cmd, first!.words, first!.raw, entry) : null;
-  if (rewritten !== null) return deny(RULE_ALLOWLIST, tool, cmd, rewritten);
+  if (shell) {
+    const rewritten = dialect === "bash" ? bashFormReason(cmd, first!.words, first!.raw, entry) : powershellFormReason(cmd, first!.words, first!.raw, options.caller);
+    if (rewritten !== null) return deny(RULE_ALLOWLIST, tool, cmd, rewritten);
+  }
   return { allow: true };
 }

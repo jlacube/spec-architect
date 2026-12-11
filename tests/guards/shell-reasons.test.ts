@@ -7,23 +7,23 @@
 // behind it names `node <path>/sdd.mjs`.
 import { test, type TestContext } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { repoRoot } from "../helpers.ts";
 import { differences } from "../integration/chg007/outline.ts";
 import { examples, guardFixture, reasonOf, ruleOf, typed, WIN } from "./forms.ts";
 import { openRow } from "./open-rows.ts";
 
 const { decide } = guardFixture();
 
-/** The shells whose rows are built. */
-const BUILT = ["Bash"];
-
 /** One test per row of a scenario, and one that compares the rows with the spec. A row of an open form is passed over. */
 function scenario(ts: string, own: readonly (readonly string[])[], run: (cell: (name: string) => string, t: TestContext) => void, windowsOnly = false): void {
   const { header, rows } = examples(ts);
-  const shell = header.indexOf("shell");
   const open = (r: readonly string[]) => openRow(ts, r[header.indexOf("command")]!);
   test(`${ts} — its rows equal the Examples of the spec`, () => {
-    const built = rows.filter((r) => shell < 0 || BUILT.includes(r[shell]!));
-    assert.deepEqual(differences(built.filter((r) => open(r) === undefined), own.filter((r) => open(r) === undefined)), []);
+    assert.deepEqual(differences(rows.filter((r) => open(r) === undefined), own.filter((r) => open(r) === undefined)), []);
   });
   own.forEach((row, i) =>
     test(`${ts} row ${i + 1} — ${row.join(" | ")}`, { skip: windowsOnly && !WIN && "a case of Git Bash on Windows" }, (t) => {
@@ -48,6 +48,8 @@ scenario(
   ["1", "Bash", "git log \"$(whoami)\" *.ts", "002", "command substitution", "single quotes"],
   ["1", "Bash", "git log $REF | tee x", "002", "piped segment \"tee x\"", "single quotes"],
   ["1", "Bash", "node /c/p/scripts/sdd.mjs lint 001 > x.txt", "002", "output redirection (>)", "drive letter"],
+  ["1", "PowerShell", "sdd lint \"$x\" | head -5", "002", "pipe in PowerShell", "single quotes"],
+  ["1", "PowerShell", "sdd lint {a,b}", "002", "script block or subexpression", "single quotes"],
   ["2", "Bash", "node /c/p/scripts/sdd.mjs lint $REF", "001", "/c/p/scripts/sdd.mjs", "single quotes"],
   ["2", "Bash", "node /c/p/scripts/sdd.mjs install copilot", "001", "C:/…", "outside .sdd/"],
   ["2", "Bash", "sdd trace 001 --write --cwd /c/repo", "001", "/c/repo", "outside the repository"],
@@ -58,6 +60,9 @@ scenario(
   ["3", "Bash", "sdd install $TARGET", "001", "sdd install writes outside .sdd/", "single quotes"],
   ["3", "Bash", "sdd serena-config ~/data", "001", "an argument the guard cannot resolve (~/data)", "single quotes"],
   ["3", "Bash", "sdd trace 001 --write --cwd ~/repo", "001", "a --cwd the guard cannot resolve (~/repo)", "single quotes"],
+  ["3", "PowerShell", "git log \"$x\"", "001", "git … is not on the allowlist", "single quotes"],
+  ["3", "PowerShell", "node \"${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs\" lint 001", "001", "node … is not on the allowlist", "single quotes"],
+  ["3", "PowerShell", "node.exe \"${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs\" lint 001", "001", "node.exe … is not on the allowlist", "single quotes"],
   ],
   (cell) => {
     const d = decide(cell("shell"), typed(cell("command")));
@@ -65,6 +70,104 @@ scenario(
     assertNames(reasonOf(d), [cell("names")], [cell("not")]);
   },
   true,
+);
+
+// Row 4: PowerShell has no spelling; the Claude Code hook names the Bash tool. Each row goes through the bundled
+// `sdd guard-bash`, because only there it shows that the hook gives its name.
+function bundled(tool: string, command: string): { status: number | null; message: string } {
+  const dir = mkdtempSync(join(tmpdir(), "sdd-reasons-"));
+  try {
+    mkdirSync(join(dir, ".sdd"));
+    const call = { session_id: "s", hook_event_name: "PreToolUse", cwd: dir, agent_type: "architect:sdd-cartographer", tool_name: tool, tool_input: { command } };
+    const r = spawnSync(process.execPath, [join(repoRoot(), "plugins", "architect", "scripts", "sdd.mjs"), "guard-bash"], { cwd: dir, input: JSON.stringify(call), encoding: "utf8" });
+    return { status: r.status, message: r.stderr.trimEnd() };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+scenario(
+  "C013-TS-115",
+  [
+  ["8", "sdd lint 'say \"hi\"'", "\""],
+  ["9", "sdd lint ''", "''"],
+  ["10", "sdd lint 001 --cwd 'C:\\my repo\\'", "\\"],
+  ["17", "sdd lint '--%'", "--%"],
+  ["17, also 4", "sdd lint 001 --% x", "--%"],
+  ["17, behind 16", "sdd lint '~/x' '--%'", "--%"],
+  ["9, behind 11", "sdd lint \"R&D\" ''", "''"],
+  ["9, before 11", "sdd lint '' \"R&D\"", "''"],
+  ["1, in a word with 7a", "sdd lint \"it’s $5\"", "’"],
+  ["7a, in a word with 7b", "sdd lint 'say “it’s”'", "’"],
+  ["7a, in a word with \"$(\"", "sdd lint 'it’s $(x)'", "’"],
+  ],
+  (cell) => {
+    const r = bundled("PowerShell", typed(cell("command")));
+    assert.equal(r.status, 2, r.message);
+    const d = { allow: false as const, message: r.message };
+    assert.equal(ruleOf(d), "GUARD-BASH-001");
+    const said = `PowerShell has no spelling that passes \`${cell("form")}\` on unchanged in this command; write the text without it`;
+    assertNames(reasonOf(d), [said, "give it as it stands to the Bash tool, where this session has it"], ["single quotes", "double quotes"]);
+    // A caller that gives no name gets no advice on a tool.
+    const unnamed = decide("PowerShell", typed(cell("command")), undefined, { caller: undefined });
+    assert.equal(reasonOf(unnamed), said);
+  },
+);
+
+// Row 6: the start file of `sdd`.
+scenario(
+  "C013-TS-129",
+  [
+  ["11", "sdd lint \"R&D\"", "&"],
+  ["11", "sdd lint a^b", "^"],
+  ["12", "sdd lint \"from 50% to 80%\"", "% to 80%"],
+  ["13", "sdd lint \"a{LF}b\"", "U+000A"],
+  ["11, behind 1", "sdd lint \"$x\" \"R&D\"", "&"],
+  ["16", "sdd lint '~/x'", "~"],
+  ["16, also 3", "sdd lint 001 --cwd ~/repo", "~"],
+  ["16, with a 7a mark", "sdd lint \"~/it’s\"", "~"],
+  ],
+  (cell) => {
+    const d = decide("PowerShell", typed(cell("command")));
+    assert.equal(ruleOf(d), "GUARD-BASH-001");
+    assertNames(reasonOf(d), [`\`${cell("form")}\``, "type `node <path>/sdd.mjs …` in place of `sdd …`, or write the text without it"], ["single quotes", "Bash tool"]);
+  },
+);
+
+// Row 7: double quotes.
+scenario(
+  "C013-TS-130",
+  [
+  ["7a", "sdd lint 'it’s'", "’"],
+  ["7a", "sdd lint it’s", "’"],
+  ["7a, before 1", "sdd lint 'it’s' \"$x\"", "’"],
+  ["2, in a word with 7a", "sdd lint a,it’s", ","],
+  ],
+  (cell) => {
+    const d = decide("PowerShell", typed(cell("command")));
+    assert.equal(ruleOf(d), "GUARD-BASH-001");
+    assertNames(reasonOf(d), [`\`${cell("form")}\``, "put the whole word in double quotes"], ["single quotes", "Bash tool"]);
+  },
+);
+
+// Row 8: single quotes.
+scenario(
+  "C013-TS-116",
+  [
+  ["1", "sdd lint \"$x\"", "$x"],
+  ["1", "sdd lint \"${x}\"", "${x}"],
+  ["2", "sdd lint 001,002", ","],
+  ["3", "sdd lint 001 #x", "#"],
+  ["4", "sdd lint 001 -- x", "--"],
+  ["5", "sdd lint -x:y", "-x:y"],
+  ["6", "sdd lint 'a'b", "'b"],
+  ["7b", "sdd lint \"“x”\"", "“"],
+  ["2, before 1", "sdd lint 00* \"$x\"", "*"],
+  ],
+  (cell) => {
+    const d = decide("PowerShell", typed(cell("command")));
+    assert.equal(ruleOf(d), "GUARD-BASH-001");
+    assertNames(reasonOf(d), [`\`${cell("form")}\``, "put the whole word in single quotes, with each ' in it doubled"], ["Bash tool"]);
+  },
 );
 
 // Row 9: single quotes, or a backslash. The list of allowed commands stays the one that
@@ -99,6 +202,9 @@ scenario(
   ["8", "Bash", "sdd lint 001{NBSP}", "U+00A0"],
   ["9", "Bash", "git log --grep='a{ESC}b'", "U+001B"],
   ["8, behind 1", "Bash", "git log \"$A\"{NBSP}", "U+00A0"],
+  ["15", "PowerShell", "sdd lint 001{FEFF}", "U+FEFF"],
+  ["14", "PowerShell", "sdd lint 'a{NUL}b'", "U+0000"],
+  ["14", "PowerShell", "node C:/p/scripts/sdd.mjs lint 'a{NUL}b'", "U+0000"],
   ],
   (cell) => {
     const d = decide(cell("shell"), typed(cell("command")));
@@ -114,6 +220,19 @@ scenario(
   ["2", "Bash", "node /c/p/scripts/sdd.mjs lint 001", "node C:/p/scripts/sdd.mjs lint 001"],
   ["5", "Bash", "sdd lint 001{NBSP}", "sdd lint 001"],
   ["5", "Bash", "git log --grep='a{ESC}b'", "git log --grep='ab'"],
+  ["6", "PowerShell", "sdd lint \"R&D\"", "node C:/p/scripts/sdd.mjs lint \"R&D\""],
+  ["6", "PowerShell", "sdd lint '~/x'", "node C:/p/scripts/sdd.mjs lint '~/x'"],
+  ["6", "PowerShell", "sdd lint \"~/it’s\"", "node C:/p/scripts/sdd.mjs lint \"~/it’s\""],
+  ["7", "PowerShell", "sdd lint 'it’s'", "sdd lint \"it’s\""],
+  ["8", "PowerShell", "node C:/p/scripts/sdd.mjs lint ~/x", "node C:/p/scripts/sdd.mjs lint '~/x'"],
+  ["8", "PowerShell", "sdd lint \"“x”\"", "sdd lint '“x”'"],
+  ["8", "PowerShell", "sdd lint \"$x\"", "sdd lint '$x'"],
+  ["8", "PowerShell", "sdd lint \"it's $5\"", "sdd lint 'it''s $5'"],
+  ["8", "PowerShell", "sdd lint 001,002", "sdd lint '001,002'"],
+  ["8", "PowerShell", "sdd lint 001 #x", "sdd lint 001 '#x'"],
+  ["8", "PowerShell", "sdd lint 001 -- x", "sdd lint 001 '--' x"],
+  ["8", "PowerShell", "sdd lint -x:y", "sdd lint '-x:y'"],
+  ["8", "PowerShell", "sdd lint 'a'b", "sdd lint 'ab'"],
   ["9", "Bash", "git log --grep=\"costs $5\"", "git log '--grep=costs $5'"],
   ["9", "Bash", "git log --grep=\"it's $5\"", "git log --grep=\"it's \\$5\""],
   ["9", "Bash", "git log $'x'", "git log 'x'"],

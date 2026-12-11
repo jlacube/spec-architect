@@ -262,6 +262,24 @@ function cases(F: Form): void {
     for (const [, cmd, rule] of rows) assertDeny(F.guard("pkg-cp-hooks", input({ agent_type: "sdd-cartographer", tool_name: "Glob", tool_input: command(cmd!) }), "dupTerminal"), `${rule}: Bash on `, cmd!);
   });
 
+  t("C013-TS-120: the Copilot guard hook judges the tool Bash as PowerShell, and no reason names a tool", () => {
+    const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-120");
+    const names: Record<string, string[]> = {
+      'the form "&" and node <path>/sdd.mjs': ["`&`", "node <path>/sdd.mjs"],
+      "the form '' and that PowerShell has no spelling for it": ["`''`", "PowerShell has no spelling that passes"],
+      'the form "$x" and single quotes': ["`$x`", "single quotes"],
+      "git … is not on the allowlist": ["git … is not on the allowlist"],
+    };
+    assert.deepEqual(rows.map((r) => r[1]), Object.keys(names));
+    for (const [cmd, what] of rows) {
+      const r = F.guard("pkg-cp-hooks", input({ agent_type: "sdd-cartographer", tool_name: "Bash", tool_input: command(cmd!) }));
+      assertDeny(r, "GUARD-BASH-001: ", cmd!);
+      const reason = r.stderr.slice(r.stderr.indexOf(" denied — "), r.stderr.lastIndexOf(". Allowed: "));
+      for (const n of names[what!]!) assert.ok(reason.includes(n), `${cmd}: ${reason}`);
+      for (const n of ["Bash tool", "PowerShell tool"]) assert.ok(!reason.includes(n), `${cmd}: ${reason}`);
+    }
+  });
+
   t("C013-TS-131: the Copilot guard hook refuses an option of node in the place of the script, in both dialects", () => {
     const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-131");
     assert.equal(rows.length, 6);

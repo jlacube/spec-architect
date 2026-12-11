@@ -12244,10 +12244,10 @@ function scriptWord(words) {
   return script !== void 0 && !script.startsWith("-") && script.split(/[\\/]/).pop() === "sdd.mjs" ? script : null;
 }
 var PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
-function sddCli(words, raw, cwd) {
+function sddCli(words, raw, cwd, literal) {
   const script = scriptWord(words);
   if (script === null) return false;
-  if (PLUGIN_SCRIPT_LITERAL.test(raw[1])) return true;
+  if (literal && PLUGIN_SCRIPT_LITERAL.test(raw[1])) return true;
   if (/[$*?[\]]/.test(raw[1])) return false;
   const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
   const sdd = pathKey(normalisePath(".sdd", { cwd: repo }));
@@ -12258,8 +12258,8 @@ function sddCli(words, raw, cwd) {
 function bareSdd(words) {
   return words[0] === "sdd";
 }
-function sddEntry(words, raw, cwd) {
-  return bareSdd(words) || sddCli(words, raw, cwd);
+function sddEntry(words, raw, cwd, literal) {
+  return bareSdd(words) || sddCli(words, raw, cwd, literal);
 }
 function cliArgs(words) {
   return bareSdd(words) ? words.slice(1) : words.slice(2);
@@ -12418,14 +12418,14 @@ function bashForm(word) {
   }
   return null;
 }
-function hiddenCharacter(command) {
+function hiddenCharacter(command, anywhere, plain4) {
   let start = 0;
   while (start < command.length && SPACE.test(command[start])) start++;
   let end = command.length;
   while (end > start && SPACE.test(command[end - 1])) end--;
   for (let at = 0; at < command.length; at++) {
     const c = command[at];
-    if (CONTROL.test(c) || (at < start || at >= end) && !" 	\n".includes(c)) return { at, text: c };
+    if (anywhere.test(c) || (at < start || at >= end) && !plain4.includes(c)) return { at, text: c };
   }
   return null;
 }
@@ -12434,15 +12434,87 @@ function shown(form) {
   const code = (c) => c !== " " && (SPACE.test(c) || CONTROL.test(c)) ? "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") : c;
   return cs.slice(0, 40).map(code).join("") + (cs.length > 40 ? "…" : "");
 }
+var hiddenReason = (form) => `the shell may not read \`${shown(form.text)}\` as the guard does; write the command without it`;
 function bashFormReason(command, words, raw, entry) {
-  const hidden = hiddenCharacter(command);
-  if (hidden !== null) return `the shell may not read \`${shown(hidden.text)}\` as the guard does; write the command without it`;
+  const hidden = hiddenCharacter(command, CONTROL, " 	\n");
+  if (hidden !== null) return hiddenReason(hidden);
   const folder = entry ? serenaFolderIndex(words) : -1;
   for (const [i, word] of raw.entries()) {
     if (entry && (i === 1 && !bareSdd(words) && PLUGIN_SCRIPT_LITERAL.test(word) || i === folder && PLUGIN_DATA_LITERAL.test(word))) continue;
     const form = bashForm(word);
     if (form !== null) return `the shell does not pass \`${shown(form.text)}\` on as typed; put the whole word in single quotes or, if it holds a ', a backslash before the character`;
   }
+  return null;
+}
+var SINGLE_MARK = /[\u2018\u2019\u201a\u201b]/;
+var DOUBLE_MARK = /[\u201c\u201d\u201e]/;
+var PS_DOLLAR = new RegExp("^\\$(?:\\{[^}]*\\}?|\\p{Nd}+|[\\p{L}\\p{M}_][\\p{L}\\p{M}\\p{Nd}_]*|[:$?^])", "u");
+var PS_PLAIN = /^[\p{L}\p{M}\p{Nd}\-_./\\:=+!%^~#@]/u;
+function powershellForms(raw, word, bare) {
+  const found = [];
+  const marked = SINGLE_MARK.test(word);
+  const quote = (at, text) => found.push({ row: marked ? 7 : 8, at, text });
+  const blank = /[ \t]/.test(word);
+  if (word === "") found.push({ row: 4, at: 0, text: raw });
+  if (word === "--%") found.push({ row: 4, at: 0, text: word });
+  if (word.endsWith("\\") && SPACE.test(word)) found.push({ row: 4, at: raw.length, text: "\\" });
+  if (marked && (DOUBLE_MARK.test(word) || word.includes("`") || /\$\(/.test(word) || [...word.matchAll(/\$/g)].some((m) => PS_DOLLAR.test(word.slice(m.index)))))
+    found.push({ row: 4, at: raw.search(SINGLE_MARK), text: SINGLE_MARK.exec(word)[0] });
+  if (bare && !blank && /^~(?:$|[/\\])/.test(word)) found.push({ row: 6, at: 0, text: "~" });
+  if (/^[~#@]/.test(raw)) quote(0, raw[0]);
+  if (raw === "--" || raw.startsWith("--%")) quote(0, raw);
+  else if (/^-(?!-)/.test(raw) && !/^-[\p{L}\p{M}\p{Nd}]*$/u.test(raw)) quote(0, raw);
+  let quoted = null;
+  let parts = 0;
+  for (let i = 0; i < raw.length; ) {
+    const c = String.fromCodePoint(raw.codePointAt(i));
+    const next = raw[i + c.length];
+    if (quoted === null && (c === "'" || c === '"')) quoted = c;
+    else if (c === quoted && next === c) {
+      if (c === '"') found.push({ row: 4, at: i, text: c });
+      i++;
+    } else if (c === quoted) {
+      quoted = null;
+      if (parts++ === 0 && /^['"]/.test(raw) && next !== void 0) quote(i, c + String.fromCodePoint(raw.codePointAt(i + 1)));
+    } else {
+      if (c === '"') found.push({ row: 4, at: i, text: c });
+      if (quoted !== '"' && SINGLE_MARK.test(c)) found.push({ row: 7, at: i, text: c });
+      else if (quoted !== "'" && DOUBLE_MARK.test(c)) quote(i, c);
+      else if (quoted === '"' && c === "$" && PS_DOLLAR.test(raw.slice(i))) quote(i, PS_DOLLAR.exec(raw.slice(i))[0]);
+      else if (quoted === null && !PS_PLAIN.test(c)) quote(i, c === "$" ? PS_DOLLAR.exec(raw.slice(i))?.[0] ?? c : c);
+      if (bare && !blank && /[&|<>^]/.test(c)) found.push({ row: 6, at: i, text: c });
+      if (bare && quoted !== null && (CONTROL.test(c) || c === "\n") && c !== "\0") found.push({ row: 6, at: i, text: c });
+    }
+    i += c.length;
+  }
+  return found;
+}
+function powershellFormReason(command, words, raw, caller) {
+  const bare = bareSdd(words);
+  const found = [];
+  let at = 0;
+  for (const [i, typed] of raw.entries()) {
+    at = command.indexOf(typed, at);
+    for (const f of powershellForms(typed, words[i], bare)) found.push({ ...f, at: at + f.at });
+    at += typed.length;
+  }
+  const percent2 = bare ? command.indexOf("%") : -1;
+  const second = percent2 < 0 ? -1 : command.indexOf("%", percent2 + 1);
+  if (second >= 0) found.push({ row: 6, at: percent2, text: command.slice(percent2, second + 1) });
+  const firstOf = (row3) => found.filter((f) => f.row === row3).sort((a, b) => a.at - b.at)[0];
+  const lost = firstOf(4);
+  if (lost !== void 0) {
+    const way = caller === "claude-hook" ? ", or give it as it stands to the Bash tool, where this session has it" : "";
+    return `PowerShell has no spelling that passes \`${shown(lost.text)}\` on unchanged in this command; write the text without it${way}`;
+  }
+  const hidden = hiddenCharacter(command, /\u0000/, " 	\r\n");
+  if (hidden !== null) return hiddenReason(hidden);
+  const start = firstOf(6);
+  if (start !== void 0) return `the start file of \`sdd\` can change \`${shown(start.text)}\`; type \`node <path>/sdd.mjs …\` in place of \`sdd …\`, or write the text without it`;
+  const double = firstOf(7);
+  if (double !== void 0) return `the shell does not pass \`${shown(double.text)}\` on as typed; put the whole word in double quotes`;
+  const single = firstOf(8);
+  if (single !== void 0) return `the shell does not pass \`${shown(single.text)}\` on as typed; put the whole word in single quotes, with each ' in it doubled`;
   return null;
 }
 var VERSION_PROBES = [["node", "-v"], ["node", "--version"], ["git", "--version"], ["claude", "--version"], ["serena", "--version"], ["ast-grep", "--version"], ["uv", "--version"]];
@@ -12549,7 +12621,7 @@ function decideBash(input, options2 = {}) {
     const path = changedPath(first.words);
     if (path !== null) return deny(RULE_ALLOWLIST, tool, cmd, `the shell can change the path \`${shown(path)}\` at a "/"; type it from its drive letter on: C:/…`);
   }
-  const entry = sddEntry(first.words, first.raw, cwd);
+  const entry = sddEntry(first.words, first.raw, cwd, dialect === "bash" || !shell);
   const allowed = dialect === "powershell" ? entry || versionProbe(first.words) : entry || versionProbe(first.words) || ripwire(first.words) || astGrep(first.words) || gitRead(first.words);
   if (!allowed) {
     const reason = pipeOnly(first.words) && rest.length === 0 ? `${first.words[0]} is allowed only after |` : `${first.words[0]} … is not on the allowlist`;
@@ -12560,8 +12632,10 @@ function decideBash(input, options2 = {}) {
     const violation = deniedCommand(first.words) ?? serenaViolation(first.words, first.raw, cwd, dialect, shell) ?? cwdViolation(first.words, cwd);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
-  const rewritten = shell && dialect === "bash" ? bashFormReason(cmd, first.words, first.raw, entry) : null;
-  if (rewritten !== null) return deny(RULE_ALLOWLIST, tool, cmd, rewritten);
+  if (shell) {
+    const rewritten = dialect === "bash" ? bashFormReason(cmd, first.words, first.raw, entry) : powershellFormReason(cmd, first.words, first.raw, options2.caller);
+    if (rewritten !== null) return deny(RULE_ALLOWLIST, tool, cmd, rewritten);
+  }
   return { allow: true };
 }
 
@@ -15668,7 +15742,7 @@ function guardPath(ctx) {
   return 2;
 }
 function guardBash(ctx) {
-  const d = decideBash(parseHookInput(ctx.stdin()));
+  const d = decideBash(parseHookInput(ctx.stdin()), { caller: "claude-hook" });
   if (d.allow) return 0;
   ctx.out.errorLine(d.message);
   return 2;

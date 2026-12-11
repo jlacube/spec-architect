@@ -509,7 +509,7 @@ function guardPath(ctx: CommandContext): number {
 
 /** PreToolUse hook on Bash and PowerShell: exit 0 allows, exit 2 denies with the reason on stderr (C001-IF-07 §2). */
 function guardBash(ctx: CommandContext): number {
-  const d = decideBash(parseHookInput(ctx.stdin()));
+  const d = decideBash(parseHookInput(ctx.stdin()), { caller: "claude-hook" });
   if (d.allow) return 0;
   ctx.out.errorLine(d.message);
   return 2;

@@ -264,13 +264,11 @@ test("C013-TS-131: the command tool refuses an option of node in the place of th
 
 // C013-TS-125 (C013-TC-025): the server starts the words as read, so it refuses nothing for a form alone. "Allowed" is a
 // command that ran, or one whose program could not be started (ERR-MCP-006).
-const BUILT_SHELLS = ["Bash"];
 test("C013-TS-125: the command tool allows a command that only a shell would rewrite", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
   const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-125");
-  const built = rows.filter((r) => BUILT_SHELLS.includes(r[1]!));
-  assert.ok(built.length >= 12, `${built.length} rows`);
+  assert.equal(rows.length, 18);
   await withServer(async (call) => {
-    for (const [form, shell, cell] of built) {
+    for (const [form, shell, cell] of rows) {
       const r = await call({ command: typed(cell!), dialect: shell === "PowerShell" ? "powershell" : "bash" });
       if (r.isError === true) assertRefused(r, "ERR-MCP-006");
       else assertCompleted(r);

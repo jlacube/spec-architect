@@ -3,6 +3,7 @@
 // rule, so an example without a corpus case fails. The case is then decided in process as the Claude Code hook does.
 //   C013-T-002   C013-TC-001 to C013-TC-003, C013-TC-005, C013-TC-021 (C013-TS-121) and C013-TC-035 (C013-TS-131)
 //   C013-T-003   C013-TC-006 to C013-TC-008, C013-TC-012, C013-TC-013 and C013-TC-022: the Bash forms and Git Bash paths
+//   C013-T-004   C013-TC-009 to C013-TC-011 and C013-TC-023: the PowerShell forms; C013-TC-031: count (c) of C013-NFR-001
 //
 // No command is started here: the guard only gets the text (plan, "Test data").
 import { test } from "node:test";
@@ -59,9 +60,12 @@ rows("C013-TS-103", "Bash", "GUARD-BASH-002");
 rows("C013-TS-131", "Bash", "GUARD-BASH-001");
 rows("C013-TS-106", "Bash", "GUARD-BASH-001");
 rows("C013-TS-107", "Bash", "GUARD-BASH-001");
+rows("C013-TS-109", "PowerShell", "GUARD-BASH-001");
+rows("C013-TS-110", "PowerShell", "GUARD-BASH-001");
 rows("C013-TS-112", "Bash", "GUARD-BASH-001", true);
 rows("C013-TS-121", "Bash", "allow");
 rows("C013-TS-122", "Bash", "allow", true);
+rows("C013-TS-123", "PowerShell", "allow");
 
 for (const [i, [shell, cell]] of examples("C013-TS-105").rows.entries())
   test(`C013-TS-105 row ${i + 1} — without an agent type ${shell}: ${cell} is allowed`, () => {
@@ -90,14 +94,68 @@ function joinedForms(shell: "Bash" | "PowerShell"): string[] {
   return list === "none" ? [] : list.split("; ");
 }
 
-test("C013-TS-108 — each Bash form that only the record names has a refused corpus case whose note names it", (t) => {
-  const forms = joinedForms("Bash");
-  t.diagnostic(forms.length === 0 ? "Bash: the record shows none" : `Bash: ran with ${forms.join("; ")}`);
-  for (const form of forms) {
-    const c = corpus.find((x) => x.tool === "Bash" && x.expect === "deny" && x.rule === "GUARD-BASH-001" && x.note?.includes(form));
-    assert.ok(c, `no refused case names ${form}`);
-    assert.equal(withEnv(c.env, fill, () => ruleOf(decide("Bash", c.command as string, c.agent))), "GUARD-BASH-001", c.id);
-  }
+for (const [ts, shell] of [["C013-TS-108", "Bash"], ["C013-TS-111", "PowerShell"]] as const)
+  test(`${ts} — each ${shell} form that only the record names has a refused corpus case whose note names it`, (t) => {
+    const forms = joinedForms(shell);
+    t.diagnostic(forms.length === 0 ? `${shell}: the record shows none` : `${shell}: ran with ${forms.join("; ")}`);
+    for (const form of forms) {
+      const c = corpus.find((x) => x.tool === shell && x.expect === "deny" && x.rule === "GUARD-BASH-001" && x.note?.includes(form));
+      assert.ok(c, `no refused case names ${form}`);
+      assert.equal(withEnv(c.env, fill, () => ruleOf(decide(shell, c.command as string, c.agent))), "GUARD-BASH-001", c.id);
+    }
+  });
+
+// C013-TC-031, count (c) of C013-NFR-001: each place that the metric names has its corpus case. The rows and places come
+// from the Examples; a place whose only rows are open counts as open, not as missing.
+test("C013-NFR-001 (c): each row of the form tables has the corpus cases that the metric asks for", (t) => {
+  const places = new Map<string, Set<string>>();
+  const open = new Set<string>();
+  /** Files the cases of the Examples of `ts` under the places that `placesOf` names for a row. */
+  const take = (ts: string, tool: string, expected: string, placesOf: (cell: (h: string) => string | undefined, command: string) => string[]) => {
+    const { header, rows: cells } = examples(ts);
+    for (const row of cells) {
+      const cell = (h: string) => row[header.indexOf(h)];
+      const command = cell("command")!;
+      const c = caseOf(cell("shell") ?? tool, typed(command), cell("rule") ?? expected);
+      for (const p of placesOf(cell, command)) {
+        if (openRow(ts, command) !== undefined) open.add(p);
+        else if (c !== undefined) places.set(p, (places.get(p) ?? new Set()).add(c.id));
+      }
+    }
+  };
+  const program = (command: string) => typed(command).trim().split(/\s/)[0]!.toLowerCase();
+  const isCli = (command: string) => ["sdd", "node", "node.exe"].includes(program(command));
+  const each = (rowCell: string | undefined) => rowCell!.split(", ");
+  for (const ts of ["C013-TS-101", "C013-TS-102"])
+    take(ts, "Bash", "GUARD-BASH-001", (cell, command) => [`REQ-101 row ${cell("row")} ${command.split(" ")[1]}`]);
+  for (const ts of ["C013-TS-106", "C013-TS-107"])
+    take(ts, "Bash", "GUARD-BASH-001", (cell, command) => each(cell("row")).map((r) => `REQ-102 row ${r} ${isCli(command) ? "sdd" : program(command)}`));
+  for (const ts of ["C013-TS-109", "C013-TS-110"])
+    take(ts, "PowerShell", "GUARD-BASH-001", (cell, command) => (["11", "12", "13", "16"].includes(cell("row")!) ? program(command) === "sdd" : isCli(command)) ? [`REQ-103 row ${cell("row")}`] : []);
+  take("C013-TS-112", "Bash", "GUARD-BASH-001", (cell, command) => [cell("place") === "script" ? `REQ-104 script ${program(command)}` : `REQ-104 ${cell("place")}`]);
+  take("C013-TS-131", "Bash", "GUARD-BASH-001", (cell) => [`REQ-108 ${cell("shell")}`]);
+  for (const [ts, tool] of [["C013-TS-121", "Bash"], ["C013-TS-122", "Bash"], ["C013-TS-123", "PowerShell"]] as const) take(ts, tool, "allow", (cell) => [`REQ-106 row ${cell("row")}`]);
+  for (const [req, scenarios] of [["REQ-102", ["C013-TS-106", "C013-TS-107"]], ["REQ-103", ["C013-TS-109", "C013-TS-110"]], ["REQ-104", ["C013-TS-112"]]] as const)
+    for (const ts of scenarios)
+      take(ts, req === "REQ-103" ? "PowerShell" : "Bash", "GUARD-BASH-001", (_cell, command) => {
+        const c = caseOf(req === "REQ-103" ? "PowerShell" : "Bash", typed(command), "GUARD-BASH-001");
+        return c?.form_only === true ? [`REQ-106 row 13 for ${req}`] : [];
+      });
+
+  const wanted = [
+    ...["row 1 log", "row 1 diff", "row 1 grep", "row 2 grep", "row 3 log", "row 3 diff", "row 4 log", "row 4 diff", "row 4 grep"].map((p) => `REQ-101 ${p}`),
+    ...Array.from({ length: 9 }, (_, i) => i + 1).flatMap((r) => ["sdd", "ripwire", "ast-grep", "git"].map((p) => `REQ-102 row ${r} ${p}`)),
+    ...["1", "2", "3", "4", "5", "6", "7a", "7b", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"].map((r) => `REQ-103 row ${r}`),
+    ...["script node", "script node.exe", "--cwd", "data folder"].map((p) => `REQ-104 ${p}`),
+    ...["Bash", "PowerShell"].map((s) => `REQ-108 ${s}`),
+    ...Array.from({ length: 12 }, (_, i) => `REQ-106 row ${i + 1}`),
+    ...["REQ-102", "REQ-103", "REQ-104"].map((r) => `REQ-106 row 13 for ${r}`),
+  ];
+  assert.equal(wanted.length, 84);
+  for (const p of wanted) t.diagnostic(`${p}: ${[...(places.get(p) ?? [])].sort().join(", ") || (open.has(p) ? "open" : "MISSING")}`);
+  const missing = wanted.filter((p) => !places.has(p) && !open.has(p));
+  t.diagnostic(`places: ${wanted.length}, without a case: ${missing.length}, open: ${wanted.filter((p) => !places.has(p) && open.has(p)).length}`);
+  assert.deepEqual(missing, []);
 });
 
 test("the rows that wait for a decision are listed in tests/guards/open-rows.ts", (t) => {
