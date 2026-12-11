@@ -309,7 +309,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** Bash and zsh forms and Git Bash paths refused with a reason that says how to type them; 120 corpus cases (BG-556 to BG-675, 102 marked form_only); replays 0 differing for Copilot hooks and sdd MCP server, 263 for the OpenCode native rules; list C has no Bash form; npm run check green
 
 ### C013-T-004 — PowerShell forms refused, with the reasons and the caller name
-- **Status:** in-progress
+- **Status:** done
 - **Depends on:** C013-T-003
 - **Implements:** C013-REQ-103, C013-REQ-105, C013-REQ-106
 - **Satisfies AC:** C013-AC-103.1, C013-AC-103.2, C013-AC-105.1, C013-AC-105.2, C013-AC-105.3, C013-AC-106.1, C013-AC-106.2, C013-AC-106.3
@@ -350,7 +350,9 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] No row that count (c) of C013-NFR-001 names is without its case
   - [ ] Guard, tests, corpus, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result; evidence is in `docs/demos/013-git-option-hole-in-the-command-filter/C013-T-004/`
-- **Completed at:** —
+- **Completed at:** 2026-12-11
+- **Commit:** f1327c0
+- **Notes:** PowerShell forms (rows 1 to 17 of C013-REQ-103) refused with the spelling that passes or the statement that there is none; 93 corpus cases (BG-676 to BG-768, 70 marked form_only); 84 places of count (c), none without a case; replays 0 differing for Copilot hooks and sdd MCP server, 328 for the OpenCode native rules; npm run check green
 
 ### C013-T-005 — Rules and limits in `SAFETY.md` and in the conventions of the agents
 - **Status:** todo
