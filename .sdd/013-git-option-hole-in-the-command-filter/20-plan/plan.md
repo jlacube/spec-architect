@@ -391,7 +391,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** first built in 241ad69; reopened for D-005 and statement 5 of C013-REQ-107: SAFETY.md names .sdd/ and .claude/agent-memory/ of any repository, the sentence of the conventions excepts the path of the CLI; npm run check green
 
 ### C013-T-006 — Measurements, reviews and DoD evidence on the final implementation commit
-- **Status:** in-progress
+- **Status:** done
 - **Depends on:** C013-T-005
 - **Implements:** C013-NFR-001, C013-REQ-106, C013-REQ-107
 - **Satisfies AC:** C013-AC-106.2, C013-AC-107.1
@@ -426,8 +426,9 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] The three reviews are recorded, by someone who wrote none of it
   - [ ] Every DoD item but C013-DOD-006, DOD-G-03 and DOD-G-06 has its evidence
   - [ ] Demo run gave its Expected result; evidence is in `docs/demos/013-git-option-hole-in-the-command-filter/C013-T-006/`
-- **Completed at:** —
-- **Notes:** blocked: the review found two faults that their tasks fix first: C013-T-003 (a } with no , or .. before it closes no brace group in Bash) and C013-T-004 (a PowerShell word that begins with a full stop directly before a quote is split)
+- **Completed at:** 2026-12-11
+- **Notes:** evidence in d4aece2 (docs/chg013-evidence.md): check green in a clean checkout, counts (a), (b), (c) 0 over 86 places, p95 161 ms, the three reviews passed; open are C013-DOD-006 until the push, DOD-G-03 and DOD-G-06 until the archive
+- **Commit:** 0fe6cc3
 
 ### C013-T-007 — Archive CHG-013 into the living specs
 - **Status:** todo
