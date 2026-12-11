@@ -1,6 +1,6 @@
 {
   "change": "CHG-018",
-  "allocated": {},
+  "allocated": { "US": 104, "REQ": 110, "NFR": 2, "INV": 4, "TS": 152, "IF": 3, "COMP": 9, "CON": 5, "DOD": 13 },
   "blocks": [],
   "tombstones": []
 }

@@ -4,10 +4,10 @@ title: "Folders that ripwire and the CLI may work in"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 00-ideation
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:56368e6a2f304d61aebac5d1ae0cd95b7326ebb445849d44ff3a90bac293d6b3", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
-  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: approved, approved_hash: "sha256:277a35537983fa3a2fdaec04f467b3519a9ee181eedaf7f6c5ded64b1900ed58", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
@@ -26,6 +26,13 @@ waivers: []
 | Date | Gate | Decision | Words of approver | Waivers | Usage |
 |---|---|---|---|---|---|
 | 2026-12-11 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-11 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+
+## Carried into the specification (from the critic's last check, after G1)
+- CR-16: four fixtures decide `BG-076` or `BG-441`, not one (listed in the finding); `sdd serena-config` is the one writer with a fixed file outside the repository.
+- CR-17: the ast-grep paths are places of C013-REQ-104 too, as every path that the filter judges.
+- CR-18: say whether the gate commit refuses only a file `HEAD` or a folder `head` as well; the question on spellings also covers `HEAD` and `.gitattributes`.
+- `BG-360` is one of the 197 cases of C013-TS-124, so C013-AC-106.2 changes. The critic counts 10 requirements, the limit of the lite profile.
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created on 2026-12-11. P-01 chose "lite (Recommended)" and "brownfield (Recommended)". Do not push before the release of 0.2.0 (Q-fixrelease-01): the repository is public.

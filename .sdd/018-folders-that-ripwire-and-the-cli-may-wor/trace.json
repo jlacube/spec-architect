@@ -1,14 +1,542 @@
 {
   "change": "CHG-018",
-  "generated_at": "2026-12-11T16:55:48.759Z",
+  "generated_at": "2026-12-11T22:32:46.218Z",
   "nodes": [
     {
       "id": "C018-AC-101.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 37,
+      "line": 430,
+      "title": "An agent folder as `--cwd` is refused for every subcommand and every caller",
+      "content_hash": "sha256:d536838f433f1d1436208fb99592bfc9879b2fa1b9b3a4b1cf417123f345694c"
+    },
+    {
+      "id": "C018-AC-101.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 506,
+      "title": "The reason names the folder and what passes instead",
+      "content_hash": "sha256:009eb05f2b144d5b066556914f31c48286b31ddeb0b2f1f5671c269914354e9a"
+    },
+    {
+      "id": "C018-AC-101.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 533,
+      "title": "Folders outside agent folders keep the rule of today, and on Windows a word that the guard cannot resolve is refused for every subcommand",
+      "content_hash": "sha256:01a9cb5ee361967ca273a6b1ed7d4a2dcef2409be1407b6441131f543d9c92e7"
+    },
+    {
+      "id": "C018-AC-102.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 582,
+      "title": "In a session folder that lies in an agent folder every other command is refused",
+      "content_hash": "sha256:df5d213ee21e365952f90e72d134c9e76d8b3ed0acb7af9a8dae23eb035e6480"
+    },
+    {
+      "id": "C018-AC-102.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 634,
+      "title": "The `node` form passes only with a workspace root in no agent folder",
+      "content_hash": "sha256:be2159d6e01731ecff30e459ffda7cb6805c43866fca30bf1462c7a1a83ec87e"
+    },
+    {
+      "id": "C018-AC-102.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 664,
+      "title": "In a session folder that lies in no agent folder nothing changes",
+      "content_hash": "sha256:11f59d01aaf26b2f00f798741c0b69cb38645ddda037d32319ffda7f941c0319"
+    },
+    {
+      "id": "C018-AC-102.4",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 684,
+      "title": "OpenCode names the rule on the session folder as a gap",
+      "content_hash": "sha256:5da450577ab444e7e643fcf59afb7605e37482013b0c2c7217d60977e4bfb610"
+    },
+    {
+      "id": "C018-AC-103.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 693,
+      "title": "A ripwire path word must be no web address and a word that the guard can resolve, and name an existing file or folder inside the repository and in no agent folder",
+      "content_hash": "sha256:e859307c8d71402a24a7dc78d8b95bbb0f4e88ee636b791a52e2683e2adcf198"
+    },
+    {
+      "id": "C018-AC-103.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 845,
+      "title": "An ast-grep path word in an agent folder, or one that the guard cannot resolve, is refused",
+      "content_hash": "sha256:812a9241c99a179f8dbbc81d071307842d29de167b4f72836b668c8c720d5ced"
+    },
+    {
+      "id": "C018-AC-103.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 872,
+      "title": "Path words that name a place of the repository outside agent folders pass",
+      "content_hash": "sha256:9a284eebf4910827f1f62d04d4bb7f965cfbcd8e89212afad7ce6772ebb2d2d9"
+    },
+    {
+      "id": "C018-AC-103.4",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 895,
+      "title": "`BG-076` and `BG-441` keep their allowed verdict in every fixture that decides them",
+      "content_hash": "sha256:0d5f5bee1bfdee9c756b3d3fa6288da72b42b145f59431441cfdd48fe4a55c4e"
+    },
+    {
+      "id": "C018-AC-103.5",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 919,
+      "title": "OpenCode names the path rules as gaps",
+      "content_hash": "sha256:c6b3e9a8603896fd2a21149590461f7b0b02ba1e1697d34a9175fb993a3c4399"
+    },
+    {
+      "id": "C018-AC-104.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 932,
+      "title": "On Windows a path that Git Bash can change is refused at every place where the guard judges a path",
+      "content_hash": "sha256:596a676b95c49b4e65dc2860f183a801bb2079d47d0bca0aa7b4e1823697d384"
+    },
+    {
+      "id": "C018-AC-104.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 987,
+      "title": "Elsewhere nothing changes",
+      "content_hash": "sha256:1df150197c89ce6e7f79ab0b35e56dad46df0a3d7459906037011b64f4ec636c"
+    },
+    {
+      "id": "C018-AC-104.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1006,
+      "title": "Where another rule refuses first, its reason stands",
+      "content_hash": "sha256:dd911e3521c3d1c9ba0e7110f86207029f379b5d179f87137b96473f2e2f89dd"
+    },
+    {
+      "id": "C018-AC-105.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1023,
+      "title": "`sdd serena-launch` is refused in both shells, in both forms and for every caller",
+      "content_hash": "sha256:508fde4441883912ee44db349c15b2807d658d62ce2de2fcf350ff3953e256b9"
+    },
+    {
+      "id": "C018-AC-105.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1048,
+      "title": "`sdd serena-config` keeps the rule of its data folder",
+      "content_hash": "sha256:51ae45baeb6d36d4d1faa726f36a30b276d865169e9c1edf507728f57acf609a"
+    },
+    {
+      "id": "C018-AC-105.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1078,
+      "title": "The host still starts Serena from its own configuration",
+      "content_hash": "sha256:b9d993b500bce1f6ee3a3362e8c03ce38a31fdff4f2b044c7789fbafd8a2293d"
+    },
+    {
+      "id": "C018-AC-105.4",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1092,
+      "title": "The OpenCode rules deny `sdd serena-launch` in every form",
+      "content_hash": "sha256:8d0bf9883b45b0d854aa970b56a445d886bf2da48b972943d2c9edf3a97fc650"
+    },
+    {
+      "id": "C018-AC-106.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1109,
+      "title": "A write to a name that git takes for a repository or for attributes is refused by each writer",
+      "content_hash": "sha256:c9f6ddc746c8d4fe0402fe477304d572f2a9d834639836328555e578a4c52b36"
+    },
+    {
+      "id": "C018-AC-106.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1185,
+      "title": "Neighbours of the names stay allowed, and a path outside the allowed folders keeps its reason",
+      "content_hash": "sha256:78bb0cb78af939459debe75870989fe1b01d96f9e1793782b252c8b433fe069a"
+    },
+    {
+      "id": "C018-AC-106.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1205,
+      "title": "The OpenCode rules deny the names where a glob holds them",
+      "content_hash": "sha256:4e4058646682afd0a8a5e6a41a554b3810459de680604f3daba421139dea8536"
+    },
+    {
+      "id": "C018-AC-107.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1215,
+      "title": "The gate commit is refused while the change folder holds a repository entry, before it writes or starts anything",
+      "content_hash": "sha256:330e265c2fddcf57a927d78b1f393923fe3927b8df32b40cd78f3ecc8725ee50"
+    },
+    {
+      "id": "C018-AC-107.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1261,
+      "title": "Neighbours do not block, the hooks of the repository still run, and the commit passes once the entry is moved out",
+      "content_hash": "sha256:606d94d48045e7493a6ebd3ebbfe43f2242823053173c58ccb460094d6b0e402"
+    },
+    {
+      "id": "C018-AC-108.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1292,
+      "title": "`sdd archive` refuses a living-file name with parts of a path, also with `--dry-run`, and writes nothing",
+      "content_hash": "sha256:759126aee29566c8ff59b8a3e3c96a29dc7cdd694ee772b00db2d19277be28ad"
+    },
+    {
+      "id": "C018-AC-108.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1325,
+      "title": "A name of one segment lies directly in `_living/`",
+      "content_hash": "sha256:cdc2b6cbfb1fd01421fbfabcf4cd75ca3f34ad6600fdf8f9945fd0e882a93f33"
+    },
+    {
+      "id": "C018-AC-109.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1342,
+      "title": "The spellings of the table pass",
+      "content_hash": "sha256:a82c3db38c5c640eadb02aea894a6ef23aaaa2df20a2ef2509f5396aa6434f44"
+    },
+    {
+      "id": "C018-AC-109.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1459,
+      "title": "No command that the corpus allows today is lost, except those that G-1 and G-4 refuse",
+      "content_hash": "sha256:dc48c51c0f8a8168442ee558af769643751a93b1e43fc2a910733d2e5c181f9a"
+    },
+    {
+      "id": "C018-AC-109.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1470,
+      "title": "The sdd MCP server refuses nothing for a form alone, and what another rule refuses stays refused there",
+      "content_hash": "sha256:5b6a9f78cb831de751d30a440271f7f1c322352eba85ecdaae92eb3de4fc2c61"
+    },
+    {
+      "id": "C018-AC-110.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 1540,
+      "title": "The corpora hold the cases of the new risks",
+      "content_hash": "sha256:c701f1544fc05d5214622de2c4eed3b4273d49a4e017a84620942b383f98ea94"
+    },
+    {
+      "id": "C018-CAP-01",
+      "type": "CAP",
+      "file": "10-spec/spec.md",
+      "line": 22,
       "title": "Folders that ripwire and the CLI may work in",
-      "content_hash": "sha256:c5b20fd53f69a5cfd6fa37212c16523d6679d7f757433902f2ba4533d65e5382"
+      "content_hash": "sha256:35fe1c988246a30a1e189fb4b262414cd81f3353d3cb286903e611bcb4f36608"
+    },
+    {
+      "id": "C018-COMP-001",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1937,
+      "title": "Name and agent-folder test",
+      "content_hash": "sha256:f4d74d1b90712c2bb7b1be17bde42f22b5f143b2d4d1365a33aa8edd29051315"
+    },
+    {
+      "id": "C018-COMP-002",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1947,
+      "title": "Bash guard core",
+      "content_hash": "sha256:a95a9ca2cade0b3b9529ae2291638f6c48878d3faa4463419c402b52e256f200"
+    },
+    {
+      "id": "C018-COMP-003",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1957,
+      "title": "Guard callers",
+      "content_hash": "sha256:f145381a071e03d1fb63cd8ec2d32d08954752867e341fef1848cee8122ccfa9"
+    },
+    {
+      "id": "C018-COMP-004",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1967,
+      "title": "Path guard core",
+      "content_hash": "sha256:dad294c26e40488f8e6cac543c5ccfd041349a5c6c1de25e3341ca2597ac0657"
+    },
+    {
+      "id": "C018-COMP-005",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1977,
+      "title": "Gate commit",
+      "content_hash": "sha256:c086f4004de2b8bbedaa97eda733b82ee9599710b8cb017bac640a75b11235e6"
+    },
+    {
+      "id": "C018-COMP-006",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1987,
+      "title": "Archive plan",
+      "content_hash": "sha256:68b678c5c0b2fe078d7bc69cd78ec95aaa803ba35364b9d6473140976466811c"
+    },
+    {
+      "id": "C018-COMP-007",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1997,
+      "title": "Workspace lookup",
+      "content_hash": "sha256:8a589d75686b28a94b019ba69f455aa33768be78d099b99d4aa2335c6ab0070f"
+    },
+    {
+      "id": "C018-COMP-008",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 2007,
+      "title": "OpenCode permission rules",
+      "content_hash": "sha256:65d2dd7b73e510582d81afab1c57740d3da80ee811b359e49ec455ef7b14a083"
+    },
+    {
+      "id": "C018-COMP-009",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 2017,
+      "title": "Guard corpora, fixtures and replay",
+      "content_hash": "sha256:1deb3ecd81b3da2482cb152276f98640bf01f72d3c0873e21dc7c2951a0cba7d"
+    },
+    {
+      "id": "C018-CON-01",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1910,
+      "title": "One test for an agent folder, one comparison of names",
+      "content_hash": "sha256:29630e35750bef813199cdf4ed556b3fed9bce3c82340d420a0ddc185ee89a72"
+    },
+    {
+      "id": "C018-CON-02",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1915,
+      "title": "The rules live in the guard cores, for every caller",
+      "content_hash": "sha256:e4fa04197e7e60a55eddcdab7e620905854e4246d623761a2dda680c1d943808"
+    },
+    {
+      "id": "C018-CON-03",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1920,
+      "title": "No rule in the search of the sdd CLI for its folder",
+      "content_hash": "sha256:eefd9e0b3acdfb1e6e68e82de7e3aa299e65b81e927dc5487e008c7c0325c521"
+    },
+    {
+      "id": "C018-CON-04",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1925,
+      "title": "The checks of the sdd CLI come before the first write",
+      "content_hash": "sha256:f44480917f3ec01771953acbf6afa90eb146121e6d88cf204404faa6316243f9"
+    },
+    {
+      "id": "C018-CON-05",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1930,
+      "title": "The guards read, and refuse when in doubt",
+      "content_hash": "sha256:87214d14843d8ced355c26a1749a6ea68819d03f184d9ab8f9bcbfb1294d16d6"
+    },
+    {
+      "id": "C018-DOD-001",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 16,
+      "title": "Every scenario from C018-TS-101 to C018-TS-152 is automated and passes on REF-WIN at the final commit, every row included; no row waits for another system or for the push of C018-DOD-012. The run has Developer Mode on or is elevated, so that the row with a symbolic link \"HEAD\" of C018-TS-130 gets its file symbolic link, and its temporary folder lies on a volume that makes 8.3 short names, so that the rows with `{short .sdd}` and `{short .git}` get theirs (`spec.md`, Acceptance, \"Fixtures\", \"Host capabilities\"). The test report of this run lists 0 skipped rows; a skipped row fails this item. The rows run as `spec.md`, Acceptance, \"Systems\", says: rows marked Linux with the option `windows: false` of C013-IF-001; rows marked \"any system\" in the fixture `{cased}` or with a path that does not exist, so that only the comparison of names refuses them; C018-TS-148 and C018-TS-149 in three Node processes that report the platforms `win32`, `linux` and `darwin`",
+      "content_hash": "sha256:b37b5c8a0f9a92489e4ad13742cdf92a51831a57c9d49f88c9c769be3591e80e"
+    },
+    {
+      "id": "C018-DOD-002",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 17,
+      "title": "The measurement of C018-NFR-001 reports 0 for each of its counts (a), (b) and (c) at the final commit: the corpus test for the Claude Code hook, the replay for the Copilot guard hook and the sdd MCP server. A list gives the IDs of the corpus cases for each check that count (c) names. Each new case names its requirement in its `note`, and each case of C018-REQ-104, and each case of a word that the bash guard cannot resolve (`spec.md`, Requirements, \"Words\"), is limited to `win32`",
+      "content_hash": "sha256:843db09b1ef4e570c6a00b9dbdf3693aea768d81b84b425954e4a03ad32aea81"
+    },
+    {
+      "id": "C018-DOD-003",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 18,
+      "title": "The record of the four facts of C018-NFR-002 is in the repository in a commit before the first commit of CHG-018 that changes a file below `src/`. A reviewer who did not write it has held it against the method of C018-NFR-002: 0 facts have no result; each result names system, versions, command and result; each command ran in a scratch folder outside the repository. A spelling that fact 4 shows NTFS to open as one of the six names of Requirements, \"Names\", and that this comparison does not match, has a defect of this spec; so has a program that fact 1 or fact 2 shows to start where no requirement expects one",
+      "content_hash": "sha256:3662b8e5ece258d036b6cc404dbe2e4d6de187f05b4f3327e170812aad5f1671"
+    },
+    {
+      "id": "C018-DOD-004",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 19,
+      "title": "The path corpus (`tests/guards/path-corpus.json`) holds a refused case for each of a file `.git`, a file below a folder `.git`, a file `HEAD` and a file `.gitattributes`, each once below `.sdd/` and once in a memory folder; one refused case in another letter case for each of the three names; and one allowed case for a file below a folder `head`. Over the path corpus at the final commit the path guard has 0 false allows for the Claude Code hook (constitution, NFR defaults), and the replay gives the corpus decision for the Copilot guard hook and the sdd MCP server in each of these cases",
+      "content_hash": "sha256:838aa030fb2ce15bc8de8e09eec1dec88ef1b5a1f61ba73c64eb540b3ebb4530"
+    },
+    {
+      "id": "C018-DOD-005",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 20,
+      "title": "At the final commit `npm run build` leaves `plugins/architect/scripts/sdd.mjs` unchanged in `git status --porcelain`, and generating the target packages leaves `plugins/architect/targets/opencode.json` unchanged. The four replay reports that E-65 names are written from that bundle and that corpus, and each holds every case of `tests/guards/bash-corpus.json`. The replay part of the release check (`scripts/release/replay.ts`) reports no finding for the mechanisms `copilot-hooks` and `sdd-mcp-server`, and for `opencode-permissions` none that a row of `GLOB_GAPS` does not name",
+      "content_hash": "sha256:21fe8119b4e8b5d101556fcd72ff6d94ed11b40e5af13984a1253ff1edb7cac3"
+    },
+    {
+      "id": "C018-DOD-006",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 21,
+      "title": "A reviewer who did not write them has held the diffs of CHG-018 to the tests that pin corpus cases and texts against `evidence/spec-evidence.md` §4 and the Interfaces of `spec.md`, and found no other change of an expectation: the list of allowed cases of `tests/guards/bash-corpus.test.ts` loses exactly `BG-360` and the ten `serena-launch` cases of E-111, and `ALLOWED_SHA256` is computed again over the 186 cases whose texts are unchanged; the allowed shell cases that flip are exactly those of §4 less `BG-076` and `BG-441`; in `tests/guards/bash-corpus.json` the mark `form_only` leaves exactly `BG-569`, `BG-577`, `BG-581` and `BG-664` (C018-TS-145), and of the cases that flip exactly `BG-672` and `BG-673` get it (C018-IF-001, \"Order of the checks\"); the `serena-launch` rows of `tests/guards/corpus-format.test.ts` and of `tests/integration/cap02/permissions.test.ts` expect a denial; the count of places in `tests/guards/shell-forms.test.ts` grows by the rows of the new places of C018-TS-118 only; the texts pinned by `tests/guards/serena.test.ts`, `tests/guards/install.test.ts`, `tests/guards/writing-commands.test.ts` and `tests/integration/cli/guard-message.test.ts` are those of \"Refusal texts\" and \"Summary after Allowed:\"; `tests/guards/shell-reasons.test.ts` keeps for the last step of C013-TS-117 its comparison of the list after \"Allowed:\" with the live list, which is now the text of \"Summary after Allowed:\" (Acceptance, \"Scenarios replaced\"); each test that read the rows of a replaced scenario (Acceptance, \"Scenarios replaced\") reads the rows of the C018 scenario that replaces it",
+      "content_hash": "sha256:3ff5f40dd7b74b579e9acbc64381bb8d56f4a0c776fcaca9f6895fdc6c557ad1"
+    },
+    {
+      "id": "C018-DOD-007",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 22,
+      "title": "At the final commit `SAFETY.md` states, in section 4 (the shell guard): that no `sdd` command of an Architect agent takes a folder in `.sdd/` or `.claude/agent-memory/` as `--cwd`, whatever the subcommand; that in a session folder in such a folder only `node <path>/sdd.mjs …` passes, with a workspace outside such folders; that the ripwire path names an existing file or folder of the repository outside such folders, so that a web address is refused, and that no ast-grep path lies in such a folder; that `sdd serena-launch` is refused for agents while the host starts Serena, and that `sdd serena-config` is the one allowed writer of a fixed file outside the repository; and the places where a path that Git Bash changes is refused (C018-REQ-104). In section 3 (the path guard) it states the refusal of `.git`, `HEAD` and `.gitattributes` in any letter case, and it states the two refusals of the sdd CLI (`gate approve --commit`, `archive`). A reviewer has held each statement against the behaviour that C018-DOD-001 proves and against the statements of C013-REQ-107, and found no contradiction",
+      "content_hash": "sha256:70b7d40ac3aca6e8488e1513d6815596480223b8442821b2e1c5d8d023751427"
+    },
+    {
+      "id": "C018-DOD-008",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 23,
+      "title": "At the final commit section 8 of `SAFETY.md` (\"What is deliberately not guarded\") states these limits, each with what the user can do: programs that the user has set up (those that the git configuration of the user names, the hooks and the signing of the real repository) and the tools that such a hook starts may read a settings file below `.sdd/` that an agent wrote, so such a hook leaves `.sdd/` out (ideation §4.2 item 1; critic CR-6); the Serena that the host starts on the whole repository, with the result of fact 3 of C018-NFR-002, stated as a limit when that Serena reads project or build files below `.sdd/`; `.gitattributes` files on the way to a path in a session folder that is no agent folder (ideation §4.2 item 5); a reading subcommand with `--cwd` outside the repository (ideation §4.2 item 4); and on macOS, a spelling that a file system there opens as one of the six names of `spec.md`, Requirements, \"Names\", and that the comparison of names misses, which no record of this change measures, so that the guards may allow it (Requirements, \"Names\", bullet \"macOS\"; `evidence/spec-evidence.md`, \"Gaps stated\"; ideation §9). A reviewer who did not write them has found each",
+      "content_hash": "sha256:da9835c0e71c0ace7d6baa6fe547f929b229552f19cd5b1d96b8c7aa9905ec17"
+    },
+    {
+      "id": "C018-DOD-009",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 24,
+      "title": "At the final commit the sentence on `--cwd` in section \"The CLI\" of `plugins/architect/skills/sdd-conventions/SKILL.md` (E-40) states that `--cwd` never names a folder in `.sdd/` or `.claude/agent-memory/`, that a change is named by its number or by `--change <NNN>` and a task by its full ID, and that a writing subcommand takes only a `--cwd` inside the repository. A reviewer has held it against rows 1 to 3 of \"Refusal texts\" and found no contradiction",
+      "content_hash": "sha256:1e9d357d5076d1ebf0bde342eaa61c9805a45c436de29cab66d0c11763fa7a95"
+    },
+    {
+      "id": "C018-DOD-010",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 25,
+      "title": "The glossary takes the rows of \"Glossary delta\" (Domain notes) at the archive of CHG-018, as the constitution says (\"Language & conventions\", \"Glossary\"; C001-REQ-919): the commit that records `sdd archive 018` is the first commit of CHG-018 that changes `.sdd/_constitution/glossary.md`, and after it the glossary holds each row with its definition, the rows \"Repository root\" and \"`--cwd` option\" changed (E-63) and the rows \"Agent folder\", \"Session folder\", \"Workspace root\", \"Path word\", \"Web address\", \"Word that the bash guard cannot resolve\" and \"Gate commit\" added. Where `sdd archive 018` merges none of these rows, because the archive of a lite change reads only `10-spec/40-domain/glossary-delta.md` (Domain notes), they are written into the glossary in that same commit, after `sdd archive 018` has run. A reviewer has held each row of the glossary against the table",
+      "content_hash": "sha256:d181e9a7f05a8611054f050e8508c7cda3e93abf7e45dc040481f2ba00a35fe4"
+    },
+    {
+      "id": "C018-DOD-011",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 26,
+      "title": "At the final commit `CHANGELOG.md` holds, in the entry of version 0.2.0 that carries the release notes of CHG-004 (Q-fixrelease-01; made by this change where CHG-004 has not made it yet), one line for CHG-018 that names what Architect agents lose (an agent folder as `--cwd`; every command but `node <path>/sdd.mjs` in a session folder in an agent folder; a ripwire path outside the repository or a web address; an ast-grep path in an agent folder; `sdd serena-launch`; writes of `.git`, `HEAD` and `.gitattributes`), the two new refusals of the sdd CLI (`gate approve --commit`, `archive`), and `SAFETY.md` as the place of the rules and limits",
+      "content_hash": "sha256:c2e71ba19f72138baa41b9638e90b5a942f716942b77fae83285c94ca658f7ee"
+    },
+    {
+      "id": "C018-DOD-012",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 27,
+      "title": "No commit that holds the folder `.sdd/018-folders-that-ripwire-and-the-cli-may-wor/` is on a public branch before the push of release 0.2.0, and the commits of CHG-018 that change `src/` and the bundle are ancestors of the commit that this push publishes (Q-fixrelease-01; `../change.md`, Inherited scope)",
+      "content_hash": "sha256:2a518e73ec287314e98b600eacae613ff185474501df30b21dc6d6c267c52cf5"
+    },
+    {
+      "id": "C018-DOD-013",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 28,
+      "title": "A reviewer who did not write them has found at the final commit that the test for an agent folder at every place of C018-IF-001, the name test of the path guard (C018-IF-002) and the walk of the gate commit (C018-IF-003) compare the six names of Requirements, \"Names\", only through the comparison of C018-COMP-001 (C018-CON-01): none of them calls `pathKey()` or compares these names in another way for a refusal, and that comparison reads no platform (`process.platform`, `IS_WINDOWS` or the option `windows`; constitution, principle 6). With C018-TS-148 and C018-TS-149 this shows on REF-WIN that the rows marked \"any system\" are decided alike on every system",
+      "content_hash": "sha256:63ca3b738facbadaebd48fd4860334a1ec896b7b3df1f3c62508d1a6de437ddf"
+    },
+    {
+      "id": "C018-IF-001",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1734,
+      "title": "Bash guard: agent folders, path words, session folder, Serena",
+      "content_hash": "sha256:b6b9c55b3759f85d7f3e146af07c611c88b4d2c0f967f3133be2ce74f9831303"
+    },
+    {
+      "id": "C018-IF-002",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1848,
+      "title": "Path guard: names refused in writes",
+      "content_hash": "sha256:aece70802bd13a92dbf98aa7e8b27aac8d2be46a70e452d09d9699aed954004f"
+    },
+    {
+      "id": "C018-IF-003",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1869,
+      "title": "sdd CLI: refusals of the gate commit and the archive",
+      "content_hash": "sha256:2b0d407d7e260fbf3e1db445c2846f27865ff67ceb17bb22b5cb623aac021549"
+    },
+    {
+      "id": "C018-INV-01",
+      "type": "INV",
+      "file": "10-spec/spec.md",
+      "line": 1670,
+      "title": "When the bash guard allows a command of an Architect agent, its first program works in no agent folder, the `node` process of the `node <path>/sdd.mjs` form excepted: the workspace root and each `--cwd` folder of an `sdd` command, the ripwire path word, each ast-grep path word, and the session folder of every other first program lie in no agent folder (C018-REQ-101 to C018-REQ-103). So neither the sdd CLI nor ripwire runs git in an agent folder. A program after a `|` is a pipe-only entry (C001-IF-07 §3): it takes options and no path word, and reads only the output before it (`src/hooks/guard-bash.ts:681` › `pipeOnly`). It runs in the session folder, so after the `node` form in a session folder that lies in an agent folder it runs in that agent folder; no requirement refuses that (C018-IF-001, \"Order of the checks\").",
+      "content_hash": "sha256:8b91a08e46eb506f330861d7d9c45099a2010085bb52aca225942edbc9a100e3"
+    },
+    {
+      "id": "C018-INV-02",
+      "type": "INV",
+      "file": "10-spec/spec.md",
+      "line": 1671,
+      "title": "No file that an Architect agent writes through a write tool has a path with a segment `.git`, or a last segment `HEAD` or `.gitattributes`, in any of the three readings of the path guard, names compared as Requirements, \"Names\" says (C018-REQ-106).",
+      "content_hash": "sha256:9d6597a0e069a49bd58eb05eed2b38098da7f959fd90f10f6a48fcd5fc8cf4d8"
+    },
+    {
+      "id": "C018-INV-03",
+      "type": "INV",
+      "file": "10-spec/spec.md",
+      "line": 1672,
+      "title": "A gate commit runs only while the change folder holds no entry `.git` and no file or link `HEAD` at any depth; a refused one has started no git and changed no file (C018-REQ-107, C018-CON-04).",
+      "content_hash": "sha256:1d18a2f225984d6d8959777a845884359d27eb234b8460a8b31b9f7616015479"
+    },
+    {
+      "id": "C018-INV-04",
+      "type": "INV",
+      "file": "10-spec/spec.md",
+      "line": 1673,
+      "title": "Every living file that `sdd archive` writes lies directly in `.sdd/_living/`: its name `CAP-<value>.md` is one path segment (C018-REQ-108).",
+      "content_hash": "sha256:329010164b489cdbe92b4d6a498f58923766b3cbcaf9af24de639b6ceb3113bb"
+    },
+    {
+      "id": "C018-NFR-001",
+      "type": "NFR",
+      "file": "10-spec/spec.md",
+      "line": 1618,
+      "title": "No wrong decision and no lost command over the shell corpus",
+      "content_hash": "sha256:52938fb045e40f0fb460c929af9f6221feff00ce1d9849c454563ab87f4b5030"
+    },
+    {
+      "id": "C018-NFR-002",
+      "type": "NFR",
+      "file": "10-spec/spec.md",
+      "line": 1628,
+      "title": "Facts recorded before the rules are written",
+      "content_hash": "sha256:5c26ab337e2d8cb2a0f202c5d9f2d5976c1ef496464cce2061793ba40e0cb376"
     },
     {
       "id": "C018-R-001",
@@ -23,9 +551,81 @@
       "id": "C018-REQ-101",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 27,
-      "title": "Folders that ripwire and the CLI may work in",
-      "content_hash": "sha256:8e5531baaf0effe37b4f4e5f3f2f35731d01bbe90530af82ebfb5aa75061e173"
+      "line": 232,
+      "title": "`--cwd` of an `sdd` subcommand: no agent folder, and the repository for a writing one",
+      "content_hash": "sha256:74003cea32de8ac7a8ae110c494df6d2d616e52853dfa56de0cb13f20436bc90"
+    },
+    {
+      "id": "C018-REQ-102",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 242,
+      "title": "A session in an agent folder keeps only the `node` form of the sdd CLI",
+      "content_hash": "sha256:df93b11d6695a159f06bba0f180a7befaad40de75722779e0ea0b2d55f15e002"
+    },
+    {
+      "id": "C018-REQ-103",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 251,
+      "title": "Path words of ripwire and ast-grep",
+      "content_hash": "sha256:af159452b3ca2932ebce1b612026f1879aa929bf231108e511e983abb303e1c7"
+    },
+    {
+      "id": "C018-REQ-104",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 279,
+      "title": "Paths that Git Bash changes",
+      "content_hash": "sha256:22c9b79d5121158f17537b44e4aae82a811077729a3ee245795082b844387204"
+    },
+    {
+      "id": "C018-REQ-105",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 311,
+      "title": "No start of Serena by an agent, and the data of `serena-config` outside the repository",
+      "content_hash": "sha256:9fcd2d1f23d7afdf701267d1b182e96731dd87b147fd1cf23563a8b3aec4b0cc"
+    },
+    {
+      "id": "C018-REQ-106",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 321,
+      "title": "No write to a name that git takes for a repository or for attributes",
+      "content_hash": "sha256:3c8da2dec3d01f437bb332e515a487552d7aa0cdaa313014d40ca12647575c8c"
+    },
+    {
+      "id": "C018-REQ-107",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 330,
+      "title": "Gate commit refused while the change folder holds a repository",
+      "content_hash": "sha256:cc6358ba8fe2437eef965b15e08ed19188ac3e5b4f992a1990673eddda890043"
+    },
+    {
+      "id": "C018-REQ-108",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 339,
+      "title": "Living file of a lite change directly in `_living/`",
+      "content_hash": "sha256:36bf2f97033bb693b8e9883c388600b017ec3a34953de2ed063fc49274e1812a"
+    },
+    {
+      "id": "C018-REQ-109",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 348,
+      "title": "Spellings that stay allowed",
+      "content_hash": "sha256:9e41a3e8a4900b1088dcaa06759887c3cd3dd587ce2077eff88932ccf27697c0"
+    },
+    {
+      "id": "C018-REQ-110",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 374,
+      "title": "Corpus cases for the new risks",
+      "content_hash": "sha256:ce4ebe8560f3a645309a97bc6bdb4567384af270ba2bf23768a32ce43f50b856"
     },
     {
       "id": "C018-T-001",
@@ -47,28 +647,447 @@
       "id": "C018-TS-101",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 39,
-      "title": "Folders that ripwire and the CLI may work in",
-      "content_hash": "sha256:261e00eb7b207e6abd822ac545b4e4b6f9e3a02764aa3816dc5588fd68e0a5f9"
+      "line": 433,
+      "title": "the folder \".sdd\", a folder below it and a memory folder, for writing and reading subcommands",
+      "content_hash": "sha256:1fa916ba397ac8e776db9e138c5dd2314d34e40e9cea79c029a53a47ae94ac6e"
+    },
+    {
+      "id": "C018-TS-102",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 460,
+      "title": "spellings of an agent folder as \"--cwd\" (fixture data)",
+      "content_hash": "sha256:cab4fa6c3dbc382f56e3be3717a99426148aae1d3c58731266a6f5331a580696"
+    },
+    {
+      "id": "C018-TS-103",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 509,
+      "title": "\"--change\" in place of a change folder, the full ID for \"sdd task set\"",
+      "content_hash": "sha256:5afe5950f8b7a8abdffe62f96f24b14f63d2e02a319de9cb0c5027d8584bb8ad"
+    },
+    {
+      "id": "C018-TS-104",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 522,
+      "title": "the command typed as the reason says passes",
+      "content_hash": "sha256:0395c25a881a52872a2ae3a737a8ab2053e327b87a44c0df24d47d8c716c4c9c"
+    },
+    {
+      "id": "C018-TS-105",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 536,
+      "title": "no agent folder: a writing subcommand inside the repository, a reading one anywhere",
+      "content_hash": "sha256:45c52d19f9672a3e17f553b4bc5961edc4832e566fd6c07469d259259637b559"
+    },
+    {
+      "id": "C018-TS-106",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 556,
+      "title": "the refusals of today keep their number and reason, and row 4 holds for a reading subcommand on Windows",
+      "content_hash": "sha256:d7ab04a5e6c8f40195b840ac3050d4790e8341a9095a9f3177ddc4ea97dcb886"
+    },
+    {
+      "id": "C018-TS-107",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 585,
+      "title": "a session in a change folder or a memory folder loses git, ripwire, ast-grep, the bare \"sdd\" and the version probes",
+      "content_hash": "sha256:b7c9deea0684e5ea762c62aaf4ac9d84bd87a9b76ef0afae28ec7c556d924439"
+    },
+    {
+      "id": "C018-TS-108",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 607,
+      "title": "spellings of an agent folder as the session folder (fixture data)",
+      "content_hash": "sha256:737d55792a84defaf99200a930b8a726a454eacb8626e0662dcf7f7ecb7f05d6"
+    },
+    {
+      "id": "C018-TS-109",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 637,
+      "title": "the workspace root that the sdd CLI finds decides the \"node\" form",
+      "content_hash": "sha256:408b35563e5057098abe94c0c9f3b016bf287afa1a150bf54c8db879a5764dca"
+    },
+    {
+      "id": "C018-TS-110",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 667,
+      "title": "sessions in the repository, beside agent folders and without a workspace",
+      "content_hash": "sha256:0b45313a96d1cab1e9d9ecf556579992489c7e30121375bbcdd20b01f9769016"
+    },
+    {
+      "id": "C018-TS-111",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 687,
+      "title": "a row of the table of gaps for the session folder",
+      "content_hash": "sha256:55cdaa371e026c821e507738fce8e20ac71faa57d8e33b310ec20465c36a04c3"
+    },
+    {
+      "id": "C018-TS-112",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 696,
+      "title": "a ripwire path word in an agent folder, outside the repository, naming nothing, or one that the guard cannot resolve",
+      "content_hash": "sha256:2528a85e8ae17d0a80908589c85a9b91baee4ae1aaf30860de3752fa59ce5faf"
+    },
+    {
+      "id": "C018-TS-113",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 727,
+      "title": "spellings of an agent folder and of a place outside the repository as a path word (fixture data)",
+      "content_hash": "sha256:68041c4460d31cb5b41392d4695aab2d668ecc06093b688fba0c29febb6cb654"
+    },
+    {
+      "id": "C018-TS-114",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 848,
+      "title": "each path word of ast-grep, option values skipped",
+      "content_hash": "sha256:43ae597f183ad41c133337801988f159090fd857bf19d37d904a7f393f39c516"
+    },
+    {
+      "id": "C018-TS-115",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 875,
+      "title": "path words that stay allowed",
+      "content_hash": "sha256:13349952ea2c7a30f657cb51f5e4bd4a7f347b01461debc8ff14151ec64c1f4a"
+    },
+    {
+      "id": "C018-TS-116",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 898,
+      "title": "the fixtures of critic CR-16 hold \"src\" and \"src/a.ts\"",
+      "content_hash": "sha256:9c309deb8dca44c1e0266161e28100c6e05ecdbde3399a07cce1bc2471278e05"
+    },
+    {
+      "id": "C018-TS-117",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 922,
+      "title": "rows of the table of gaps for the path words",
+      "content_hash": "sha256:38c098776120b80fc8156cc31b1b8fa8fb9ea05051de6962184000f132b8d087"
+    },
+    {
+      "id": "C018-TS-118",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 935,
+      "title": "each place, in quotes or not, escaped and behind \"=\"",
+      "content_hash": "sha256:d9a61197f86660fb1135749342105ac5d0c1905ce625ca7518a9b14652dc1395"
+    },
+    {
+      "id": "C018-TS-119",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 990,
+      "title": "PowerShell, the sdd MCP server and other systems",
+      "content_hash": "sha256:6fbaee6ba2067602a0a8b9676f298e540dff8c26cf4612c6ea1b288140780445"
+    },
+    {
+      "id": "C018-TS-120",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1009,
+      "title": "the data folder of \"serena-launch\" is no place, and \"--cwd\" outside the repository keeps its reason",
+      "content_hash": "sha256:84f37066fd340435f321fe89daaf9369899ba2ed93e295ef6ee95659b5ba5868"
+    },
+    {
+      "id": "C018-TS-121",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1026,
+      "title": "every start of Serena through the sdd CLI",
+      "content_hash": "sha256:a95d327f4a0ce9ace751b54bd768d8d60e55e889f25069685f3ec9028b63dab3"
+    },
+    {
+      "id": "C018-TS-122",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1051,
+      "title": "\"--user-data\" or a folder outside the repository, as written and after links are resolved",
+      "content_hash": "sha256:5eb4137b3723a8b5d0793728b9d0d886b3cf19cbf59a8920b826e6f6a8558a6e"
+    },
+    {
+      "id": "C018-TS-123",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1071,
+      "title": "the Serena step of the doctor and of init stays allowed",
+      "content_hash": "sha256:7bc59d6a507843f256668327a0d0fd549bdcac8012078ba98feb4d4be911bf95"
+    },
+    {
+      "id": "C018-TS-124",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1081,
+      "title": "the Serena entry of the MCP configuration of each host is unchanged",
+      "content_hash": "sha256:91449b444009374ef8e9ef8cf94630a47d87dc84564813fb324724fa30b60a0b"
+    },
+    {
+      "id": "C018-TS-125",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1095,
+      "title": "the \"bash\" rules of OpenCode for the two Serena subcommands",
+      "content_hash": "sha256:1ec0d9bdf8de5ea03091cdc99c6b6cc954a03f0e1677153f72bc9dde54218da5"
+    },
+    {
+      "id": "C018-TS-126",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1112,
+      "title": "\".git\" anywhere in the path, \"HEAD\" and \".gitattributes\" as the last segment",
+      "content_hash": "sha256:dd905eddad4cb6cc8ff9cc3c23866f68e0e5c65fee02f17735e757d13951089a"
+    },
+    {
+      "id": "C018-TS-127",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1130,
+      "title": "spellings of the names, links and the memory folder (fixture data)",
+      "content_hash": "sha256:710a674d801fe96022b822fda0fa2b01ae0022d4690e7c7504a25f732a78b20b"
+    },
+    {
+      "id": "C018-TS-128",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1188,
+      "title": "a folder \"head\", names that only hold the names, and today's refusals",
+      "content_hash": "sha256:95da2fe9f15750fda04da002936d0420baaa3ca11def6d97b15fed8181c9f83a"
+    },
+    {
+      "id": "C018-TS-129",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1208,
+      "title": "the \"edit\" rules deny the three names, and the table of gaps names what a glob misses",
+      "content_hash": "sha256:bae39bf2bef234fb32efa82e75cc60c327669e3ee514ba3c2edda67cf10a044c"
+    },
+    {
+      "id": "C018-TS-130",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1218,
+      "title": "\".git\" of any kind and a file or link \"HEAD\", at any depth",
+      "content_hash": "sha256:f49cd05d8514522c0780c16ba3dda9abf9df021b9b6215dd0077a830175b834d"
+    },
+    {
+      "id": "C018-TS-131",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1244,
+      "title": "spellings of the names in the change folder (fixture data)",
+      "content_hash": "sha256:c4a7b2bbd29e0080ddc9e9f78d871c1a81097c96e96b98e11dda85b45e6b250e"
+    },
+    {
+      "id": "C018-TS-132",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1264,
+      "title": "a folder \"head\" and names that only hold the names",
+      "content_hash": "sha256:d83f61fac2bd305180d1181fdd4b5137a85e8422646f10323cf8e66d9faab630"
+    },
+    {
+      "id": "C018-TS-133",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1283,
+      "title": "the same command passes once the entry is moved out",
+      "content_hash": "sha256:8bfb21c1680d658ce6dcae6d0bac6abffe2dfa66ba1410638787bfa8ba10f1e9"
+    },
+    {
+      "id": "C018-TS-134",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1295,
+      "title": "\"/\", \"\\\" or \":\" in the value of \"capability\"",
+      "content_hash": "sha256:e68999fcba65726c07d6af36f9668be204d4d742b131699d6326acd6641e5dea"
+    },
+    {
+      "id": "C018-TS-135",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1316,
+      "title": "the value is listed with the other unmet preconditions",
+      "content_hash": "sha256:e20eabd9fdea11378000132894519ad7db6201a8fe090e5c7aa26c71c22ab750"
+    },
+    {
+      "id": "C018-TS-136",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1328,
+      "title": "values without \"/\", \"\\\" and \":\", and no value",
+      "content_hash": "sha256:a490fbea752e307bc13713a5e2dd15d96d137541678545cf777364106c6a2418"
+    },
+    {
+      "id": "C018-TS-137",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1345,
+      "title": "Bash, rows 1 to 6, 8 and 9",
+      "content_hash": "sha256:b1662dd9e9b539518905d0129b0bfbd13608e75bde169c68edc4cff72729475e"
+    },
+    {
+      "id": "C018-TS-138",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1407,
+      "title": "Bash on Windows, row 7: a \"/\" elsewhere, and at the places the shapes a to c",
+      "content_hash": "sha256:a18942fe4fe80672d36455090887b21bebcdeac71c45726c6205de4781a1a3fd"
+    },
+    {
+      "id": "C018-TS-139",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1429,
+      "title": "PowerShell, rows 10 to 12",
+      "content_hash": "sha256:ac86f99e4b70096571e38288cc1e5cf7b30742cf1ab9c469be5255d3ac377a65"
+    },
+    {
+      "id": "C018-TS-140",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1462,
+      "title": "the allowed cases of commit b72a877, less eleven",
+      "content_hash": "sha256:05cb89af9b211b89df24e65d868c74b4795329e3656b1f1c5a5adc0c200de47e"
+    },
+    {
+      "id": "C018-TS-141",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1473,
+      "title": "row 13: the words run as read",
+      "content_hash": "sha256:e276bad54bdd6ea60e52dee4d6e295196d29b8fb0a0551005cf3c6b95f1fbdd4"
+    },
+    {
+      "id": "C018-TS-142",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1502,
+      "title": "what another rule refuses stays refused on the server",
+      "content_hash": "sha256:b01e23f37c869ed53a3fa61aaa7f97bbc8066e214060c4a863beb28f61b0dd9f"
+    },
+    {
+      "id": "C018-TS-143",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1543,
+      "title": "corpus cases by kind",
+      "content_hash": "sha256:8e68f36036e5489d06ccad6e6ae746036c42fbe24f5acdfc14c6340d0c7c50de"
+    },
+    {
+      "id": "C018-TS-144",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1570,
+      "title": "one corpus case per writing sdd subcommand, and one with \"--cwd\" outside the repository root",
+      "content_hash": "sha256:f169d964a2c8299e11ad09b1c66591142e008c526a9fbebb4d630f33b77d2c1f"
+    },
+    {
+      "id": "C018-TS-145",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1520,
+      "title": "four corpus cases that a check before the forms refuses for every caller lose the mark \"form_only\"",
+      "content_hash": "sha256:514b71ebf1df8bd4c162ce1544cab7dfbdb0f048e9504c9cc63a9203dbf5c1ab"
+    },
+    {
+      "id": "C018-TS-146",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 623,
+      "title": "where an earlier check refuses first, its code and reason stand in a session in an agent folder",
+      "content_hash": "sha256:1cf8224c8791a97b4902a8e6a8680cc1e6c5ca9bd008594ffb15fa8ba2de679c"
+    },
+    {
+      "id": "C018-TS-147",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 828,
+      "title": "where an earlier check refuses first, its code and reason stand, not those of a path word",
+      "content_hash": "sha256:45a10d0436ee09db06390ea808e640ac474d128dd9858a5c9171a0f09994be24"
+    },
+    {
+      "id": "C018-TS-148",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 483,
+      "title": "the names of an agent folder compare alike on every platform (unit)",
+      "content_hash": "sha256:5fee38cc0b0adae0a1ae6b418db4ca5f63749cc106283181a53afca84aee3649"
+    },
+    {
+      "id": "C018-TS-149",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 1158,
+      "title": "the names that git reads compare alike on every platform (unit)",
+      "content_hash": "sha256:760d138400221d314fffdf6617b8f15a9b7751865cb2838edff59afc120816e5"
+    },
+    {
+      "id": "C018-TS-150",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 749,
+      "title": "a web address as the ripwire path word, where no earlier check refuses it",
+      "content_hash": "sha256:4f2561fc34be652f7a2bb37e6e6520eebba0797806fb5f1c008619c42dae4ec0"
+    },
+    {
+      "id": "C018-TS-151",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 795,
+      "title": "a drive letter followed by \"://\" is no web address, so an existing folder of the repository passes",
+      "content_hash": "sha256:865d29b34c473bf5a30f8d908e4b2079734a3d937bba898320df06e1063eb1b0"
+    },
+    {
+      "id": "C018-TS-152",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 808,
+      "title": "a word with a \"/\" before its first \":\" is no web address, so the later rows judge it",
+      "content_hash": "sha256:f6d30845e79951682948deece977873c55b7eb85350640b6de4e309478aa0528"
     },
     {
       "id": "C018-US-101",
       "type": "US",
       "file": "10-spec/spec.md",
-      "line": 16,
-      "title": "Folders that ripwire and the CLI may work in",
-      "content_hash": "sha256:6ce24b9eb5f982d29101cfd8c32b126f2b09cb535b4f81f986c1a3644fb41fa8"
+      "line": 136,
+      "title": "No allowed command works in an agent folder",
+      "content_hash": "sha256:89f562573137afda765ef84f9db80fa7485f88d8602e4836ba90aceccd9237ab"
+    },
+    {
+      "id": "C018-US-102",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 147,
+      "title": "What agents write becomes no git repository and no file outside `.sdd/`",
+      "content_hash": "sha256:6d29cd42792980d8fed1f69455298a0a01945b7210c1a1b9d0467c3627282951"
+    },
+    {
+      "id": "C018-US-103",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 158,
+      "title": "Everyday work goes on, and a refusal says what passes",
+      "content_hash": "sha256:2adaee676c8f26d3b6f821b2c083dd53aa66117c9d4f28d06dc31a849c41b997"
     }
   ],
   "edges": [
     {
       "from": "C018-AC-101.1",
-      "to": "C018-REQ-101",
-      "relation": "references"
-    },
-    {
-      "from": "C018-AC-101.1",
-      "to": "C018-TS-101",
+      "to": "C018-REQ-109",
       "relation": "references"
     },
     {
@@ -77,13 +1096,1733 @@
       "relation": "scenario-of"
     },
     {
+      "from": "C018-AC-101.1",
+      "to": "C018-TS-102",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-101.1",
+      "to": "C018-TS-148",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-101.2",
+      "to": "C018-TS-103",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-101.2",
+      "to": "C018-TS-104",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-101.3",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-101.3",
+      "to": "C018-TS-105",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-101.3",
+      "to": "C018-TS-106",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-102.1",
+      "to": "C018-TS-107",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-102.1",
+      "to": "C018-TS-108",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-102.1",
+      "to": "C018-TS-146",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-102.2",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-102.2",
+      "to": "C018-TS-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-102.2",
+      "to": "C018-TS-109",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-102.3",
+      "to": "C018-TS-110",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-102.4",
+      "to": "C018-TS-111",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-112",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-112",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-113",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-146",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-147",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-147",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-150",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-151",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-152",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.1",
+      "to": "C018-TS-152",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.2",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.2",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.2",
+      "to": "C018-TS-114",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.2",
+      "to": "C018-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.3",
+      "to": "C018-TS-115",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.4",
+      "to": "C018-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.4",
+      "to": "C018-TS-116",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-103.4",
+      "to": "C018-TS-137",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-103.5",
+      "to": "C018-TS-117",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-104.1",
+      "to": "C018-TS-118",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-104.2",
+      "to": "C018-TS-119",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-104.3",
+      "to": "C018-TS-120",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-105.1",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-105.1",
+      "to": "C018-TS-121",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-105.2",
+      "to": "C018-TS-122",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-105.2",
+      "to": "C018-TS-123",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-105.3",
+      "to": "C018-TS-124",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-105.4",
+      "to": "C018-TS-125",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-106.1",
+      "to": "C018-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-106.1",
+      "to": "C018-TS-126",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-106.1",
+      "to": "C018-TS-127",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-106.1",
+      "to": "C018-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-106.1",
+      "to": "C018-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-106.1",
+      "to": "C018-TS-132",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-106.1",
+      "to": "C018-TS-149",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-106.2",
+      "to": "C018-TS-128",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-106.3",
+      "to": "C018-TS-129",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-107.1",
+      "to": "C018-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-107.1",
+      "to": "C018-TS-130",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-107.1",
+      "to": "C018-TS-131",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-107.2",
+      "to": "C018-TS-132",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-107.2",
+      "to": "C018-TS-133",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-108.1",
+      "to": "C018-TS-134",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-108.1",
+      "to": "C018-TS-135",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-108.2",
+      "to": "C018-TS-136",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-109.1",
+      "to": "C018-TS-137",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-109.1",
+      "to": "C018-TS-138",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-109.1",
+      "to": "C018-TS-139",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-109.2",
+      "to": "C018-TS-140",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-109.3",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-AC-109.3",
+      "to": "C018-TS-141",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-109.3",
+      "to": "C018-TS-142",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-109.3",
+      "to": "C018-TS-145",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-110.1",
+      "to": "C018-TS-143",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-AC-110.1",
+      "to": "C018-TS-144",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-US-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CAP-01",
+      "to": "C018-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-001",
+      "to": "C018-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-COMP-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-COMP-007",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-NFR-001",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-002",
+      "to": "C018-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-COMP-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-003",
+      "to": "C018-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-004",
+      "to": "C018-COMP-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-004",
+      "to": "C018-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-004",
+      "to": "C018-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-005",
+      "to": "C018-COMP-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-005",
+      "to": "C018-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-005",
+      "to": "C018-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-006",
+      "to": "C018-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-006",
+      "to": "C018-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-007",
+      "to": "C018-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-007",
+      "to": "C018-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-007",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-008",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-COMP-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-COMP-008",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-NFR-001",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-COMP-009",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-01",
+      "to": "C018-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-01",
+      "to": "C018-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-01",
+      "to": "C018-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-01",
+      "to": "C018-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-01",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-02",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-03",
+      "to": "C018-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-03",
+      "to": "C018-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-03",
+      "to": "C018-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-04",
+      "to": "C018-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-04",
+      "to": "C018-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-04",
+      "to": "C018-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-04",
+      "to": "C018-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-05",
+      "to": "C018-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-05",
+      "to": "C018-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-05",
+      "to": "C018-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C018-CON-05",
+      "to": "C018-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-TS-130",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-TS-148",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-TS-149",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-001",
+      "to": "C018-TS-152",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-002",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-002",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-003",
+      "to": "C018-NFR-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-004",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-006",
+      "to": "C018-TS-145",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-007",
+      "to": "C018-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-008",
+      "to": "C018-NFR-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-009",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-010",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-010",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-010",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-010",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-010",
+      "to": "C018-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-TS-148",
+      "relation": "references"
+    },
+    {
+      "from": "C018-DOD-013",
+      "to": "C018-TS-149",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-INV-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-001",
+      "to": "C018-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-002",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-003",
+      "to": "C018-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-003",
+      "to": "C018-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-003",
+      "to": "C018-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-003",
+      "to": "C018-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C018-IF-003",
+      "to": "C018-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-IF-003",
+      "to": "C018-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C018-INV-01",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-INV-01",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-INV-01",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-INV-02",
+      "to": "C018-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C018-INV-03",
+      "to": "C018-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C018-INV-03",
+      "to": "C018-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C018-INV-04",
+      "to": "C018-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C018-NFR-001",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-NFR-001",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-NFR-001",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-NFR-001",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-NFR-001",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-NFR-002",
+      "to": "C018-R-001",
+      "relation": "references"
+    },
+    {
       "from": "C018-REQ-101",
       "to": "C018-AC-101.1",
       "relation": "acceptance-of"
     },
     {
       "from": "C018-REQ-101",
+      "to": "C018-AC-101.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-101",
+      "to": "C018-AC-101.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-101",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-101",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-101",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-101",
       "to": "C018-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-101",
+      "to": "C018-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-AC-102.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-AC-102.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-AC-102.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-AC-102.4",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-102",
+      "to": "C018-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-AC-103.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-AC-103.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-AC-103.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-AC-103.4",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-AC-103.5",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-103",
+      "to": "C018-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-AC-104.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-AC-104.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-AC-104.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-104",
+      "to": "C018-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-AC-105.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-AC-105.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-AC-105.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-AC-105.4",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-105",
+      "to": "C018-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-106",
+      "to": "C018-AC-106.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-106",
+      "to": "C018-AC-106.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-106",
+      "to": "C018-AC-106.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-106",
+      "to": "C018-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-106",
+      "to": "C018-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-107",
+      "to": "C018-AC-107.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-107",
+      "to": "C018-AC-107.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-107",
+      "to": "C018-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-107",
+      "to": "C018-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-108",
+      "to": "C018-AC-108.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-108",
+      "to": "C018-AC-108.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-108",
+      "to": "C018-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-AC-109.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-AC-109.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-AC-109.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-109",
+      "to": "C018-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C018-REQ-110",
+      "to": "C018-AC-110.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C018-REQ-110",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-110",
+      "to": "C018-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-110",
+      "to": "C018-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C018-REQ-110",
+      "to": "C018-US-103",
       "relation": "story-of"
     },
     {
@@ -110,6 +2849,131 @@
       "from": "C018-TC-001",
       "to": "C018-TS-101",
       "relation": "references"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-NFR-002",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-REQ-102",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-REQ-103",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-101",
+      "to": "C018-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-102",
+      "to": "C018-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-102",
+      "to": "C018-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-102",
+      "to": "C018-R-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-102",
+      "to": "C018-REQ-106",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-102",
+      "to": "C018-REQ-107",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-102",
+      "to": "C018-REQ-108",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-102",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-103",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-109",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C018-US-103",
+      "to": "C018-REQ-110",
+      "relation": "traces-to"
     }
   ]
 }
