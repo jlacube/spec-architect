@@ -32,7 +32,7 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 004 | Cost and token efficiency | 20-plan | approved | 10/53 | 0 | 2026-12-10 |
 | 008 | Rust switch assessment | 20-plan | approved | 0/37 | 0 | 2026-11-28 |
 | 009 | Harness on other model providers | 00-ideation | not-started | 0/0 | 0 | — |
-| 010 | Reliable records and role tools | 10-spec | approved | 0/65 | 0 | 2026-12-11 |
+| 010 | Reliable records and role tools | 20-plan | approved | 0/65 | 0 | 2026-12-11 |
 | 011 | Implementation phase and coordination | 00-ideation | not-started | 0/0 | 0 | — |
 | 012 | Change size limits and class-wide checks | 00-ideation | not-started | 0/0 | 0 | — |
 | 013 | Git option hole in the command filter | 20-plan | approved | 5/7 | 1 | 2026-12-11 |
