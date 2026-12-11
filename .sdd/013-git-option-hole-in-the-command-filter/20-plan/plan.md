@@ -431,7 +431,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Commit:** 0fe6cc3
 
 ### C013-T-007 — Archive CHG-013 into the living specs
-- **Status:** todo
+- **Status:** in-progress
 - **Archive task:** true
 - **Depends on:** C013-T-006
 - **Implements:** C013-REQ-107
@@ -457,6 +457,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-109, and the change folder stands under `.sdd/_archive/`
   - [ ] DOD-G-03 and DOD-G-06 have their evidence
   - [ ] The final report names the follow-up work of `handoff.md`, "After the last task"
+- **Completed at:** —
 
 ## Test mapping
 | TC | TS | Level | Location |
