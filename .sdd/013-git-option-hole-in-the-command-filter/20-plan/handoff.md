@@ -46,7 +46,7 @@ status: draft
 - **One commit for guard and corpus.** It also holds the rebuilt bundle and the four regenerated reports. Follow the closing steps of a guard commit; the
   option `--version 0.0.1` is part of each replay.
 - **Tests that bind the work** are listed in `plan.md`. Do not change one to make it pass. If a rule cannot be built without that, open a defect.
-- **No push.** Nobody pushes before C013-T-002, C013-T-003 and C013-T-004 are committed on `main`, also not from another session or to another branch. P-01
+- **No push.** Nobody pushes before the last guard commit is on `main`: that of C013-T-002, reopened for C013-REQ-109, beside those of C013-T-003 and C013-T-004. This holds also from another session or to another branch. P-01
   pushes (C013-DOD-006).
 - Every `--note` and `--reason` value and every report field edited by hand is one line; a second line makes the approved plan stale.
 
@@ -77,7 +77,7 @@ CHG-013 is a lite change, so its tasks are sections of `plan.md` without frontma
 - Every task other than C013-T-007 is `done` before C013-T-007 runs `sdd archive 013`.
 - `docs/chg013-evidence.md` holds the evidence of C013-DOD-001 to C013-DOD-005 and of DOD-G-01 to DOD-G-07.
 - No open defect of CHG-013.
-- `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-108.
+- `.sdd/_living/CAP-packaging-safety.md` holds C013-REQ-101 to C013-REQ-109.
 - C013-DOD-006 is proved after the push of P-01, which may come after the archive.
 
 ### After the last task
@@ -87,8 +87,8 @@ For the conductor:
    `git log --oneline --remotes -- .sdd/013-git-option-hole-in-the-command-filter .sdd/_archive/013-git-option-hole-in-the-command-filter .sdd/010-reliable-records-and-role-tools`.
    It prints nothing: no public branch holds a description yet. If it prints a commit, do not record the item as proved; tell P-01. Then P-01 pushes `main`. After it,
    for each commit of C013-T-002 to C013-T-004 that the evidence file names, `git merge-base --is-ancestor <sha> origin/main` exits 0, and
-   `git log --oneline origin/main -- src/hooks/guard-bash.ts` lists all three. Write the three outputs into `docs/chg013-evidence.md`, the empty one too.
-2. **CHG-010.** Its spec gets the short revision that "What the plan must know" of the spec describes, before its plan is written.
+   `git log --oneline origin/main -- src/hooks/guard-bash.ts` lists every one of them, the one with C013-REQ-109 included. Write the three outputs into `docs/chg013-evidence.md`, the empty one too.
+2. **CHG-010.** Nothing to do: its spec and plan, approved on 2026-12-11, build on this change.
 3. **CHG-008.** Its comparison commit is cut after this change; the case counts in its texts are out of date.
 4. **CHG-004.** Give it the line for the release notes of 0.2.0 from `plan.md`, Rollout and rollback.
 

@@ -45,3 +45,16 @@ status: draft
 - **Sources:** defect D-004; `docs/spikes/S-09-shell-words.md`, B-393 to B-424
 - **Answer:** Refuse only in paths (Recommended)
 - **Extracted instructions:** none
+
+## Round 3 — 2026-12-11
+
+### Q-memoryscript-01 — An agent can save a script named sdd.mjs in its memory folder (.claude/agent-memory/) and run it, because the filter only refuses scripts in .sdd/. Where should this be fixed?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4
+- **Why it matters:** The gap lets an agent run a program of its own, and the committed text of CHG-013 must not be pushed before its gaps are closed.
+- **Options:**
+  1. A: in CHG-013 (Recommended) — I revise the spec and the plan once, for this and for D-005, and bring you one round of approvals (G2 and G3); about 1 hour here, then about 3 to 4 hours for the implementer.
+  2. B: a separate change — CHG-013 closes sooner with D-005 only, but the new change needs its own three approvals, and nothing can be pushed until it is done too.
+- **Rejected:** take the memory away from the two agents — they lose what they learn between sessions; let only the plugin's own script run — the bundle of a working tree could then not be used, as this repository does.
+- **Sources:** question of the implementer, verbatim from P-01 on 2026-12-11; review in C013-T-006; `src/hooks/guard-path.ts:70`, `src/hooks/guard-bash.ts:167-177`
+- **Answer:** A: in CHG-013 (Recommended)
+- **Extracted instructions:** none
