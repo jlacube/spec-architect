@@ -363,7 +363,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** first built in f1327c0; reopened by the review of C013-T-006: a full stop directly before the quote at the start of a PowerShell word is refused, cases BG-777 to BG-779, C013-TS-111 runs with it, 2,885 allowed short words compared with both PowerShell versions, 0 arrive otherwise; npm run check green
 
 ### C013-T-005 — Rules and limits in `SAFETY.md` and in the conventions of the agents
-- **Status:** done
+- **Status:** in-progress
 - **Depends on:** C013-T-004
 - **Implements:** C013-REQ-107
 - **Satisfies AC:** C013-AC-107.1
@@ -386,7 +386,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] Each statement of the table of C013-REQ-107 stands in its document and section
   - [ ] The skill has one sentence more, and lines 1 to 18 are unchanged
   - [ ] `npm run check` exits 0
-- **Completed at:** 2026-12-11
+- **Completed at:** —
 - **Commit:** 241ad69
 - **Notes:** four statements in SAFETY.md section 4 and one sentence in the skill sdd-conventions (lines 1 to 18 unchanged); C:/… stands there in a marked example block, because C001-REQ-1120 allows a drive-letter path in a plugin file only there; npm run check green
 
