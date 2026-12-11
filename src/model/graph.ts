@@ -18,6 +18,9 @@ export interface GraphNode {
   line: number;
   title: string;
   form: DefinitionForm;
+  /** First and last line of the block that `contentHash` covers: a section, a scenario's fence, a row or bullet, a file's body. */
+  startLine: number;
+  endLine: number;
   /** `sha256:<hex>` of the normalised defining block. */
   contentHash: string;
   /** `- **Name:** value` bullets inside the defining block (heading definitions only). */
@@ -118,6 +121,15 @@ function listMarkdown(dir: string): string[] {
   return out;
 }
 
+/** Change-relative paths in the order in which `listMarkdown()` gives them: names sorted per folder, depth first. */
+export function inListOrder(paths: readonly string[]): string[] {
+  const before = (a: string[], b: string[]) => {
+    const i = a.findIndex((name, k) => name !== b[k]);
+    return i < 0 || a[i]! < (b[i] ?? "") ? -1 : 1;
+  };
+  return [...paths].map((p) => p.split("/")).sort(before).map((p) => p.join("/"));
+}
+
 function str(v: unknown): string | null {
   return typeof v === "string" ? v : null;
 }
@@ -129,8 +141,10 @@ interface Pending {
   to: number;
 }
 
-function parseFile(path: string, rel: string, change: string | null, nodes: GraphNode[], edges: GraphEdge[]): ArtifactFile {
-  const text = readFileSync(path, "utf8");
+const parseFile = (path: string, rel: string, change: string | null, nodes: GraphNode[], edges: GraphEdge[]): ArtifactFile => parseText(readFileSync(path, "utf8"), rel, change, nodes, edges);
+
+/** Parses the text of an artifact at `rel` and adds its definitions and references (C004-ADR-004 item 1). */
+export function parseText(text: string, rel: string, change: string | null, nodes: GraphNode[], edges: GraphEdge[]): ArtifactFile {
   const doc = splitFrontmatter(text);
   const fm = doc.data;
   const file: ArtifactFile = {
@@ -155,11 +169,11 @@ function parseFile(path: string, rel: string, change: string | null, nodes: Grap
   };
   const lastLine = doc.lines.length;
   const defs: Pending[] = [];
-  const add = (id: string, line: number, title: string, form: DefinitionForm, from: number, to: number, hashed: string) => {
+  const add = (id: string, line: number, title: string, form: DefinitionForm, from: number, to: number, hashed: string, startLine = from, endLine = to) => {
     const parts = parseId(id);
     if (!parts) return;
     const fields = form === "heading" ? blocks.fields.filter((f) => f.line > from && f.line <= to) : [];
-    defs.push({ node: { id, type: parts.type, file: rel, line, title, form, contentHash: sha256(hashed), fields }, from, to });
+    defs.push({ node: { id, type: parts.type, file: rel, line, title, form, startLine, endLine, contentHash: sha256(hashed), fields }, from, to });
   };
   const fullId = (s: string) => (parseId(s) ? s : null);
 
@@ -167,7 +181,7 @@ function parseFile(path: string, rel: string, change: string | null, nodes: Grap
   const fmId = file.artifactId ? fullId(file.artifactId) : null;
   if (fmId && definesByFrontmatter(fmId, rel)) {
     const whole = doc.lines.slice(doc.bodyStartLine - 1).map((l) => l.replace(/[ \t]+$/, "")).join("\n");
-    add(fmId, 1, str(fm?.["title"]) ?? str(fm?.["capability"]) ?? "", "frontmatter", 1, lastLine, whole);
+    add(fmId, 1, str(fm?.["title"]) ?? str(fm?.["capability"]) ?? "", "frontmatter", 1, lastLine, whole, doc.bodyStartLine);
   }
   // Headings ### / #### whose text starts with a full ID.
   for (const h of blocks.headings) {
@@ -182,7 +196,7 @@ function parseFile(path: string, rel: string, change: string | null, nodes: Grap
   for (const f of blocks.fences) {
     for (let l = f.start; l <= f.end; l++) {
       const m = /Scenario(?: Outline)?: (C\d{3}-TS-\d+)(?:\s+—\s+(.*))?/.exec(doc.lines[l - 1] ?? "");
-      if (m?.[1]) add(m[1], l, m[2]?.trim() ?? "", "scenario", l, l, blockText(f.start, f.end));
+      if (m?.[1]) add(m[1], l, m[2]?.trim() ?? "", "scenario", l, l, blockText(f.start, f.end), f.start, f.end);
     }
   }
   // Table rows in the defining files of their type.

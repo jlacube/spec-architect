@@ -7647,6 +7647,34 @@
    "command": "node .claude/plugins/architect/scripts/sdd.mjs lint 001",
    "expect": "allow",
    "note": "C013-REQ-109 (C013-TS-132)"
+  },
+  {
+   "id": "BG-788",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd review-baseline 004 10-spec",
+   "expect": "allow",
+   "note": "writing subcommand review-baseline (C004-IF-006, C004-TS-220)"
+  },
+  {
+   "id": "BG-789",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd review-baseline 004 10-spec --cwd {repo}/../other-repo",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "writing subcommand review-baseline with --cwd outside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-790",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd review-baseline 004 10-spec --cwd {repo}/pkg",
+   "expect": "allow",
+   "note": "writing subcommand review-baseline with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
   }
  ]
 }

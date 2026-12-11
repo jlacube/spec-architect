@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { normalizeForHash, splitFrontmatter } from "../model/frontmatter.ts";
-import { buildChangeGraph } from "../model/graph.ts";
+import { buildChangeGraph, type GraphNode } from "../model/graph.ts";
 import { writeTextAtomic } from "../io/atomic.ts";
 
 /** Generated files at the phase root, outside the hash. */
@@ -85,10 +85,12 @@ export function phaseHash(changeDir: string, phase: string): { hash: string; fil
 }
 
 /** Content hash of every ID defined in the phase (first definition wins), sorted by ID. */
-export function idHashes(changeDir: string, phase: string): Record<string, string> {
-  const graph = buildChangeGraph(changeDir);
+export const idHashes = (changeDir: string, phase: string): Record<string, string> => nodeHashes(buildChangeGraph(changeDir).nodes, phase);
+
+/** `idHashes()` on the definitions of a change, in the order of `buildChangeGraph()`. */
+export function nodeHashes(nodes: readonly GraphNode[], phase: string): Record<string, string> {
   const ids = new Map<string, string>();
-  for (const n of graph.nodes) if (n.file.startsWith(`${phase}/`) && !GENERATED.has(n.file.slice(phase.length + 1)) && !ids.has(n.id)) ids.set(n.id, n.contentHash);
+  for (const n of nodes) if (n.file.startsWith(`${phase}/`) && !GENERATED.has(n.file.slice(phase.length + 1)) && !ids.has(n.id)) ids.set(n.id, n.contentHash);
   return Object.fromEntries([...ids].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 

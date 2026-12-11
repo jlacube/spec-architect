@@ -2,6 +2,8 @@
 // change (rows: hash, gate show, lint, trace).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { join } from "node:path";
+import { recordApproval } from "../../../src/gate/hash.ts";
 import { runBundled } from "../cli/helpers.ts";
 import { archivedChange, snapshot } from "./archived-fixture.ts";
 
@@ -76,6 +78,20 @@ test("sdd usage 001 (C004-TC-170): with usage reading off it lists the entries o
     assert.equal(r.code, 0, r.stderr);
     assert.doesNotMatch(r.stdout + r.stderr, /ERR-CLI-/);
     assert.match(r.stdout, /^Usage CHG-001 — usage reading off\n/);
+    assert.deepEqual(snapshot(ws.root), before);
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test("sdd changes 001 (C004-TC-170): the IDs changed in 10-spec of change 001 since its approval; nothing written", () => {
+  const ws = archivedChange();
+  try {
+    recordApproval(join(ws.root, ".sdd", "_archive", "001-coupon-codes"), "10-spec", "2026-11-17");
+    const before = snapshot(ws.root);
+    const r = runBundled(["changes", "001", "--since", "approval"], { cwd: ws.root });
+    assert.equal(r.code, 0, r.stderr);
+    assert.equal(r.stdout, "10-spec since approval 2026-11-17: no change\n");
     assert.deepEqual(snapshot(ws.root), before);
   } finally {
     ws.cleanup();

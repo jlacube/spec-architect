@@ -34,6 +34,8 @@ import { trace } from "../trace/write.ts";
 import { commitApproval, commitPreconditions } from "../gate/commit.ts";
 import { GATES } from "../workspace/change-md.ts";
 import { phaseHash } from "../gate/hash.ts";
+import { recordReviewBaseline } from "../gate/review-baseline.ts";
+import { changesJson, changesLines, changesSince } from "../gate/revise.ts";
 import { approvalBlockers, approve, gateSummary, gitUser, record, type ApproveOptions, type GateContext } from "../gate/gate.ts";
 import { setTask, type TaskSetOptions } from "../tracking/task.ts";
 import { addDefect, closeDefect, reopenDefect } from "../tracking/defect.ts";
@@ -381,6 +383,34 @@ function checkCmd(ctx: CommandContext): number {
   return checkExit(r);
 }
 
+/** The `--since` value (C004-IF-001): one that starts with `-` never reaches git (C004-CON-10). */
+function sinceOf(ctx: CommandContext): string {
+  const since = ctx.values["since"] as string;
+  if (since === "" || since.startsWith("-")) throw usage(ctx.name, `--since must be approval, review or a commit: ${since}`);
+  return since;
+}
+
+/** `sdd changes <NNN> --since approval|review|<commit> [--phase <phase>] [--json]` (C004-REQ-402). Read-only. */
+function changesCmd(ctx: CommandContext): number {
+  const since = sinceOf(ctx);
+  const phase = ctx.values["phase"] as string | undefined;
+  const phases = changesSince(resolveChange(ctx, ctx.args["NNN"]), since, phase);
+  if (ctx.values["json"]) ctx.out.json(changesJson(`CHG-${ctx.args["NNN"]}`, since, phases));
+  else for (const l of changesLines(since, phases)) ctx.out.line(l);
+  return 0;
+}
+
+/** `sdd review-baseline <NNN> <phase>` (C004-REQ-403). */
+function reviewBaselineCmd(ctx: CommandContext): number {
+  const dir = resolveChange(ctx, ctx.args["NNN"]);
+  const phase = ctx.args["phase"]!;
+  if (splitFrontmatter(readFileSync(join(dir, "change.md"), "utf8")).data?.["status"] === "stopped") throw new CliError("ERR-CLI-014", { NNN: ctx.args["NNN"]!, "stopped|archived": "stopped" });
+  if (!existsSync(join(dir, phase))) throw usage(ctx.name, `the change has no phase folder ${phase}`);
+  const r = recordReviewBaseline(dir, phase);
+  ctx.out.line(`review baseline ${phase}: ${Object.keys(r.ids).length} IDs at ${r.recorded_at.slice(0, 16).replace("T", " ")}`);
+  return 0;
+}
+
 /**
  * The change a command acts on: `--change NNN`, else the change folder containing the current
  * directory, else the only change of the workspace.
@@ -594,6 +624,8 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "lint", usage: "[<NNN>] [--phase <phase>] [--json] [--quick --file <path>]", summary: "Run lint rules", positionals: [P("NNN", true)], options: { phase: S, quick: B, file: S }, workspace: true, sampleArgs: [], run: lint },
   { name: "trace", usage: "<NNN> [--write] [--json]", summary: "Build the trace graph; write matrix, open items, trace.json", positionals: [P("NNN", true)], options: { write: B, active: B }, workspace: false, sampleArgs: ["004"], run: traceCmd },
   { name: "check", usage: "<NNN> [--json]", summary: "Lint, trace --write, stale check and status --write in one run", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: checkCmd },
+  { name: "changes", usage: "<NNN> --since approval|review|<commit> [--phase <phase>] [--json]", summary: "IDs changed since a baseline, with their linked IDs", positionals: [P("NNN")], options: { since: R, phase: S }, workspace: true, sampleArgs: ["004", "--since", "approval"], run: changesCmd },
+  { name: "review-baseline", usage: "<NNN> <phase>", summary: "Store the per-ID hashes of a phase as its review baseline", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: reviewBaselineCmd },
   { name: "gate show", usage: "<NNN> <phase>", summary: "Print the gate summary", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: gateShow },
   { name: "gate approve", usage: '<NNN> <phase> --note "<text>" [--waive <item>]… [--by <name>] [--usage "<text>"] [--commit]', summary: "Approve a phase", positionals: [P("NNN"), P("phase")], options: { note: S, waive: { type: "string", multiple: true }, by: S, usage: S, commit: B }, workspace: true, sampleArgs: ["004", "10-spec", "--note", "n"], run: gateApprove },
   { name: "gate record", usage: '<NNN> <phase> --decision revise|stop --note "<text>"', summary: "Log a non-approval decision", positionals: [P("NNN"), P("phase")], options: { decision: R, note: R }, workspace: true, sampleArgs: ["004", "10-spec", "--decision", "revise", "--note", "n"], run: gateRecord },

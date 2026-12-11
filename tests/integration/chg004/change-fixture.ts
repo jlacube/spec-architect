@@ -1,9 +1,10 @@
 // The fixture change 001 of CHG-004 (test plan, change-001). idWorkspace(): its "ids.json" records the REQ sequence up
 // to 11 (C004-TS-401 to C004-TS-404). specFixture() and approvedFixture(): the fixtures of the same names of
 // `CAP-02-quality/acceptance.md`, made with the bundled CLI.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { IDEATION_SECTIONS } from "../../../src/lint/rules/ide-001.ts";
+import { git } from "../cap08/git-fixture.ts";
 import { changeMd, SDD_MD } from "../workspace-fixtures.ts";
 import { makeWorkspace, REBUILD, type Result, runBundled } from "../cli/helpers.ts";
 
@@ -138,3 +139,60 @@ export function mustRun(f: Pick<ChangeFixture, "sdd">, ...args: string[]): Resul
   if (r.code !== 0) throw new Error(`sdd ${args.join(" ")}: ${r.stdout}${r.stderr}`);
   return r;
 }
+
+/** The spec fixture with `10-spec` approved. */
+export function approvedSpecFixture(): ChangeFixture {
+  const f = specFixture();
+  mustRun(f, "gate", "approve", "001", "10-spec", "--note", "ok", "--by", "p01");
+  return f;
+}
+
+/** Rewords the statement of C001-REQ-101 or C001-REQ-102. */
+export const reword = (f: ChangeFixture, id: "C001-REQ-101" | "C001-REQ-102"): void =>
+  id === "C001-REQ-101" ? f.edit(REQUIREMENTS, "keep an export file 30 days", "hold an export file 30 days") : f.edit(REQUIREMENTS, "name an export file after its table", "name an export file after its source table");
+
+/** The fix-round edits of `CAP-04-workspace/acceptance.md`: C001-REQ-101 reworded, C001-TS-103 added in a fenced block of its own under C001-AC-101.1, C001-REQ-102 removed. */
+export function fixRoundEdits(f: ChangeFixture): void {
+  reword(f, "C001-REQ-101");
+  f.edit(`${CAP}/acceptance.md`, "#### C001-AC-102.1", "```gherkin\nScenario: C001-TS-103 — another\n  Given a\n  When b\n  Then d\n```\n\n#### C001-AC-102.1");
+  const text = f.read(REQUIREMENTS);
+  f.edit(REQUIREMENTS, text.slice(text.indexOf("### C001-REQ-102")), "");
+}
+
+/** Makes the workspace a git repository and commits everything; returns the commit. */
+export function commitAll(f: ChangeFixture): string {
+  if (!existsSync(join(f.root, ".git"))) git(f.root, "init", "-q");
+  git(f.root, "-c", "core.autocrlf=false", "add", "-A");
+  git(f.root, "-c", "user.name=p01", "-c", "user.email=p01@example.invalid", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "fixture");
+  return git(f.root, "rev-parse", "HEAD");
+}
+
+/** Every file under `.sdd/` with its bytes. */
+export const sddFiles = (f: ChangeFixture): [string, string][] =>
+  (readdirSync(join(f.root, ".sdd"), { recursive: true }) as string[])
+    .map((p) => join(f.root, ".sdd", p))
+    .filter((p) => statSync(p).isFile())
+    .sort()
+    .map((p) => [p, readFileSync(p, "latin1")]);
+
+export interface Changes {
+  since: { kind: string; ref: string };
+  phases: { phase: string; added: Listed[]; modified: Listed[]; removed: { id: string; linked: string[] }[] }[];
+}
+export interface Listed {
+  id: string;
+  file: string;
+  line: number;
+  linked: string[];
+}
+
+/** `sdd changes 001 --phase 10-spec --json` against a baseline: the document, and the changed IDs by group. */
+export function changes(f: ChangeFixture, since: string): { doc: Changes; ids: { added: string[]; modified: string[]; removed: string[] }; linked: (id: string) => string[] } {
+  const doc = JSON.parse(mustRun(f, "changes", "001", "--since", since, "--phase", "10-spec", "--json").stdout) as Changes;
+  const p = doc.phases[0]!;
+  const ids = (xs: { id: string }[]) => xs.map((x) => x.id);
+  return { doc, ids: { added: ids(p.added), modified: ids(p.modified), removed: ids(p.removed) }, linked: (id) => [...p.added, ...p.modified, ...p.removed].find((x) => x.id === id)!.linked };
+}
+
+/** What the fix-round edits change: the scenario added in the block of C001-AC-101.1 modifies that criterion too (C004-IF-004 §2). */
+export const FIX_ROUND = { added: ["C001-TS-103"], modified: ["C001-AC-101.1", "C001-REQ-101"], removed: ["C001-REQ-102"] };
