@@ -56,12 +56,31 @@ A PreToolUse hook on Bash and PowerShell. A quote-aware tokeniser splits the com
     so a planted script cannot run) and not a path built from variables or wildcards;
   - `ripwire [<path>] <one read verb> [bounding flags] [--json]` — never the span-editing verbs;
   - `ast-grep run --pattern … [--lang] [paths] [--json]` — never `--rewrite`, `-U`, `-i`;
-  - `git log|show|diff|blame|ls-files|rev-parse|status|grep …` — never `-o`/`--output`, pager or
-    external-diff options;
+  - `git log|show|diff|blame|ls-files|rev-parse|status|grep …` — but not with the options that write a
+    file or start a program, in any spelling that git accepts (shortened, joined with other options,
+    with `=` or a separate value): `--output`, `--ext-diff` and, for `git grep`, `-O` with its long
+    name `--open-files-in-pager`;
   - version probes (`node -v`, `node --version`, `git --version`, …);
   - bare `sdd …`, the npm-installed CLI (CHG-002, C002-REQ-503); a writing `sdd` subcommand may use
     `--cwd` only with a folder inside the repository (C002-REQ-521).
 - **Later pipe segments** may only be `head`, `tail`, `wc -l`, `sort`, `uniq` (with safe flags).
+- **The words judged are the words that run (GUARD-BASH-001).** A word that the shell would rewrite (a
+  variable, a wildcard, a brace group, a leading `~` or `#`, …) is denied in Bash and PowerShell unless it
+  is quoted as the message says; for the few that no quotes keep, the message says what to do instead. On
+  Windows a path that Git Bash can change, such as one with a leading `/`, is denied where the guard
+  judges a path (the script, `--cwd` of a writing subcommand, Serena's data folder): type it as `C:/…`.
+
+**Limits.** The guard sees the words of a command and nothing else:
+
+- It does not stop programs that your own git configuration names (an external diff, a text converter, a
+  file monitor), nor the index refresh that `git status` writes.
+- In PowerShell it takes `node` for a program. Where `node` is a `.cmd` file, that file can still change a
+  word with `&`, `|`, `<`, `>`, `^`, two `%` or a line break.
+- In the fallback mode of Copilot (guard hooks), where Copilot's own terminal tool runs the commands, it
+  judges them as PowerShell. That is sound on Windows only.
+
+**Accepted exception:** the options that start `gpg` to check a signature, `--show-signature` and `%G` in a
+format, stay allowed.
 
 **Evidence:** 277 cases (scenario tables, every ripwire verb and bounding flag, dozens of bypass
 attempts) decided 100% as expected with the expected rule.

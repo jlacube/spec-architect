@@ -16,6 +16,12 @@ These rules apply to every agent that reads or writes `.sdd/`. The CLI enforces 
 Inspect files with the Grep, Glob and Read tools, not Bash (`grep`, `cat`, `head`, `ls` are
 denied by the bash guard). Use Bash only for the allowlisted commands, one command per call, with
 no `;`, `&&` or redirection.
+Put a word with `$`, `*`, `?`, `[`, `{` or a leading `#` in single quotes, and type a path in full, not with
+`~`, on Windows as
+
+```text example
+C:/…
+```
 
 ## Layout
 
