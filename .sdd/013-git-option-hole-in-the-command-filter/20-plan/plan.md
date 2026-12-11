@@ -309,7 +309,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** first built in da6c61d; reopened by the review of C013-T-006: a } with no , or .. before it closes no brace group, cases BG-769 to BG-776, 117,262 short brace words compared with Bash, 0 allowed ones arrive otherwise; npm run check green
 
 ### C013-T-004 — PowerShell forms refused, with the reasons and the caller name
-- **Status:** in-progress
+- **Status:** done
 - **Depends on:** C013-T-003
 - **Implements:** C013-REQ-103, C013-REQ-105, C013-REQ-106
 - **Satisfies AC:** C013-AC-103.1, C013-AC-103.2, C013-AC-105.1, C013-AC-105.2, C013-AC-105.3, C013-AC-106.1, C013-AC-106.2, C013-AC-106.3
@@ -350,9 +350,9 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] No row that count (c) of C013-NFR-001 names is without its case
   - [ ] Guard, tests, corpus, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result; evidence is in `docs/demos/013-git-option-hole-in-the-command-filter/C013-T-004/`
-- **Completed at:** —
-- **Commit:** f1327c0
-- **Notes:** PowerShell forms (rows 1 to 17 of C013-REQ-103) refused with the spelling that passes or the statement that there is none; 93 corpus cases (BG-676 to BG-768, 70 marked form_only); 84 places of count (c), none without a case; replays 0 differing for Copilot hooks and sdd MCP server, 328 for the OpenCode native rules; npm run check green
+- **Completed at:** 2026-12-11
+- **Commit:** 3588474
+- **Notes:** first built in f1327c0; reopened by the review of C013-T-006: a full stop directly before the quote at the start of a PowerShell word is refused, cases BG-777 to BG-779, C013-TS-111 runs with it, 2,885 allowed short words compared with both PowerShell versions, 0 arrive otherwise; npm run check green
 
 ### C013-T-005 — Rules and limits in `SAFETY.md` and in the conventions of the agents
 - **Status:** done
