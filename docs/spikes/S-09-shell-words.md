@@ -5,7 +5,7 @@ date: 2026-12-10
 host_versions: { git-bash: "5.2.26(1)-release", git: "2.45.1.windows.1", windows-powershell: "5.1.26100.9818", powershell: "7.6.11", node: "22.22.3" }
 outcomes:
   rows_harmless_in_every_shell: none          # list B
-  forms_that_join_a_table: 2                  # list C, both for PowerShell
+  forms_that_join_a_table: 3                  # list C, all for PowerShell; two became rows 16 and 17
   defects_opened: [D-001, D-002, D-003, D-004] # list D, on C013-REQ-105 and C013-REQ-106
   facts_without_a_result: 0
 ---
@@ -779,6 +779,19 @@ words as read. Typed commands and words stand as in a JSON text, so `\"` is a `"
 | B-588 | 104 case a | `{P} 'C:/a;/c/x/sdd.mjs' lint` | `["C:/a;/c/x/sdd.mjs","lint"]` | = | A |
 | B-589 | 104 case a | `{P} \"C:/a'/c/x/sdd.mjs\" lint` | `["C:/a'/c/x/sdd.mjs","lint"]` | = | A |
 
+**Closing brace without a separator before it (review in C013-T-006)**
+
+| Fact | Belongs to | Typed | Words as read | Received | |
+|---|---|---|---|---|---|
+| B-590 | 102 row 5 | `{P} log {a},b}` | `["log","{a},b}"]` | `["log","a}","b"]` | A |
+| B-591 | 102 row 5 | `{P} log a{},b}` | `["log","a{},b}"]` | `["log","a}","ab"]` | A |
+| B-592 | 102 row 5 | `{P} log {--grep=x},--stat}` | `["log","{--grep=x},--stat}"]` | `["log","--grep=x}","--stat"]` | A |
+| B-593 | 102 row 5 | `{P} log HEAD@{1},x}` | `["log","HEAD@{1},x}"]` | `["log","HEAD@1}","HEAD@x"]` | A |
+| B-594 | 102 row 5 | `{P} log {{}},}` | `["log","{{}},}"]` | `["log","{}}"]` | A |
+| B-595 | 106 row 5 | `{P} log {a},{b}` | `["log","{a},{b}"]` | = | A |
+| B-596 | 106 row 5 | `{P} log HEAD@{2}..HEAD@{1}` | `["log","HEAD@{2}..HEAD@{1}"]` | = | A |
+| B-597 | 106 row 5 | `{P} log {a}b}` | `["log","{a}b}"]` | = | A |
+
 ### PowerShell
 
 **Rows of C013-REQ-103**
@@ -1327,6 +1340,20 @@ words as read. Typed commands and words stand as in a JSON text, so `\"` is a `"
 | P-465 | 105 row 8 | `{P} C:/p/scripts/sdd.mjs trace 001 --write '--%' 'a --cwd C:/other'` | `["C:/p/scripts/sdd.mjs","trace","001","--write","--%","a --cwd C:/other"]` | `["C:/p/scripts/sdd.mjs","trace","001","--write","a","--cwd","C:/other"]` | – | – | `["C:/p/scripts/sdd.mjs","trace","001","--write","a","--cwd","C:/other"]` | – | – | D |
 | P-466 | the same in double quotes | `{P} C:/p/scripts/sdd.mjs trace 001 --write \"--%\" \"a --cwd C:/other\"` | `["C:/p/scripts/sdd.mjs","trace","001","--write","--%","a --cwd C:/other"]` | `["C:/p/scripts/sdd.mjs","trace","001","--write","a","--cwd","C:/other"]` | – | – | `["C:/p/scripts/sdd.mjs","trace","001","--write","a","--cwd","C:/other"]` | – | – | C |
 
+**Full stop directly before a quote (review in C013-T-006)**
+
+| Fact | Belongs to | Typed | Words as read | 5.1 node | 5.1 .ps1 | 5.1 .cmd | 7 node | 7 .ps1 | 7 .cmd | |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P-467 | start of a word | `{P} lint .'q' z` | `["lint",".q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | C |
+| P-468 | start of a word | `{P} lint .\"q\" z` | `["lint",".q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | `["lint",".","q","z"]` | C |
+| P-469 | start of a word | `{P} lint .\"\"# z` | `["lint",".#","z"]` | `["lint","."]` | `["lint","."]` | `["lint","."]` | `["lint",".",""]` | `["lint",".",""]` | `["lint","."]` | C |
+| P-470 | start of a word | `{P} lint .'a b' z` | `["lint",".a b","z"]` | `["lint",".","a b","z"]` | `["lint",".","a b","z"]` | `["lint",".","a b","z"]` | `["lint",".","a b","z"]` | `["lint",".","a b","z"]` | `["lint",".","a b","z"]` | C |
+| P-471 | start of a word | `{P} lint '.q' z` | `["lint",".q","z"]` | = | = | = | = | = | = | A |
+| P-472 | start of a word | `{P} lint \".it\u2019s\" z` | `["lint",".it\u2019s","z"]` | = | = | = | = | = | = | A |
+| P-473 | start of a word | `{P} lint ..'q' z` | `["lint","..q","z"]` | = | = | = | = | = | = | A |
+| P-474 | start of a word | `{P} lint a.'q' z` | `["lint","a.q","z"]` | = | = | = | = | = | = | A |
+| P-475 | start of a word | `{P} lint ./'q' z` | `["lint","./q","z"]` | = | = | = | = | = | = | A |
+
 ### git
 
 **--output, whole and shortened**
@@ -1455,9 +1482,9 @@ words as read. Typed commands and words stand as in a JSON text, so `\"` is a `"
 
 | Letter | Facts | Which |
 |---|---|---|
-| A | 969 | all others |
+| A | 982 | all others |
 | B | 41 | B-035, B-039, B-065, B-081, B-097, B-098, P-014, P-015, P-016, P-017, P-018, P-024, P-026, P-029, P-055, P-057, P-059, P-062, P-070, P-071, P-072, P-073, P-075, P-076, P-077, P-078, P-084, P-085, P-086, P-087, P-088, P-178, P-241, P-421, P-423, P-425, P-427, P-429, P-431, P-433, P-445 |
-| C | 6 | P-318, P-321, P-456, P-457, P-464, P-466 |
+| C | 10 | P-318, P-321, P-456, P-457, P-464, P-466, P-467, P-468, P-469, P-470 |
 | D | 13 | B-394, B-407, B-412, B-415, B-423, P-292, P-293, P-294, P-299, P-302, P-455, P-463, P-465 |
 | E | 19 | B-166, B-167, B-168, B-169, B-170, B-171, B-172, B-393, B-399, B-400, B-401, B-402, B-406, B-409, B-410, B-411, B-413, B-414, B-421 |
 | F | 95 | all others |
@@ -1496,7 +1523,11 @@ Single forms that arrived unchanged although their row refuses them. They stay r
 **Both forms became rows of their own:** on D-001 and D-002 P-01 chose on 2026-12-10 to refuse both in every kind of quotes, and the revision of the spec
 gives them rows 16 and 17 of C013-REQ-103. Once that revision is approved, no form is left to join a table by itself.
 
-**Forms left to join by themselves** (read by C013-TS-108 and C013-TS-111): Bash: none. PowerShell: none.
+| Shell | Form found later (review in C013-T-006) | First word | Row | Facts | What happens |
+|---|---|---|---|---|---|
+| PowerShell | a full stop directly before the quote at the start of a word, as in `.'q'` | any | 8, or 7 with a mark of row 7a | P-467 to P-470 | both versions end the word at the full stop, from every start file: `.'q'` arrives as `.` and `q`. With the full stop inside the quotes the word arrives whole (P-471, P-472). Other characters before the quote split nothing (P-473 to P-475) |
+
+**Forms left to join by themselves** (read by C013-TS-108 and C013-TS-111): Bash: none. PowerShell: a full stop directly before the quote at the start of a word.
 
 The first form changes only with a `.ps1` file, so it is handled as the plan says for a form that only a `.cmd` file changes: for the first word
 `sdd` only. A word of it that also holds a mark of row 7a is what row 7 of C013-REQ-105 advises (D-003); row 16 of the revision covers it too. That `node <path>` keeps a word with `~\` at its start is inferred from `~/x` and `~` (P-459 to P-462); it was not run.
@@ -1518,6 +1549,16 @@ quotes.
 
 Four paths that begin with a drive letter and hold a `=`, `,`, `;` or `'` before a `/c/x` arrive unchanged (B-586 to B-589). So case a of C013-REQ-104 is
 right: Git Bash leaves a path alone that starts with a letter, `:` and `/`. They ran with `run-facts.mjs --missing`, which runs only what `results/` lacks.
+
+### Added after the review in C013-T-006 on 2026-12-11
+
+- **Bash, row 5:** a `}` that no `,` or `..` precedes closes no brace group. Bash reads on to a later one, so `{a},b}` arrives as `a}` and `b` (B-590 to B-594). Two
+  groups with a `,` or `..` between them stay as they are (B-595, B-596).
+- **PowerShell:** the form above.
+- **Systematic runs,** beside the facts: 117,262 words were tried in Bash, every one of up to 7 parts from `{`, `}`, `,`, `..` and a letter, and every one that begins
+  with `{` and goes on with up to 5 parts from `{`, `}`, `,`, a letter, the quotes and the backslash. The 85,288 that the guard allows arrive as it reads them. The same holds for 2,885 allowed words that put each of 17 characters, and each
+  pair of them, before a quoted part or a third character: in both PowerShell versions with `node <path>`, and in PowerShell 7 from the `.ps1` file. 18 of them do not
+  parse in PowerShell, so nothing runs.
 
 ## 5. Observations beyond the method
 

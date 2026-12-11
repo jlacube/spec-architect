@@ -268,4 +268,18 @@ test("the reason shows a form as typed, in one line of at most 40 characters of 
   assert.equal(reason("git log $[1+1]"), "$[1+1]");
   assert.equal(reason("git log a{b{c,d}e}f"), "{b{c,d}e}");
   assert.equal(reason("git log $5x"), "$5");
+  // Bash reads on behind a } that no , or .. precedes.
+  assert.equal(reason("git log {a},b}c"), "{a},b}");
+  assert.equal(reason("git log {{}},}"), "{{}},}");
+});
+
+// A form of the record, docs/spikes/S-09-shell-words.md, list C: it gets the advice that the record shows to work.
+test("C013-TS-111 — the reason for a full stop directly before the quote at the start of a word advises quotes that keep the word", () => {
+  const first = decide("PowerShell", "sdd lint .'q'");
+  assertNames(reasonOf(first), ["`.'`", "put the whole word in single quotes, with each ' in it doubled"], ["Bash tool"]);
+  assert.deepEqual(decide("PowerShell", "sdd lint '.q'"), { allow: true });
+  const marked = decide("PowerShell", 'sdd lint ."it’s"');
+  assertNames(reasonOf(marked), ['`."`', "put the whole word in double quotes"], ["single quotes"]);
+  assert.deepEqual(decide("PowerShell", 'sdd lint ".it’s"'), { allow: true });
+  for (const c of ["sdd lint ./a", "sdd lint ..", "sdd lint .sdd/a"]) assert.deepEqual(decide("PowerShell", c), { allow: true }, c);
 });

@@ -365,7 +365,10 @@ function dollarForm(s: string, i: number): string | null {
   return "@*#?-$!+=^~".includes(c) ? "$" + c : null;
 }
 
-/** The brace group that opens at `i` outside quotes, when it makes more than one word: a `,` or `..` up to its closing brace. */
+/**
+ * The brace group that opens at `i` outside quotes, when it makes more than one word: a `,` or `..` up to its closing
+ * brace. A `}` before the first `,` or `..` closes nothing: Bash reads on, so `{a},b}` is `a}` and `b`.
+ */
 function braceGroup(s: string, i: number): string | null {
   let depth = 0;
   let splits = false;
@@ -377,7 +380,8 @@ function braceGroup(s: string, i: number): string | null {
       for (j++; s[j] !== '"'; j++) if (s[j] === "\\") j++;
     } else if (c === "{") depth++;
     else if (c === "," || (c === "." && s[j + 1] === ".")) splits = true;
-    else if (c === "}" && --depth === 0) return splits ? s.slice(i, j + 1) : null;
+    else if (c === "}" && depth > 1) depth--;
+    else if (c === "}" && splits) return s.slice(i, j + 1);
   }
   return null;
 }
@@ -489,6 +493,8 @@ function powershellForms(raw: string, word: string, bare: boolean): PowerShellFo
     found.push({ row: 4, at: raw.search(SINGLE_MARK), text: SINGLE_MARK.exec(word)![0] });
   if (bare && !blank && /^~(?:$|[/\\])/.test(word)) found.push({ row: 6, at: 0, text: "~" });
   if (/^[~#@]/.test(raw)) quote(0, raw[0]!);
+  // A form of the record (docs/spikes/S-09-shell-words.md, list C): a word ends at a `.` that stands at its start directly before a quote.
+  if (/^\.['"]/.test(raw)) quote(0, raw.slice(0, 2));
   if (raw === "--" || raw.startsWith("--%")) quote(0, raw);
   else if (/^-(?!-)/.test(raw) && !/^-[\p{L}\p{M}\p{Nd}]*$/u.test(raw)) quote(0, raw);
 

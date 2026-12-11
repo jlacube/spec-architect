@@ -12386,7 +12386,8 @@ function braceGroup(s, i) {
       for (j++; s[j] !== '"'; j++) if (s[j] === "\\") j++;
     } else if (c === "{") depth++;
     else if (c === "," || c === "." && s[j + 1] === ".") splits = true;
-    else if (c === "}" && --depth === 0) return splits ? s.slice(i, j + 1) : null;
+    else if (c === "}" && depth > 1) depth--;
+    else if (c === "}" && splits) return s.slice(i, j + 1);
   }
   return null;
 }
@@ -12462,6 +12463,7 @@ function powershellForms(raw, word, bare) {
     found.push({ row: 4, at: raw.search(SINGLE_MARK), text: SINGLE_MARK.exec(word)[0] });
   if (bare && !blank && /^~(?:$|[/\\])/.test(word)) found.push({ row: 6, at: 0, text: "~" });
   if (/^[~#@]/.test(raw)) quote(0, raw[0]);
+  if (/^\.['"]/.test(raw)) quote(0, raw.slice(0, 2));
   if (raw === "--" || raw.startsWith("--%")) quote(0, raw);
   else if (/^-(?!-)/.test(raw) && !/^-[\p{L}\p{M}\p{Nd}]*$/u.test(raw)) quote(0, raw);
   let quoted = null;

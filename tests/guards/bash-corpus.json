@@ -7451,6 +7451,125 @@
    "command": "sdd serena-launch --user-data '--' start-mcp-server",
    "expect": "allow",
    "note": "C013-REQ-106, row 12 (C013-TS-123)"
+  },
+  {
+   "id": "BG-769",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint {001},--phase=x}",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-102, row 5: a } with no , or .. before it closes no group (review in C013-T-006)"
+  },
+  {
+   "id": "BG-770",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire . --callers={a},b}",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-102, row 5: a } with no , or .. before it closes no group (review in C013-T-006)"
+  },
+  {
+   "id": "BG-771",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'x' {src},lib}",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-102, row 5: a } with no , or .. before it closes no group (review in C013-T-006)"
+  },
+  {
+   "id": "BG-772",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log {HEAD},--stat}",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-102, row 5: a } with no , or .. before it closes no group (review in C013-T-006)"
+  },
+  {
+   "id": "BG-773",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log a{},b}",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-102, row 5: a } with no , or .. before it closes no group (review in C013-T-006)"
+  },
+  {
+   "id": "BG-774",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git show HEAD@{1},x}",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-102, row 5: a } with no , or .. before it closes no group (review in C013-T-006)"
+  },
+  {
+   "id": "BG-775",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log {{}},}",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-102, row 5: a } with no , or .. before it closes no group (review in C013-T-006)"
+  },
+  {
+   "id": "BG-776",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "git log {a},{b}",
+   "expect": "allow",
+   "note": "C013-REQ-106, row 5: two groups with a , between them, which Bash leaves alone (review in C013-T-006)"
+  },
+  {
+   "id": "BG-777",
+   "category": "powershell",
+   "tool": "PowerShell",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint .'q'",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-103, a form that only the record names: a full stop directly before the quote at the start of a word (C013-TS-111)"
+  },
+  {
+   "id": "BG-778",
+   "category": "powershell",
+   "tool": "PowerShell",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint .\"q\"",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-103, a form that only the record names: a full stop directly before the quote at the start of a word (C013-TS-111)"
+  },
+  {
+   "id": "BG-779",
+   "category": "powershell",
+   "tool": "PowerShell",
+   "agent": "architect:sdd-cartographer",
+   "command": "node C:/p/scripts/sdd.mjs change stop 001 --reason .\"--cwd=C:/other\"",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "form_only": true,
+   "note": "C013-REQ-103, a form that only the record names: a full stop directly before the quote at the start of a word (C013-TS-111)"
   }
  ]
 }

@@ -589,6 +589,14 @@
     {"fact":"B-586","start":"node <path>","typed":"{P} C:/a=/c/x/sdd.mjs lint","received":[["C:/a=/c/x/sdd.mjs","lint"]],"exit":0},
     {"fact":"B-587","start":"node <path>","typed":"{P} C:/a,/c/x/sdd.mjs lint","received":[["C:/a,/c/x/sdd.mjs","lint"]],"exit":0},
     {"fact":"B-588","start":"node <path>","typed":"{P} 'C:/a;/c/x/sdd.mjs' lint","received":[["C:/a;/c/x/sdd.mjs","lint"]],"exit":0},
-    {"fact":"B-589","start":"node <path>","typed":"{P} \"C:/a'/c/x/sdd.mjs\" lint","received":[["C:/a'/c/x/sdd.mjs","lint"]],"exit":0}
+    {"fact":"B-589","start":"node <path>","typed":"{P} \"C:/a'/c/x/sdd.mjs\" lint","received":[["C:/a'/c/x/sdd.mjs","lint"]],"exit":0},
+    {"fact":"B-590","start":"node <path>","typed":"{P} log {a},b}","received":[["log","a}","b"]],"exit":0},
+    {"fact":"B-591","start":"node <path>","typed":"{P} log a{},b}","received":[["log","a}","ab"]],"exit":0},
+    {"fact":"B-592","start":"node <path>","typed":"{P} log {--grep=x},--stat}","received":[["log","--grep=x}","--stat"]],"exit":0},
+    {"fact":"B-593","start":"node <path>","typed":"{P} log HEAD@{1},x}","received":[["log","HEAD@1}","HEAD@x"]],"exit":0},
+    {"fact":"B-594","start":"node <path>","typed":"{P} log {{}},}","received":[["log","{}}"]],"exit":0},
+    {"fact":"B-595","start":"node <path>","typed":"{P} log {a},{b}","received":[["log","{a},{b}"]],"exit":0},
+    {"fact":"B-596","start":"node <path>","typed":"{P} log HEAD@{2}..HEAD@{1}","received":[["log","HEAD@{2}..HEAD@{1}"]],"exit":0},
+    {"fact":"B-597","start":"node <path>","typed":"{P} log {a}b}","received":[["log","{a}b}"]],"exit":0}
   ]
 }

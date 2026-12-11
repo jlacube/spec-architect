@@ -38,6 +38,7 @@ baseline and the entry C013-DOD-003; C013-T-006 completes the file.
 - **Counts:** 1,141 facts (585 Bash, 466 PowerShell, 81 git, 9 zsh from its documentation), 3,267 results, 0 facts without a result. Letters: A 965, B 41, C 6, D 13, E 19, F 95, and
   2 facts on a start line that no host uses.
 - **Added by C013-T-003:** 4 Bash facts on paths from a drive letter on (B-586 to B-589), all letter A; 1,145 facts and 3,271 results in all.
+- **Added after the review in C013-T-006:** 8 Bash facts (B-590 to B-597) and 9 PowerShell facts (P-467 to P-475); 1,162 facts and 3,333 results in all, 0 without a result.
 
 ### Review
 

@@ -371,6 +371,10 @@ const REPLAYED_GIT: Record<string, string> = {
   "BG-630": "reads",
   "BG-632": "reads",
   "BG-634": "reads",
+  "BG-772": "reads",
+  "BG-773": "reads",
+  "BG-774": "reads",
+  "BG-775": "reads",
 };
 test("CHG-013: each refused git case that the native rules can let through writes only inside the fixture and starts nothing", () => {
   const generated: [string, string][] = bashRules().map((r) => [r.pattern, r.action]);

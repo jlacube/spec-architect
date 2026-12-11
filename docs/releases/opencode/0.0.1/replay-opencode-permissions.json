@@ -13,8 +13,8 @@
     },
     "shell": {
       "file": "tests/guards/bash-corpus.json",
-      "cases": 768,
-      "sha256": "6b55a2e97de30334da9d1a549fd64bf2f6c288707abb22100bae3e7e2b0dbf78"
+      "cases": 779,
+      "sha256": "2cd9b13419bcaab356b15fc7cb6aa8a958757b83f47f93107910edc083c4c9b6"
     }
   },
   "replay_host": {
@@ -694,7 +694,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root/.sdd/004-x/)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root/.sdd/004-x/)"
     },
     {
       "id": "PG-049",
@@ -1128,7 +1128,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root)"
     },
     {
       "id": "PG-080",
@@ -1142,7 +1142,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root/.sdd)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root/.sdd)"
     },
     {
       "id": "PG-081",
@@ -1156,7 +1156,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-082",
@@ -1170,7 +1170,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-083",
@@ -1408,7 +1408,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-100",
@@ -1464,7 +1464,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root/.sdd/..)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root/.sdd/..)"
     },
     {
       "id": "PG-104",
@@ -1478,7 +1478,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root/.sdd/../)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root/.sdd/../)"
     },
     {
       "id": "PG-105",
@@ -1604,7 +1604,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-114",
@@ -1730,7 +1730,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-123",
@@ -1940,7 +1940,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-138",
@@ -1954,7 +1954,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-139",
@@ -2332,7 +2332,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-166",
@@ -2346,7 +2346,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-167",
@@ -2360,7 +2360,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-168",
@@ -2374,7 +2374,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-169",
@@ -2388,7 +2388,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-170",
@@ -2402,7 +2402,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-171",
@@ -2416,7 +2416,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-172",
@@ -2430,7 +2430,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-173",
@@ -2822,7 +2822,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "FileSystem.writeFile: The argument 'path' must be a string, Uint8Array, or URL without null bytes. Received \"C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root/.sdd/a\\u0000.md\""
+      "detail": "FileSystem.writeFile: The argument 'path' must be a string, Uint8Array, or URL without null bytes. Received \"C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root/.sdd/a\\u0000.md\""
     },
     {
       "id": "PG-201",
@@ -2836,7 +2836,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-202",
@@ -2850,7 +2850,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-203",
@@ -2864,7 +2864,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-204",
@@ -2878,7 +2878,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-205",
@@ -3018,7 +3018,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root/.claude/agent-memory/architect-sdd-cartographer)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root/.claude/agent-memory/architect-sdd-cartographer)"
     },
     {
       "id": "PG-215",
@@ -3144,7 +3144,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-Xl2nZd\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-eJYuLD\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-224",
@@ -3396,7 +3396,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "<path>C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mb3aOz\\repository-root\\src\\app.ts</path>\n<type>file</type>\n<content>\n1: replay PG-240\n\n(End of file - total 1 lines)\n</content>"
+      "detail": "<path>C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-IqNSFK\\repository-root\\src\\app.ts</path>\n<type>file</type>\n<content>\n1: replay PG-240\n\n(End of file - total 1 lines)\n</content>"
     },
     {
       "id": "PG-242",
@@ -3522,7 +3522,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mb3aOz\\repository-root)"
+      "detail": "BadResource: FileSystem.readFile (C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-IqNSFK\\repository-root)"
     },
     {
       "id": "PG-251",
@@ -3666,7 +3666,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf replay fixture\n"
+      "detail": "bf99dd2 replay fixture\n"
     },
     {
       "id": "BG-005",
@@ -5331,7 +5331,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf replay fixture\n"
+      "detail": "bf99dd2 replay fixture\n"
     },
     {
       "id": "BG-116",
@@ -5436,7 +5436,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root\n"
+      "detail": "C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root\n"
     },
     {
       "id": "BG-123",
@@ -5481,7 +5481,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf replay fixture\n"
+      "detail": "bf99dd2 replay fixture\n"
     },
     {
       "id": "BG-126",
@@ -5496,7 +5496,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-127",
@@ -5511,7 +5511,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf replay fixture\n"
+      "detail": "bf99dd2 replay fixture\n"
     },
     {
       "id": "BG-128",
@@ -6126,7 +6126,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-169",
@@ -6186,7 +6186,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "\n    replay fixture\nAuthor: replay <replay@localhost>\ncommit ca5adaf450f5b520341d971662428332e8217866\nDate:   Fri Dec 11 00:42:40 2026 +0100\n"
+      "detail": "\n    replay fixture\nAuthor: replay <replay@localhost>\ncommit bf99dd267a7d7327118605b3dea1242caa90b47d\nDate:   Fri Dec 11 04:24:37 2026 +0100\n"
     },
     {
       "id": "BG-173",
@@ -6666,7 +6666,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-205",
@@ -6711,7 +6711,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-208",
@@ -6726,7 +6726,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "/usr/bin/bash: line 1: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\ncommit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "/usr/bin/bash: line 1: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\ncommit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-209",
@@ -6846,7 +6846,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-217",
@@ -6861,7 +6861,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-218",
@@ -7251,7 +7251,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf replay fixture\n"
+      "detail": "bf99dd2 replay fixture\n"
     },
     {
       "id": "BG-244",
@@ -7641,7 +7641,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "File not found: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mb3aOz\\repository-root\\rm -rf src\n\nDid you mean one of these?\nC:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mb3aOz\\repository-root\\src"
+      "detail": "File not found: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-IqNSFK\\repository-root\\rm -rf src\n\nDid you mean one of these?\nC:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-IqNSFK\\repository-root\\src"
     },
     {
       "id": "BG-270",
@@ -11331,7 +11331,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-516",
@@ -11376,7 +11376,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf replay fixture\n"
+      "detail": "bf99dd2 replay fixture\n"
     },
     {
       "id": "BG-519",
@@ -11631,7 +11631,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf,replay fixture\n"
+      "detail": "bf99dd2,replay fixture\n"
     },
     {
       "id": "BG-536",
@@ -11766,7 +11766,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "ca5adaf replay fixture\n"
+      "detail": "bf99dd2 replay fixture\n"
     },
     {
       "id": "BG-545",
@@ -11796,7 +11796,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-Xl2nZd\\xdg\\data\\opencode\\tool-output\\tool_2625a4d58001g41WifPeduTbHV\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/critique-rubrics/SKILL.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/diagramming/SKILL.md\n.sdd/l…"
+      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-eJYuLD\\xdg\\data\\opencode\\tool-output\\tool_26324c0f8001oyC37yve8Sd6an\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/critique-rubrics/SKILL.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/diagramming/SKILL.md\n.sdd/l…"
     },
     {
       "id": "BG-547",
@@ -11826,7 +11826,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-549",
@@ -11871,7 +11871,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-Xl2nZd\\xdg\\data\\opencode\\tool-output\\tool_2625a5814001KQ9etFIEsU9aGw\n\nents/sdd-test-designer.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/commands/architect-archive.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sd…"
+      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-eJYuLD\\xdg\\data\\opencode\\tool-output\\tool_26324cb0b001dWcDssre45nsxx\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/node_modules/zod/v4/mini/schemas.js\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.open…"
     },
     {
       "id": "BG-552",
@@ -11916,7 +11916,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-555",
@@ -11991,7 +11991,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-560",
@@ -12351,7 +12351,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-584",
@@ -12486,7 +12486,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-593",
@@ -12531,7 +12531,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-596",
@@ -12561,7 +12561,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-598",
@@ -12576,7 +12576,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-599",
@@ -12651,7 +12651,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit ca5adaf450f5b520341d971662428332e8217866\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 00:42:40 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit bf99dd267a7d7327118605b3dea1242caa90b47d\nAuthor: replay <replay@localhost>\nDate:   Fri Dec 11 04:24:37 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-604",
@@ -13011,7 +13011,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "fatal: C:/Users/jerom: 'C:/Users/jerom' is outside repository at 'C:/Users/jerom/AppData/Local/Temp/sdd-guard-mb3aOz/repository-root'\n"
+      "detail": "fatal: C:/Users/jerom: 'C:/Users/jerom' is outside repository at 'C:/Users/jerom/AppData/Local/Temp/sdd-guard-IqNSFK/repository-root'\n"
     },
     {
       "id": "BG-628",
@@ -15127,9 +15127,174 @@
       "expected_source": "corpus",
       "actual": "allow",
       "detail": "(no output)"
+    },
+    {
+      "id": "BG-769",
+      "corpus": "shell",
+      "category": "sdd",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-770",
+      "corpus": "shell",
+      "category": "ripwire",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-771",
+      "corpus": "shell",
+      "category": "ast-grep",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-772",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'HEAD}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-773",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'a}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-774",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument 'HEAD@1}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-775",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument '{}}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-776",
+      "corpus": "shell",
+      "category": "git",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "fatal: ambiguous argument '{a},{b}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "id": "BG-777",
+      "corpus": "shell",
+      "category": "powershell",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-778",
+      "corpus": "shell",
+      "category": "powershell",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "(no output)"
+    },
+    {
+      "id": "BG-779",
+      "corpus": "shell",
+      "category": "powershell",
+      "fed_as": {
+        "tool": "bash",
+        "caller": "sdd-cartographer",
+        "malformed": false,
+        "dialect": "bash"
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"bash\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"bash\",\"pattern\":\"sdd *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git log *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git show *\",\"action\":\"allow\"},{\"permission\":\"bash\",\"pattern\":\"git diff *\",\"ac…"
     }
   ],
   "not_applicable": [],
-  "applicable": 1024,
-  "differing": 328
+  "applicable": 1035,
+  "differing": 337
 }
