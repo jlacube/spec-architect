@@ -355,7 +355,7 @@ The guard writes no log and no metric; the reason in its message is its only sig
 - **Notes:** PowerShell forms (rows 1 to 17 of C013-REQ-103) refused with the spelling that passes or the statement that there is none; 93 corpus cases (BG-676 to BG-768, 70 marked form_only); 84 places of count (c), none without a case; replays 0 differing for Copilot hooks and sdd MCP server, 328 for the OpenCode native rules; npm run check green
 
 ### C013-T-005 — Rules and limits in `SAFETY.md` and in the conventions of the agents
-- **Status:** in-progress
+- **Status:** done
 - **Depends on:** C013-T-004
 - **Implements:** C013-REQ-107
 - **Satisfies AC:** C013-AC-107.1
@@ -378,7 +378,9 @@ The guard writes no log and no metric; the reason in its message is its only sig
   - [ ] Each statement of the table of C013-REQ-107 stands in its document and section
   - [ ] The skill has one sentence more, and lines 1 to 18 are unchanged
   - [ ] `npm run check` exits 0
-- **Completed at:** —
+- **Completed at:** 2026-12-11
+- **Commit:** 241ad69
+- **Notes:** four statements in SAFETY.md section 4 and one sentence in the skill sdd-conventions (lines 1 to 18 unchanged); C:/… stands there in a marked example block, because C001-REQ-1120 allows a drive-letter path in a plugin file only there; npm run check green
 
 ### C013-T-006 — Measurements, reviews and DoD evidence on the final implementation commit
 - **Status:** todo
