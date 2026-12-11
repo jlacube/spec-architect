@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-03
-status: in-progress
+status: done
 depends_on: [C004-T-012]
 implements: [C004-REQ-405, C004-REQ-406, C004-REQ-404]
 satisfies_ac: [C004-AC-405.1, C004-AC-406.1, C004-AC-404.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-415, C004-TS-416, C004-TS-417, C004-TS-418, C004-TS-419, C
 components: [C004-COMP-001, C004-COMP-003]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 7fd9cee, completed_at: 2026-12-12, notes: "sdd pack writes packs/<label>.md with sections 1 to 4 and packs/.gitignore; TS-413 and TS-415 to TS-421 pass; no hash, lint finding or trace node from a pack; writing mirror has no pending row; corpus BG-791 to BG-793; demo C004-T-013 as expected; npm run check green" }
 ---
 
 # C004-T-013 — Input packs: `sdd pack`
