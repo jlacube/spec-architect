@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-04
-status: in-progress
+status: done
 depends_on: [C004-T-014]
 implements: [C004-REQ-104, C004-REQ-312, C004-REQ-102, C004-REQ-106, C004-NFR-201]
 satisfies_ac: [C004-AC-104.1, C004-AC-312.1, C004-AC-102.1, C004-AC-106.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-102, C004-TS-106, C004-TS-107, C004-TS-108, C004-TS-157, C
 components: [C004-COMP-002, C004-COMP-006]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: b71fe13, completed_at: 2026-12-12, notes: "gate events append their usage entry after their writes, Usage cell from the measured window; all 15 scenario tests pass, TS-332 whole; 0 markers in written files and output; existing gate tests unchanged; failed append exits 0 with WARN-CLI-003; npm run check green" }
 ---
 
 # C004-T-015 — Usage entries at gate events and the Usage cell
