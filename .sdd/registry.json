@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-12T07:08:47Z",
+  "generated_at": "2026-12-12T07:36:48Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4234,7 +4234,7 @@
       "kind": "brownfield",
       "profile": "lite",
       "status": "active",
-      "phase": "10-spec",
+      "phase": "20-plan",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -4249,10 +4249,10 @@
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "draft",
-          "approved_hash": null,
-          "approved_at": null,
-          "approved_by": null
+          "status": "approved",
+          "approved_hash": "sha256:9ccea09703a3b94b3f491f256e7acee2509d218b0b22ec1ef25b8020efea15f6",
+          "approved_at": "2026-12-12",
+          "approved_by": "Jerome LACUBE"
         }
       },
       "implementation": {
@@ -4272,9 +4272,9 @@
           "summary": "Link gap of refusal row 9 (C018-IF-001): on Linux and macOS ripwire follows a symbolic link before '..', so a path word like link/../x through a link in the repository can open a folder outside the repository, against G-2. Row 9 checks the path as written and after links only; add the physical-path reading. P-01 chose to revise the spec now (Q-linkgap-01, 20-plan questions log).",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-12",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "Spec revision approved at G2 (a318616): refusal row 9 adds the physical reading of ripwire path words, row 10 refuses a walk that meets a missing name or an unresolvable entry; two starts on Linux/macOS for --cwd, the workspace root, the serena-config data folder and the node script word (Q-linkgap-01..03); scenarios C018-TS-153 to C018-TS-160.",
+          "closed_at": "2026-12-12"
         }
       ],
       "waivers": []
