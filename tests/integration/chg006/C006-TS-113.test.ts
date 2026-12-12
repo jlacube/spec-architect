@@ -20,6 +20,7 @@ const COMMANDS = [
   "check 004",
   "changes 004 --since approval",
   "review-baseline 004 10-spec",
+  "estimate 004 10-spec",
 ];
 
 for (const command of COMMANDS) {

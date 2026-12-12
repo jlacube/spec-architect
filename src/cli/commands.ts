@@ -35,6 +35,7 @@ import { commitApproval, commitPreconditions } from "../gate/commit.ts";
 import { GATES } from "../workspace/change-md.ts";
 import { phaseHash } from "../gate/hash.ts";
 import { defaultLabel, LABEL, namedIds, writePack } from "../gate/pack.ts";
+import { ESTIMATE_KINDS, estimate, estimateJson, estimateLines } from "../usage/estimate.ts";
 import { recordReviewBaseline } from "../gate/review-baseline.ts";
 import { changesJson, changesLines, changesSince } from "../gate/revise.ts";
 import { approvalBlockers, approve, gateSummary, gitUser, record, REVISE_KINDS, type ApproveOptions, type GateContext, type ReviseKind, type UsageHook } from "../gate/gate.ts";
@@ -467,6 +468,21 @@ function packCmd(ctx: CommandContext): number {
   return 0;
 }
 
+/** `sdd estimate <NNN> <phase> [--kind first-pass|correction|revision] [--json]` (C004-REQ-112, C004-REQ-116). Read-only. */
+function estimateCmd(ctx: CommandContext): number {
+  const dir = resolveChange(ctx, ctx.args["NNN"]);
+  const phase = ctx.args["phase"]!;
+  if (!(PHASES as readonly string[]).includes(phase)) throw usage(ctx.name, `the phase must be 00-ideation, 10-spec or 20-plan: ${phase}`);
+  const given = ctx.values["kind"] as string | undefined;
+  if (given !== undefined && ESTIMATE_KINDS[given] === undefined) throw usage(ctx.name, `--kind must be first-pass, correction or revision: ${given}`);
+  const r = estimate(ctx.root, dir, ctx.args["NNN"]!, phase as (typeof PHASES)[number], given === undefined ? null : ESTIMATE_KINDS[given]!, ctx.env);
+  // With --json, standard output holds the one document (C001-REQ-703): warnings go to standard error.
+  for (const w of r.warnings) ctx.values["json"] ? ctx.out.error(w) : ctx.out.warn(w);
+  if (ctx.values["json"]) ctx.out.json(estimateJson(r.estimate));
+  else for (const l of estimateLines(r.estimate)) ctx.out.line(l);
+  return 0;
+}
+
 /** `sdd review-baseline <NNN> <phase>` (C004-REQ-403). */
 function reviewBaselineCmd(ctx: CommandContext): number {
   const dir = resolveChange(ctx, ctx.args["NNN"]);
@@ -692,6 +708,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "trace", usage: "<NNN> [--write] [--json]", summary: "Build the trace graph; write matrix, open items, trace.json", positionals: [P("NNN", true)], options: { write: B, active: B }, workspace: false, sampleArgs: ["004"], run: traceCmd },
   { name: "check", usage: "<NNN> [--json]", summary: "Lint, trace --write, stale check and status --write in one run", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: checkCmd },
   { name: "changes", usage: "<NNN> --since approval|review|<commit> [--phase <phase>] [--json]", summary: "IDs changed since a baseline, with their linked IDs", positionals: [P("NNN")], options: { since: R, phase: S }, workspace: true, sampleArgs: ["004", "--since", "approval"], run: changesCmd },
+  { name: "estimate", usage: "<NNN> <phase> [--kind first-pass|correction|revision] [--json]", summary: "Range of a phase from the usage record, and the measured open window", positionals: [P("NNN"), P("phase")], options: { kind: S }, workspace: true, sampleArgs: ["004", "10-spec"], run: estimateCmd },
   { name: "pack", usage: "<NNN> --phase <phase> --since approval|review|<commit> [--ids <ID>[,<ID>…]] [--name <label>]", summary: "Write the input pack of a phase since a baseline", positionals: [P("NNN")], options: { phase: R, since: R, ids: S, name: S }, workspace: true, sampleArgs: ["004", "--phase", "10-spec", "--since", "approval"], run: packCmd },
   { name: "review-baseline", usage: "<NNN> <phase>", summary: "Store the per-ID hashes of a phase as its review baseline", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: reviewBaselineCmd },
   { name: "gate show", usage: "<NNN> <phase>", summary: "Print the gate summary", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: gateShow },

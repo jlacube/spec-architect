@@ -97,3 +97,16 @@ test("sdd changes 001 (C004-TC-170): the IDs changed in 10-spec of change 001 si
     ws.cleanup();
   }
 });
+
+test("sdd estimate 001 10-spec (C004-TC-170): the range of 10-spec for the archived change 001; nothing written", () => {
+  const ws = archivedChange();
+  try {
+    const before = snapshot(ws.root);
+    const r = runBundled(["estimate", "001", "10-spec"], { cwd: ws.root });
+    assert.equal(r.code, 0, r.stderr);
+    assert.match(r.stdout, /^Range 10-spec \((full|lite), first pass\): no recorded change\n$/);
+    assert.deepEqual(snapshot(ws.root), before);
+  } finally {
+    ws.cleanup();
+  }
+});

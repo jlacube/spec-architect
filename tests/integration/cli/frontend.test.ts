@@ -23,9 +23,7 @@ const SDD_CLI_MD = [specFile("001", `${IF}sdd-cli.md`), specFile("002", `${IF}sd
 // Contract rows not implemented yet, with the task that implements each. That task adds the code or
 // the `COMMANDS` row (with `sampleArgs` that neither hang nor read a real stdin) and removes it here.
 const PENDING_CODES: Record<string, string> = {};
-const PENDING_COMMANDS: Record<string, string> = {
-  estimate: "C004-T-017",
-};
+const PENDING_COMMANDS: Record<string, string> = {};
 // Options of the C004-IF-001 synopsis not accepted yet, as "<command> --<option>", with their task.
 const PENDING_OPTIONS: Record<string, string> = {};
 

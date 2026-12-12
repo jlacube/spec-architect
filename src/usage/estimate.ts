@@ -1,0 +1,131 @@
+// Estimator (C004-COMP-007, C004-ADR-003 item 2): the range of a phase for a change's profile and revision kind from the
+// usage record alone (C004-IF-003 §10; C004-REQ-112, C004-REQ-113), and, with usage reading on, the measured figures of
+// the phase's open window, the only transcripts it reads (C004-REQ-116). It writes nothing.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { CliError } from "../cli/errors.ts";
+import { splitFrontmatter } from "../model/frontmatter.ts";
+import { gateLogRows } from "./history.ts";
+import { formatDuration, formatTime, openWindowFigures } from "./index.ts";
+import { readRecord, type RevisionKind, type UsageEntry, type UsagePhase } from "./record.ts";
+
+/** The `--kind` values of `sdd estimate` (C004-IF-001) and the revision kind each stands for in the record. */
+export const ESTIMATE_KINDS: Record<string, RevisionKind> = { "first-pass": "first pass", correction: "correction", revision: "revision" };
+
+/** The baseline changes per profile (C004-IF-005 §1), constants beside the thresholds. */
+export const BASELINE_CHANGES: Record<string, readonly string[]> = { full: ["CHG-007"], lite: ["CHG-005", "CHG-006"] };
+/** Thresholds of C004-NFR-101 to C004-NFR-103, as fractions of the profile baseline. */
+export const THRESHOLDS = { total: 0.8, working_time: 0.9, sdd_calls: 0.5 } as const;
+
+export type Pair = [number, number];
+export interface Range {
+  total: Pair;
+  cache_reads: Pair;
+  output: Pair;
+  working_time: Pair;
+}
+
+export interface Measured {
+  total: number;
+  cache_reads: number;
+  output: number;
+  working_time: number;
+  since: string;
+}
+
+export interface Estimate {
+  phase: string;
+  profile: string;
+  kind: RevisionKind;
+  changes: number;
+  label: null | "few data" | "no recorded change";
+  range: Range | null;
+  /** The open window of the phase, measured; its figures null when no transcript could be read. */
+  measured: (Omit<Measured, "since"> & { since: string }) | { since: string; total: null } | null;
+  above_top: boolean;
+}
+
+/** The profile of every change of the workspace, archived ones included, by `CHG-<NNN>`. */
+export function profiles(root: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const base of [join(root, ".sdd"), join(root, ".sdd", "_archive")]) {
+    if (!existsSync(base)) continue;
+    for (const d of readdirSync(base, { withFileTypes: true })) {
+      if (!d.isDirectory() || !/^\d{3}-/.test(d.name)) continue;
+      const file = join(base, d.name, "change.md");
+      if (!existsSync(file)) continue;
+      const profile = splitFrontmatter(readFileSync(file, "utf8")).data?.["profile"];
+      if (typeof profile === "string") out.set(`CHG-${d.name.slice(0, 3)}`, profile);
+    }
+  }
+  return out;
+}
+
+/**
+ * The range of phase `phase` and kind `kind` over the other changes of profile `profile` (§10): per change the sum of its
+ * entries with non-null totals and at least one request, then the lowest and highest sum of each measure.
+ */
+export function rangeOf(entries: readonly UsageEntry[], profileOf: ReadonlyMap<string, string>, self: string, profile: string, phase: string, kind: RevisionKind): { changes: number; range: Range | null } {
+  const sums = new Map<string, Record<keyof Range, number>>();
+  for (const e of entries) {
+    if (e.change === self || profileOf.get(e.change) !== profile || e.phase !== phase || e.kind !== kind || !e.totals || e.totals.requests === 0) continue;
+    const s = sums.get(e.change) ?? { total: 0, cache_reads: 0, output: 0, working_time: 0 };
+    s.total += e.totals.total;
+    s.cache_reads += e.totals.cache_reads;
+    s.output += e.totals.output;
+    s.working_time += e.totals.working_time;
+    sums.set(e.change, s);
+  }
+  const all = [...sums.values()];
+  if (all.length === 0) return { changes: 0, range: null };
+  const pair = (k: keyof Range): Pair => [Math.min(...all.map((s) => s[k])), Math.max(...all.map((s) => s[k]))];
+  return { changes: all.length, range: { total: pair("total"), cache_reads: pair("cache_reads"), output: pair("output"), working_time: pair("working_time") } };
+}
+
+/** The revision kind of the phase's open window: from the last Revise row of an `in-revision` phase, else first pass. */
+export function openKind(changeMd: string, phase: string): RevisionKind {
+  const fm = splitFrontmatter(changeMd).data ?? {};
+  const status = ((fm["phases"] as Record<string, Record<string, unknown>> | undefined)?.[phase]?.["status"] ?? "") as string;
+  if (status !== "in-revision") return "first pass";
+  return gateLogRows(changeMd).filter((r) => r.phase === phase && r.event === "revise").at(-1)?.opens ?? "revision";
+}
+
+/** `sdd estimate <NNN> <phase> [--kind …]` (C004-IF-001). `kind` is a value of `ESTIMATE_KINDS`, or the open window's. */
+export function estimate(root: string, changeDir: string, nnn: string, phase: UsagePhase, kind: RevisionKind | null, env: Readonly<Record<string, string | undefined>>): { estimate: Estimate; warnings: CliError[] } {
+  const changeMd = readFileSync(join(changeDir, "change.md"), "utf8");
+  const profile = String(splitFrontmatter(changeMd).data?.["profile"] ?? "full");
+  const k = kind ?? openKind(changeMd, phase);
+  const { changes, range } = rangeOf(readRecord(root).entries, profiles(root), `CHG-${nnn}`, profile, phase, k);
+  const e: Estimate = { phase, profile, kind: k, changes, label: changes === 0 ? "no recorded change" : changes <= 2 ? "few data" : null, range, measured: null, above_top: false };
+  const open = openWindowFigures(root, nnn, env);
+  if (open?.window && open.window.phase === phase) {
+    const t = open.window.totals;
+    e.measured = t ? { total: t.total, cache_reads: t.cache_reads, output: t.output, working_time: t.working_time, since: open.window.since } : { since: open.window.since, total: null };
+    e.above_top = t !== null && range !== null && t.total > range.total[1];
+  }
+  return { estimate: e, warnings: open?.warnings ?? [] };
+}
+
+const group = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+/** The human lines of `sdd estimate` (C004-IF-001, Output `estimate`). */
+export function estimateLines(e: Estimate): string[] {
+  const head = `Range ${e.phase} (${e.profile}, ${e.kind})`;
+  const r = e.range;
+  const lines = [
+    r === null
+      ? `${head}: no recorded change`
+      : `${head}: total ${group(r.total[0])} – ${group(r.total[1])} · cache reads ${group(r.cache_reads[0])} – ${group(r.cache_reads[1])} · output ${group(r.output[0])} – ${group(r.output[1])} · working time ${formatDuration(r.working_time[0])} – ${formatDuration(r.working_time[1])} · ${e.changes} ${e.changes === 1 ? "change" : "changes"}${e.label === "few data" ? " · few data" : ""}`,
+  ];
+  const m = e.measured;
+  if (m) {
+    const since = `Measured (open window since ${formatTime(m.since)})`;
+    lines.push(m.total === null ? `${since}: not measured` : `${since}: total ${group(m.total)} · cache reads ${group(m.cache_reads)} · output ${group(m.output)} · working time ${formatDuration(m.working_time)}${e.above_top ? " · above the top of the range" : ""}`);
+  }
+  return lines;
+}
+
+/** The `--json` document of `sdd estimate`; `working_time` in seconds. */
+export function estimateJson(e: Estimate): Record<string, unknown> {
+  return { phase: e.phase, profile: e.profile, kind: e.kind, changes: e.changes, label: e.label, range: e.range, measured: e.measured, above_top: e.above_top };
+}

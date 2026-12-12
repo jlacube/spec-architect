@@ -386,6 +386,33 @@ export function usageForGateEvent(root: string, input: GateEventInput, env: Read
   return { entry, warnings: [], read: readTrace(w.passes, performance.now() - started) };
 }
 
+/**
+ * The open window of a change measured at `now` (C004-ADR-003 item 2, for the estimator and `gate show`), or null while
+ * usage reading is off. Reads only the transcripts of that window's period; `window` is null when no window is open or
+ * that cannot be told. A missing transcript folder gives the window with null totals and WARN-CLI-002.
+ */
+export function openWindowFigures(root: string, nnn: string, env: Readonly<Record<string, string | undefined>>, now: number = Date.now()): { window: OpenWindow | null; warnings: CliError[] } | null {
+  if (!usageReadingOn(root)) return null;
+  const { entries: record } = readRecord(root);
+  const folder = transcriptFolder(env, findRepositoryRoot(root));
+  const present = existsSync(folder);
+  const w = new Workspace(root, present ? folder : null, record);
+  const shape = (o: PhaseWindow, totals: Figures | null): OpenWindow => ({ phase: o.phase, kind: o.kind, since: isoTime(o.opened), totals });
+  if (!present) {
+    const o = openWindow(w.events(nnn), w.windows(nnn), now);
+    return { window: o && shape(o, null), warnings: [new CliError("WARN-CLI-002", { folder })] };
+  }
+  if (w.needsEveryMain(nnn, now)) w.readEveryMain();
+  const first = openWindow(w.events(nnn), w.windows(nnn), now);
+  if (!first) return { window: null, warnings: [] };
+  w.readPeriod(first.opened);
+  const windows = w.windows(nnn);
+  const o = openWindow(w.events(nnn), windows, now);
+  if (!o) return { window: null, warnings: [] };
+  const assignment = w.assign(nnn, windows);
+  return { window: shape(o, measure(assignment.requests.filter((r) => r.window === o), assignment.activity, activeIntervals(o, windows, now)).totals), warnings: [] };
+}
+
 /** Step 4 of a gate event: appends the entry; on failure WARN-CLI-003, the gate event standing (C004-CON-01). */
 export function appendUsageEntry(root: string, entry: UsageEntry): CliError | null {
   try {
