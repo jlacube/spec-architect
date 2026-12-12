@@ -176,12 +176,16 @@ export function approve(ctx: GateContext, o: ApproveOptions): ApproveResult {
   return { hash: record.hash, approvedBy, date, waivers };
 }
 
+/** The kind of a revise (C004-REQ-310): `correction` or `revision`, `revision` where none is given. */
+export type ReviseKind = "correction" | "revision";
+export const REVISE_KINDS: readonly ReviseKind[] = ["correction", "revision"];
+
 /**
- * `sdd gate record --decision revise|stop`: revise puts the phase in revision and every later
- * approved phase to stale (C001-REQ-812); stop sets the change to `stopped` with the reason and
- * date (C001-REQ-815). Both log a Gate log row with the note.
+ * `sdd gate record --decision revise|stop`: revise puts the phase in revision, or keeps it there, and every later
+ * approved phase to stale (C001-REQ-812, C004-REQ-310); stop sets the change to `stopped` with the reason and date
+ * (C001-REQ-815). Both log a Gate log row with the note; a Revise row records its kind (C004-IF-005 §2).
  */
-export function record(ctx: GateContext, decision: "revise" | "stop", note: string, today?: string): void {
+export function record(ctx: GateContext, decision: "revise" | "stop", note: string, today?: string, kind: ReviseKind = "revision"): void {
   const date = today ?? isoDate();
   const s = readChange(ctx.changeDir);
   let text = s.text;
@@ -194,7 +198,7 @@ export function record(ctx: GateContext, decision: "revise" | "stop", note: stri
     text = setTopLevel(text, "status", "stopped");
     text = setTopLevel(text, "stopped", `{ reason: ${JSON.stringify(note)}, date: ${date} }`);
   }
-  text = appendGateLog(text, [date, GATES[ctx.phase]!, decision === "revise" ? "**Revise**" : "**Stop**", `"${note}"`, "none", "unavailable"]);
+  text = appendGateLog(text, [date, GATES[ctx.phase]!, decision === "revise" ? `**Revise** (${kind})` : "**Stop**", `"${note}"`, "none", "unavailable"]);
   writeTextAtomic(join(ctx.changeDir, "change.md"), text);
 }
 

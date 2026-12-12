@@ -265,5 +265,21 @@ export function pack(f: ChangeFixture, since: string, ...args: string[]): Pack {
   return readPack(f, out.trim());
 }
 
+/** The rows of the Gate log of change 001, each split into its cells (an escaped `\|` stays inside its cell). */
+export function gateLog(f: Pick<ChangeFixture, "read">): string[][] {
+  const lines = f.read("change.md").split("\n");
+  const at = lines.findIndex((l) => /^## Gate log\s*$/.test(l));
+  const rows: string[][] = [];
+  for (let i = at + 1; i < lines.length && !/^#{1,2} /.test(lines[i]!); i++) {
+    const l = lines[i]!;
+    if (!/^\| \d{4}-\d{2}-\d{2} \|/.test(l)) continue;
+    rows.push(l.slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim()));
+  }
+  return rows;
+}
+
+/** The status of each phase in `change.md`. */
+export const phaseStatus = (f: Pick<ChangeFixture, "read">, phase: string): string | undefined => new RegExp(`^  ${phase}: \\{ status: ([a-z-]+)`, "m").exec(f.read("change.md"))?.[1];
+
 /** The pack files of change 001, without `.gitignore`. */
 export const packFiles = (f: ChangeFixture): string[] => (existsSync(join(f.dir, "packs")) ? readdirSync(join(f.dir, "packs")).filter((n) => n !== ".gitignore").sort() : []);

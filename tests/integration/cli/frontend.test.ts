@@ -29,10 +29,7 @@ const PENDING_COMMANDS: Record<string, string> = {
   estimate: "C004-T-017",
 };
 // Options of the C004-IF-001 synopsis not accepted yet, as "<command> --<option>", with their task.
-const PENDING_OPTIONS: Record<string, string> = {
-  "change revise --kind": "C004-T-014",
-  "gate record --kind": "C004-T-014",
-};
+const PENDING_OPTIONS: Record<string, string> = {};
 
 test("the catalogue mirrors every ERR-CLI and WARN-CLI row of the CHG-001 and CHG-002 errors.md", () => {
   const rows = ERRORS_MD.flatMap((f) => readFileSync(f, "utf8").split("\n").filter((l) => /^\| (ERR|WARN)-CLI-\d{3} \|/.test(l)).map(splitCells));

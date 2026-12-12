@@ -14,7 +14,7 @@ test("revise: 10-spec in revision, 20-plan stale, note logged", () => {
     const r = runInProcess(["gate", "record", "004", "10-spec", "--decision", "revise", "--note", "spike S-07 findings"], { cwd: ws.root });
     assert.equal(r.code, 0, r.stderr);
     assert.deepEqual(statuses(ws.dir), { "00-ideation": "approved", "10-spec": "in-revision", "20-plan": "stale" });
-    assert.match(readFileSync(join(ws.dir, "change.md"), "utf8"), /\| G2 \(spec\) \| \*\*Revise\*\* \| "spike S-07 findings" \| none \| unavailable \|/);
+    assert.match(readFileSync(join(ws.dir, "change.md"), "utf8"), /\| G2 \(spec\) \| \*\*Revise\*\* \(revision\) \| "spike S-07 findings" \| none \| unavailable \|/);
   } finally {
     ws.cleanup();
   }

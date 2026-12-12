@@ -37,7 +37,7 @@ import { phaseHash } from "../gate/hash.ts";
 import { defaultLabel, LABEL, namedIds, writePack } from "../gate/pack.ts";
 import { recordReviewBaseline } from "../gate/review-baseline.ts";
 import { changesJson, changesLines, changesSince } from "../gate/revise.ts";
-import { approvalBlockers, approve, gateSummary, gitUser, record, type ApproveOptions, type GateContext } from "../gate/gate.ts";
+import { approvalBlockers, approve, gateSummary, gitUser, record, REVISE_KINDS, type ApproveOptions, type GateContext, type ReviseKind } from "../gate/gate.ts";
 import { setTask, type TaskSetOptions } from "../tracking/task.ts";
 import { addDefect, closeDefect, reopenDefect } from "../tracking/defect.ts";
 import { staleCheck, type PhaseCheck } from "../gate/stale.ts";
@@ -171,14 +171,21 @@ function gateApprove(ctx: CommandContext): number {
   return 0;
 }
 
+/** The `--kind` of `change revise` and `gate record` (C004-IF-001): `correction` or `revision`, default `revision`. */
+function kindOf(ctx: CommandContext): ReviseKind {
+  const kind = (ctx.values["kind"] as string | undefined) ?? "revision";
+  if (!(REVISE_KINDS as readonly string[]).includes(kind)) throw usage(ctx.name, `--kind must be correction or revision: ${kind}`);
+  return kind as ReviseKind;
+}
+
 /**
- * `sdd change revise <NNN> <phase> --reason …` (C001-REQ-812): the phase goes in-revision, every
- * later approved phase stale, and the Gate log records the reason (same transition as
+ * `sdd change revise <NNN> <phase> --reason … [--kind …]` (C001-REQ-812, C004-REQ-310): the phase goes in-revision, or
+ * stays there, every later approved phase stale, and the Gate log records the reason and the kind (same transition as
  * `gate record --decision revise`).
  */
 function changeRevise(ctx: CommandContext): number {
   const phase = ctx.args["phase"] as Phase;
-  record(gateContext(ctx), "revise", ctx.values["reason"] as string);
+  record(gateContext(ctx), "revise", ctx.values["reason"] as string, undefined, kindOf(ctx));
   refreshRegistry(ctx);
   ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${phase} in-revision`);
   return 0;
@@ -198,7 +205,8 @@ function changeStop(ctx: CommandContext): number {
 function gateRecord(ctx: CommandContext): number {
   const decision = ctx.values["decision"] as string;
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
-  record(gateContext(ctx), decision, ctx.values["note"] as string);
+  if (decision === "stop" && ctx.values["kind"] !== undefined) throw usage(ctx.name, `--kind is for --decision revise only: ${ctx.values["kind"] as string}`);
+  record(gateContext(ctx), decision, ctx.values["note"] as string, undefined, kindOf(ctx));
   const sdd = join(ctx.root, ".sdd");
   if (existsSync(join(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
@@ -637,7 +645,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "init", usage: "[--force]", summary: "Create or complete .sdd/", positionals: [], options: { force: B }, workspace: false, sampleArgs: [], run: init },
   { name: "change new", usage: '"<title>" [--profile lite|full] [--kind greenfield|brownfield|mixed]', summary: "Create a change folder", positionals: [P("title")], options: { profile: S, kind: S }, workspace: true, sampleArgs: ["A title"], run: changeNew },
   { name: "change profile", usage: "<NNN> full", summary: "Upgrade lite → full", positionals: [P("NNN"), P("profile")], options: {}, workspace: true, sampleArgs: ["004", "full"], run: changeProfile },
-  { name: "change revise", usage: '<NNN> <phase> --reason "<text>"', summary: "Phase → in-revision; downstream → stale", positionals: [P("NNN"), P("phase")], options: { reason: R }, workspace: true, sampleArgs: ["004", "10-spec", "--reason", "r"], run: changeRevise },
+  { name: "change revise", usage: '<NNN> <phase> --reason "<text>" [--kind correction|revision]', summary: "Phase → in-revision; downstream → stale", positionals: [P("NNN"), P("phase")], options: { reason: R, kind: S }, workspace: true, sampleArgs: ["004", "10-spec", "--reason", "r"], run: changeRevise },
   { name: "change stop", usage: '<NNN> --reason "<text>"', summary: "Change → stopped", positionals: [P("NNN")], options: { reason: R }, workspace: true, sampleArgs: ["004", "--reason", "r"], run: changeStop },
   { name: "id next", usage: "<TYPE> [--change NNN] [--block <capability>] [--count <n>]", summary: "Allocate and print the next ID, or the next n", positionals: [P("TYPE")], options: { change: S, block: S, count: S }, workspace: true, sampleArgs: ["REQ", "--change", "004"], run: idNext },
   { name: "id tombstone", usage: '<ID> --reason "<text>"', summary: "Retire an ID", positionals: [P("ID")], options: { reason: R }, workspace: true, sampleArgs: ["C004-REQ-012", "--reason", "r"], run: idTombstone },
@@ -650,7 +658,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "review-baseline", usage: "<NNN> <phase>", summary: "Store the per-ID hashes of a phase as its review baseline", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: reviewBaselineCmd },
   { name: "gate show", usage: "<NNN> <phase>", summary: "Print the gate summary", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: gateShow },
   { name: "gate approve", usage: '<NNN> <phase> --note "<text>" [--waive <item>]… [--by <name>] [--usage "<text>"] [--commit]', summary: "Approve a phase", positionals: [P("NNN"), P("phase")], options: { note: S, waive: { type: "string", multiple: true }, by: S, usage: S, commit: B }, workspace: true, sampleArgs: ["004", "10-spec", "--note", "n"], run: gateApprove },
-  { name: "gate record", usage: '<NNN> <phase> --decision revise|stop --note "<text>"', summary: "Log a non-approval decision", positionals: [P("NNN"), P("phase")], options: { decision: R, note: R }, workspace: true, sampleArgs: ["004", "10-spec", "--decision", "revise", "--note", "n"], run: gateRecord },
+  { name: "gate record", usage: '<NNN> <phase> --decision revise|stop --note "<text>" [--kind correction|revision]', summary: "Log a non-approval decision", positionals: [P("NNN"), P("phase")], options: { decision: R, note: R, kind: S }, workspace: true, sampleArgs: ["004", "10-spec", "--decision", "revise", "--note", "n"], run: gateRecord },
   { name: "stale check", usage: "[<NNN>]", summary: "Recompute hashes; mark stale", positionals: [P("NNN", true)], options: {}, workspace: true, sampleArgs: [], run: staleCmd },
   { name: "hash", usage: "<NNN> <phase>", summary: "Print the phase hash", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: hashCmd },
   { name: "task set", usage: '<T-ID> --status <s> [--commit <sha>] [--note "<t>"] [--reason "<t>"]', summary: "Update a task", positionals: [P("T-ID")], options: { status: R, commit: S, note: S, reason: S }, workspace: true, sampleArgs: ["C004-T-001", "--status", "done"], run: taskSet },

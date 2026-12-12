@@ -10459,7 +10459,7 @@ function parseText(text, rel, change, nodes, edges) {
   const fieldAt = new Map(blocks2.fields.map((f) => [f.line, f.name]));
   const definedAt = /* @__PURE__ */ new Map();
   for (const d of defs) definedAt.set(d.node.line, (definedAt.get(d.node.line) ?? /* @__PURE__ */ new Set()).add(d.node.id));
-  const kindOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const kindOf2 = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
   let key = "";
   for (let l = 2; l < doc.bodyStartLine - 1; l++) {
     const text2 = doc.lines[l - 1] ?? "";
@@ -10468,7 +10468,7 @@ function parseText(text, rel, change, nodes, edges) {
     if (key === "id") continue;
     const from = fmId && definesByFrontmatter(fmId, rel) ? fmId : `file:${rel}`;
     for (const hit of findIds(text2, change))
-      edges.push({ from, to: hit.id, kind: kindOf(key), raw: hit.raw, file: rel, line: l, context: inlineContext(text2, hit.column) });
+      edges.push({ from, to: hit.id, kind: kindOf2(key), raw: hit.raw, file: rel, line: l, context: inlineContext(text2, hit.column) });
   }
   body.forEach((text2, i) => {
     const line = doc.bodyStartLine + i;
@@ -10482,7 +10482,7 @@ function parseText(text, rel, change, nodes, edges) {
         continue;
       }
       const field = fieldAt.get(line);
-      edges.push({ from: enclosing(line), to: hit.id, kind: field ? kindOf(field) : "mention", raw: hit.raw, file: rel, line, context });
+      edges.push({ from: enclosing(line), to: hit.id, kind: field ? kindOf2(field) : "mention", raw: hit.raw, file: rel, line, context });
     }
   });
   return file;
@@ -14447,7 +14447,8 @@ function approve(ctx, o) {
   writeTextAtomic(join29(ctx.changeDir, "change.md"), text);
   return { hash: record2.hash, approvedBy, date, waivers };
 }
-function record(ctx, decision, note, today) {
+var REVISE_KINDS = ["correction", "revision"];
+function record(ctx, decision, note, today, kind = "revision") {
   const date = today ?? isoDate();
   const s = readChange(ctx.changeDir);
   let text = s.text;
@@ -14459,7 +14460,7 @@ function record(ctx, decision, note, today) {
     text = setTopLevel(text, "status", "stopped");
     text = setTopLevel(text, "stopped", `{ reason: ${JSON.stringify(note)}, date: ${date} }`);
   }
-  text = appendGateLog(text, [date, GATES[ctx.phase], decision === "revise" ? "**Revise**" : "**Stop**", `"${note}"`, "none", "unavailable"]);
+  text = appendGateLog(text, [date, GATES[ctx.phase], decision === "revise" ? `**Revise** (${kind})` : "**Stop**", `"${note}"`, "none", "unavailable"]);
   writeTextAtomic(join29(ctx.changeDir, "change.md"), text);
 }
 
@@ -15719,9 +15720,14 @@ function gateApprove(ctx) {
   }
   return 0;
 }
+function kindOf(ctx) {
+  const kind = ctx.values["kind"] ?? "revision";
+  if (!REVISE_KINDS.includes(kind)) throw usage(ctx.name, `--kind must be correction or revision: ${kind}`);
+  return kind;
+}
 function changeRevise(ctx) {
   const phase = ctx.args["phase"];
-  record(gateContext(ctx), "revise", ctx.values["reason"]);
+  record(gateContext(ctx), "revise", ctx.values["reason"], void 0, kindOf(ctx));
   refreshRegistry(ctx);
   ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${phase} in-revision`);
   return 0;
@@ -15737,7 +15743,8 @@ function changeStop(ctx) {
 function gateRecord(ctx) {
   const decision = ctx.values["decision"];
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
-  record(gateContext(ctx), decision, ctx.values["note"]);
+  if (decision === "stop" && ctx.values["kind"] !== void 0) throw usage(ctx.name, `--kind is for --decision revise only: ${ctx.values["kind"]}`);
+  record(gateContext(ctx), decision, ctx.values["note"], void 0, kindOf(ctx));
   const sdd = join39(ctx.root, ".sdd");
   if (existsSync27(join39(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
@@ -16069,7 +16076,7 @@ var ROWS = [
   { name: "init", usage: "[--force]", summary: "Create or complete .sdd/", positionals: [], options: { force: B }, workspace: false, sampleArgs: [], run: init },
   { name: "change new", usage: '"<title>" [--profile lite|full] [--kind greenfield|brownfield|mixed]', summary: "Create a change folder", positionals: [P("title")], options: { profile: S2, kind: S2 }, workspace: true, sampleArgs: ["A title"], run: changeNew },
   { name: "change profile", usage: "<NNN> full", summary: "Upgrade lite → full", positionals: [P("NNN"), P("profile")], options: {}, workspace: true, sampleArgs: ["004", "full"], run: changeProfile },
-  { name: "change revise", usage: '<NNN> <phase> --reason "<text>"', summary: "Phase → in-revision; downstream → stale", positionals: [P("NNN"), P("phase")], options: { reason: R }, workspace: true, sampleArgs: ["004", "10-spec", "--reason", "r"], run: changeRevise },
+  { name: "change revise", usage: '<NNN> <phase> --reason "<text>" [--kind correction|revision]', summary: "Phase → in-revision; downstream → stale", positionals: [P("NNN"), P("phase")], options: { reason: R, kind: S2 }, workspace: true, sampleArgs: ["004", "10-spec", "--reason", "r"], run: changeRevise },
   { name: "change stop", usage: '<NNN> --reason "<text>"', summary: "Change → stopped", positionals: [P("NNN")], options: { reason: R }, workspace: true, sampleArgs: ["004", "--reason", "r"], run: changeStop },
   { name: "id next", usage: "<TYPE> [--change NNN] [--block <capability>] [--count <n>]", summary: "Allocate and print the next ID, or the next n", positionals: [P("TYPE")], options: { change: S2, block: S2, count: S2 }, workspace: true, sampleArgs: ["REQ", "--change", "004"], run: idNext },
   { name: "id tombstone", usage: '<ID> --reason "<text>"', summary: "Retire an ID", positionals: [P("ID")], options: { reason: R }, workspace: true, sampleArgs: ["C004-REQ-012", "--reason", "r"], run: idTombstone },
@@ -16082,7 +16089,7 @@ var ROWS = [
   { name: "review-baseline", usage: "<NNN> <phase>", summary: "Store the per-ID hashes of a phase as its review baseline", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: reviewBaselineCmd },
   { name: "gate show", usage: "<NNN> <phase>", summary: "Print the gate summary", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: gateShow },
   { name: "gate approve", usage: '<NNN> <phase> --note "<text>" [--waive <item>]… [--by <name>] [--usage "<text>"] [--commit]', summary: "Approve a phase", positionals: [P("NNN"), P("phase")], options: { note: S2, waive: { type: "string", multiple: true }, by: S2, usage: S2, commit: B }, workspace: true, sampleArgs: ["004", "10-spec", "--note", "n"], run: gateApprove },
-  { name: "gate record", usage: '<NNN> <phase> --decision revise|stop --note "<text>"', summary: "Log a non-approval decision", positionals: [P("NNN"), P("phase")], options: { decision: R, note: R }, workspace: true, sampleArgs: ["004", "10-spec", "--decision", "revise", "--note", "n"], run: gateRecord },
+  { name: "gate record", usage: '<NNN> <phase> --decision revise|stop --note "<text>" [--kind correction|revision]', summary: "Log a non-approval decision", positionals: [P("NNN"), P("phase")], options: { decision: R, note: R, kind: S2 }, workspace: true, sampleArgs: ["004", "10-spec", "--decision", "revise", "--note", "n"], run: gateRecord },
   { name: "stale check", usage: "[<NNN>]", summary: "Recompute hashes; mark stale", positionals: [P("NNN", true)], options: {}, workspace: true, sampleArgs: [], run: staleCmd },
   { name: "hash", usage: "<NNN> <phase>", summary: "Print the phase hash", positionals: [P("NNN"), P("phase")], options: {}, workspace: true, sampleArgs: ["004", "10-spec"], run: hashCmd },
   { name: "task set", usage: '<T-ID> --status <s> [--commit <sha>] [--note "<t>"] [--reason "<t>"]', summary: "Update a task", positionals: [P("T-ID")], options: { status: R, commit: S2, note: S2, reason: S2 }, workspace: true, sampleArgs: ["C004-T-001", "--status", "done"], run: taskSet },
