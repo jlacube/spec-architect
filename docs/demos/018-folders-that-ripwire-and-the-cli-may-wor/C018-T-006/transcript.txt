@@ -1,0 +1,24 @@
+# Demo run of C018-T-006 (M2), 2026-12-12, REF-WIN, Node v22.22.3, run before the task commit
+# Scratch folders outside the repository (<scratch>); the CLI is the built plugins/architect/scripts/sdd.mjs of the repository.
+
+## Step 1
+$ sdd gate approve 001 10-spec --note Approve --commit    (the change folder holds nested/.git/)
+ERR-CLI-018: Cannot commit the approval: `the change folder holds .sdd/001-x/nested/.git, with which git takes a folder for a repository; move it out of the change folder`. Fix: Run inside a git repository with nothing else staged, or approve without `--commit`
+[exit 2]
+Expected: exit code 2, ERR-CLI-018 with row 19 naming .sdd/001-x/nested/.git
+
+## Step 2
+$ git status --porcelain    (before step 1)
+(empty)
+$ git status --porcelain    (after step 1)
+(empty)
+Commits before and after: 1 and 1
+Same output: yes
+Expected: the same output as before step 1
+
+## Step 3
+$ sdd archive 001 --dry-run    (lite change 001, capability "../../CLAUDE")
+ERR-CLI-009: Cannot archive `001`: `capability "../../CLAUDE" of 10-spec/spec.md would place the living file outside .sdd/_living/; give a name without /, \ and :`. Fix: Finish/drop tasks, close defects, approve G3
+[exit 2]
+Files and sizes before and after the same: yes
+Expected: ERR-CLI-009 with row 21 among the unmet preconditions; no file written

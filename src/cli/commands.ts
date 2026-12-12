@@ -182,7 +182,7 @@ function gateApprove(ctx: CommandContext): number {
   const waive = (ctx.values["waive"] as string[] | undefined) ?? [];
   const commit = ctx.values["commit"] === true;
   // C001-REQ-817: git preconditions before anything is recorded.
-  if (commit) commitPreconditions(ctx.root);
+  if (commit) commitPreconditions(ctx.root, g.changeDir);
   approvalBlockers(g, new Set(waive));
   const note = ctx.values["note"] as string | undefined;
   if (note === undefined || note.trim() === "") throw usage(ctx.name, "--note is required");

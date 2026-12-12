@@ -130,7 +130,20 @@ export function archiveBlockers(changeDir: string): string[] {
   return out;
 }
 
-/** Requirement and acceptance sources: one pair per capability (full) or the single spec.md (lite). */
+/** A `capability` value that would place the living file outside `_living/` (C018-REQ-108): it holds `/`, `\` or `:`. */
+const PATH_PART = /[/\\:]/;
+
+/** The `capability` value of a lite change's `10-spec/spec.md` (no capability folders), or undefined. */
+function liteCapability(changeDir: string): unknown {
+  const lite = join(changeDir, "10-spec", "spec.md");
+  if (existsSync(join(changeDir, "10-spec", "20-capabilities")) || !existsSync(lite)) return undefined;
+  return frontmatter(lite)["capability"];
+}
+
+/**
+ * Requirement and acceptance sources: one pair per capability (full) or the single spec.md (lite). A lite `capability` with a part of a
+ * path is never used as a name (planArchive() lists it with row 21 of C018-IF-003), so no path outside `_living/` is ever read.
+ */
 function sources(changeDir: string, folder: string): { req: string; acc: string; slug: string }[] {
   const capDir = join(changeDir, "10-spec", "20-capabilities");
   if (existsSync(capDir))
@@ -140,8 +153,8 @@ function sources(changeDir: string, folder: string): { req: string; acc: string;
       .map((n) => ({ req: join(capDir, n, "requirements.md"), acc: join(capDir, n, "acceptance.md"), slug: n.replace(/^CAP-\d+-/, "") }));
   const lite = join(changeDir, "10-spec", "spec.md");
   if (!existsSync(lite)) return [];
-  const cap = frontmatter(lite)["capability"];
-  return [{ req: lite, acc: lite, slug: typeof cap === "string" && cap !== "" ? cap : folder.replace(/^\d{3}-/, "") }];
+  const cap = liteCapability(changeDir);
+  return [{ req: lite, acc: lite, slug: typeof cap === "string" && cap !== "" && !PATH_PART.test(cap) ? cap : folder.replace(/^\d{3}-/, "") }];
 }
 
 /** Glossary rows (first two cells) of the sections whose heading matches `name`. */
@@ -224,6 +237,9 @@ export function planArchive(root: string, changeDir: string, today: string): Arc
   const resumed = fm["status"] === "archived" && basename(dirname(changeDir)) !== "_archive";
   if (fm["status"] === "stopped" || (fm["status"] === "archived" && !resumed)) throw new CliError("ERR-CLI-014", { NNN: nnn, "stopped|archived": String(fm["status"]) });
   const blockers = archiveBlockers(changeDir);
+  // C018-REQ-108 (C018-IF-003, row 21): before the first write, with --dry-run too.
+  const cap = liteCapability(changeDir);
+  if (typeof cap === "string" && PATH_PART.test(cap)) blockers.push(`capability ${JSON.stringify(cap)} of 10-spec/spec.md would place the living file outside .sdd/_living/; give a name without /, \\ and :`);
 
   const kind = typeof fm["kind"] === "string" ? fm["kind"] : "greenfield";
   const srcs = sources(changeDir, folder).map((s) => ({ slug: s.slug, req: readFileSync(s.req, "utf8"), acc: existsSync(s.acc) ? readFileSync(s.acc, "utf8") : "" }));
