@@ -494,7 +494,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** path guard refuses the names of rows 16 to 18 for three writers; OpenCode edit deny rules and gap row; corpus cases PG-257 to PG-270, 0 false allows; replays 0, 0, 0 and 340 unchanged; full check PASS; demo as expected
 
 ### C018-T-006 — sdd CLI: gate commit walk and archive name check
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M2
 - **Depends on:** C018-T-003
 - **Implements:** C018-REQ-107, C018-REQ-108
@@ -527,7 +527,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] `gateApprove()` differs from its state before the task by the argument only
   - [ ] Code, tests and bundle are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** —
+- **Completed at:** 2026-12-12
+- **Commit:** 62d1eaf
+- **Notes:** gate commit walk refuses rows 19 and 20 before any git call, archive lists row 21 also with --dry-run; 38 scenario and unit rows pass with 0 skipped, icacls row without elevation; regression set 894 pass; full check PASS on rerun after an unrelated timing flake; demo as expected
 
 ### C018-T-007 — Bash guard: session folder, workspace root and script word of the `node` form
 - **Status:** todo
