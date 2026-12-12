@@ -414,7 +414,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** module with fold, comparison, walk with its two reports, readings and agent-folder tests; unit tests pass in win32, linux and darwin processes, the sweep over every code point passes, the walk equals physicalPath for the path-corpus fixture and the link rows; paths.ts and the bundle unchanged; npm run check green
 
 ### C018-T-004 — Fixtures with `src`, allowed cases pinned, replay rule for a session folder
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M1
 - **Depends on:** none
 - **Implements:** C018-REQ-109, C018-REQ-103, C018-NFR-001
@@ -448,6 +448,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The list holds 186 IDs with the new SHA-256, and no other line of the corpus test changed its expectation
   - [ ] The replay rule for a session folder has its test, which checks the source `corpus`; `ExpectedSource` and the release-record schema are unchanged, and the four reports cite the new path corpus
   - [ ] Tests, fixtures and reports are in one commit; `npm run check` exits 0
+- **Completed at:** —
 
 ### C018-T-005 — Path guard: names refused in writes, with the OpenCode `edit` rules
 - **Status:** todo
