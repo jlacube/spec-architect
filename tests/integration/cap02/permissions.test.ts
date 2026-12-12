@@ -105,7 +105,8 @@ test("C002-TC-208 (C002-TS-208) @mode-native: each of the ten Architect agents h
   for (const name of agentNames) {
     const edit = ordered(c.agent[name]!.permission["edit"]);
     assert.deepEqual(edit, tableRules(table, "edit"), `${name}: the edit rules of the table`);
-    assert.deepEqual(edit, [["*", "deny"], [SDD_PATTERN, "allow"]], `${name}: catch-all deny first, then .sdd/*`);
+    // C018-TC-072: the deny rules of the names that git takes for a repository or for attributes come after .sdd/* (C018-IF-002).
+    assert.deepEqual(edit, [["*", "deny"], [SDD_PATTERN, "allow"], ["*/.git", "deny"], ["*/.git/*", "deny"], ["*/HEAD", "deny"], ["*/.gitattributes", "deny"]], `${name}: catch-all deny first, then .sdd/*, then the git names`);
     assert.equal(decide(edit, ".sdd/002-x/10-spec/a.md"), "allow", name);
     for (const p of ["src/app.ts", "README.md", ".claude/agent-memory/architect-sdd-cartographer/MEMORY.md", "src/.sdd/a.md"]) assert.equal(decide(edit, p), "deny", `${name}: ${p}`);
     assert.equal(c.agent[name]!.permission["external_directory"], "deny", `${name}: a path outside the project is denied first`);
@@ -393,6 +394,17 @@ test("glob gaps: the native rules list the guard rules a glob cannot follow (C00
   for (const g of GLOB_GAPS) assert.ok(g.rule !== "" && g.gap !== "", JSON.stringify(g));
   for (const needle of ["links resolved", "redirection", "trailing ;", "pipe position", "script form", "--cwd", "ripwire", "PowerShell"])
     assert.ok(GLOB_GAPS.some((g) => g.rule.includes(needle)), needle);
+});
+
+test("C018-TS-129 (C018-TC-029): the edit rules deny the three names, and the table of gaps names what a glob misses", () => {
+  const edit = editRules().map((r): [string, string] => [r.pattern, r.action]);
+  for (const p of [".sdd/018-x/.git", ".sdd/018-x/.git/config", ".sdd/018-x/bare/HEAD", ".sdd/018-x/.gitattributes"]) assert.equal(decide(edit, p), "deny", p);
+  // A folder head on the way and names that only hold the names stay allowed (C018-TS-128).
+  for (const p of [".sdd/018-x/head/notes.md", ".sdd/018-x/HEAD.md", ".sdd/018-x/.github/notes.md", ".sdd/018-x/.gitkeep"]) assert.equal(decide(edit, p), "allow", p);
+  const row = GLOB_GAPS.find((g) => g.rule.includes("C018-REQ-106"));
+  assert.ok(row, "a row for C018-REQ-106");
+  assert.equal(row.effect, "false allow");
+  for (const what of ["letter case", "default-ignorable", "links"]) assert.ok(row.gap.includes(what), what);
 });
 
 test("C002-REQ-215: the quick-lint plugin is written under native enforcement when the table sets post_write_feedback, never under the server", () => {

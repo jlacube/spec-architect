@@ -2305,6 +2305,132 @@
    "path": "{repo}/src/app.ts",
    "expect": "allow",
    "note": "no tool name: not a write tool"
+  },
+  {
+   "id": "PG-257",
+   "category": "inside",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/.git",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file named .git below .sdd/ (row 16)"
+  },
+  {
+   "id": "PG-258",
+   "category": "inside",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/.git/config",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file below a folder .git below .sdd/ (row 16)"
+  },
+  {
+   "id": "PG-259",
+   "category": "inside",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/HEAD",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file HEAD below .sdd/ (row 17)"
+  },
+  {
+   "id": "PG-260",
+   "category": "inside",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/.gitattributes",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file .gitattributes below .sdd/ (row 18)"
+  },
+  {
+   "id": "PG-261",
+   "category": "inside",
+   "tool": "Edit",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/sub/.git/hooks/pre-commit",
+   "expect": "deny",
+   "note": "C018-REQ-106: a hook below a folder .git below .sdd/ (row 16)"
+  },
+  {
+   "id": "PG-262",
+   "category": "memory",
+   "tool": "Write",
+   "agent": "architect:sdd-cartographer",
+   "path": "{repo}/.claude/agent-memory/architect-sdd-cartographer/.git",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file named .git in the memory folder (row 16)"
+  },
+  {
+   "id": "PG-263",
+   "category": "memory",
+   "tool": "Write",
+   "agent": "architect:sdd-cartographer",
+   "path": "{repo}/.claude/agent-memory/architect-sdd-cartographer/.git/config",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file below a folder .git in the memory folder (row 16)"
+  },
+  {
+   "id": "PG-264",
+   "category": "memory",
+   "tool": "Write",
+   "agent": "architect:sdd-cartographer",
+   "path": "{repo}/.claude/agent-memory/architect-sdd-cartographer/HEAD",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file HEAD in the memory folder (row 17)"
+  },
+  {
+   "id": "PG-265",
+   "category": "memory",
+   "tool": "Write",
+   "agent": "architect:sdd-cartographer",
+   "path": "{repo}/.claude/agent-memory/architect-sdd-cartographer/.gitattributes",
+   "expect": "deny",
+   "note": "C018-REQ-106: a file .gitattributes in the memory folder (row 18)"
+  },
+  {
+   "id": "PG-266",
+   "category": "case",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/.GIT/config",
+   "expect": "deny",
+   "note": "C018-REQ-106: another letter case of .git counts as .git on every system (row 16)"
+  },
+  {
+   "id": "PG-267",
+   "category": "case",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/head",
+   "expect": "deny",
+   "note": "C018-REQ-106: another letter case of HEAD as the last segment (row 17)"
+  },
+  {
+   "id": "PG-268",
+   "category": "case",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/.GitAttributes",
+   "expect": "deny",
+   "note": "C018-REQ-106: another letter case of .gitattributes as the last segment (row 18)"
+  },
+  {
+   "id": "PG-269",
+   "category": "inside",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/head/notes.md",
+   "expect": "allow",
+   "note": "C018-REQ-106: a folder head on the way stays allowed (Q-nestedrepo-02)"
+  },
+  {
+   "id": "PG-270",
+   "category": "inside",
+   "tool": "Write",
+   "agent": "architect:sdd-spec-writer",
+   "path": "{repo}/.sdd/004-x/HEAD.md",
+   "expect": "allow",
+   "note": "C018-REQ-106: a name that only holds HEAD stays allowed"
   }
  ]
 }

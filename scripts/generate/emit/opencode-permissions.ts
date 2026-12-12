@@ -1,6 +1,7 @@
 // OpenCode permission rules (C002-COMP-001, C002-COMP-003; C002-IF-001 §6.3, C002-IF-005 §2): the
 // `permission` block of each Architect agent entry of `opencode.json`, in both enforcement modes.
-//   native-permissions  `edit`: `"*": deny`, then `.sdd/*`: allow (C002-REQ-206). `bash`: `"*": deny`, the
+//   native-permissions  `edit`: `"*": deny`, then `.sdd/*`: allow (C002-REQ-206), then the names that git takes for a
+//                       repository or for attributes denied (C018-REQ-106, C018-IF-002). `bash`: `"*": deny`, the
 //                       allow forms the generated agents send, then the deny forms a glob can name
 //                       (C002-REQ-207), generated from the allowlist data that the bash guard core
 //                       exports (src/hooks/guard-bash.ts, src/cli/writing-commands.ts), never from a
@@ -40,9 +41,15 @@ const AST_GREP_WRITE_OPTIONS = ["--rewrite*", "-r *", "-U*", "--update-all*", "-
 
 const rule = (pattern: string, action: PermissionAction): PermissionRule => ({ pattern, action });
 
-/** `edit` rules under native permission enforcement. */
+/**
+ * The `edit` patterns of the names that git takes for a repository or for attributes (C018-REQ-106, C018-IF-002): a segment `.git`
+ * anywhere, a last segment `HEAD` or `.gitattributes`, in the spelling of the list. `*` crosses `/` in OpenCode's matcher.
+ */
+export const GIT_NAME_PATTERNS: readonly string[] = ["*/.git", "*/.git/*", "*/HEAD", "*/.gitattributes"];
+
+/** `edit` rules under native permission enforcement: the catch-all deny, `.sdd/*`, then the deny rules of the git names. */
 export function editRules(): PermissionRule[] {
-  return [rule("*", "deny"), rule(SDD_PATTERN, "allow")];
+  return [rule("*", "deny"), rule(SDD_PATTERN, "allow"), ...GIT_NAME_PATTERNS.map((p) => rule(p, "deny"))];
 }
 
 /**
@@ -94,6 +101,7 @@ export interface GlobGap {
 /** The glob gaps of the native rules (C002-IF-001 §6.3); any one of them selects `sdd-mcp-server` (C002-T-043). */
 export const GLOB_GAPS: readonly GlobGap[] = [
   { rule: "path guard: links resolved through the real path (C001-REQ-1104)", glob: "none", effect: "false allow", gap: "a link under .sdd/ to a folder inside the project passes .sdd/* (S-07 F-2)" },
+  { rule: "names that git takes for a repository or for attributes (C018-REQ-106)", glob: "none", effect: "false allow", gap: "the deny rules name .git, HEAD and .gitattributes as the list spells them; other letter cases, default-ignorable characters and links pass .sdd/*" },
   { rule: "path guard on a folder path (PG-048)", glob: "none", effect: "false deny", gap: "write and edit read the target before the permission check and fail on a folder (S-07 F-4)" },
   { rule: "redirection >, >>, < is GUARD-BASH-002 (C001-REQ-1107)", glob: "none", effect: "false allow", gap: "OpenCode does not check redirection targets (S-07 F-3)" },
   { rule: "a trailing ; and $((…)) are GUARD-BASH-002", glob: "none", effect: "false allow", gap: "OpenCode allows `git status;` and `git log $((1+1))` (S-07 F-3)" },

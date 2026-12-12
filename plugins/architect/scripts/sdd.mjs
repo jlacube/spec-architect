@@ -1095,16 +1095,16 @@ var require_foldFlowLines = __commonJS({
         onFold();
       let res = text.slice(0, folds[0]);
       for (let i2 = 0; i2 < folds.length; ++i2) {
-        const fold = folds[i2];
+        const fold2 = folds[i2];
         const end2 = folds[i2 + 1] || text.length;
-        if (fold === 0)
+        if (fold2 === 0)
           res = `
 ${indent}${text.slice(0, end2)}`;
         else {
-          if (mode === FOLD_QUOTED && escapedFolds[fold])
-            res += `${text[fold]}\\`;
+          if (mode === FOLD_QUOTED && escapedFolds[fold2])
+            res += `${text[fold2]}\\`;
           res += `
-${indent}${text.slice(fold + 1, end2)}`;
+${indent}${text.slice(fold2 + 1, end2)}`;
         }
       }
       return res;
@@ -4743,8 +4743,8 @@ var require_resolve_flow_scalar = __commonJS({
         if (ch === "\r" && source[i + 1] === "\n")
           continue;
         if (ch === "\n") {
-          const { fold, offset } = foldNewline(source, i);
-          res += fold;
+          const { fold: fold2, offset } = foldNewline(source, i);
+          res += fold2;
           i = offset;
         } else if (ch === "\\") {
           let next = source[++i];
@@ -4784,19 +4784,19 @@ var require_resolve_flow_scalar = __commonJS({
       return res;
     }
     function foldNewline(source, offset) {
-      let fold = "";
+      let fold2 = "";
       let ch = source[offset + 1];
       while (ch === " " || ch === "	" || ch === "\n" || ch === "\r") {
         if (ch === "\r" && source[offset + 2] !== "\n")
           break;
         if (ch === "\n")
-          fold += "\n";
+          fold2 += "\n";
         offset += 1;
         ch = source[offset + 1];
       }
-      if (!fold)
-        fold = " ";
-      return { fold, offset };
+      if (!fold2)
+        fold2 = " ";
+      return { fold: fold2, offset };
     }
     var escapeCodes = {
       "0": "\0",
@@ -12661,6 +12661,24 @@ function decideBash(input, options2 = {}) {
 
 // src/hooks/guard-path.ts
 import { statSync as statSync10 } from "node:fs";
+
+// src/io/agent-folder.ts
+var GIT = ".git";
+var HEAD = "HEAD";
+var GITATTRIBUTES = ".gitattributes";
+var IGNORABLE = new RegExp("\\p{Default_Ignorable_Code_Point}", "u");
+function fold(s) {
+  let out = "";
+  for (const c of s) {
+    if (IGNORABLE.test(c)) continue;
+    const u = c.toUpperCase();
+    out += [...u].length === 1 ? u : c;
+  }
+  return out;
+}
+var sameName = (segment, name) => fold(segment) === fold(name);
+
+// src/hooks/guard-path.ts
 var RULE = "GUARD-PATH-001";
 var WRITE_TOOLS = /* @__PURE__ */ new Set(["Write", "Edit", "MultiEdit", "NotebookEdit"]);
 function below(dir2, target) {
@@ -12674,6 +12692,18 @@ function hardLinkCount(p) {
   } catch {
     return 0;
   }
+}
+function gitName(readings) {
+  for (const reading of readings) {
+    const segments = reading.split("/").filter((s) => s !== "");
+    for (const [k, segment] of segments.entries()) {
+      if (sameName(segment, GIT)) return `the name ${segment} counts as .git, which makes git take the folder that holds it for a repository; write under another name`;
+      if (k < segments.length - 1) continue;
+      if (sameName(segment, HEAD)) return `the file name ${segment} counts as HEAD, which makes git take its folder for a repository; write under another name`;
+      if (sameName(segment, GITATTRIBUTES)) return `the file name ${segment} counts as .gitattributes, which git reads for every file below its folder; write under another name`;
+    }
+  }
+  return null;
 }
 function deny2(tool, target, reason, allowed, memory = true) {
   const scope = memory ? ".sdd/ and their own memory folder" : ".sdd/";
@@ -12712,6 +12742,8 @@ function decidePath(input, options2 = {}) {
   if (!below(realRoot, real)) return refuse3(tool, lexical, `the path resolves to ${real}, outside ${name}/`, allowed);
   const physical = physicalPath(raw, cwd);
   if (!below(realRoot, physical)) return refuse3(tool, lexical, `the path resolves to ${physical}, outside ${name}/`, allowed);
+  const named = gitName([lexical, real, physical]);
+  if (named !== null) return refuse3(tool, lexical, named, allowed);
   const links = hardLinkCount(real);
   if (links > 1) return refuse3(tool, lexical, `the file has ${links} hard links and may be shared with a file outside ${name}/`, allowed);
   return { allow: true };

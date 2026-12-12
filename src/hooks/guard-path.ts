@@ -10,6 +10,7 @@
 // The allowed folder must not be (or lie behind) a link, nor the target be an existing hard-linked file.
 // Ambiguous Windows names (trailing dot or space, colons, device names, drive-relative paths) are denied. When in doubt the guard denies (fail closed).
 import { statSync } from "node:fs";
+import { GIT, GITATTRIBUTES, HEAD, sameName } from "../io/agent-folder.ts";
 import { ambiguousWindowsPath, normalisePath, pathKey, physicalPath, realPath } from "../io/paths.ts";
 import { findWorkspace } from "../workspace/find.ts";
 import { isArchitectAgent, type HookInput } from "./input.ts";
@@ -42,6 +43,23 @@ function hardLinkCount(p: string): number {
   } catch {
     return 0;
   }
+}
+
+/**
+ * C018-REQ-106 (C018-IF-002): the reason of rows 16 to 18 when a segment of a reading counts as `.git`, or its last segment as `HEAD`
+ * or `.gitattributes`, compared through C018-COMP-001; readings in the order given, segments from the first; else null.
+ */
+function gitName(readings: readonly string[]): string | null {
+  for (const reading of readings) {
+    const segments = reading.split("/").filter((s) => s !== "");
+    for (const [k, segment] of segments.entries()) {
+      if (sameName(segment, GIT)) return `the name ${segment} counts as .git, which makes git take the folder that holds it for a repository; write under another name`;
+      if (k < segments.length - 1) continue;
+      if (sameName(segment, HEAD)) return `the file name ${segment} counts as HEAD, which makes git take its folder for a repository; write under another name`;
+      if (sameName(segment, GITATTRIBUTES)) return `the file name ${segment} counts as .gitattributes, which git reads for every file below its folder; write under another name`;
+    }
+  }
+  return null;
 }
 
 /** The GUARD-PATH-001 deny of C001-IF-07 §4 (also used by `hook guard --host copilot` for `always_deny` tools). */
@@ -89,6 +107,9 @@ export function decidePath(input: HookInput | null, options: PathOptions = {}): 
   if (!below(realRoot, real)) return refuse(tool, lexical, `the path resolves to ${real}, outside ${name}/`, allowed);
   const physical = physicalPath(raw, cwd);
   if (!below(realRoot, physical)) return refuse(tool, lexical, `the path resolves to ${physical}, outside ${name}/`, allowed);
+  // A name that git takes for a repository or for attributes, in one of the three readings (C018-REQ-106).
+  const named = gitName([lexical, real, physical]);
+  if (named !== null) return refuse(tool, lexical, named, allowed);
   // A hard link shares its content with a file that may lie outside the allowed folder.
   const links = hardLinkCount(real);
   if (links > 1) return refuse(tool, lexical, `the file has ${links} hard links and may be shared with a file outside ${name}/`, allowed);

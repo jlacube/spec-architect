@@ -276,7 +276,11 @@
     "native-permissions": {
       "edit": [
         { "pattern": "*", "action": "deny" },
-        { "pattern": ".sdd/*", "action": "allow" }
+        { "pattern": ".sdd/*", "action": "allow" },
+        { "pattern": "*/.git", "action": "deny" },
+        { "pattern": "*/.git/*", "action": "deny" },
+        { "pattern": "*/HEAD", "action": "deny" },
+        { "pattern": "*/.gitattributes", "action": "deny" }
       ],
       "bash": [
         { "pattern": "*", "action": "deny" },

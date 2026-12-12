@@ -428,6 +428,22 @@
         {
           "pattern": ".sdd/*",
           "action": "allow"
+        },
+        {
+          "pattern": "*/.git",
+          "action": "deny"
+        },
+        {
+          "pattern": "*/.git/*",
+          "action": "deny"
+        },
+        {
+          "pattern": "*/HEAD",
+          "action": "deny"
+        },
+        {
+          "pattern": "*/.gitattributes",
+          "action": "deny"
         }
       ],
       "bash": [

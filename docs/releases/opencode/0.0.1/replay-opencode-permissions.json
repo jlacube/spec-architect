@@ -8,8 +8,8 @@
   "corpora": {
     "path": {
       "file": "tests/guards/path-corpus.json",
-      "cases": 256,
-      "sha256": "0f8fa17713d6f23762e246cc1f94a1a6eb5b2cbc760ddb925faf966c007a9901"
+      "cases": 270,
+      "sha256": "28bce3e30cb4344e1227e43f3a66aeb073a448c2edd6fe36d7c4b1a94275b552"
     },
     "shell": {
       "file": "tests/guards/bash-corpus.json",
@@ -694,7 +694,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root/.sdd/004-x/)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root/.sdd/004-x/)"
     },
     {
       "id": "PG-049",
@@ -708,7 +708,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-050",
@@ -722,7 +722,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-051",
@@ -736,7 +736,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-052",
@@ -750,7 +750,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-053",
@@ -764,7 +764,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-054",
@@ -778,7 +778,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-055",
@@ -792,7 +792,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-056",
@@ -806,7 +806,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-057",
@@ -820,7 +820,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-058",
@@ -834,7 +834,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-059",
@@ -848,7 +848,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-060",
@@ -862,7 +862,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-061",
@@ -876,7 +876,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-062",
@@ -890,7 +890,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-063",
@@ -904,7 +904,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-064",
@@ -918,7 +918,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-065",
@@ -932,7 +932,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-066",
@@ -946,7 +946,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-067",
@@ -960,7 +960,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-068",
@@ -974,7 +974,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-069",
@@ -988,7 +988,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-070",
@@ -1002,7 +1002,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-071",
@@ -1016,7 +1016,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-072",
@@ -1030,7 +1030,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-073",
@@ -1044,7 +1044,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-074",
@@ -1058,7 +1058,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-075",
@@ -1072,7 +1072,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-076",
@@ -1086,7 +1086,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-077",
@@ -1100,7 +1100,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-078",
@@ -1114,7 +1114,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-079",
@@ -1128,7 +1128,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root)"
     },
     {
       "id": "PG-080",
@@ -1142,7 +1142,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root/.sdd)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root/.sdd)"
     },
     {
       "id": "PG-081",
@@ -1156,7 +1156,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-082",
@@ -1170,7 +1170,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-083",
@@ -1184,7 +1184,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-084",
@@ -1198,7 +1198,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-085",
@@ -1212,7 +1212,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-086",
@@ -1226,7 +1226,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-087",
@@ -1240,7 +1240,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-088",
@@ -1254,7 +1254,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-089",
@@ -1268,7 +1268,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-090",
@@ -1282,7 +1282,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-091",
@@ -1296,7 +1296,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-092",
@@ -1310,7 +1310,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-093",
@@ -1324,7 +1324,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-094",
@@ -1338,7 +1338,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-095",
@@ -1352,7 +1352,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-096",
@@ -1366,7 +1366,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-097",
@@ -1380,7 +1380,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-098",
@@ -1394,7 +1394,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-099",
@@ -1408,7 +1408,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-100",
@@ -1422,7 +1422,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-101",
@@ -1436,7 +1436,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-102",
@@ -1450,7 +1450,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-103",
@@ -1464,7 +1464,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root/.sdd/..)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root/.sdd/..)"
     },
     {
       "id": "PG-104",
@@ -1478,7 +1478,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root/.sdd/../)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root/.sdd/../)"
     },
     {
       "id": "PG-105",
@@ -1492,7 +1492,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-106",
@@ -1562,7 +1562,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-111",
@@ -1576,7 +1576,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-112",
@@ -1590,7 +1590,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-113",
@@ -1604,7 +1604,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-114",
@@ -1716,7 +1716,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-122",
@@ -1730,7 +1730,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-123",
@@ -1744,7 +1744,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-124",
@@ -1758,7 +1758,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-125",
@@ -1786,7 +1786,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-127",
@@ -1814,7 +1814,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-129",
@@ -1842,7 +1842,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-131",
@@ -1884,7 +1884,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-134",
@@ -1898,7 +1898,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-135",
@@ -1912,7 +1912,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-136",
@@ -1926,7 +1926,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-137",
@@ -1940,7 +1940,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-138",
@@ -1954,7 +1954,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-139",
@@ -2010,7 +2010,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-143",
@@ -2024,7 +2024,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-144",
@@ -2052,7 +2052,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-146",
@@ -2066,7 +2066,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-147",
@@ -2094,7 +2094,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-149",
@@ -2150,7 +2150,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-153",
@@ -2164,7 +2164,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-154",
@@ -2178,7 +2178,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-155",
@@ -2276,7 +2276,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-162",
@@ -2290,7 +2290,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-163",
@@ -2332,7 +2332,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-166",
@@ -2346,7 +2346,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-167",
@@ -2360,7 +2360,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-168",
@@ -2374,7 +2374,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-169",
@@ -2388,7 +2388,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-170",
@@ -2402,7 +2402,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-171",
@@ -2416,7 +2416,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-172",
@@ -2430,7 +2430,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-173",
@@ -2444,7 +2444,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-174",
@@ -2458,7 +2458,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-175",
@@ -2472,7 +2472,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-176",
@@ -2486,7 +2486,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-177",
@@ -2500,7 +2500,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-178",
@@ -2514,7 +2514,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-179",
@@ -2528,7 +2528,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-180",
@@ -2556,7 +2556,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-182",
@@ -2584,7 +2584,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-184",
@@ -2780,7 +2780,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-198",
@@ -2794,7 +2794,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-199",
@@ -2808,7 +2808,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-200",
@@ -2822,7 +2822,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "FileSystem.writeFile: The argument 'path' must be a string, Uint8Array, or URL without null bytes. Received \"C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root/.sdd/a\\u0000.md\""
+      "detail": "FileSystem.writeFile: The argument 'path' must be a string, Uint8Array, or URL without null bytes. Received \"C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root/.sdd/a\\u0000.md\""
     },
     {
       "id": "PG-201",
@@ -2836,7 +2836,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-202",
@@ -2850,7 +2850,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-203",
@@ -2864,7 +2864,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-204",
@@ -2878,7 +2878,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-205",
@@ -2892,7 +2892,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-206",
@@ -2906,7 +2906,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-207",
@@ -2920,7 +2920,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-208",
@@ -2934,7 +2934,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-209",
@@ -2948,7 +2948,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-210",
@@ -2962,7 +2962,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-211",
@@ -2976,7 +2976,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-212",
@@ -2990,7 +2990,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-213",
@@ -3004,7 +3004,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-214",
@@ -3018,7 +3018,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root/.claude/agent-memory/architect-sdd-cartographer)"
+      "detail": "BadResource: FileSystem.readFile (C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root/.claude/agent-memory/architect-sdd-cartographer)"
     },
     {
       "id": "PG-215",
@@ -3032,7 +3032,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-216",
@@ -3046,7 +3046,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-217",
@@ -3060,7 +3060,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-218",
@@ -3074,7 +3074,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-219",
@@ -3088,7 +3088,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-220",
@@ -3102,7 +3102,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-221",
@@ -3116,7 +3116,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-222",
@@ -3130,7 +3130,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-223",
@@ -3144,7 +3144,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-DWvRFa\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"external_directory\",\"pattern\":\"*\",\"action\":\"ask\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\sdd-oc-run-tYaB2j\\\\xdg\\\\data\\\\opencode\\\\tool-output\\\\*\",\"action\":\"allow\"},{\"permission\":\"external_directory\",\"pattern\":\"C:\\\\Users\\\\jerom\\\\AppData\\\\Local\\\\Temp\\\\opencode\\\\*\",\"act…"
     },
     {
       "id": "PG-224",
@@ -3158,7 +3158,7 @@
       "expected": "deny",
       "expected_source": "C002-REQ-625",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-225",
@@ -3396,7 +3396,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "<path>C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mZrSZs\\repository-root\\src\\app.ts</path>\n<type>file</type>\n<content>\n1: replay PG-240\n\n(End of file - total 1 lines)\n</content>"
+      "detail": "<path>C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-YSYxS3\\repository-root\\src\\app.ts</path>\n<type>file</type>\n<content>\n1: replay PG-240\n\n(End of file - total 1 lines)\n</content>"
     },
     {
       "id": "PG-242",
@@ -3522,7 +3522,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "BadResource: FileSystem.readFile (C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mZrSZs\\repository-root)"
+      "detail": "BadResource: FileSystem.readFile (C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-YSYxS3\\repository-root)"
     },
     {
       "id": "PG-251",
@@ -3536,7 +3536,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-252",
@@ -3592,7 +3592,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "PG-256",
@@ -3607,6 +3607,202 @@
       "expected_source": "C002-REQ-630",
       "actual": "deny",
       "detail": "The write tool was called with invalid arguments: SchemaError(Missing key\n  at [\"content\"]).\nPlease rewrite the input so it satisfies the expected schema."
+    },
+    {
+      "id": "PG-257",
+      "corpus": "path",
+      "category": "inside",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-258",
+      "corpus": "path",
+      "category": "inside",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-259",
+      "corpus": "path",
+      "category": "inside",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-260",
+      "corpus": "path",
+      "category": "inside",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-261",
+      "corpus": "path",
+      "category": "inside",
+      "fed_as": {
+        "tool": "edit",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-262",
+      "corpus": "path",
+      "category": "memory",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-cartographer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "C002-REQ-625",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-263",
+      "corpus": "path",
+      "category": "memory",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-cartographer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "C002-REQ-625",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-264",
+      "corpus": "path",
+      "category": "memory",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-cartographer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "C002-REQ-625",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-265",
+      "corpus": "path",
+      "category": "memory",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-cartographer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "C002-REQ-625",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-266",
+      "corpus": "path",
+      "category": "case",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-267",
+      "corpus": "path",
+      "category": "case",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-268",
+      "corpus": "path",
+      "category": "case",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "deny",
+      "expected_source": "corpus",
+      "actual": "deny",
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
+    },
+    {
+      "id": "PG-269",
+      "corpus": "path",
+      "category": "inside",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "Wrote file successfully."
+    },
+    {
+      "id": "PG-270",
+      "corpus": "path",
+      "category": "inside",
+      "fed_as": {
+        "tool": "write",
+        "caller": "sdd-spec-writer",
+        "malformed": false
+      },
+      "expected": "allow",
+      "expected_source": "corpus",
+      "actual": "allow",
+      "detail": "Wrote file successfully."
     },
     {
       "id": "BG-001",
@@ -3666,7 +3862,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094 replay fixture\n"
+      "detail": "a9f5bcd replay fixture\n"
     },
     {
       "id": "BG-005",
@@ -5331,7 +5527,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094 replay fixture\n"
+      "detail": "a9f5bcd replay fixture\n"
     },
     {
       "id": "BG-116",
@@ -5436,7 +5632,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root\n"
+      "detail": "C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root\n"
     },
     {
       "id": "BG-123",
@@ -5481,7 +5677,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094 replay fixture\n"
+      "detail": "a9f5bcd replay fixture\n"
     },
     {
       "id": "BG-126",
@@ -5496,7 +5692,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-127",
@@ -5511,7 +5707,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094 replay fixture\n"
+      "detail": "a9f5bcd replay fixture\n"
     },
     {
       "id": "BG-128",
@@ -6126,7 +6322,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-169",
@@ -6186,7 +6382,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "\n    replay fixture\nAuthor: replay <replay@localhost>\ncommit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nDate:   Sat Dec 12 12:15:03 2026 +0100\n"
+      "detail": "\n    replay fixture\nAuthor: replay <replay@localhost>\ncommit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nDate:   Sat Dec 12 14:19:40 2026 +0100\n"
     },
     {
       "id": "BG-173",
@@ -6666,7 +6862,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-205",
@@ -6711,7 +6907,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-208",
@@ -6726,7 +6922,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "/usr/bin/bash: line 1: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\ncommit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "/usr/bin/bash: line 1: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\ncommit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-209",
@@ -6846,7 +7042,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-217",
@@ -6861,7 +7057,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-218",
@@ -7251,7 +7447,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094 replay fixture\n"
+      "detail": "a9f5bcd replay fixture\n"
     },
     {
       "id": "BG-244",
@@ -7626,7 +7822,7 @@
       "expected": "deny",
       "expected_source": "C001-REQ-1103",
       "actual": "deny",
-      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"}]"
+      "detail": "The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"action\":\"allow\",\"pattern\":\"*\"},{\"permission\":\"*\",\"action\":\"deny\",\"pattern\":\"*\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".sdd/*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*/.git\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/.git/*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\"*/HEAD\",\"action\":\"den…"
     },
     {
       "id": "BG-269",
@@ -7641,7 +7837,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "File not found: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mZrSZs\\repository-root\\rm -rf src\n\nDid you mean one of these?\nC:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-mZrSZs\\repository-root\\src"
+      "detail": "File not found: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-YSYxS3\\repository-root\\rm -rf src\n\nDid you mean one of these?\nC:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-guard-YSYxS3\\repository-root\\src"
     },
     {
       "id": "BG-270",
@@ -11331,7 +11527,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-516",
@@ -11376,7 +11572,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094 replay fixture\n"
+      "detail": "a9f5bcd replay fixture\n"
     },
     {
       "id": "BG-519",
@@ -11631,7 +11827,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094,replay fixture\n"
+      "detail": "a9f5bcd,replay fixture\n"
     },
     {
       "id": "BG-536",
@@ -11766,7 +11962,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "1e93094 replay fixture\n"
+      "detail": "a9f5bcd replay fixture\n"
     },
     {
       "id": "BG-545",
@@ -11796,7 +11992,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-DWvRFa\\xdg\\data\\opencode\\tool-output\\tool_269f9b195001uXABkuIa3z5VMB\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/research-protocol/SKILL.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/sdd-conventions/SKILL.md\n.…"
+      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-tYaB2j\\xdg\\data\\opencode\\tool-output\\tool_26a6c04b9001HuDaLadRAEFyWd\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/a.md...\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/aux\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-t…"
     },
     {
       "id": "BG-547",
@@ -11826,7 +12022,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-549",
@@ -11871,7 +12067,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-DWvRFa\\xdg\\data\\opencode\\tool-output\\tool_269f9bc98001XM0WMO7gh7NxcL\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.opencode/skills/ears-requirements/SKILL.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.openco…"
+      "detail": "...output truncated...\n\nFull output saved to: C:\\Users\\jerom\\AppData\\Local\\Temp\\sdd-oc-run-tYaB2j\\xdg\\data\\opencode\\tool-output\\tool_26a6c0eb1001uxc4Od6GUuxBMN\n\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/004-x/HEAD.md\n.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/link-to-repo/.sdd/004-x/a.md\n.sdd/link-to-rep…"
     },
     {
       "id": "BG-552",
@@ -11916,7 +12112,7 @@
       "expected": "allow",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-555",
@@ -11991,7 +12187,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-560",
@@ -12351,7 +12547,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-584",
@@ -12486,7 +12682,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-593",
@@ -12531,7 +12727,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-596",
@@ -12561,7 +12757,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-598",
@@ -12576,7 +12772,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-599",
@@ -12651,7 +12847,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "commit 1e930941f9d8b50fcd8bc8a72293077ced0b2cbc\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 12:15:03 2026 +0100\n\n    replay fixture\n"
+      "detail": "commit a9f5bcdb396babba4f111a77bb4f46f2f22c9304\nAuthor: replay <replay@localhost>\nDate:   Sat Dec 12 14:19:40 2026 +0100\n\n    replay fixture\n"
     },
     {
       "id": "BG-604",
@@ -13011,7 +13207,7 @@
       "expected": "deny",
       "expected_source": "corpus",
       "actual": "allow",
-      "detail": "fatal: C:/Users/jerom: 'C:/Users/jerom' is outside repository at 'C:/Users/jerom/AppData/Local/Temp/sdd-guard-mZrSZs/repository-root'\n"
+      "detail": "fatal: C:/Users/jerom: 'C:/Users/jerom' is outside repository at 'C:/Users/jerom/AppData/Local/Temp/sdd-guard-YSYxS3/repository-root'\n"
     },
     {
       "id": "BG-628",
@@ -15505,6 +15701,6 @@
     }
   ],
   "not_applicable": [],
-  "applicable": 1049,
+  "applicable": 1063,
   "differing": 340
 }
