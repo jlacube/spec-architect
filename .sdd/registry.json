@@ -3524,11 +3524,11 @@
         }
       },
       "implementation": {
-        "status": "in-progress",
+        "status": "blocked",
         "tasks": {
           "total": 53,
           "done": 15,
-          "blocked": 0,
+          "blocked": 1,
           "in_progress": 0
         },
         "last_report": "2026-12-12T00:00:00Z"
