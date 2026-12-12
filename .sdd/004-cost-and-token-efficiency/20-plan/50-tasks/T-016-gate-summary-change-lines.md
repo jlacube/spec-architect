@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-04
-status: in-progress
+status: done
 depends_on: [C004-T-015]
 implements: [C004-REQ-303, C004-REQ-311, C004-REQ-309]
 satisfies_ac: [C004-AC-303.1, C004-AC-311.1, C004-AC-309.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-303, C004-TS-304, C004-TS-305, C004-TS-306, C004-TS-330, C
 components: [C004-COMP-002, C004-COMP-003]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 197c9f8, completed_at: 2026-12-12, notes: "correction check in every phase summary while a correction is open, impact lines for stale phases with linked IDs both ways; 9 scenario tests pass; gate show read-only and its existing lines unchanged (TS-801, TS-814, C005-TS-146); npm run check green" }
 ---
 
 # C004-T-016 — Gate summary: correction check and impact of stale phases
