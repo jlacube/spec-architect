@@ -1,0 +1,40 @@
+# Demo run of C004-T-018 (C004-M-04), 2026-12-12, REF-WIN, Node v22.22.3, run before the task commit
+# The demo workspace of 10-strategy.md §4: a temporary git repository <workspace> outside this repository, made with
+# `sdd init` and `sdd change new "Export to CSV" --profile full`, its constitution (from the template) with "Read session usage" yes,
+# CLAUDE_CONFIG_DIR=<config> with the sample transcript of the transcript fixture (tests/integration/chg004/fixtures.ts);
+# change 001 holds the spec fixture of CAP-02-quality/acceptance.md, 00-ideation and 10-spec approved. No paid session.
+
+# Set-up done: 00-ideation and 10-spec approved; .sdd/usage.jsonl holds 2 entries.
+
+## Step 1
+$ sdd change revise 001 10-spec --kind correction --reason retention 45 days
+revised: CHG-001 10-spec in-revision
+[exit 0]
+
+$ (last Gate log row of change.md)
+| 2026-12-12 | G2 (spec) | **Revise** (correction) | "retention 45 days" | none | unavailable |
+$ (.sdd/usage.jsonl) 2 → 3 lines; the last: change CHG-001, phase 10-spec, event revise, opens correction
+
+## Step 2
+$ sdd gate show 001 10-spec
+Gate G2 — CHG-001 "Export to CSV" — phase 10-spec (status: in-revision)
+Files (7): 10-context/stakeholders-and-personas.md, 20-capabilities/CAP-01-export/acceptance.md, 20-capabilities/CAP-01-export/requirements.md, 20-capabilities/CAP-01-export/stories.md, 30-nfr/nfr.md, 40-domain/glossary-delta.md, 70-dod.md
+IDs: AC 2 · CAP 1 · DOD 2 · NFR 2 · REQ 2 · TS 2 · US 2
+Coverage: TR-01 2/2 · TR-02 2/2 · TR-03 2/2 · TR-04 2/2 · TR-05 2/2 · TR-05 2/2
+Lint: 0 error · 0 warn · 0 info
+Critic: 0 blocker · 0 major · 0 minor
+Open markers: none
+Stale: no · Previous approval: 2026-12-12 (sha256:58806f22…)
+Proposed waivers: (none)
+Impact since last approval: no ID changed
+Downstream: none
+Correction check: pass
+Range 10-spec (full, correction): no recorded change
+Measured (open window since 2026-12-12 06:39): total 0 · cache reads 0 · output 0 · working time 0 s
+[exit 0]
+
+## Step 3
+$ sdd estimate 001 10-spec
+Range 10-spec (full, correction): no recorded change
+Measured (open window since 2026-12-12 06:39): total 0 · cache reads 0 · output 0 · working time 0 s
+[exit 0]

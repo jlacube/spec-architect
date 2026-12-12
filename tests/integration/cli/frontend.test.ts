@@ -27,6 +27,12 @@ const PENDING_COMMANDS: Record<string, string> = {};
 // Options of the C004-IF-001 synopsis not accepted yet, as "<command> --<option>", with their task.
 const PENDING_OPTIONS: Record<string, string> = {};
 
+test("no verb, code or option of the CLI contracts is pending after C004-T-018 (C004-TC-171)", () => {
+  assert.deepEqual(PENDING_COMMANDS, {});
+  assert.deepEqual(PENDING_CODES, {});
+  assert.deepEqual(PENDING_OPTIONS, {});
+});
+
 test("the catalogue mirrors every ERR-CLI and WARN-CLI row of the CHG-001 and CHG-002 errors.md", () => {
   const rows = ERRORS_MD.flatMap((f) => readFileSync(f, "utf8").split("\n").filter((l) => /^\| (ERR|WARN)-CLI-\d{3} \|/.test(l)).map(splitCells));
   assert.ok(rows.length >= 22);

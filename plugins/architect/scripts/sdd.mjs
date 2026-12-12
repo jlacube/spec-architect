@@ -15190,6 +15190,8 @@ function usageJson(r) {
 
 // src/usage/estimate.ts
 var ESTIMATE_KINDS = { "first-pass": "first pass", correction: "correction", revision: "revision" };
+var BASELINE_CHANGES = { full: ["CHG-007"], lite: ["CHG-005", "CHG-006"] };
+var THRESHOLDS = { total: 80, working_time: 90, sdd_calls: 50 };
 function profiles(root) {
   const out = /* @__PURE__ */ new Map();
   for (const base of [join32(root, ".sdd"), join32(root, ".sdd", "_archive")]) {
@@ -15254,6 +15256,75 @@ function estimateLines(e) {
   }
   return lines2;
 }
+function changeDirs(root) {
+  const out = /* @__PURE__ */ new Map();
+  for (const base of [join32(root, ".sdd", "_archive"), join32(root, ".sdd")]) {
+    if (!existsSync26(base)) continue;
+    for (const d of readdirSync11(base, { withFileTypes: true })) {
+      if (!d.isDirectory() || !/^\d{3}-/.test(d.name)) continue;
+      const file = join32(base, d.name, "change.md");
+      if (!existsSync26(file)) continue;
+      out.set(`CHG-${d.name.slice(0, 3)}`, { dir: join32(base, d.name), profile: String(splitFrontmatter(readFileSync23(file, "utf8")).data?.["profile"] ?? "full") });
+    }
+  }
+  return out;
+}
+var sumOf = (entries2) => entries2.reduce((s, e) => ({ total: s.total + (e.totals?.total ?? 0), working_time: s.working_time + (e.totals?.working_time ?? 0), sdd_calls: s.sdd_calls + (e.totals?.sdd_calls ?? 0) }), { total: 0, working_time: 0, sdd_calls: 0 });
+function baselineChanges(entries2, profile) {
+  const counting = [];
+  const notRecorded = [];
+  for (const change of BASELINE_CHANGES[profile] ?? []) {
+    const own = entries2.filter((e) => e.change === change);
+    const last = own.map((e) => e.phase === "20-plan" && e.event === "approval").lastIndexOf(true);
+    const upTo = own.slice(0, last + 1);
+    if (last < 0 || !upTo.every((e) => e.baseline)) notRecorded.push(change);
+    else counting.push({ change, sums: sumOf(upTo) });
+  }
+  return { counting, notRecorded };
+}
+var behind = (profile, b) => `${profile}: ${b.counting.map((c) => c.change).join(", ")}${b.notRecorded.map((c) => `; ${c} not recorded`).join("")}`;
+var exact = (n) => Number.isInteger(n) ? group2(n) : `${group2(Math.floor(n))}${String(n).slice(String(Math.floor(n)).length)}`;
+function postGateErrors(changeMd) {
+  const defects = (splitFrontmatter(changeMd).data?.["defects"] ?? []).map((d) => String(d["id"] ?? "")).filter((id) => id !== "");
+  const lines2 = changeMd.split(/\r?\n/);
+  const at = lines2.findIndex((l) => /^##\s+Gate log\s*$/.test(l));
+  const revise = at < 0 ? [] : lines2.slice(at + 1).filter((l) => /^\|[^|]*\|[^|]*\|\s*\*\*Revise\*\*/.test(l));
+  return defects.filter((id) => revise.some((row3) => new RegExp(`(?<![\\w-])${id}(?![\\w-])`).test(row3))).length;
+}
+function targetLines(root, changeDir, nnn, env) {
+  const changeMd = readFileSync23(join32(changeDir, "change.md"), "utf8");
+  const profile = String(splitFrontmatter(changeMd).data?.["profile"] ?? "full");
+  const entries2 = readRecord2(root).entries;
+  const b = baselineChanges(entries2, profile);
+  if (b.counting.length === 0) return { lines: [], warnings: [] };
+  const lines2 = [];
+  const warnings = [];
+  const open2 = openWindowFigures(root, nnn, env);
+  if (open2) {
+    warnings.push(...open2.warnings);
+    const own = sumOf(entries2.filter((e) => e.change === `CHG-${nnn}`));
+    const window = open2.window?.phase === "20-plan" ? open2.window : null;
+    const unmeasured = window !== null && window.totals === null;
+    const value2 = { total: own.total + (window?.totals?.total ?? 0), working_time: own.working_time + (window?.totals?.working_time ?? 0), sdd_calls: own.sdd_calls + (window?.totals?.sdd_calls ?? 0) };
+    const mean = (k) => b.counting.reduce((n, c) => n + c.sums[k], 0) / b.counting.length;
+    const line = (label, nfr, k, show2, showExact) => {
+      const base = mean(k);
+      const threshold = base * THRESHOLDS[k] / 100;
+      return `${label} (${nfr}): ${show2(value2[k])} · threshold ${showExact(threshold)} (${THRESHOLDS[k]} % of ${showExact(base)}, ${behind(profile, b)})${unmeasured ? " · open window not measured" : ""} · ${value2[k] <= threshold ? "within" : "above"}`;
+    };
+    const duration = (n) => formatDuration(n);
+    lines2.push(line("Target total", "C004-NFR-101", "total", group2, exact), line("Target working time", "C004-NFR-102", "working_time", duration, duration), line("Target sdd calls", "C004-NFR-103", "sdd_calls", group2, exact));
+  }
+  const dirs = changeDirs(root);
+  const count = (change) => {
+    const d = dirs.get(change);
+    return d ? postGateErrors(readFileSync23(join32(d.dir, "change.md"), "utf8")) : 0;
+  };
+  const errors = postGateErrors(changeMd);
+  const pass = Math.max(...b.counting.map((c) => count(c.change)));
+  lines2.push(`Quality (C004-NFR-301): post-gate errors ${errors} · pass line ${pass} (${behind(profile, b)}) · ${errors <= pass ? "within" : "above"}`);
+  return { lines: lines2, warnings };
+}
 function estimateJson(e) {
   return { phase: e.phase, profile: e.profile, kind: e.kind, changes: e.changes, label: e.label, range: e.range, measured: e.measured, above_top: e.above_top };
 }
@@ -15300,7 +15371,26 @@ function correctionCheck(ctx, s) {
   const parts = [...added.length > 0 ? [`added ${added.join(", ")}`] : [], ...removed.length > 0 ? [`removed ${removed.join(", ")}`] : []];
   return [`Correction check: ${parts.join(" · ") || "pass"}`];
 }
-function gateSummary(ctx) {
+function usageLines2(ctx, hook) {
+  const env = hook?.env ?? process.env;
+  const nnn = basename10(ctx.changeDir).slice(0, 3);
+  const lines2 = [];
+  const warn = (ws) => {
+    for (const w of ws) if (hook && !hook.warnings.some((x) => x.message === w.message)) hook.warnings.push(w);
+  };
+  if (usageReadingOn(ctx.root)) {
+    const r = estimate(ctx.root, ctx.changeDir, nnn, ctx.phase, null, env);
+    lines2.push(...estimateLines(r.estimate));
+    warn(r.warnings);
+  }
+  if (ctx.phase === "20-plan") {
+    const t = targetLines(ctx.root, ctx.changeDir, nnn, env);
+    lines2.push(...t.lines);
+    warn(t.warnings);
+  }
+  return lines2;
+}
+function gateSummary(ctx, hook) {
   const s = readChange(ctx.changeDir);
   const t = buildTrace(ctx.changeDir);
   const files = phaseFiles(join33(ctx.changeDir, ctx.phase));
@@ -15337,7 +15427,8 @@ function gateSummary(ctx) {
     "Proposed waivers: (none)",
     // A phase in revision or stale also shows what changed since its last approval (C001-REQ-813, C004-REQ-311).
     ...status2 === "in-revision" || status2 === "stale" ? revisionImpact(ctx) : [],
-    ...correctionCheck(ctx, s)
+    ...correctionCheck(ctx, s),
+    ...usageLines2(ctx, hook)
   ].join("\n");
 }
 var takeUsage = (ctx, hook, event) => {
@@ -15876,7 +15967,9 @@ function gateContext(ctx) {
   return { root: ctx.root, changeDir: resolveChange(ctx, ctx.args["NNN"]), phase, rules: ctx.rules, tool: TOOL };
 }
 function gateShow(ctx) {
-  ctx.out.line(gateSummary(gateContext(ctx)));
+  const hook = usageHook(ctx);
+  ctx.out.line(gateSummary(gateContext(ctx), hook));
+  warnUsage(ctx, hook);
   return 0;
 }
 function gateApprove(ctx) {

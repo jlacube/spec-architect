@@ -1,6 +1,6 @@
 // Fixture of the estimator scenarios (C004-TS-128 to C004-TS-132, C004-TS-154): change folders with their profiles, change
 // 008 under estimate, and a usage record of closing entries. The range is read from the record only.
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RevisionKind, UsageEntry } from "../../../src/usage/record.ts";
@@ -65,3 +65,12 @@ export const TS128 = {
   ],
   profiles: { "CHG-005": "full", "CHG-006": "full", "CHG-007": "full" } as Record<string, string>,
 };
+
+/** Baseline entries of 10-spec of three full changes. */
+export function fullBaselines(root: string): void {
+  for (const [nnn, total] of [["005", 900_000], ["006", 1_500_000], ["007", 2_000_000]] as const) {
+    mkdirSync(join(root, ".sdd", `${nnn}-x`), { recursive: true });
+    writeFileSync(join(root, ".sdd", `${nnn}-x`, "change.md"), changeMd({ nnn, profile: "full" }));
+    appendFileSync(join(root, ".sdd", "usage.jsonl"), JSON.stringify({ ...closing(`CHG-${nnn}`, "10-spec", "first pass", { total }), baseline: true }) + "\n");
+  }
+}

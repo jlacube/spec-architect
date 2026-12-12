@@ -166,7 +166,9 @@ function gateContext(ctx: CommandContext): GateContext {
 
 /** `sdd gate show <NNN> <phase>` (C001-REQ-801). */
 function gateShow(ctx: CommandContext): number {
-  ctx.out.line(gateSummary(gateContext(ctx)));
+  const hook = usageHook(ctx);
+  ctx.out.line(gateSummary(gateContext(ctx), hook));
+  warnUsage(ctx, hook);
   return 0;
 }
 

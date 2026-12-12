@@ -14,8 +14,8 @@ export const ESTIMATE_KINDS: Record<string, RevisionKind> = { "first-pass": "fir
 
 /** The baseline changes per profile (C004-IF-005 §1), constants beside the thresholds. */
 export const BASELINE_CHANGES: Record<string, readonly string[]> = { full: ["CHG-007"], lite: ["CHG-005", "CHG-006"] };
-/** Thresholds of C004-NFR-101 to C004-NFR-103, as fractions of the profile baseline. */
-export const THRESHOLDS = { total: 0.8, working_time: 0.9, sdd_calls: 0.5 } as const;
+/** Thresholds of C004-NFR-101 to C004-NFR-103, in percent of the profile baseline. */
+export const THRESHOLDS = { total: 80, working_time: 90, sdd_calls: 50 } as const;
 
 export type Pair = [number, number];
 export interface Range {
@@ -123,6 +123,101 @@ export function estimateLines(e: Estimate): string[] {
     lines.push(m.total === null ? `${since}: not measured` : `${since}: total ${group(m.total)} · cache reads ${group(m.cache_reads)} · output ${group(m.output)} · working time ${formatDuration(m.working_time)}${e.above_top ? " · above the top of the range" : ""}`);
   }
   return lines;
+}
+
+/** The folder and profile of every change of the workspace, archived ones included, by `CHG-<NNN>`. */
+function changeDirs(root: string): Map<string, { dir: string; profile: string }> {
+  const out = new Map<string, { dir: string; profile: string }>();
+  for (const base of [join(root, ".sdd", "_archive"), join(root, ".sdd")]) {
+    if (!existsSync(base)) continue;
+    for (const d of readdirSync(base, { withFileTypes: true })) {
+      if (!d.isDirectory() || !/^\d{3}-/.test(d.name)) continue;
+      const file = join(base, d.name, "change.md");
+      if (!existsSync(file)) continue;
+      out.set(`CHG-${d.name.slice(0, 3)}`, { dir: join(base, d.name), profile: String(splitFrontmatter(readFileSync(file, "utf8")).data?.["profile"] ?? "full") });
+    }
+  }
+  return out;
+}
+
+type Sums = { total: number; working_time: number; sdd_calls: number };
+const sumOf = (entries: readonly UsageEntry[]): Sums =>
+  entries.reduce((s, e) => ({ total: s.total + (e.totals?.total ?? 0), working_time: s.working_time + (e.totals?.working_time ?? 0), sdd_calls: s.sdd_calls + (e.totals?.sdd_calls ?? 0) }), { total: 0, working_time: 0, sdd_calls: 0 });
+
+/**
+ * The baseline changes of a profile (C004-IF-005 §1): those that count — the record holds their entries, and those up to
+ * and including their last `approval` entry of 20-plan are all baseline entries — each with the sum of those entries; and
+ * the ones that do not count.
+ */
+export function baselineChanges(entries: readonly UsageEntry[], profile: string): { counting: { change: string; sums: Sums }[]; notRecorded: string[] } {
+  const counting: { change: string; sums: Sums }[] = [];
+  const notRecorded: string[] = [];
+  for (const change of BASELINE_CHANGES[profile] ?? []) {
+    const own = entries.filter((e) => e.change === change);
+    const last = own.map((e) => e.phase === "20-plan" && e.event === "approval").lastIndexOf(true);
+    const upTo = own.slice(0, last + 1);
+    if (last < 0 || !upTo.every((e) => e.baseline)) notRecorded.push(change);
+    else counting.push({ change, sums: sumOf(upTo) });
+  }
+  return { counting, notRecorded };
+}
+
+/** The changes behind a baseline line: `<profile>: <changes>`, a change that does not count added as `; <CHG> not recorded`. */
+const behind = (profile: string, b: ReturnType<typeof baselineChanges>) => `${profile}: ${b.counting.map((c) => c.change).join(", ")}${b.notRecorded.map((c) => `; ${c} not recorded`).join("")}`;
+
+/** A threshold, the exact product: an integer in groups, else with its decimals. */
+const exact = (n: number) => (Number.isInteger(n) ? group(n) : `${group(Math.floor(n))}${String(n).slice(String(Math.floor(n)).length)}`);
+
+/**
+ * The distinct defect IDs of the `defects` list of a `change.md` that the text of at least one Revise row of its Gate log
+ * names: the post-gate error count of C004-NFR-301 (Q-quality-02).
+ */
+export function postGateErrors(changeMd: string): number {
+  const defects = ((splitFrontmatter(changeMd).data?.["defects"] ?? []) as Record<string, unknown>[]).map((d) => String(d["id"] ?? "")).filter((id) => id !== "");
+  const lines = changeMd.split(/\r?\n/);
+  const at = lines.findIndex((l) => /^##\s+Gate log\s*$/.test(l));
+  const revise = at < 0 ? [] : lines.slice(at + 1).filter((l) => /^\|[^|]*\|[^|]*\|\s*\*\*Revise\*\*/.test(l));
+  return defects.filter((id) => revise.some((row) => new RegExp(`(?<![\\w-])${id}(?![\\w-])`).test(row))).length;
+}
+
+/**
+ * The target lines of C004-NFR-101 to C004-NFR-103 and the quality line of C004-NFR-301 for the summary of 20-plan
+ * (C004-IF-005 §1): from the record and the `change.md` files only, but for the open window of 20-plan that the `Measured`
+ * line shows. Targets need usage reading on; both need a baseline change of the profile that counts.
+ */
+export function targetLines(root: string, changeDir: string, nnn: string, env: Readonly<Record<string, string | undefined>>): { lines: string[]; warnings: CliError[] } {
+  const changeMd = readFileSync(join(changeDir, "change.md"), "utf8");
+  const profile = String(splitFrontmatter(changeMd).data?.["profile"] ?? "full");
+  const entries = readRecord(root).entries;
+  const b = baselineChanges(entries, profile);
+  if (b.counting.length === 0) return { lines: [], warnings: [] };
+  const lines: string[] = [];
+  const warnings: CliError[] = [];
+  const open = openWindowFigures(root, nnn, env);
+  if (open) {
+    warnings.push(...open.warnings);
+    const own = sumOf(entries.filter((e) => e.change === `CHG-${nnn}`));
+    const window = open.window?.phase === "20-plan" ? open.window : null;
+    const unmeasured = window !== null && window.totals === null;
+    const value: Sums = { total: own.total + (window?.totals?.total ?? 0), working_time: own.working_time + (window?.totals?.working_time ?? 0), sdd_calls: own.sdd_calls + (window?.totals?.sdd_calls ?? 0) };
+    const mean = (k: keyof Sums) => b.counting.reduce((n, c) => n + c.sums[k], 0) / b.counting.length;
+    const line = (label: string, nfr: string, k: keyof Sums, show: (n: number) => string, showExact: (n: number) => string) => {
+      const base = mean(k);
+      const threshold = (base * THRESHOLDS[k]) / 100;
+      return `${label} (${nfr}): ${show(value[k])} · threshold ${showExact(threshold)} (${THRESHOLDS[k]} % of ${showExact(base)}, ${behind(profile, b)})${unmeasured ? " · open window not measured" : ""} · ${value[k] <= threshold ? "within" : "above"}`;
+    };
+    const duration = (n: number) => formatDuration(n);
+    lines.push(line("Target total", "C004-NFR-101", "total", group, exact), line("Target working time", "C004-NFR-102", "working_time", duration, duration), line("Target sdd calls", "C004-NFR-103", "sdd_calls", group, exact));
+  }
+  const dirs = changeDirs(root);
+  const count = (change: string) => {
+    const d = dirs.get(change);
+    return d ? postGateErrors(readFileSync(join(d.dir, "change.md"), "utf8")) : 0;
+  };
+  const errors = postGateErrors(changeMd);
+  const pass = Math.max(...b.counting.map((c) => count(c.change)));
+  lines.push(`Quality (C004-NFR-301): post-gate errors ${errors} · pass line ${pass} (${behind(profile, b)}) · ${errors <= pass ? "within" : "above"}`);
+  return { lines, warnings };
 }
 
 /** The `--json` document of `sdd estimate`; `working_time` in seconds. */

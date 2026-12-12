@@ -21,6 +21,8 @@ import { gateLogRows } from "../usage/history.ts";
 import { PHASES, phaseFiles, phaseHash, readApprovals, recordApproval } from "./hash.ts";
 import { changedIds, impact, impactLines } from "./revise.ts";
 import { appendUsageEntry, usageCell, usageForGateEvent, type GateEventInput } from "../usage/index.ts";
+import { estimate, estimateLines, targetLines } from "../usage/estimate.ts";
+import { usageReadingOn } from "../usage/setting.ts";
 
 export interface GateContext {
   root: string;
@@ -85,8 +87,32 @@ function correctionCheck(ctx: GateContext, s: ChangeState): string[] {
   return [`Correction check: ${parts.join(" · ") || "pass"}`];
 }
 
-/** The C001-IF-13 §1 summary. */
-export function gateSummary(ctx: GateContext): string {
+/**
+ * The usage lines of the summary (C004-IF-005 §1): with usage reading on, the lines of `sdd estimate` for the phase
+ * (C004-REQ-313); at 20-plan, the target lines and the quality line under their conditions (C004-REQ-117, C004-REQ-118).
+ */
+function usageLines(ctx: GateContext, hook: Pick<UsageHook, "env" | "warnings"> | undefined): string[] {
+  const env = hook?.env ?? process.env;
+  const nnn = basename(ctx.changeDir).slice(0, 3);
+  const lines: string[] = [];
+  const warn = (ws: readonly CliError[]) => {
+    for (const w of ws) if (hook && !hook.warnings.some((x) => x.message === w.message)) hook.warnings.push(w);
+  };
+  if (usageReadingOn(ctx.root)) {
+    const r = estimate(ctx.root, ctx.changeDir, nnn, ctx.phase, null, env);
+    lines.push(...estimateLines(r.estimate));
+    warn(r.warnings);
+  }
+  if (ctx.phase === "20-plan") {
+    const t = targetLines(ctx.root, ctx.changeDir, nnn, env);
+    lines.push(...t.lines);
+    warn(t.warnings);
+  }
+  return lines;
+}
+
+/** The C001-IF-13 §1 summary; `hook` gives the environment of the usage lines and collects their warnings. */
+export function gateSummary(ctx: GateContext, hook?: Pick<UsageHook, "env" | "warnings">): string {
   const s = readChange(ctx.changeDir);
   const t = buildTrace(ctx.changeDir);
   const files = phaseFiles(join(ctx.changeDir, ctx.phase));
@@ -127,6 +153,7 @@ export function gateSummary(ctx: GateContext): string {
     // A phase in revision or stale also shows what changed since its last approval (C001-REQ-813, C004-REQ-311).
     ...(status === "in-revision" || status === "stale" ? revisionImpact(ctx) : []),
     ...correctionCheck(ctx, s),
+    ...usageLines(ctx, hook),
   ].join("\n");
 }
 
