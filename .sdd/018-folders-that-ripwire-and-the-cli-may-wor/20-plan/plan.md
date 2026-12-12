@@ -380,7 +380,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** sentence inside line 15, file still 156 lines, lines 13 and 16-18 unchanged; the wiring, skills-portability and size-limit tests pass; structure and target checks 0 findings; npm run check green; before C004-T-020 and C004-T-022
 
 ### C018-T-003 — Name and agent-folder module
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M1
 - **Depends on:** C018-T-001
 - **Implements:** C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-106, C018-REQ-107
@@ -409,7 +409,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] C018-TS-148, C018-TS-149 and the sweep test pass in all three processes
   - [ ] The walk gives the reading of `physicalPath()` for every compared path, and reports the first missing name and the first entry it cannot resolve
   - [ ] The module names no `process.platform`, `IS_WINDOWS` or option `windows`, and `src/io/paths.ts` is unchanged
-- **Completed at:** —
+- **Completed at:** 2026-12-12
+- **Commit:** c624efc
+- **Notes:** module with fold, comparison, walk with its two reports, readings and agent-folder tests; unit tests pass in win32, linux and darwin processes, the sweep over every code point passes, the walk equals physicalPath for the path-corpus fixture and the link rows; paths.ts and the bundle unchanged; npm run check green
 
 ### C018-T-004 — Fixtures with `src`, allowed cases pinned, replay rule for a session folder
 - **Status:** todo
