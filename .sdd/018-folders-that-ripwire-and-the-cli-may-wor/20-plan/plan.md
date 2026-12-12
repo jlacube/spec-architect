@@ -310,7 +310,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 ## Tasks
 
 ### C018-T-001 — Record of the four facts, with its harmless scripts
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M1
 - **Depends on:** none
 - **Implements:** C018-NFR-002, C018-REQ-103, C018-REQ-106
@@ -346,6 +346,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] Each fact has its letter; each letter C or D has its defect
   - [ ] The reviewer's result and the DOD-G-03 baseline stand in `docs/chg018-evidence.md`
   - [ ] The commit changes no file under `src/`, `tests/` or `plugins/`, and the scratch folders are removed
+- **Completed at:** —
 
 ### C018-T-002 — The sentence on `--cwd` in the conventions
 - **Status:** todo
