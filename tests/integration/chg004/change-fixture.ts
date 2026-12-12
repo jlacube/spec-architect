@@ -47,7 +47,7 @@ const nfr = (id: string, rationale: string, dod: string) =>
   `### ${id} — Answer time\n- **Category:** Performance efficiency\n- **Statement:** THE exporter SHALL answer within the threshold.\n- **Metric:** wall-clock time\n- **Threshold:** ≤ 1 s\n- **Method:** benchmark\n- **Environment:** REF-WIN\n- **Rationale:** ${rationale}\n- **DoD:** ${dod}\n`;
 
 /** The files of the spec fixture below the change folder (`CAP-02-quality/acceptance.md` §Fixtures). */
-const SPEC: Record<string, string> = {
+export const SPEC: Record<string, string> = {
   "00-ideation/ideation.md": fm("C001-IDEA", "ideation") + "# Ideation\n" + IDEATION_SECTIONS.map((t, i) => `\n## ${i + 1}. ${t}\n\nText.\n`).join(""),
   "10-spec/10-context/stakeholders-and-personas.md": fm("C001-SPEC-CTX-04", "spec/context/personas") + "## P-01 — Owner\n\nOwns the spec.\n",
   "10-spec/40-domain/glossary-delta.md": fm("C001-SPEC-GLOSSARY", "spec/glossary-delta") + "## 2. System names\n\n| Name | Component |\n|---|---|\n| exporter | — |\n",

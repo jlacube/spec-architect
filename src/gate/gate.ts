@@ -118,6 +118,8 @@ export interface UsageHook {
   env: Readonly<Record<string, string | undefined>>;
   /** WARN-CLI-002 and WARN-CLI-003, for the command to print. */
   warnings: CliError[];
+  /** The time of the gate event; the current time when absent. */
+  now?: number;
   /** The `SDD_DEBUG` event `usage.read` of the command (C004-ADR-002 item 5). */
   trace?: (event: string, data: Record<string, string | number | boolean | null>) => void;
 }
@@ -125,7 +127,7 @@ export interface UsageHook {
 /** Step 2 of a gate event, after its refusal checks: its usage entry, or null while usage reading is off. */
 const takeUsage = (ctx: GateContext, hook: UsageHook | undefined, event: Omit<GateEventInput, "change">) => {
   if (!hook) return null;
-  const u = usageForGateEvent(ctx.root, { change: basename(ctx.changeDir).slice(0, 3), ...event }, hook.env);
+  const u = usageForGateEvent(ctx.root, { change: basename(ctx.changeDir).slice(0, 3), ...event }, hook.env, hook.now);
   if (u) hook.warnings.push(...u.warnings);
   if (u?.read) hook.trace?.("usage.read", u.read);
   return u?.entry ?? null;

@@ -130,8 +130,28 @@ function lint(ctx: CommandContext): number {
   return report.summary.error > 0 ? 1 : 0;
 }
 
-/** The usage reading of a gate event (C004-IF-001, Gate events): the environment, and the warnings to print. */
-const usageHook = (ctx: CommandContext): UsageHook => ({ env: ctx.env, warnings: [], trace: (event, data) => ctx.out.trace(event, data) });
+/**
+ * `SDD_TEST_NOW=<ISO 8601 time>` replaces the time of a gate event: the time of its usage entry and the date of its Gate log
+ * row (tests only, as `SDD_TEST_TODAY` for `archive`; not a user-facing setting). Undefined when unset or not a time.
+ */
+function testNow(ctx: CommandContext): number | undefined {
+  const t = Date.parse(ctx.env["SDD_TEST_NOW"] ?? "");
+  return Number.isFinite(t) ? t : undefined;
+}
+
+/** The date of a gate event: the day of `SDD_TEST_NOW` when set, else today (undefined). */
+const testToday = (ctx: CommandContext): string | undefined => {
+  const now = testNow(ctx);
+  return now === undefined ? undefined : isoDate(new Date(now));
+};
+
+/** The usage reading of a gate event (C004-IF-001, Gate events): the environment, its time, and the warnings to print. */
+const usageHook = (ctx: CommandContext): UsageHook => {
+  const hook: UsageHook = { env: ctx.env, warnings: [], trace: (event, data) => ctx.out.trace(event, data) };
+  const now = testNow(ctx);
+  if (now !== undefined) hook.now = now;
+  return hook;
+};
 
 /** Prints the warnings of a gate event's usage entry (WARN-CLI-002, WARN-CLI-003); the event stands, exit 0. */
 const warnUsage = (ctx: CommandContext, hook: UsageHook): void => {
@@ -167,6 +187,8 @@ function gateApprove(ctx: CommandContext): number {
   if (ctx.values["by"] !== undefined) o.by = ctx.values["by"] as string;
   if (ctx.values["usage"] !== undefined) o.usage = ctx.values["usage"] as string;
   o.reading = usageHook(ctx);
+  const today = testToday(ctx);
+  if (today !== undefined) o.today = today;
   const r = approve(g, o);
   const sdd = join(ctx.root, ".sdd");
   if (existsSync(join(sdd, "registry.json"))) writeStatus(sdd);
@@ -196,7 +218,7 @@ function kindOf(ctx: CommandContext): ReviseKind {
 function changeRevise(ctx: CommandContext): number {
   const phase = ctx.args["phase"] as Phase;
   const hook = usageHook(ctx);
-  record(gateContext(ctx), "revise", ctx.values["reason"] as string, undefined, kindOf(ctx), hook);
+  record(gateContext(ctx), "revise", ctx.values["reason"] as string, testToday(ctx), kindOf(ctx), hook);
   refreshRegistry(ctx);
   ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${phase} in-revision`);
   warnUsage(ctx, hook);
@@ -208,7 +230,7 @@ function changeStop(ctx: CommandContext): number {
   const changeDir = resolveChange(ctx, ctx.args["NNN"]);
   const current = String(splitFrontmatter(readFileSync(join(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
   const hook = usageHook(ctx);
-  record({ root: ctx.root, changeDir, phase: current as Phase, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"] as string, undefined, "revision", hook);
+  record({ root: ctx.root, changeDir, phase: current as Phase, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"] as string, testToday(ctx), "revision", hook);
   refreshRegistry(ctx);
   ctx.out.line(`stopped: CHG-${ctx.args["NNN"]}`);
   warnUsage(ctx, hook);
@@ -221,7 +243,7 @@ function gateRecord(ctx: CommandContext): number {
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
   if (decision === "stop" && ctx.values["kind"] !== undefined) throw usage(ctx.name, `--kind is for --decision revise only: ${ctx.values["kind"] as string}`);
   const hook = usageHook(ctx);
-  record(gateContext(ctx), decision, ctx.values["note"] as string, undefined, kindOf(ctx), hook);
+  record(gateContext(ctx), decision, ctx.values["note"] as string, testToday(ctx), kindOf(ctx), hook);
   const sdd = join(ctx.root, ".sdd");
   if (existsSync(join(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);

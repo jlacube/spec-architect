@@ -15232,7 +15232,7 @@ function gateSummary(ctx) {
 }
 var takeUsage = (ctx, hook, event) => {
   if (!hook) return null;
-  const u = usageForGateEvent(ctx.root, { change: basename10(ctx.changeDir).slice(0, 3), ...event }, hook.env);
+  const u = usageForGateEvent(ctx.root, { change: basename10(ctx.changeDir).slice(0, 3), ...event }, hook.env, hook.now);
   if (u) hook.warnings.push(...u.warnings);
   if (u?.read) hook.trace?.("usage.read", u.read);
   return u?.entry ?? null;
@@ -15744,7 +15744,20 @@ function lint(ctx) {
   }
   return report.summary.error > 0 ? 1 : 0;
 }
-var usageHook = (ctx) => ({ env: ctx.env, warnings: [], trace: (event, data) => ctx.out.trace(event, data) });
+function testNow(ctx) {
+  const t = Date.parse(ctx.env["SDD_TEST_NOW"] ?? "");
+  return Number.isFinite(t) ? t : void 0;
+}
+var testToday = (ctx) => {
+  const now = testNow(ctx);
+  return now === void 0 ? void 0 : isoDate(new Date(now));
+};
+var usageHook = (ctx) => {
+  const hook = { env: ctx.env, warnings: [], trace: (event, data) => ctx.out.trace(event, data) };
+  const now = testNow(ctx);
+  if (now !== void 0) hook.now = now;
+  return hook;
+};
 var warnUsage = (ctx, hook) => {
   for (const w of hook.warnings) ctx.out.warn(w);
 };
@@ -15768,6 +15781,8 @@ function gateApprove(ctx) {
   if (ctx.values["by"] !== void 0) o.by = ctx.values["by"];
   if (ctx.values["usage"] !== void 0) o.usage = ctx.values["usage"];
   o.reading = usageHook(ctx);
+  const today = testToday(ctx);
+  if (today !== void 0) o.today = today;
   const r = approve(g, o);
   const sdd = join39(ctx.root, ".sdd");
   if (existsSync27(join39(sdd, "registry.json"))) writeStatus(sdd);
@@ -15788,7 +15803,7 @@ function kindOf(ctx) {
 function changeRevise(ctx) {
   const phase = ctx.args["phase"];
   const hook = usageHook(ctx);
-  record(gateContext(ctx), "revise", ctx.values["reason"], void 0, kindOf(ctx), hook);
+  record(gateContext(ctx), "revise", ctx.values["reason"], testToday(ctx), kindOf(ctx), hook);
   refreshRegistry(ctx);
   ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${phase} in-revision`);
   warnUsage(ctx, hook);
@@ -15798,7 +15813,7 @@ function changeStop(ctx) {
   const changeDir = resolveChange(ctx, ctx.args["NNN"]);
   const current = String(splitFrontmatter(readFileSync28(join39(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
   const hook = usageHook(ctx);
-  record({ root: ctx.root, changeDir, phase: current, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"], void 0, "revision", hook);
+  record({ root: ctx.root, changeDir, phase: current, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"], testToday(ctx), "revision", hook);
   refreshRegistry(ctx);
   ctx.out.line(`stopped: CHG-${ctx.args["NNN"]}`);
   warnUsage(ctx, hook);
@@ -15809,7 +15824,7 @@ function gateRecord(ctx) {
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
   if (decision === "stop" && ctx.values["kind"] !== void 0) throw usage(ctx.name, `--kind is for --decision revise only: ${ctx.values["kind"]}`);
   const hook = usageHook(ctx);
-  record(gateContext(ctx), decision, ctx.values["note"], void 0, kindOf(ctx), hook);
+  record(gateContext(ctx), decision, ctx.values["note"], testToday(ctx), kindOf(ctx), hook);
   const sdd = join39(ctx.root, ".sdd");
   if (existsSync27(join39(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
