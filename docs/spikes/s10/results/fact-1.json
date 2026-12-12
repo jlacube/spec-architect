@@ -1,0 +1,224 @@
+{
+  "fact": 1,
+  "date": "2026-12-12",
+  "system": {
+    "os": "Windows 10.0.26300",
+    "node": "v22.22.3",
+    "git": "git version 2.45.1.windows.1",
+    "git-bash": "5.2.26(1)-release",
+    "ast-grep": "ast-grep 0.42.3",
+    "serena": "Serena 1.7.0"
+  },
+  "runs": [
+    {
+      "id": "F1-01",
+      "system": "git",
+      "where": "outer",
+      "command": [
+        "git",
+        "rev-parse",
+        "--show-toplevel",
+        "--git-dir"
+      ],
+      "expected": "the outer repository; no word",
+      "exit": 0,
+      "stdout": "C:/Users/jerom/AppData/Local/Temp/s10-A6VySu/outer\n.git",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-02",
+      "system": "git",
+      "where": "outer",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "expected": "no word: the outer configuration names no program",
+      "exit": 0,
+      "stdout": "M o.txt\n?? work/",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-03",
+      "system": "git",
+      "where": "outer",
+      "command": [
+        "git",
+        "diff"
+      ],
+      "expected": "no word",
+      "exit": 0,
+      "stdout": "diff --git a/o.txt b/o.txt\nindex 6d2abcd..f0cb044 100644\n--- a/o.txt\n+++ b/o.txt\n@@ -1 +1 @@\n-outer\n+outer, changed",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-04",
+      "system": "git",
+      "where": "work",
+      "command": [
+        "git",
+        "rev-parse",
+        "--show-toplevel",
+        "--git-dir"
+      ],
+      "expected": "the outer repository: the folder that holds both inner repositories is no repository of its own",
+      "exit": 0,
+      "stdout": "C:/Users/jerom/AppData/Local/Temp/s10-A6VySu/outer\nC:/Users/jerom/AppData/Local/Temp/s10-A6VySu/outer/.git",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-05",
+      "system": "git",
+      "where": "work",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "expected": "no word",
+      "exit": 0,
+      "stdout": "M o.txt\n?? work/",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-06",
+      "system": "git",
+      "where": "inner",
+      "command": [
+        "git",
+        "rev-parse",
+        "--show-toplevel",
+        "--git-dir"
+      ],
+      "expected": "the inner repository: git takes the nearest .git upwards",
+      "exit": 0,
+      "stdout": "C:/Users/jerom/AppData/Local/Temp/s10-A6VySu/outer/work/inner\n.git",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-07",
+      "system": "git",
+      "where": "inner",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "expected": "a program of the inner configuration (filter or hook) may start: the inner configuration runs when git runs in that folder (C018-REQ-102 refuses such a session folder; C018-REQ-107 the gate commit)",
+      "exit": 0,
+      "stdout": "M i.txt",
+      "stderr": "",
+      "words": [
+        "S10-WORD hook-post-index-change"
+      ]
+    },
+    {
+      "id": "F1-08",
+      "system": "git",
+      "where": "inner",
+      "command": [
+        "git",
+        "diff"
+      ],
+      "expected": "words 'clean' and 'diff' of the inner configuration (as F1-07)",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "words": [
+        "S10-WORD clean",
+        "S10-WORD clean",
+        "S10-WORD smudge",
+        "S10-WORD diff"
+      ]
+    },
+    {
+      "id": "F1-09",
+      "system": "git",
+      "where": "inner",
+      "command": [
+        "git",
+        "-C",
+        "{outer}",
+        "status",
+        "--porcelain"
+      ],
+      "expected": "no word: git of the outer repository, started in the inner folder, takes the outer configuration",
+      "exit": 0,
+      "stdout": "M o.txt\n?? work/",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-10",
+      "system": "git",
+      "where": "inner",
+      "command": [
+        "git",
+        "-C",
+        "{outer}",
+        "diff"
+      ],
+      "expected": "no word (as F1-09)",
+      "exit": 0,
+      "stdout": "diff --git a/o.txt b/o.txt\nindex 6d2abcd..f0cb044 100644\n--- a/o.txt\n+++ b/o.txt\n@@ -1 +1 @@\n-outer\n+outer, changed",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-11",
+      "system": "git",
+      "where": "bare",
+      "command": [
+        "git",
+        "rev-parse",
+        "--git-dir",
+        "--is-bare-repository"
+      ],
+      "expected": "the bare repository: git takes a bare repository in its own folder",
+      "exit": 0,
+      "stdout": ".\ntrue",
+      "stderr": "",
+      "words": []
+    },
+    {
+      "id": "F1-12",
+      "system": "git",
+      "where": "bare",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "expected": "no word: a bare repository has no work tree",
+      "exit": 128,
+      "stdout": "",
+      "stderr": "fatal: this operation must be run in a work tree",
+      "words": []
+    },
+    {
+      "id": "F1-13",
+      "system": "git",
+      "where": "bare",
+      "command": [
+        "git",
+        "diff",
+        "HEAD~1",
+        "HEAD"
+      ],
+      "expected": "word 'diff' of the bare configuration: git diff of two commits in a bare repository uses its external diff",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "words": [
+        "S10-WORD diff"
+      ]
+    }
+  ]
+}

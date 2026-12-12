@@ -1,0 +1,118 @@
+{
+  "fact": 3,
+  "date": "2026-12-12",
+  "system": {
+    "os": "Windows 10.0.26300",
+    "node": "v22.22.3",
+    "git": "git version 2.45.1.windows.1",
+    "git-bash": "5.2.26(1)-release",
+    "ast-grep": "ast-grep 0.42.3",
+    "serena": "Serena 1.7.0"
+  },
+  "runs": [
+    {
+      "id": "F3-01",
+      "system": "serena",
+      "where": "f3",
+      "command": [
+        "serena",
+        "project",
+        "index",
+        "{f3}",
+        "--ls",
+        "typescript",
+        "--log-level",
+        "DEBUG",
+        "--timeout",
+        "120"
+      ],
+      "expected": "the files that Serena indexes: does the list hold .sdd/x/b.ts, .sdd/x/package.json or .sdd/x/tsconfig.json?",
+      "exit": 0,
+      "stdout": "No existing project found for 'C:\\Users\\jerom\\AppData\\Local\\Temp\\s10-A6VySu\\f3'. Attempting auto-creation ...\r\nGenerated project with language servers {typescript} at C:\\Users\\jerom\\AppData\\Local\\Temp\\s10-A6VySu\\f3\\.serena\\project.yml.\r\nINFO  2026-12-12 08:56:16,575 serena.config.serena_config:from_config_file:1041 - Loading Serena configuration from C:\\Users\\jerom\\AppData\\Local\\Temp\\s10-A6VySu\\serena-home\\serena_config.yml\r\nDEBUG 2026-12-12 08:56:16,605 serena.config.serena_config:load:699 - Loading project configuration from C:\\Users\\jerom\\AppData\\Local\\Temp\\s10-A6VySu\\f3\\.serena\\project.yml …",
+      "stderr": "Indexing:   0%|          | 0/2 [00:00<?, ?it/s]\rIndexing:  50%|#####     | 1/2 [00:01<00:01,  1.60s/it]\rIndexing: 100%|##########| 2/2 [00:01<00:00,  1.25it/s]",
+      "words": [],
+      "cacheFiles": [
+        "typescript",
+        "typescript\\document_symbols.pkl",
+        "typescript\\raw_document_symbols.pkl"
+      ],
+      "cacheNamesSdd": {
+        "b.ts": true,
+        "package.json": false,
+        "tsconfig.json": false
+      },
+      "cacheNamesSrc": true,
+      "outputNamesSdd": {
+        "b.ts": true,
+        "package.json": false,
+        "tsconfig.json": false
+      }
+    },
+    {
+      "id": "F3-02",
+      "system": "serena",
+      "where": "f3",
+      "command": [
+        "serena",
+        "project",
+        "is_ignored_path",
+        ".sdd/x/b.ts",
+        "{f3}"
+      ],
+      "expected": "whether the project of the host ignores a file below .sdd/",
+      "exit": 0,
+      "stdout": "Path '.sdd/x/b.ts' IS IS NOT ignored by the project configuration.",
+      "stderr": "",
+      "words": [],
+      "cacheFiles": [
+        "typescript",
+        "typescript\\document_symbols.pkl",
+        "typescript\\raw_document_symbols.pkl"
+      ],
+      "cacheNamesSdd": {
+        "b.ts": true,
+        "package.json": false,
+        "tsconfig.json": false
+      },
+      "cacheNamesSrc": true,
+      "outputNamesSdd": {
+        "b.ts": true,
+        "package.json": false,
+        "tsconfig.json": false
+      }
+    },
+    {
+      "id": "F3-03",
+      "system": "serena",
+      "where": "f3",
+      "command": [
+        "serena",
+        "project",
+        "is_ignored_path",
+        "src/a.ts",
+        "{f3}"
+      ],
+      "expected": "the comparison case: a file of src/",
+      "exit": 0,
+      "stdout": "Path 'src/a.ts' IS IS NOT ignored by the project configuration.",
+      "stderr": "",
+      "words": [],
+      "cacheFiles": [
+        "typescript",
+        "typescript\\document_symbols.pkl",
+        "typescript\\raw_document_symbols.pkl"
+      ],
+      "cacheNamesSdd": {
+        "b.ts": true,
+        "package.json": false,
+        "tsconfig.json": false
+      },
+      "cacheNamesSrc": true,
+      "outputNamesSdd": {
+        "b.ts": false,
+        "package.json": false,
+        "tsconfig.json": false
+      }
+    }
+  ]
+}

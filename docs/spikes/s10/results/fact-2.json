@@ -1,0 +1,68 @@
+{
+  "fact": 2,
+  "date": "2026-12-12",
+  "system": {
+    "os": "Windows 10.0.26300",
+    "node": "v22.22.3",
+    "git": "git version 2.45.1.windows.1",
+    "git-bash": "5.2.26(1)-release",
+    "ast-grep": "ast-grep 0.42.3",
+    "serena": "Serena 1.7.0"
+  },
+  "runs": [
+    {
+      "id": "F2-01",
+      "system": "ast-grep",
+      "where": "f2",
+      "command": [
+        "ast-grep",
+        "run",
+        "--pattern",
+        "x",
+        "target"
+      ],
+      "expected": "the path word names the folder that holds the settings: are they taken? Taken shows as a match in target/a.s10txt (languageGlobs) or an error about the missing library (customLanguages)",
+      "exit": 0,
+      "stdout": "target\\b.js:1:x;",
+      "stderr": "",
+      "words": [],
+      "settingsTaken": false
+    },
+    {
+      "id": "F2-02",
+      "system": "ast-grep",
+      "where": "f2",
+      "command": [
+        "ast-grep",
+        "run",
+        "--pattern",
+        "x",
+        "target/a.s10txt"
+      ],
+      "expected": "as F2-01, the path word names a file in that folder",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "",
+      "words": [],
+      "settingsTaken": false
+    },
+    {
+      "id": "F2-03",
+      "system": "ast-grep",
+      "where": "target",
+      "command": [
+        "ast-grep",
+        "run",
+        "--pattern",
+        "x",
+        "."
+      ],
+      "expected": "the settings of the working folder: taken (the comparison case)",
+      "exit": 0,
+      "stdout": "b.js:1:x;\na.s10txt:1:x;",
+      "stderr": "",
+      "words": [],
+      "settingsTaken": true
+    }
+  ]
+}
