@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: in-progress
+status: done
 depends_on: [C004-T-018]
 implements: [C004-REQ-206]
 satisfies_ac: [C004-AC-206.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-192]
 components: [C004-COMP-012]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: "4537670", completed_at: 2026-12-12, notes: "critic and critique-rubrics: every re-review reviews the changed and linked IDs of its input pack and lists them in reviewed_ids; critic still 26 lines; TS-714 brief names a pack; structure and target checks 0 findings; npm run check green" }
 ---
 
 # C004-T-019 — Critic and critique rubrics: every re-review on the input pack
