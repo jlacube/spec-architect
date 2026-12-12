@@ -1,0 +1,167 @@
+{
+  "change": "CHG-020",
+  "generated_at": "2026-12-12T19:25:53.528Z",
+  "nodes": [
+    {
+      "id": "C020-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 37,
+      "title": "Scheduling tools in the conductor's tool list",
+      "content_hash": "sha256:3bbc7ea134dc66decb849bcef1581decc245f363d0a203a820cd4092050f8eca"
+    },
+    {
+      "id": "C020-OA-001",
+      "type": "OA",
+      "file": "00-ideation/options/OA-001-tools-a-host-lacks.md",
+      "line": 1,
+      "title": "Tools a target host lacks",
+      "content_hash": "sha256:e6aed819358082f45f3eae9056a689abc899edb2a5e684012ab32f4c6f395931",
+      "status": "draft"
+    },
+    {
+      "id": "C020-OA-002",
+      "type": "OA",
+      "file": "00-ideation/options/OA-002-clock-form.md",
+      "line": 1,
+      "title": "Clock form",
+      "content_hash": "sha256:4d76226f000d7d16733664a8f8443f26db868cc2f444e1491c7ba6501c653a1f",
+      "status": "draft"
+    },
+    {
+      "id": "C020-OA-003",
+      "type": "OA",
+      "file": "00-ideation/options/OA-003-scheduled-prompt-recognition.md",
+      "line": 1,
+      "title": "How a scheduled prompt is recognised",
+      "content_hash": "sha256:d40ec589387f283a28e05a1702809fbe59c79fe52364d99bbf33f6d05df6bac4",
+      "status": "draft"
+    },
+    {
+      "id": "C020-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-host-scheduling-usage-clock.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:451bd846aaa2a69a451a13202b2b2f2843345cdbb8afd4eeba6695abb8fcf3d1",
+      "status": "draft"
+    },
+    {
+      "id": "C020-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 27,
+      "title": "Scheduling tools in the conductor's tool list",
+      "content_hash": "sha256:57e2c51dc6c0f8d0f1efb92931bd21f9d428e56a60c91b6ad47552c4ce954ee9"
+    },
+    {
+      "id": "C020-T-001",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 14,
+      "title": "Scheduling tools in the conductor's tool list",
+      "content_hash": "sha256:57ef04768587d1786efe36f0350c9f7e93d69195ae2e5d11863abe22f13c9eb2"
+    },
+    {
+      "id": "C020-TC-001",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 28,
+      "title": "C020-TS-101",
+      "content_hash": "sha256:769163af3184f9fc4aa98b3dcc083248b97566678b4fc5cd4e7f63594573045a"
+    },
+    {
+      "id": "C020-TS-101",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 39,
+      "title": "Scheduling tools in the conductor's tool list",
+      "content_hash": "sha256:a1312a276fc9ad0356db3d55e297fb58ae25690f09fadc11d4451d46c9db3723"
+    },
+    {
+      "id": "C020-US-101",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 16,
+      "title": "Scheduling tools in the conductor's tool list",
+      "content_hash": "sha256:b72f5516f25001d20c78bd273f49f6621d2204cfd4387b569cedbb68acb92485"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C020-AC-101.1",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-101.1",
+      "to": "C020-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-101.1",
+      "to": "C020-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-OA-001",
+      "to": "C020-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-OA-001",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-OA-002",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-OA-003",
+      "to": "C020-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-OA-003",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-101",
+      "to": "C020-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-101",
+      "to": "C020-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-AC-101.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-TC-001",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-TS-101",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-TC-001",
+      "to": "C020-TS-101",
+      "relation": "references"
+    }
+  ]
+}

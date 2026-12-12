@@ -1,0 +1,13 @@
+{
+  "00-ideation": {
+    "hash": "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5",
+    "approved_at": "2026-12-12",
+    "files": 8,
+    "ids": {
+      "C020-OA-001": "sha256:e6aed819358082f45f3eae9056a689abc899edb2a5e684012ab32f4c6f395931",
+      "C020-OA-002": "sha256:4d76226f000d7d16733664a8f8443f26db868cc2f444e1491c7ba6501c653a1f",
+      "C020-OA-003": "sha256:d40ec589387f283a28e05a1702809fbe59c79fe52364d99bbf33f6d05df6bac4",
+      "C020-R-001": "sha256:451bd846aaa2a69a451a13202b2b2f2843345cdbb8afd4eeba6695abb8fcf3d1"
+    }
+  }
+}
