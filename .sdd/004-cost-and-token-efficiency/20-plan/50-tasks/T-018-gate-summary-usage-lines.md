@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-04
-status: in-progress
+status: done
 depends_on: [C004-T-017, C004-T-053]
 implements: [C004-REQ-313, C004-REQ-117, C004-REQ-118, C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-301]
 satisfies_ac: [C004-AC-313.1, C004-AC-117.1, C004-AC-118.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-326, C004-TS-327, C004-TS-328, C004-TS-329, C004-TS-138, C
 components: [C004-COMP-002, C004-COMP-007]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 4b9a136, completed_at: 2026-12-12, notes: "gate show prints Range and Measured with reading on, target and quality lines at 20-plan; all 12 scenario tests pass, TS-154 whole; no pending command, code or writing row; demo C004-T-018 as expected; npm run check green" }
 ---
 
 # C004-T-018 — Gate summary: range, measured, target and quality lines
