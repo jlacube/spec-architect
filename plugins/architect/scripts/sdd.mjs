@@ -14217,10 +14217,8 @@ function impact(changeDir, phase) {
   if (!before) return null;
   const graph = buildChangeGraph(changeDir);
   const c = changedIds(changeDir, phase, before, graph);
-  const changed = /* @__PURE__ */ new Set([...c.added, ...c.removed, ...c.modified]);
-  const downstream = /* @__PURE__ */ new Set();
-  for (const e of graph.edges) if (e.context === "text" && changed.has(e.to) && !changed.has(e.from)) downstream.add(e.from);
-  return { ...c, downstream: sorted(downstream) };
+  const downstream = new Set([...linkedIds(graph, [...c.added, ...c.modified, ...c.removed]).values()].flat());
+  return { ...c, downstream: [...downstream].sort(compareIds) };
 }
 function impactLines(i) {
   const part = (label, ids2) => ids2.length > 0 ? [`${label} ${ids2.join(", ")}`] : [];
@@ -14337,78 +14335,6 @@ function writePack(changeDir, phase, since, named, label, now = /* @__PURE__ */ 
 import { execFileSync } from "node:child_process";
 import { readFileSync as readFileSync23 } from "node:fs";
 import { basename as basename10, join as join32 } from "node:path";
-
-// src/usage/index.ts
-import { existsSync as existsSync25, readdirSync as readdirSync10, readFileSync as readFileSync22 } from "node:fs";
-import { join as join31 } from "node:path";
-
-// src/usage/assign.ts
-function changeOfTurn(t, previous, windows) {
-  const { prompt, named } = t;
-  const calls = t.reviseCalls.filter((c) => (windows.get(c.change) ?? []).some((w) => w.kind !== "first pass" && w.opened >= c.time && w.opened < t.next));
-  const opensByPrompt = (w) => w.opened === prompt.time && prompt.command === (w.kind === "first pass" ? "/architect:ideate" : "/architect:revise") && (w.kind !== "first pass" || w.phase === "00-ideation");
-  const own = named !== null && ((windows.get(named) ?? []).some((w) => isOpenAt(w, prompt.time) || opensByPrompt(w)) || calls.some((c) => c.change === named));
-  return [{ from: prompt.time, change: own ? named : previous }, ...calls.map((c) => ({ from: c.time, change: c.change }))];
-}
-var changeAt = (t, time) => (t.changes.filter((s) => s.from <= time).at(-1) ?? t.changes[0]).change;
-function turnsOf(s, nameOf, windows) {
-  const turns = [];
-  let previous = null;
-  s.prompts.forEach((prompt, i) => {
-    const next = s.prompts[i + 1]?.time ?? Infinity;
-    const reviseCalls = s.shellCalls.filter((c) => c.time >= prompt.time && c.time < next && c.change !== null && (c.verb === "change revise" || c.verb === "gate record" && c.decision === "revise")).map((c) => ({ time: c.time, change: c.change }));
-    const changes = changeOfTurn({ prompt, next, named: nameOf(prompt), reviseCalls }, previous, windows);
-    previous = changes.at(-1).change;
-    turns.push({ session: s.session, start: prompt.time, next, changes });
-  });
-  return turns;
-}
-var turnAt = (turns, time) => turns.find((t) => t.start <= time && time < t.next) ?? null;
-var turnOfDispatch = (d, turnsBySession) => turnAt(turnsBySession.get(d.session) ?? [], d.first);
-function assignRequests(facts, nameOf, windows) {
-  const requests = [];
-  const activity = /* @__PURE__ */ new Map();
-  const bySession = /* @__PURE__ */ new Map();
-  const assign = (request, dispatch, turn, time) => {
-    const change = turn && changeAt(turn, time);
-    requests.push({ request, dispatch, turn, change, window: change === null ? null : windowsAt(windows.get(change) ?? [], time).active });
-  };
-  for (const s of facts.mains) {
-    const turns = turnsOf(s, nameOf, windows);
-    bySession.set(s.session, turns);
-    const within = (t, time) => t.start <= time && time < t.next;
-    for (const t of turns)
-      activity.set(t, { turn: t, records: s.times.filter((x) => within(t, x)), questions: s.questions.filter((q) => within(t, q.start)), calls: s.shellCalls.filter((c) => within(t, c.time)) });
-    for (const r of s.requests) assign(r, null, turnAt(turns, r.time), r.time);
-  }
-  for (const d of facts.dispatches) {
-    const turn = turnOfDispatch(d, bySession);
-    if (turn) {
-      const a = activity.get(turn);
-      a.records = [...a.records, ...d.times].sort((x, y) => x - y);
-    }
-    for (const r of d.requests) assign(r, d, turn, d.first);
-  }
-  return { requests, activity };
-}
-
-// src/usage/baseline.ts
-var NO_REQUEST = "no request of it was found in the session transcripts";
-function baselineEntries(i) {
-  if (i.rows.length === 0) return { entries: [], reason: null };
-  if (i.timed.failure !== null) return { entries: null, reason: i.timed.failure };
-  const windows = new Set(i.windows);
-  if (!i.assignment.requests.some((r) => r.window !== null && windows.has(r.window))) return { entries: null, reason: NO_REQUEST };
-  const entries2 = [];
-  for (const event of eventsOfRows(i.rows, i.timed.times))
-    entries2.push(buildEntry({ change: i.change, event, baseline: true, windows: i.windows, assignment: i.assignment, earlier: [...i.record, ...entries2], unreadable: i.unreadable }));
-  return { entries: entries2, reason: null };
-}
-function appendBaseline(root, change, entries2) {
-  if (readRecord2(root).entries.some((e) => e.change === change)) return 0;
-  appendEntries(root, entries2);
-  return entries2.length;
-}
 
 // src/usage/history.ts
 import { spawnSync as spawnSync4 } from "node:child_process";
@@ -14529,6 +14455,78 @@ function stateAt(c, t) {
   });
   const active = (c.created === null || c.created <= t) && !stopped && (!c.archived || past.includes(false));
   return { active, approved };
+}
+
+// src/usage/index.ts
+import { existsSync as existsSync25, readdirSync as readdirSync10, readFileSync as readFileSync22 } from "node:fs";
+import { join as join31 } from "node:path";
+
+// src/usage/assign.ts
+function changeOfTurn(t, previous, windows) {
+  const { prompt, named } = t;
+  const calls = t.reviseCalls.filter((c) => (windows.get(c.change) ?? []).some((w) => w.kind !== "first pass" && w.opened >= c.time && w.opened < t.next));
+  const opensByPrompt = (w) => w.opened === prompt.time && prompt.command === (w.kind === "first pass" ? "/architect:ideate" : "/architect:revise") && (w.kind !== "first pass" || w.phase === "00-ideation");
+  const own = named !== null && ((windows.get(named) ?? []).some((w) => isOpenAt(w, prompt.time) || opensByPrompt(w)) || calls.some((c) => c.change === named));
+  return [{ from: prompt.time, change: own ? named : previous }, ...calls.map((c) => ({ from: c.time, change: c.change }))];
+}
+var changeAt = (t, time) => (t.changes.filter((s) => s.from <= time).at(-1) ?? t.changes[0]).change;
+function turnsOf(s, nameOf, windows) {
+  const turns = [];
+  let previous = null;
+  s.prompts.forEach((prompt, i) => {
+    const next = s.prompts[i + 1]?.time ?? Infinity;
+    const reviseCalls = s.shellCalls.filter((c) => c.time >= prompt.time && c.time < next && c.change !== null && (c.verb === "change revise" || c.verb === "gate record" && c.decision === "revise")).map((c) => ({ time: c.time, change: c.change }));
+    const changes = changeOfTurn({ prompt, next, named: nameOf(prompt), reviseCalls }, previous, windows);
+    previous = changes.at(-1).change;
+    turns.push({ session: s.session, start: prompt.time, next, changes });
+  });
+  return turns;
+}
+var turnAt = (turns, time) => turns.find((t) => t.start <= time && time < t.next) ?? null;
+var turnOfDispatch = (d, turnsBySession) => turnAt(turnsBySession.get(d.session) ?? [], d.first);
+function assignRequests(facts, nameOf, windows) {
+  const requests = [];
+  const activity = /* @__PURE__ */ new Map();
+  const bySession = /* @__PURE__ */ new Map();
+  const assign = (request, dispatch, turn, time) => {
+    const change = turn && changeAt(turn, time);
+    requests.push({ request, dispatch, turn, change, window: change === null ? null : windowsAt(windows.get(change) ?? [], time).active });
+  };
+  for (const s of facts.mains) {
+    const turns = turnsOf(s, nameOf, windows);
+    bySession.set(s.session, turns);
+    const within = (t, time) => t.start <= time && time < t.next;
+    for (const t of turns)
+      activity.set(t, { turn: t, records: s.times.filter((x) => within(t, x)), questions: s.questions.filter((q) => within(t, q.start)), calls: s.shellCalls.filter((c) => within(t, c.time)) });
+    for (const r of s.requests) assign(r, null, turnAt(turns, r.time), r.time);
+  }
+  for (const d of facts.dispatches) {
+    const turn = turnOfDispatch(d, bySession);
+    if (turn) {
+      const a = activity.get(turn);
+      a.records = [...a.records, ...d.times].sort((x, y) => x - y);
+    }
+    for (const r of d.requests) assign(r, d, turn, d.first);
+  }
+  return { requests, activity };
+}
+
+// src/usage/baseline.ts
+var NO_REQUEST = "no request of it was found in the session transcripts";
+function baselineEntries(i) {
+  if (i.rows.length === 0) return { entries: [], reason: null };
+  if (i.timed.failure !== null) return { entries: null, reason: i.timed.failure };
+  const windows = new Set(i.windows);
+  if (!i.assignment.requests.some((r) => r.window !== null && windows.has(r.window))) return { entries: null, reason: NO_REQUEST };
+  const entries2 = [];
+  for (const event of eventsOfRows(i.rows, i.timed.times))
+    entries2.push(buildEntry({ change: i.change, event, baseline: true, windows: i.windows, assignment: i.assignment, earlier: [...i.record, ...entries2], unreadable: i.unreadable }));
+  return { entries: entries2, reason: null };
+}
+function appendBaseline(root, change, entries2) {
+  if (readRecord2(root).entries.some((e) => e.change === change)) return 0;
+  appendEntries(root, entries2);
+  return entries2.length;
 }
 
 // src/usage/naming.ts
@@ -15191,6 +15189,24 @@ function revisionImpact(ctx) {
   const i = impact(ctx.changeDir, ctx.phase);
   return i ? impactLines(i) : ["Impact since last approval: unknown (approvals.json has no per-ID hashes for this phase)"];
 }
+function correctionCheck(ctx, s) {
+  const rows = gateLogRows(s.text);
+  const open2 = PHASES2.some((p) => phaseStatus(s, p) === "in-revision" && rows.filter((r) => r.phase === p && r.event === "revise").at(-1)?.opens === "correction");
+  if (!open2) return [];
+  const approvals = readApprovals(ctx.changeDir);
+  const graph = buildChangeGraph(ctx.changeDir);
+  const added = [];
+  const removed = [];
+  for (const p of PHASES2) {
+    const ids2 = approvals[p]?.ids;
+    if (!ids2) continue;
+    const c = changedIds(ctx.changeDir, p, ids2, graph);
+    added.push(...c.added.map((id) => `${id} (${p})`));
+    removed.push(...c.removed.map((id) => `${id} (${p})`));
+  }
+  const parts = [...added.length > 0 ? [`added ${added.join(", ")}`] : [], ...removed.length > 0 ? [`removed ${removed.join(", ")}`] : []];
+  return [`Correction check: ${parts.join(" · ") || "pass"}`];
+}
 function gateSummary(ctx) {
   const s = readChange(ctx.changeDir);
   const t = buildTrace(ctx.changeDir);
@@ -15226,8 +15242,9 @@ function gateSummary(ctx) {
     `Open markers: ${markerText}`,
     `Stale: ${stale ? "yes" : "no"} · Previous approval: ${previous}`,
     "Proposed waivers: (none)",
-    // A phase in revision also shows what changed since its last approval (C001-REQ-813).
-    ...status2 === "in-revision" ? revisionImpact(ctx) : []
+    // A phase in revision or stale also shows what changed since its last approval (C001-REQ-813, C004-REQ-311).
+    ...status2 === "in-revision" || status2 === "stale" ? revisionImpact(ctx) : [],
+    ...correctionCheck(ctx, s)
   ].join("\n");
 }
 var takeUsage = (ctx, hook, event) => {

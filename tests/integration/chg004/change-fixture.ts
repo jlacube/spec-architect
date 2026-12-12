@@ -281,5 +281,35 @@ export function gateLog(f: Pick<ChangeFixture, "read">): string[][] {
 /** The status of each phase in `change.md`. */
 export const phaseStatus = (f: Pick<ChangeFixture, "read">, phase: string): string | undefined => new RegExp(`^  ${phase}: \\{ status: ([a-z-]+)`, "m").exec(f.read("change.md"))?.[1];
 
+/** The open correction of `CAP-03-gates/acceptance.md`: the approved fixture after a revise of 10-spec of kind correction. */
+export function openCorrection(): ChangeFixture {
+  const f = approvedFixture();
+  mustRun(f, "change", "revise", "001", "10-spec", "--kind", "correction", "--reason", "retention 45 days");
+  return f;
+}
+
+/** "30 days" replaced by "45 days" in C001-REQ-101 and C001-T-001. */
+export function days45(f: ChangeFixture): void {
+  f.edit(REQUIREMENTS, "keep an export file 30 days", "keep an export file 45 days");
+  f.edit("20-plan/50-tasks/T-001-retention.md", "Keep the export file 30 days.", "Keep the export file 45 days.");
+}
+
+/** The approved fixture before its 20-plan approval: 10-spec approved, the plan written and 20-plan in review. */
+export function planInReview(): ChangeFixture {
+  const f = approvedSpecFixture();
+  for (const [file, text] of Object.entries(PLAN)) {
+    mkdirSync(dirname(join(f.dir, file)), { recursive: true });
+    writeFileSync(join(f.dir, file), text);
+  }
+  f.edit("change.md", "  20-plan: { status: not-started", "  20-plan: { status: in-review");
+  return f;
+}
+
+/** The summary lines of `sdd gate show 001 <phase>`. */
+export const summary = (f: ChangeFixture, phase: string): string[] => mustRun(f, "gate", "show", "001", phase).stdout.trimEnd().split("\n");
+
+/** The correction check line of a summary, or undefined. */
+export const correctionCheck = (lines: readonly string[]): string | undefined => lines.find((l) => l.startsWith("Correction check: "));
+
 /** The pack files of change 001, without `.gitignore`. */
 export const packFiles = (f: ChangeFixture): string[] => (existsSync(join(f.dir, "packs")) ? readdirSync(join(f.dir, "packs")).filter((n) => n !== ".gitignore").sort() : []);

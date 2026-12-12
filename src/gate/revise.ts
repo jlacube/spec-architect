@@ -175,10 +175,9 @@ export function impact(changeDir: string, phase: string): Impact | null {
   if (!before) return null;
   const graph = buildChangeGraph(changeDir);
   const c = changedIds(changeDir, phase, before, graph);
-  const changed = new Set([...c.added, ...c.removed, ...c.modified]);
-  const downstream = new Set<string>();
-  for (const e of graph.edges) if (e.context === "text" && changed.has(e.to) && !changed.has(e.from)) downstream.add(e.from);
-  return { ...c, downstream: sorted(downstream) };
+  // The linked IDs of the changed IDs, both directions (C004-IF-004 §3, C004-IF-005 §1).
+  const downstream = new Set([...linkedIds(graph, [...c.added, ...c.modified, ...c.removed]).values()].flat());
+  return { ...c, downstream: [...downstream].sort(compareIds) };
 }
 
 /** The impact as the lines appended to the gate summary. */

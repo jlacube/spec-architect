@@ -16,8 +16,10 @@ import { markers, type Marker } from "../trace/open-items.ts";
 import { appendGateLog, GATES, setPhase, setPhaseStatus, setTopLevel, waiversYaml, type Waiver } from "../workspace/change-md.ts";
 import { isoDate } from "../workspace/change.ts";
 import { criticFindings, type CriticFinding } from "./critic-parse.ts";
-import { PHASES, phaseFiles, phaseHash, recordApproval } from "./hash.ts";
-import { impact, impactLines } from "./revise.ts";
+import { buildChangeGraph } from "../model/graph.ts";
+import { gateLogRows } from "../usage/history.ts";
+import { PHASES, phaseFiles, phaseHash, readApprovals, recordApproval } from "./hash.ts";
+import { changedIds, impact, impactLines } from "./revise.ts";
 import { appendUsageEntry, usageCell, usageForGateEvent, type GateEventInput } from "../usage/index.ts";
 
 export interface GateContext {
@@ -59,6 +61,30 @@ function revisionImpact(ctx: GateContext): string[] {
   return i ? impactLines(i) : ["Impact since last approval: unknown (approvals.json has no per-ID hashes for this phase)"];
 }
 
+/**
+ * The correction check (C004-REQ-303, C004-IF-005 §1) while a correction is open on the change: a phase is `in-revision`
+ * and its last Revise row records the kind `correction` (a Revise row without a kind reads as `revision`). `pass` when
+ * no phase has an ID added or removed since its last approval, else each added and removed ID with its phase.
+ */
+function correctionCheck(ctx: GateContext, s: ChangeState): string[] {
+  const rows = gateLogRows(s.text);
+  const open = PHASES.some((p) => phaseStatus(s, p) === "in-revision" && rows.filter((r) => r.phase === p && r.event === "revise").at(-1)?.opens === "correction");
+  if (!open) return [];
+  const approvals = readApprovals(ctx.changeDir);
+  const graph = buildChangeGraph(ctx.changeDir);
+  const added: string[] = [];
+  const removed: string[] = [];
+  for (const p of PHASES) {
+    const ids = approvals[p]?.ids;
+    if (!ids) continue;
+    const c = changedIds(ctx.changeDir, p, ids, graph);
+    added.push(...c.added.map((id) => `${id} (${p})`));
+    removed.push(...c.removed.map((id) => `${id} (${p})`));
+  }
+  const parts = [...(added.length > 0 ? [`added ${added.join(", ")}`] : []), ...(removed.length > 0 ? [`removed ${removed.join(", ")}`] : [])];
+  return [`Correction check: ${parts.join(" · ") || "pass"}`];
+}
+
 /** The C001-IF-13 §1 summary. */
 export function gateSummary(ctx: GateContext): string {
   const s = readChange(ctx.changeDir);
@@ -98,8 +124,9 @@ export function gateSummary(ctx: GateContext): string {
     `Open markers: ${markerText}`,
     `Stale: ${stale ? "yes" : "no"} · Previous approval: ${previous}`,
     "Proposed waivers: (none)",
-    // A phase in revision also shows what changed since its last approval (C001-REQ-813).
-    ...(status === "in-revision" ? revisionImpact(ctx) : []),
+    // A phase in revision or stale also shows what changed since its last approval (C001-REQ-813, C004-REQ-311).
+    ...(status === "in-revision" || status === "stale" ? revisionImpact(ctx) : []),
+    ...correctionCheck(ctx, s),
   ].join("\n");
 }
 
