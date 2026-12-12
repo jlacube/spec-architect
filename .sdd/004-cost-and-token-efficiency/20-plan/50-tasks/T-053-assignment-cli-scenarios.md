@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-04
-status: in-progress
+status: done
 depends_on: [C004-T-015]
 implements: [C004-REQ-105, C004-REQ-107, C004-REQ-108, C004-REQ-109, C004-REQ-110]
 satisfies_ac: [C004-AC-105.1, C004-AC-107.1, C004-AC-108.1, C004-AC-109.1, C004-AC-110.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-109, C004-TS-110, C004-TS-111, C004-TS-112, C004-TS-150, C
 components: [C004-COMP-002, C004-COMP-006]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 0302f4e, completed_at: 2026-12-12, notes: "22 scenarios as CLI tests (39 cases) pass; no stage needed a fix; naming and turn rules unchanged; added a tests-only SDD_TEST_NOW clock for gate commands (out of targets, small); coverage 96.47 % lines, 84.97 % branches; npm run check green" }
 ---
 
 # C004-T-053 — CLI scenario tests of the assignment rule through gate events
