@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-04
-status: in-progress
+status: done
 depends_on: [C004-T-016]
 implements: [C004-REQ-112, C004-REQ-113, C004-REQ-116]
 satisfies_ac: [C004-AC-112.1, C004-AC-113.1, C004-AC-116.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-128, C004-TS-129, C004-TS-130, C004-TS-131, C004-TS-132, C
 components: [C004-COMP-001, C004-COMP-006, C004-COMP-007]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 90f924b, completed_at: 2026-12-12, notes: "sdd estimate prints the range from the record only, labels few data and no recorded change, and with reading on the measured open window; TS-128 to TS-132 and row 1 of TS-154 pass; writes nothing; npm run check green" }
 ---
 
 # C004-T-017 — Estimator and `sdd estimate`
