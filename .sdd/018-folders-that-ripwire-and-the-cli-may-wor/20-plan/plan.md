@@ -351,7 +351,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** 3 runs, 0 facts without a result, scratch folders removed; letters: fact 1 A, fact 2 A, fact 3 B (SAFETY.md 8 in T-012), fact 4 A; lists C and D none, no defect; independent review passed; 8.3 names of C: checked by dir /x (fsutil needs elevation)
 
 ### C018-T-002 — The sentence on `--cwd` in the conventions
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M1
 - **Depends on:** none
 - **Implements:** C018-REQ-101
@@ -375,7 +375,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The sentence states the three points of C018-DOD-009 and names no host tool
   - [ ] Lines 13 and 16 to 18 are unchanged and the file has as many lines as before
   - [ ] The commit is an ancestor of the first commit of `C004-T-022`
-- **Completed at:** —
+- **Completed at:** 2026-12-12
+- **Commit:** 1a52373
+- **Notes:** sentence inside line 15, file still 156 lines, lines 13 and 16-18 unchanged; wiring, skills-portability and TS-1126 tests pass; structure and target checks 0 findings; npm run check green; before C004-T-020 and C004-T-022
 
 ### C018-T-003 — Name and agent-folder module
 - **Status:** todo
