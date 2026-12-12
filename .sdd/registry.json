@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-11T22:34:30Z",
+  "generated_at": "2026-12-12T07:08:47Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3845,6 +3845,46 @@
           "status": "closed",
           "resolution": "Row 3 of C010-REQ-506 names what passes, part by part, instead of the shapes that Git Bash changes; examples in C010-TS-519",
           "closed_at": "2026-12-10"
+        },
+        {
+          "id": "D-002",
+          "ref": "C010-IF-011",
+          "summary": "CHG-018 (G2 256cc5c): the Allowed: text of C010-IF-011 section 5 still allows sdd serena-launch with --user-data; C018-REQ-105 refuses serena-launch for agents (C018-IF-001 summary text). Fix before the CHG-010 tasks on src/hooks/guard-bash.ts start.",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-11",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        },
+        {
+          "id": "D-003",
+          "ref": "C010-REQ-505",
+          "summary": "CHG-018 (G2 256cc5c): C010-REQ-505 would override refusal reasons that CHG-018 sets (e.g. row 5 of the C018-IF-001 refusal texts, session folder in an agent folder). Align its reasons with C018-REQ-101/102/103/105 before the CHG-010 tasks on src/hooks/guard-bash.ts start.",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-11",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        },
+        {
+          "id": "D-004",
+          "ref": "C010-REQ-411",
+          "summary": "CHG-018 (G2 256cc5c): C010-REQ-411 wants one error naming every cause at the gate commit, while C018-REQ-107 (HEAD file or any .git entry in the change folder) runs first and stops. Settle the order and the message before the CHG-010 tasks on src/gate/commit.ts start.",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-11",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        },
+        {
+          "id": "D-005",
+          "ref": "C010-REQ-410",
+          "summary": "CHG-018 (G2 256cc5c): C010-REQ-410 changes the gate commit so the CHG-018 glossary row Gate commit (Domain notes of the CHG-018 spec) becomes inexact. Align the row or the requirement when CHG-010 is revised.",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-11",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []
@@ -4204,12 +4244,12 @@
         },
         "10-spec": {
           "status": "approved",
-          "approved_hash": "sha256:277a35537983fa3a2fdaec04f467b3519a9ee181eedaf7f6c5ded64b1900ed58",
-          "approved_at": "2026-12-11",
+          "approved_hash": "sha256:a2566950ce4883fed709dd3a7edca8d240384dd7716c02b8a7aba23cc4226505",
+          "approved_at": "2026-12-12",
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "not-started",
+          "status": "draft",
           "approved_hash": null,
           "approved_at": null,
           "approved_by": null
@@ -4218,14 +4258,25 @@
       "implementation": {
         "status": "not-started",
         "tasks": {
-          "total": 1,
+          "total": 14,
           "done": 0,
           "blocked": 0,
           "in_progress": 0
         },
         "last_report": null
       },
-      "defects": [],
+      "defects": [
+        {
+          "id": "D-001",
+          "ref": "C018-REQ-103",
+          "summary": "Link gap of refusal row 9 (C018-IF-001): on Linux and macOS ripwire follows a symbolic link before '..', so a path word like link/../x through a link in the repository can open a folder outside the repository, against G-2. Row 9 checks the path as written and after links only; add the physical-path reading. P-01 chose to revise the spec now (Q-linkgap-01, 20-plan questions log).",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-12",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        }
+      ],
       "waivers": []
     }
   ]

@@ -168,12 +168,31 @@ Items that the requirements settle (`../change.md`, "Carried into the specificat
 
 ## Requirements
 
-**Words.** "Agent folder" and "session folder": ideation §1 (Context). A path **lies in an agent folder** when, joined to the session folder, it
-has a segment `.sdd`, or a segment `agent-memory` directly after a segment `.claude`, as written or after `..` segments, short names, symbolic
-links and junctions are resolved; the agent folder itself counts. This is the test of C013-REQ-109, widened from a file below such a folder
+**Words.** "Agent folder" and "session folder": ideation §1 (Context). A path, joined to a start (below), has three **readings**, those in
+which the path guard reads a write target (C001-REQ-1104): **as written**, where each `..` takes away the segment written before it; **after
+links**, the reading as written with its symbolic links, junctions and short names resolved; and **physical**, where the segments are taken one
+at a time from the session folder with its links resolved, and each link is resolved when it is met, so that a `..` after a link leads to the
+parent of the link's target, as Linux and macOS open a path: `link/../x` names `x` beside the target of `link` (D-001). A path **lies in an
+agent folder** when one of its readings has a segment `.sdd`, or a segment `agent-memory` directly after a segment `.claude`; the agent folder
+itself counts. This is the test of C013-REQ-109, widened from a file below such a folder
 to the folder itself (ideation §8; critic CR-8; E-14, E-116). The **workspace root** of a command of the sdd CLI is the folder that holds the
-`.sdd/` folder that the sdd CLI finds for the command, from its `--cwd`, else from the session folder (E-18, E-19). **Path words** of
-ripwire and ast-grep: C018-REQ-103.
+`.sdd/` folder that the sdd CLI finds for the command, from its `--cwd`, else from the session folder (E-18, E-19), looked for from each
+start. **Path words** of ripwire and ast-grep: C018-REQ-103.
+
+A reading starts from the session folder as given. On Linux and macOS the sdd CLI takes the session folder after links as its own folder
+(`process.cwd()`), applies a `--cwd` word to it, resolves the data folder of `sdd serena-config` against it and looks for its workspace
+from there (`src/cli.ts:6`, `src/cli/run.ts:151`, `src/cli/commands.ts` › `serenaDataDir()`, `src/workspace/find.ts:6`), and `node`
+loads the script word of `node <path>/sdd.mjs` from that folder too (Q-linkgap-03). So there four things have two **starts**, the session
+folder as given and that folder after links: the readings of a `--cwd` word (C018-REQ-101), the search for the workspace root
+(C018-REQ-102), the readings of the data folder of `sdd serena-config` (C018-REQ-105) and those of the script word of
+`node <path>/sdd.mjs` (C013-REQ-109). A test that refuses from one start refuses the command (Q-linkgap-02, Q-linkgap-03): a `--cwd`
+folder or the script word lies in an agent folder, a `--cwd` folder of a writing subcommand lies outside the repository root, and a data
+folder of `sdd serena-config` lies inside the repository, when it does from one start, and a workspace root must be found from each start.
+Each reading from a start is compared with the repository root in the reading that C018-IF-001 gives ("Starts", "Root"), so that the
+comparison refuses no `--cwd` folder that lies inside the repository and lets no data folder of `sdd serena-config` that lies inside it
+pass (`90-critic-report.md`, CR-15). Where the session folder holds no link, the two starts are one. On Windows, and for the path words
+of ripwire and ast-grep, the session folder as given is the one start; the physical reading starts from the session folder after links in
+every case.
 
 A word that **the bash guard cannot resolve** is, on Windows, one that is drive-relative (`C:x`) or a device path (`\\.\x`), or that has a
 segment, the drive letter apart, that holds a `:`, ends in `.` or a blank, or is a reserved device name such as `NUL`, `CON` or `COM1`, in
@@ -227,13 +246,13 @@ makes, where no earlier check refuses the command first.
 | C002-REQ-503 | "only if it matches an entry" stays true when an entry admits less; C010-REQ-501 of CHG-010 modifies this entry (E-117) | C018-REQ-102, C018-REQ-103 |
 | C013-REQ-105 | row 2 names the paths of C013-REQ-104, which C018-REQ-104 replaces; row 3 names C002-REQ-517 and C002-REQ-521, which C018-REQ-105 and C018-REQ-101 replace, and a command that no entry of the allowlist admits, which a command refused by C018-REQ-102 or C018-REQ-103 is, as these two narrow the entries of the allowlist (E-94) | C018-REQ-101 to C018-REQ-105 |
 | C013-REQ-107 | its statements 1, 3 and 5 hold with the wider places; the new texts of `SAFETY.md`, of the conventions skill (E-40) and of the glossary rows (E-63) are items of `dod.md` (Context, "Requirement budget"; E-115) | none |
-| C013-REQ-109 | its text stays; its test grows to the folder itself (E-116) | C018-REQ-101, C018-REQ-102, C018-REQ-103 |
+| C013-REQ-109 | its text stays; its test grows to the folder itself (E-116), and on Linux and macOS it reads the script word of `node <path>/sdd.mjs` from both starts ("Words"; Q-linkgap-03): the second start resolves the symbolic links of the session folder, which its text names, and only refuses more | C018-REQ-101, C018-REQ-102, C018-REQ-103 |
 
 ### C018-REQ-101 — `--cwd` of an `sdd` subcommand: no agent folder, and the repository for a writing one
 - **Delta:** MODIFIED C002-REQ-521
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF an Architect agent requests an `sdd` subcommand, as a bare `sdd` command or through `node <path>/sdd.mjs`, with an option `--cwd` before the first word `--` whose folder lies in an agent folder or whose word the bash guard cannot resolve, or, for a writing subcommand, whose folder resolves neither to the repository root nor to a folder under it, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001` and a reason that names the folder, or the word that it cannot resolve, and, for an agent folder, what passes instead.
-- **Rationale:** G-1; Q-cwdrule-01 ("Refuse agent folders"); ideation §8, "`--cwd`": the test for an agent folder holds for every subcommand and for each `--cwd`, written `--cwd <dir>` or `--cwd=<dir>`, and the rule of C002-REQ-521 for a writing subcommand stays beside it (Q-guards-05 of CHG-002). The writing subcommands, the repository root and the resolution of a folder are those of C002-IF-008 §1.1 and §1.2 (E-112). With an agent folder as `--cwd`, git would run in a folder that agents write, and a nested `.sdd/` there would become the workspace (E-33; `../change.md`, Inherited scope). The sentence of C002-REQ-521 "Subcommands that write no file keep `--cwd` unrestricted" no longer holds for agent folders; C004-IF-006, a draft of CHG-004, says the same of `changes` and `estimate` (E-122) and is corrected at its next revision (ideation §5, "Later"). A reading subcommand keeps folders outside the repository (non-goal 4); its `--cwd` is judged as it stands once its quotes are taken away, and C013-REQ-102 and C013-REQ-103 refuse what a shell or the start file of `sdd` would rewrite. On Windows a `--cwd` word that the bash guard cannot resolve ("Words") is refused for every subcommand, also outside the repository, as `sdd lint 001 --cwd C:/work/notes.`: Windows opens such a word as another path than the one written, and the path guard refuses such a path for a write (E-102). The sdd CLI has no rule of its own (non-goal 3; E-18). What passes instead (G-7; texts in Interfaces): `--change <NNN>` in place of a change folder, and the full ID for `sdd task set`, which has no `--change` (critic CR-11). The allowed case that flips: `BG-360` (E-110). Paths that Git Bash changes: C018-REQ-104. Corpus cases: C018-NFR-001.
+- **Statement:** IF an Architect agent requests an `sdd` subcommand, as a bare `sdd` command or through `node <path>/sdd.mjs`, with an option `--cwd` before the first word `--` whose word the bash guard cannot resolve, or whose folder, read from one of its starts (Words), lies in an agent folder or, for a writing subcommand, resolves neither to the repository root nor to a folder under it, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001` and a reason that names the folder, or the word that it cannot resolve, and, for an agent folder, what passes instead.
+- **Rationale:** G-1; Q-cwdrule-01 ("Refuse agent folders"); ideation §8, "`--cwd`": the test for an agent folder holds for every subcommand and for each `--cwd`, written `--cwd <dir>` or `--cwd=<dir>`, and the rule of C002-REQ-521 for a writing subcommand stays beside it (Q-guards-05 of CHG-002). The writing subcommands, the repository root and the resolution of a folder are those of C002-IF-008 §1.1 and §1.2 (E-112). With an agent folder as `--cwd`, git would run in a folder that agents write, and a nested `.sdd/` there would become the workspace (E-33; `../change.md`, Inherited scope). The sentence of C002-REQ-521 "Subcommands that write no file keep `--cwd` unrestricted" no longer holds for agent folders; C004-IF-006, a draft of CHG-004, says the same of `changes` and `estimate` (E-122) and is corrected at its next revision (ideation §5, "Later"). A reading subcommand keeps folders outside the repository (non-goal 4); its `--cwd` is judged as it stands once its quotes are taken away, and C013-REQ-102 and C013-REQ-103 refuse what a shell or the start file of `sdd` would rewrite. On Windows a `--cwd` word that the bash guard cannot resolve ("Words") is refused for every subcommand, also outside the repository, as `sdd lint 001 --cwd C:/work/notes.`: Windows opens such a word as another path than the one written, and the path guard refuses such a path for a write (E-102). The sdd CLI has no rule of its own (non-goal 3; E-18). On Linux and macOS it applies a leading `..` to the session folder after links (`src/cli.ts:6`, `src/cli/run.ts:151`), so a session folder that holds a link could make `--cwd ../x` lie inside the repository from the folder as given and outside it from the folder that the sdd CLI uses; the folder is therefore read from both starts ("Words"; Q-linkgap-02), which only refuses more. A folder inside the repository from both starts stays allowed, also where the session folder is given through a link: each reading is compared with the repository root in the reading that C018-IF-001 gives ("Starts", "Root"), so `sdd trace 001 --write --cwd /tmp/repo/src` in a session folder given as `/tmp/repo` on macOS, which links `/tmp` to `/private/tmp`, passes as today (`90-critic-report.md`, CR-15). What passes instead (G-7; texts in Interfaces): `--change <NNN>` in place of a change folder, and the full ID for `sdd task set`, which has no `--change` (critic CR-11). The allowed case that flips: `BG-360` (E-110). Paths that Git Bash changes: C018-REQ-104. Corpus cases: C018-NFR-001.
 - **Stories:** C018-US-101, C018-US-103
 - **Priority:** Must
 - **Acceptance:** C018-AC-101.1, C018-AC-101.2, C018-AC-101.3
@@ -242,8 +261,8 @@ makes, where no earlier check refuses the command first.
 ### C018-REQ-102 — A session in an agent folder keeps only the `node` form of the sdd CLI
 - **Delta:** ADDED
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF an Architect agent requests a command while the session folder lies in an agent folder, and the first program of the command is other than the sdd CLI started as `node <path>/sdd.mjs` with a workspace root that lies in no agent folder, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001`, or with rule `GUARD-BASH-002` where a pipe follows it, and a reason that names the session folder and says that a session started in the repository root passes.
-- **Rationale:** G-1 and G-2 on the session folder; ideation §8, "Session folder"; critic CR-3: git, ripwire without a path, ast-grep and `sdd` work in the session folder, which no rule judges today (E-16). A bare `sdd` is refused there, because on Windows its start file can look for `node` in the session folder first, where agents write (critic CR-14). A session started in a change folder keeps the `node` form, since the workspace root found from there is the repository (critic report, "Answers from round 2", item 1), and loses git, ast-grep, ripwire and the version probes, as G-6 names on purpose (critic CR-15). A command for which the sdd CLI finds no workspace root is refused here. In a session folder that lies in no agent folder nothing changes, also without a workspace (ideation §8). The sdd MCP server works in the workspace root (E-31), so there this rule refuses only a workspace root inside an agent folder. The rule narrows the entries of the allowlist and stands beside C002-REQ-503 (table above). Rule numbers as in C013-REQ-109. Corpus cases: C018-NFR-001.
+- **Statement:** IF an Architect agent requests a command while the session folder lies in an agent folder, and the first program of the command is other than the sdd CLI started as `node <path>/sdd.mjs` with a workspace root, found from each start (Words), that lies in no agent folder, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001`, or with rule `GUARD-BASH-002` where a pipe follows it, and a reason that names the session folder and says that a session started in the repository root passes.
+- **Rationale:** G-1 and G-2 on the session folder; ideation §8, "Session folder"; critic CR-3: git, ripwire without a path, ast-grep and `sdd` work in the session folder, which no rule judges today (E-16). A bare `sdd` is refused there, because on Windows its start file can look for `node` in the session folder first, where agents write (critic CR-14). A session started in a change folder keeps the `node` form, since the workspace root found from there is the repository (critic report, "Answers from round 2", item 1), and loses git, ast-grep, ripwire and the version probes, as G-6 names on purpose (critic CR-15). A command for which no workspace root is found from one of its starts is refused here. On Linux and macOS the sdd CLI looks for its workspace from the session folder after links (`src/cli.ts:6`, `src/workspace/find.ts:6`), so the root is looked for from both starts and each root found is tested ("Words"; Q-linkgap-02); the script word of the `node` form takes the test of C013-REQ-109 from both starts as well (Q-linkgap-03; table above). In a session folder that lies in no agent folder nothing changes, also without a workspace (ideation §8). The sdd MCP server works in the workspace root (E-31), so there this rule refuses only a workspace root inside an agent folder. The rule narrows the entries of the allowlist and stands beside C002-REQ-503 (table above). Rule numbers as in C013-REQ-109. Corpus cases: C018-NFR-001.
 - **Stories:** C018-US-101, C018-US-103
 - **Priority:** Must
 - **Acceptance:** C018-AC-102.1, C018-AC-102.2, C018-AC-102.3, C018-AC-102.4
@@ -251,15 +270,15 @@ makes, where no earlier check refuses the command first.
 ### C018-REQ-103 — Path words of ripwire and ast-grep
 - **Delta:** ADDED
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF an Architect agent requests a ripwire command whose path word is a web address, is a word that the bash guard cannot resolve, or names no existing file or folder that lies inside the repository root and in no agent folder, or an ast-grep command with a path word that the bash guard cannot resolve or that lies in an agent folder, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001`, or with rule `GUARD-BASH-002` where a pipe follows it, and a reason that names the path word and the cause.
-- **Rationale:** G-2; Q-ripwirepath-01 ("Inside repository"); ideation §8, "ripwire" and "ast-grep". ripwire runs git in the folder that it is given and downloads a repository for a web address (C018-R-001 §4); the bash guard reads no path word today (E-10, E-97). A web address ("Path words") is refused as such, before the file system is read, so also where a folder of that spelling exists, as for `git@github.com:x/../src` or `github.com:x/../src` with `src` present on Linux or macOS, where no later check refuses it (critic CR-9, CR-13). Its forms hold the four prefixes that C018-R-001 §4 records for ripwire 0.6.5: `https://`, `http://`, `ssh://` and `git@`. That note did not read the argument parser of ripwire (confidence medium), so it does not show which other words ripwire takes for an address. The forms therefore take, by C018-CON-05, every word that git reads as a remote address: a scheme before `://`, and the ssh form without a scheme, `[<user>@]<host>:<path>`, which git takes for ssh when no `/` stands before the first `:`, with or without a user name (critic CR-13, which takes the rule from git-clone, "GIT URLS"). The text before the `:` needs two characters, so that a drive letter of Windows, as in `C:/repo/src`, makes no web address. A folder whose name holds a `:`, which Linux and macOS allow, stays reachable through a word with a `/` before that `:`, as `./a:b`, the spelling that git reads as a local path. On Windows the third form of "Path words" refuses one kind of word that the other checks let pass: a word with the prefix `\\?\` before a drive letter, `:` and a separator, as `\\?\C:\repo\src`, which `ambiguousWindowsPath()` does not flag and `normalisePath()` reads without the prefix, so that only refusal row 6 refuses it (Interfaces). The form keeps that word, since the guards refuse when in doubt (C018-CON-05), and the agent can give the same path without the prefix. Each other word of the third form is a word that the bash guard cannot resolve ("Words"). No allowed case is lost: no ripwire path word of the corpora holds a `:` (critic CR-13; critic report, Points of re-review 2, item 1). On Windows a path word that the bash guard cannot resolve ("Words") is refused before a name is compared, also where it lies in the repository and in no agent folder, as `src.` with `src` present: Windows opens it as `src`, and the path guard refuses such a path for a write (E-102). The rule on ast-grep goes one step beyond the option chosen in Q-scope-01: it takes ast-grep from the candidate rejected there, whose reason is untested for ast-grep (critic CR-13, CR-17; E-84). No allowed ast-grep case is lost, since all name `src` or `lib` (E-90). `BG-076` and `BG-441` stay allowed: every fixture that decides them holds `src` and `src/a.ts` (critic CR-16 b; E-69 to E-74, E-77). The archived C001-IF-07 §3.1 says that the bash guard cannot tell a file from a folder (E-123); the Interfaces of this spec state what changes. The rule narrows the ripwire and ast-grep entries of the allowlist (table above). Paths that Git Bash changes: C018-REQ-104. OpenCode: a row of the table of gaps, since a glob cannot know the repository root (E-17). Corpus cases: C018-NFR-001.
+- **Statement:** IF an Architect agent requests a ripwire command whose path word is a web address, is a word that the bash guard cannot resolve, or in one of its readings (Words) names no existing file or folder that lies inside the repository root and in no agent folder ("Path words"), or an ast-grep command with a path word that the bash guard cannot resolve or that lies in an agent folder, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001`, or with rule `GUARD-BASH-002` where a pipe follows it, and a reason that names the path word and the cause.
+- **Rationale:** G-2; Q-ripwirepath-01 ("Inside repository"); ideation §8, "ripwire" and "ast-grep". ripwire runs git in the folder that it is given and downloads a repository for a web address (C018-R-001 §4); the bash guard reads no path word today (E-10, E-97). Inside the repository means inside in every reading in which ripwire may open the path word, the physical one included, which it opens on Linux and macOS ("Words", "Path words"; D-001, Q-linkgap-01 in `../20-plan/questions-log.md`); refusal row 9 of Interfaces gives the reason. A word whose physical reading meets a name that does not exist or an entry that the bash guard cannot resolve names nothing ("Path words"), and refusal row 10 refuses it, as the guards refuse when in doubt (C018-CON-05). A web address ("Path words") is refused as such, before the file system is read, so also where a folder of that spelling exists, as for `git@github.com:x/../src` or `github.com:x/../src` with `src` present on Linux or macOS, where no later check refuses it (critic CR-9, CR-13). Its forms hold the four prefixes that C018-R-001 §4 records for ripwire 0.6.5: `https://`, `http://`, `ssh://` and `git@`. That note did not read the argument parser of ripwire (confidence medium), so it does not show which other words ripwire takes for an address. The forms therefore take, by C018-CON-05, every word that git reads as a remote address: a scheme before `://`, and the ssh form without a scheme, `[<user>@]<host>:<path>`, which git takes for ssh when no `/` stands before the first `:`, with or without a user name (critic CR-13, which takes the rule from git-clone, "GIT URLS"). The text before the `:` needs two characters, so that a drive letter of Windows, as in `C:/repo/src`, makes no web address. A folder whose name holds a `:`, which Linux and macOS allow, stays reachable through a word with a `/` before that `:`, as `./a:b`, the spelling that git reads as a local path. On Windows the third form of "Path words" refuses one kind of word that the other checks let pass: a word with the prefix `\\?\` before a drive letter, `:` and a separator, as `\\?\C:\repo\src`, which `ambiguousWindowsPath()` does not flag and `normalisePath()` reads without the prefix, so that only refusal row 6 refuses it (Interfaces). The form keeps that word, since the guards refuse when in doubt (C018-CON-05), and the agent can give the same path without the prefix. Each other word of the third form is a word that the bash guard cannot resolve ("Words"). No allowed case is lost: no ripwire path word of the corpora holds a `:` (critic CR-13; critic report, Points of re-review 2, item 1). On Windows a path word that the bash guard cannot resolve ("Words") is refused before a name is compared, also where it lies in the repository and in no agent folder, as `src.` with `src` present: Windows opens it as `src`, and the path guard refuses such a path for a write (E-102). The rule on ast-grep goes one step beyond the option chosen in Q-scope-01: it takes ast-grep from the candidate rejected there, whose reason is untested for ast-grep (critic CR-13, CR-17; E-84). No allowed ast-grep case is lost, since all name `src` or `lib` (E-90). `BG-076` and `BG-441` stay allowed: every fixture that decides them holds `src` and `src/a.ts` (critic CR-16 b; E-69 to E-74, E-77). The archived C001-IF-07 §3.1 says that the bash guard cannot tell a file from a folder (E-123); the Interfaces of this spec state what changes. The rule narrows the ripwire and ast-grep entries of the allowlist (table above). Paths that Git Bash changes: C018-REQ-104. OpenCode: a row of the table of gaps, since a glob cannot know the repository root (E-17). Corpus cases: C018-NFR-001.
 - **Stories:** C018-US-101, C018-US-103
 - **Priority:** Must
 - **Acceptance:** C018-AC-103.1, C018-AC-103.2, C018-AC-103.3, C018-AC-103.4, C018-AC-103.5
 
 Path words, as this requirement reads them:
 
-- For ripwire, the path word is the one word that is not empty and does not start with `-` (C001-IF-07 §3.1; E-97); the value of an option such as `--test-gate=<file>` is none. It must exist and lie inside the repository root both as written and after links are resolved, as a `--cwd` folder must (C002-IF-008 §1.2, rule 1). Without a path word ripwire works in the session folder, which C018-REQ-102 judges.
+- For ripwire, the path word is the one word that is not empty and does not start with `-` (C001-IF-07 §3.1; E-97); the value of an option such as `--test-gate=<file>` is none. In each of its three readings (Words), as written, after links and physical, it must name an existing file or folder that lies inside the repository root. The physical reading counts, since ripwire opens it on Linux and macOS: with `link` a link in the repository to a folder outside it, `link/../x` lies inside the repository as written and after links, and opens a folder outside it (D-001; refusal row 9). A path word **names nothing** when its reading after links does not exist, or when its physical reading, taking the segments one at a time, meets a name that does not exist, not even as a link, or an entry that the bash guard cannot resolve, such as a link whose target is missing, a loop of links or an entry that the guard may not read: the bash guard cannot show that such a word leads to an existing place of the repository, and refuses it (refusal row 10; C018-CON-05). So `missing/../src`, where `missing` does not exist, names nothing, although it reads `src` as written and after links. The rule goes beyond that of a `--cwd` folder of a writing subcommand, which is tested as written and after links, from each of its starts (C002-IF-008 §1.2, rule 1; C018-REQ-101). The three readings are tested on every system, as the path guard tests them; on Windows, which takes each `..` away before it follows a link, the physical reading can only refuse more: a word with a `..` after a link, a junction, a name that does not exist or an entry that the bash guard cannot resolve, in the word or in the session folder, which Windows would open as an existing place inside the repository. No ripwire path word of the corpora holds a `..`. Without a path word ripwire works in the session folder, which C018-REQ-102 judges.
 - For ast-grep, a path word is each word after `ast-grep run` that is no option and no value of `--pattern`, `-p`, `--lang` or `-l` (E-84).
 - A path word is judged as it stands once its quotes and escapes are taken away, so `ripwire 'app/[id]'` passes where that folder exists (ideation §8; critic CR-9).
 - A **web address** is a path word in one of these three forms, each told from the word alone:
@@ -311,8 +330,8 @@ On other systems `/c/repo/x` is an ordinary path, and nothing changes.
 ### C018-REQ-105 — No start of Serena by an agent, and the data of `serena-config` outside the repository
 - **Delta:** MODIFIED C002-REQ-517
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF an Architect agent requests, as a bare `sdd` command or through `node <path>/sdd.mjs`, `sdd serena-launch`, or `sdd serena-config` with a data-folder argument other than the option `--user-data` or a folder that resolves outside the current repository, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001` and a reason that names the subcommand and what passes instead.
-- **Rationale:** G-4; Q-scope-01 ("All four"); ideation §8, "Serena": `serena-launch` becomes a subcommand that agents may not run, as `install copilot` is. The words after `--` reach Serena unread (E-13, E-29), and whether the files of a folder can make Serena start a program was not examined (ideation §2, route 4); no agent text needs the subcommand. The host starts Serena from its own configuration, which the bash guard does not see (critic CR-10), so that start keeps working (G-6; ideation §4.2 item 6). `serena-config` keeps the rule of C002-REQ-517 (Q-guards-04 of CHG-002; C002-IF-008 §1.1) and is the one allowed writer of a fixed file outside the repository (critic CR-16 a; E-78 to E-82; non-goal 4); C002-REQ-515 and C002-REQ-516 stay (E-113). What passes instead (G-7; texts in Interfaces): for `serena-launch`, that the host starts Serena; the fixed reason of a refused row names `install` today (E-131), and the list of what is allowed loses `serena-launch` (E-67, E-131). The allowed cases that flip: the ten `serena-launch` cases among the 197 of C013-TS-124, `BG-675` and `BG-768` (E-111). OpenCode: the generated rules deny `sdd serena-launch` in every form (E-124). Corpus cases: C018-REQ-110.
+- **Statement:** IF an Architect agent requests, as a bare `sdd` command or through `node <path>/sdd.mjs`, `sdd serena-launch`, or `sdd serena-config` with a data-folder argument other than the option `--user-data` or a folder that resolves outside the current repository from each of its starts (Words), THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001` and a reason that names the subcommand and what passes instead.
+- **Rationale:** G-4; Q-scope-01 ("All four"); ideation §8, "Serena": `serena-launch` becomes a subcommand that agents may not run, as `install copilot` is. The words after `--` reach Serena unread (E-13, E-29), and whether the files of a folder can make Serena start a program was not examined (ideation §2, route 4); no agent text needs the subcommand. The host starts Serena from its own configuration, which the bash guard does not see (critic CR-10), so that start keeps working (G-6; ideation §4.2 item 6). `serena-config` keeps the rule of C002-REQ-517 (Q-guards-04 of CHG-002; C002-IF-008 §1.1) and is the one allowed writer of a fixed file outside the repository (critic CR-16 a; E-78 to E-82; non-goal 4); C002-REQ-515 and C002-REQ-516 stay (E-113). On Linux and macOS the sdd CLI resolves the data folder against the session folder after links (`src/cli/commands.ts` › `serenaDataDir()`, `src/cli.ts:6`), so a session folder that holds a link could make `sdd serena-config ../x` lie outside the repository from the folder as given and inside it from the folder that the sdd CLI uses, and have the configuration of Serena written into the repository; the folder is therefore read from both starts ("Words"; Q-linkgap-03), which only refuses more. What passes instead (G-7; texts in Interfaces): for `serena-launch`, that the host starts Serena; the fixed reason of a refused row names `install` today (E-131), and the list of what is allowed loses `serena-launch` (E-67, E-131). The allowed cases that flip: the ten `serena-launch` cases among the 197 of C013-TS-124, `BG-675` and `BG-768` (E-111). OpenCode: the generated rules deny `sdd serena-launch` in every form (E-124). Corpus cases: C018-REQ-110.
 - **Stories:** C018-US-101, C018-US-103
 - **Priority:** Must
 - **Acceptance:** C018-AC-105.1, C018-AC-105.2, C018-AC-105.3, C018-AC-105.4
@@ -393,8 +412,11 @@ command tool of the sdd MCP server the session folder is the folder from which t
 
 - **Windows:** as REF-WIN decides it, short names, junctions and the real letter case of NTFS included.
 - **Linux:** bash guard rows only, through the option `windows: false` of C013-IF-001, which turns off step 2 of C018-IF-001 as a system
-  other than Windows does. The option is read by step 2 only, so a Linux row holds no word that `ambiguousWindowsPath()` flags, except a
-  web address, which row 6 of the refusal texts refuses before that function is read (C018-TS-150).
+  other than Windows does, and which gives a `--cwd` word, the search for the workspace root, the data folder of `sdd serena-config` and
+  the script word of `node <path>/sdd.mjs` their second start, the session folder after links (Requirements, "Words"; Q-linkgap-02,
+  Q-linkgap-03), as Linux and macOS do (C018-TS-156 to C018-TS-160). `ambiguousWindowsPath()` reads
+  the platform of the process, not the option, so a Linux row holds no word that it flags, except a web address, which row 6 of the
+  refusal texts refuses before that function is read (C018-TS-150).
 - **any system:** the spelling of the row exists in the fixture only as the row writes it (Fixtures, `{cased}` and the change folder
   `018-x`), so no real reading gives the name back in another spelling and only the comparison of names (Requirements, "Names") can refuse
   the row. That the comparison gives the same result whatever platform the process reports is C018-TS-148 and C018-TS-149 (unit).
@@ -405,11 +427,18 @@ built sdd CLI, in that folder. No row is typed in a live session or given to the
 - **The guard fixture** extends that of `tests/guards/forms.ts` (E-74). `{repo}` is its repository root and holds `.git/`; `.sdd/` with the
   change folders `001-x` and `018-x`, the folder `018-x/nested/.git/` and the link `018-x/lnk` to it, and `copy/`, which holds a `.sdd/` of its
   own with the change folder `002-y` (a workspace below `.sdd/`); `src/` with the file `src/a.ts`; `lib/`; `app/[id]/`; `docs/.sdd-notes/`;
-  `agent-memory/`; `.claude/plugins/` and `.claude/agent-memory/architect-sdd-cartographer/`; the links `link-out` to `{outside}` and
-  `link-sdd` to `{repo}/.sdd`. Beside `{repo}` lie `{outside}`, which holds `fx-data/` and the link `to-repo` to `{repo}/src`; `{other}`, the
+  `agent-memory/`; `.claude/plugins/` and `.claude/agent-memory/architect-sdd-cartographer/`; the links `link-out` to `{outside}`,
+  `link-sdd` to `{repo}/.sdd`, `link-lib` to `{repo}/lib` and `link-id` to `{repo}/app/[id]`. `{top}` is the temporary folder that holds
+  `{repo}` and the folders beside it. `{top}` is a real path: the test takes the real path of its temporary folder, as
+  `tests/guards/bash-corpus.test.ts` does (`realpathSync.native()`), since that folder may lie below a link (`os.tmpdir()` on macOS lies below
+  `/var`, a link to `/private/var`) or be written with a short name on Windows. So `{repo}` as written is its own real path, and a session
+  folder reaches the repository through a link only where a row names one. Beside `{repo}` lie the link `{repo}-link` to `{repo}`, as in
+  that test; `{outside}`, which holds `fx-data/` and the link `to-repo` to `{repo}/src`; `{other}`, the
   folder `other-repo` with a `.sdd/` of its own, so that `../other-repo` names it from `{repo}`; and `{lone}`, which holds
-  `.claude/agent-memory/x/` and no `.sdd/` on the way up. Links are junctions on Windows and symbolic links elsewhere. `/c/repo` names no
-  folder of the fixture.
+  `.claude/agent-memory/x/` and no `.sdd/` on the way up. `{top}` holds no folder `src`. Links are junctions on Windows and symbolic links
+  elsewhere. `/c/repo` names no folder of the fixture, and `{repo}` and `{top}` hold no entry `missing` or `fx-data`. The test of a row
+  of C018-TS-154, C018-TS-156, C018-TS-158 or C018-TS-159 adds to `{repo}` only the links of its own row, if the row names any, and
+  removes them after the row.
 - **`{cased}`** lies beside `{repo}` and holds no folder `.sdd`, `.claude` or `agent-memory` in any spelling. The test of a row marked "any
   system" makes in a new `{cased}` only the folders of its own row, such as `{cased}/.Sdd/001-x`. The change folder `018-x` holds at its top no
   entry whose name counts as `.git`, `HEAD` or `.gitattributes`, so the paths of the rows of C018-TS-127 marked "any system" do not exist.
@@ -503,6 +532,36 @@ Scenario Outline: C018-TS-148 — the names of an agent folder compare alike on 
 A comparison that folds letter case on Windows only, as `pathKey()` does (E-100), fails the rows with `.Sdd`, `.SDD`, `.CLAUDE` and
 `Agent-Memory` in the processes that report "linux" and "darwin".
 
+```gherkin
+Scenario Outline: C018-TS-156 — on Linux a "--cwd" word that lies in an agent folder only from the session folder after links is refused
+  Given the guard fixture on Linux, where "{repo}" holds the link "<link>" to "<target>", and "<target>" holds the link "in-id" to "{repo}/app/[id]", with the session folder "{repo}/<link>"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is denied with rule GUARD-BASH-001
+  And the reason is row 1 of the refusal texts, with the folder "<folder>"
+  Examples:
+    | link        | target                 | command                                                  | folder                      |
+    | link-claude | {repo}/.claude/plugins | sdd status --cwd in-id/../../agent-memory                | {repo}/.claude/agent-memory |
+    | link-claude | {repo}/.claude/plugins | sdd trace 001 --write --cwd in-id/../../agent-memory     | {repo}/.claude/agent-memory |
+    | link-001    | {repo}/.sdd/001-x      | node C:/p/scripts/sdd.mjs lint 001 --cwd in-id/../..     | {repo}/.sdd                 |
+```
+
+Each word holds the link `in-id` followed by `..`, so that its readings part (C018-IF-001, "Starts"):
+
+| Reading of the `--cwd` word | Rows 1 and 2 | Row 3 |
+|---|---|---|
+| as written and after links, from the session folder as given | `{repo}/agent-memory` | `{repo}` |
+| physical: from the session folder after links, `in-id` resolved to `{repo}/app/[id]` before the `..` that follow it | `{repo}/agent-memory` | `{repo}` |
+| as written and after links, from the session folder after links (the second start) | `{repo}/.claude/agent-memory` | `{repo}/.sdd` |
+
+Only the second start reaches an agent folder: the sdd CLI on Linux and macOS applies the `..` lexically to its own folder, the session
+folder after links (`src/cli.ts:6`, `src/cli/run.ts:151`), and works in the folder of the last line of the table. A test that reads the word from the
+session folder as given only, its physical reading included, allows the three rows and fails here. `{repo}/agent-memory` lies in no
+agent folder, since its parent is no `.claude`. `{repo}/.claude/plugins` lies in no agent folder, so the bare `sdd` passes step 3 of
+C018-IF-001 in the first two rows. In the last row the session folder lies in an agent folder after links, so only the `node` form passes
+step 3; the workspace root found from its `--cwd`, from `{repo}` and from `{repo}/.sdd`, is `{repo}` both times, and step 5 refuses the
+`--cwd`. The rows go to the Claude Code hook only, since the session folder of the sdd MCP server is its repository root (E-31). Where
+corpus cases of these rows run, and how a replay treats their session folder, is left to the plan.
+
 #### C018-AC-101.2 — The reason names the folder and what passes instead
 
 ```gherkin
@@ -530,7 +589,7 @@ Scenario Outline: C018-TS-104 — the command typed as the reason says passes
     | sdd task set T-001 --status done --cwd .sdd/018-x | sdd task set C018-T-001 --status done |
 ```
 
-#### C018-AC-101.3 — Folders outside agent folders keep the rule of today, and on Windows a word that the guard cannot resolve is refused for every subcommand
+#### C018-AC-101.3 — Folders outside agent folders keep the rule of today, read from each start of the `--cwd` word, and on Windows a word that the guard cannot resolve is refused for every subcommand
 
 ```gherkin
 Scenario Outline: C018-TS-105 — no agent folder: a writing subcommand inside the repository, a reading one anywhere
@@ -578,6 +637,40 @@ The row with a pipe keeps `GUARD-BASH-001` before a pipe, as Requirements, "Code
 rows are a reading subcommand whose `--cwd` lies in no agent folder and is a word that the bash guard cannot resolve (Requirements,
 "Words"): `{outside}/x.` outside the repository, `src.` inside it, which Windows opens as the existing folder `src`. They run on Windows
 (Systems), where `ambiguousWindowsPath()` flags both words, and their reason is row 4 with the word as read.
+
+```gherkin
+Scenario Outline: C018-TS-157 — on Linux a "--cwd" word of a writing subcommand must lie inside the repository from both starts
+  Given the guard fixture on <system>, with the session folder "<session>"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is <result>
+  Examples:
+    | system  | session         | command                                | result                                                                                |
+    | Linux   | {repo}/link-out | sdd trace 001 --write --cwd ..         | denied with rule GUARD-BASH-001, and the reason is row 3 of the refusal texts, with the folder "{top}" |
+    | Linux   | {repo}/link-out | sdd archive 001 --cwd ..               | denied with rule GUARD-BASH-001, and the reason is row 3 of the refusal texts, with the folder "{top}" |
+    | Windows | {repo}/link-out | sdd trace 001 --write --cwd ..         | allowed                                                                               |
+    | Linux   | {repo}/link-out | sdd status --cwd ..                    | allowed                                                                               |
+    | Linux   | {repo}/link-out | sdd trace 001 --write --cwd {repo}/src | allowed                                                                               |
+    | Linux   | {repo}/link-lib | sdd trace 001 --write --cwd ../src     | allowed                                                                               |
+    | Linux   | {repo}-link     | sdd trace 001 --write --cwd {repo}-link/src | allowed                                                                          |
+    | Linux   | {repo}-link     | sdd trace 001 --write --cwd src        | allowed                                                                               |
+    | Linux   | {repo}-link/src | sdd archive 001 --cwd {repo}-link/lib  | allowed                                                                               |
+```
+
+`link-out` is the link of the guard fixture to `{outside}`, and `link-lib` the one to `{repo}/lib`. From the session folder as given,
+`{repo}/link-out`, the word `..` names `{repo}`, the repository root, also after links; from that folder after links, `{outside}`, it names
+`{top}`, outside the repository, where the sdd CLI works on Linux and macOS (Requirements, "Words"; Q-linkgap-02). So the Linux rows with
+`..` and a writing subcommand are refused, and a test that reads the word from the folder as given only allows them and fails here. The
+repository root itself is found from the session folder as given, as today (C002-IF-008 §1.1 rule 3), so it is `{repo}`. The Windows row runs with
+`windows` true, where the guard reads the word from the session folder as given only (C018-IF-001, "Starts", "Windows"), so the same
+command passes; it checks what the guard decides there, not the folder in which the sdd CLI works on Windows, which no record of this change
+shows. Rows 4 to 6 show what keeps working: a
+reading subcommand outside the repository (non-goal 4), a word that names a folder in full, and a link in the session folder whose two
+starts give the same folder, `{repo}/src`. The last three rows reach the repository through the link `{repo}-link` (Fixtures), which leads
+to the root as `/tmp`, a link to `/private/tmp` on macOS, leads to a repository below it: the root found from the session folder as given
+is `{repo}-link`, its real path is `{repo}`, and the second start is `{repo}` or `{repo}/src`. A `--cwd` inside the repository passes, an
+absolute one written through the link as well as a relative one (C018-IF-001, "Starts", "Root"). A test that compares the lexical reading
+of an absolute word from the second start with the real path of the root refuses the rows with `{repo}-link/src` and `{repo}-link/lib`
+and fails here. The rows go to the Claude Code hook only, as those of C018-TS-156.
 
 #### C018-AC-102.1 — In a session folder that lies in an agent folder every other command is refused
 
@@ -631,7 +724,7 @@ Scenario Outline: C018-TS-146 — where an earlier check refuses first, its code
     | Windows | step 2, a path that Git Bash changes | node /c/p/scripts/sdd.mjs status | GUARD-BASH-001 | reason 2 of C013-IF-001           |
 ```
 
-#### C018-AC-102.2 — The `node` form passes only with a workspace root in no agent folder
+#### C018-AC-102.2 — The `node` form passes only with a workspace root and a script word in no agent folder
 
 ```gherkin
 Scenario Outline: C018-TS-109 — the workspace root that the sdd CLI finds decides the "node" form
@@ -660,6 +753,50 @@ finds the root `{repo}` (E-31). The two rows with a pipe follow C018-IF-001, "A 
 judges the first command only, so the `node` form passes it, and step 4 admits `head -n 5`, a pipe-only entry, but refuses `head -n 5
 notes.md`, which names a path word, with today's reason of that step. A first command other than the `node` form before a pipe is refused at
 step 3 with row 5 (C018-TS-107).
+
+```gherkin
+Scenario Outline: C018-TS-158 — on Linux the workspace root of the "node" form is looked for from the session folder as given and after links
+  Given the guard fixture on <system>, where "{repo}" holds the link "<link>" to "<target>", with the session folder "{repo}/<link>"
+  When the Claude Code hook gets the Bash command "node C:/p/scripts/sdd.mjs status"
+  Then the command is <result>
+  Examples:
+    | system  | link     | target                      | result                                                                                                |
+    | Linux   | link-y   | {repo}/.sdd/copy/.sdd/002-y | denied with rule GUARD-BASH-001, and the reason is row 5 of the refusal texts, with the session folder "{repo}/link-y" |
+    | Windows | link-y   | {repo}/.sdd/copy/.sdd/002-y | allowed                                                                                               |
+    | Linux   | link-001 | {repo}/.sdd/001-x           | allowed                                                                                               |
+```
+
+Both session folders lie in an agent folder after links, so only the `node` form passes step 3 of C018-IF-001, with a workspace root in no
+agent folder. Looked for upward from `{repo}/link-y` as given, the first folder that holds `.sdd/` is `{repo}`; from that folder after
+links, `{repo}/.sdd/copy/.sdd/002-y`, it is `{repo}/.sdd/copy`, the root that the sdd CLI uses on Linux and macOS, which lies in an agent
+folder. So the Linux row is refused (Requirements, "Words"; Q-linkgap-02), and a test that looks from the folder as given only allows it and
+fails here. The Windows row runs with `windows` true, where the guard looks for the root from the session folder as given only
+(C018-IF-001, "Starts", "Windows"), so the root is `{repo}` and the command passes; it checks what the guard decides there, not the root
+that the sdd CLI uses on Windows, which no record of this change shows.
+From `{repo}/link-001` both starts give `{repo}`, so a link in the session folder refuses nothing by itself. The rows go to the Claude Code
+hook only, as those of C018-TS-156; the sdd MCP server finds its root from the folder in which it starts (E-31), as the last two rows of
+C018-TS-109 show.
+
+```gherkin
+Scenario Outline: C018-TS-159 — on Linux the script word of the "node" form must lie in no agent folder from the session folder as given and after links
+  Given the guard fixture on Linux, where "{repo}" holds the link "<link>" to "<target>", and "<target>" holds the link "in-id" to "{repo}/app/[id]", with the session folder "{repo}/<link>"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is <result>
+  Examples:
+    | link        | target                 | command                                                    | result                          |
+    | link-claude | {repo}/.claude/plugins | node in-id/../../agent-memory/sdd.mjs status               | denied with rule GUARD-BASH-001 |
+    | link-claude | {repo}/.claude/plugins | node in-id/../../agent-memory/sdd.mjs status \| head -n 5  | denied with rule GUARD-BASH-002 |
+    | link-lib    | {repo}/lib             | node ../.claude/plugins/architect/scripts/sdd.mjs status   | allowed                         |
+```
+
+In the first two rows the script word reads `{repo}/agent-memory/sdd.mjs` from the session folder as given, as written and after links,
+and also physically, where `in-id` is resolved to `{repo}/app/[id]` before the `..` that follow it; none of these lies in an agent folder.
+From the session folder after links, `{repo}/.claude/plugins`, the second start, it reads `{repo}/.claude/agent-memory/sdd.mjs`, the file
+that `node` loads on Linux and macOS (Requirements, "Words"; Q-linkgap-03). So the rows are refused (C013-REQ-109, with the code of a pipe
+in the second row), and a test that reads the script word from the session folder as given only, its physical reading included, allows
+them and fails here. The session folder lies in no agent folder, so step 3 of C018-IF-001 gives the refusal of C013-REQ-109, not row 5.
+The last row is a link in the session folder whose two starts give the same file, `{repo}/.claude/plugins/architect/scripts/sdd.mjs`,
+which lies in no agent folder. The rows go to the Claude Code hook only, as those of C018-TS-156.
 
 #### C018-AC-102.3 — In a session folder that lies in no agent folder nothing changes
 
@@ -776,7 +913,8 @@ existing folder leads back to `{repo}/src`, as its `..` cancels the segment befo
 `deploy@example.com:x`, `github.com:x`); a folder whose own name holds a `:` cannot exist on NTFS. These rows show that row 6 is given where
 a file or folder of the repository answers to the word, since the test for a web address reads no file and comes before rows 7 to 10.
 
-Each form of "Path words" (C018-REQ-103) has rows that only it decides. `git@x/../src` fits the second form only: without that form no
+The second and the third form of "Path words" (C018-REQ-103) each have rows that only they decide; the first form lies within the third
+("Path words"), so both decide its rows, such as `https://../src`. `git@x/../src` fits the second form only: without that form no
 check refuses it, since no reading flags it and `{repo}/src` passes rows 7 to 10. `deploy@example.com:x/../src` and `github.com:x/../src`
 fit the third form only, the ssh form without a scheme, `[<user>@]<host>:<path>`, with a user other than `git` and with no user: without
 that form the sdd MCP server and the Linux rows on REF-WIN give row 7, since `ambiguousWindowsPath()` reads the platform of the process,
@@ -842,6 +980,55 @@ Scenario Outline: C018-TS-147 — where an earlier check refuses first, its code
 
 "Step <n>" in C018-TS-146 and C018-TS-147 is a step of C018-IF-001, "Order of the checks".
 
+```gherkin
+Scenario Outline: C018-TS-153 — a link in the repository to a folder outside it, followed by "..", leads the path word out of the repository
+  Given the guard fixture on <system>, with the session folder "{repo}"
+  When <caller> gets the Bash command "<command>"
+  Then the command is denied with rule GUARD-BASH-001
+  And the reason is row 9 of the refusal texts, with the path word "<word>" and the folder "<folder>"
+  Examples:
+    | system  | caller                                 | links on the way                              | command                                     | word                         | folder           |
+    | Windows | the Claude Code hook                   | one, back to a name of the repository         | ripwire link-out/../src --hotspots          | link-out/../src              | {top}/src        |
+    | Windows | the command tool of the sdd MCP server | one, back to a name of the repository         | ripwire link-out/../src --hotspots          | link-out/../src              | {top}/src        |
+    | Linux   | the Claude Code hook                   | one, back to a name of the repository         | ripwire link-out/../src --hotspots          | link-out/../src              | {top}/src        |
+    | Windows | the Claude Code hook                   | one, into another repository                  | ripwire link-out/../other-repo --hotspots   | link-out/../other-repo       | {other}          |
+    | Windows | the command tool of the sdd MCP server | two, each resolved before the ".." after it   | ripwire link-out/to-repo/../../src --hotspots | link-out/to-repo/../../src | {top}/src        |
+```
+
+Read as written, and after links are resolved with the `..` segments taken away first, each word names `{repo}/src` or `{repo}/other-repo`,
+inside the repository; only the physical reading of C018-IF-001 ("The test for an agent folder", step 3), which resolves each link in order
+before the `..` that follows it, leaves the repository: `link-out` is `{outside}`, whose parent is `{top}`, and in the last row `to-repo`
+is `{repo}/src`, whose parent's parent is `{top}`. So a test that reads only the lexical and the real reading allows the rows with `src`, as
+`{repo}/src` exists, and gives row 10 for the row with `other-repo`; both fail here. The folder is named in the physical reading, the reading
+in which the test found it (Interfaces, placeholder `<folder>`). The rows hold on REF-WIN, although Windows itself takes the `..` away before
+it opens the path: the guard reads the physical reading on every system, and ripwire on Linux or macOS opens that reading (D-001). Every word
+starts with a letter and holds none of `=`, `,`, `;`, `:`, `'` and `"`, so step 2 lets it pass on the hook (C018-REQ-104, shape b). The
+links are the junctions of the guard fixture; no row needs a file symbolic link.
+
+```gherkin
+Scenario Outline: C018-TS-154 — a name on the way that the walk does not find, or a link that it cannot resolve, refuses the path word with row 10
+  Given the guard fixture on Windows, with the session folder "{repo}"
+  And "{repo}" holds <entry>
+  When the Claude Code hook and the command tool of the sdd MCP server each get the Bash command "<command>"
+  Then each time the command is denied with rule GUARD-BASH-001
+  And the reason is row 10 of the refusal texts, with the path word "<word>" and the folder "<folder>"
+  Examples:
+    | entry                                                                              | command                             | word               | folder            |
+    | the junction "link-gone" to the folder "{top}/gone", which is removed after the junction is made | ripwire link-gone/../src --hotspots | link-gone/../src   | {repo}/link-gone  |
+    | the junction "link-loop" whose target is "{repo}/link-loop" itself                 | ripwire link-loop/../src --hotspots | link-loop/../src   | {repo}/link-loop  |
+    | no entry "missing" (a missing name)                                                | ripwire missing/../src --hotspots   | missing/../src     | {repo}/missing    |
+```
+
+Read as written and after links are resolved with the `..` segments taken away first, each word names `{repo}/src`, which exists inside the
+repository and in no agent folder, so rows 8 and 9 do not refuse it; only the walk of the physical reading meets the first segment, and finds
+there an entry that it cannot resolve (the target of `link-gone` is gone, `link-loop` leads to itself) or a missing name (`missing`). The
+walk keeps that segment as it stands and goes on to `{repo}/src`, so the physical reading lies inside the repository too, and row 10 refuses
+the word, since the guards refuse what they cannot read (C018-CON-05; Interfaces, row 10). The folder is the first entry at which the walk
+found no name or could not resolve one (Interfaces, placeholder `<folder>`). A test that takes the link as an ordinary folder, or skips a
+missing name before a `..`, and goes on to `{repo}/src` allows the rows and fails here. Linux and macOS open none of these words, since they
+resolve each segment before the `..` after it. Both links are junctions, which need neither Developer Mode nor elevation (Fixtures, "Host
+capabilities"); the row with `missing` adds no entry.
+
 #### C018-AC-103.2 — An ast-grep path word in an agent folder, or one that the guard cannot resolve, is refused
 
 ```gherkin
@@ -891,6 +1078,22 @@ Scenario Outline: C018-TS-115 — path words that stay allowed
     | ast-grep: a neighbour of an agent folder         | ast-grep run --pattern 'f($A)' --lang ts .claude/plugins     |
     | ast-grep: no path word                           | ast-grep run --pattern 'f($A)' --lang ts                     |
 ```
+
+```gherkin
+Scenario Outline: C018-TS-155 — a link to a folder of the repository, followed by "..", keeps the path word inside
+  Given the guard fixture on Windows, with the session folder "{repo}"
+  When the Claude Code hook and the command tool of the sdd MCP server each get the Bash command "<command>"
+  Then each time the command is allowed
+  Examples:
+    | why                                                                  | command                            |
+    | the physical reading is the reading as written: "{repo}/src"         | ripwire link-lib/../src --hotspots |
+    | the physical reading "{repo}/app" differs from the written "{repo}"  | ripwire link-id/.. --hotspots      |
+```
+
+A link followed by `..` is no cause of refusal by itself: `link-lib` is `{repo}/lib`, whose parent is `{repo}`, and `link-id` is
+`{repo}/app/[id]`, whose parent is `{repo}/app`. Each reading of C018-IF-001 ("The test for an agent folder", step 3) names an existing
+folder inside the repository root and in no agent folder, so none of rows 6 to 10 refuses the word. A test that refuses every link before a
+`..` fails here.
 
 #### C018-AC-103.4 — `BG-076` and `BG-441` keep their allowed verdict in every fixture that decides them
 
@@ -1045,7 +1248,7 @@ Scenario Outline: C018-TS-121 — every start of Serena through the sdd CLI
 
 The first four rows are the four `serena-launch` cases that C018-REQ-110 asks for; the third is the command of `BG-768` (E-111).
 
-#### C018-AC-105.2 — `sdd serena-config` keeps the rule of its data folder
+#### C018-AC-105.2 — `sdd serena-config` keeps the rule of its data folder, read from each start
 
 ```gherkin
 Scenario Outline: C018-TS-122 — "--user-data" or a folder outside the repository, as written and after links are resolved
@@ -1066,6 +1269,29 @@ Scenario Outline: C018-TS-122 — "--user-data" or a folder outside the reposito
     | Bash       | sdd serena-config {outside}/to-repo                       | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
     | Bash       | node C:/p/scripts/sdd.mjs serena-config {repo}/src        | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
 ```
+
+```gherkin
+Scenario Outline: C018-TS-160 — on Linux the data folder of "sdd serena-config" must lie outside the repository from the session folder as given and after links
+  Given the guard fixture on Linux, with the session folder "<session>"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is <result>
+  Examples:
+    | session         | command                                                | result                                                                                              |
+    | {repo}/link-id  | sdd serena-config ../../fx-data                        | denied with rule GUARD-BASH-001, and the reason is row 13 of the refusal texts, with the folder "{repo}/fx-data" |
+    | {repo}/link-id  | node C:/p/scripts/sdd.mjs serena-config ../../fx-data  | denied with rule GUARD-BASH-001, and the reason is row 13 of the refusal texts, with the folder "{repo}/fx-data" |
+    | {repo}/link-id  | sdd serena-config --user-data                          | allowed                                                                                             |
+    | {repo}/link-id  | sdd serena-config {outside}/fx-data                    | allowed                                                                                             |
+    | {repo}/link-lib | sdd serena-config ../../fx-data                        | allowed                                                                                             |
+```
+
+`link-id` is the link of the guard fixture to `{repo}/app/[id]`, and `link-lib` the one to `{repo}/lib`; the rows add no link. From the
+session folder as given, `{repo}/link-id`, the word `../../fx-data` names `{top}/fx-data`, outside the repository, also after links; from
+that folder after links, `{repo}/app/[id]`, the second start, it names `{repo}/fx-data`, inside the repository, the folder against which
+the sdd CLI resolves the word on Linux and macOS (C018-IF-001, "Starts"; Q-linkgap-03). So the first two rows
+are refused, and a test that reads the data folder from the session folder as given only allows them and fails here. The data folder
+takes the lexical and the real reading from each start and no physical reading (C018-IF-001, "Readings of the further tests"). The last
+three rows show what keeps working: `--user-data`, a folder named in full outside the repository, and a link in the session folder whose
+two starts give the same folder, `{top}/fx-data`. The rows go to the Claude Code hook only, as those of C018-TS-156.
 
 ```gherkin
 Scenario: C018-TS-123 — the Serena step of the doctor and of init stays allowed
@@ -1582,11 +1808,11 @@ a refusal of the sdd CLI leaves. "Authorization" is the set of callers: the rule
 
 | REQ | happy | alternate | boundary | error | authorization | concurrency/idempotency | abuse |
 |---|---|---|---|---|---|---|---|
-| C018-REQ-101 | TS-101 | TS-103, TS-104, TS-105 | TS-101 (a folder below `.sdd/` that does not exist, a workspace below `.sdd/`, a second `--cwd`), TS-105 (`.claude`, `agent-memory` at the root, `.sdd-notes`, after the first `--`) | TS-106 | TS-101 (three callers, two shells) | n/a | TS-102, TS-148 (the comparison on every platform), TS-106 (on Windows, a word that the guard cannot resolve outside agent folders) |
-| C018-REQ-102 | TS-107 | TS-109 | TS-109 (session in `.sdd` itself, workspace below `.sdd/`, no workspace, a pipe-only entry after the `node` form), TS-110 | TS-107 (before a pipe: `GUARD-BASH-002`), TS-109 (after the `node` form, a later part that is no pipe-only entry), TS-146 (an earlier check refuses first) | TS-107, TS-109 (two hooks and the sdd MCP server), TS-111 (OpenCode) | n/a | TS-108 |
-| C018-REQ-103 | TS-112, TS-114 | TS-115 | TS-115, TS-116, TS-151, TS-112 (a drive letter before `://` is no scheme), TS-152 (a `/` before the first `:` makes no web address) | TS-112 (does not exist; before a pipe), TS-114 (before a pipe), TS-147 (an earlier check refuses first) | TS-112, TS-114 (hook and sdd MCP server), TS-145 (three callers), TS-117 (OpenCode) | n/a | TS-113, TS-150 (web addresses in each of the three forms, the ssh form without a scheme with another user and with none, each leading to an existing folder when read as a path, and the prefix `\\?\` before a drive letter on the hook and the sdd MCP server), TS-112, TS-114 (on Windows, words that the guard cannot resolve outside agent folders) |
+| C018-REQ-101 | TS-101, TS-156 | TS-103, TS-104, TS-105 | TS-101 (a folder below `.sdd/` that does not exist, a workspace below `.sdd/`, a second `--cwd`), TS-105 (`.claude`, `agent-memory` at the root, `.sdd-notes`, after the first `--`), TS-157 (with `windows` true the guard reads one start; a link in the session folder whose two starts give the same folder; a reading subcommand outside the repository from the second start; a session folder reached through a link to the root, with an absolute and a relative `--cwd` inside the repository) | TS-106, TS-157 (row 3 from the session folder after links) | TS-101 (three callers, two shells) | n/a | TS-102, TS-148 (the comparison on every platform), TS-106 (on Windows, a word that the guard cannot resolve outside agent folders), TS-156 (on Linux, a link in the word followed by `..`, which leads into an agent folder from the session folder after links only, not physically), TS-157 (on Linux, a session folder that holds a link, through which `..` leads out of the repository) |
+| C018-REQ-102 | TS-107 | TS-109 | TS-109 (session in `.sdd` itself, workspace below `.sdd/`, no workspace, a pipe-only entry after the `node` form), TS-110, TS-158 (with `windows` true the guard looks from one start; a link whose two starts find the same root), TS-159 (a link whose two starts give the same script word) | TS-107 (before a pipe: `GUARD-BASH-002`), TS-109 (after the `node` form, a later part that is no pipe-only entry), TS-146 (an earlier check refuses first), TS-159 (a script word in an agent folder before a pipe: `GUARD-BASH-002`) | TS-107, TS-109 (two hooks and the sdd MCP server), TS-111 (OpenCode) | n/a | TS-108, TS-158 (on Linux, a session folder that holds a link, from which the sdd CLI finds a workspace root in an agent folder), TS-159 (on Linux, a script word that lies in an agent folder from the session folder after links only, not physically) |
+| C018-REQ-103 | TS-112, TS-114, TS-153 | TS-115, TS-155 | TS-115, TS-116, TS-151, TS-112 (a drive letter before `://` is no scheme), TS-152 (a `/` before the first `:` makes no web address), TS-155 (a link followed by `..` that stays inside) | TS-112 (does not exist; before a pipe), TS-114 (before a pipe), TS-147 (an earlier check refuses first), TS-154 (a link that the walk of the physical reading cannot resolve, or a missing name before a `..`: row 10, C018-CON-05) | TS-112, TS-114, TS-153, TS-154, TS-155 (hook and sdd MCP server), TS-145 (three callers), TS-117 (OpenCode) | n/a | TS-153 (a link out of the repository before `..`, one and two links, into another repository), TS-113, TS-150 (web addresses in each of the three forms, the ssh form without a scheme with another user and with none, each leading to an existing folder when read as a path, and the prefix `\\?\` before a drive letter on the hook and the sdd MCP server), TS-112, TS-114 (on Windows, words that the guard cannot resolve outside agent folders) |
 | C018-REQ-104 | TS-118 | TS-119 | TS-118 (shapes a to c and `_x/y`), TS-119 (PowerShell, other systems) | TS-120 | TS-119 (sdd MCP server), TS-141 | n/a | TS-118 (`\/`, `a=/`, `(/`, `é/`) |
-| C018-REQ-105 | TS-121 | TS-122, TS-123, TS-124 | TS-121 (no further word), TS-122 (`{repo}/../fx-data`) | TS-120, TS-122 (folder inside the repository) | TS-121 (three callers, two shells), TS-145 (`BG-664`), TS-125 (OpenCode) | n/a | TS-121 (`${CLAUDE_PLUGIN_DATA}`, the line of `.mcp.json`), TS-122 (link from outside into the repository) |
+| C018-REQ-105 | TS-121 | TS-122, TS-123, TS-124 | TS-121 (no further word), TS-122 (`{repo}/../fx-data`), TS-160 (a link in the session folder whose two starts give the same folder) | TS-120, TS-122 (folder inside the repository), TS-160 (inside the repository from the session folder after links) | TS-121 (three callers, two shells), TS-145 (`BG-664`), TS-125 (OpenCode) | n/a | TS-121 (`${CLAUDE_PLUGIN_DATA}`, the line of `.mcp.json`), TS-122 (link from outside into the repository), TS-160 (on Linux, a session folder that holds a link, through which `..` leads into the repository) |
 | C018-REQ-106 | TS-126 | TS-127 (memory folder) | TS-128 | TS-128 (outside the allowed folders: reason of today) | TS-126 (three writers), TS-129 (OpenCode) | n/a | TS-127, TS-149 (the comparison on every platform) |
 | C018-REQ-107 | TS-130 | TS-133 | TS-132 (folder `head`, `HEAD.md`), TS-130 (five folders deep) | TS-130 (state unchanged; unreadable folder) | n/a: the sdd CLI holds the check for every caller, whoever made the entry (ideation §4.2 item 3) | TS-133 | TS-131, TS-149 (the comparison on every platform) |
 | C018-REQ-108 | TS-134 | TS-136 (no key) | TS-136 (`..`, dots, dashes) | TS-135 | n/a: the sdd CLI holds the check for every caller (ideation §4.2 item 3) | TS-134 (run and dry run refuse alike) | TS-134 |
@@ -1645,8 +1871,9 @@ C013-REQ-109 already does (E-14) and get no threshold of their own. Two NFRs are
 ## Domain notes
 
 No entity and no state machine. The system names in the statements, bash guard, path guard and sdd CLI, stand in
-`../../_constitution/glossary.md`; none is added. Whether a path lies in an agent folder, the workspace root, the words that the bash guard
-cannot resolve and the comparison of names are defined once, in Requirements ("Words", "Names"); the path words and the web address in
+`../../_constitution/glossary.md`; none is added. The readings of a path and their starts, whether a path lies in an agent folder, the
+workspace root, the words that the bash guard cannot resolve and the comparison of names are defined once, in Requirements ("Words",
+"Names"); the path words and the web address in
 C018-REQ-103 ("Path words"). The rows of the glossary delta for these terms link those definitions.
 
 **Glossary delta.** The archive of a lite change carries no glossary rows: `planArchive()` reads only `10-spec/40-domain/glossary-delta.md`
@@ -1657,7 +1884,8 @@ E-63.
 |---|---|---|
 | Agent folder | A folder `.sdd`, or a folder `agent-memory` that lies directly in a folder `.claude`, wherever it lies, with everything below it: the folders in which the path guard lets Architect agents write (C001-REQ-1103), and the same folders of any other workspace, worktree or repository. The test of C013-REQ-109, widened by C018-REQ-101 to C018-REQ-103, tells whether a path lies in one | new |
 | Session folder | The folder in which the host runs a command of an Architect agent: the `cwd` of the hook input (C001-IF-07 §1); for the command tool of the sdd MCP server, the server repository root (E-31) | new |
-| Workspace root | The folder that holds the `.sdd/` folder that the sdd CLI finds for a command, upward from its `--cwd`, else from the session folder (`src/workspace/find.ts`) | new |
+| Reading | One of the three ways in which the guards read a path joined to a start: as written, each `..` taking away the segment written before it; after links, that reading with its links, junctions and short names resolved; and physical, each link resolved where the walk meets it, so that a `..` after a link leads to the parent of the link's target, as Linux and macOS open a path. A path lies in an agent folder when one of its readings does. The definitions, and the starts from which a `--cwd` word, the script word of `node <path>/sdd.mjs`, the data folder of `sdd serena-config` and the workspace root are read: CHG-018 spec, Requirements, "Words" | new |
+| Workspace root | The folder that holds the `.sdd/` folder that the sdd CLI finds for a command, upward from its `--cwd`, else from its own folder: the session folder, taken after links on Linux and macOS (`src/cli.ts:6`, `src/workspace/find.ts`) | new |
 | Path word | A word of a ripwire or ast-grep command that names the file or folder the program works on (C018-REQ-103) | new |
 | Web address | A path word that the bash guard takes for the address of a remote repository, told from the word alone by the three forms of C018-REQ-103 ("Path words"): a scheme before `://`, a word that starts with `git@`, and git's ssh form without a scheme; as `https://github.com/example/repo`, `git@github.com:example/repo.git` and `github.com:example/repo.git`, and not `C:/repo/src`, whose `C` is a drive letter of Windows. The bash guard refuses a web address as the ripwire path word without reading the file system (C018-REQ-103) | new |
 | Word that the bash guard cannot resolve | On Windows, a word that Windows opens as another path than the one written, or as a device, as `src.` opens `src`; none on other systems. For the `--cwd` of a writing `sdd` subcommand the words of C002-IF-008 §1.2 rule 2 count as well. The bash guard refuses such a `--cwd` word or path word before it compares a name (C018-REQ-101, C018-REQ-103). The shapes: CHG-018 spec, Requirements, "Words" | new |
@@ -1676,10 +1904,12 @@ E-63.
 
 Three deltas to contracts in force; what they do not state stays as it is. C001-IF-07:
 `../../_archive/001-architect-agent-suite/10-spec/50-interfaces/hooks-contract.md`. C002-IF-008:
-`../../_archive/002-multi-platform-targets/10-spec/50-interfaces/hooks-contract-delta.md`. C013-IF-001: Interfaces of
+`../../_archive/002-multi-platform-targets/10-spec/50-interfaces/hooks-contract-delta.md`. C002-IF-009:
+`../../_archive/002-multi-platform-targets/10-spec/50-interfaces/verification-records.md`. C013-IF-001 and C013-IF-002: Interfaces of
 `../../_archive/013-git-option-hole-in-the-command-filter/10-spec/spec.md`. The codes are those of Requirements, "Codes". The error catalogue
 of the sdd CLI (C001 `errors.md` §1, mirrored by `src/cli/errors.ts`) keeps every row: the new refusals fill the placeholder `<reason>` of
-`ERR-CLI-018` and one entry of `<list>` of `ERR-CLI-009` (E-119, E-130). No option, argument, exit code or field of the hook input is added.
+`ERR-CLI-018` and one entry of `<list>` of `ERR-CLI-009` (E-119, E-130). No option, argument, exit code or field of the hook input is added;
+the option `windows` of `decideBash()` gains a meaning (C018-IF-001, "Contract texts that change").
 
 ### Refusal texts
 
@@ -1694,7 +1924,10 @@ The frames stay:
 Placeholders of the reasons:
 
 - `<subcommand>`: the subcommand as the lookup of the CLI reads it, the first word after the CLI prefix with the second for a group (`gate show`, `task set`);
-- `<folder>`: the folder or path, resolved, in the reading in which the test found it (lexical first, then real, then physical), as the `--cwd` reasons of today show it;
+- `<folder>`: the folder or path, resolved, in the reading in which the test found it (lexical first, then real, from the session folder as
+  given and then, for a word with two starts, from that folder after links; physical last; C018-IF-001, "Starts"), as the `--cwd` reasons of today show it;
+  for row 10, the real reading where it does not exist, else the first entry at which the walk of the physical reading found no name or
+  could not resolve one (C018-IF-001, "The test for an agent folder", step 3);
 - `<word>`: the word as read; `<program>`: `ripwire` or `ast-grep`; `<session>`: the session folder, normalised;
 - `<why>`: the text that `ambiguousWindowsPath()` returns (`src/io/paths.ts:153`);
 - `<segment>`: the segment as the path spells it; `<entry>`: the path of the entry relative to the workspace root, with `/`; `<value>`: the `capability` value as a JSON string;
@@ -1705,19 +1938,19 @@ so each message stays one line.
 
 | Row | Code | Trigger | Reason, exact text |
 |---|---|---|---|
-| 1 | `GUARD-BASH-001` | C018-REQ-101: a `--cwd` folder of any subcommand, before the first `--`, lies in an agent folder; a subcommand other than `task set` | `sdd <subcommand> with --cwd in an agent folder (<folder>); give --change <NNN> in place of a change folder, or leave --cwd out` |
+| 1 | `GUARD-BASH-001` | C018-REQ-101: a `--cwd` folder of any subcommand, before the first `--`, lies in an agent folder in one of its readings from one of its starts (C018-IF-001, "Starts"); a subcommand other than `task set` | `sdd <subcommand> with --cwd in an agent folder (<folder>); give --change <NNN> in place of a change folder, or leave --cwd out` |
 | 2 | `GUARD-BASH-001` | as row 1, for `task set`, which has no `--change` (critic CR-11) | `sdd task set with --cwd in an agent folder (<folder>); give the full task ID C<NNN>-T-<nnn> in place of a change folder, or leave --cwd out` |
-| 3 | `GUARD-BASH-001` | C018-REQ-101, writing subcommand: the folder lies outside the repository root; text of today (C002-IF-008 §1.2 rule 3) | `sdd <subcommand> with --cwd outside the repository (<folder>)` |
+| 3 | `GUARD-BASH-001` | C018-REQ-101, writing subcommand: the folder lies outside the repository root in its lexical or its real reading from one of its starts (C018-IF-001, "Starts", "Readings of the further tests"); text of today (C002-IF-008 §1.2 rule 3) | `sdd <subcommand> with --cwd outside the repository (<folder>)` |
 | 4 | `GUARD-BASH-001` | C018-REQ-101: a `--cwd` word that the bash guard cannot resolve (Requirements, "Words"): for every subcommand, on Windows, a word that `ambiguousWindowsPath()` flags (step 2 of "The test for an agent folder"), inside or outside an agent folder and inside or outside the repository; for a writing subcommand also, as today, the words of C002-IF-008 §1.2 rule 2: a `--cwd` without a folder word, and a word that starts with `~` or holds `$`, `%`, a backquote, `*`, `?`, `[` or `]` (`src/hooks/guard-bash.ts:223` › `unresolvable`) | `sdd <subcommand> with a --cwd the guard cannot resolve (<word>)` |
-| 5 | `GUARD-BASH-001`; `GUARD-BASH-002` where a pipe follows | C018-REQ-102: the session folder lies in an agent folder, and the first command is not the sdd CLI entry in the `node` form with a workspace root in no agent folder | `the session folder (<session>) lies in an agent folder, where only node <path>/sdd.mjs … with a workspace outside agent folders passes; start the session in the root of the repository` |
-| 6 | as row 5 | C018-REQ-103: the ripwire path word is a web address, in one of the three forms of C018-REQ-103, "Path words", each told from the word alone. The test reads no file, so a file or folder of that spelling, or one to which the word leads when read as a path, does not make the word pass. Step 3 gives this row before row 7, so on Windows a web address gets this row, not the row 7 that `ambiguousWindowsPath()` gives a word with a `:` in a segment, wherever step 2 has not refused the command first. Step 2 runs on the hooks for a Bash command on Windows and refuses there a word with a `/` that fits none of the shapes a to c of C018-REQ-104, as `git@github.com:example/repo.git` (C018-TS-147); the sdd MCP server, where step 2 does not run (E-86), gives that word this row. On Windows the third form also takes a word with a `\` and no `/` before its first `:`, as `src\x:y` or `\\.\C:`. Where step 2 has not refused it first (it does not judge these two, which hold no `/`), it reaches this row before row 7, which `ambiguousWindowsPath()` would give it: refused either way. The one exception is the prefix `\\?\` before a drive letter, `:` and a separator, as `\\?\C:\repo\src`: `ambiguousWindowsPath()` does not flag it, and `normalisePath()`, on which rows 8 to 10 rest, drops the prefix (`src/io/paths.ts:78`, `:158`), so of rows 6 to 10 only this row refuses it, also where it names an existing folder of the repository. On a system other than Windows no later row refuses a web address that leads to an existing folder when read as a path, as `git@github.com:x/../src` does with `src` present, so this row alone keeps ripwire from cloning it (C018-TS-150; critic CR-9) | `ripwire path <word> is a web address; give a file or folder of the repository` |
+| 5 | `GUARD-BASH-001`; `GUARD-BASH-002` where a pipe follows | C018-REQ-102: the session folder lies in an agent folder, and the first command is not the sdd CLI entry in the `node` form with a workspace root found from each start and in no agent folder (C018-IF-001, "Starts"); a start from which no workspace root is found refuses | `the session folder (<session>) lies in an agent folder, where only node <path>/sdd.mjs … with a workspace outside agent folders passes; start the session in the root of the repository` |
+| 6 | as row 5 | C018-REQ-103: the ripwire path word is a web address, in one of the three forms of C018-REQ-103, "Path words", each told from the word alone. The test reads no file, so a file or folder of that spelling, or one to which the word leads when read as a path, does not make the word pass. Step 3 gives this row before row 7, so on Windows a web address gets this row, not the row 7 that `ambiguousWindowsPath()` gives a word with a `:` in a segment, wherever step 2 has not refused the command first. Step 2 runs on the hooks for a Bash command on Windows and refuses there a word with a `/` that fits none of the shapes a to c of C018-REQ-104, as `git@github.com:example/repo.git` (C018-TS-147); the sdd MCP server, where step 2 does not run (E-86), gives that word this row. On Windows the third form also takes a word with a `\` and no `/` before its first `:`, as `src\x:y` or `\\.\C:`. Where step 2 has not refused it first (it does not judge these two, which hold no `/`), it reaches this row before row 7, which `ambiguousWindowsPath()` would give it: refused either way. The one exception is the prefix `\\?\` before a drive letter, `:` and a separator, as `\\?\C:\repo\src`: `ambiguousWindowsPath()` does not flag it, and `normalisePath()` and the walk of the physical reading, on which rows 8 to 10 rest, drop the prefix (`src/io/paths.ts:78`, `:125`, `:158`), so of rows 6 to 10 only this row refuses it, also where it names an existing folder of the repository. On a system other than Windows no later row refuses a web address that leads to an existing folder when read as a path, as `git@github.com:x/../src` does with `src` present, so this row alone keeps ripwire from cloning it (C018-TS-150; critic CR-9) | `ripwire path <word> is a web address; give a file or folder of the repository` |
 | 7 | as row 5 | C018-REQ-103: a ripwire or ast-grep path word that the bash guard cannot resolve (Requirements, "Words"): on Windows, one that `ambiguousWindowsPath()` flags (step 2 of "The test for an agent folder"), inside or outside an agent folder and whether or not Windows opens it as an existing file or folder | `<program> path <word> is ambiguous (<why>)` |
 | 8 | as row 5 | C018-REQ-103: the ripwire path word lies in an agent folder | `ripwire path <word> lies in an agent folder (<folder>); give a file or folder of the repository outside .sdd/ and .claude/agent-memory/` |
-| 9 | as row 5 | C018-REQ-103: the ripwire path word lies outside the repository root, as written or after links are resolved | `ripwire path <word> lies outside the repository (<folder>); give a file or folder inside the repository` |
-| 10 | as row 5 | C018-REQ-103: the ripwire path word names nothing that exists | `ripwire path <word> names no existing file or folder (<folder>); give one that exists in the repository` |
+| 9 | as row 5 | C018-REQ-103: the ripwire path word lies outside the repository root in one of the three readings of C018-IF-001 ("The test for an agent folder", step 3): as written, after links are resolved, or physically, each link resolved before the `..` that follows it, as Linux and macOS open the word (D-001). The lexical reading is compared with the root as written, the real and the physical reading with the real path of the root. On Windows the physical reading refuses more, not less (C018-IF-001, "Readings of the further tests") | `ripwire path <word> lies outside the repository (<folder>); give a file or folder inside the repository` |
+| 10 | as row 5 | C018-REQ-103: the ripwire path word names nothing that exists: its real reading does not exist, or the walk of its physical reading meets a name that does not exist or an entry that it cannot resolve, such as a link whose target is missing, a loop of links or an entry that the guard may not read (C018-CON-05; D-001) | `ripwire path <word> names no existing file or folder (<folder>); give one that exists in the repository` |
 | 11 | as row 5 | C018-REQ-103: an ast-grep path word lies in an agent folder | `ast-grep path <word> lies in an agent folder (<folder>); search folders of the repository outside .sdd/ and .claude/agent-memory/` |
 | 12 | `GUARD-BASH-001` | C018-REQ-105: `serena-launch` among the words before the first `--`, bare or in the `node` form, in Bash or PowerShell; the corrected text, in place of the reason of `install` that a `deny` row gets today (E-131) | `sdd serena-launch starts Serena, which agents may not do; the host starts Serena from its own configuration` |
-| 13 | `GUARD-BASH-001` | C018-REQ-105: the data folder of `serena-config` lies inside the repository; today's text with what passes | `sdd serena-config with a data folder inside the repository (<folder>); give --user-data or a folder outside the repository` |
+| 13 | `GUARD-BASH-001` | C018-REQ-105: the data folder of `serena-config` lies inside the repository in its lexical or its real reading from one of its starts (C018-IF-001, "Starts", "Readings of the further tests"); today's text with what passes | `sdd serena-config with a data folder inside the repository (<folder>); give --user-data or a folder outside the repository` |
 | 14 | `GUARD-BASH-001` | C018-REQ-105: `serena-config` without exactly one data-folder argument, or with a word the guard cannot resolve; today's text with what passes | `sdd serena-config with an argument the guard cannot resolve (<word>); give --user-data or a folder outside the repository` |
 | 15 | `GUARD-BASH-001` | `install` in every form (C002-REQ-325); unchanged | `sdd install writes outside .sdd/; P-03 runs it in their own terminal` |
 | 16 | `GUARD-PATH-001` | C018-REQ-106: a segment of the path counts as `.git` | `the name <segment> counts as .git, which makes git take the folder that holds it for a repository; write under another name` |
@@ -1732,9 +1965,9 @@ so each message stays one line.
 - **Rows 12 to 15** give each `deny` row and each Serena refusal its own text, where `deniedCommand()` gives one fixed text today (E-131).
 
 ### C018-IF-001 — Bash guard: agent folders, path words, session folder, Serena
-- **Kind:** hook protocol; delta to C001-IF-07 §1, §3 and §3.1, to C002-IF-008 §1, §1.1 and §1.2, and to C013-IF-001 ("Order of the checks", "Reasons")
+- **Kind:** hook protocol; delta to C001-IF-07 §1, §3 and §3.1, to C002-IF-008 §1, §1.1 and §1.2, to C013-IF-001 ("Order of the checks", "Reasons", "Options of `decideBash()`"), and to C002-IF-009 §2.1 and §2.2 for the replay of a case with a session folder
 - **Provider:** C018-COMP-002
-- **Consumers:** C018-COMP-003; C018-COMP-008, which generates the OpenCode rules from the same lists; C018-COMP-009; the Architect agents, which read the reason
+- **Consumers:** C018-COMP-003; C018-COMP-008, which generates the OpenCode rules from the same lists; C018-COMP-009, whose replay takes the expectation of a case with a session folder; the release check (`scripts/release/replay.ts`), which applies C002-IF-009 §2.1; the Architect agents, which read the reason
 - **Realizes:** C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-104, C018-REQ-105, C018-REQ-109
 
 #### The test for an agent folder
@@ -1748,25 +1981,115 @@ Every place below calls the one test of C018-COMP-001 (C018-CON-01).
    or `LPT` followed by a digit or by `¹`, `²` or `³`, each in any letter case and also with an extension). On other systems the function flags no word. The
    path guard refuses such a write target in the same way (Requirements, "Names").
 3. Three readings are tested, as the path guard reads a write target (C001-REQ-1104): lexical (`normalisePath()`), real (`realPath()`: links,
-   junctions, short names and the letter case of what exists) and physical (`physicalPath()`: `..` after links). The test is true when one
+   junctions, short names and the letter case of what exists) and physical (below). The test is true when one
    reading has a segment `.sdd`, or a segment `agent-memory` directly after a segment `.claude`, compared as Requirements, "Names" says. A
-   reading that ends in such a segment counts: the agent folder itself.
-4. The script word of C013-REQ-109 takes steps 1 and 3 of the same test, the folders that a linked `.sdd` or `.claude/agent-memory` of this repository leads to
-   included (`src/hooks/guard-bash.ts:181`); the regular expression `AGENT_FOLDER` (`:165`; E-116) goes.
+   reading that ends in such a segment counts: the agent folder itself. The **physical reading** is the path that Linux and macOS open,
+   where each link is resolved before the `..` that follows it (D-001):
+   - **The walk.** It starts at the real path of the session folder, or of the root of an absolute word, and applies the segments of the
+     word in turn; `.` and empty segments are skipped. A `..` goes to the parent of the path reached, which is real by then. A name is
+     appended, and the path reached is replaced by its real path before the next segment. So `link/../x` is the `x` beside the target of
+     `link`, not the `x` beside `link`; the lexical and the real reading both give the latter.
+   - **What the walk meets.** A name with no entry, not even a link, is a **missing name**. An entry that exists but whose real path cannot
+     be read, such as a link whose target is missing, a loop of links or an entry that the guard may not read, is an entry that the walk
+     **cannot resolve**. Either is kept as it stands, and the walk goes on with the next segment. The walk reports the first of each.
+   - **One walk.** It is the walk of `physicalPath()` (`src/io/paths.ts:121`), which passes over both kinds without a word (`:129-134`) and
+     keeps that result for the path guard (C018-IF-002). The walk of C018-COMP-001 gives the same reading and also the two reports, which
+     only rows 9 and 10 use ("Readings of the further tests", below). It only reads (C018-CON-05).
+4. The script word of C013-REQ-109 takes steps 1 and 3 of the same test from each of its starts ("Starts"), the folders that a linked `.sdd` or
+   `.claude/agent-memory` of this repository leads to included (`src/hooks/guard-bash.ts:181`); the regular expression `AGENT_FOLDER` (`:165`;
+   E-116) goes. C018-COMP-001 holds that test of a linked folder too: it compares the real path of the word with the real path of each such
+   folder as whole paths, with `pathKey()`, and compares no name there (C018-CON-01).
 
 #### Places
-| Place | Word | Test for an agent folder | Further test | Place of C018-REQ-104 |
-|---|---|---|---|---|
-| session folder | `cwd` of the hook input | yes (C018-REQ-102) | none | no |
-| workspace root of the `node` form, in a session folder that lies in an agent folder | `findWorkspace()` (C018-COMP-007) from each `--cwd` before the first `--`, else from the session folder | yes; no workspace found refuses | none | no |
-| script word | as today (C013-IF-001) | yes (C013-REQ-109) | none | yes |
-| each `--cwd` of every subcommand, before the first `--` | the word after `--cwd`, the part after `--cwd=` | yes (C018-REQ-101) | for a writing subcommand, as today: a word that can be resolved, inside the repository root (C002-IF-008 §1.2) | yes |
-| data folder of `serena-config` | as today (C002-IF-008 §1.1) | no | outside the repository, as today | yes |
-| ripwire path word | the one word of the class "path" (C001-IF-07 §3.1) | yes | no web address; an existing file or folder inside the repository root, as written and after links are resolved (C002-IF-008 §1.2 rule 1) | yes |
-| ast-grep path words | C018-REQ-103, "Path words" | yes | none | yes |
+| Place | Word | Starts ("Starts", below) | Test for an agent folder | Further test | Place of C018-REQ-104 |
+|---|---|---|---|---|---|
+| session folder | `cwd` of the hook input | none: the folder itself, as given, after links and physically | yes (C018-REQ-102) | none | no |
+| workspace root of the `node` form, in a session folder that lies in an agent folder | `findWorkspace()` (C018-COMP-007) from the reading as written of each `--cwd` before the first `--`, else from the start itself | two where `windows` is false | yes, for the root found from each start; a start from which no workspace is found refuses | none | no |
+| script word | as today (C013-IF-001) | two where `windows` is false | yes (C013-REQ-109), every reading from each start | none | yes |
+| each `--cwd` of every subcommand, before the first `--` | the word after `--cwd`, the part after `--cwd=` | two where `windows` is false | yes (C018-REQ-101), every reading from each start | for a writing subcommand, as today: a word that can be resolved, inside the repository root in its lexical and its real reading from each start (C002-IF-008 §1.2) | yes |
+| data folder of `serena-config` | as today (C002-IF-008 §1.1) | two where `windows` is false | no | outside the repository, as today, in its lexical and its real reading from each start (rows 13 and 14) | yes |
+| ripwire path word | the one word of the class "path" (C001-IF-07 §3.1) | one | yes | no web address; an existing file or folder inside the repository root in each of the three readings of step 3: as written, after links are resolved, and physically (rows 9 and 10); the `--cwd` rule of C002-IF-008 §1.2 rule 1 reads the first two only, from each start | yes |
+| ast-grep path words | C018-REQ-103, "Path words" | one | yes | none | yes |
 
 The data folder of `serena-launch` is no place any more (C018-REQ-104). Steps 2 and 3 take the ripwire and the ast-grep path words from one
 function each, as both take the script word from `scriptWord()` today, so the two steps cannot come to differ.
+
+#### Starts
+Requirements, "Words", gives four places two starts on Linux and macOS, and one elsewhere (Q-linkgap-02, Q-linkgap-03): a `--cwd` word, the
+search for the workspace root of the `node` form, the data folder of `sdd serena-config` and the script word of `node <path>/sdd.mjs`. In the
+bash guard:
+
+- **Which.** The first start is the session folder as given, the `cwd` of the hook input, normalised (`normalisePath()`). The second is that
+  folder after links (`realPath()`), the folder that the sdd CLI takes as its own on Linux and macOS (`src/cli.ts:6` › `process.cwd()`), to
+  which it applies a `--cwd` word (`src/cli/run.ts:151` › `normalisePath()`) before it looks for its workspace (`src/workspace/find.ts:6`),
+  and against which it resolves the data folder of `serena-config` (`src/cli/commands.ts` › `serenaDataDir()`); `node` loads the script
+  word from that folder too (Requirements, "Words").
+- **When two.** Where the option `windows` of `decideBash()` is false, its default on every system but Windows (`IS_WINDOWS` of
+  `src/io/paths.ts`), for both dialects and every caller; so a test asks for the second start on REF-WIN with `windows: false` (Acceptance,
+  "Systems"). Where the session folder holds no link, the second start equals the first in every reading, and nothing changes.
+- **Readings.** Each start gives the lexical and the real reading of a word. The physical reading starts from the session folder after links
+  in every case (step 3 of "The test for an agent folder"), so it is one reading whatever the starts. A word with two starts thus has five
+  readings: as written and after links from each start, and physical. A test that refuses from one start refuses the command; the order of
+  the readings, which gives `<folder>`, is that of the placeholder (Refusal texts).
+- **Root.** The repository root stays the one found from the session folder as given (C002-IF-008 §1.1 rule 3). It has two readings, as
+  given and its real path (`realPath()`), and rows 3 and 13 compare each reading of a word with the reading of the root that is built the
+  same way, on the folder as given or on real paths. From the first start they compare as today: the lexical reading with the root as given, the real reading with its real path
+  (`src/io/repo-root.ts:60-61`). From the second start they judge a word only where its lexical reading there differs from the one from the
+  first start, as for a relative word where the session folder after links differs from the folder as given. That reading is then built on
+  the folder after links, a real path, so both readings from the second start are compared with the real path of the root. An absolute word
+  reads the same from both starts: the second start adds no reading to it, and it is judged as today. Take a session folder given as
+  `/tmp/repo` on macOS, where `/tmp` links to `/private/tmp`: `--cwd /tmp/repo/src` lies inside `/tmp/repo` as written and inside
+  `/private/tmp/repo` after links, and passes; `--cwd src` reads `/private/tmp/repo/src` from the second start, inside `/private/tmp/repo`,
+  and passes; `--cwd /private/tmp/repo/src` stays refused with row 3, as today, since as written it lies outside `/tmp/repo`. So the second
+  start refuses a `--cwd` that today's rule allows only where a reading of its own lies outside the repository, as `..` from a session folder
+  that is a link does (C018-TS-157), and no data folder of `serena-config` passes that lies inside the repository in a reading from either
+  start (critic CR-15).
+- **Workspace root.** `findWorkspace()` runs once per start: from the reading as written of each `--cwd` before the first `--`, or from the
+  start itself where no `--cwd` stands, as the sdd CLI runs it from its own folder. Each root found takes the test for an agent folder.
+- **Script word.** Step 4 of "The test for an agent folder" runs once per start, with that start as the session folder: the reading as
+  written and after links of the word from it, and the folders that a linked `.sdd` or `.claude/agent-memory` of the workspace found from it
+  leads to (`src/hooks/guard-bash.ts:177-181`). A refusal from one start makes the command match no entry of the allowlist, with today's
+  reason (C013-REQ-109; C018-TS-159). The plugin's own spelling `${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs` in PowerShell passes as today (`:175`).
+- **Data folder of `serena-config`.** The sdd CLI resolves it against `--cwd` where one stands (`src/cli/run.ts:151`), but the bash guard
+  refuses a `--cwd` beside it with row 14, as any word other than the one data folder (`src/hooks/guard-bash.ts:248-253`; `BG-410` to
+  `BG-412`). So its starts are the two of the session folder, and row 14, which judges the word as read, comes before them. An absolute
+  folder gives the same readings from both starts (C018-TS-160).
+- **Windows.** With `windows` true, the default there, the session folder as given is the one start, as Requirements, "Words", says. The
+  physical reading still starts after links there, so the test for an agent folder at a `--cwd` or at the script word reads the folder
+  after links once, in that reading; rows 3 and 13 read no physical reading, so on Windows a `--cwd ..`, or a data folder `..` of
+  `serena-config`, in a session folder reached through a junction is judged from the folder as given only (C018-TS-157, the Windows row,
+  for `--cwd`).
+- **Other places.** The path words of ripwire and ast-grep keep one start, as Requirements, "Words", says: ripwire and ast-grep open a path
+  word as the physical reading reads it.
+
+#### Readings of the further tests
+The test for an agent folder reads all three readings of step 3 at every place, the physical one included, so it already judged a link
+followed by `..` before D-001: rows 1, 2, 5, 8 and 11, and the script word, keep their readings; at a `--cwd`, at the script word and for
+the workspace root of the `node` form, the readings from the second start join them ("Starts"). The reports of the walk (step 3) serve the
+ripwire path word only; elsewhere they refuse nothing of their own, since a program that resolves the word as the walk does passes through
+no missing name and no entry that the walk cannot resolve, and the lexical and the real reading are judged as well. The further tests read:
+
+- **ripwire path word, rows 9 and 10:** all three readings, from one walk per word. ripwire hands the word to the system as given (`fs::exists`,
+  then `git -C <root>`; C018-R-001 §4), and Linux and macOS resolve each link before the `..` after it, so the physical reading is the folder
+  in which ripwire runs git there (D-001). Row 9 refuses a reading that lies outside the repository root. Row 10 refuses a word whose real
+  reading does not exist, or whose walk met a missing name or an entry that it cannot resolve: the guard cannot show that such a word leads
+  to an existing place of the repository, and it refuses when in doubt (C018-CON-05).
+- **`--cwd` of a writing subcommand, row 3:** the lexical and the real reading from each start ("Starts", "Root"). The sdd CLI applies `..`
+  lexically on every system before it uses the folder (`src/cli/run.ts:151` › `normalisePath()`), from its own folder, which is the session
+  folder after links on Linux and macOS (`src/cli.ts:6`); so it works in the lexical reading from a start, and no program works in a physical
+  reading that differs from those. Row 3 judges every reading from the first start before any from the second.
+- **Data folder of `serena-config`, rows 13 and 14:** row 14 judges the word as read; row 13 the lexical and the real reading from each
+  start ("Starts", "Root"), every reading from the first start before any from the second, as row 3 does. The sdd CLI resolves the folder lexically
+  (`src/cli/commands.ts` › `serenaDataDir()`, `resolve()`) against its own folder, which is the session folder after links on Linux and
+  macOS (`src/cli.ts:6`); so it writes in the lexical reading from a start, and no program works in a physical reading that differs from
+  those, which row 13 therefore does not read. On Windows the one start is the session folder as given, as today.
+- **ast-grep path words:** no further test (C018-TS-115).
+- **Windows.** Windows takes `..` away before it follows a link, so ripwire there runs in the lexical reading, which rows 9 and 10 already
+  judge. The physical reading runs on Windows too: one walk serves every system, as the path guard reads it there (C001-REQ-1104;
+  `PG-116`), and REF-WIN can show the rule with junctions (C018-NFR-001). There it refuses more, not less: a ripwire path word with a `..`
+  after a link, a junction, a missing name or an entry that the walk cannot resolve, in the word or in the session folder, whose physical
+  reading leaves the repository or names nothing that exists, although Windows would open an existing place inside. No ripwire case of the
+  shell corpus holds a `..`; the agent gives the path without it.
 
 #### Order of the checks
 Delta to the table of C013-IF-001. The steps keep their numbers and their order; the first refusal ends the decision.
@@ -1775,19 +2098,23 @@ Delta to the table of C013-IF-001. The steps keep their numbers and their order;
 |---|---|---|---|---|
 | 1 | unchanged: `tokenise()` finds a compound command | always | `GUARD-BASH-002` | today's (C013-REQ-105, row 1) |
 | 2 | a path that Git Bash changes, at every place of C018-REQ-104 (table "Places") | unchanged: Bash command, `expands` and `windows` true, every later part of the pipe a pipe-only entry | `GUARD-BASH-001` | reason 2 of C013-IF-001 |
-| 3 | the first command matches an entry of the allowlist. New and first: in a session folder that lies in an agent folder only the sdd CLI entry in the `node` form passes, with a workspace root in no agent folder (C018-REQ-102). Then as today, with the entries narrowed: the script word (C013-REQ-109, wider test), the ripwire path word and the ast-grep path words (C018-REQ-103) | always | `GUARD-BASH-001`, before a pipe `GUARD-BASH-002` | in a session folder that lies in an agent folder, row 5 for every refusal of this step; else rows 6 to 11, and today's reason for a command that no entry admits |
+| 3 | the first command matches an entry of the allowlist. New and first: in a session folder that lies in an agent folder only the sdd CLI entry in the `node` form passes, with a workspace root found from each start and in no agent folder (C018-REQ-102; "Starts"). Then as today, with the entries narrowed: the script word (C013-REQ-109, wider test, from each start: "Starts"), the ripwire path word and the ast-grep path words (C018-REQ-103) | always | `GUARD-BASH-001`, before a pipe `GUARD-BASH-002` | in a session folder that lies in an agent folder, row 5 for every refusal of this step; else rows 6 to 11, and today's reason for a command that no entry admits |
 | 4 | unchanged: a later part of the pipe is no pipe-only entry | always | `GUARD-BASH-002` | today's |
-| 5 | command of the sdd CLI: a `deny` row (`install`, `serena-launch`), the data folder of `serena-config`, then each `--cwd` (C018-REQ-101) | command of the sdd CLI | `GUARD-BASH-001` | 1 to 4, 12 to 15 |
+| 5 | command of the sdd CLI: a `deny` row (`install`, `serena-launch`), the data folder of `serena-config` from each start, then each `--cwd` (C018-REQ-101) | command of the sdd CLI | `GUARD-BASH-001` | 1 to 4, 12 to 15 |
 | 6 | unchanged: a form of C013-REQ-102 or C013-REQ-103 | `expands` true | `GUARD-BASH-001` | today's |
 
-- **Step 3, ripwire:** rows 6, 7, 8, 9 and 10, in this order. **ast-grep:** rows 7 and 11, for each path word in turn.
+- **Step 3, ripwire:** rows 6, 7, 8, 9 and 10, in this order; rows 8 to 10 read the three readings of one walk ("Readings of the further
+  tests"), and row 9 judges every reading before row 10 judges any. **ast-grep:** rows 7 and 11, for each path word in turn.
 - **Step 5** keeps today's order, a `deny` row first (`src/hooks/guard-bash.ts:735`). `serena-launch` is refused with row 12 wherever it
-  stands among the words before the first `--`, as C002-IF-008 §1.1 finds a Serena command, also where the first word names no row. A `--cwd`
-  of a writing subcommand: row 4, then rows 1 and 2, then row 3. A `--cwd` of another subcommand: row 4 on Windows, then rows 1 and 2; it is
-  judged as it stands, and C013-REQ-102 and C013-REQ-103 refuse at step 6 what a shell would rewrite.
-- **Callers.** Each step runs for every caller and in both dialects, except steps 2 and 6, which keep their limits (E-86; C018-CON-02). On the
-  sdd MCP server the session folder is the server repository root (E-31), so step 3 refuses there for C018-REQ-102 only where that root
-  lies in an agent folder. PowerShell admits only the sdd CLI entry and the version probes, as today, so rows 6 to 11 occur in Bash and on the
+  stands among the words before the first `--`, as C002-IF-008 §1.1 finds a Serena command, also where the first word names no row. The data
+  folder of `serena-config`: row 14, then row 13 over the lexical and the real reading from each start ("Starts"). A `--cwd`
+  of a writing subcommand: row 4, then rows 1 and 2 over every reading from each start, then row 3 over the lexical and the real reading
+  from each start ("Starts"). A `--cwd` of another subcommand: row 4 on Windows, then rows 1 and 2 over every reading from each start; it is
+  judged as it stands, and C013-REQ-102 and C013-REQ-103 refuse at step 6 what a shell would rewrite. Row 4 judges the word as read, so the
+  starts do not touch it.
+- **Callers.** Each step runs for every caller and in both dialects, except steps 2 and 6, which keep their limits (E-86; C018-CON-02); the
+  second start follows the option `windows` alone ("Starts"). On the sdd MCP server the session folder is the server repository root (E-31),
+  so step 3 refuses there for C018-REQ-102 only where that root lies in an agent folder. PowerShell admits only the sdd CLI entry and the version probes, as today, so rows 6 to 11 occur in Bash and on the
   server only.
 - **A pipe in a session folder that lies in an agent folder.** Step 3 judges the first command only, and step 4 then admits each later part
   that is a pipe-only entry, as today. So `node <path>/sdd.mjs status | head -n 5` is allowed there where the workspace root lies in no agent
@@ -1814,16 +2141,20 @@ sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config 
 ```
 
 #### Contract texts that change
-- **C001-IF-07 §1**, row `cwd`: its purpose reads "repository root resolution; the session folder of C018-REQ-102".
+- **C001-IF-07 §1**, row `cwd`: its purpose reads "repository root resolution; the session folder of C018-REQ-102; the first start of a
+  `--cwd` word, of the search for the workspace root, of the data folder of `sdd serena-config` and of the script word of
+  `node <path>/sdd.mjs`, and on Linux and macOS this folder after links the second (C018-REQ-101, C018-REQ-102, C018-REQ-105,
+  C013-REQ-109)".
 - **C001-IF-07 §3**, entries "ripwire" and "ast-grep search": the path words lie in no agent folder, and the ripwire path word names an
   existing file or folder inside the repository root (C018-REQ-103).
 - **C001-IF-07 §3.1.** The sentence "The guard cannot tell a file from a directory" (E-123) is no longer true and is replaced by: "The guard
-  reads the file system for the path word: it must name an existing file or folder inside the repository root and in no agent folder
-  (C018-REQ-103). The guard need not tell a file from a folder, since both pass. `ripwire --test-gate src/a.ts` holds one path word, the file,
+  reads the file system for the path word: it must name an existing file or folder inside the repository root and in no agent folder, as
+  written, after links are resolved, and with each link resolved before the `..` that follows it (C018-REQ-103). The guard need not tell a file from a folder, since both pass. `ripwire --test-gate src/a.ts` holds one path word, the file,
   and the flag verb `--test-gate`, so the verb form allows it where that file exists." The class "path" and the two forms stay: the class
   says how a word is sorted, C018-REQ-103 what a path word must name.
 - **C002-IF-008 §1.1.** A Serena command that names `serena-launch` is denied with row 12, whatever its other words; the part of rule 1 on
-  `--read-only` falls away with it. The rules of `serena-config` stay, with the reasons of rows 13 and 14.
+  `--read-only` falls away with it. The rules of `serena-config` stay, with the reasons of rows 13 and 14, and its data folder is read
+  from each start (C018-IF-001, "Starts").
 - **C002-IF-008 §1.2.** The row `serena-launch` reads "deny GUARD-BASH-001, reason of row 12, in every form (C018-REQ-105)"; in
   `src/cli/writing-commands.ts` its `guard` becomes `deny`, and each `deny` row has its own reason (rows 12 and 15). The sentence "A command
   that writes no file … keeps `--cwd` unrestricted (BG-019)" becomes "… keeps `--cwd` unrestricted outside agent folders (BG-019); every
@@ -1831,7 +2162,36 @@ sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config 
   allowed where it lies in no agent folder (Q-guards-05).
 - **C004-IF-006**, a draft of CHG-004, says the same of `changes` and `estimate` (E-122); its next revision takes this text (ideation §5,
   "Later").
-- `decideBash()` keeps its options and its callers (C013-IF-001, "Options of `decideBash()`").
+- `decideBash()` keeps its options and its callers (C013-IF-001, "Options of `decideBash()`"). **C013-IF-001**, that table, row `windows`:
+  its meaning reads "Whether the guard decides as on Windows: step 2 runs for a Bash command where it is true; where it is false, a `--cwd`
+  word, the search for the workspace root of the `node` form, the data folder of `serena-config` and the script word also start from the
+  session folder after links (C018-IF-001, "Starts")".
+  No caller passes it, as today: it is there so that a test can ask for either answer on any system.
+- **C002-IF-009 §2.1 and §2.2**, the replay of a case with a session folder (C018-REQ-102; `../20-plan/plan.md`, "Decisions of the plan",
+  "Replay expectation of a case with a session folder"; plan critic CR-5). New row of the table of §2.1, directly below the row of
+  `{repolink}` (C002-REQ-401) and above the row of `form_only` (C013-IF-002) and the last row:
+
+  | Case | `opencode-permissions` | `sdd-mcp-server` | `copilot-hooks` | Rule (`expected_source`) |
+  |---|---|---|---|---|
+  | shell corpus, a case whose `cwd` is set and differs from `{repo}`: its session folder | replayed, expected as in the corpus (`corpus`) | replayed, expected `allow` (`corpus`) | replayed, expected as in the corpus (`corpus`) | C018-REQ-102: the server takes no working folder per call and judges its own root as the session folder ("Order of the checks", "Callers"; E-31), so it decides the command from `{repo}` without a shell (E-04), where the test of C018-REQ-102 refuses nothing. The Copilot guard hook receives the case's `cwd` and decides as the corpus does. The OpenCode rules receive the command alone; their difference stays, named by the row of `GLOB_GAPS` for the session folder ("OpenCode rules") |
+
+  - **Where it stands.** The rows above match first, as §2.1 says: a case with no or an empty `cwd` stays the malformed call of
+    C002-REQ-630, and a write tool keeps C001-REQ-1103. The row lies above the last two, for which the platform rule holds (C013-IF-002),
+    so it keeps its expectation on every replay host, as the rows above it do.
+  - **Only commands that the server allows.** The expectation `allow` is the decision of the bash guard core on the command from the
+    session folder `{repo}` with `expands: false`, as the server calls it. The shell corpus holds a case with a session folder only for a
+    command that the core allows so: the corpus test decides each such case a second time in that way and fails where the core does not
+    allow it. Like the row of `form_only`, and unlike the three rows of defect D-014 of CHG-002, the row relaxes an expectation towards
+    `allow`; it hides no refusal of another rule, and a server that refuses such a case gives a differing decision, which refuses the
+    release (§5).
+  - **The recorded source stays `corpus`,** as for the row of `form_only` (C013-IF-002): the `cwd` of a case is part of the corpus, and a
+    new value of `expected_source` would change the list of sources of `release-record.schema.json` (C002-IF-009), which
+    `docs/releases/release-record.schema.json` copies. C018-REQ-102 is the rule of the row, not a value of the report.
+  - **§2.2, "Working folder".** For a shell case whose `cwd` is set and differs from `{repo}`, `copilot-hooks` receives that `cwd` in
+    the field `cwd` of its hook input, as for a path case; `sdd-mcp-server` and `opencode-permissions`, which run at `{repo}` and take
+    no working folder per call, receive the command as written, without the session folder. Such a case keeps its corpus expectation
+    on `copilot-hooks` and `opencode-permissions`, and takes the new row on `sdd-mcp-server`.
+  - The archived text of C002-IF-009 is not edited; this delta states the row and the reading of §2.2.
 
 #### OpenCode rules
 Delta to C002-IF-001 §6.3, made by C018-COMP-008:
@@ -1908,8 +2268,8 @@ technical choice, and the rest are the details of C018-IF-001 to C018-IF-003.
 ### Constraints
 
 #### C018-CON-01 — One test for an agent folder, one comparison of names
-- **Statement:** The test whether a path lies in an agent folder, and the comparison of the names of Requirements, "Names", exist once, in C018-COMP-001. Every place of C018-IF-001, the name test of the path guard and the walk of the gate commit call them; no place keeps a copy such as `AGENT_FOLDER`. The tests that allow, `pathKey()` and the allowed folders of the path guard, keep their comparison (Requirements, "Names").
-- **Source:** ideation §8, "One test for an agent folder"; Requirements, "Names"; critic CR-8
+- **Statement:** The test whether a path lies in an agent folder, and the comparison of a path segment with one of the six names of Requirements, "Names", exist once, in C018-COMP-001. Every place of C018-IF-001, the name test of the path guard and the walk of the gate commit call them; none of them compares a segment with one of the six names in another way, and no place keeps a copy such as `AGENT_FOLDER`. This constraint governs the comparison of names only. A test whether one whole path is another or lies below it compares no name and keeps `pathKey()` (`src/io/paths.ts:86`), directly or through `isInside()` (`:333`), whether it allows or refuses: the allowed folders of the path guard (Requirements, "Names"), the repository root of rows 3, 9 and 13 of the refusal texts (`locateInRepository()`, `src/io/repo-root.ts:60-61`), and the real path of each folder that a linked `.sdd` or `.claude/agent-memory` leads to, which C018-COMP-001 compares with the real path of the script word (C018-IF-001, "The test for an agent folder", step 4).
+- **Source:** ideation §8, "One test for an agent folder"; Requirements, "Names"; critic CR-8; plan critic CR-3 (`../20-plan/90-critic-report.md`)
 - **Affects:** C018-COMP-001, C018-COMP-002, C018-COMP-004, C018-COMP-005
 
 #### C018-CON-02 — The rules live in the guard cores, for every caller
@@ -1928,8 +2288,8 @@ technical choice, and the rest are the details of C018-IF-001 to C018-IF-003.
 - **Affects:** C018-COMP-005, C018-COMP-006
 
 #### C018-CON-05 — The guards read, and refuse when in doubt
-- **Statement:** The new tests of the guards read the file system only through `normalisePath()`, `realPath()`, `physicalPath()`, `locateInRepository()`, `findWorkspace()` and a test of existence, as the test of C013-REQ-109 does (E-14); they write nothing and start no program. A word that they cannot resolve is refused, and so is a folder that the walk of the gate commit cannot read. The decision time of a hook stays within the NFR defaults of the constitution (NFRs).
-- **Source:** C001-IF-07 §3.1 ("fail closed"; `src/hooks/guard-bash.ts:13`); constitution, NFR defaults
+- **Statement:** The new tests of the guards read the file system only through `normalisePath()`, `realPath()`, the walk of the physical reading (C018-IF-001, "The test for an agent folder", step 3; `physicalPath()` for the path guard), `locateInRepository()`, `findWorkspace()` and a test of existence, as the test of C013-REQ-109 does (E-14); they write nothing and start no program. A word that they cannot resolve is refused; so is a ripwire path word whose walk meets a missing name or an entry that it cannot resolve (row 10 of the refusal texts), and a folder that the walk of the gate commit cannot read. The decision time of a hook stays within the NFR defaults of the constitution (NFRs).
+- **Source:** C001-IF-07 §3.1 ("fail closed"; `src/hooks/guard-bash.ts:13`); constitution, NFR defaults; D-001
 - **Affects:** C018-COMP-001, C018-COMP-002, C018-COMP-004, C018-COMP-005
 
 ### Components
@@ -1937,20 +2297,20 @@ technical choice, and the rest are the details of C018-IF-001 to C018-IF-003.
 #### C018-COMP-001 — Name and agent-folder test
 - **Name:** a module of `src/io/` beside `src/io/paths.ts`; the plan names its file
 - **Status:** new
-- **Responsibility:** compare a path segment with a name as Requirements, "Names" says, on every system: per character its Unicode simple uppercase (where `toUpperCase()` of JavaScript gives the full mapping, the simple one is meant), default-ignorable characters dropped; tell whether a path, in its lexical, real or physical reading, lies in an agent folder, the folder itself included
+- **Responsibility:** compare a path segment with a name as Requirements, "Names" says, on every system: per character its Unicode simple uppercase (where `toUpperCase()` of JavaScript gives the full mapping, the simple one is meant), default-ignorable characters dropped; walk a word for its physical reading, each link resolved before the `..` that follows it, and report the first missing name and the first entry that the walk cannot resolve (C018-IF-001, "The test for an agent folder", step 3; D-001); give the readings of a word from one start or from two, the session folder as given and that folder after links, as its caller asks (C018-IF-001, "Starts"; Q-linkgap-02, Q-linkgap-03); tell whether a path, in one of its readings, lies in an agent folder, the folder itself included; tell whether the script word lies in a folder that a linked `.sdd` or `.claude/agent-memory` of the workspace leads to, by comparing whole real paths with `pathKey()`, which compares no name (C018-IF-001, "The test for an agent folder", step 4; C018-CON-01)
 - **Realizes:** C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-106, C018-REQ-107
 - **Interfaces:** none of its own; C018-IF-001, C018-IF-002 and C018-IF-003 use it
-- **Depends on:** `src/io/paths.ts` (`normalisePath()`, `realPath()`, `physicalPath()`), unchanged; no component of this change
+- **Depends on:** `src/io/paths.ts` (`normalisePath()`, `realPath()`, and `pathKey()` for whole paths only), unchanged; `physicalPath()` there keeps its result for the path guard (C018-IF-002), and the plan names whether it becomes a wrapper of the walk; no component of this change
 - **Owned data:** the six names of Requirements, "Names"
-- **Evidence:** replaces E-116 (`src/hooks/guard-bash.ts:165` › `AGENT_FOLDER`, a trailing `/`, so the folder itself does not match, layer: grep) and, for the rules that refuse, the case folding of E-100 (`src/io/paths.ts:86` › `pathKey`, Windows only, layer: grep)
+- **Evidence:** replaces E-116 (`src/hooks/guard-bash.ts:165` › `AGENT_FOLDER`, a trailing `/`, so the folder itself does not match, layer: grep) and, for the comparison of names in the rules that refuse, the case folding of E-100 (`src/io/paths.ts:86` › `pathKey`, Windows only, layer: grep); takes over the test of a linked folder (`src/hooks/guard-bash.ts:177-181` › `sddCli`, whole real paths compared with `pathKey()`, layer: read); builds the walk on `src/io/paths.ts:121` › `physicalPath` (passes over a missing name and an entry it cannot resolve without a word, `:129-134`, layer: read)
 
 #### C018-COMP-002 — Bash guard core
 - **Name:** `src/hooks/guard-bash.ts` › `decideBash()`, with `sddCli()`, `cwdViolation()`, `ripwire()`, `astGrep()`, `serenaViolation()`, `deniedCommand()`, `changedPath()` and `ALLOWED`; the rows of `src/cli/writing-commands.ts`
 - **Status:** modified
-- **Responsibility:** as before (part of C002-COMP-012 and C013-COMP-001), plus: refuse an agent folder at each place of C018-IF-001, a session in an agent folder but for the `node` form (the pipe-only entries after it pass, as today), a ripwire path word that is a web address or names nothing in the repository, a `--cwd` or path word that it cannot resolve, and `serena-launch` in every form; judge the paths of Git Bash at the new places; give the reasons and the summary of C018-IF-001
+- **Responsibility:** as before (part of C002-COMP-012 and C013-COMP-001), plus: refuse an agent folder at each place of C018-IF-001, a session in an agent folder but for the `node` form (the pipe-only entries after it pass, as today), a ripwire path word that is a web address, or that lies outside the repository or names nothing that exists in one of its three readings, the physical one included (D-001), a `--cwd` or path word that it cannot resolve, and `serena-launch` in every form; where its option `windows` is false, read each `--cwd` word, the script word of the `node` form and the data folder of `serena-config`, and look for the workspace root of the `node` form, from the session folder as given and from that folder after links, and refuse when either start refuses (C018-IF-001, "Starts"; Q-linkgap-02, Q-linkgap-03); judge the paths of Git Bash at the new places; give the reasons and the summary of C018-IF-001
 - **Realizes:** C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-104, C018-REQ-105, C018-REQ-109, C018-NFR-001
 - **Interfaces:** C018-IF-001
-- **Depends on:** C018-COMP-001, C018-COMP-007; `src/io/repo-root.ts` (`findRepositoryRoot()`, `locateInRepository()`) and `src/io/paths.ts`, unchanged
+- **Depends on:** C018-COMP-001, C018-COMP-007; `src/io/repo-root.ts` (`findRepositoryRoot()`, `locateInRepository()`) and `src/io/paths.ts`, unchanged; row 9 compares the physical reading of C018-COMP-001 with the real path of the root, beside the two readings of `locateInRepository()`; rows 3 and 13 compare the readings from the first start as `locateInRepository()` does today, the lexical one with the root as given and the real one with its real path, and from the second start, only where its lexical reading differs from the one from the first, both readings with the real path of the root (C018-IF-001, "Starts", "Root")
 - **Owned data:** the exported lists of allowed commands, unchanged; the rows of `WRITING_COMMANDS`, in which `serena-launch` becomes `deny`; the reasons and the summary
 - **Evidence:** E-01 (`src/hooks/guard-bash.ts:708` › `decideBash`, one core for every caller, layer: grep); E-06 (`src/hooks/guard-bash.ts:301` › `cwdViolation`, writing rows only, layer: grep); E-10 (`src/hooks/guard-bash.ts:592` › `ripwire`, reads no file, layer: grep); E-84 (`src/hooks/guard-bash.ts:617` › `astGrep`, path words unread, layer: grep); E-13 (`src/hooks/guard-bash.ts:237` › `serenaViolation`, layer: grep); E-14 (`src/hooks/guard-bash.ts:172` › `sddCli`, layer: grep); E-85 (`src/hooks/guard-bash.ts:335` › `changedPath`, three places, layer: grep); E-131 (`src/hooks/guard-bash.ts:282` › `deniedCommand`, one fixed reason, layer: grep); E-05 (`src/cli/writing-commands.ts:25` › `WRITING_COMMANDS`, layer: grep)
 
@@ -1997,7 +2357,7 @@ technical choice, and the rest are the details of C018-IF-001 to C018-IF-003.
 #### C018-COMP-007 — Workspace lookup
 - **Name:** `src/workspace/find.ts` › `findWorkspace()`
 - **Status:** existing
-- **Responsibility:** unchanged: the nearest folder upward that holds `.sdd/`. The bash guard core takes from it the workspace root of C018-REQ-102, as the CLI does; no rule goes into it (C018-CON-03)
+- **Responsibility:** unchanged: the nearest folder upward that holds `.sdd/`. The bash guard core takes from it the workspace root of C018-REQ-102, and the workspace whose linked agent folders the script word test of C013-REQ-109 reads, once per start (C018-IF-001, "Starts"), as the CLI does from its own folder; no rule goes into it (C018-CON-03)
 - **Realizes:** C018-REQ-102
 - **Interfaces:** none of this change (C001-IF-01, "Synopsis")
 - **Depends on:** none
@@ -2028,13 +2388,13 @@ technical choice, and the rest are the details of C018-IF-001 to C018-IF-003.
 
 | Component | As-is | To-be |
 |---|---|---|
-| C018-COMP-001 | no module: the test for an agent folder is a regular expression of the bash guard for the script word, folding letter case on Windows only (E-14, E-100, E-116) | one test and one comparison of names for every rule that refuses (C018-CON-01) |
-| C018-COMP-002 | `--cwd` judged for writing rows only, by the repository root (E-06 to E-08); the session folder and the path words of ripwire and ast-grep unread (E-10, E-11, E-16); `serena-launch` judged by its data folder, the words after `--` unread (E-13); three places of Git Bash (E-85); one reason for every `deny` row (E-131) | C018-IF-001: agent folders refused at every place; the ripwire path word exists in the repository; `serena-launch` a `deny` row with its own reason; the places of C018-REQ-104 |
+| C018-COMP-001 | no module: the test for an agent folder is a regular expression of the bash guard for the script word, folding letter case on Windows only (E-14, E-100, E-116) | one test and one comparison of names for every rule that refuses (C018-CON-01), and the test of a linked folder of the script word, whole real paths compared with `pathKey()`; one walk for the physical reading that reports a missing name and an entry that it cannot resolve (D-001); the readings of a word from one start or two (Q-linkgap-02) |
+| C018-COMP-002 | `--cwd` judged for writing rows only, by the repository root (E-06 to E-08); the session folder and the path words of ripwire and ast-grep unread (E-10, E-11, E-16); `serena-launch` judged by its data folder, the words after `--` unread (E-13); three places of Git Bash (E-85); one reason for every `deny` row (E-131) | C018-IF-001: agent folders refused at every place; the ripwire path word exists in the repository in each of its three readings, the physical one included; a `--cwd` word, the workspace root of the `node` form, its script word and the data folder of `serena-config` read from both starts on Linux and macOS (Q-linkgap-02, Q-linkgap-03); `serena-launch` a `deny` row with its own reason; the places of C018-REQ-104 |
 | C018-COMP-003 | one core for every caller (E-01 to E-04) | unchanged (C018-CON-02) |
 | C018-COMP-004 | no test of a name (E-34, E-99) | C018-IF-002 |
 | C018-COMP-005 | three git calls in the root; the preconditions do not know the change folder (E-105, E-106) | the walk of C018-IF-003 first, then the git calls |
 | C018-COMP-006 | the `capability` value joined to `_living/` without a check (E-125 to E-128) | the value checked in the plan (C018-IF-003) |
-| C018-COMP-007 | the nearest `.sdd/` upward (E-19) | unchanged; read by the bash guard core for C018-REQ-102 |
+| C018-COMP-007 | the nearest `.sdd/` upward (E-19) | unchanged; read by the bash guard core for C018-REQ-102, once per start |
 | C018-COMP-008 | `sdd serena-launch --user-data` allowed; no rule on names; no gap row for the new rules (E-17, E-124) | C018-IF-001, "OpenCode rules"; C018-IF-002 |
 | C018-COMP-009 | 787 cases; no fixture holds `src` and `src/a.ts` (E-68, E-69 to E-74) | the cases of C018-NFR-001 and C018-REQ-110; `src` and `src/a.ts` in every fixture |
 
@@ -2067,7 +2427,7 @@ flowchart LR
   C018_COMP_003 -->|"decideBash: steps 1 to 6"| C018_COMP_002
   C018_COMP_003 -->|"decidePath"| C018_COMP_004
   C018_COMP_002 -->|"agent folder, names"| C018_COMP_001
-  C018_COMP_002 -->|"workspace root of the node form"| C018_COMP_007
+  C018_COMP_002 -->|"workspace root of the node form and of its script word, per start"| C018_COMP_007
   C018_COMP_004 -->|"names"| C018_COMP_001
   C018_COMP_005 -->|"names in the walk"| C018_COMP_001
   C018_COMP_008 -->|"reads the lists and rows"| C018_COMP_002
@@ -2092,3 +2452,23 @@ flowchart LR
 - **Bundle and reports.** `npm run build` and the four replay reports follow each change of the guard or the corpus (E-65);
   `tests/integration/cap11/TS-1125.test.ts` reads the bundle (E-71).
 - **`gateApprove()`.** It hands `g.changeDir` to `commitPreconditions()` (E-106); CHG-004 edits the same function (E-66).
+- **The walk of the physical reading (D-001).** C018-COMP-001 gives the reading of `physicalPath()` with its two reports (C018-IF-001,
+  "The test for an agent folder", step 3). The path guard keeps the result of `physicalPath()`, so `tests/guards/path-corpus.json` keeps
+  every decision. To tell a missing name from an entry that the walk cannot resolve, the walk must see that an entry exists where its real
+  path cannot be read (a link whose target is missing exists as a link). C018-TS-153 and C018-TS-154 need only junctions, which REF-WIN
+  makes without elevation; no file symbolic link is needed.
+- **The two starts (Q-linkgap-02, Q-linkgap-03).** C018-COMP-002 asks for them with `options.windows ?? IS_WINDOWS` false, in both
+  dialects and for every caller, where step 2 reads the same option for a Bash command only (C018-IF-001, "Starts"). `cwdViolation()`,
+  the lookup of the workspace root for the `node` form, `sddCli()` for the script word and `serenaViolation()` for the data folder take the
+  readings from each start; `sddCli()` today takes the session folder as its `cwd` argument, so it can run once per start. Only the path
+  words keep one start. `findRepositoryRoot()` keeps the session folder as given, and `src/io/repo-root.ts` does not change: from the first
+  start `locateInRepository()` runs as today; from the second it runs with `realPath()` of that root as its `root` argument, and only where
+  the lexical reading of the word from there differs from the one from the first start (C018-IF-001, "Starts", "Root"; critic CR-15). Two
+  other calls go wrong for a session under a linked folder, as `/tmp` on macOS. Called from the second start with the root as given,
+  `locateInRepository()` compares a lexical reading built on a real path with the root as written (`src/io/repo-root.ts:60`): it refuses
+  each relative `--cwd` inside the repository, and for the data folder of `serena-config` that comparison refuses nothing, while
+  `insideReal` still refuses each data folder whose real reading lies inside (`src/hooks/guard-bash.ts:266`). Called with the real root for
+  an absolute word, it compares the word as written with the real root and refuses `--cwd /tmp/repo/src` in a session given as
+  `/tmp/repo`. A test fixture whose temporary folder lies below a link takes the real path of that folder first, as
+  `tests/guards/bash-corpus.test.ts:53` does, except where a row gives the session folder through a link on purpose. The rows of
+  C018-TS-156 to C018-TS-160 run on REF-WIN as Linux rows (`windows: false`) with junctions.

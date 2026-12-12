@@ -32,12 +32,12 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 004 | Cost and token efficiency | 20-plan | approved | 19/53 | 0 | 2026-12-12 |
 | 008 | Rust switch assessment | 20-plan | approved | 0/37 | 0 | 2026-11-28 |
 | 009 | Harness on other model providers | 00-ideation | not-started | 0/0 | 0 | — |
-| 010 | Reliable records and role tools | 20-plan | approved | 0/65 | 0 | 2026-12-11 |
+| 010 | Reliable records and role tools | 20-plan | approved | 0/65 | 4 | 2026-12-11 |
 | 011 | Implementation phase and coordination | 00-ideation | not-started | 0/0 | 0 | — |
 | 012 | Change size limits and class-wide checks | 00-ideation | not-started | 0/0 | 0 | — |
 | 014 | Project setup: commits and G0 approval | 00-ideation | not-started | 0/1 | 0 | — |
 | 015 | Compaction and session state | 00-ideation | not-started | 0/0 | 0 | — |
 | 016 | Code review and smallest blast radius | 00-ideation | not-started | 0/0 | 0 | — |
 | 017 | User-driven ideation and spec | 00-ideation | not-started | 0/0 | 0 | — |
-| 018 | Folders that ripwire and the CLI may work in | 10-spec | approved | 0/1 | 0 | 2026-12-11 |
+| 018 | Folders that ripwire and the CLI may work in | 10-spec | approved | 0/14 | 1 | 2026-12-12 |
 <!-- sdd:status:end -->

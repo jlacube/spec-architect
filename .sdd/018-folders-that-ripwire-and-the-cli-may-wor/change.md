@@ -7,12 +7,13 @@ status: active
 phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:56368e6a2f304d61aebac5d1ae0cd95b7326ebb445849d44ff3a90bac293d6b3", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:277a35537983fa3a2fdaec04f467b3519a9ee181eedaf7f6c5ded64b1900ed58", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
-  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: approved, approved_hash: "sha256:a2566950ce4883fed709dd3a7edca8d240384dd7716c02b8a7aba23cc4226505", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
+  20-plan: { status: draft, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
 owners: []
-defects: []
+defects:
+  - { id: D-001, ref: C018-REQ-103, summary: "Link gap of refusal row 9 (C018-IF-001): on Linux and macOS ripwire follows a symbolic link before '..', so a path word like link/../x through a link in the repository can open a folder outside the repository, against G-2. Row 9 checks the path as written and after links only; add the physical-path reading. P-01 chose to revise the spec now (Q-linkgap-01, 20-plan questions log).", reporter: "Jerome LACUBE", date: 2026-12-12, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-018 — Folders that ripwire and the CLI may work in
@@ -27,6 +28,8 @@ waivers: []
 |---|---|---|---|---|---|
 | 2026-12-11 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-11 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-12 | G2 (spec) | **Revise** | "D-001" | none | unavailable |
+| 2026-12-12 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Carried into the specification (from the critic's last check, after G1)
 - CR-16: four fixtures decide `BG-076` or `BG-441`, not one (listed in the finding); `sdd serena-config` is the one writer with a fixed file outside the repository.

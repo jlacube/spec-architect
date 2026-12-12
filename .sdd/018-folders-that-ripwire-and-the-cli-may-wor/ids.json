@@ -1,6 +1,14 @@
 {
   "change": "CHG-018",
-  "allocated": { "US": 104, "REQ": 110, "NFR": 2, "INV": 4, "TS": 152, "IF": 3, "COMP": 9, "CON": 5, "DOD": 13 },
+  "allocated": { "US": 104, "REQ": 110, "NFR": 2, "INV": 4, "TS": 160, "IF": 3, "COMP": 9, "CON": 5, "DOD": 13, "OA": 2, "ADR": 2, "TC": 81, "T": 14, "M": 4, "RB": 3, "RISK": 13 },
   "blocks": [],
-  "tombstones": []
+  "tombstones": [
+    { "id": "C018-M-01", "reason": "lite plan cannot define M IDs; plan.md uses the label M1", "date": "2026-12-12" },
+    { "id": "C018-M-02", "reason": "lite plan cannot define M IDs; plan.md uses the label M2", "date": "2026-12-12" },
+    { "id": "C018-M-03", "reason": "lite plan cannot define M IDs; plan.md uses the label M3", "date": "2026-12-12" },
+    { "id": "C018-M-04", "reason": "lite plan cannot define M IDs; plan.md uses the label M4", "date": "2026-12-12" },
+    { "id": "C018-RB-001", "reason": "lite plan cannot define RB IDs; plan.md uses the label RB1", "date": "2026-12-12" },
+    { "id": "C018-RB-002", "reason": "lite plan cannot define RB IDs; plan.md uses the label RB2", "date": "2026-12-12" },
+    { "id": "C018-RB-003", "reason": "lite plan cannot define RB IDs; plan.md uses the label RB3", "date": "2026-12-12" }
+  ]
 }

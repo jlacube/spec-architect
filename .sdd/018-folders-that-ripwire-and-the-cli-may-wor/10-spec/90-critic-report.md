@@ -2,7 +2,7 @@
 artifact: critic-report
 change: CHG-018
 phase: 10-spec
-reviewed_ids: [C018-REQ-103, C018-US-101, C018-US-103, C018-AC-103.1, C018-TS-112, C018-TS-115, C018-TS-147, C018-TS-150, C018-TS-151, C018-TS-152, C018-IF-001, C018-COMP-002, C018-CON-05, C018-NFR-001, C018-DOD-001, C018-DOD-002, C018-DOD-007]
+reviewed_ids: [C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-105, C018-US-101, C018-US-103, C018-AC-101.3, C018-AC-102.2, C018-AC-103.1, C018-AC-105.2, C018-TS-105, C018-TS-106, C018-TS-122, C018-TS-150, C018-TS-156, C018-TS-157, C018-TS-158, C018-TS-159, C018-TS-160, C018-NFR-001, C018-IF-001, C018-CON-01, C018-COMP-001, C018-COMP-002, C018-COMP-009, C018-DOD-001, C018-DOD-002, C018-DOD-005, C018-DOD-013]
 ---
 # Critic report — CHG-018 10-spec
 
@@ -47,14 +47,54 @@ ideation) and `git log -1`. No guard probe and no spelling was typed. Line numbe
 re-review 3 are those of the current text. What git does with a host or a scheme of one character (Points of re-review 3, item 4) is general
 knowledge, not looked up.
 
+**Re-review 4 (2026-12-12).** Focused re-review of the revision for D-001 (`../change.md`, defects; Gate log row "Revise") and of P-01's answers
+Q-linkgap-01, Q-linkgap-02 and Q-linkgap-03 (`../20-plan/questions-log.md`, rounds 1 to 3). What changed was read from
+`git diff 256cc5c` (256cc5c is the commit of the G2 approval) for `10-spec/spec.md`, `10-spec/dod.md` and `change.md`: "Words" (readings,
+starts); the statements and rationales of C018-REQ-101, C018-REQ-102, C018-REQ-103 with "Path words", and C018-REQ-105; the row of C013-REQ-109
+among the living requirements; "Systems" and the guard fixture; C018-TS-153 to C018-TS-160 and the title of C018-AC-102.2; the coverage table;
+the glossary rows "Reading" and "Workspace root"; Interfaces: the placeholder `<folder>`, refusal rows 1, 3, 5, 6, 9, 10 and 13, step 3 of "The
+test for an agent folder" (the walk), "Places", "Starts", "Readings of the further tests", "Order of the checks" and "Contract texts that
+change"; C018-CON-05, C018-COMP-001, C018-COMP-002, C018-COMP-007, the as-is table, the component view and "What the plan must know"; the range
+of C018-DOD-001. Set: these IDs and the IDs linked to them (frontmatter); the tasks of the plan are left to the critic of
+`20-plan/90-critic-report.md`. Read in the working tree at HEAD 1643241. Also read: `src/io/paths.ts:60-167` and `:333-339`,
+`src/io/repo-root.ts`, `src/hooks/guard-bash.ts:155-342`, `src/cli.ts`, `src/cli/run.ts:135-161`, `src/cli/commands.ts:530-559`,
+`src/workspace/find.ts`, `.sdd/_living/CAP-packaging-safety.md:1471-1477`, `20-plan/30-impact/hotspots.md` §5, `.github/workflows/check.yml`,
+`tests/guards/bash-corpus.test.ts` (searched), `tests/guards/bash-corpus.json` (searched; it ends at BG-793) and the CHG-010 files that name
+CHG-018 or the option `windows` (searched). Run: `sdd lint 018 --phase 10-spec --json` (0 findings), `sdd trace 018` without `--write` (TR-01 to
+TR-08 and TR-11 at 100 %, the same two open items), `git diff 256cc5c` (stat, then the three files), `git diff HEAD --stat` on the cited
+sources, and `git grep` at HEAD and at 256cc5c; a first `git -C … diff` was refused by the session's bash guard and rerun without `-C`. No guard
+probe and no spelling was typed. Line numbers in the status of CR-14, in CR-15 to CR-18 and in the Points of re-review 4 are those of the
+current text. That `process.cwd()` gives the folder after links on Linux and macOS, that a junction can point to a missing folder, and that
+`os.tmpdir()` on macOS lies below `/var`, a link to `/private/var`, is general knowledge, not looked up.
+
+**Re-review 5 (2026-12-12).** Focused re-check of CR-14 to CR-18 and of the text changed for them, as the brief lists it: C018-IF-001, "Starts"
+› "Root", and "Readings of the further tests", rows 3 and 13; C018-COMP-001 (the test of a linked folder), C018-COMP-002 ("Depends on") and
+"What the plan must know"; C018-CON-01, now limited to the comparison of a path segment with the six names, and C018-DOD-013; Requirements,
+"Words", and the rationales of C018-REQ-101 and C018-REQ-105; the new bullet "C002-IF-009 §2.1 and §2.2" of "Contract texts that change";
+Acceptance: Fixtures (`{top}` a real path, the link `{repo}-link`), the three allowed Linux rows of C018-TS-157, the notes after C018-TS-150,
+C018-TS-156 and C018-TS-157, and the titles of C018-AC-101.3 and C018-AC-105.2. Set: these IDs and the IDs linked to them (frontmatter). Read in
+the working tree at HEAD 57e545d; the revision is still uncommitted (the last commit of `10-spec/spec.md` is 256cc5c), so what changed was taken
+from the brief and from the quotes of re-review 4. Also read: `src/io/repo-root.ts`, `src/io/paths.ts:60-167`, `src/hooks/guard-bash.ts:150-284`,
+`src/cli/commands.ts:558-568`, `tests/replay/expect.ts`, `tests/guards/bash-corpus.test.ts:45-69`, `scripts/release/replay.ts`,
+`docs/releases/release-record.schema.json` and `tests/guards/fixture.ts` (searched), `tests/guards/bash-corpus.json` (searched; it still ends at
+BG-793), §2.1 and §2.2 of the archived `verification-records.md` of CHG-002, and `20-plan/plan.md`, "Decisions of the plan", with its rows that
+name the replay rule (searched). Run: `sdd lint 018 --phase 10-spec --json` (0 findings), `sdd trace 018` without `--write` (TR-01 to TR-08 and
+TR-11 at 100 %, the same two open items), `git log` on `spec.md` and `git log -1`. A first `cd … && node …` and a first `git -C … log` were refused
+by the session's bash guard and rerun alone and without `-C`; no guard probe and no spelling was typed. Line numbers in the statuses of CR-14 to
+CR-18, in CR-19 and CR-20 and in the Points of re-review 5 are those of the current text. The set of re-review 4, which the frontmatter held
+until now: C018-REQ-101 to C018-REQ-103, C018-REQ-105, C018-US-101, C018-US-103, C018-AC-101.1 to C018-AC-101.3, C018-AC-102.1 to
+C018-AC-102.4, C018-AC-103.1 to C018-AC-103.5, C018-AC-105.1 to C018-AC-105.4, C018-TS-101 to C018-TS-117, C018-TS-121 to C018-TS-125,
+C018-TS-145 to C018-TS-148, C018-TS-150 to C018-TS-160, C018-NFR-001, C018-INV-01, C018-IF-001, C018-COMP-001, C018-COMP-002, C018-COMP-007,
+C018-CON-05, C018-DOD-001, C018-DOD-002, C018-DOD-007.
+
 **Publication.** This report describes gaps of release 0.1.1. It goes out with the push of 0.2.0 (Q-fixrelease-01), not earlier.
 
 ## Summary
-Open findings after re-review 3. CR-1 to CR-13 are resolved.
+Open findings after re-review 5. CR-1 to CR-18 are resolved; CR-19 and CR-20 are open.
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 1 |
+| 0 | 0 | 2 |
 
 ## Findings
 
@@ -243,6 +283,82 @@ Open findings after re-review 3. CR-1 to CR-13 are resolved.
   - "| Linux   | the Claude Code hook                   | web address that, read as a path, names an existing folder | ripwire https://../src --hotspots | https://../src          | 6   |" — `10-spec/spec.md:759`
 - **Why it matters:** a scheme of two or more characters followed by `://` puts at least two characters and no `/` before the first `:`, so every word of the first form fits the third, as "Path words" itself says. No row can be one that only the first form decides: `https://../src` and the other rows with `://` are refused by the third form alone just as well. The note tells the test-designer, and the reviewer who checks C018-DOD-001, that each form is shown on its own, which holds for the second form (`git@x/../src`, `:763`) and the third (`:764-767`) only; the paragraph then names no first-form row, so the reader is left to find one that cannot exist. No decision changes: the first form adds no word to the third.
 - **Suggested fix:** in the note, write "The second and the third form each have rows that only they decide; the first form lies within the third ("Path words"), so both decide its rows." Owner: test-designer.
+- **Status:** resolved — re-checked in re-review 5: the note now reads "The second and the third form of "Path words" (C018-REQ-103) each have rows that only they decide; the first form lies within the third ("Path words"), so both decide its rows, such as `https://../src`." (`10-spec/spec.md:916-917`), which agrees with "Path words" (`:291-292`).
+
+### CR-15 — "Starts" compares an absolute word from the second start with the real path of the root, so a session given through a linked folder loses each absolute writing `--cwd` inside the repository
+- **Severity:** major
+- **Refs:** C018-IF-001, C018-REQ-101, C018-REQ-109, C018-TS-157, C018-COMP-002
+- **Evidence:**
+  - "Rows 3 and 13 compare the lexical reading from the first start with that root as written, and the other readings, from the second start the lexical one included, with its real path, since the second start is itself a real path. So a session under a linked folder, such as `/tmp`, which macOS links to `/private/tmp`, loses no `--cwd` that lies inside the repository" — `10-spec/spec.md:2017-2020`
+  - "An absolute folder gives the same readings from both starts (C018-TS-160)." — `10-spec/spec.md:2029-2030`
+  - "rows 3 and 13 compare the readings from the second start with the real path of the root found from the first" — `10-spec/spec.md:2262` (C018-COMP-002)
+  - "called with the second start it would lose each `--cwd` inside the repository, and let each `serena-config` data folder inside it pass, for a session under a linked folder, as `/tmp` on macOS" — `10-spec/spec.md:2415-2416` ("What the plan must know")
+  - "whose folder, read from one of its starts (Words), lies in an agent folder or, for a writing subcommand, resolves neither to the repository root nor to a folder under it" — `10-spec/spec.md:251` (C018-REQ-101)
+  - `insideWritten: isInside(normalisePath(root), written),` and `insideReal: isInside(realPath(root), real),` — `src/io/repo-root.ts:60-61`; ``if (at.insideReal) return `sdd ${sub} with a data folder inside the repository (${at.real})`;`` — `src/hooks/guard-bash.ts:266`
+  - "| Linux   | {repo}/link-out | sdd trace 001 --write --cwd {repo}/src | allowed" — `10-spec/spec.md:646` (C018-TS-157); every session folder of C018-TS-156 to C018-TS-160 is a link inside `{repo}` (`:530`, `:641-647`, `:745`, `:768`, `:1264-1269`)
+  - `const base = realpathSync.native(mkdtempSync(join(tmpdir(), "sdd-bash-"))).split("\\").join("/");` — `tests/guards/bash-corpus.test.ts:53`; `os: [windows-latest, macos-latest, ubuntu-latest]` — `.github/workflows/check.yml:17`
+- **Why it matters:** an absolute word reads the same from both starts, as "Starts" says, but "Root" compares that one reading with two roots. Take a session folder given as `/tmp/repo` on macOS: the root as written is `/tmp/repo`, its real path `/private/tmp/repo`. For `sdd trace 001 --write --cwd /tmp/repo/src`, the first start gives `/tmp/repo/src` inside the root as written and `/private/tmp/repo/src` inside the real root. From the second start, `/private/tmp/repo`, the lexical reading of the absolute word is still `/tmp/repo/src`, and "Root" compares it with `/private/tmp/repo`: outside, so row 3 refuses the command. The folder lies under the repository root from both starts, so C018-REQ-101 does not refuse it and C018-REQ-109 allows it, as today's code does (`locateInRepository()` compares like with like). The rule thus loses the very `--cwd` that the bullet says it keeps: "the second start is itself a real path" makes a lexical reading real only for a relative word. Row 13 is not harmed: the first start already refuses each data folder inside the repository, and a reading that is not real, compared with the real root, can only come out "outside" more often. The reason that "What the plan must know" gives for the rule is half wrong: `locateInRepository()` called with the second start would not let a data folder inside the repository pass, since `serenaViolation()` refuses on `insideReal` too. No scenario shows the case. No session folder of C018-TS-156 to C018-TS-160 is given through a link above the root, so the claim of "Root" has no row, for a relative word either. The row with `--cwd {repo}/src` passes only where `{repo}` as written is its real path, which Fixtures do not state. That likely holds on REF-WIN. On macOS, where `check.yml` also runs the tests, `os.tmpdir()` lies below `/var`, and the row fails there unless the test takes the real path of its temporary folder, as the corpus test does.
+- **Suggested fix:** in "Starts", give the second start to a relative word only, since an absolute word has the readings of the first start, compared as today; or compare the lexical reading from the second start with the root as written where the word is absolute. Carry the rule into C018-COMP-002 ("Depends on") and into "What the plan must know", and correct the data-folder half of the latter. Add Linux rows to C018-TS-157 with a session folder given through a link to the root, a link `{repo}-link` beside `{repo}` as in the corpus fixture (`tests/guards/bash-corpus.test.ts:61-62`), so that the root as written is `{repo}-link`: `sdd trace 001 --write --cwd {repo}-link/src` and `sdd trace 001 --write --cwd src`, both allowed. In Fixtures, state that `{top}` is a real path. Owner: spec-writer for the rule, test-designer for the rows and the fixture.
+- **Status:** resolved — by the first option, in a general form. "Starts" › "Root" (`10-spec/spec.md:2034-2046`) compares from the first start as today and judges a word from the second start only where its lexical reading there differs from the one from the first start, then both readings with the real path of the root; an absolute word is judged as today, and the macOS example of `/tmp/repo` is worked through. "Readings of the further tests" (`:2077`, `:2081-2082`), C018-COMP-002, "Depends on" (`:2313`), "What the plan must know" (`:2464-2472`, its data-folder half corrected with `insideReal`, `src/hooks/guard-bash.ts:266`), "Words" (`:191-193`) and the rationale of C018-REQ-101 (`:255`) say the same. Fixtures state that `{top}` is a real path and add the link `{repo}-link` (`:432-436`); C018-TS-157 has the three allowed Linux rows through that link (`:654-656`), and its note names the wrong comparison that they fail (`:668-673`). Checked against the code and the rows: Points of re-review 5, item 2.
+
+### CR-16 — One call of the sdd CLI is cited at two lines, `src/cli/commands.ts:543` and `:551`
+- **Severity:** minor
+- **Refs:** C018-REQ-105, C018-IF-001
+- **Evidence:**
+  - "(`src/cli.ts:6`, `src/cli/run.ts:151`, `src/cli/commands.ts:543`, `src/workspace/find.ts:6`)" — `10-spec/spec.md:184` ("Words"); `src/cli/commands.ts:543` again in the rationale of C018-REQ-105 — `:331`
+  - "(`src/cli/commands.ts:551` › `serenaDataDir()`)" — `10-spec/spec.md:2008` ("Starts"); "(`src/cli/commands.ts:551` › `serenaDataDir()`, `resolve()`)" — `:2057` ("Readings of the further tests")
+  - `HEAD:src/cli/commands.ts:543:  return userData ? { dir: userDataDir(ctx.cwd, ctx.env), userData } : { dir: resolve(ctx.cwd, given!), userData };` — `git grep` at HEAD 1643241; the same line is `:551` in the working tree, where `src/cli/commands.ts` holds uncommitted edits (`git diff HEAD --stat`: 15 insertions, 7 deletions), and was `:522` at 256cc5c
+- **Why it matters:** the slip named in the brief is half of it: `:543` is right at the last commit and `:551` in the working tree, so whichever text a reader takes, two of the four citations point at another line. The file is shared with CHG-004, which is in progress (C004-T-014), so the line moves again; the plan and the implementer look the call up by these numbers.
+- **Suggested fix:** cite the call by symbol in all four places, `src/cli/commands.ts` › `serenaDataDir()`, with one line number and the commit it holds for, or with none. Owner: spec-writer.
+- **Status:** resolved — the four places cite `src/cli/commands.ts` › `serenaDataDir()` with no line (`10-spec/spec.md:184`, `:334`, `:2025`, `:2083`). In the working tree the function now stands at `src/cli/commands.ts:562`, a third line, which the citation by symbol survives.
+
+### CR-17 — C018-AC-101.3 and C018-AC-105.2 say that today's rule stays, while their new scenarios refuse on Linux what it allows
+- **Severity:** minor
+- **Refs:** C018-AC-101.3, C018-AC-105.2, C018-TS-157, C018-TS-160
+- **Evidence:**
+  - "#### C018-AC-101.3 — Folders outside agent folders keep the rule of today, and on Windows a word that the guard cannot resolve is refused for every subcommand" — `10-spec/spec.md:586`
+  - "| Linux   | {repo}/link-out | sdd trace 001 --write --cwd ..         | denied with rule GUARD-BASH-001, and the reason is row 3 of the refusal texts, with the folder "{top}" |" — `10-spec/spec.md:642` (C018-TS-157)
+  - "#### C018-AC-105.2 — `sdd serena-config` keeps the rule of its data folder" — `10-spec/spec.md:1236`
+  - "| {repo}/link-id  | sdd serena-config ../../fx-data                        | denied with rule GUARD-BASH-001, and the reason is row 13 of the refusal texts, with the folder "{repo}/fx-data" |" — `10-spec/spec.md:1265` (C018-TS-160)
+  - `const at = locateInRepository(root, folder, cwd);` — `src/hooks/guard-bash.ts:309`; `const at = locateInRepository(findRepositoryRoot(cwd), target, cwd);` — `:264`; both read from the session folder as given only
+- **Why it matters:** today both words are read from the session folder as given, where `..` names `{repo}` and `../../fx-data` names `{top}/fx-data`, so both commands pass; the scenarios refuse them. A reviewer who reads the criteria sees no change of the rule, and after the archive the living criteria state "the rule of today" beside scenarios that change it. C018-AC-102.2 got its new words in the same revision ("and a script word", `:713`); these two did not.
+- **Suggested fix:** C018-AC-101.3: "Folders outside agent folders keep the rule of today, read from each start of the `--cwd` word, and on Windows …"; C018-AC-105.2: "`sdd serena-config` keeps the rule of its data folder, read from each start". Owner: test-designer.
+- **Status:** resolved — the titles read "Folders outside agent folders keep the rule of today, read from each start of the `--cwd` word, and on Windows …" (`10-spec/spec.md:592`) and "`sdd serena-config` keeps the rule of its data folder, read from each start" (`:1251`), as the fix proposed.
+
+### CR-18 — The note after C018-TS-156 rests on a draft file of the plan and settles an open point that this file leaves to the plan
+- **Severity:** minor
+- **Refs:** C018-TS-156, C018-TS-157, C018-TS-158, C018-TS-159, C018-TS-160
+- **Evidence:**
+  - "and its replay leaves out the session folder of a corpus case (`../20-plan/30-impact/hotspots.md` §5, item 1), so a corpus case of these rows is decided by the hooks alone." — `10-spec/spec.md:556-557`; the notes of C018-TS-157 to C018-TS-160 refer to it ("as those of C018-TS-156", `:659`, `:1279`)
+  - "The plan has to choose a row (a rule in `tests/replay/expect.ts` and `C002-IF-009` §2.1 as the replay contract) or a place for these cases outside the replayed corpus" — `20-plan/30-impact/hotspots.md:117-118`
+  - "20-plan: { status: draft, approved_hash: null" — `change.md:11`
+- **Why it matters:** the spec is approved by its hash, the plan file is not. When the plan settles its open point, the sentence of the spec can stop holding with no stale mark. "Decided by the hooks alone" also picks one of the two outcomes that the plan file still weighs, a row of `expectationOf()` or cases outside the replayed corpus. The same sentence already gives the reason that the scenarios need without it: the session folder of the sdd MCP server is its repository root (E-31).
+- **Suggested fix:** end the sentence at "(E-31)" and leave corpus cases of these rows to the plan; or cite the code that the plan file reads, without the conclusion. Owner: test-designer.
+- **Status:** resolved — the sentence ends at "(E-31)", without the plan file and without "decided by the hooks alone" (`10-spec/spec.md:562`). The sentence that now follows it conflicts with the new contract bullet of C018-IF-001: CR-19.
+
+### CR-19 — The note after C018-TS-156 leaves to the plan how a replay treats the session folder, which C018-IF-001 now decides
+- **Severity:** minor
+- **Refs:** C018-TS-156, C018-TS-157, C018-TS-158, C018-TS-159, C018-TS-160, C018-IF-001
+- **Evidence:**
+  - "Where corpus cases of these rows run, and how a replay treats their session folder, is left to the plan." — `10-spec/spec.md:562-563`; the notes of C018-TS-157 to C018-TS-160 refer to it ("as those of C018-TS-156", `:673`, `:776-777`, `:799`, `:1294`)
+  - "**C002-IF-009 §2.1 and §2.2**, the replay of a case with a session folder (C018-REQ-102;" — `10-spec/spec.md:2170`, with its row of §2.1 (`:2176`)
+  - "For a shell case whose `cwd` is set and differs from `{repo}`, `copilot-hooks` receives that `cwd` in the field `cwd` of its hook input, as for a path case;" — `10-spec/spec.md:2190-2191` (sub-bullet "§2.2, "Working folder"")
+  - "The row is the contract of C018-IF-001, "Contract texts that change", bullet "C002-IF-009 §2.1 and §2.2"" — `20-plan/plan.md:49-50`
+- **Why it matters:** the spec now states how each replayed mechanism receives and expects a case with a session folder, and the plan takes that bullet as its contract. The note to which five scenarios point still says that this is left to the plan, so the spec and the plan each send the reader to the other for one decision, and after the archive the living scenarios call open what the living interface states. A test-designer who writes corpus cases for these rows and reads the note finds no rule, though one exists. No decision changes: the plan follows the bullet.
+- **Suggested fix:** in the note, write "Where corpus cases of these rows run is left to the plan; a replay treats their session folder as C018-IF-001, "Contract texts that change", bullet "C002-IF-009 §2.1 and §2.2", says." Owner: test-designer.
+- **Status:** open
+
+### CR-20 — C018-COMP-009 names neither the replay rule for a case with a session folder nor `tests/replay/expect.ts`, though C018-IF-001 names it as the consumer that applies the rule
+- **Severity:** minor
+- **Refs:** C018-COMP-009, C018-IF-001, C018-REQ-102
+- **Evidence:**
+  - "C018-COMP-009, whose replay takes the expectation of a case with a session folder; the release check (`scripts/release/replay.ts`), which applies C002-IF-009 §2.1" — `10-spec/spec.md:1970` (Consumers of C018-IF-001)
+  - "**Name:** `tests/guards/bash-corpus.json`, `tests/guards/path-corpus.json`, the fixtures that decide them (`tests/guards/bash-corpus.test.ts`, `tests/guards/forms.ts`, `tests/integration/cap11/TS-1125.test.ts`, `tests/replay/suite.ts`), the four replay reports and the bundle `plugins/architect/scripts/sdd.mjs`" — `10-spec/spec.md:2378`
+  - "**Responsibility:** as before (C013-COMP-003), plus: hold the cases of C018-NFR-001 and C018-REQ-110 and the flipped cases of `evidence/spec-evidence.md` §4; give every fixture the folder `src` and the file `src/a.ts`; write the reports and build the bundle again" — `10-spec/spec.md:2380`; "**Realizes:** C018-REQ-109, C018-REQ-110, C018-NFR-001" — `:2381`
+  - `export function expectationOf(c: AnyCase, mechanism: Mechanism, platform: Platform, corpus: CorpusName = corpusOf(c)): Expectation {` — `tests/replay/expect.ts:109`, which `scripts/release/replay.ts:11` imports
+  - "modify `tests/replay/expect.ts` › `expectationOf()` and its head comment: the rule for a case with a session folder" — `20-plan/plan.md:407`
+- **Why it matters:** the new row of C002-IF-009 §2.1 becomes a rule of `expectationOf()`, which the replay suite and the release check both use. The interface hands it to C018-COMP-009, but that component lists neither the module, nor the rule, nor C018-REQ-102, the requirement that the row carries out. A reviewer who checks the components against the interfaces (rubric D4) finds no owner for the one change of the release check's expectations, and after the archive the component table, the place that keeps it, does not show it. The plan has the edit (C018-T-004, `20-plan/plan.md:51`), so nothing is lost today.
+- **Suggested fix:** add `tests/replay/expect.ts` › `expectationOf()` to the Name of C018-COMP-009; add to its Responsibility "give a case with a session folder the expectation of C018-IF-001, "Contract texts that change", bullet "C002-IF-009 §2.1 and §2.2""; add C018-REQ-102 to its Realizes. Owner: spec-writer.
 - **Status:** open
 
 ## Points of the brief (round 1)
@@ -371,6 +487,76 @@ Open findings after re-review 3. CR-1 to CR-13 are resolved.
    - P-01 should still hear point 4 of round 1, the reversed sentence of the approved ideation.
    - The record in CHG-010 that CR-2 leaves to the conductor is still to be made: no file of `.sdd/010-reliable-records-and-role-tools/` names CHG-018 or a C018 ID (searched).
 
+## Points of re-review 4
+
+1. **"Words", the requirements and C018-IF-001 agree**, except for the comparison of "Root" (CR-15).
+   - "Words" (`10-spec/spec.md:171-192`) gives three readings and, on Linux and macOS, two starts to four places: "A test that refuses from one start refuses the command". The requirements state the same quantifiers: C018-REQ-101 "read from one of its starts" (`:251`), C018-REQ-102 "found from each start" (`:261`), C018-REQ-103 "in one of its readings" (`:270`), C018-REQ-105 "outside the current repository from each of its starts" (`:330`). A refusal comes from one start; a pass needs each.
+   - "Places" (`:1986-1995`), "Starts" (`:2000-2037`) and "Readings of the further tests" (`:2039-2066`) give the same four places two starts where `windows` is false. The ripwire and ast-grep path words keep one start, and the physical reading is one walk from the session folder after links.
+   - Rows 1, 3, 5, 9, 10 and 13 name their readings and starts as these sections do. Row 14 judges the word as read, before row 13 (`:2084`), as "Starts" says (`:2027-2030`); row 4 judges the word as read (`:2087-2088`). Row 9 judges every reading before row 10 judges any (`:2080-2081`). The placeholder `<folder>` gives the order of the readings and the folder of row 10 (`:1911-1914`).
+   - The code cited holds:
+     - `process.cwd()` (`src/cli.ts:6`), the lexical `--cwd` (`src/cli/run.ts:151`) and `findWorkspace()` (`src/workspace/find.ts:6`).
+     - `physicalPath()` starts at the real session folder and passes over what it cannot resolve (`src/io/paths.ts:121-146`, `:129-134`); the prefix `\\?\` is dropped (`:125`), and `ambiguousWindowsPath()` skips `..` (`:161`).
+     - The comparisons of `locateInRepository()` (`src/io/repo-root.ts:60-61`).
+     - `sddCli()` (`src/hooks/guard-bash.ts:175`, `:177-181`), the loop of `serenaViolation()` (`:248-253`), and `BG-410` to `BG-412`.
+     - The one slip is CR-16.
+2. **The new scenarios against the order of the checks.** Each row gives the stated result, and each scenario fails an implementation without its rule.
+   - C018-TS-153: the lexical and the real reading give `{repo}/src` or `{repo}/other-repo`. The physical reading gives `{top}/src`, a missing name since `{top}` holds no `src`, or `{other}`. Row 9 comes before row 10, so the missing name does not change the row. Without the physical reading the rows are allowed or get row 10.
+   - C018-TS-154: the real reading `{repo}/src` exists. The walk keeps `link-gone`, `link-loop` or `missing` and reaches `{repo}/src`, so row 10 refuses, with the first entry. `realPath()` returns the lexical path on an error other than ENOENT and ENOTDIR (`src/io/paths.ts:107`, `:113`), so a loop leaves the real reading as stated. Without the reports of the walk the rows are allowed.
+   - C018-TS-155: the physical readings are `{repo}/src` and `{repo}/app`, so both rows are allowed. They fail an implementation that refuses each link before a `..`.
+   - C018-TS-156: the three readings of the table hold. In the last row `findWorkspace()` gives `{repo}` from `{repo}` and from `{repo}/.sdd`. Read from the first start only, the three rows are allowed.
+   - C018-TS-157: `..` names `{repo}` from the first start and `{top}` from the second. `findRepositoryRoot()` finds `.git` in `{repo}`, since `{outside}` holds none. Read from the first start only, the rows are allowed. The row with `{repo}/src`: CR-15.
+   - C018-TS-158: from `{repo}/link-y` as given, `findWorkspace()` finds `{repo}`, since `{repo}/link-y/.sdd` names `…/002-y/.sdd`, which does not exist. From the second start it finds `{repo}/.sdd/copy`, so row 5 refuses.
+   - C018-TS-159: `scriptWord()` takes any word whose last segment is `sdd.mjs` (`src/hooks/guard-bash.ts:157`). So the entry admits the word, and only the second start refuses it, with `GUARD-BASH-002` before the pipe.
+   - C018-TS-160: the data folder names `{top}/fx-data` from the first start and `{repo}/fx-data` from the second, so row 13 refuses.
+3. **Corpus.** No allowed case flips, and C018-NFR-001 (b) stays at 0.
+   - No ripwire command holds `..` (searched). The one link that the corpus fixture makes inside the root, `{repo}/link-out`, is named by no ripwire command.
+   - No case gives a session folder other than `{repo}`, except the one `"cwd": null` (`tests/guards/bash-corpus.json:2387`). So the two starts are one for every case.
+   - The corpus test takes the real path of its temporary folder (`tests/guards/bash-corpus.test.ts:53`), so the comparison of CR-15 reaches no case.
+   - `BG-788` to `BG-793` (CHG-004) are writing subcommands. Their `--cwd` is absent, `{repo}/pkg` (allow) or `{repo}/../other-repo` (deny), and each case is decided as it expects.
+4. **Count and scope.**
+   - Ten requirements remain (15 headings of US, REQ and NFR), and none was added. The second start of the script word stays in C013-REQ-109, whose statement names symbolic links as resolved (`.sdd/_living/CAP-packaging-safety.md:1474`), so no MODIFIED is needed.
+   - P-01's answers are followed: Q-linkgap-01 (the physical reading for row 9), Q-linkgap-02 (both starts for `--cwd` and the workspace root) and Q-linkgap-03 (both starts for the data folder and the script word).
+   - Row 10 for a missing name or an entry that the walk cannot resolve refuses, on Linux and macOS, only words that ripwire cannot open there. This is within G-2.
+   - **For P-01 at G2.** On Windows the physical reading refuses more (`10-spec/spec.md:278`, `:2061-2066`), although Q-linkgap-01 told P-01 that "Windows is not affected" (`20-plan/questions-log.md:14`).
+     - What it refuses there are spellings, not folders: a word with a `..` after a junction, or with a missing name, whose folder has a plain spelling. No corpus case holds such a word.
+     - Re-review 3 accepted the same reasoning for `\\?\` ("Why no further findings (re-review 3)", Stories), so this is no finding.
+     - P-01 should hear it at G2 as the architect's choice.
+5. **Observations, not findings.**
+   - In the table after C018-TS-156, "Rows 1 and 2" and "Row 3" are rows of the Examples, while the reason of the scenario is "row 1 of the refusal texts" (`:533`, `:543`). The values decide which is meant, but "example rows" would read more safely.
+   - CHG-010 tests its Linux rows with `windows: false` (`.sdd/010-reliable-records-and-role-tools/10-spec/20-capabilities/CAP-05-packaging-safety/acceptance.md:22`), so they take the second start too. Nothing changes for them where their session folder is a real path. With the fix of CR-15, nothing changes for an absolute word either.
+   - The record in CHG-010 that CR-2 left to the conductor is made: D-002 to D-005 (`.sdd/010-reliable-records-and-role-tools/change.md:17-20`).
+6. **G2 readiness: not yet.**
+   - CR-15 (major; spec-writer and test-designer) is open. The rule of "Root" refuses an absolute writing `--cwd` inside the repository in the very case it is written for, and no row shows that case. After the fix, a focused re-check of "Starts", C018-COMP-002, "What the plan must know" and C018-TS-157 is enough.
+   - CR-14, CR-16, CR-17 and CR-18 are minor, each a sentence, a citation or a title. They can be fixed with CR-15 or carried open with the approval.
+   - No blocker is open, lint gives 0 findings, and the trace is at 100 %.
+
+## Points of re-review 5
+
+1. **Statuses.** CR-14 to CR-18 are resolved, each where its status says. The fix of CR-18 left a sentence that the new contract bullet of C018-IF-001 now contradicts (CR-19); the same bullet has no owner among the components (CR-20).
+2. **"Root" against the code and the rows.** The rule holds, read against `src/io/repo-root.ts:37-40`, `:60-61` and `:66-68` and `src/io/paths.ts:93-114`.
+   - The root as given is found from the session folder as given, and `.git` is tested through links (`existsSync`, `src/io/repo-root.ts:20`), so a session given as `{repo}-link` or `{repo}-link/src` has the root `{repo}-link`, whose real path is `{repo}`.
+   - The macOS example of "Root" (`10-spec/spec.md:2040-2043`): `--cwd /tmp/repo/src` reads the same from both starts and passes from the first; `--cwd src` reads `/private/tmp/repo/src` from the second start, inside `/private/tmp/repo`; `--cwd /private/tmp/repo/src` lies outside `/tmp/repo` as written, which today's rule refuses too, since it asks both readings (`isInsideRepository()`, `src/io/repo-root.ts:66-68`).
+   - C018-TS-157, rows 7 to 9 (`:654-656`): the absolute words `{repo}-link/src` and `{repo}-link/lib` read alike from both starts and pass as today; `src` from `{repo}-link` reads `{repo}/src` from the second start, inside the real root. A comparison of an absolute word's lexical reading from the second start with the real root refuses rows 7 and 9, and a comparison of the lexical reading from the second start with the root as given refuses row 8, so each wrong comparison of CR-15 fails a row. Junctions make the link on REF-WIN without elevation.
+   - Rows 1 to 6 keep their results: from `{repo}/link-out` the root is `{repo}`, since `{outside}` holds no `.git`, and `..` reads `{top}` from the second start, a real path now that Fixtures say so (`:432-434`); from `{repo}/link-lib`, `../src` reads `{repo}/src` from both starts, so the second start adds no reading.
+   - C018-TS-160 (`:1280-1284`): from `{repo}/link-id`, `../../fx-data` reads `{top}/fx-data` from the first start and `{repo}/fx-data` from the second, which differs and lies inside the real root, so row 13 refuses with that folder; from `{repo}/link-lib` both starts read `{top}/fx-data`. The data-folder claim of "Root" holds: from the first start today's two comparisons stand, and from the second the real reading is compared with the real root as well.
+   - "What the plan must know" (`:2464-2472`) names the call that gives these results, `locateInRepository()` with `realPath()` of the root from the second start and only where the lexical reading differs, and its account of the wrong calls matches `src/hooks/guard-bash.ts:264-266`.
+3. **Corpus and count.** No allowed case flips, C018-NFR-001 (b) stays at 0, and ten requirements remain (TR-02 10/10; three stories, two NFRs).
+   - `tests/guards/bash-corpus.json` ends at `BG-793` and has no change in the working tree. No case gives a session folder other than `{repo}` but the one `"cwd": null` (`:2387`), and the corpus test takes the real path of its temporary folder (`tests/guards/bash-corpus.test.ts:53`), so the two starts are one for every case and "Root" compares as today.
+   - The one case that names `{repo}-link`, `BG-398` (`sdd serena-config {repo}-link/src`, deny, `tests/guards/bash-corpus.json:3539`), is refused from the first start by its real reading, as today.
+   - The new row of C002-IF-009 §2.1 matches no present case, since no case has a `cwd` that is set and differs from `{repo}`; no replay expectation changes before the cases of count (c) for C018-REQ-102 are added. The schema keeps its list of sources (`docs/releases/release-record.schema.json:212`), as the bullet says, and sets no condition on `corpus`, so a case with `allow` and `corpus` validates.
+4. **The contract bullet against the code and the archived contract.** The place of the row matches `expectationOf()`: after rule 7 (`tests/replay/expect.ts:116`) and before the platform rule (`:118`), which binds rules 8 and 9 only (`:20-23`). The archived §2.2, "Working folder", speaks of path cases (`.sdd/_archive/002-multi-platform-targets/10-spec/50-interfaces/verification-records.md:149-157`), and the bullet adds the reading for shell cases without editing the archive. Observations for the plan, not findings:
+   - The plan places the rule "after rule 7 (`{repolink}`) and before rule 8 (`form_only`)" (`20-plan/plan.md:51-52`), and the platform rule stands between the two (`tests/replay/expect.ts:118`). The spec puts the row above it ("Where it stands", `10-spec/spec.md:2178-2180`); the plan critic can check that C018-T-004 puts the rule before that line.
+   - Above the platform rule, a case with a session folder is replayed on every host, and `copilot-hooks` expects the corpus value for the host's platform. A case whose decision differs between `win32` and `posix`, as a corpus case of a row of C018-TS-156 to C018-TS-160 would, needs an `expect` per platform, not a `platforms` list; otherwise the release replay on `win32` differs and refuses the release (fail closed, no silent gap). The planned cases (C018-TC-007, C018-TC-009, `20-plan/plan.md:826`, `:828`) carry no `platforms` list.
+5. **Other observations, not findings.**
+   - "Words" says that the comparison "refuses no `--cwd` folder that lies inside the repository" (`10-spec/spec.md:192`), and "Root" refuses `--cwd /private/tmp/repo/src` (`:2043`). Both hold with the meaning of "inside" of C002-IF-008 §1.2, in the lexical and the real reading, which the rationale of C018-REQ-101 uses ("A folder inside the repository from both starts stays allowed", `:255`).
+   - "What the plan must know" says "The rows of C018-TS-156 to C018-TS-160 run on REF-WIN as Linux rows (`windows: false`) with junctions" (`:2473-2474`), while C018-TS-157 and C018-TS-158 each hold a Windows row (`:650`, `:765`); the Examples decide.
+   - C018-CON-01 (`:2271`) and C018-DOD-013 (`dod.md:28`) agree: a test of whole paths keeps `pathKey()` (`src/io/paths.ts:86`; `isInside()`, `:333`), and every comparison of a segment with one of the six names goes through C018-COMP-001. Step 4 of "The test for an agent folder" (`:1998-2001`) and C018-COMP-001 (`:2300`) give the test of a linked folder one owner and the reading of today's code (`src/hooks/guard-bash.ts:177-181`).
+6. **G2 readiness: go.**
+   - CR-1 to CR-18 are resolved. CR-19 (minor, test-designer, one sentence of a note) and CR-20 (minor, spec-writer, three entries of C018-COMP-009) are open; neither changes a decision.
+   - No blocker and no major finding is open, lint gives 0 findings, and the trace is at 100 %.
+   - From the critic's side the spec can go to G2. The two minor findings can be fixed before the gate or carried open with the approval.
+   - P-01 should still hear point 4 of round 1 (the reversed sentence of the approved ideation) and item 4 of re-review 4 (on Windows the physical reading refuses more, although Q-linkgap-01 said that Windows is not affected).
+
 ## Why no further findings (re-review 2)
 
 Re-review 2 has two new findings. For each rubric section, applied to the set in the frontmatter:
@@ -393,8 +579,19 @@ Re-review 3 has one new finding, CR-14. For each rubric section, applied to the 
 - **Domain, interfaces, architecture.** The glossary row "Web address" links "Path words" and agrees with it. The trigger of row 6 states its place before row 7, the callers on which step 2 refuses first, the words with a `\` that it takes, and the `\\?\` exception, each as the code reads. Its reason text did not change, and C018-COMP-002 still names the refusal (`:1950`).
 - **DoD.** The range of C018-DOD-001 now ends at C018-TS-152, the last scenario. C018-DOD-002 is unaffected (Points of re-review 3, item 4). C018-DOD-007 holds as in re-review 2, item 4.
 
+## Why no further findings (re-review 5)
+
+Re-review 5 has two new findings, CR-19 and CR-20. For each rubric section, applied to the set in the frontmatter:
+
+- **Stories.** C018-US-101 and C018-US-103 did not change. "Root" keeps each `--cwd` inside the repository that today's rule allows from the first start, so no use that G-6 keeps is lost, and the replay row changes the expectation of no present case (Points of re-review 5, item 3).
+- **Requirements.** The statements of C018-REQ-101, C018-REQ-102, C018-REQ-103 and C018-REQ-105 did not change: one response each, their EARS shapes (lint 0), Deltas and priorities as before. "Words" and the rationale of C018-REQ-101 now send the comparison with the root to "Root", which gives one root reading for each reading and start and settles the absolute word; the macOS example in that rationale matches it (item 2). The rationale of C018-REQ-105 cites `serenaDataDir()` by symbol and keeps "which only refuses more", which holds. Ten requirements remain.
+- **NFRs.** C018-NFR-001 did not change. Its count (a) for the sdd MCP server meets the cases with a session folder through the new row, which expects `allow`, the decision of the core from `{repo}` with `expands: false`; release replays run on `win32`, the environment that the NFR names (item 4).
+- **Acceptance.** The three new rows of C018-TS-157 name system, session, command and result, need junctions only, and each wrong comparison of CR-15 fails one of them (item 2). The titles of C018-AC-101.3 and C018-AC-105.2 now name the starts. The note after C018-TS-150 agrees with "Path words", and the note after C018-TS-157 states the fixture link and the wrong comparison it catches. The one inconsistency is the note after C018-TS-156: CR-19.
+- **Domain, interfaces, architecture.** Fixtures define `{top}` as a real path and `{repo}-link` once, as the corpus test builds them. Rows 3 and 13 of the refusal texts link "Starts", which holds "Root"; "Readings of the further tests", C018-COMP-002 and "What the plan must know" give the same comparison. C018-CON-01 now governs the comparison of names only, and step 4 and C018-COMP-001 give the test of a linked folder one owner. The contract bullet names its row, its place, its cells and the recorded source, and matches `expectationOf()` and the schema (item 4). The one gap is the component that applies it: CR-20.
+- **DoD.** C018-DOD-013 states the exception of C018-CON-01 in the same terms. C018-DOD-001 runs C018-TS-101 to C018-TS-160, the new rows of C018-TS-157 included, and they need no host capability beyond junctions. C018-DOD-002 and C018-DOD-005 are unaffected: the corpus is unchanged, and the replay row matches no present case.
+
 ## Rubric
-Results on the set of re-review 3; a finding resolved in a re-review counts as `pass`.
+Results on the set of re-review 5; a finding resolved in a re-review counts as `pass`.
 
 | Rubric | Item | Result |
 |---|---|---|
@@ -403,35 +600,35 @@ Results on the set of re-review 3; a finding resolved in a re-review counts as `
 | stories | S3 INVEST | pass |
 | stories | S4 Every story has ≥ 1 requirement | pass (TR-01) |
 | stories | S5 Out of scope stated where a neighbour exists | pass (C018-US-103 against C010-US-503, unchanged) |
-| stories | S6 Traces to the ideation | pass (the third form carries out G-2, `00-ideation/ideation.md:70`) |
-| requirements | R1 Singular outcome | pass (the three forms are triggers of the one denial of C018-REQ-103) |
-| requirements | R2 Testable | pass (each form is told from the word alone) |
-| requirements | R3 Unambiguous | pass ("Path words" defines the forms once; row 6 and the glossary row agree with it) |
+| stories | S6 Traces to the ideation | pass (the changes carry out D-001, Q-linkgap-02 and Q-linkgap-03; the replay row serves the check of G-1 over the replay, C018-NFR-001 (a)) |
+| requirements | R1 Singular outcome | pass (statements unchanged) |
+| requirements | R2 Testable | pass (the root reading of each comparison is decided from the file system; C018-TS-157 rows 7 to 9 show it) |
+| requirements | R3 Unambiguous | pass ("Root" gives one root reading for each reading and start; Points of re-review 5, item 5) |
 | requirements | R4 Correct EARS pattern | pass (lint 0) |
-| requirements | R5 Implementation-free | pass (the statement names no function; the rationale cites `ambiguousWindowsPath()` and `normalisePath()` as evidence of today's code) |
-| requirements | R6 Complete | pass (CR-13 resolved: the forms take git's ssh form with and without a user) |
-| requirements | R7 Consistent | CR-14 (the note after C018-TS-150 against "Path words" on the first form); CR-13 resolved |
-| requirements | R8 Feasible | pass (the forms read no file; no allowed case is lost) |
-| requirements | R9 Necessary | pass |
-| requirements | R10 Measurable values with units and limits | pass (two characters before the `:`, two in the scheme) |
-| requirements | R11 Delta and evidence | pass (C018-REQ-103 is ADDED) |
+| requirements | R5 Implementation-free | pass (the statements name no function; "Root" and the rationales cite code as evidence of today's behaviour) |
+| requirements | R6 Complete | pass (CR-15 resolved: absolute and relative words, for the `--cwd` and the data folder) |
+| requirements | R7 Consistent | CR-19 (the note after C018-TS-156 against the contract bullet of C018-IF-001); CR-14 and CR-17 resolved |
+| requirements | R8 Feasible | pass (the new rows need junctions only; `{top}` is taken with `realpathSync.native()`, as the corpus test does) |
+| requirements | R9 Necessary | pass (each change traces to CR-14 to CR-18 or to the plan critic's CR-3 and CR-5) |
+| requirements | R10 Measurable values with units and limits | n/a: the revision adds no measured value |
+| requirements | R11 Delta and evidence | pass (CR-16 resolved; the Deltas are unchanged) |
 | requirements | R12 Priority set and consistent | pass (Must) |
 | NFRs | N1 ISO 25010 category | pass |
 | NFRs | N2 Metric with unit | pass |
 | NFRs | N3 Threshold set | pass |
-| NFRs | N4 Feasible method and environment | pass (unchanged: REF-WIN, replay host `win32`) |
+| NFRs | N4 Feasible method and environment | pass (release replays on `win32`; the replay row matches no present case, Points of re-review 5, item 3) |
 | NFRs | N5 Covered by a DoD item | pass (C018-DOD-002) |
-| acceptance | A1 Every REQ has an AC, every AC a scenario | pass (TR-02, TR-03; C018-TS-152 under C018-AC-103.1) |
-| acceptance | A2 Scenarios observable and concrete | pass (each new row names its word, caller, system and refusal row) |
-| acceptance | A3 One behaviour per scenario | pass (C018-TS-152: the bound of the third form) |
-| acceptance | A4 Error and abuse cases present | pass (CR-12 resolved: rows for the third form, its bound and the `\\?\` word) |
+| acceptance | A1 Every REQ has an AC, every AC a scenario | pass (TR-02, TR-03) |
+| acceptance | A2 Scenarios observable and concrete | pass (each new row of C018-TS-157 names system, session, command and result; CR-18 resolved) |
+| acceptance | A3 One behaviour per scenario | pass (C018-TS-157 shows the rule of a writing `--cwd` from both starts, with the rows that keep working) |
+| acceptance | A4 Error and abuse cases present | pass (CR-15 resolved: rows 7 to 9 of C018-TS-157 fail each wrong comparison) |
 | acceptance | A5 `n/a` cells justified | pass (no new `n/a` cell) |
-| domain | D1 Entities, attributes, owner, invariants | pass (no entity; the glossary row "Web address" links "Path words") |
+| domain | D1 Entities, attributes, owner, invariants | pass (no entity; Fixtures define `{top}` and `{repo}-link` once) |
 | domain | D2 Lifecycles with > 2 states | n/a: no state machine (Domain notes) |
-| interfaces | D3 Interfaces parse and name their errors | pass (row 6 matches the order of the checks and the code read, Points of re-review 3, item 2) |
-| architecture | D4 Components with ID, responsibilities, requirements | pass (C018-COMP-002 names the refusal of a web address) |
-| architecture | D5 Decisions with alternatives recorded | pass (git's rule chosen over an assumption on ripwire, with its reason, in the rationale of C018-REQ-103) |
+| interfaces | D3 Interfaces parse and name their errors | pass (rows 3 and 13 apply "Root"; the replay row names its cells, place and source and matches `expectationOf()` and the schema) |
+| architecture | D4 Components with ID, responsibilities, requirements | CR-20 (C018-COMP-009 lacks the replay rule); C018-COMP-001 and C018-COMP-002 pass |
+| architecture | D5 Decisions with alternatives recorded | pass (the rejected option of the replay row is in `20-plan/plan.md`, "Decisions of the plan", which the bullet cites; "Root" states the option chosen for CR-15) |
 | DoD | O1 Every REQ and NFR covered | pass (TR-05) |
-| DoD | O2 Evidence types fit the statements | pass (C018-DOD-001's range ends at the last scenario, C018-TS-152) |
+| DoD | O2 Evidence types fit the statements | pass (C018-DOD-013 aligned with C018-CON-01; C018-DOD-001 ends at C018-TS-160, the last scenario) |
 | DoD | O3 Global items referenced | pass (DOD-G-01 to DOD-G-07) |
 | index | X1 Index is navigation only | n/a: a lite change has no index file |
