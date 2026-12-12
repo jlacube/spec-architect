@@ -377,7 +377,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The commit is an ancestor of the first commit of `C004-T-022`
 - **Completed at:** 2026-12-12
 - **Commit:** 1a52373
-- **Notes:** sentence inside line 15, file still 156 lines, lines 13 and 16-18 unchanged; wiring, skills-portability and TS-1126 tests pass; structure and target checks 0 findings; npm run check green; before C004-T-020 and C004-T-022
+- **Notes:** sentence inside line 15, file still 156 lines, lines 13 and 16-18 unchanged; the wiring, skills-portability and size-limit tests pass; structure and target checks 0 findings; npm run check green; before C004-T-020 and C004-T-022
 
 ### C018-T-003 — Name and agent-folder module
 - **Status:** in-progress
