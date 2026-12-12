@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-04
-status: in-progress
+status: done
 depends_on: [C004-T-013]
 implements: [C004-REQ-310, C004-REQ-302]
 satisfies_ac: [C004-AC-310.1, C004-AC-302.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-315, C004-TS-317, C004-TS-318, C004-TS-319, C004-TS-332]
 components: [C004-COMP-001, C004-COMP-002]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 04feeff, completed_at: 2026-12-12, notes: "--kind on change revise and gate record, Revise cell with the kind, revision by default; TS-315, TS-317 to TS-319 and TS-332 status and Gate log steps pass (its usage entry step comes with T-015); npm run check green on the second run (first run: TS-705 timing 807 ms under load)" }
 ---
 
 # C004-T-014 — Revision kind: `--kind` on `change revise` and `gate record`
