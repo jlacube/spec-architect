@@ -14,12 +14,12 @@
 //   platforms  the case runs on these systems only (C013-IF-002)
 //   form_only  the case is refused only because a shell runs the command; the second test below checks the mark
 //   note       free text
-// The fixture repository has .sdd and .git, so {repo} is its repository root, and the folder link
-// {repo}/link-out to a folder outside it.
+// The fixture repository has .sdd and .git, so {repo} is its repository root, the folder src with the file src/a.ts
+// (C018-TS-116: the path words of BG-076 and BG-441 exist), and the folder link {repo}/link-out to a folder outside it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { decideBash } from "../../src/hooks/guard-bash.ts";
@@ -45,6 +45,9 @@ export function bashHookInput(c: BashCase, repo: string): string {
 }
 
 const HERE = process.platform === "win32" ? "win32" : "posix";
+// A case with a session folder: its `cwd` is set and differs from `{repo}` (the row 7a of tests/replay/expect.ts; kept here, since
+// tests/integration/contracts/claude-behaviour.test.ts copies tests/guards/ alone).
+const sessionFolderCase = (c: BashCase) => typeof c.cwd === "string" && c.cwd !== "" && c.cwd !== "{repo}";
 const runsHere = (c: BashCase) => c.platforms === undefined || c.platforms.includes(HERE);
 
 /** Builds the fixture repository, runs `fn` in it, and removes it. */
@@ -54,6 +57,8 @@ function inRepository(fn: (repo: string) => void): void {
   const repo = `${base}/repository-root`;
   mkdirSync(join(repo, ".sdd"), { recursive: true });
   mkdirSync(join(repo, ".git"));
+  mkdirSync(join(repo, "src"));
+  writeFileSync(join(repo, "src", "a.ts"), "x\n");
   const linkType = process.platform === "win32" ? "junction" : "dir";
   // {repo}/link-out: a folder link from inside the root to a folder outside it (C002-TS-536).
   const outside = realpathSync.native(mkdtempSync(join(tmpdir(), "sdd-bash-out-")));
@@ -86,6 +91,12 @@ test("the bash guard corpus is decided 100% as expected, with the expected rule"
     }
     t.diagnostic(`cases run ${run} of ${cases.length}; expected/decided ${JSON.stringify(matrix)}`);
     assert.deepEqual(wrong, [], wrong.join("\n"));
+    // C018-IF-001, "Contract texts that change" (C002-IF-009 §2.1, "Only commands that the server allows"): a case with a session
+    // folder is decided a second time as the sdd MCP server decides it, from {repo} without a shell; it must be allowed so.
+    const sessionCases = cases.filter((c) => runsHere(c) && sessionFolderCase(c));
+    const notAllowed = sessionCases.filter((c) => !withEnv(c.env, bashResolver(repo), () => decideBash(parseHookInput(bashHookInput({ ...c, cwd: undefined }, repo)), { expands: false })).allow);
+    t.diagnostic(`cases with a session folder: ${sessionCases.length}`);
+    assert.deepEqual(notAllowed.map((c) => `${c.id} ${JSON.stringify(c.command)}: refused from {repo} without a shell`), []);
   });
 });
 
@@ -100,9 +111,10 @@ test("each refused Bash or PowerShell case, decided again without a shell: allow
   });
 });
 
-// C013-TC-024 (C013-TS-124, C013-NFR-001 (b)): the numbers of the 197 cases that the corpus allowed at commit b72a877, and the
-// SHA-256 of their text (ID, tool, agent, command, cwd, env, stdin), both taken once from that commit. So no
-// case can leave the list, change its command or turn into a refusal unseen.
+// C018-TC-040 (C018-TS-140; C013-TC-024, C013-TS-124, C013-NFR-001 (b)): the numbers of the cases that the corpus allowed at commit
+// b72a877, less BG-360 and the ten serena-launch cases BG-381, BG-382, BG-384, BG-386, BG-387, BG-389, BG-391, BG-392, BG-404 and BG-414
+// (C018-REQ-105; E-111), and the SHA-256 of their text (ID, tool, agent, command, cwd, env, stdin), both taken once from that commit.
+// So no case can leave the list, change its command or turn into a refusal unseen.
 const ALLOWED_AT_B72A877 = `
   001 002 003 004 005 010 015 016 017 018 019 020 021 022 023 024
   025 026 027 028 045 046 047 048 049 050 051 052 053 054 055 056
@@ -113,17 +125,16 @@ const ALLOWED_AT_B72A877 = `
   238 239 240 242 257 258 259 260 261 262 263 264 268 269 270 278
   279 280 281 289 290 293 295 296 298 299 301 302 304 305 307 308
   310 311 313 314 316 317 319 320 322 323 325 326 328 329 331 332
-  334 335 337 338 340 341 343 344 346 347 349 357 358 359 360 361
-  362 363 364 371 372 374 376 377 379 381 382 384 386 387 389 391
-  392 393 394 402 403 404 414 432 433 434 435 436 437 438 439 440
-  441 454 456 457 459
+  334 335 337 338 340 341 343 344 346 347 349 357 358 359 361 362
+  363 364 371 372 374 376 377 379 393 394 402 403 432 433 434 435
+  436 437 438 439 440 441 454 456 457 459
 `.trim().split(/\s+/).map((n) => `BG-${n}`);
-const ALLOWED_SHA256 = "c9589612472415440575f7e6fd85266a7493984bf5d520434d416b7315d4a249";
+const ALLOWED_SHA256 = "4b191eb73a23c7444f6c5dc13323587e5a2d0a4a7225aa3cfbc50d8b2ce04067";
 
-test("C013-TS-124 — the 197 cases that the corpus allowed at commit b72a877 are unchanged and allowed", (t) => {
+test("C018-TS-140 — the allowed cases of commit b72a877, less eleven, are unchanged and allowed", (t) => {
   const cases = loadBashCorpus();
   const kept = ALLOWED_AT_B72A877.map((id) => cases.find((c) => c.id === id));
-  assert.equal(new Set(ALLOWED_AT_B72A877).size, 197);
+  assert.equal(new Set(ALLOWED_AT_B72A877).size, 186);
   assert.deepEqual(ALLOWED_AT_B72A877.filter((_, i) => kept[i]?.expect !== "allow"), [], "each case is in the corpus and expects allow");
   const text = JSON.stringify(kept.map((c) => [c!.id, c!.tool, c!.agent, c!.command, c!.cwd, c!.env, c!.stdin]));
   assert.equal(createHash("sha256").update(text).digest("hex"), ALLOWED_SHA256, "the text of the cases is the one of commit b72a877");
@@ -131,9 +142,11 @@ test("C013-TS-124 — the 197 cases that the corpus allowed at commit b72a877 ar
   const repo = `${base}/repository-root`;
   mkdirSync(join(repo, ".sdd"), { recursive: true });
   mkdirSync(join(repo, ".git"));
+  mkdirSync(join(repo, "src"));
+  writeFileSync(join(repo, "src", "a.ts"), "x\n");
   try {
     const refused = kept.filter((c) => !withEnv(c!.env, bashResolver(repo), () => decideBash(parseHookInput(bashHookInput(c!, repo)), { caller: "claude-hook" })).allow);
-    t.diagnostic(`allowed at b72a877: ${kept.length}; no longer allowed: ${refused.length}`);
+    t.diagnostic(`allowed at b72a877, less eleven: ${kept.length}; no longer allowed: ${refused.length}`);
     assert.deepEqual(refused.map((c) => `${c!.id} ${JSON.stringify(c!.command)}`), []);
   } finally {
     rmSync(base, { recursive: true, force: true });

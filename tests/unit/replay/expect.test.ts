@@ -124,6 +124,25 @@ for (const m of MECHANISMS)
   });
 
 for (const m of MECHANISMS)
+  test(`rule 7a (${m}): a shell case with a session folder expects allow on sdd-mcp-server only, with the source corpus, on every host (C018-REQ-102)`, () => {
+    const refused = bc({ command: "git status", cwd: "{repo}/.sdd/018-x", expect: "deny", rule: "GUARD-BASH-001" });
+    const own = m === "sdd-mcp-server" ? "allow" : "deny";
+    assert.deepEqual(expectationOf(refused, m, "win32", "shell"), { applicable: true, expected: own, source: "corpus", malformed: false });
+    // On sdd-mcp-server the row stands above the platform rule: kept on a host that the case's platforms leave out. The other
+    // mechanisms take the corpus row, for which the platform rule holds.
+    assert.deepEqual(
+      expectationOf({ ...refused, platforms: ["win32"] }, m, "posix", "shell"),
+      m === "sdd-mcp-server" ? { applicable: true, expected: "allow", source: "corpus", malformed: false } : { applicable: false, rule: "platforms" },
+    );
+    // Not this row: the cwd {repo} or none, a path case, and a malformed call, which the rows above keep.
+    for (const c of [{ ...refused, cwd: "{repo}" }, { ...refused, cwd: undefined }]) assert.equal((expectationOf(c, m, "win32", "shell") as { expected: string }).expected, "deny");
+    assert.equal((expectationOf({ ...refused, cwd: null }, m, "win32", "shell") as { source: string }).source, "C002-REQ-630");
+    assert.equal((expectationOf(pc({ cwd: "{repo}/src", expect: "deny" }), m, "win32", "path") as { expected: string }).expected, "deny");
+    // A write tool with a session folder keeps C001-REQ-1103.
+    assert.equal((expectationOf({ ...refused, tool: "Write" }, m, "win32", "shell") as { source: string }).source, "C001-REQ-1103");
+  });
+
+for (const m of MECHANISMS)
   test(`rule 7 (${m}): the linked-cwd cases PG-135 and PG-136 expect deny on sdd-mcp-server only (C002-REQ-401)`, () => {
     const ids = idsWith(realPath, "path", m, "C002-REQ-401");
     assert.deepEqual(ids, m === "sdd-mcp-server" ? ["PG-135", "PG-136"] : []);

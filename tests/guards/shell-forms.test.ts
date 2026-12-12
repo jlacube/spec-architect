@@ -5,11 +5,13 @@
 //                and C013-TC-036 (C013-TS-132)
 //   C013-T-003   C013-TC-006 to C013-TC-008, C013-TC-012, C013-TC-013 and C013-TC-022: the Bash forms and Git Bash paths
 //   C013-T-004   C013-TC-009 to C013-TC-011 and C013-TC-023: the PowerShell forms; C013-TC-031: count (c) of C013-NFR-001
+//   C018-T-004   C018-TC-037 to C018-TC-039: the allowed spellings, read from C018-TS-137 to C018-TS-139, which replace
+//                C013-TS-121 to C013-TS-123 (CHG-018, "Scenarios replaced"); the guard fixture of the spec of CHG-018
 //
 // No command is started here: the guard only gets the text (plan, "Test data").
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { repoRoot } from "../helpers.ts";
 import { type BashCase, loadBashCorpus, shortPath, withEnv } from "./fixture.ts";
@@ -70,9 +72,9 @@ rows("C013-TS-107", "Bash", "GUARD-BASH-001");
 rows("C013-TS-109", "PowerShell", "GUARD-BASH-001");
 rows("C013-TS-110", "PowerShell", "GUARD-BASH-001");
 rows("C013-TS-112", "Bash", "GUARD-BASH-001", true);
-rows("C013-TS-121", "Bash", "allow");
-rows("C013-TS-122", "Bash", "allow", true);
-rows("C013-TS-123", "PowerShell", "allow");
+rows("C018-TS-137", "Bash", "allow");
+rows("C018-TS-138", "Bash", "allow", true);
+rows("C018-TS-139", "PowerShell", "allow");
 
 for (const [i, [shell, cell]] of examples("C013-TS-105").rows.entries())
   test(`C013-TS-105 row ${i + 1} — without an agent type ${shell}: ${cell} is allowed`, () => {
@@ -146,7 +148,8 @@ test("C013-TC-036: a link, another letter case or a short name does not hide a f
 
 test("C013-TC-036: a memory folder that is itself a link is closed under both of its names", () => {
   script(linked, "store/sdd.mjs");
-  mkdirSync(linked.fill("{repo}/.claude"));
+  // The guard fixture of CHG-018 holds a real .claude/agent-memory/; this test makes that folder a link.
+  rmSync(linked.fill("{repo}/.claude/agent-memory"), { recursive: true });
   symlinkSync(linked.fill("{repo}/store"), linked.fill("{repo}/.claude/agent-memory"), LINK);
   spellings(linked.decide, [
     ["the link", "node .claude/agent-memory/sdd.mjs status", "GUARD-BASH-001"],
@@ -205,7 +208,7 @@ test("C013-NFR-001 (c): each row of the form tables has the corpus cases that th
   take("C013-TS-112", "Bash", "GUARD-BASH-001", (cell, command) => [cell("place") === "script" ? `REQ-104 script ${program(command)}` : `REQ-104 ${cell("place")}`]);
   take("C013-TS-131", "Bash", "GUARD-BASH-001", (cell) => [`REQ-108 ${cell("shell")}`]);
   take("C013-TS-132", "Bash", "GUARD-BASH-001", (cell) => (cell("result") === "allowed" ? [] : [`REQ-109 ${cell("shell")}`]));
-  for (const [ts, tool] of [["C013-TS-121", "Bash"], ["C013-TS-122", "Bash"], ["C013-TS-123", "PowerShell"]] as const) take(ts, tool, "allow", (cell) => [`REQ-106 row ${cell("row")}`]);
+  for (const [ts, tool] of [["C018-TS-137", "Bash"], ["C018-TS-138", "Bash"], ["C018-TS-139", "PowerShell"]] as const) take(ts, tool, "allow", (cell) => [`REQ-106 row ${cell("row")}`]);
   for (const [req, scenarios] of [["REQ-102", ["C013-TS-106", "C013-TS-107"]], ["REQ-103", ["C013-TS-109", "C013-TS-110"]], ["REQ-104", ["C013-TS-112"]]] as const)
     for (const ts of scenarios)
       take(ts, req === "REQ-103" ? "PowerShell" : "Bash", "GUARD-BASH-001", (_cell, command) => {

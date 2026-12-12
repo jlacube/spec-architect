@@ -3,7 +3,7 @@
 // is also a category `ripwire` case of tests/guards/bash-corpus.json with the same expectation.
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadBashCorpus } from "../../guards/fixture.ts";
@@ -11,6 +11,9 @@ import { runBundled } from "../cli/helpers.ts";
 
 const repo = realpathSync.native(mkdtempSync(join(tmpdir(), "sdd-ts1125-")));
 mkdirSync(join(repo, ".sdd"));
+// C018-TS-116: the path words of the rows (src/a.ts) exist.
+mkdirSync(join(repo, "src"));
+writeFileSync(join(repo, "src", "a.ts"), "x\n");
 after(() => rmSync(repo, { recursive: true, force: true }));
 
 const examples: [tool: "Bash" | "PowerShell", cmd: string, code: 0 | 2][] = [

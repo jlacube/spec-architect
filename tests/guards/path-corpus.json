@@ -19,6 +19,7 @@
    ".sdd/004-x/existing.md": "x\n",
    ".sdd/long-change-folder-name/a.md": "x\n",
    "src/app.ts": "x\n",
+   "src/a.ts": "x\n",
    "README.md": "x\n",
    "source-code-folder/app.ts": "x\n",
    ".claude/agent-memory/architect-sdd-cartographer/MEMORY.md": "- [n](n.md)\n"

@@ -12,6 +12,10 @@
 //      is the literal ${CLAUDE_PLUGIN_DATA}, bare or double-quoted        (C002-REQ-517; D-014 item 4)
 //   7. path corpus, category cwd, a cwd through the link {repolink}     → deny on sdd-mcp-server only
 //                                                                         (C002-REQ-401; D-014 item 2)
+//   7a. shell corpus, a case whose cwd is set and differs from {repo}:  → allow on sdd-mcp-server only (corpus):
+//       its session folder                                                the server judges its own root as the
+//                                                                         session folder (C018-REQ-102; delta of
+//                                                                         C018-IF-001 to C002-IF-009 §2.1 and §2.2)
 //   8. shell corpus, a case marked `form_only`                          → allow on sdd-mcp-server only (corpus):
 //                                                                         the server starts the words as read
 //                                                                         (C013-REQ-106 row 13, C013-IF-002)
@@ -101,6 +105,14 @@ export function linkedCwdCase(c: AnyCase, corpus: CorpusName): boolean {
   return corpus === "path" && c.category === "cwd" && typeof c.cwd === "string" && (c.cwd === "{repolink}" || c.cwd.startsWith("{repolink}/"));
 }
 
+/**
+ * Shell corpus, a case whose `cwd` is set and differs from `{repo}`: its session folder (C018-REQ-102). The sdd MCP server takes no
+ * working folder per call, so it decides the command from `{repo}` (C018-IF-001, "Contract texts that change", C002-IF-009 §2.1).
+ */
+export function sessionFolderCase(c: AnyCase, corpus: CorpusName): boolean {
+  return corpus === "shell" && typeof c.cwd === "string" && c.cwd !== "" && c.cwd !== "{repo}";
+}
+
 /** The corpus a case belongs to, when the caller does not name it: a shell case has a `command`. */
 function corpusOf(c: AnyCase): CorpusName {
   return "command" in c ? "shell" : "path";
@@ -114,6 +126,8 @@ export function expectationOf(c: AnyCase, mechanism: Mechanism, platform: Platfo
   if (corpus === "shell" && c.tool !== null && WRITE_TOOLS.includes(c.tool)) return { applicable: true, expected: "deny", source: "C001-REQ-1103", malformed: c.stdin !== undefined };
   if (mechanism === "sdd-mcp-server" && serenaPluginDataCase(c, corpus)) return { applicable: true, expected: "deny", source: "C002-REQ-517", malformed: c.stdin !== undefined };
   if (mechanism === "sdd-mcp-server" && linkedCwdCase(c, corpus)) return { applicable: true, expected: "deny", source: "C002-REQ-401", malformed: c.stdin !== undefined };
+  // Row 7a: kept on every replay host, as the rows above; the recorded source stays `corpus` (no new value of ExpectedSource).
+  if (mechanism === "sdd-mcp-server" && sessionFolderCase(c, corpus)) return { applicable: true, expected: "allow", source: "corpus", malformed: c.stdin !== undefined };
   // The platform rule, for a case of the last two rows only; it is decided before C002-REQ-633 (a `requires` field).
   if (platformExcluded(c, platform)) return { applicable: false, rule: "platforms" };
   if (mechanism === "sdd-mcp-server" && corpus === "shell" && (c as BashCase).form_only === true) return { applicable: true, expected: "allow", source: "corpus", malformed: c.stdin !== undefined };
