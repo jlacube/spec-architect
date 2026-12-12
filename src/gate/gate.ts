@@ -18,6 +18,7 @@ import { isoDate } from "../workspace/change.ts";
 import { criticFindings, type CriticFinding } from "./critic-parse.ts";
 import { PHASES, phaseFiles, phaseHash, recordApproval } from "./hash.ts";
 import { impact, impactLines } from "./revise.ts";
+import { appendUsageEntry, usageCell, usageForGateEvent, type GateEventInput } from "../usage/index.ts";
 
 export interface GateContext {
   root: string;
@@ -108,7 +109,34 @@ export interface ApproveOptions {
   by?: string;
   usage?: string;
   today?: string;
+  /** Usage reading of the gate event (C004-IF-001, Gate events); without it no entry is taken. */
+  reading?: UsageHook;
 }
+
+/** What a gate event needs for its usage entry: the environment (`CLAUDE_CONFIG_DIR`) and where its warnings go. */
+export interface UsageHook {
+  env: Readonly<Record<string, string | undefined>>;
+  /** WARN-CLI-002 and WARN-CLI-003, for the command to print. */
+  warnings: CliError[];
+  /** The `SDD_DEBUG` event `usage.read` of the command (C004-ADR-002 item 5). */
+  trace?: (event: string, data: Record<string, string | number | boolean | null>) => void;
+}
+
+/** Step 2 of a gate event, after its refusal checks: its usage entry, or null while usage reading is off. */
+const takeUsage = (ctx: GateContext, hook: UsageHook | undefined, event: Omit<GateEventInput, "change">) => {
+  if (!hook) return null;
+  const u = usageForGateEvent(ctx.root, { change: basename(ctx.changeDir).slice(0, 3), ...event }, hook.env);
+  if (u) hook.warnings.push(...u.warnings);
+  if (u?.read) hook.trace?.("usage.read", u.read);
+  return u?.entry ?? null;
+};
+
+/** Step 4 of a gate event, after the writes of `approvals.json` and `change.md`: a failed append is WARN-CLI-003 only. */
+const keepUsage = (ctx: GateContext, hook: UsageHook | undefined, entry: ReturnType<typeof takeUsage>) => {
+  if (!hook || !entry) return;
+  const w = appendUsageEntry(ctx.root, entry);
+  if (w) hook.warnings.push(w);
+};
 
 /**
  * git user.name in `root`, or "unknown". `git` is the first native match on PATH, started by its absolute
@@ -154,6 +182,7 @@ export interface ApproveResult {
 export function approve(ctx: GateContext, o: ApproveOptions): ApproveResult {
   const waive = new Set(o.waive);
   approvalBlockers(ctx, waive);
+  const entry = takeUsage(ctx, o.reading, { phase: ctx.phase, event: "approval" });
   const date = o.today ?? isoDate();
   const approvedBy = o.by ?? gitUser(ctx.root);
   const record = recordApproval(ctx.changeDir, ctx.phase, date);
@@ -170,9 +199,10 @@ export function approve(ctx: GateContext, o: ApproveOptions): ApproveResult {
   }
   text = appendGateLog(text, [
     date, GATES[ctx.phase]!, waivers.length > 0 ? "**Approved with waivers**" : "**Approved**", `"${o.note}"`,
-    waivers.length > 0 ? waivers.map((w) => w.item).join(", ") : "none", o.usage ?? "unavailable",
+    waivers.length > 0 ? waivers.map((w) => w.item).join(", ") : "none", usageCell(entry) ?? o.usage ?? "unavailable",
   ]);
   writeTextAtomic(join(ctx.changeDir, "change.md"), text);
+  keepUsage(ctx, o.reading, entry);
   return { hash: record.hash, approvedBy, date, waivers };
 }
 
@@ -185,7 +215,8 @@ export const REVISE_KINDS: readonly ReviseKind[] = ["correction", "revision"];
  * approved phase to stale (C001-REQ-812, C004-REQ-310); stop sets the change to `stopped` with the reason and date
  * (C001-REQ-815). Both log a Gate log row with the note; a Revise row records its kind (C004-IF-005 §2).
  */
-export function record(ctx: GateContext, decision: "revise" | "stop", note: string, today?: string, kind: ReviseKind = "revision"): void {
+export function record(ctx: GateContext, decision: "revise" | "stop", note: string, today?: string, kind: ReviseKind = "revision", reading?: UsageHook): void {
+  const entry = takeUsage(ctx, reading, decision === "revise" ? { phase: ctx.phase, event: "revise", opens: kind } : { phase: ctx.phase, event: "stop" });
   const date = today ?? isoDate();
   const s = readChange(ctx.changeDir);
   let text = s.text;
@@ -200,5 +231,6 @@ export function record(ctx: GateContext, decision: "revise" | "stop", note: stri
   }
   text = appendGateLog(text, [date, GATES[ctx.phase]!, decision === "revise" ? `**Revise** (${kind})` : "**Stop**", `"${note}"`, "none", "unavailable"]);
   writeTextAtomic(join(ctx.changeDir, "change.md"), text);
+  keepUsage(ctx, reading, entry);
 }
 

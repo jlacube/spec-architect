@@ -1,4 +1,5 @@
-// API of the usage engine (C004-COMP-006, C004-ADR-003): `usageReport()` for `sdd usage`, and the figure forms of
+// API of the usage engine (C004-COMP-006, C004-ADR-003): `usageReport()` for `sdd usage`, `usageForGateEvent()` and
+// `appendUsageEntry()` for the gate events, the Usage cell of an approval, and the figure forms of
 // C004-IF-003 §8. Usage reading is decided first (setting.ts); while it is off no transcript path is resolved. The input
 // of the pure stages is gathered here: the files of the period read (§2), the Gate logs, the one `git log` call.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -9,12 +10,12 @@ import { findRepositoryRoot } from "../io/repo-root.ts";
 import { isoDate } from "../workspace/change.ts";
 import { assignRequests, type Assignment } from "./assign.ts";
 import { appendBaseline, baselineEntries } from "./baseline.ts";
-import { isoTime } from "./entry.ts";
+import { buildEntry, closedBy, isoTime } from "./entry.ts";
 import { type ChangeState, createdAt, folderBirth, gateLogRows, type GateRow, type GitHistory, readGitHistory, type RowTimes, stateAt, timeRows } from "./history.ts";
 import { measure } from "./measures.ts";
 import { namedChange, takesByState } from "./naming.ts";
 import { type MainSessionFacts, type PromptFact, type ReadFacts, readTrace, readTranscripts, type Unreadable } from "./reader.ts";
-import { type Figures, readRecord, type UsageEntry } from "./record.ts";
+import { appendEntries, type Figures, readRecord, type UsageEntry } from "./record.ts";
 import { usageReadingOn } from "./setting.ts";
 import { activeIntervals, eventsOfEntries, eventsOfRows, type GateEvent, type PhaseWindow, windowsAt, windowsOf } from "./windows.ts";
 const group = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -257,11 +258,12 @@ class Workspace {
     return approved === undefined || approved.time > since;
   }
 
-  windows(nnn: string): PhaseWindow[] {
+  /** The windows of a change; with `next`, the gate event under way applied after its earlier events (§7). */
+  windows(nnn: string, next: GateEvent | null = null): PhaseWindow[] {
     const events = this.events(nnn);
     if (events === null) return [];
     const prompts = this.mains.flatMap((s) => s.prompts).filter((p) => p.command === "/architect:ideate" && this.nameOf(p) === nnn);
-    return windowsOf(events, this.#recordedIdeation(nnn) ?? min(prompts.map((p) => p.time)));
+    return windowsOf(next ? [...events, next] : events, this.#recordedIdeation(nnn) ?? min(prompts.map((p) => p.time)));
   }
 
   /** Assigns the requests of the files read; `windows` are those of `nnn`, the same objects that the result refers to. */
@@ -339,6 +341,70 @@ export function usageReport(root: string, change: string, env: Readonly<Record<s
   }
   report.read = readTrace(w.passes, performance.now() - started);
   return report;
+}
+
+/** A gate event under way: the change number, the phase of the entry, the event and, for a revise, the kind it opens. */
+export interface GateEventInput {
+  change: string;
+  phase: UsageEntry["phase"];
+  event: UsageEntry["event"];
+  opens?: "correction" | "revision";
+}
+
+export interface GateUsage {
+  entry: UsageEntry;
+  /** WARN-CLI-002 when the transcript folder is missing. */
+  warnings: CliError[];
+  /** The data of the `usage.read` event; null when no transcript was read. */
+  read: ReturnType<typeof readTrace> | null;
+}
+
+/**
+ * Step 2 of a gate event (C004-IF-001, Gate events; C004-ADR-003 item 4): the usage entry of the event at `now`, or null
+ * while usage reading is off, in which case no transcript path is resolved (C004-REQ-102). A missing transcript folder
+ * gives an entry with null figures and WARN-CLI-002; an unreadable transcript or line is counted in the entry.
+ */
+export function usageForGateEvent(root: string, input: GateEventInput, env: Readonly<Record<string, string | undefined>>, now: number = Date.now()): GateUsage | null {
+  if (!usageReadingOn(root)) return null;
+  const started = performance.now();
+  const { entries: record } = readRecord(root);
+  const folder = transcriptFolder(env, findRepositoryRoot(root));
+  const present = existsSync(folder);
+  const w = new Workspace(root, present ? folder : null, record);
+  const event: GateEvent = { phase: input.phase, event: input.event, time: now, opens: input.event === "revise" ? (input.opens ?? "revision") : null };
+  const nnn = input.change;
+  if (!present) {
+    const entry = buildEntry({ change: nnn, event, baseline: false, windows: w.windows(nnn, event), assignment: null, earlier: record, unreadable: { files: 0, lines: 0 } });
+    return { entry, warnings: [new CliError("WARN-CLI-002", { folder })], read: null };
+  }
+  // The period read (§2): from the opening of the window that the event closes, or the last entry when that is earlier.
+  if (w.needsEveryMain(nnn, now)) w.readEveryMain();
+  const closed = closedBy(w.windows(nnn, event), event);
+  w.readPeriod(min([closed?.opened ?? null, lastTime(record)].filter((t) => t !== null)) ?? now);
+  const windows = w.windows(nnn, event);
+  const entry = buildEntry({ change: nnn, event, baseline: false, windows, assignment: w.assign(nnn, windows), earlier: record, unreadable: w.unreadable });
+  return { entry, warnings: [], read: readTrace(w.passes, performance.now() - started) };
+}
+
+/** Step 4 of a gate event: appends the entry; on failure WARN-CLI-003, the gate event standing (C004-CON-01). */
+export function appendUsageEntry(root: string, entry: UsageEntry): CliError | null {
+  try {
+    appendEntries(root, [entry]);
+    return null;
+  } catch (e) {
+    const detail = e instanceof CliError ? e.message : e instanceof Error ? e.message : String(e);
+    return new CliError("WARN-CLI-003", { detail: detail.replace(/\s+/g, " ").trim() });
+  }
+}
+
+/**
+ * The Usage cell of an approval (C004-IF-005 §2): the measured figures of the window it closes when that window holds at
+ * least one request, else null (the caller writes the `--usage` text or `unavailable`).
+ */
+export function usageCell(entry: UsageEntry | null): string | null {
+  const f = entry?.totals;
+  if (!f || f.requests === 0) return null;
+  return `total ${group(f.total)} · cache reads ${group(f.cache_reads)} · output ${group(f.output)} · working time ${formatDuration(f.working_time)}`;
 }
 
 /** The human lines of a report (C004-IF-001, Output `usage`). */

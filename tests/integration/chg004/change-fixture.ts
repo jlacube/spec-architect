@@ -66,7 +66,7 @@ const task = (seq: string, req: string, ac: string, ts: string, tc: string, inte
   `# C001-T-${seq} — Task ${seq}\n\n## Intent\n\n${intent}\n\n## Targets\n\n| Kind | Target | Change |\n|---|---|---|\n| modify | \`src/export.ts\` | change |\n\n## Preconditions\n\nNone.\n\n## Step outline (no production code)\n\n1. Do it.\n\n## Verification\n\n- Run \`npm test\`\n\n## Done when\n\n- [ ] Tests pass\n`;
 
 /** What the approved fixture adds: the plan and the questions log. */
-const PLAN: Record<string, string> = {
+export const PLAN: Record<string, string> = {
   "10-spec/questions-log.md": fm("C001-SPEC-QLOG", "spec/questions-log") + '# Questions\n\n- **Answer:** "30 days"\n',
   "20-plan/10-strategy.md":
     fm("C001-PLAN-STRATEGY", "plan/strategy") +

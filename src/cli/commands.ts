@@ -37,7 +37,7 @@ import { phaseHash } from "../gate/hash.ts";
 import { defaultLabel, LABEL, namedIds, writePack } from "../gate/pack.ts";
 import { recordReviewBaseline } from "../gate/review-baseline.ts";
 import { changesJson, changesLines, changesSince } from "../gate/revise.ts";
-import { approvalBlockers, approve, gateSummary, gitUser, record, REVISE_KINDS, type ApproveOptions, type GateContext, type ReviseKind } from "../gate/gate.ts";
+import { approvalBlockers, approve, gateSummary, gitUser, record, REVISE_KINDS, type ApproveOptions, type GateContext, type ReviseKind, type UsageHook } from "../gate/gate.ts";
 import { setTask, type TaskSetOptions } from "../tracking/task.ts";
 import { addDefect, closeDefect, reopenDefect } from "../tracking/defect.ts";
 import { staleCheck, type PhaseCheck } from "../gate/stale.ts";
@@ -130,6 +130,14 @@ function lint(ctx: CommandContext): number {
   return report.summary.error > 0 ? 1 : 0;
 }
 
+/** The usage reading of a gate event (C004-IF-001, Gate events): the environment, and the warnings to print. */
+const usageHook = (ctx: CommandContext): UsageHook => ({ env: ctx.env, warnings: [], trace: (event, data) => ctx.out.trace(event, data) });
+
+/** Prints the warnings of a gate event's usage entry (WARN-CLI-002, WARN-CLI-003); the event stands, exit 0. */
+const warnUsage = (ctx: CommandContext, hook: UsageHook): void => {
+  for (const w of hook.warnings) ctx.out.warn(w);
+};
+
 function gateContext(ctx: CommandContext): GateContext {
   const phase = ctx.args["phase"] as Phase;
   return { root: ctx.root, changeDir: resolveChange(ctx, ctx.args["NNN"]), phase, rules: ctx.rules, tool: TOOL };
@@ -158,6 +166,7 @@ function gateApprove(ctx: CommandContext): number {
   const o: ApproveOptions = { note, waive };
   if (ctx.values["by"] !== undefined) o.by = ctx.values["by"] as string;
   if (ctx.values["usage"] !== undefined) o.usage = ctx.values["usage"] as string;
+  o.reading = usageHook(ctx);
   const r = approve(g, o);
   const sdd = join(ctx.root, ".sdd");
   if (existsSync(join(sdd, "registry.json"))) writeStatus(sdd);
@@ -168,6 +177,7 @@ function gateApprove(ctx: CommandContext): number {
     const sha = commitApproval(ctx.root, g.changeDir, `CHG-${ctx.args["NNN"]}: ${GATES[g.phase]} approved by ${r.approvedBy}`);
     ctx.out.line(`committed: ${sha}`);
   }
+  warnUsage(ctx, o.reading);
   return 0;
 }
 
@@ -185,9 +195,11 @@ function kindOf(ctx: CommandContext): ReviseKind {
  */
 function changeRevise(ctx: CommandContext): number {
   const phase = ctx.args["phase"] as Phase;
-  record(gateContext(ctx), "revise", ctx.values["reason"] as string, undefined, kindOf(ctx));
+  const hook = usageHook(ctx);
+  record(gateContext(ctx), "revise", ctx.values["reason"] as string, undefined, kindOf(ctx), hook);
   refreshRegistry(ctx);
   ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${phase} in-revision`);
+  warnUsage(ctx, hook);
   return 0;
 }
 
@@ -195,9 +207,11 @@ function changeRevise(ctx: CommandContext): number {
 function changeStop(ctx: CommandContext): number {
   const changeDir = resolveChange(ctx, ctx.args["NNN"]);
   const current = String(splitFrontmatter(readFileSync(join(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
-  record({ root: ctx.root, changeDir, phase: current as Phase, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"] as string);
+  const hook = usageHook(ctx);
+  record({ root: ctx.root, changeDir, phase: current as Phase, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"] as string, undefined, "revision", hook);
   refreshRegistry(ctx);
   ctx.out.line(`stopped: CHG-${ctx.args["NNN"]}`);
+  warnUsage(ctx, hook);
   return 0;
 }
 
@@ -206,10 +220,12 @@ function gateRecord(ctx: CommandContext): number {
   const decision = ctx.values["decision"] as string;
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
   if (decision === "stop" && ctx.values["kind"] !== undefined) throw usage(ctx.name, `--kind is for --decision revise only: ${ctx.values["kind"] as string}`);
-  record(gateContext(ctx), decision, ctx.values["note"] as string, undefined, kindOf(ctx));
+  const hook = usageHook(ctx);
+  record(gateContext(ctx), decision, ctx.values["note"] as string, undefined, kindOf(ctx), hook);
   const sdd = join(ctx.root, ".sdd");
   if (existsSync(join(sdd, "registry.json"))) writeStatus(sdd);
   ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
+  warnUsage(ctx, hook);
   return 0;
 }
 
