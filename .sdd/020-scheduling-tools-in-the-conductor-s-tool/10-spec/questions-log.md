@@ -1,0 +1,94 @@
+---
+id: "C020-SPEC-QLOG"
+artifact: spec/questions-log
+change: "CHG-020"
+phase: 10-spec
+status: draft
+---
+# CHG-020 — Questions log (10-spec)
+
+## Round 1 — 2026-12-12
+
+### Q-scope-01 — Does the VS Code Copilot Chat target join the question-tool rule?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4 (C020-R-002)
+- **Why it matters:** VS Code 1.147 and later lets the agent schedule a follow-up prompt in the same conversation, with no documented marker (experimental, off by default); ideation assumption 4 said no scheduling on that target. Decides whether the Copilot package, gate-protocol and interview-protocol get the question-tool-only rule or keep the text form.
+- **Options:**
+  1. Copilot joins the rule (Recommended) — safe whether or not the feature is on; only answers through its question tool count; one more host-specific text variant.
+  2. Keep text form there — typed answers keep counting on Copilot; only the general never-an-answer rule and a gap row; the risk stays open if the feature is on.
+  3. Decide after a live test — leaves an open scope item and delays the Copilot rows.
+- **Rejected:** a marker-based rule for VS Code like the Copilot CLI prefix — no marker is documented for VS Code.
+- **Sources:** researcher's Q-scope-01; C020-R-002, C020-R-001
+- **Answer:** Copilot joins the rule (Recommended)
+- **Extracted instructions:** none (the approved ideation's "scheduling host" = Claude Code is widened to Claude Code and the VS Code Copilot Chat target in the spec; the G2 impact shows it)
+
+### Q-liveview-01 — Record the live dashboard in CHG-011's scope?
+- **Blocking:** no · **Material:** no
+- **Why it matters:** P-01's request for a live view of the SDD cycle (agents running, phases, implementer tasks, "waiting for you"); not part of CHG-020, recorded here because it was asked in this round.
+- **Options:**
+  1. Yes, add to CHG-011 (Recommended) — noted in `.sdd/_notes/2026-12-12-conductor-tool-gaps.md`, taken up at CHG-011's ideation.
+  2. Separate new change.
+  3. Not now.
+- **Sources:** P-01's screenshot message of 2026-12-12
+- **Answer:** Yes, add to CHG-011 (Recommended)
+- **Extracted instructions:** none
+
+## Round 2 — 2026-12-12
+
+### Q-size-02 — Keep lite with 12 requirements, trim to 10, or switch to full?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** ideation §5 and §9 say P-01 is asked at the spec when the count passes 10; two of the 12 (C020-REQ-110, C020-REQ-111) are MODIFIED entries the archive needs to replace C001-REQ-222 and C001-REQ-223 one for one.
+- **Options:**
+  1. Keep lite with 12 (Recommended) — matches the estimate and Q-size-01; nothing dropped; the over-limit recorded as P-01's choice.
+  2. Trim: clock to CHG-010 — drops C020-REQ-104 and C020-REQ-105; 0.2.0 has no clock unless CHG-010 lands first.
+  3. Switch to full profile — same 12 requirements in capability folders; about double the writing time per phase.
+- **Sources:** spec writer's Q-size-02; Q-size-01; C020-REQ-104, C020-REQ-105, C020-REQ-110, C020-REQ-111
+- **Answer:** Keep lite with 12 (Recommended)
+- **Extracted instructions:** none
+
+## Round 3 — 2026-12-12
+
+### Q-scope-02 — Reopen an approved phase only after confirmation through the question tool?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4 (critic CR-1)
+- **Why it matters:** on a scheduling host, an injected prompt without the prefix (a `/loop` job, a restored 0.1.1 job, a VS Code follow-up) could ask for `/architect:revise`; the host rule covered only answers to an open gate or round, and ERR-CLI-037 only marked text.
+- **Options:**
+  1. Confirm via question tool (Recommended) — closes the last unmarked path to a gate record; one more dialog per revision; adds `commands/revise.md` and one wiring line per host.
+  2. Accept as residual risk — the spec corrects its coverage claim and `SAFETY.md` names the limit.
+- **Rejected:** only P-01 runs `sdd change revise` in a terminal — removes `/architect:revise` on every scheduling host; reading the host's prompt provenance (`UserPromptSubmit` source) — excluded for 0.2.0 by ideation §4.2 items 6 and 7, and the field may be absent (E-118).
+- **Sources:** critic's Q-scope-02; C020-REQ-108, C020-REQ-109, C020-IF-006, E-118
+- **Answer:** Confirm via question tool (Recommended)
+- **Extracted instructions:** none
+
+### Q-budget-01 — How do the paid CHG-020 evals stay within P-01's caps?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** the DoD planned 15 runs (up to $7.50), 10-run checks of up to $5 each without a stop, and an inherited blocking-ask row that ran at a $3.00 per-run exception (critic CR-6); P-01's caps are $0.50 per run, $5 per eval task, stop and discuss at $10 of API key spend.
+- **Options:**
+  1. Two tasks, ask first (Recommended) — two eval tasks of at most $5 each at $0.50 per run; any 10-run check or cap exception waits for P-01's approval; the blocking-ask row is checked by review instead of paid runs.
+  2. Approve a CHG-020 budget — a ceiling of about $15 including the $3.00 exception.
+- **Sources:** critic's Q-budget-01; C020-DOD-008, C020-DOD-009, C020-DOD-010, C020-TS-131
+- **Answer:** Two tasks, ask first (Recommended)
+- **Extracted instructions:** none
+
+## Round 4 — 2026-12-12
+
+### Q-desktophook-01 — What if the hook input carries no `agent_type` in Desktop sessions?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** the hook recognises the conductor by `agent_type`, shown only for a CLI session started with `--agent` (S-04 run s2); the spec writer had recorded a missing field as a defect of the spec, the architect as a known limit (critic CR-4).
+- **Options:**
+  1. Known limit (Recommended) — the hook lets the call through there; SAFETY.md states the limit; gates stay protected by the question-tool rule and ERR-CLI-037; no effect on P-01's own jobs.
+  2. Refuse in this repo — without the field, any `CronCreate` without the prefix is refused in a repository with `.sdd/`, P-01's own jobs included.
+  3. Treat as a defect — the release waits for a way to recognise the conductor on Desktop.
+- **Sources:** critic CR-4; C020-IF-004 "Callers"; C020-REQ-106 Open items
+- **Answer:** Known limit (Recommended)
+- **Extracted instructions:** none
+
+## Round 5 — 2026-12-12
+
+### Q-size-03 — MODIFIED entry for C001-REQ-812 (13 requirements), or keep 12 and record the conflict?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** the living C001-REQ-812 says `/architect:revise` reopens the phase; with C020-REQ-108 it does so on Claude Code and in the Copilot package only after confirmation through the question tool (critic CR-16).
+- **Options:**
+  1. 13 requirements (Recommended) — the living specs stay consistent after the archive; one past the 12 accepted at Q-size-02.
+  2. Keep 12, note it — C001-REQ-812 stays wrong on Claude Code and Copilot until a later change.
+- **Sources:** critic's Q-size-03; C020-REQ-108, C001-REQ-812, C020-TS-138, Q-size-02
+- **Answer:** 13 requirements (Recommended)
+- **Extracted instructions:** none

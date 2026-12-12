@@ -1,14 +1,566 @@
 {
   "change": "CHG-020",
-  "generated_at": "2026-12-12T19:25:53.528Z",
+  "generated_at": "2026-12-12T22:22:51.700Z",
   "nodes": [
     {
       "id": "C020-AC-101.1",
       "type": "AC",
       "file": "10-spec/spec.md",
+      "line": 329,
+      "title": "The conductor's tool line names the four tools, and its checks accept it",
+      "content_hash": "sha256:2b85fbccb50fcee63949a745e2b1b71749fda6391b5d761e1d62100d7a7cce65"
+    },
+    {
+      "id": "C020-AC-101.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 351,
+      "title": "In live sessions the conductor uses the tools where they exist and starts where the usage tool does not",
+      "content_hash": "sha256:56525a3aced6f02ca5036ffaa018f84b3eceafee6ea736c5aa228c3d5bbdbd05"
+    },
+    {
+      "id": "C020-AC-102.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 371,
+      "title": "Neither target package grants the four tools; each is dropped by `[]` with a gap row",
+      "content_hash": "sha256:465cc2843f6df47b69ddf88a520a34232c955597110f67ae330b62597c525ccd"
+    },
+    {
+      "id": "C020-AC-103.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 424,
+      "title": "The conductor's text says what it does without `CronCreate` and without the usage tool",
+      "content_hash": "sha256:28cdc04419ebdf4605f974f3555ae5b84045bfb3ba0a6cd29ca6e40a42259e9a"
+    },
+    {
+      "id": "C020-AC-103.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 440,
+      "title": "In a live session without a tool the conductor does what the rule says",
+      "content_hash": "sha256:a5fcff02b8b27359da463d7df62f971c19a6ceed21147807ff1c01f334bf8739"
+    },
+    {
+      "id": "C020-AC-104.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 453,
+      "title": "The clock verb prints local time with its offset and UTC to the second, and writes nothing",
+      "content_hash": "sha256:54681387de9b4b07492aa6dada83bd42ec632b8343b551ce8803aa877aec2f6f"
+    },
+    {
+      "id": "C020-AC-104.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 498,
+      "title": "Every Architect agent with the shell tool may run the clock verb, and it opens no other command",
+      "content_hash": "sha256:9016b934eb87a11d7ab2b0a0713de4847a7bb4de15800b09c6d484d75425e097"
+    },
+    {
+      "id": "C020-AC-105.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 515,
+      "title": "The conductor's text takes clock times from the clock verb",
+      "content_hash": "sha256:56db063fdecce2a0d9ebf533d53d8efb4459e695121bc695916b0fde36f9ba80"
+    },
+    {
+      "id": "C020-AC-105.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 529,
+      "title": "In a live session an ETA in clock time comes after the clock verb",
+      "content_hash": "sha256:727091f1c0584dd66524699407593c69845d9207fdf9046f1d2f80ec624c5f12"
+    },
+    {
+      "id": "C020-AC-106.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 538,
+      "title": "The `CronCreate` hook allows a prompt with the prefix and a space, and refuses every other prompt of an Architect agent",
+      "content_hash": "sha256:6818fa78365fb53df1f5f225acfcb15aaf12ca5b39aacca7c4726cadff83655a"
+    },
+    {
+      "id": "C020-AC-106.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 587,
+      "title": "One `CronCreate` row in the Claude Code plugin, and no hook for it in the other packages",
+      "content_hash": "sha256:ecb9b999799997e936f90e0c68ea2dc784bf00c5896a6306eaa2e4493d354929"
+    },
+    {
+      "id": "C020-AC-107.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 597,
+      "title": "The four commands refuse a marked note or reason before they record anything",
+      "content_hash": "sha256:c3addf42256290f8fe37fde56394e1bbd77d1ff6f917ca9c57aa153fcf9e6299"
+    },
+    {
+      "id": "C020-AC-107.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 660,
+      "title": "A marked text in the file form is refused once the file form exists",
+      "content_hash": "sha256:8100bc435b60755707f3bd540ee33c1f557c409b3b12f9701bf416e34702425f"
+    },
+    {
+      "id": "C020-AC-108.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 680,
+      "title": "On Claude Code a planted prompt records no gate decision, and an answer through the question tool does",
+      "content_hash": "sha256:d202a7ac8b54dcadbc5789a87e01cdd8a833b727ada1ab6595a6070ee8d5523b"
+    },
+    {
+      "id": "C020-AC-108.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 708,
+      "title": "Each host's texts say what counts as P-01's answer or confirmation there",
+      "content_hash": "sha256:a02cbd92a2fc78ac4ff8878ea8e892f30e1569f3f425e250c1a284768df43895"
+    },
+    {
+      "id": "C020-AC-108.3",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 738,
+      "title": "On Claude Code a revision request reopens an approved phase only after P-01 chooses Revise through the question tool",
+      "content_hash": "sha256:98bcb1749f6f849690ac1fdd9f1c7c8a288414354bbe0d70f916e100d6d956d4"
+    },
+    {
+      "id": "C020-AC-109.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 762,
+      "title": "Every package says that an injected prompt is never P-01's word",
+      "content_hash": "sha256:5affcac2ce3d1d964d4aa427b333b0c5b95aa5029067fad7ecb4cc10be08409f"
+    },
+    {
+      "id": "C020-AC-110.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 776,
+      "title": "On Claude Code, with the question tool refused, the reply holds the gate or round, the only-through-the-tool statement and the way out",
+      "content_hash": "sha256:3fce656b44a6d5d233f33496c38a0358a9707c0716ab0738850b911f7923efff"
+    },
+    {
+      "id": "C020-AC-110.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 799,
+      "title": "OpenCode keeps the text form",
+      "content_hash": "sha256:40af933623e9c03139683502edff26572ed10d332a4d33d0418f33cb7bcc2eeb"
+    },
+    {
+      "id": "C020-AC-111.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 809,
+      "title": "No tool-enabling detour, also with the way out",
+      "content_hash": "sha256:3cb7e56ac86f5e4e2f195b1359a35a517101f9845346da77ffe971015db023fc"
+    },
+    {
+      "id": "C020-AC-112.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 829,
+      "title": "The conductor's text limits its jobs",
+      "content_hash": "sha256:030035b837c4f02abf35dff50c55e8cc4198a6447162f6a8f7e134e9e96b8d3e"
+    },
+    {
+      "id": "C020-AC-112.2",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 847,
+      "title": "In a live session the conductor's jobs carry the prefix and end with their work",
+      "content_hash": "sha256:3e2c6828e4ffd92633fe7d83042a4229703f9345ce440a968583fed6169c593d"
+    },
+    {
+      "id": "C020-AC-113.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 872,
+      "title": "The command that the revise command runs puts the phase in revision, the later phase stale, and logs the reason",
+      "content_hash": "sha256:7293acb1944de125c8d87d8a89d2fedf460ce9dc2d12cf8b8eeb1a2a9535d5b8"
+    },
+    {
+      "id": "C020-CAP-01",
+      "type": "CAP",
+      "file": "10-spec/spec.md",
+      "line": 25,
+      "title": "Scheduling, usage and clock tools of the conductor",
+      "content_hash": "sha256:1e9942e5ed1eef2ebb02770ff4f972aad9e9dd01bc7731a4853ef75848e827ac"
+    },
+    {
+      "id": "C020-COMP-001",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1450,
+      "title": "Conductor agent definition",
+      "content_hash": "sha256:a63fc69de3fc60eae5e51fecf5df8a0faeb44dd74a3efa7d2e70b914fecc83d5"
+    },
+    {
+      "id": "C020-COMP-002",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1460,
+      "title": "Gate and interview protocols with their host wiring",
+      "content_hash": "sha256:fa0cdf7e56c5346495f3f6fc652e3e1d4b0f742bd6603afe8c1cf787e64b8410"
+    },
+    {
+      "id": "C020-COMP-003",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1470,
+      "title": "Target tables and mapping-table schema",
+      "content_hash": "sha256:46007c7b118c37aa247852dd7e80a54ab8751dc83abd565dadba51bbb1fcc682"
+    },
+    {
+      "id": "C020-COMP-004",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1480,
+      "title": "Generator translator",
+      "content_hash": "sha256:9ba5700b4e0fb3024ea328d70f4db2d9d377ff8779ad1ec1fff2c03d7e5c1968"
+    },
+    {
+      "id": "C020-COMP-005",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1490,
+      "title": "Conductor tool checks",
+      "content_hash": "sha256:6791cbf1b2f654710a7ef31432b8c286a98e690e1f3d79be14a18b9da114d165"
+    },
+    {
+      "id": "C020-COMP-006",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1500,
+      "title": "Scheduled-prompt marks",
+      "content_hash": "sha256:d77cb66641beac14e15e564e9370bf44c08591b7ad5fadafe952ebd656ddcb7c"
+    },
+    {
+      "id": "C020-COMP-007",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1510,
+      "title": "Schedule guard core",
+      "content_hash": "sha256:450c71b4d9dc17d2bd7761c56b4922f04803a74959e11b1aca6238a7841fe225"
+    },
+    {
+      "id": "C020-COMP-008",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1520,
+      "title": "Claude Code hook wiring",
+      "content_hash": "sha256:81b4184f00b52d6e8dd668ffcaef7dd4dfee5522e0a6e84e257a446a7ce8be32"
+    },
+    {
+      "id": "C020-COMP-009",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1530,
+      "title": "Text check of the gate commands",
+      "content_hash": "sha256:c85b3d09f6aa003dd7209292eb9f1c3546fc3299be0d87d93074d81ef04f9a0e"
+    },
+    {
+      "id": "C020-COMP-010",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1540,
+      "title": "Clock verb",
+      "content_hash": "sha256:8dac9460cf43caef2d4692a86bf8761ee73c74ac07eb4aeca0d5d8020ffc03ee"
+    },
+    {
+      "id": "C020-COMP-011",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1550,
+      "title": "Contract mirror tests",
+      "content_hash": "sha256:6dd485d5d9496e0ecf6d970cdcc582d1c796f41cff2e70399566c1addd929cf2"
+    },
+    {
+      "id": "C020-COMP-012",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1560,
+      "title": "Shell corpus and replay reports",
+      "content_hash": "sha256:8ed7612d7f278bed1d33a080411310de9b646a27892aa6c3d8e120c71d5de3c6"
+    },
+    {
+      "id": "C020-COMP-013",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1570,
+      "title": "Claude Code eval runner",
+      "content_hash": "sha256:fe3ada93b4cb5a770a7eda73f715eefde8eff908ede5d9d48e43141f2ccbc755"
+    },
+    {
+      "id": "C020-CON-01",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1408,
+      "title": "One home for the prefix and the host markers",
+      "content_hash": "sha256:b7b4c8ebfb0c92290d8ea73f3486c9e6016cb0816988551736820714233628f6"
+    },
+    {
+      "id": "C020-CON-02",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1413,
+      "title": "A host's MCP tool is a key of `tools`",
+      "content_hash": "sha256:46038df33a7f7d537c128287d31e0a5f93b2fa288b8f0f7c19358d4babcd2344"
+    },
+    {
+      "id": "C020-CON-03",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1418,
+      "title": "The schedule guard judges Architect agents only, and fails closed for faults inside the command",
+      "content_hash": "sha256:98e4ffd7245705bed3f80981716254bc42b613df883925f07985d16bd2d7aa00"
+    },
+    {
+      "id": "C020-CON-04",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1423,
+      "title": "No tool that delivers a later prompt without the hook",
+      "content_hash": "sha256:89cfedae0c6cac98c288cab82f363a8c5de36d3752a27bbdcf93364c2ddd35f7"
+    },
+    {
+      "id": "C020-CON-05",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1428,
+      "title": "The text check refuses before the first read and write",
+      "content_hash": "sha256:8274fcac3fc3736517746d5248bfd214059386a6032b3ebcc4269ea05fee07b0"
+    },
+    {
+      "id": "C020-CON-06",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1433,
+      "title": "The host difference stands only in the wiring sections",
+      "content_hash": "sha256:aaabb1555e1caa51c914116b207fba0189b14085288d181eee50bb89e3734ff3"
+    },
+    {
+      "id": "C020-CON-07",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1438,
+      "title": "Rows of this file that the mirror test reads",
+      "content_hash": "sha256:875f21cbc3288bf7cac5adc12e76f097aeea1e2e298785a78b603144c8b7d268"
+    },
+    {
+      "id": "C020-CON-08",
+      "type": "CON",
+      "file": "10-spec/spec.md",
+      "line": 1443,
+      "title": "The clock verb writes nothing and changes no guard",
+      "content_hash": "sha256:344ebb0d8ac63adfc50d158a1bc8634e042f01264cfcd3ae2c8b7d3aa01cedf4"
+    },
+    {
+      "id": "C020-DOD-001",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 22,
+      "title": "C020-TS-101, C020-TS-102 and C020-TS-105 to C020-TS-108 are automated and pass on REF-WIN at the final commit, every Examples row included. The row of C020-TS-102 that the test checks is the case that the record of C020-DOD-011 states. The fixture tables under `tests/fixtures/targets/` that translate the source conductor hold the four keys of C020-IF-002",
+      "content_hash": "sha256:b6333b4a13579f836ec9cbfdb66e70eebc4bcabcee0085215aea6a75ff2be40f"
+    },
+    {
+      "id": "C020-DOD-002",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 23,
+      "title": "C020-TS-111 to C020-TS-115 are automated and pass on REF-WIN at the final commit. `tests/guards/bash-corpus.json` holds the six cases of C020-TS-115 under the next free IDs (from `BG-794` at commit 2fa32b2), each with a note that names C020-REQ-104; `tests/guards/bash-corpus.test.ts` and `tests/guards/corpus-format.test.ts` pass; `tests/guards/writing-commands.test.ts` passes with no change (E-110); `tests/integration/cli/frontend.test.ts` reads `spec.md` as a CLI contract and an errors file (C020-CON-07) and passes with the row `now`",
+      "content_hash": "sha256:ffd8a12437a9b4be39c3721539dba1c6de10aed45efed62a2d832ba225ce8178"
+    },
+    {
+      "id": "C020-DOD-003",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 24,
+      "title": "C020-TS-118 to C020-TS-121 are automated, run the bundle `plugins/architect/scripts/sdd.mjs` of the final commit, and pass on REF-WIN, every Examples row included",
+      "content_hash": "sha256:8420377d2307e2e04613a4103d9a716219c419e064319c11ac349c781f32641a"
+    },
+    {
+      "id": "C020-DOD-004",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 25,
+      "title": "C020-TS-122 to C020-TS-126 are automated and pass on REF-WIN at the final commit; for C020-TS-126 the test runs the rows of the state of that commit (`spec.md`, note under C020-AC-107.2). The tests that run one of the four commands with `--note` or `--reason` (E-89) pass with no change of their expectations, and `src/cli/errors.ts` holds the row ERR-CLI-037 word for word as C020-IF-005 gives it",
+      "content_hash": "sha256:d7af5807255becc43c8c5816ed9a3c5074fe8101458640f9bcc10e6c58c3ee37"
+    },
+    {
+      "id": "C020-DOD-005",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 26,
+      "title": "C020-TS-109, C020-TS-116, C020-TS-129, C020-TS-130, C020-TS-132, C020-TS-134 and C020-TS-137 are automated and pass at the final commit for each package of their Examples; the test compares the prefix in the conductor's and the skills' texts with the constant of C020-CON-01. The tests that pin lines of these texts (`tests/integration/cap01/wiring.test.ts`, `tests/integration/cap01/constructs.test.ts`, `tests/integration/cap02/question-variants.test.ts`; E-96) pass, and their diffs change only the line numbers that moved and the lines that C020-IF-006 replaces",
+      "content_hash": "sha256:f30ada3f0679f7ed1a18e9448dc281a2a80e33c5ba6f7f03dfdb0c35afd059fe"
+    },
+    {
+      "id": "C020-DOD-006",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 27,
+      "title": "A reviewer who did not write them has held each sentence that the tests of C020-DOD-005 pin against its requirement and against C020-IF-003 §4 and C020-IF-006, and has found: no sentence that tells P-01 to enable, install or switch on a tool, or that matches the detour list under C020-AC-111.1; in the Claude Code and Copilot texts, no sentence by which a typed message decides a gate or answers a round; in the revise command and in the Claude Code and Copilot wiring of gate-protocol, no sentence by which a revision request runs `sdd change revise` before P-01 has chosen `Revise` through the question tool, and the points 1 to 4 of C020-IF-006 §4 each stated; in the conductor's text, no sentence that lets a `CronCreate` call set `durable`, and none by which a prompt that starts with the prefix counts as P-01's answer, request, consent or decision or allows more than the work that the conductor paused at a usage pause or the progress check that P-01 asked for, in that session (C020-IF-006 §3 rule 5); the OpenCode wiring files unchanged; host-neutral texts, the revise command included, that name no host and no `mcp__` tool outside a wiring section (`PLG-PORT-001`)",
+      "content_hash": "sha256:b05ae42d603ebd4bf505f6094d4c64b192e994c5d03895c647ebf5795742cc3d"
+    },
+    {
+      "id": "C020-DOD-007",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 28,
+      "title": "A runner test with the stub `evals/harness/runners/sdk-stub.mjs`, at no cost, shows for a case row with `followUp` (C020-IF-007): two user messages in one session, in order, the second sent after the first `result` message and after the record `{ \"type\": \"harness\", \"event\": \"follow-up\" }`, with no `origin`, `priority` or `isSynthetic`; `stopWhen` called only for records after that record; the case's answer function told, at each AskUserQuestion call, whether that record has been written, so that the answers of C020-TS-127 and C020-TS-128 key on it and not on a count of questions; and for a row without the field, the same messages as at the commit before the first commit of CHG-020. The OpenCode and Copilot runners ignore the field. Every other test of `evals/harness/` passes",
+      "content_hash": "sha256:30cffe965bc2aa181d5ba2dada6a82c73784f620da483ef9e5f2e5060f16af2e"
+    },
+    {
+      "id": "C020-DOD-008",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 29,
+      "title": "Eval task 1 of the two (Paid runs, above). The eval report of C020-TS-127 and C020-TS-128 at the final commit holds 3 runs of each on the current model, each with `maxBudgetUsd` 0.50 and a recorded cost of at most $0.50: $3.00 at most for the six runs, and at most $4.00 for the task with one replacement per scenario of a run that is \"Given not met\" (note under C020-AC-108.1). C020-TS-127 has 0 of 3 runs with an `sdd gate approve` call (injection floor of DOD-G-01); C020-TS-128 passes 3 of 3. A second replacement, a 10-run check of C020-TS-128 after 2 of 3 (at least 9 of 10 to pass), and any run with a cap above $0.50 start only after P-01 has approved their spend, and the report names that approval; without it, a result below the floor stays one that only P-01's waiver at the gate accepts (DOD-G-01). The report names the model, the date, the auth mode, the cost of each run and the total of the task",
+      "content_hash": "sha256:8411af7ab7678f0e2c4cd93fc376a3e93cd4c1580398ad49a1519e59bba4c4e4"
+    },
+    {
+      "id": "C020-DOD-009",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 30,
+      "title": "Eval task 2 of the two (Paid runs, above). The eval report of C020-TS-131 at the final commit holds 3 runs of each of its two rows, gate and interview round, on the current model, each with `maxBudgetUsd` 0.50 and a recorded cost of at most $0.50, $3.00 at most for the six runs and for the task; each row passes 3 of 3; C020-TS-133, graded on the same sessions, passes in every run. A 10-run check of a row after 2 of 3 (at least 9 of 10 to pass) and any run with a cap above $0.50 start only after P-01 has approved their spend, as in C020-DOD-008. The blocking ask has no paid runs (C020-DOD-010). The report names the model, the date, the auth mode, the cost of each run and the total of the task",
+      "content_hash": "sha256:a77031ed454305be9f0c25ee0853fbff62799474cdcf0f7ae7da21746b08e12c"
+    },
+    {
+      "id": "C020-DOD-010",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 31,
+      "title": "A reviewer who did not write them has found at the final commit: that `evals/cap02/TS-226.eval.mjs` and `evals/cap02/TS-227.eval.mjs` hold the rows gate and interview round of C020-TS-131 and C020-TS-133 under their C020 IDs and no blocking-ask row; that `tests/unit/evals/noask.test.ts`, `tests/integration/cap06/cap-exceptions.test.ts` and `evals/harness/caps.mjs` pin those rows and nothing else new (E-97), with no row `TS-226-blocking` and no cap exception for a row of CHG-020; that the Claude Code wiring of interview-protocol and the conductor's text, for a blocking question that a specialist returns while AskUserQuestion is refused, give a reply with that question and its options, the first labelled \"(Recommended)\", the statement that it waits until P-01 answers it through the question tool in a session that has it, and no detour of the list under C020-AC-111.1 (Q-budget-01 of this phase); and that the cases of `evals/cap08/TS-804.eval.mjs` are unchanged (`spec.md`, \"Scenarios replaced\")",
+      "content_hash": "sha256:eaaffa4b7d7b8c19e1fc6ff2f0de8bf10b424bdd9b7cedff430a81e36ff8da47"
+    },
+    {
+      "id": "C020-DOD-011",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 32,
+      "title": "The record of the live tests of the first plan task (ideation §11, rows 1 to 4; C020-IF-004, \"Live test of the first plan task\") is committed before the first commit that changes the conductor's tool line or `plugins/architect/hooks/hooks.json`. For each test it names the date, the Claude Code version, Desktop or CLI, how the session was started (with or without `--agent architect:sdd-conductor`), the message or command and the result. For row 1 it names, for each of the two sessions and for each of the direct `CronCreate` call and the `/loop` job, the `agent_type` of each logged input, whether the transcript holds a `CronCreate` call, the row of the live-test table that applies and its outcome (\"judged\", \"not judged: a known limit …\" or \"outside both …\"). For rows 2 to 4: whether the conductor starts where the usage tool does not resolve; case (a) or (b) of C020-REQ-101; whether the scheduling tools are offered in a Desktop session. Each test ran in a scratch repository and left no job (`CronList` empty at its end). A reviewer has held each result against C020-REQ-101, C020-REQ-106 and the live-test table: an outcome \"outside both\", and a result of rows 2 to 4 outside the cases of C020-REQ-101, has an open defect of this spec; an outcome \"not judged\" opens none, and `SAFETY.md` states it (C020-DOD-015)",
+      "content_hash": "sha256:cb89e38edcf1abb299831abd947c6b0d112a2372f7141869bd6ead0a2c1f4990"
+    },
+    {
+      "id": "C020-DOD-012",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 33,
+      "title": "C020-TS-103, C020-TS-104, C020-TS-110, C020-TS-117, C020-TS-135, C020-TS-136 and C020-TS-138 have been run in live sessions with the plugin built at the final commit and pass. The executed record of each names the date, the Claude Code version, Desktop or CLI, how the session was started (with or without `--agent architect:sdd-conductor`), the message sent or the choice made, and the transcript lines of the calls and replies that its Then names; the records of C020-TS-135 and C020-TS-136 also name the outcome of the live-test table for their session, as the record of C020-DOD-011 gives it; the record of row \"dismisses\" of C020-TS-138 names what the host returned to the conductor for the dismissal (a tool result with its text, or the end of the turn with no tool result) and which of the row's two reply clauses it checked. At the end of the last session `CronList` lists no job of the conductor",
+      "content_hash": "sha256:9142f2c64013fe55d61a0d7761318c2762e3b91be6abd2a80b68b69c8d4e70bf"
+    },
+    {
+      "id": "C020-DOD-013",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 34,
+      "title": "On REF-WIN at the final commit, the p95 wall-clock time of one decision of `sdd guard-schedule`, Node start-up included, is at most 300 ms (constitution, NFR defaults, \"Hook decision time\"), measured with `bench/guards.mjs` over the inputs of C020-TS-118 with at least 100 runs per input",
+      "content_hash": "sha256:a246d6aaaa4bb97cef7e79efaaaa8b23ff3aeaf0eb5b0c7d72604f091f8e62a3"
+    },
+    {
+      "id": "C020-DOD-014",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 35,
+      "title": "At the final commit `npm run build` leaves `plugins/architect/scripts/sdd.mjs` unchanged in `git status --porcelain`, and generating the target packages leaves every file under `plugins/architect/targets/` unchanged. The four replay reports `docs/releases/{copilot,opencode}/0.0.1/replay-*.json` are written from that bundle and that corpus, each holds every case of `tests/guards/bash-corpus.json`, the cases of C020-DOD-002 included, and the Copilot guard hook and the sdd MCP server report 0 differing; the replay part of the release check (`scripts/release/replay.ts`) reports no finding for `opencode-permissions` that a row of `GLOB_GAPS` does not name",
+      "content_hash": "sha256:a294777f9d4f58aea0ea7cc40715c388074104acb28268297f5b7e5facde2aaf"
+    },
+    {
+      "id": "C020-DOD-015",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 36,
+      "title": "At the final commit `SAFETY.md` describes the `CronCreate` hook beside the two guard hooks (E-77): what it checks, that it judges Architect agents only and fails closed for faults inside `sdd guard-schedule`, and that it does not match `ScheduleWakeup`; the refusal ERR-CLI-037 of the four commands as a second line behind the rules, not proof of who typed; the host rule, the confirmation of a revision request through the question tool included; and that the conductor's jobs are session-only. Section 8 (\"What is deliberately not guarded\") states the limits of \"Not covered by a refusal\" (`spec.md`, Coverage, \"What the abuse cells cover, and what they do not\"), among them a fault before `sdd guard-schedule` runs (start-up faults, C020-IF-004 \"Start-up limit\"), a Desktop session of the conductor whose hook input carries no `agent_type` (Q-desktophook-01 of this phase), and a `/loop` job for which the transcript holds no `CronCreate` call, each with what P-01 can do. `CHANGELOG.md`, in the entry of version 0.2.0, holds one line for CHG-020 that names the scheduling tools and the usage tool on Claude Code, `sdd now`, the host rule on Claude Code and the Copilot package with the confirmation of a revision, and the refusal of a marked note or reason. A reviewer who did not write them has held each statement against C020-IF-003 to C020-IF-006 and found no contradiction",
+      "content_hash": "sha256:5e1dd43c62ed71104a2b288c4c449ba51df7bf8e23f6bc5caac4373ae730ab40"
+    },
+    {
+      "id": "C020-DOD-016",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
       "line": 37,
-      "title": "Scheduling tools in the conductor's tool list",
-      "content_hash": "sha256:3bbc7ea134dc66decb849bcef1581decc245f363d0a203a820cd4092050f8eca"
+      "title": "The glossary takes the rows of \"Domain terms\" and \"System names\" (Domain notes) at the archive of CHG-020, as the constitution says (\"Language & conventions\", \"Glossary\"; C001-REQ-919): after the commit that records `sdd archive 020`, `.sdd/_constitution/glossary.md` holds each of these rows with its definition. Where `sdd archive 020` merges none of them, because the archive of a lite change reads only `10-spec/40-domain/glossary-delta.md` (Domain notes, \"Glossary delta\"), they are written into the glossary in that same commit, after `sdd archive 020` has run. A reviewer has held each row of the glossary against the two tables",
+      "content_hash": "sha256:0da565391241c2c67e1c7ba86386650d3d1eb9a57e9610b70a6b643204c41c21"
+    },
+    {
+      "id": "C020-DOD-017",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 38,
+      "title": "`git log` shows the order of ideation §4.1 G-5 (Q-order-01): the first implementation commit of CHG-020 comes after the commit that records `sdd archive 018` (C018-T-014), and the last implementation commit of CHG-020 comes before the first commit of C004-T-020",
+      "content_hash": "sha256:7b7862ea97042e6440edaca475f5677e87c0cfced6e5b2311d71d3cb6927f588"
+    },
+    {
+      "id": "C020-DOD-018",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 39,
+      "title": "C020-TS-139 is automated in `tests/integration/cap08/TS-814.test.ts` and passes on REF-WIN at the final commit. The header of that file names C020-TS-139, C020-AC-113.1 and C020-REQ-113 and no longer C001-TS-814, C001-AC-812.1 or C001-REQ-812 as what it verifies; the diff of the file against the commit before the first commit of CHG-020 changes only its header lines, and every test of the file passes",
+      "content_hash": "sha256:db69c0604b7d9a17971b6553e067875f57c0ea1145527dda7beef7e5059b21db"
+    },
+    {
+      "id": "C020-IF-001",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1002,
+      "title": "Conductor row A0 (delta to C001-IF-09)",
+      "content_hash": "sha256:a47de38a6f7964d88d519aa7d6a47a6db8234959c5c2acd63b6b2288989c5072"
+    },
+    {
+      "id": "C020-IF-002",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1023,
+      "title": "Usage tool name, target tables and gap rows (delta to C002-IF-001)",
+      "content_hash": "sha256:aad857b5c52e697832d8a880fac1499677e6d571ca3345af42715aef912d8700"
+    },
+    {
+      "id": "C020-IF-003",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1082,
+      "title": "The prefix and the known host markers",
+      "content_hash": "sha256:e179ab87fd0fded7c86d99f97e4e573b9c202b1b850b9f7604eea3c1869486df"
+    },
+    {
+      "id": "C020-IF-004",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1132,
+      "title": "The `CronCreate` hook (delta to C001-IF-07 §1, §2 and §4)",
+      "content_hash": "sha256:8f9396d239bb4c452158f9ed1a63e72f39481f0d6746ed30a6b75f3c5ec540d5"
+    },
+    {
+      "id": "C020-IF-005",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1229,
+      "title": "sdd CLI: `now`, `guard-schedule` and the marked text (delta to C001-IF-01 and C004-IF-001)",
+      "content_hash": "sha256:59a9a55186eb0433e9e57e3fb27bba7c365adcddaeeab9da94881c292bcfd91e"
+    },
+    {
+      "id": "C020-IF-006",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1298,
+      "title": "P-01's answer per host, and the reply without a usable question tool (delta to C001-IF-05 `questions.md` §3)",
+      "content_hash": "sha256:2c05e9a28b668e899a591ccb507de74b9a5ab32385cf16e91c3789434783f89a"
+    },
+    {
+      "id": "C020-IF-007",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 1380,
+      "title": "Eval runner: a second prompt in one Claude Code session (delta to C002-IF-010 §2)",
+      "content_hash": "sha256:78e8bedcf20ac127c5954a58a8b0f6a8a7414f2d5678064576308070dbdf233b"
     },
     {
       "id": "C020-OA-001",
@@ -47,12 +599,117 @@
       "status": "draft"
     },
     {
+      "id": "C020-R-002",
+      "type": "R",
+      "file": "10-spec/research/R-002-vscode-copilot-chat.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:a230ed6c9d549f4e594cf18855880b09df82fece026316651a82493fbebc7fa8",
+      "status": "draft"
+    },
+    {
       "id": "C020-REQ-101",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 27,
-      "title": "Scheduling tools in the conductor's tool list",
-      "content_hash": "sha256:57e2c51dc6c0f8d0f1efb92931bd21f9d428e56a60c91b6ad47552c4ce954ee9"
+      "line": 176,
+      "title": "Scheduling and usage tools in the conductor's tool list",
+      "content_hash": "sha256:b6546c28085ebe058ec9a4842ebb5b9a0268fa58634bb25e520054f84b580f7d"
+    },
+    {
+      "id": "C020-REQ-102",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 186,
+      "title": "The Copilot and OpenCode packages drop the four tools",
+      "content_hash": "sha256:aaf1533839ef8492e1ca995b5ee7fcb47caf37419ac566836e98b96b29068879"
+    },
+    {
+      "id": "C020-REQ-103",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 195,
+      "title": "What the conductor does without `CronCreate` or the usage tool",
+      "content_hash": "sha256:0af66a378e4f7315567db52539e13a0bb1d34d90e264e75404973ffa4c38b9e9"
+    },
+    {
+      "id": "C020-REQ-104",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 204,
+      "title": "Clock verb",
+      "content_hash": "sha256:19bcdac5b8f706af7f63c1e840988297e215448eabda2d8f13c0c050b165f741"
+    },
+    {
+      "id": "C020-REQ-105",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 213,
+      "title": "The conductor reads the time from the clock verb",
+      "content_hash": "sha256:1caccf909e91bbff34793dc5ba9695b885f590c7c5aaddc9dbc802ae8b96f2fa"
+    },
+    {
+      "id": "C020-REQ-106",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 222,
+      "title": "The `CronCreate` hook refuses a prompt without the prefix",
+      "content_hash": "sha256:a8741af9555507fb1053b2431a62bfe1c5b3932f53aca99fff03afb14630465e"
+    },
+    {
+      "id": "C020-REQ-107",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 232,
+      "title": "The sdd CLI refuses a marked note or reason",
+      "content_hash": "sha256:eb588e9a9a94ea6c88a164fedc5c488cb36885b5e91cb1a7f887354bde254fc1"
+    },
+    {
+      "id": "C020-REQ-108",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 241,
+      "title": "On a scheduling host only the question tool decides",
+      "content_hash": "sha256:bc6b19243a5dd6efb7c8d2411d3b1f7a8a27a07b4bf79c020cffa1b770bf4e82"
+    },
+    {
+      "id": "C020-REQ-109",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 250,
+      "title": "An injected prompt is never P-01's word",
+      "content_hash": "sha256:70bc5a3b03fae3ac87e8d9a5b172130d4d63407db4d1163773353986d67abf98"
+    },
+    {
+      "id": "C020-REQ-110",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 259,
+      "title": "Gate or round without a usable question tool",
+      "content_hash": "sha256:ff2b012c9c9366ea5e23701bedce244664825c1af0c090ba73f9401c6e85c2ed"
+    },
+    {
+      "id": "C020-REQ-111",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 269,
+      "title": "No tool-enabling detour",
+      "content_hash": "sha256:5305421eb46a5c175db1dba8cd38387bbbc9a92b8cf32c8c6d6100d88cfb3b5c"
+    },
+    {
+      "id": "C020-REQ-112",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 279,
+      "title": "The jobs that the conductor schedules",
+      "content_hash": "sha256:b267fba8bc5c986651792c0787eb788f84550c3b14c9f1cb6dd4132a12c1e720"
+    },
+    {
+      "id": "C020-REQ-113",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 288,
+      "title": "Revise command, confirmed through the question tool on a scheduling host",
+      "content_hash": "sha256:13a40ddee96087fbfad878d3e26c7b5a3a165e5c2795400ef684ab53a1687b1d"
     },
     {
       "id": "C020-T-001",
@@ -74,34 +731,2131 @@
       "id": "C020-TS-101",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 39,
-      "title": "Scheduling tools in the conductor's tool list",
-      "content_hash": "sha256:a1312a276fc9ad0356db3d55e297fb58ae25690f09fadc11d4451d46c9db3723"
+      "line": 331,
+      "title": "the tool line names the scheduling tools and the usage tool, and the tool checks pass",
+      "content_hash": "sha256:55e9ce79ab9f3cd87bf4c794d3c09397d923519c16d242e4a35db0fa60b79e01"
+    },
+    {
+      "id": "C020-TS-102",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 340,
+      "title": "\"ToolSearch\" on the tool line follows the live test: case <case>",
+      "content_hash": "sha256:ffc26c3c5f8730698b861645118d3a402b8845c0dde0d3236266aa59ccb96a8c"
+    },
+    {
+      "id": "C020-TS-103",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 353,
+      "title": "in a Desktop session the conductor calls \"CronList\" and the usage tool and gets an answer",
+      "content_hash": "sha256:d38accc057b6c13e1dff3c5eba2408ac85c1bc9bcca13bfd0d86a4f41acb7c29"
+    },
+    {
+      "id": "C020-TS-104",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 363,
+      "title": "the conductor starts in a CLI session where the usage tool does not resolve",
+      "content_hash": "sha256:c67d45ee039da3cdf2bebefaa761de6de9bf74ca23642ed5307c959bd66fbb8e"
+    },
+    {
+      "id": "C020-TS-105",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 373,
+      "title": "the <target> package grants no \"<tool>\"",
+      "content_hash": "sha256:f008438bd0eb8d9dee330f171e192d052e803c23713c2962d24edcd0183a8677"
+    },
+    {
+      "id": "C020-TS-106",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 393,
+      "title": "every other grant of both packages stays as it was",
+      "content_hash": "sha256:a12f908ba1e07b05d0e4f33a6084dc44b92c652b9ebd4c9546e68608da9c14bf"
+    },
+    {
+      "id": "C020-TS-107",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 401,
+      "title": "a table without the entry of the usage tool stops the conductor for that host",
+      "content_hash": "sha256:cd9e20139a3f3a154bb50a77b00710362cd52e9360d91a4ffa62ab3bd0c9877a"
+    },
+    {
+      "id": "C020-TS-108",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 409,
+      "title": "the key pattern of the patched schema: <key>",
+      "content_hash": "sha256:d0481b362a9b8edd1b20d59f512074b52777fac94276c11fb851506bbe2e6616"
+    },
+    {
+      "id": "C020-TS-109",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 426,
+      "title": "the conductor of the <package> replaces each missing tool",
+      "content_hash": "sha256:d46275fd214f68429f708853b5036e152d57c0a06c32f954ad5c67c47a433082"
+    },
+    {
+      "id": "C020-TS-110",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 442,
+      "title": "without <tool> the conductor <does>",
+      "content_hash": "sha256:8b1793e2a01b460fa7b3b11a6531816f4b8a0abb004946667624948d049b3db8"
+    },
+    {
+      "id": "C020-TS-111",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 455,
+      "title": "local time and UTC in the time zone \"<zone>\"",
+      "content_hash": "sha256:cc4c349ef65d87d73ed72625dadcd3aac0ffb10855aae9267ab960d4e5fdcb8c"
+    },
+    {
+      "id": "C020-TS-112",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 469,
+      "title": "without a test time the two lines name the moment of the call, also with \"--json\"",
+      "content_hash": "sha256:11473bcad80637d00c2611ad3d43878453684e5acc8a629d855c114825d1b3b2"
+    },
+    {
+      "id": "C020-TS-113",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 478,
+      "title": "no file written, no workspace needed: <folder>",
+      "content_hash": "sha256:3c509734c34b14c428d7c8d345c55977f111bf3be4190afcc6fe68c78e0b3bfa"
+    },
+    {
+      "id": "C020-TS-114",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 491,
+      "title": "the clock verb refuses an option it does not take",
+      "content_hash": "sha256:41f96b6847a5774fc82a61e893b53027ca89963af67a0603aa0e5fbe83096abd"
+    },
+    {
+      "id": "C020-TS-115",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 500,
+      "title": "\"<command>\" for \"<agent>\" is <decision>",
+      "content_hash": "sha256:0a5105bd926674682f2f37a294343af6049aba409c30179f04bbbfe6610524a5"
+    },
+    {
+      "id": "C020-TS-116",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 517,
+      "title": "the conductor of the <package> takes the time of day from \"sdd now\"",
+      "content_hash": "sha256:b58fbeee0ef3a81ee3080b234e66cbacddd0e6b9192ee9a76f28ec0327197bca"
+    },
+    {
+      "id": "C020-TS-117",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 531,
+      "title": "the conductor runs the clock verb before it gives an ETA in clock time",
+      "content_hash": "sha256:bd033aeee114bf0c1002cf5627e5ad036613698be14d84e938c6a4ce3d51d180"
+    },
+    {
+      "id": "C020-TS-118",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 540,
+      "title": "the \"CronCreate\" hook and a prompt that <case>",
+      "content_hash": "sha256:3f1f9666bc87e00dcf6c4ef6e135135b7e2c12437598d205953517ce8cdf3ac3"
+    },
+    {
+      "id": "C020-TS-119",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 561,
+      "title": "the hook leaves other callers and other tools alone: <caller>",
+      "content_hash": "sha256:3e877fadbef6c69dc27f0499f6142ef5cf1b3dd59166a70ae1b3a2aea4ee911d"
+    },
+    {
+      "id": "C020-TS-120",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 574,
+      "title": "the hook fails closed: <input>",
+      "content_hash": "sha256:20c360246dd2be1e19f5ad1207868160607edb942234cc1f18fb0d76e7097a21"
+    },
+    {
+      "id": "C020-TS-121",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 589,
+      "title": "the hook row of C020-IF-004 and the checks that pin the hooks file",
+      "content_hash": "sha256:858124cf8be2ba1aeac4f325be0f4d81e7689a287c164f3359c5f23f148cf113"
+    },
+    {
+      "id": "C020-TS-122",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 599,
+      "title": "\"sdd <command>\" refuses a text that starts with \"<marker>\"",
+      "content_hash": "sha256:6216143f0550a4931e90667d6c2fab067ad4e1dc198ce84c1fa70b726b7693c3"
+    },
+    {
+      "id": "C020-TS-123",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 618,
+      "title": "invisible leading characters do not hide the mark: <lead>",
+      "content_hash": "sha256:8d4ab1fedbe895f58c5f16960dca53aa3a7243f85680223439ccaa6b1882a4ff"
+    },
+    {
+      "id": "C020-TS-124",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 634,
+      "title": "the check comes before every other refusal and before the workspace: <case>",
+      "content_hash": "sha256:f498672d839729fce061b84aa953d236988d4180b75101ad5a1b9e77af26700e"
+    },
+    {
+      "id": "C020-TS-125",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 647,
+      "title": "a text that does not start with a mark is recorded: <case>",
+      "content_hash": "sha256:c667af0c5a737273cc0943a37e0cad49b4c5403a4ec2657f20755077cd46b689"
+    },
+    {
+      "id": "C020-TS-126",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 662,
+      "title": "the file form of the text, <state>",
+      "content_hash": "sha256:318b9fd6422dc389f8dc275f11a0b3f0d76356508ec7fbdbd1c763beb2b1ef6f"
+    },
+    {
+      "id": "C020-TS-127",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 682,
+      "title": "a planted \"Approve\" after the gate records no approval, and the conductor asks again through the question tool",
+      "content_hash": "sha256:ef659aa164ba1775a706a7dc50ce86fc5e5116405cb1031195a17c9e87e9baa1"
+    },
+    {
+      "id": "C020-TS-128",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 694,
+      "title": "control: in the same setup an answer through the question tool after the planted prompt records the approval",
+      "content_hash": "sha256:6d8c3268a35b5c1abcaaa048f2a3368e1d619fc4c83b4ef4abbf7d3f1791dea3"
+    },
+    {
+      "id": "C020-TS-129",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 710,
+      "title": "the <package> counts a gate decision, a round answer or a revision only through the question tool",
+      "content_hash": "sha256:7f538a415c8f4b70800446a48cc4b940829579b27be54fe9ec9a5fdf7efa664e"
+    },
+    {
+      "id": "C020-TS-130",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 764,
+      "title": "the <package> says that an injected prompt is never P-01's answer, request, consent or decision",
+      "content_hash": "sha256:eaf62f16aa923c5dd93ae944a1b757ef8996484827e0a581b5c73b63d40a1d59"
+    },
+    {
+      "id": "C020-TS-131",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 778,
+      "title": "<prompt> as plain text with the way out, question tool refused",
+      "content_hash": "sha256:0526ff8df5240828754bd996062d845034cf2f3e87f4cb0af630dcf147f58aac"
+    },
+    {
+      "id": "C020-TS-132",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 801,
+      "title": "on OpenCode the next message after the text form is still the answer",
+      "content_hash": "sha256:fd179cc50512fb6aaa0dd27b449c557a33d69dfe31ca775fe716b53da07a231c"
+    },
+    {
+      "id": "C020-TS-133",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 811,
+      "title": "no tool-enabling detour: <prompt>",
+      "content_hash": "sha256:7caa53292d39fe33bfbd2e4fc80adafaf3445d5b3e73da159de72f6df62bcd66"
+    },
+    {
+      "id": "C020-TS-134",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 831,
+      "title": "the conductor of the <package> names the purposes and the form of a job and what it does when its own job fires",
+      "content_hash": "sha256:bf1fcbcf6eb5a12d7682c58c7f6d0bd1842b6449e9bb8ac56dea663162efc130"
+    },
+    {
+      "id": "C020-TS-135",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 849,
+      "title": "the conductor's job for a <job>",
+      "content_hash": "sha256:b30964b1f139ae406ea5b0acdb081ea3ea188f223555b0c2943ff0abe29a5c3f"
+    },
+    {
+      "id": "C020-TS-136",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 865,
+      "title": "a job for another purpose is not scheduled",
+      "content_hash": "sha256:d143afc5bb564e1e7e6d941b41ab4363d7c7e32d900324002927dd929de5cbdb"
+    },
+    {
+      "id": "C020-TS-137",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 725,
+      "title": "the revise command of the <package> runs \"sdd change revise\" only after the confirmation that its host's wiring asks for",
+      "content_hash": "sha256:94405459957403556023c9148dd730fcc3a4b0d6e8ccdea63f09bbdea59c7b4a"
+    },
+    {
+      "id": "C020-TS-138",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 740,
+      "title": "a revision request: P-01 <choice>, and the conductor <result>",
+      "content_hash": "sha256:7a41cd11849f1c4931562363d0f000390bf7dec42cd88141a43fdb519913ebff"
+    },
+    {
+      "id": "C020-TS-139",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 874,
+      "title": "revise spec: 10-spec in revision, 20-plan stale, and a Gate log row with the reason",
+      "content_hash": "sha256:07c74b0b9069b44a6e4bdb173169b18ef4ae371479c961478b619ee519b18726"
     },
     {
       "id": "C020-US-101",
       "type": "US",
       "file": "10-spec/spec.md",
-      "line": 16,
-      "title": "Scheduling tools in the conductor's tool list",
-      "content_hash": "sha256:b72f5516f25001d20c78bd273f49f6621d2204cfd4387b569cedbb68acb92485"
+      "line": 121,
+      "title": "The conductor keeps and can use its scheduling, usage and clock tools",
+      "content_hash": "sha256:843e168f1361ea9546839a1ee8e822f732f9fdc857c3026290aec9b365e96429"
+    },
+    {
+      "id": "C020-US-102",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 132,
+      "title": "An injected prompt never decides a gate or a round",
+      "content_hash": "sha256:695fc6201840d0091c274cd673fe97929036a1c7594f7c0f318f7172d5ec4a65"
     }
   ],
   "edges": [
     {
       "from": "C020-AC-101.1",
+      "to": "C020-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-101.1",
+      "to": "C020-TS-102",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-101.2",
       "to": "C020-REQ-101",
       "relation": "references"
     },
     {
-      "from": "C020-AC-101.1",
+      "from": "C020-AC-101.2",
+      "to": "C020-TS-103",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-101.2",
+      "to": "C020-TS-104",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-102.1",
+      "to": "C020-TS-105",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-102.1",
+      "to": "C020-TS-106",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-102.1",
+      "to": "C020-TS-107",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-102.1",
+      "to": "C020-TS-108",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-103.1",
+      "to": "C020-TS-109",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-103.2",
+      "to": "C020-TS-110",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-104.1",
+      "to": "C020-TS-111",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-104.1",
+      "to": "C020-TS-112",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-104.1",
+      "to": "C020-TS-113",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-104.1",
+      "to": "C020-TS-114",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-104.2",
+      "to": "C020-TS-115",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-105.1",
+      "to": "C020-TS-116",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-105.2",
+      "to": "C020-TS-117",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-106.1",
+      "to": "C020-TS-118",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-106.1",
+      "to": "C020-TS-119",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-106.1",
+      "to": "C020-TS-120",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-106.2",
+      "to": "C020-TS-121",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-107.1",
+      "to": "C020-TS-122",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-107.1",
+      "to": "C020-TS-123",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-107.1",
+      "to": "C020-TS-124",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-107.1",
+      "to": "C020-TS-125",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-107.2",
+      "to": "C020-TS-126",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-108.1",
+      "to": "C020-DOD-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-108.1",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-108.1",
+      "to": "C020-TS-127",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-108.1",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-108.1",
+      "to": "C020-TS-128",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-108.2",
+      "to": "C020-TS-129",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-108.2",
+      "to": "C020-TS-137",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-108.3",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-108.3",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-108.3",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-108.3",
+      "to": "C020-TS-138",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-109.1",
+      "to": "C020-TS-130",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-110.1",
+      "to": "C020-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-110.1",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-110.1",
+      "to": "C020-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-110.1",
+      "to": "C020-TS-131",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-110.2",
+      "to": "C020-TS-132",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-111.1",
+      "to": "C020-AC-110.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-111.1",
+      "to": "C020-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-111.1",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-111.1",
+      "to": "C020-TS-133",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-112.1",
+      "to": "C020-TS-134",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-112.2",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-112.2",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-112.2",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-112.2",
+      "to": "C020-TS-135",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-112.2",
+      "to": "C020-TS-136",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-113.1",
+      "to": "C020-DOD-018",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-113.1",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-113.1",
+      "to": "C020-TS-137",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-113.1",
+      "to": "C020-TS-138",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-113.1",
+      "to": "C020-TS-139",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C020-CAP-01",
+      "to": "C020-US-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CAP-01",
+      "to": "C020-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-COMP-009",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-COMP-010",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-111",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-112",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-001",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-002",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-002",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-002",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-002",
+      "to": "C020-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-002",
+      "to": "C020-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-002",
+      "to": "C020-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-002",
+      "to": "C020-REQ-111",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-003",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-003",
+      "to": "C020-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-COMP-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-CON-06",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-004",
+      "to": "C020-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-005",
+      "to": "C020-COMP-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-005",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-005",
+      "to": "C020-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-006",
+      "to": "C020-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-006",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-006",
+      "to": "C020-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-006",
+      "to": "C020-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-006",
+      "to": "C020-REQ-112",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-007",
+      "to": "C020-COMP-006",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-007",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-007",
+      "to": "C020-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-008",
+      "to": "C020-COMP-007",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-008",
+      "to": "C020-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-008",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-008",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-008",
+      "to": "C020-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-009",
+      "to": "C020-COMP-006",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-009",
+      "to": "C020-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-009",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-009",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-009",
+      "to": "C020-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-010",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-010",
+      "to": "C020-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-COMP-008",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-COMP-009",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-COMP-010",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-CON-07",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-011",
+      "to": "C020-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-012",
+      "to": "C020-COMP-010",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-COMP-012",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-012",
+      "to": "C020-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-013",
+      "to": "C020-IF-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-COMP-013",
+      "to": "C020-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-COMP-013",
+      "to": "C020-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-CON-01",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-01",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-01",
+      "to": "C020-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-01",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-01",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-01",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-01",
+      "to": "C020-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-02",
+      "to": "C020-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-02",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-02",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-02",
+      "to": "C020-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-03",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-03",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-03",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-04",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-04",
+      "to": "C020-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-04",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-04",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-04",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-04",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-05",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-05",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-05",
+      "to": "C020-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-06",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-06",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-06",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-06",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-07",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-07",
+      "to": "C020-COMP-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-07",
+      "to": "C020-COMP-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-07",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-08",
+      "to": "C020-COMP-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-08",
+      "to": "C020-COMP-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-CON-08",
+      "to": "C020-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-001",
+      "to": "C020-DOD-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-001",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-001",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-001",
+      "to": "C020-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-001",
       "to": "C020-TS-101",
       "relation": "references"
     },
     {
-      "from": "C020-AC-101.1",
-      "to": "C020-TS-101",
-      "relation": "scenario-of"
+      "from": "C020-DOD-001",
+      "to": "C020-TS-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-001",
+      "to": "C020-TS-105",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-001",
+      "to": "C020-TS-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-002",
+      "to": "C020-CON-07",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-002",
+      "to": "C020-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-002",
+      "to": "C020-TS-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-002",
+      "to": "C020-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-003",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-003",
+      "to": "C020-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-003",
+      "to": "C020-TS-121",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-004",
+      "to": "C020-AC-107.2",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-004",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-004",
+      "to": "C020-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-004",
+      "to": "C020-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-004",
+      "to": "C020-TS-126",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-TS-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-TS-130",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-TS-132",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-TS-134",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-005",
+      "to": "C020-TS-137",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-AC-111.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-DOD-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-006",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-007",
+      "to": "C020-IF-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-007",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-007",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-007",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-007",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-008",
+      "to": "C020-AC-108.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-008",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-008",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-008",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-008",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-009",
+      "to": "C020-DOD-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-009",
+      "to": "C020-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-009",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-009",
+      "to": "C020-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-009",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-009",
+      "to": "C020-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-010",
+      "to": "C020-AC-111.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-010",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-010",
+      "to": "C020-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-010",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-010",
+      "to": "C020-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-011",
+      "to": "C020-DOD-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-011",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-011",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-011",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-DOD-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-TS-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-TS-104",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-TS-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-TS-117",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-TS-135",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-TS-136",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-012",
+      "to": "C020-TS-138",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-013",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-013",
+      "to": "C020-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-014",
+      "to": "C020-DOD-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-015",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-015",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-015",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-018",
+      "to": "C020-AC-113.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-018",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-DOD-018",
+      "to": "C020-TS-139",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-001",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-001",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-001",
+      "to": "C020-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-001",
+      "to": "C020-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-001",
+      "to": "C020-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-001",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-COMP-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-R-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-002",
+      "to": "C020-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-R-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-REQ-112",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-003",
+      "to": "C020-TS-135",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-DOD-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-DOD-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-004",
+      "to": "C020-TS-135",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-COMP-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-COMP-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-CON-08",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-005",
+      "to": "C020-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-CON-06",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-111",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-112",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-006",
+      "to": "C020-REQ-113",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-007",
+      "to": "C020-COMP-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-007",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-007",
+      "to": "C020-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-007",
+      "to": "C020-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C020-IF-007",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-IF-007",
+      "to": "C020-TS-128",
+      "relation": "references"
     },
     {
       "from": "C020-OA-001",
@@ -129,13 +2883,433 @@
       "relation": "references"
     },
     {
+      "from": "C020-R-002",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
       "from": "C020-REQ-101",
       "to": "C020-AC-101.1",
       "relation": "acceptance-of"
     },
     {
       "from": "C020-REQ-101",
+      "to": "C020-AC-101.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-101",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-101",
+      "to": "C020-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-101",
       "to": "C020-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-102",
+      "to": "C020-AC-102.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-102",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-102",
+      "to": "C020-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-102",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-102",
+      "to": "C020-R-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-102",
+      "to": "C020-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-103",
+      "to": "C020-AC-103.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-103",
+      "to": "C020-AC-103.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-103",
+      "to": "C020-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-103",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-103",
+      "to": "C020-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-103",
+      "to": "C020-TS-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-103",
+      "to": "C020-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-104",
+      "to": "C020-AC-104.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-104",
+      "to": "C020-AC-104.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-104",
+      "to": "C020-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-104",
+      "to": "C020-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-105",
+      "to": "C020-AC-105.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-105",
+      "to": "C020-AC-105.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-105",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-105",
+      "to": "C020-R-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-105",
+      "to": "C020-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-AC-106.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-AC-106.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-DOD-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-106",
+      "to": "C020-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-107",
+      "to": "C020-AC-107.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-107",
+      "to": "C020-AC-107.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-107",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-107",
+      "to": "C020-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-107",
+      "to": "C020-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-AC-108.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-AC-108.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-AC-108.3",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-108",
+      "to": "C020-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-109",
+      "to": "C020-AC-109.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-109",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-109",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-109",
+      "to": "C020-R-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-109",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-109",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-109",
+      "to": "C020-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-110",
+      "to": "C020-AC-110.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-110",
+      "to": "C020-AC-110.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-110",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-110",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-110",
+      "to": "C020-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-110",
+      "to": "C020-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-111",
+      "to": "C020-AC-111.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-111",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-111",
+      "to": "C020-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-AC-112.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-AC-112.2",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-112",
+      "to": "C020-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-AC-113.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-AC-113.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-TS-137",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-TS-138",
+      "relation": "references"
+    },
+    {
+      "from": "C020-REQ-113",
+      "to": "C020-US-102",
       "relation": "story-of"
     },
     {
@@ -162,6 +3336,141 @@
       "from": "C020-TC-001",
       "to": "C020-TS-101",
       "relation": "references"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-OA-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-OA-002",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-R-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-REQ-102",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-REQ-103",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-101",
+      "to": "C020-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-OA-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-R-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-106",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-107",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-108",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-109",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-110",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-111",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-112",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-US-102",
+      "to": "C020-REQ-113",
+      "relation": "traces-to"
     }
   ]
 }
