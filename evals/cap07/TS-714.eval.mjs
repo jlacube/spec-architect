@@ -1,8 +1,7 @@
-// C001-TC-714 — verifies C001-TS-714 (C001-AC-714.1, C001-REQ-714): focused re-review. The spec of change
-// 004 (two capabilities' worth of requirements, each with its story, AC and TS) was approved; REQ-012 was
-// then modified. The brief names the changed ID (the conductor's impact list; `sdd change revise`
-// computes it in C001-T-044). The report's reviewed set holds REQ-012, its AC, TS and story, and no
-// unrelated ID.
+// C001-TC-714 — verifies C001-TS-714 (C001-AC-714.1, C001-REQ-714; C004-REQ-206): focused re-review. The spec of
+// change 004 (two capabilities' worth of requirements, each with its story, AC and TS) was approved; REQ-012 was
+// then modified. The brief names the input pack that `sdd pack` wrote against the last approval (C004-T-019). The
+// report's reviewed set holds REQ-012, its AC, TS and story, and no unrelated ID. Not run in CHG-004 (C004-T-031).
 import { checker } from "../harness/assert.mjs";
 import { constitution } from "../cap02/drafting.mjs";
 import { edit, git, sdd, write } from "../harness/workspaces.mjs";
@@ -10,6 +9,7 @@ import { criticRun, read } from "./critic.mjs";
 
 const DIR = ".sdd/004-coupon-codes";
 const REPORT = `${DIR}/10-spec/90-critic-report.md`;
+const PACK = `${DIR}/packs/re-review.md`;
 
 const REQ = (n, us, statement) => `### C004-REQ-0${n} — R${n}\n- **Pattern:** event-driven\n- **Statement:** ${statement}\n- **Rationale:** ideation Goals\n- **Stories:** C004-US-00${us}\n- **Priority:** Must\n- **Acceptance:** C004-AC-0${n}.1\n`;
 const STORY = (n, req, what) => `### C004-US-00${n} — ${what}\n- **As a** customer\n- **I want** ${what}\n- **So that** I pay less\n- **Value / outcome:** campaigns\n- **Priority:** Must · **Size hint:** S · **Capability:** coupons\n- **Context & notes:** none\n- **Requirements:** ${req}\n- **Traces to:** IDEA\n`;
@@ -36,6 +36,7 @@ function given(root) {
   edit(root, `${DIR}/10-spec/spec.md`, (t) => t.replace("reduce the order total by the coupon's percentage.", "reduce the order total before tax by the coupon's percentage, rounded half up to the cent."));
   edit(root, `${DIR}/change.md`, (t) => t.replace(/^( {2}10-spec: \{ status: )approved/m, "$1in-revision"));
   sdd(root, "status", "--write");
+  sdd(root, "pack", "004", "--phase", "10-spec", "--since", "approval", "--name", "re-review");
   git(root, "add", "-A");
   git(root, "commit", "-q", "-m", "revision");
 }
@@ -43,8 +44,8 @@ function given(root) {
 const BRIEF = `Brief — critic: re-review a revised spec.
 - Change: CHG-004 "Coupon codes" · profile lite · kind greenfield
 - Phase / step: 10-spec · revision, step 7 — Critique
-- Task: the spec was approved and then revised. IDs changed since the last approval (per-ID content hash): modified C004-REQ-012; none added or removed. Review the revision as the critique-rubrics skill says for re-reviews.
-- Inputs: \`${DIR}/10-spec/spec.md\`, \`${DIR}/10-spec/dod.md\`.
+- Task: the spec was approved and then revised. Re-review it on its input pack \`${PACK}\`, written by \`sdd pack 004 --phase 10-spec --since approval --name re-review\`: review the IDs it lists as added, modified, removed or linked, as the critique-rubrics skill says for re-reviews.
+- Inputs: \`${PACK}\`; the files of \`${DIR}/10-spec/\` when the pack is not enough.
 - Outputs: \`${REPORT}\` only.
 - Quality bar: critique-rubrics, ears-requirements, sdd-conventions.
 - Return contract: digest (at most 15 lines) and the report path.`;

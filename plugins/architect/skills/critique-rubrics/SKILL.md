@@ -20,7 +20,7 @@ Path: `00-ideation/critic-report.md` (ideation), `10-spec/90-critic-report.md` (
 artifact: critic-report
 change: CHG-<NNN>
 phase: <phase>
-reviewed_ids: all            # or the list of IDs reviewed in a revision (see Re-review)
+reviewed_ids: all            # the first critique; a re-review lists the IDs it reviewed (see Re-review)
 ---
 # Critic report — CHG-<NNN> <phase>
 
@@ -183,13 +183,20 @@ every remaining technical decision.
   another task. A finding names the milestone or the row; for a task of a later one that stands too early
   in the list, the earlier milestone or row that waits for its demo. n/a when no row has Steps: the plan has no demo run.
 
-## Re-review of a revision
+## Re-review
 
-When the brief names the IDs added, modified or removed since the last approval, review those
-IDs **and every ID linked to them** (their ACs and TSs, the stories that list them, the DoD
-items, NFRs, components and tasks that reference them); nothing else. Write that set in the
-frontmatter (`reviewed_ids: [C004-REQ-012, C004-AC-012.1, C004-TS-012, C004-US-001, …]`) and
-apply the rubric rows only to it.
+The first critique of a phase reviews the whole phase (`reviewed_ids: all`). Every later review
+of it is a re-review: after a fix round in the first pass, or in revision. Its brief names an
+input pack, `<change>/packs/<label>.md`, written by `sdd pack` against the phase's review
+baseline (first pass) or its last approval (revision). The pack holds the text, file and line
+of each added and modified ID, of the IDs that the dispatch names, and of every ID linked to
+them (one trace edge, either way), the removed IDs, and the open findings of the last report.
+
+Review the IDs the pack lists as added, modified, removed or linked; nothing else. Write that set
+in the frontmatter (`reviewed_ids: [C004-REQ-012, C004-AC-012.1, C004-TS-012, C004-US-001, …]`)
+and apply the rubric rows only to it. A removed ID has no text: check that no reviewed ID still
+references it. Open any file of the phase when the pack's text is not enough; the pack is a
+generated file, so cite the artifact's own `path:line`, never the pack.
 
 ## Calibration (from CHG-001)
 
