@@ -4259,8 +4259,8 @@
         "status": "in-progress",
         "tasks": {
           "total": 14,
-          "done": 11,
-          "blocked": 1,
+          "done": 12,
+          "blocked": 0,
           "in_progress": 1
         },
         "last_report": null

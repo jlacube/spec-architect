@@ -744,7 +744,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** every --cwd of every subcommand is a place of step 2; one corpus case per row of the replaced scenarios, cases BG-823 to BG-841, BG-672 and BG-673 deny with form_only; open rows empty; count test 25 checks with a case each; replays 0, 0, 0 and 351; full check PASS; demo as expected
 
 ### C018-T-012 — `SAFETY.md` and the line of `CHANGELOG.md`
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M4
 - **Depends on:** C018-T-001, C018-T-006, C018-T-011
 - **Implements:** C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-104, C018-REQ-105, C018-REQ-106, C018-REQ-107, C018-REQ-108
@@ -770,12 +770,12 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] Each statement of C018-DOD-007 and each limit of C018-DOD-008 stands in its section
   - [ ] The line of C018-DOD-011 stands in the 0.2.0 entry
   - [ ] The commit is an ancestor of the commit of `C004-T-042`
-- **Completed at:** —
-- **Commit:** 99a6fc56
-- **Notes:** reopened by the review of C018-T-013 step 7: section 4 of SAFETY.md says what the shell guard reads besides the words; the data folder named is that of serena-config
+- **Completed at:** 2026-12-13
+- **Commit:** 32c19083
+- **Notes:** reopened for the review findings: the limits sentence of section 4 and the data folder of serena-config; full check PASS; new final implementation commit X of CHG-018
 
 ### C018-T-013 — Measurements, reviews and DoD evidence on the final implementation commit
-- **Status:** blocked
+- **Status:** in-progress
 - **Milestone:** M4
 - **Depends on:** C018-T-002, C018-T-012
 - **Implements:** C018-NFR-001, C018-REQ-109
@@ -814,7 +814,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The reviews of C018-TC-080 are recorded by someone who wrote none of it
   - [ ] Every DoD item but C018-DOD-010, C018-DOD-012, DOD-G-03 and DOD-G-06 has its evidence
 - **Completed at:** —
-- **Notes:** blocked: the review of step 7 found minor faults; P-01 chose to fix them: C018-T-005, C018-T-006, C018-T-008 and C018-T-012 reopen, then this task starts again on the new final commit
+- **Notes:** starts again on the new final commit after the review findings were fixed
 
 ### C018-T-014 — Archive CHG-018 into the living specs, with the glossary rows
 - **Status:** todo
