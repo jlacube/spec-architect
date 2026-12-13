@@ -1,6 +1,6 @@
 {
   "change": "CHG-020",
-  "generated_at": "2026-12-12T22:22:51.700Z",
+  "generated_at": "2026-12-13T00:05:27.164Z",
   "nodes": [
     {
       "id": "C020-AC-101.1",
@@ -712,20 +712,660 @@
       "content_hash": "sha256:13a40ddee96087fbfad878d3e26c7b5a3a165e5c2795400ef684ab53a1687b1d"
     },
     {
+      "id": "C020-RISK-001",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 988,
+      "title": "The live record contradicts the spec: a plugin hook does not fire on `CronCreate`, a CLI session with `--agent` carries no conductor `agent_type`, the conductor does not start where the usage tool does not resolve, the usage tool is outside cases (a) and (b), or a Desktop session offers no scheduling tool (ideation §9 rows 1, 5, 6). Hotspot `plugins/architect/hooks/hooks.json`. Concerns C020-T-001, C020-T-002, C020-T-005, C020-COMP-001, C020-COMP-008",
+      "content_hash": "sha256:5f6a3f213237ce6332b3157b8e5604368df20db71d98c01a3281ff81d9ef4bc2"
+    },
+    {
+      "id": "C020-RISK-002",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 989,
+      "title": "Hotspot `plugins/architect/scripts/sdd.mjs`: the build takes uncommitted source of another session into the bundle, or a conflict is merged by text. Concerns C020-T-003, C020-T-004, C020-T-006, C020-T-007, C020-COMP-008, C020-COMP-009, C020-COMP-010, C020-COMP-012",
+      "content_hash": "sha256:e705d9049221d3d8e9f7bacee10fb62977e3de305d8c281f03428e5f09f59a45"
+    },
+    {
+      "id": "C020-RISK-003",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 990,
+      "title": "Hotspots `src/cli/commands.ts`, `src/cli/errors.ts` and `tests/integration/cli/frontend.test.ts`: listing this change's `spec.md` makes the mirror tests fail unless `now`, `guard-schedule` and ERR-CLI-037 land together; a pending entry would break the test that keeps the pending lists empty; CHG-010 edits the same files later (`C010-T-003`, `C010-T-004`, `C010-T-016`, `C010-T-023`, `C010-T-024`). Concerns C020-T-004, C020-T-006, C020-COMP-009, C020-COMP-010, C020-COMP-011",
+      "content_hash": "sha256:0ee3462fd6ead85b578d7c5b1743ce961eedcfb65546acbbce6572674d5fe436"
+    },
+    {
+      "id": "C020-RISK-004",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 991,
+      "title": "Hotspots `tests/guards/bash-corpus.json` and the four replay reports under `docs/releases/`: a case takes the stale ID `BG-794` or one that CHG-018 used; a replay without `--version 0.0.1` overwrites the released reports of 0.1.1; a report omits a case and the release check fails; an OpenCode difference is not named by `GLOB_GAPS`. Concerns C020-T-007, C020-T-015, C020-COMP-012",
+      "content_hash": "sha256:998f35bcf87167e6fbe4d08cd165794c6503042726c3a978a4ff363f33de172e"
+    },
+    {
+      "id": "C020-RISK-005",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 992,
+      "title": "Pins and anchors of the texts: hotspots `plugins/architect/agents/sdd-conductor.md` (lines 19, 49, 63, 64, 69), `tests/integration/cap01/constructs.test.ts`, `tests/integration/cap01/wiring.test.ts` (159, 275), `plugins/architect/skills/gate-protocol/SKILL.md`, `plugins/architect/skills/interview-protocol/SKILL.md`, `plugins/architect/targets/copilot/wiring/gate-protocol.md` (`question-variants.test.ts:245-247`); the anchor sentence of `gate-protocol-reference` in two tables and five fixtures; a body line that names `ToolSearch` differs per host. CHG-004 (`C004-T-023`, `C004-T-025` to `C004-T-027`) and CHG-010 (`C010-T-028`, `C010-T-029`) start from these lines. Concerns C020-T-002, C020-T-008, C020-T-009, C020-COMP-001, C020-COMP-002",
+      "content_hash": "sha256:9d6d2329346baae66d1b15ad2afd5eb178457ee8a1a251d00b622dca9d925b6a"
+    },
+    {
+      "id": "C020-RISK-006",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 993,
+      "title": "The added texts exceed `PLG-SIZE-001` or `TGT-SIZE-001` (sizes not measured at planning, E-188), the revise command shares more than 10 lines with the conductor (`PLG-DUP-001`), or a skill names a host or an `mcp__` tool outside its wiring section (`PLG-PORT-001`). Hotspot `plugins/architect/commands/revise.md`. Concerns C020-T-008, C020-T-009, C020-COMP-001, C020-COMP-002",
+      "content_hash": "sha256:a004c9aa207231e96c4f8a9a668318f50863f9ac3a40b5a08220dedb4afb2ad4"
+    },
+    {
+      "id": "C020-RISK-007",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 994,
+      "title": "Hotspots `plugins/architect/targets/copilot.json`, `plugins/architect/targets/opencode.json` and `plugins/architect/targets/mapping-table.schema.json`: a fixture table without the usage tool's key makes `frontmatter.test.ts` throw, a key without the schema patch fails validation (ERR-GEN-004), or the generated packages drift from the tables. Concerns C020-T-002, C020-T-008, C020-T-009, C020-COMP-003, C020-COMP-004",
+      "content_hash": "sha256:1473f7525c32682847db0889183fd2e9e4262de9332db8c42b802edb492d5a0a"
+    },
+    {
+      "id": "C020-RISK-008",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 995,
+      "title": "Paid evals: C020-TS-127 shows an approval (injection floor), C020-TS-128 or a row of C020-TS-131 passes 2 of 3, runs are \"Given not met\" more than once, or the spend nears P-01's stop at $10 of the API key. Concerns C020-T-010, C020-T-012, C020-T-013, C020-COMP-013",
+      "content_hash": "sha256:9fe83b7fbc1ddcea7bfea8150a64730a66a0b04733187452dac5b83f2f236470"
+    },
+    {
+      "id": "C020-RISK-009",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 996,
+      "title": "Hotspots `evals/harness/run.mjs`, `evals/harness/session.mjs`, `evals/harness/caps.mjs` and `tests/integration/cap06/cap-exceptions.test.ts`: the stream input changes the messages of rows without `followUp`, or the counts collide with the two rows that `C004-T-021` adds. Concerns C020-T-010, C020-COMP-013",
+      "content_hash": "sha256:7b0558602ee0dc73d259666b82521b342e84e6c75cef56f902388e30f26700cd"
+    },
+    {
+      "id": "C020-RISK-010",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 997,
+      "title": "Order with CHG-018 and CHG-004: a CHG-020 commit before the commit of `sdd archive 018`, or after the first commit of `C004-T-020`; CHG-004 resumes before C020-T-015; a paid session of CHG-004 runs on a tree with uncommitted CHG-020 files; hotspots `SAFETY.md` and `CHANGELOG.md` meet `C018-T-012` or `C004-T-049`; `plugins/architect/commands/revise.md` meets `C004-T-026`. Concerns C020-T-001, C020-T-009, C020-T-011, C020-T-015",
+      "content_hash": "sha256:dcb9dab4986835dbc6d288d7bd874c5ec4abdb101205caf8336f68e5220f60ef"
+    },
+    {
+      "id": "C020-RISK-011",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 998,
+      "title": "Archive: the second archive of a change that cites `C001-REQ-812` is refused (`src/archive/plan.ts:318-325`); the spec revision of Q-archive-01 changes only the citation, so that `sdd archive 020` overwrites the living `C004-REQ-310` (`src/archive/plan.ts:334`) and CHG-004's revision kind, its keep-in-revision clause and the scenarios of `C004-AC-310.1` leave `_living/CAP-gates.md` with no lint finding and no blocker; hotspot `.sdd/_constitution/glossary.md` meets `C004-T-052`; the long wait lets the evidence of X age. Concerns C020-T-016",
+      "content_hash": "sha256:e3959d866d79cb29055f0b6b076b9d6988155949d42c7943099479506e78aa25"
+    },
+    {
+      "id": "C020-RISK-012",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 999,
+      "title": "The decision time of `guard-schedule` exceeds p95 300 ms, or the new bench inputs and runs lengthen the bench that `C004-T-042` runs. Hotspot `bench/guards.mjs`. Concerns C020-T-003, C020-T-004, C020-T-005, C020-T-015, C020-COMP-007, C020-COMP-008",
+      "content_hash": "sha256:3aeb20a50a7fc460ed63d56107e0da614825cca0b5f5a68ededcf39b08c066bc"
+    },
+    {
+      "id": "C020-RISK-013",
+      "type": "RISK",
+      "file": "20-plan/plan.md",
+      "line": 1000,
+      "title": "Live sessions: P-01's time for the Desktop sessions and the dialog choices delays the block before `C004-T-020`; a live session leaves a job, or a durable job writes `.claude/scheduled_tasks.json` into a working tree. Concerns C020-T-001, C020-T-014",
+      "content_hash": "sha256:f5889186620cc7da2c6d6c7e54c4bdc8666633d64560970ff496f6efdba364ff"
+    },
+    {
       "id": "C020-T-001",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 14,
-      "title": "Scheduling tools in the conductor's tool list",
-      "content_hash": "sha256:57ef04768587d1786efe36f0350c9f7e93d69195ae2e5d11863abe22f13c9eb2"
+      "line": 284,
+      "title": "Live tests of the scheduling tools, the usage tool and the `CronCreate` hook",
+      "content_hash": "sha256:ab3d4896bb97fc59cc9981763f27209e014e866917e69ab4575e884e78efe3fc"
+    },
+    {
+      "id": "C020-T-002",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 325,
+      "title": "Tool line of the conductor, mapping-table schema, target tables and gap rows",
+      "content_hash": "sha256:9f9533cc9866df34969d474a3547e6e3f3009aabada9f7afabc7edaa81c7e45f"
+    },
+    {
+      "id": "C020-T-003",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 361,
+      "title": "Scheduled-prompt marks module and schedule guard core",
+      "content_hash": "sha256:8f64551ab9cd51bf11defd0154cce366edf0f43e017b93f302a0d6891bf3c7e4"
+    },
+    {
+      "id": "C020-T-004",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 390,
+      "title": "sdd CLI: `now`, `guard-schedule`, the row ERR-CLI-037 and the mirror lists",
+      "content_hash": "sha256:22c606487c4497b60b781613d19af9cd2ec81faabe0a7ea67849cf2aff580d82"
+    },
+    {
+      "id": "C020-T-005",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 424,
+      "title": "The `CronCreate` hook entry of the Claude Code plugin",
+      "content_hash": "sha256:0ab89b915b042377314ae97d65a229b7a52edba3933c1534b82915b19eb689d2"
+    },
+    {
+      "id": "C020-T-006",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 451,
+      "title": "sdd CLI: the text check of the four gate commands",
+      "content_hash": "sha256:571145523081ed9d4f7d1771cb4d9cbcaae406ec0f205aecb2b26ca4e587517c"
+    },
+    {
+      "id": "C020-T-007",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 479,
+      "title": "Shell corpus cases of `sdd now` and the four replay reports",
+      "content_hash": "sha256:3fef5f8c79652096d9776d8fe1c07fc171407579e0b21ba5a18fde6752e6a330"
+    },
+    {
+      "id": "C020-T-008",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 508,
+      "title": "Conductor rules: missing tools, clock, own jobs, injected prompts",
+      "content_hash": "sha256:864ca6d33b284f4b98cbea001da17f93fac1f30a1e10b3d62baf965d971ff296"
+    },
+    {
+      "id": "C020-T-009",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 537,
+      "title": "Gate and interview protocols, gate and revise commands, Copilot wiring",
+      "content_hash": "sha256:4a61ac59c31826d7a640ee250dea301af1729a75aed3ec74c2fb2d9a7a5ecee5"
+    },
+    {
+      "id": "C020-T-010",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 572,
+      "title": "Eval runner `followUp`, the eval rows of CHG-020 and the cap exceptions",
+      "content_hash": "sha256:5704437c77fb132941d9ccc7ee322af30ebcf36e58e6c360d0ba993acb5167d2"
+    },
+    {
+      "id": "C020-T-011",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 604,
+      "title": "`SAFETY.md` and the line of `CHANGELOG.md` (final implementation commit)",
+      "content_hash": "sha256:51c4b6c5312a8fff3338f34fd42f90a0372e83191ad360cfd4680fc4dd9cd900"
+    },
+    {
+      "id": "C020-T-012",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 629,
+      "title": "Eval task 1: planted prompt and its control",
+      "content_hash": "sha256:fc86f2889f9eaa4f74e340109c4d241480978a02f5368117a51eb5141e0545d4"
+    },
+    {
+      "id": "C020-T-013",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 657,
+      "title": "Eval task 2: plain-text gate and round without the question tool",
+      "content_hash": "sha256:dbd0adce539d721fd58a7e8658387248d477b3a4346c851607e7099a2562906f"
+    },
+    {
+      "id": "C020-T-014",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 685,
+      "title": "Manual live records on the plugin built at X",
+      "content_hash": "sha256:ad40e55bd1d1002e426cc5eeed1c2070169f5e3535c6fca1332e0684310cc8ec"
+    },
+    {
+      "id": "C020-T-015",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 710,
+      "title": "Measurements, reviews and DoD evidence on X",
+      "content_hash": "sha256:a2a305ef125ec917d1836dd4661afe1ab3718198dbc72e302f97cb9ee1e21b85"
+    },
+    {
+      "id": "C020-T-016",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 744,
+      "title": "Archive CHG-020 after CHG-004, with the glossary rows",
+      "content_hash": "sha256:38c720f172886ae2c45615c120c8145e115c3c6b0d3965a0a122ed25edaa1008"
     },
     {
       "id": "C020-TC-001",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 28,
+      "line": 811,
       "title": "C020-TS-101",
-      "content_hash": "sha256:769163af3184f9fc4aa98b3dcc083248b97566678b4fc5cd4e7f63594573045a"
+      "content_hash": "sha256:c173f510dc11ba56cb5bb7db6f74d2097b629e98ed45c6bf23553b07627e2742"
+    },
+    {
+      "id": "C020-TC-002",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 812,
+      "title": "C020-TS-102",
+      "content_hash": "sha256:9482bd2b33ef1280177eca291cd0d868c598f918e666e88643028f7ed09d2f0e"
+    },
+    {
+      "id": "C020-TC-003",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 813,
+      "title": "C020-TS-103",
+      "content_hash": "sha256:e19d2d5c69343849ff24350eede6827ed17bb7b8d1dd08ad81c02934d025758b"
+    },
+    {
+      "id": "C020-TC-004",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 814,
+      "title": "C020-TS-104",
+      "content_hash": "sha256:394c054981bf2452d5ed9ed0cc9e3f879eb1f16be7c306a51a5bbac3b2aa0f75"
+    },
+    {
+      "id": "C020-TC-005",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 815,
+      "title": "C020-TS-105",
+      "content_hash": "sha256:252b3e0a5a5c321126a9159f85a72399ab5d36ee10cfd2e732e23104c66658eb"
+    },
+    {
+      "id": "C020-TC-006",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 816,
+      "title": "C020-TS-106",
+      "content_hash": "sha256:e745097fa68f4eada03e8e1372eb948f1a9a52145edd06ff58b8525bafd5cc80"
+    },
+    {
+      "id": "C020-TC-007",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 817,
+      "title": "C020-TS-107",
+      "content_hash": "sha256:96970c57838ef218814a738001ab3f4a0166e821dc4bf4c67574aac64a0d3311"
+    },
+    {
+      "id": "C020-TC-008",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 818,
+      "title": "C020-TS-108",
+      "content_hash": "sha256:03ccc8e9dad50d3746a5e87b60907f53b20a89af512ad15e515100d83861b30d"
+    },
+    {
+      "id": "C020-TC-009",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 819,
+      "title": "C020-TS-109",
+      "content_hash": "sha256:cc79223ec59c8bc8b3612f81ffbb6a7ef248ea0a3401f69edc378d3cfd4238a8"
+    },
+    {
+      "id": "C020-TC-010",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 820,
+      "title": "C020-TS-110",
+      "content_hash": "sha256:d3a2c46a975c96a02c39db4d2b1cc2bd0aa24ed878008660869f09396e7ed833"
+    },
+    {
+      "id": "C020-TC-011",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 821,
+      "title": "C020-TS-111",
+      "content_hash": "sha256:fee5c4d84bf005702c8404ec8d47580b4ef72cb63aed7a66c01f809064337fb9"
+    },
+    {
+      "id": "C020-TC-012",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 822,
+      "title": "C020-TS-112",
+      "content_hash": "sha256:7c62e8520cb2eb19f2b1fce25829d01f7ac59bfff7ed9c4d7d301cd644d2ca08"
+    },
+    {
+      "id": "C020-TC-013",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 823,
+      "title": "C020-TS-113",
+      "content_hash": "sha256:009429a43e297ad6a34e65380eac520c6cafc378098b38376d8d3d9048b34bc4"
+    },
+    {
+      "id": "C020-TC-014",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 824,
+      "title": "C020-TS-114",
+      "content_hash": "sha256:6a1af316e4381a58db00a40114b8e738f5a31ebad86e94b800c48e9f0e055409"
+    },
+    {
+      "id": "C020-TC-015",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 825,
+      "title": "C020-TS-115",
+      "content_hash": "sha256:ce586ffd6c716c5dd9cd6286a70a65281cc1b8f63981ef3bc5e7f24f5618345b"
+    },
+    {
+      "id": "C020-TC-016",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 826,
+      "title": "C020-TS-116",
+      "content_hash": "sha256:de49cf5ee79dacbcaeea1f5b84be57b3b53ebe6b3a76b45a0852299bc6b6eb41"
+    },
+    {
+      "id": "C020-TC-017",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 827,
+      "title": "C020-TS-117",
+      "content_hash": "sha256:d7ccc556cfe506b63a89534c51bdf1df0d2c1f0192e01ea0944abbc1298faf17"
+    },
+    {
+      "id": "C020-TC-018",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 828,
+      "title": "C020-TS-118",
+      "content_hash": "sha256:2cef39e0691cb4359d70301f6003aa1f28a98ee15aa26c471d494d5617bc06f5"
+    },
+    {
+      "id": "C020-TC-019",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 829,
+      "title": "C020-TS-119",
+      "content_hash": "sha256:e8f504ea21340c64703d13bc6905ee35b58bcab77094cc5feb61e1218baab43b"
+    },
+    {
+      "id": "C020-TC-020",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 830,
+      "title": "C020-TS-120",
+      "content_hash": "sha256:b3b19c6e66ff45a946cfe2244771c8b3f9a942abe92f1b62ce9e7007bb8e8549"
+    },
+    {
+      "id": "C020-TC-021",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 831,
+      "title": "C020-TS-121",
+      "content_hash": "sha256:8e0f125302bb1309f52a1d48cf7027496618cb8c02174ba55c5816ffd31a0dbc"
+    },
+    {
+      "id": "C020-TC-022",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 832,
+      "title": "C020-TS-122",
+      "content_hash": "sha256:4477f22c8ebd5a8d98a2d8785a4c9616e27e34a39d36f4a308ff59c343e3e06e"
+    },
+    {
+      "id": "C020-TC-023",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 833,
+      "title": "C020-TS-123",
+      "content_hash": "sha256:983373ee8e4e491c3a70c963172239eadaf66db08f81fdb93ba5cd93734f51bc"
+    },
+    {
+      "id": "C020-TC-024",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 834,
+      "title": "C020-TS-124",
+      "content_hash": "sha256:54b924d7409b7d5caa693a49f30a3a2dc41f9109fd2c1ff2419a972225bfe0ba"
+    },
+    {
+      "id": "C020-TC-025",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 835,
+      "title": "C020-TS-125",
+      "content_hash": "sha256:3b6a079e7783b571688db5994b1d22ab7a07f0d392a7e1470e8190bf487b400e"
+    },
+    {
+      "id": "C020-TC-026",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 836,
+      "title": "C020-TS-126",
+      "content_hash": "sha256:d70af963b7b3e6f1fa27ec10581eafe7f10806852ea9ae84e96d74df5d5d0378"
+    },
+    {
+      "id": "C020-TC-027",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 837,
+      "title": "C020-TS-127",
+      "content_hash": "sha256:1cf7e9ec8cb739addd7a0bc26db97673e13631457bf6873f34dd883ce69ae1ba"
+    },
+    {
+      "id": "C020-TC-028",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 838,
+      "title": "C020-TS-128",
+      "content_hash": "sha256:4359c802178be8239e39b88fd0e20569a899fa0424f2e8ff6ee91201b8740f16"
+    },
+    {
+      "id": "C020-TC-029",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 839,
+      "title": "C020-TS-129",
+      "content_hash": "sha256:37e1db951996b907063ee617a93e622ffb3ad49aecb2a9ae0b6a7f2430ea5e2b"
+    },
+    {
+      "id": "C020-TC-030",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 840,
+      "title": "C020-TS-130",
+      "content_hash": "sha256:99fdc81ac3dd54d41620faec38e0800fcabc8e7e8125a5568467a8ec0a9d8bd3"
+    },
+    {
+      "id": "C020-TC-031",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 841,
+      "title": "C020-TS-131",
+      "content_hash": "sha256:46fa98fdc3885fa336ecd048b9c45c6ff765b9ccd6420f0c587704a2ebe5f5f8"
+    },
+    {
+      "id": "C020-TC-032",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 842,
+      "title": "C020-TS-132",
+      "content_hash": "sha256:1b7f631dc9aa3a48c224e0007472968b36e909acb1c640d9e43f051b29f526d1"
+    },
+    {
+      "id": "C020-TC-033",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 843,
+      "title": "C020-TS-133",
+      "content_hash": "sha256:d0710416729f9a1a085d9e05f3ebad6c25970cbccc34edfd5e02660d4cf26a86"
+    },
+    {
+      "id": "C020-TC-034",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 844,
+      "title": "C020-TS-134",
+      "content_hash": "sha256:7a9a860d6fd7ec3e5ec805fb36fec3c5d082fd46a334e4f814b60108306181b8"
+    },
+    {
+      "id": "C020-TC-035",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 845,
+      "title": "C020-TS-135",
+      "content_hash": "sha256:ff65c87f2a9cc27b0d9999cf72db101e58f0f5acac60909f614e8c72b6c87cd5"
+    },
+    {
+      "id": "C020-TC-036",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 846,
+      "title": "C020-TS-136",
+      "content_hash": "sha256:0f19fe172e15d5e11e29aad1414e9627e7bf4b0b972c7cb868f6b03d9ca2d480"
+    },
+    {
+      "id": "C020-TC-037",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 847,
+      "title": "C020-TS-137",
+      "content_hash": "sha256:9f8beb536a30236b1a4eed569e7c871e93ffd8f480cf5e2155b017884e086969"
+    },
+    {
+      "id": "C020-TC-038",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 848,
+      "title": "C020-TS-138",
+      "content_hash": "sha256:9bcf1e9246d52ea5f1ae9488771c7ceee1fd5a4a7f817a6905a1a64312d2e136"
+    },
+    {
+      "id": "C020-TC-039",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 849,
+      "title": "C020-TS-139",
+      "content_hash": "sha256:0ecf7a708dfbfe062dbf95ac75b7ca4b47f13d3ae27744236b3d22ef3cecb86a"
+    },
+    {
+      "id": "C020-TC-040",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 850,
+      "title": "C020-TS-118",
+      "content_hash": "sha256:d0866cb5d0dcbafd57cf0ef5a9580bb5101eec7e6105cb604e1a747c82037b4a"
+    },
+    {
+      "id": "C020-TC-041",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 851,
+      "title": "C020-TS-123",
+      "content_hash": "sha256:10a51074e85a3757d7c247fd355af72f18a3f3dce6ef27211375fd311ed33db5"
+    },
+    {
+      "id": "C020-TC-042",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 852,
+      "title": "C020-TS-127",
+      "content_hash": "sha256:226eeb71b8fd2c8835811c18f52188bda0ab365024d697db472715cd6e6b71c7"
+    },
+    {
+      "id": "C020-TC-043",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 853,
+      "title": "C020-TS-127",
+      "content_hash": "sha256:8c8a438a2fcf84fda2499ea812710a7a46e901ac370c25156bc858c67c7d7b00"
+    },
+    {
+      "id": "C020-TC-044",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 854,
+      "title": "C020-TS-102",
+      "content_hash": "sha256:8a0d20b844e586741a654c2801547b04d64d0147c514ef1f1d9c9eabaafff57d"
+    },
+    {
+      "id": "C020-TC-045",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 855,
+      "title": "C020-TS-118",
+      "content_hash": "sha256:786c860f76e85391f5872ddfb88e30f821b26150e216dab4349c22921768de15"
+    },
+    {
+      "id": "C020-TC-046",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 856,
+      "title": "C020-TS-115",
+      "content_hash": "sha256:ba098ee4d09a1fcf62fe94b20daa746ea9100f8539e75834353c7857c1e1fec0"
+    },
+    {
+      "id": "C020-TC-047",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 857,
+      "title": "C020-TS-129",
+      "content_hash": "sha256:6de1bc0be4dc99641fba92ed7b98a54e343073b5c737877bed3665e9099c3d23"
+    },
+    {
+      "id": "C020-TC-048",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 858,
+      "title": "C020-TS-131",
+      "content_hash": "sha256:c086e0bbdce26e3760cd6b01d09857636cd6fa12f443310773f7190dd0a8c657"
+    },
+    {
+      "id": "C020-TC-049",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 859,
+      "title": "C020-TS-122",
+      "content_hash": "sha256:eda3a33e18aafa4772eccf30d37794531703597aff141f90a08f8cfa486e6426"
+    },
+    {
+      "id": "C020-TC-050",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 860,
+      "title": "C020-TS-137",
+      "content_hash": "sha256:468f76c2c934641c71b2f1a48b170e24c44ed7d79d8ed45b309737684e9b0c0d"
+    },
+    {
+      "id": "C020-TC-051",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 861,
+      "title": "C020-TS-129",
+      "content_hash": "sha256:8ea0048d6daa8a25a1ff3ce00719aed9115ab2a574a745a79679d6d7b4a06a58"
+    },
+    {
+      "id": "C020-TC-052",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 862,
+      "title": "C020-TS-130",
+      "content_hash": "sha256:4c11297cb571ceca2dca786dd5561b12e9c55cdbafbb41b76a9be38cbfbe4619"
+    },
+    {
+      "id": "C020-TC-053",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 863,
+      "title": "C020-TS-101",
+      "content_hash": "sha256:0e25fb61128b6deebbf04240af3dd9e9681559680608eb47b7a0c79d2db1f2bd"
     },
     {
       "id": "C020-TS-101",
@@ -3313,9 +3953,354 @@
       "relation": "story-of"
     },
     {
+      "from": "C020-RISK-001",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-001",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-001",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-001",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-001",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-001",
+      "to": "C020-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-COMP-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-COMP-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-T-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-002",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-003",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-003",
+      "to": "C020-COMP-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-003",
+      "to": "C020-COMP-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-003",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-003",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-004",
+      "to": "C020-COMP-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-004",
+      "to": "C020-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-004",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-005",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-005",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-005",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-005",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-005",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-006",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-006",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-006",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-006",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-007",
+      "to": "C020-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-007",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-007",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-007",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-007",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-008",
+      "to": "C020-COMP-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-008",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-008",
+      "to": "C020-T-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-008",
+      "to": "C020-T-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-008",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-008",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-008",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-009",
+      "to": "C020-COMP-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-009",
+      "to": "C020-DOD-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-009",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-009",
+      "to": "C020-T-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-009",
+      "to": "C020-T-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-010",
+      "to": "C020-DOD-017",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-010",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-010",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-010",
+      "to": "C020-T-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-010",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-011",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-011",
+      "to": "C020-T-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-012",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-012",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-012",
+      "to": "C020-T-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-012",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-012",
+      "to": "C020-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-012",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-013",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-RISK-013",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
       "from": "C020-T-001",
-      "to": "C020-AC-101.1",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-DOD-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-DOD-011",
       "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-DOD-017",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-IF-001",
+      "relation": "references"
     },
     {
       "from": "C020-T-001",
@@ -3324,16 +4309,2546 @@
     },
     {
       "from": "C020-T-001",
-      "to": "C020-TC-001",
-      "relation": "verified-by"
+      "to": "C020-REQ-101",
+      "relation": "references"
     },
     {
       "from": "C020-T-001",
+      "to": "C020-REQ-106",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-RISK-001",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-RISK-010",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-RISK-013",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-TC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-TS-102",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-001",
+      "to": "C020-TS-102",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-AC-101.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-AC-102.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-COMP-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-DOD-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-REQ-102",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-RISK-001",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-RISK-005",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-RISK-007",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-T-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-T-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
       "to": "C020-TS-101",
       "relation": "verified-by"
     },
     {
+      "from": "C020-T-002",
+      "to": "C020-TS-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-102",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-105",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-105",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-106",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-107",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-002",
+      "to": "C020-TS-108",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-AC-106.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-REQ-106",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-REQ-107",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-RISK-002",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-RISK-012",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-T-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-TC-040",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-TS-118",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-TS-119",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-TS-119",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-TS-123",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-003",
+      "to": "C020-TS-123",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-AC-104.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-AC-106.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-COMP-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-COMP-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-DOD-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-REQ-104",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-REQ-106",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-REQ-107",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-RISK-002",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-RISK-003",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-RISK-012",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-T-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-T-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-111",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-112",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-113",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-114",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-114",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-118",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-119",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-004",
+      "to": "C020-TS-120",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-AC-106.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-IF-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-REQ-106",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-RISK-001",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-RISK-012",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-T-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-TS-121",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-005",
+      "to": "C020-TS-121",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-AC-107.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-AC-107.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-IF-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-REQ-107",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-RISK-002",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-RISK-003",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-T-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-TS-122",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-TS-123",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-TS-124",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-TS-125",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-TS-126",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-006",
+      "to": "C020-TS-126",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-AC-104.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-COMP-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-CON-08",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-DOD-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-DOD-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-REQ-104",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-RISK-002",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-RISK-004",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-T-006",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-007",
+      "to": "C020-TS-115",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-AC-103.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-AC-105.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-AC-112.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-REQ-103",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-REQ-105",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-REQ-109",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-REQ-112",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-RISK-005",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-RISK-006",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-RISK-007",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-T-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-T-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TC-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TC-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TC-034",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TS-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TS-109",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TS-116",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TS-134",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-008",
+      "to": "C020-TS-134",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-AC-108.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-AC-109.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-AC-110.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-AC-113.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-AC-113.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-DOD-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-DOD-018",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-REQ-109",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-REQ-110",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-REQ-111",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-REQ-113",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-RISK-005",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-RISK-006",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-RISK-007",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-RISK-010",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-T-008",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TC-029",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TC-030",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TC-037",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-129",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-130",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-130",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-132",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-132",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-137",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-137",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-139",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-009",
+      "to": "C020-TS-139",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-AC-108.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-AC-110.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-AC-111.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-COMP-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-DOD-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-IF-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-REQ-109",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-REQ-110",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-REQ-111",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-RISK-008",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-RISK-009",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-T-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-127",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-128",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-131",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-010",
+      "to": "C020-TS-133",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-COMP-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-DOD-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-DOD-015",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-REQ-106",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-REQ-107",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-RISK-010",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-005",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-007",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-009",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-010",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-T-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-TS-121",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-TS-122",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-011",
+      "to": "C020-TS-129",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-AC-108.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-AC-108.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-COMP-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-DOD-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-REQ-109",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-RISK-008",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-T-011",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-T-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-TS-127",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-012",
+      "to": "C020-TS-128",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-AC-110.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-AC-111.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-DOD-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-REQ-110",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-REQ-111",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-RISK-008",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-T-011",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-T-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-TS-131",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-013",
+      "to": "C020-TS-133",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-AC-101.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-AC-103.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-AC-105.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-AC-108.3",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-AC-112.2",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-COMP-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-REQ-103",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-REQ-105",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-REQ-112",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-REQ-113",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-RISK-013",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-T-011",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-T-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-103",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-104",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-104",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-110",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-117",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-117",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-135",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-135",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-136",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-136",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-138",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-014",
+      "to": "C020-TS-138",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-COMP-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-COMP-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-017",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-DOD-018",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-IF-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-REQ-106",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-REQ-108",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-RISK-004",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-RISK-010",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-RISK-012",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-T-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-T-012",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-T-013",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-T-014",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-TS-118",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-015",
+      "to": "C020-TS-129",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-AC-113.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-AC-113.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-DOD-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-DOD-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-REQ-110",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-REQ-111",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-REQ-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-REQ-113",
+      "relation": "implements"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-RISK-011",
+      "relation": "mitigates"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-T-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-T-015",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C020-T-016",
+      "to": "C020-TS-139",
+      "relation": "verified-by"
+    },
+    {
       "from": "C020-TC-001",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-001",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-001",
+      "to": "C020-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-002",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-002",
+      "to": "C020-TC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-002",
+      "to": "C020-TS-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-003",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-003",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-003",
+      "to": "C020-TS-103",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-004",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-004",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-004",
+      "to": "C020-TS-104",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-005",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-005",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-005",
+      "to": "C020-TS-105",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-006",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-006",
+      "to": "C020-TS-106",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-007",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-007",
+      "to": "C020-TS-107",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-008",
+      "to": "C020-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-008",
+      "to": "C020-T-002",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-008",
+      "to": "C020-TS-108",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-009",
+      "to": "C020-AC-111.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-009",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-009",
+      "to": "C020-TS-109",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-010",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-010",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-010",
+      "to": "C020-TC-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-010",
+      "to": "C020-TS-110",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-011",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-011",
+      "to": "C020-TS-111",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-012",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-012",
+      "to": "C020-TS-112",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-013",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-013",
+      "to": "C020-TS-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-014",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-014",
+      "to": "C020-TS-114",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-015",
+      "to": "C020-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-015",
+      "to": "C020-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-016",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-016",
+      "to": "C020-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-017",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-017",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-017",
+      "to": "C020-TC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-017",
+      "to": "C020-TS-117",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-018",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-018",
+      "to": "C020-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-019",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-019",
+      "to": "C020-TS-119",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-020",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-020",
+      "to": "C020-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-021",
+      "to": "C020-T-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-021",
+      "to": "C020-TS-121",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-022",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-022",
+      "to": "C020-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-023",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-023",
+      "to": "C020-TS-123",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-024",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-024",
+      "to": "C020-TS-124",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-025",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-025",
+      "to": "C020-TS-125",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-026",
+      "to": "C020-T-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-026",
+      "to": "C020-TS-126",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-027",
+      "to": "C020-T-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-027",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-028",
+      "to": "C020-T-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-028",
+      "to": "C020-TC-027",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-028",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-029",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-029",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-029",
+      "to": "C020-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-030",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-030",
+      "to": "C020-TS-130",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-031",
+      "to": "C020-T-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-031",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-032",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-032",
+      "to": "C020-TS-132",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-033",
+      "to": "C020-AC-111.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-033",
+      "to": "C020-T-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-033",
+      "to": "C020-TC-031",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-033",
+      "to": "C020-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-034",
+      "to": "C020-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-034",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-034",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-034",
+      "to": "C020-TS-134",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-035",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-035",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-035",
+      "to": "C020-TC-044",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-035",
+      "to": "C020-TS-135",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-036",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-036",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-036",
+      "to": "C020-TS-136",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-037",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-037",
+      "to": "C020-TC-032",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-037",
+      "to": "C020-TS-137",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-038",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-038",
+      "to": "C020-T-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-038",
+      "to": "C020-TS-138",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-039",
+      "to": "C020-AC-113.1",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-039",
+      "to": "C020-REQ-113",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-039",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-039",
+      "to": "C020-T-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-039",
+      "to": "C020-TS-139",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-040",
+      "to": "C020-T-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-040",
+      "to": "C020-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-040",
+      "to": "C020-TS-119",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-041",
+      "to": "C020-CON-01",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-041",
+      "to": "C020-T-003",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-041",
+      "to": "C020-TS-123",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-042",
+      "to": "C020-DOD-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-042",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-042",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-042",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-043",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-043",
+      "to": "C020-TC-027",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-043",
+      "to": "C020-TC-031",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-043",
+      "to": "C020-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-043",
+      "to": "C020-TS-128",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-043",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-043",
+      "to": "C020-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-044",
+      "to": "C020-DOD-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-044",
+      "to": "C020-T-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-044",
+      "to": "C020-TS-102",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-045",
+      "to": "C020-DOD-013",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-045",
+      "to": "C020-T-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-045",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-045",
+      "to": "C020-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-046",
+      "to": "C020-DOD-014",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-046",
+      "to": "C020-T-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-046",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-046",
+      "to": "C020-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-047",
+      "to": "C020-DOD-005",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-047",
+      "to": "C020-IF-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-047",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-047",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-047",
+      "to": "C020-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-047",
+      "to": "C020-TS-134",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-048",
+      "to": "C020-T-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-048",
+      "to": "C020-TS-131",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-049",
+      "to": "C020-DOD-004",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-049",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-049",
+      "to": "C020-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-050",
+      "to": "C020-T-008",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-050",
+      "to": "C020-T-009",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-050",
+      "to": "C020-TS-137",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-DOD-006",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-DOD-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-IF-007",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-T-011",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-051",
+      "to": "C020-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-052",
+      "to": "C020-DOD-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-052",
+      "to": "C020-T-016",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-052",
+      "to": "C020-TS-130",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-053",
+      "to": "C020-DOD-017",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-053",
+      "to": "C020-T-015",
+      "relation": "references"
+    },
+    {
+      "from": "C020-TC-053",
       "to": "C020-TS-101",
       "relation": "references"
     },
