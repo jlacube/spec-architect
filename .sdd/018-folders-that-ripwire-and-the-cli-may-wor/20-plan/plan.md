@@ -744,7 +744,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** every --cwd of every subcommand is a place of step 2; one corpus case per row of the replaced scenarios, cases BG-823 to BG-841, BG-672 and BG-673 deny with form_only; open rows empty; count test 25 checks with a case each; replays 0, 0, 0 and 351; full check PASS; demo as expected
 
 ### C018-T-012 — `SAFETY.md` and the line of `CHANGELOG.md`
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M4
 - **Depends on:** C018-T-001, C018-T-006, C018-T-011
 - **Implements:** C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-104, C018-REQ-105, C018-REQ-106, C018-REQ-107, C018-REQ-108
@@ -770,7 +770,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] Each statement of C018-DOD-007 and each limit of C018-DOD-008 stands in its section
   - [ ] The line of C018-DOD-011 stands in the 0.2.0 entry
   - [ ] The commit is an ancestor of the commit of `C004-T-042`
-- **Completed at:** —
+- **Completed at:** 2026-12-13
+- **Commit:** 99a6fc56
+- **Notes:** SAFETY.md sections 3, 4 and 8 and the CHANGELOG 0.2.0 entry with the line of CHG-018; full check PASS; final implementation commit X of CHG-018
 
 ### C018-T-013 — Measurements, reviews and DoD evidence on the final implementation commit
 - **Status:** todo
