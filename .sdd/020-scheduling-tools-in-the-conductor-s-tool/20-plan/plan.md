@@ -434,7 +434,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** now and guard-schedule rows with the fail-closed fault, catalogue row 037, mirror lists read the CHG-020 spec, bench inputs with guard-schedule p95 199 ms; 677 tests pass with 0 skipped, cap11 127 pass, full check PASS
 
 ### C020-T-005 — The `CronCreate` hook entry of the Claude Code plugin
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M2
 - **Depends on:** C020-T-004
 - **Implements:** C020-REQ-106
@@ -459,6 +459,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Done when:**
   - [ ] C020-TS-121 passes: six hook commands, the third `PreToolUse` object is the `CronCreate` entry, no package hook names `CronCreate` or `guard-schedule`
   - [ ] `tests/integration/cap03/package-hooks.test.ts` and `hook-adapter.test.ts` pass with no change (R3-06)
+- **Completed at:** —
 
 ### C020-T-006 — sdd CLI: the text check of the four gate commands
 - **Status:** todo
