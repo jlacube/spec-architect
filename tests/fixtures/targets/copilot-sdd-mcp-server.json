@@ -86,6 +86,10 @@
       "usages"
     ],
     "ToolSearch": [],
+    "CronCreate": [],
+    "CronList": [],
+    "CronDelete": [],
+    "mcp__ccd_session_mgmt__get_usage": [],
     "AskUserQuestion": [
       "ask_user",
       "askQuestions",

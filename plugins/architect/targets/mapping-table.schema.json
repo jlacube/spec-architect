@@ -113,9 +113,9 @@
       }
     },
     "tools": {
-      "description": "Claude Code tool name of a source agent's tools field -> host tool grants. An empty list drops the tool on purpose; a tool without a key stops generation (ERR-GEN-001). Agent(...) is handled by agent_start, MCP names by mcp_tool_names.",
+      "description": "Claude Code tool name of a source agent's tools field -> host tool grants. An empty list drops the tool on purpose; a tool without a key stops generation (ERR-GEN-001). Agent(...) is handled by agent_start, the plugin's own MCP names (mcp__plugin_architect_<server>__<tool>) by mcp_tool_names; the MCP name of a server that the host provides and the plugin does not ship (mcp__<server>__<tool>) is a key here (C020-IF-002).",
       "type": "object",
-      "propertyNames": { "pattern": "^[A-Z][A-Za-z]+$", "not": { "const": "Agent" } },
+      "propertyNames": { "pattern": "^(?:[A-Z][A-Za-z]+|mcp__(?!plugin_architect_)[A-Za-z0-9_-]+__[A-Za-z0-9_-]+)$", "not": { "const": "Agent" } },
       "additionalProperties": { "$ref": "#/$defs/toolEntry" }
     },
     "agent_start": {

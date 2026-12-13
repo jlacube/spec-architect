@@ -1,0 +1,314 @@
+{
+  "description": "C020-TC-006: the granted tools of every agent and prompt file of the Copilot and OpenCode packages generated (default modes) from the plugin source of base commit B, written once by C020-T-002; C020-TS-106 compares the packages of the final commit with it, and runs no git",
+  "base_commit": "187303e2041b14becc4ae73d0c613be40fc4e5f5",
+  "copilot": {
+    "agents/sdd-architect.agent.md": [
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "serena/*"
+    ],
+    "agents/sdd-auditor.agent.md": [
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*"
+    ],
+    "agents/sdd-cartographer.agent.md": [
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "serena/*",
+      "usages"
+    ],
+    "agents/sdd-conductor.agent.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "agents/sdd-critic.agent.md": [
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search"
+    ],
+    "agents/sdd-options-analyst.agent.md": [
+      "read",
+      "sdd-files/*",
+      "search",
+      "web/fetch"
+    ],
+    "agents/sdd-planner.agent.md": [
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search"
+    ],
+    "agents/sdd-researcher.agent.md": [
+      "context7/*",
+      "deepwiki/*",
+      "read",
+      "sdd-files/*",
+      "search",
+      "web/fetch"
+    ],
+    "agents/sdd-spec-writer.agent.md": [
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search"
+    ],
+    "agents/sdd-test-designer.agent.md": [
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search"
+    ],
+    "prompts/archive.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/decide.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/doctor.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/gate.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/ideate.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/init.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/lint.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/new.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/plan.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/research.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/revise.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/specify.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ],
+    "prompts/status.prompt.md": [
+      "agent",
+      "askQuestions",
+      "ask_user",
+      "read",
+      "sdd-files/*",
+      "sdd-shell/*",
+      "search",
+      "todo",
+      "vscode/askQuestions"
+    ]
+  },
+  "opencode": {
+    "opencode.json#agent.sdd-architect": [
+      "glob",
+      "grep",
+      "read",
+      "sdd-files_replace_text",
+      "sdd-files_write_file",
+      "sdd-shell_run_command",
+      "serena_find_declaration",
+      "serena_find_implementations",
+      "serena_find_referencing_symbols",
+      "serena_find_symbol",
+      "serena_get_symbols_overview"
+    ],
+    "opencode.json#agent.sdd-auditor": [
+      "read",
+      "sdd-files_write_file",
+      "sdd-shell_run_command"
+    ],
+    "opencode.json#agent.sdd-cartographer": [
+      "glob",
+      "grep",
+      "lsp",
+      "read",
+      "sdd-files_write_file",
+      "sdd-shell_run_command",
+      "serena_find_declaration",
+      "serena_find_implementations",
+      "serena_find_referencing_symbols",
+      "serena_find_symbol",
+      "serena_get_symbols_overview"
+    ],
+    "opencode.json#agent.sdd-conductor": [
+      "glob",
+      "grep",
+      "question",
+      "read",
+      "sdd-files_replace_text",
+      "sdd-files_write_file",
+      "sdd-shell_run_command",
+      "skill",
+      "task",
+      "todowrite"
+    ],
+    "opencode.json#agent.sdd-critic": [
+      "glob",
+      "grep",
+      "read",
+      "sdd-files_write_file",
+      "sdd-shell_run_command"
+    ],
+    "opencode.json#agent.sdd-options-analyst": [
+      "glob",
+      "grep",
+      "read",
+      "sdd-files_write_file",
+      "webfetch",
+      "websearch"
+    ],
+    "opencode.json#agent.sdd-planner": [
+      "glob",
+      "grep",
+      "read",
+      "sdd-files_replace_text",
+      "sdd-files_write_file",
+      "sdd-shell_run_command"
+    ],
+    "opencode.json#agent.sdd-researcher": [
+      "context7_query-docs",
+      "context7_resolve-library-id",
+      "deepwiki_ask_wiki_question",
+      "deepwiki_read_wiki_contents",
+      "deepwiki_read_wiki_structure",
+      "glob",
+      "read",
+      "sdd-files_write_file",
+      "webfetch",
+      "websearch"
+    ],
+    "opencode.json#agent.sdd-spec-writer": [
+      "glob",
+      "grep",
+      "read",
+      "sdd-files_replace_text",
+      "sdd-files_write_file",
+      "sdd-shell_run_command"
+    ],
+    "opencode.json#agent.sdd-test-designer": [
+      "glob",
+      "grep",
+      "read",
+      "sdd-files_replace_text",
+      "sdd-files_write_file",
+      "sdd-shell_run_command"
+    ]
+  }
+}

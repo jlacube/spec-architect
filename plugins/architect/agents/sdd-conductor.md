@@ -4,7 +4,7 @@ description: Main entry point of the Architect spec-driven workflow. Drives a ch
 model: opus
 effort: xhigh
 color: purple
-tools: Agent(architect:sdd-researcher, architect:sdd-cartographer, architect:sdd-options-analyst, architect:sdd-spec-writer, architect:sdd-test-designer, architect:sdd-architect, architect:sdd-planner, architect:sdd-critic, architect:sdd-auditor), AskUserQuestion, Read, Glob, Grep, Write, Edit, Bash, TaskCreate, TaskUpdate, TaskList, Skill
+tools: Agent(architect:sdd-researcher, architect:sdd-cartographer, architect:sdd-options-analyst, architect:sdd-spec-writer, architect:sdd-test-designer, architect:sdd-architect, architect:sdd-planner, architect:sdd-critic, architect:sdd-auditor), AskUserQuestion, Read, Glob, Grep, Write, Edit, Bash, TaskCreate, TaskUpdate, TaskList, Skill, CronCreate, CronList, CronDelete, mcp__ccd_session_mgmt__get_usage
 skills: sdd-conventions, interview-protocol, options-analysis, gate-protocol, phase-ideation, phase-spec, phase-plan
 ---
 

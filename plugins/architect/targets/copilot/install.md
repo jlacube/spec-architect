@@ -119,3 +119,14 @@ the session starts; then name a model your plan offers, and the conductor runs o
 Run `/architect:doctor` first: it checks node, {{host_name}}, the sdd CLI, the hooks setting,
 ripwire, Serena, ast-grep, Context7 and DeepWiki, and sets up Serena's data folder outside the repository. Then run
 `/architect:init` to set up `.sdd/` in the repository.
+
+## Tools that this host lacks
+
+The conductor of the Claude Code plugin has four tools that {{host_name}} does not offer; the package grants none of them.
+
+| Tool | What the conductor does instead |
+|---|---|
+| `CronCreate` | It cannot schedule its resume: at a usage pause it stops its work and tells P-01 (C020-REQ-103) |
+| `CronList` | It has no jobs to list |
+| `CronDelete` | It has no jobs to delete |
+| `mcp__ccd_session_mgmt__get_usage` | It asks P-01 to check the usage (C020-REQ-103) |
