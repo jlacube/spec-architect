@@ -26,7 +26,8 @@
 // literal is denied like any other unresolvable folder, and no word is denied for what a shell would do.
 import { findWorkspace } from "../workspace/find.ts";
 import { WRITING_COMMANDS, type WritingCommand } from "../cli/writing-commands.ts";
-import { ambiguousWindowsPath, IS_WINDOWS, isCommand, normalisePath, pathKey, realPath } from "../io/paths.ts";
+import { firstInAgentFolder, inLinkedAgentFolder, readings, starts } from "../io/agent-folder.ts";
+import { ambiguousWindowsPath, IS_WINDOWS, isCommand, normalisePath } from "../io/paths.ts";
 import { findRepositoryRoot, locateInRepository } from "../io/repo-root.ts";
 import { isArchitectAgent, type HookInput } from "./input.ts";
 
@@ -160,25 +161,41 @@ function scriptWord(words: string[]): string | null {
 // The plugin's own spelling (agent bodies): Claude Code sets the variable; agents cannot.
 const PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
 
-// The folders in which the path guard lets agents write (guard-path.ts), by name and wherever they lie: the workspace
-// that guard sees is the nearest one above the working folder, so it can be another repository or a worktree.
-const AGENT_FOLDER = /\/(\.sdd|\.claude\/agent-memory)\//;
-
 /**
- * `node <path>/sdd.mjs …`; the script must not lie in a folder where agents can write, as written or after links are
- * resolved (C013-REQ-109), nor in the folder that a linked one of this repository leads to. `literal`: the plugin's own
- * spelling counts; a PowerShell that runs the command reads another variable there (C013-IF-001, step 3).
+ * `node <path>/sdd.mjs …`; the script must not lie in a folder where agents can write (C013-REQ-109), tested through C018-COMP-001
+ * from each start (C018-IF-001, "Starts", "Script word"): every reading of the word in no agent folder, and the reading after links
+ * from each start not in the folder that a linked `.sdd` or `.claude/agent-memory` of the workspace found from that start leads to.
+ * `literal`: the plugin's own spelling counts; a PowerShell that runs the command reads another variable there (C013-IF-001, step 3).
  */
-function sddCli(words: string[], raw: string[], cwd: string, literal: boolean): boolean {
+function sddCli(words: string[], raw: string[], cwd: string, literal: boolean, twoStarts: boolean): boolean {
   const script = scriptWord(words);
   if (script === null) return false;
   if (literal && PLUGIN_SCRIPT_LITERAL.test(raw[1]!)) return true;
   if (/[$*?[\]]/.test(raw[1]!)) return false;
-  const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
-  const written = normalisePath(script, { cwd });
-  const real = pathKey(realPath(written));
-  if (AGENT_FOLDER.test(pathKey(written)) || AGENT_FOLDER.test(real)) return false;
-  return ![".sdd", ".claude/agent-memory"].some((folder) => real.startsWith(pathKey(realPath(normalisePath(folder, { cwd: repo }))) + "/"));
+  const r = readings(script, cwd, twoStarts);
+  if (firstInAgentFolder(r) !== null) return false;
+  return !starts(cwd, twoStarts).some((start, i) => inLinkedAgentFolder(r.real[i]!, findWorkspace(start) ?? start));
+}
+
+/**
+ * C018-REQ-102 (C018-IF-001, "Starts", "Workspace root"): the workspace root of the `node` form, found by findWorkspace() once per start,
+ * from the reading as written of each `--cwd` before the first `--`, else from the start itself, lies in no agent folder; a start from
+ * which no workspace is found refuses.
+ */
+function workspaceRootsOutside(words: string[], cwd: string, twoStarts: boolean): boolean {
+  const folders = cwdWords(subcommandArgs(words));
+  return starts(cwd, twoStarts).every((start) =>
+    (folders.length > 0 ? folders : [start]).every((folder) => {
+      if (folder === null) return false;
+      const root = findWorkspace(normalisePath(folder, { cwd: start }));
+      return root !== null && firstInAgentFolder(readings(root, root, false)) === null;
+    }),
+  );
+}
+
+/** A path for a reason: each control character and each white space other than a space shown by its code (C018 "Refusal texts"). */
+function coded(path: string): string {
+  return [...path].map((c) => (c !== " " && (SPACE.test(c) || CONTROL.test(c)) ? "U+" + c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0") : c)).join("");
 }
 
 /** `sdd …` with `sdd` as the whole first word (C002-REQ-503): the sdd that PATH resolves, as for git. */
@@ -187,8 +204,8 @@ function bareSdd(words: string[]): boolean {
 }
 
 /** The sdd CLI entry in either form (C002-IF-008 §1). */
-function sddEntry(words: string[], raw: string[], cwd: string, literal: boolean): boolean {
-  return bareSdd(words) || sddCli(words, raw, cwd, literal);
+function sddEntry(words: string[], raw: string[], cwd: string, literal: boolean, twoStarts: boolean): boolean {
+  return bareSdd(words) || sddCli(words, raw, cwd, literal, twoStarts);
 }
 
 /** The words after the CLI prefix (`sdd`, or `node <path>/sdd.mjs`) of an sdd CLI entry. */
@@ -724,7 +741,17 @@ export function decideBash(input: HookInput | null, options: BashOptions = {}): 
     const path = changedPath(first!.words);
     if (path !== null) return deny(RULE_ALLOWLIST, tool, cmd, `the shell can change the path \`${shown(path)}\` at a "/"; type it from its drive letter on: C:/…`);
   }
-  const entry = sddEntry(first!.words, first!.raw, cwd, dialect === "bash" || !shell);
+  const literal = dialect === "bash" || !shell;
+  // The second start, the session folder after links, where the guard does not decide as on Windows (C018-IF-001, "Starts").
+  const twoStarts = !(options.windows ?? IS_WINDOWS);
+  // C018-REQ-102, first in step 3: in a session folder in an agent folder only the `node` form passes, with a workspace root found
+  // from each start and in no agent folder; a later pipe-only entry is left to step 4.
+  if (firstInAgentFolder(readings(cwd, cwd, false)) !== null) {
+    const node = scriptWord(first!.words) !== null && sddCli(first!.words, first!.raw, cwd, literal, twoStarts) && workspaceRootsOutside(first!.words, cwd, twoStarts);
+    if (!node)
+      return deny(rest.length > 0 ? RULE_COMPOUND : RULE_ALLOWLIST, tool, cmd, `the session folder (${coded(normalisePath(cwd))}) lies in an agent folder, where only node <path>/sdd.mjs … with a workspace outside agent folders passes; start the session in the root of the repository`);
+  }
+  const entry = sddEntry(first!.words, first!.raw, cwd, literal, twoStarts);
   const allowed = dialect === "powershell" ? entry || versionProbe(first!.words) : entry || versionProbe(first!.words) || ripwire(first!.words) || astGrep(first!.words) || gitRead(first!.words);
   if (!allowed) {
     const reason = pipeOnly(first!.words) && rest.length === 0 ? `${first!.words[0]} is allowed only after |` : `${first!.words[0]} … is not on the allowlist`;

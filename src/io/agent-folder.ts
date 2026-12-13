@@ -133,11 +133,18 @@ export interface Readings {
  * with `twoStarts`, from that folder after links where it differs; the physical reading once, from the folder after links.
  */
 export function readings(word: string, session: string, twoStarts: boolean): Readings {
+  const lexical = starts(session, twoStarts).map((start) => normalisePath(word, { cwd: start }));
+  return { lexical, real: lexical.map((p) => realPath(p)), physical: walk(word, realPath(normalisePath(session))) };
+}
+
+/**
+ * The starts of a word (C018-IF-001, "Starts"): the session folder as given, normalised, and with `twoStarts` that folder after links
+ * where it differs (whole paths compared with pathKey()).
+ */
+export function starts(session: string, twoStarts: boolean): string[] {
   const given = normalisePath(session);
   const after = realPath(given);
-  const starts = twoStarts && pathKey(after) !== pathKey(given) ? [given, after] : [given];
-  const lexical = starts.map((start) => normalisePath(word, { cwd: start }));
-  return { lexical, real: lexical.map((p) => realPath(p)), physical: walk(word, after) };
+  return twoStarts && pathKey(after) !== pathKey(given) ? [given, after] : [given];
 }
 
 /**

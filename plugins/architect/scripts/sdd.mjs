@@ -4001,10 +4001,10 @@ var require_resolve_block_map = __commonJS({
       let offset = bm.offset;
       let commentEnd = null;
       for (const collItem of bm.items) {
-        const { start, key, sep: sep2, value: value2 } = collItem;
+        const { start, key, sep: sep3, value: value2 } = collItem;
         const keyProps = resolveProps.resolveProps(start, {
           indicator: "explicit-key-ind",
-          next: key ?? sep2?.[0],
+          next: key ?? sep3?.[0],
           offset,
           onError,
           parentIndent: bm.indent,
@@ -4018,7 +4018,7 @@ var require_resolve_block_map = __commonJS({
             else if ("indent" in key && key.indent !== bm.indent)
               onError(offset, "BAD_INDENT", startColMsg);
           }
-          if (!keyProps.anchor && !keyProps.tag && !sep2) {
+          if (!keyProps.anchor && !keyProps.tag && !sep3) {
             commentEnd = keyProps.end;
             if (keyProps.comment) {
               if (map.comment)
@@ -4042,7 +4042,7 @@ var require_resolve_block_map = __commonJS({
         ctx.atKey = false;
         if (utilMapIncludes.mapIncludes(ctx, map.items, keyNode))
           onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique");
-        const valueProps = resolveProps.resolveProps(sep2 ?? [], {
+        const valueProps = resolveProps.resolveProps(sep3 ?? [], {
           indicator: "map-value-ind",
           next: value2,
           offset: keyNode.range[2],
@@ -4058,7 +4058,7 @@ var require_resolve_block_map = __commonJS({
             if (ctx.options.strict && keyProps.start < valueProps.found.offset - 1024)
               onError(keyNode.range, "KEY_OVER_1024_CHARS", "The : indicator must be at most 1024 chars after the start of an implicit block mapping key");
           }
-          const valueNode = value2 ? composeNode(ctx, value2, valueProps, onError) : composeEmptyNode(ctx, offset, sep2, null, valueProps, onError);
+          const valueNode = value2 ? composeNode(ctx, value2, valueProps, onError) : composeEmptyNode(ctx, offset, sep3, null, valueProps, onError);
           if (ctx.schema.compat)
             utilFlowIndentCheck.flowIndentCheck(bm.indent, value2, onError);
           offset = valueNode.range[2];
@@ -4149,7 +4149,7 @@ var require_resolve_end = __commonJS({
       let comment = "";
       if (end) {
         let hasSpace = false;
-        let sep2 = "";
+        let sep3 = "";
         for (const token of end) {
           const { source, type } = token;
           switch (type) {
@@ -4163,13 +4163,13 @@ var require_resolve_end = __commonJS({
               if (!comment)
                 comment = cb;
               else
-                comment += sep2 + cb;
-              sep2 = "";
+                comment += sep3 + cb;
+              sep3 = "";
               break;
             }
             case "newline":
               if (comment)
-                sep2 += source;
+                sep3 += source;
               hasSpace = true;
               break;
             default:
@@ -4212,18 +4212,18 @@ var require_resolve_flow_collection = __commonJS({
       let offset = fc.offset + fc.start.source.length;
       for (let i = 0; i < fc.items.length; ++i) {
         const collItem = fc.items[i];
-        const { start, key, sep: sep2, value: value2 } = collItem;
+        const { start, key, sep: sep3, value: value2 } = collItem;
         const props = resolveProps.resolveProps(start, {
           flow: fcName,
           indicator: "explicit-key-ind",
-          next: key ?? sep2?.[0],
+          next: key ?? sep3?.[0],
           offset,
           onError,
           parentIndent: fc.indent,
           startOnNewline: false
         });
         if (!props.found) {
-          if (!props.anchor && !props.tag && !sep2 && !value2) {
+          if (!props.anchor && !props.tag && !sep3 && !value2) {
             if (i === 0 && props.comma)
               onError(props.comma, "UNEXPECTED_TOKEN", `Unexpected , in ${fcName}`);
             else if (i < fc.items.length - 1)
@@ -4277,8 +4277,8 @@ var require_resolve_flow_collection = __commonJS({
             }
           }
         }
-        if (!isMap && !sep2 && !props.found) {
-          const valueNode = value2 ? composeNode(ctx, value2, props, onError) : composeEmptyNode(ctx, props.end, sep2, null, props, onError);
+        if (!isMap && !sep3 && !props.found) {
+          const valueNode = value2 ? composeNode(ctx, value2, props, onError) : composeEmptyNode(ctx, props.end, sep3, null, props, onError);
           coll.items.push(valueNode);
           offset = valueNode.range[2];
           if (isBlock(value2))
@@ -4290,7 +4290,7 @@ var require_resolve_flow_collection = __commonJS({
           if (isBlock(key))
             onError(keyNode.range, "BLOCK_IN_FLOW", blockMsg);
           ctx.atKey = false;
-          const valueProps = resolveProps.resolveProps(sep2 ?? [], {
+          const valueProps = resolveProps.resolveProps(sep3 ?? [], {
             flow: fcName,
             indicator: "map-value-ind",
             next: value2,
@@ -4301,8 +4301,8 @@ var require_resolve_flow_collection = __commonJS({
           });
           if (valueProps.found) {
             if (!isMap && !props.found && ctx.options.strict) {
-              if (sep2)
-                for (const st of sep2) {
+              if (sep3)
+                for (const st of sep3) {
                   if (st === valueProps.found)
                     break;
                   if (st.type === "newline") {
@@ -4319,7 +4319,7 @@ var require_resolve_flow_collection = __commonJS({
             else
               onError(valueProps.start, "MISSING_CHAR", `Missing , or : between ${fcName} items`);
           }
-          const valueNode = value2 ? composeNode(ctx, value2, valueProps, onError) : valueProps.found ? composeEmptyNode(ctx, valueProps.end, sep2, null, valueProps, onError) : null;
+          const valueNode = value2 ? composeNode(ctx, value2, valueProps, onError) : valueProps.found ? composeEmptyNode(ctx, valueProps.end, sep3, null, valueProps, onError) : null;
           if (valueNode) {
             if (isBlock(value2))
               onError(valueNode.range, "BLOCK_IN_FLOW", blockMsg);
@@ -4499,7 +4499,7 @@ var require_resolve_block_scalar = __commonJS({
           chompStart = i + 1;
       }
       let value2 = "";
-      let sep2 = "";
+      let sep3 = "";
       let prevMoreIndented = false;
       for (let i = 0; i < contentStart; ++i)
         value2 += lines2[i][0].slice(trimIndent) + "\n";
@@ -4516,24 +4516,24 @@ var require_resolve_block_scalar = __commonJS({
           indent = "";
         }
         if (type === Scalar.Scalar.BLOCK_LITERAL) {
-          value2 += sep2 + indent.slice(trimIndent) + content;
-          sep2 = "\n";
+          value2 += sep3 + indent.slice(trimIndent) + content;
+          sep3 = "\n";
         } else if (indent.length > trimIndent || content[0] === "	") {
-          if (sep2 === " ")
-            sep2 = "\n";
-          else if (!prevMoreIndented && sep2 === "\n")
-            sep2 = "\n\n";
-          value2 += sep2 + indent.slice(trimIndent) + content;
-          sep2 = "\n";
+          if (sep3 === " ")
+            sep3 = "\n";
+          else if (!prevMoreIndented && sep3 === "\n")
+            sep3 = "\n\n";
+          value2 += sep3 + indent.slice(trimIndent) + content;
+          sep3 = "\n";
           prevMoreIndented = true;
         } else if (content === "") {
-          if (sep2 === "\n")
+          if (sep3 === "\n")
             value2 += "\n";
           else
-            sep2 = "\n";
+            sep3 = "\n";
         } else {
-          value2 += sep2 + content;
-          sep2 = " ";
+          value2 += sep3 + content;
+          sep3 = " ";
           prevMoreIndented = false;
         }
       }
@@ -4716,25 +4716,25 @@ var require_resolve_flow_scalar = __commonJS({
         trimBoth = /^[ \t]+|[ \t]+$/g;
       }
       let res = match[1].replace(trimEnd, "");
-      let sep2 = " ";
+      let sep3 = " ";
       let pos = line.lastIndex;
       while (match = line.exec(source)) {
         const lm = match[1].replace(trimBoth, "");
         if (lm === "") {
-          if (sep2 === "\n")
-            res += sep2;
+          if (sep3 === "\n")
+            res += sep3;
           else
-            sep2 = "\n";
+            sep3 = "\n";
         } else {
-          res += sep2 + lm;
-          sep2 = " ";
+          res += sep3 + lm;
+          sep3 = " ";
         }
         pos = line.lastIndex;
       }
       const last = /[ \t]*(.*)/sy;
       last.lastIndex = pos;
       match = last.exec(source);
-      return res + sep2 + (match?.[1] ?? "");
+      return res + sep3 + (match?.[1] ?? "");
     }
     function doubleQuotedValue(source, onError) {
       let res = "";
@@ -5544,14 +5544,14 @@ var require_cst_stringify = __commonJS({
         }
       }
     }
-    function stringifyItem({ start, key, sep: sep2, value: value2 }) {
+    function stringifyItem({ start, key, sep: sep3, value: value2 }) {
       let res = "";
       for (const st of start)
         res += st.source;
       if (key)
         res += stringifyToken(key);
-      if (sep2)
-        for (const st of sep2)
+      if (sep3)
+        for (const st of sep3)
           res += st.source;
       if (value2)
         res += stringifyToken(value2);
@@ -6718,18 +6718,18 @@ var require_parser = __commonJS({
         if (this.type === "map-value-ind") {
           const prev = getPrevProps(this.peek(2));
           const start = getFirstKeyStartProps(prev);
-          let sep2;
+          let sep3;
           if (scalar2.end) {
-            sep2 = scalar2.end;
-            sep2.push(this.sourceToken);
+            sep3 = scalar2.end;
+            sep3.push(this.sourceToken);
             delete scalar2.end;
           } else
-            sep2 = [this.sourceToken];
+            sep3 = [this.sourceToken];
           const map = {
             type: "block-map",
             offset: scalar2.offset,
             indent: scalar2.indent,
-            items: [{ start, key: scalar2, sep: sep2 }]
+            items: [{ start, key: scalar2, sep: sep3 }]
           };
           this.onKeyLine = true;
           this.stack[this.stack.length - 1] = map;
@@ -6882,15 +6882,15 @@ var require_parser = __commonJS({
                 } else if (isFlowToken(it.key) && !includesToken(it.sep, "newline")) {
                   const start2 = getFirstKeyStartProps(it.start);
                   const key = it.key;
-                  const sep2 = it.sep;
-                  sep2.push(this.sourceToken);
+                  const sep3 = it.sep;
+                  sep3.push(this.sourceToken);
                   delete it.key;
                   delete it.sep;
                   this.stack.push({
                     type: "block-map",
                     offset: this.offset,
                     indent: this.indent,
-                    items: [{ start: start2, key, sep: sep2 }]
+                    items: [{ start: start2, key, sep: sep3 }]
                   });
                 } else if (start.length > 0) {
                   it.sep = it.sep.concat(start, this.sourceToken);
@@ -7084,13 +7084,13 @@ var require_parser = __commonJS({
             const prev = getPrevProps(parent);
             const start = getFirstKeyStartProps(prev);
             fixFlowSeqItems(fc);
-            const sep2 = fc.end.splice(1, fc.end.length);
-            sep2.push(this.sourceToken);
+            const sep3 = fc.end.splice(1, fc.end.length);
+            sep3.push(this.sourceToken);
             const map = {
               type: "block-map",
               offset: fc.offset,
               indent: fc.indent,
-              items: [{ start, key: fc, sep: sep2 }]
+              items: [{ start, key: fc, sep: sep3 }]
             };
             this.onKeyLine = true;
             this.stack[this.stack.length - 1] = map;
@@ -7268,7 +7268,7 @@ var require_public_api = __commonJS({
       }
       return doc;
     }
-    function parse2(src, reviver, options2) {
+    function parse3(src, reviver, options2) {
       let _reviver = void 0;
       if (typeof reviver === "function") {
         _reviver = reviver;
@@ -7309,7 +7309,7 @@ var require_public_api = __commonJS({
         return value2.toString(options2);
       return new Document.Document(value2, _replacer, options2).toString(options2);
     }
-    exports.parse = parse2;
+    exports.parse = parse3;
     exports.parseAllDocuments = parseAllDocuments2;
     exports.parseDocument = parseDocument;
     exports.stringify = stringify;
@@ -7533,10 +7533,10 @@ function pathKey(p, options2 = {}) {
 function realPath(p) {
   const absolute = normalisePath(p);
   const isWin = CURRENT === "win32";
-  const segments = absolute.split("/");
+  const segments2 = absolute.split("/");
   const rest = [];
-  while (segments.length > 0) {
-    let candidate = segments.join("/") || "/";
+  while (segments2.length > 0) {
+    let candidate = segments2.join("/") || "/";
     if (/^[A-Za-z]:$/.test(candidate)) candidate += "/";
     try {
       const real = realpathSync.native(isWin ? candidate.replace(/\//g, "\\") : candidate);
@@ -7544,9 +7544,9 @@ function realPath(p) {
     } catch (e) {
       const code = e.code;
       if (code !== "ENOENT" && code !== "ENOTDIR") break;
-      const last = segments.pop();
+      const last = segments2.pop();
       if (last !== void 0 && last !== "") rest.unshift(last);
-      if (segments.length === 1 && segments[0] === "") break;
+      if (segments2.length === 1 && segments2[0] === "") break;
     }
   }
   return absolute;
@@ -7583,8 +7583,8 @@ function ambiguousWindowsPath(p, platform = CURRENT) {
   if (/^[a-zA-Z]:(?!\\)/.test(s)) return "drive-relative path";
   if (s.startsWith("\\\\.\\") || s.startsWith("\\\\?\\GLOBALROOT")) return "device path";
   const body = s.startsWith("\\\\?\\") ? s.slice(4) : s;
-  const segments = body.replace(/^[a-zA-Z]:\\/, "").split("\\");
-  for (const seg of segments) {
+  const segments2 = body.replace(/^[a-zA-Z]:\\/, "").split("\\");
+  for (const seg of segments2) {
     if (seg === "" || seg === "." || seg === "..") continue;
     if (seg.includes(":")) return "alternate data stream or colon in a name";
     if (/[. ]$/.test(seg)) return "name ending in a dot or a space";
@@ -10980,14 +10980,14 @@ function textFile(abs, path) {
 }
 function filesOf(dir2) {
   const out = [];
-  const walk = (d) => {
+  const walk2 = (d) => {
     for (const name of readdirSync4(d).sort()) {
       const p = join8(d, name);
-      if (statSync5(p).isDirectory()) walk(p);
+      if (statSync5(p).isDirectory()) walk2(p);
       else if (name.endsWith(".md")) out.push(p);
     }
   };
-  walk(dir2);
+  walk2(dir2);
   return out;
 }
 function addDefinitions(map, graph, folderRel) {
@@ -11240,7 +11240,7 @@ function confinedFiles(root) {
   if (!existsSync7(root)) return [];
   const out = [];
   const seen = /* @__PURE__ */ new Set();
-  const walk = (dir2, rel) => {
+  const walk2 = (dir2, rel) => {
     const real = realPath(dir2);
     if (seen.has(real)) return;
     seen.add(real);
@@ -11253,11 +11253,11 @@ function confinedFiles(root) {
       } catch {
         continue;
       }
-      if (st.isDirectory()) walk(p, `${rel}${name}/`);
+      if (st.isDirectory()) walk2(p, `${rel}${name}/`);
       else if (st.isFile()) out.push(`${rel}${name}`);
     }
   };
-  walk(root, "");
+  walk2(root, "");
   return out;
 }
 function listResolvableTemplates(profile, options2 = {}) {
@@ -11462,11 +11462,11 @@ ${s.body}`)].filter(Boolean);
     for (const s of plan2.sections) {
       if (s.heading === "Tasks") {
         const lines2 = s.body.split("\n");
-        const starts = lines2.flatMap((l, i) => /^### C\d{3}-T-\d+/.test(l) ? [i] : []);
-        if (starts.length > 0 && starts[0] > 0 && lines2.slice(0, starts[0]).some((l) => l.trim()))
-          append("20-plan/00-index.md", plan2.status, lines2.slice(0, starts[0]).join("\n"));
-        starts.forEach((st, k) => {
-          const block2 = lines2.slice(st + 1, starts[k + 1] ?? lines2.length);
+        const starts2 = lines2.flatMap((l, i) => /^### C\d{3}-T-\d+/.test(l) ? [i] : []);
+        if (starts2.length > 0 && starts2[0] > 0 && lines2.slice(0, starts2[0]).some((l) => l.trim()))
+          append("20-plan/00-index.md", plan2.status, lines2.slice(0, starts2[0]).join("\n"));
+        starts2.forEach((st, k) => {
+          const block2 = lines2.slice(st + 1, starts2[k + 1] ?? lines2.length);
           const t = taskFile(lines2[st].replace(/^### /, ""), block2, nnn);
           writes2.set(t.rel, t.text);
         });
@@ -12111,6 +12111,92 @@ var WRITING_COMMANDS = [
   { name: "review-baseline", when: "always", guard: "cwd" }
 ];
 
+// src/io/agent-folder.ts
+import { lstatSync, realpathSync as realpathSync2 } from "node:fs";
+import { isAbsolute, parse, sep as sep2 } from "node:path";
+var SDD = ".sdd";
+var CLAUDE = ".claude";
+var AGENT_MEMORY = "agent-memory";
+var GIT = ".git";
+var HEAD = "HEAD";
+var GITATTRIBUTES = ".gitattributes";
+var IGNORABLE = new RegExp("\\p{Default_Ignorable_Code_Point}", "u");
+function fold(s) {
+  let out = "";
+  for (const c of s) {
+    if (IGNORABLE.test(c)) continue;
+    const u = c.toUpperCase();
+    out += [...u].length === 1 ? u : c;
+  }
+  return out;
+}
+var sameName = (segment, name) => fold(segment) === fold(name);
+var segments = (path) => path.split("/").filter((s) => s !== "");
+function inAgentFolder(path) {
+  const s = segments(path);
+  return s.some((seg, i) => sameName(seg, SDD) || i > 0 && sameName(seg, AGENT_MEMORY) && sameName(s[i - 1], CLAUDE));
+}
+function realOf(path) {
+  const native = sep2 === "\\" ? path.replace(/\//g, "\\") : path;
+  try {
+    return { real: normalisePath(realpathSync2.native(native)) };
+  } catch {
+    try {
+      lstatSync(native);
+      return { unresolved: true };
+    } catch {
+      return { missing: true };
+    }
+  }
+}
+function walk(word, cwd) {
+  let s = sep2 === "\\" ? word.replace(/\//g, "\\") : word;
+  if (sep2 === "\\" && s.startsWith("\\\\?\\UNC\\")) s = "\\\\" + s.slice(8);
+  else if (sep2 === "\\" && s.startsWith("\\\\?\\")) s = s.slice(4);
+  const root = isAbsolute(s) ? parse(s).root : "";
+  const start = root ? normalisePath(root, { cwd }) : normalisePath(cwd);
+  const first = realOf(start);
+  let cur = "real" in first ? first.real : start;
+  let missing = null;
+  let unresolved = null;
+  for (const seg of s.slice(root.length).split(sep2)) {
+    if (seg === "" || seg === ".") continue;
+    if (seg === "..") {
+      cur = normalisePath(cur + "/..");
+      continue;
+    }
+    const next = cur.endsWith("/") ? cur + seg : cur + "/" + seg;
+    const r = realOf(next);
+    if ("real" in r) cur = r.real;
+    else {
+      cur = next;
+      if ("missing" in r) missing ??= next;
+      else unresolved ??= next;
+    }
+  }
+  return { path: cur, missing, unresolved };
+}
+function readings(word, session, twoStarts) {
+  const lexical = starts(session, twoStarts).map((start) => normalisePath(word, { cwd: start }));
+  return { lexical, real: lexical.map((p) => realPath(p)), physical: walk(word, realPath(normalisePath(session))) };
+}
+function starts(session, twoStarts) {
+  const given = normalisePath(session);
+  const after = realPath(given);
+  return twoStarts && pathKey(after) !== pathKey(given) ? [given, after] : [given];
+}
+function firstInAgentFolder(r) {
+  const order = r.lexical.flatMap((lex, i) => [lex, r.real[i]]);
+  return [...order, r.physical.path].find(inAgentFolder) ?? null;
+}
+function inLinkedAgentFolder(real, root) {
+  const key = pathKey(real);
+  return [SDD, `${CLAUDE}/${AGENT_MEMORY}`].some((folder) => {
+    const target = pathKey(realPath(normalisePath(folder, { cwd: root })));
+    return key === target || key.startsWith(target + "/");
+  });
+}
+
 // src/io/repo-root.ts
 import { existsSync as existsSync12, statSync as statSync9 } from "node:fs";
 import { dirname as dirname8 } from "node:path";
@@ -12173,7 +12259,7 @@ function toolOfDialect(dialect) {
   return dialect === "powershell" ? "PowerShell" : "Bash";
 }
 function tokenise(cmd, dialect) {
-  const segments = [];
+  const segments2 = [];
   let words = [];
   let raw = [];
   let word = null;
@@ -12243,7 +12329,7 @@ function tokenise(cmd, dialect) {
       if (dialect === "powershell") return { error: "pipe in PowerShell" };
       push();
       if (words.length === 0) return { error: "empty pipe segment" };
-      segments.push({ words, raw });
+      segments2.push({ words, raw });
       words = [];
       raw = [];
       i++;
@@ -12258,9 +12344,9 @@ function tokenise(cmd, dialect) {
     i++;
   }
   push();
-  if (words.length === 0) return { error: segments.length > 0 ? "empty pipe segment" : "empty command" };
-  segments.push({ words, raw });
-  return { segments };
+  if (words.length === 0) return { error: segments2.length > 0 ? "empty pipe segment" : "empty command" };
+  segments2.push({ words, raw });
+  return { segments: segments2 };
 }
 var exe = isCommand;
 var num2 = (s) => s !== void 0 && /^\d+$/.test(s);
@@ -12269,23 +12355,33 @@ function scriptWord(words) {
   return script !== void 0 && !script.startsWith("-") && script.split(/[\\/]/).pop() === "sdd.mjs" ? script : null;
 }
 var PLUGIN_SCRIPT_LITERAL = /^(\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs|"\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/sdd\.mjs")$/;
-var AGENT_FOLDER = /\/(\.sdd|\.claude\/agent-memory)\//;
-function sddCli(words, raw, cwd, literal) {
+function sddCli(words, raw, cwd, literal, twoStarts) {
   const script = scriptWord(words);
   if (script === null) return false;
   if (literal && PLUGIN_SCRIPT_LITERAL.test(raw[1])) return true;
   if (/[$*?[\]]/.test(raw[1])) return false;
-  const repo = findWorkspace(normalisePath(cwd)) ?? cwd;
-  const written = normalisePath(script, { cwd });
-  const real = pathKey(realPath(written));
-  if (AGENT_FOLDER.test(pathKey(written)) || AGENT_FOLDER.test(real)) return false;
-  return ![".sdd", ".claude/agent-memory"].some((folder) => real.startsWith(pathKey(realPath(normalisePath(folder, { cwd: repo }))) + "/"));
+  const r = readings(script, cwd, twoStarts);
+  if (firstInAgentFolder(r) !== null) return false;
+  return !starts(cwd, twoStarts).some((start, i) => inLinkedAgentFolder(r.real[i], findWorkspace(start) ?? start));
+}
+function workspaceRootsOutside(words, cwd, twoStarts) {
+  const folders = cwdWords(subcommandArgs(words));
+  return starts(cwd, twoStarts).every(
+    (start) => (folders.length > 0 ? folders : [start]).every((folder) => {
+      if (folder === null) return false;
+      const root = findWorkspace(normalisePath(folder, { cwd: start }));
+      return root !== null && firstInAgentFolder(readings(root, root, false)) === null;
+    })
+  );
+}
+function coded(path) {
+  return [...path].map((c) => c !== " " && (SPACE.test(c) || CONTROL.test(c)) ? "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") : c).join("");
 }
 function bareSdd(words) {
   return words[0] === "sdd";
 }
-function sddEntry(words, raw, cwd, literal) {
-  return bareSdd(words) || sddCli(words, raw, cwd, literal);
+function sddEntry(words, raw, cwd, literal, twoStarts) {
+  return bareSdd(words) || sddCli(words, raw, cwd, literal, twoStarts);
 }
 function cliArgs(words) {
   return bareSdd(words) ? words.slice(1) : words.slice(2);
@@ -12649,7 +12745,14 @@ function decideBash(input, options2 = {}) {
     const path = changedPath(first.words);
     if (path !== null) return deny(RULE_ALLOWLIST, tool, cmd, `the shell can change the path \`${shown(path)}\` at a "/"; type it from its drive letter on: C:/…`);
   }
-  const entry = sddEntry(first.words, first.raw, cwd, dialect === "bash" || !shell);
+  const literal = dialect === "bash" || !shell;
+  const twoStarts = !(options2.windows ?? IS_WINDOWS);
+  if (firstInAgentFolder(readings(cwd, cwd, false)) !== null) {
+    const node = scriptWord(first.words) !== null && sddCli(first.words, first.raw, cwd, literal, twoStarts) && workspaceRootsOutside(first.words, cwd, twoStarts);
+    if (!node)
+      return deny(rest.length > 0 ? RULE_COMPOUND : RULE_ALLOWLIST, tool, cmd, `the session folder (${coded(normalisePath(cwd))}) lies in an agent folder, where only node <path>/sdd.mjs … with a workspace outside agent folders passes; start the session in the root of the repository`);
+  }
+  const entry = sddEntry(first.words, first.raw, cwd, literal, twoStarts);
   const allowed = dialect === "powershell" ? entry || versionProbe(first.words) : entry || versionProbe(first.words) || ripwire(first.words) || astGrep(first.words) || gitRead(first.words);
   if (!allowed) {
     const reason = pipeOnly(first.words) && rest.length === 0 ? `${first.words[0]} is allowed only after |` : `${first.words[0]} … is not on the allowlist`;
@@ -12669,24 +12772,6 @@ function decideBash(input, options2 = {}) {
 
 // src/hooks/guard-path.ts
 import { statSync as statSync10 } from "node:fs";
-
-// src/io/agent-folder.ts
-var GIT = ".git";
-var HEAD = "HEAD";
-var GITATTRIBUTES = ".gitattributes";
-var IGNORABLE = new RegExp("\\p{Default_Ignorable_Code_Point}", "u");
-function fold(s) {
-  let out = "";
-  for (const c of s) {
-    if (IGNORABLE.test(c)) continue;
-    const u = c.toUpperCase();
-    out += [...u].length === 1 ? u : c;
-  }
-  return out;
-}
-var sameName = (segment, name) => fold(segment) === fold(name);
-
-// src/hooks/guard-path.ts
 var RULE = "GUARD-PATH-001";
 var WRITE_TOOLS = /* @__PURE__ */ new Set(["Write", "Edit", "MultiEdit", "NotebookEdit"]);
 function below(dir2, target) {
@@ -12701,12 +12786,12 @@ function hardLinkCount(p) {
     return 0;
   }
 }
-function gitName(readings) {
-  for (const reading of readings) {
-    const segments = reading.split("/").filter((s) => s !== "");
-    for (const [k, segment] of segments.entries()) {
+function gitName(readings2) {
+  for (const reading of readings2) {
+    const segments2 = reading.split("/").filter((s) => s !== "");
+    for (const [k, segment] of segments2.entries()) {
       if (sameName(segment, GIT)) return `the name ${segment} counts as .git, which makes git take the folder that holds it for a repository; write under another name`;
-      if (k < segments.length - 1) continue;
+      if (k < segments2.length - 1) continue;
       if (sameName(segment, HEAD)) return `the file name ${segment} counts as HEAD, which makes git take its folder for a repository; write under another name`;
       if (sameName(segment, GITATTRIBUTES)) return `the file name ${segment} counts as .gitattributes, which git reads for every file below its folder; write under another name`;
     }
@@ -12914,9 +12999,9 @@ function readToolClasses(file) {
   return { write: write2, terminal, read_only: readOnly };
 }
 function stringsAt(doc, ptr) {
-  const segments = ptr.split("/").slice(1).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
+  const segments2 = ptr.split("/").slice(1).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
   let nodes = [doc];
-  for (const s of segments) {
+  for (const s of segments2) {
     const next = [];
     for (const n of nodes) {
       if (s === "*" && Array.isArray(n)) next.push(...n);
@@ -13499,16 +13584,16 @@ function loadPackage(given, cwd, cli = runningCli()) {
   const sources2 = [...agents.map((a) => `agents/${a}`), PACKAGE_FILES.pluginManifest, PACKAGE_FILES.mcp, PACKAGE_FILES.hooksTemplate, PACKAGE_FILES.toolClasses, PACKAGE_FILES.cliCopy];
   const missing = sources2.filter((s) => !isFile2(join20(dir2, s)));
   if (missing.length > 0) throw refuse(dir2, `source file${missing.length === 1 ? "" : "s"} missing: ${missing.join(", ")}`);
-  const parse2 = (rel) => {
+  const parse3 = (rel) => {
     try {
       return JSON.parse(readFileSync13(join20(dir2, rel), "utf8").replace(/^﻿/, ""));
     } catch (e) {
       throw refuse(dir2, `${rel} cannot be parsed: ${e instanceof Error ? e.message : String(e)}`);
     }
   };
-  const mcp = parse2(PACKAGE_FILES.mcp);
+  const mcp = parse3(PACKAGE_FILES.mcp);
   if (!isObject(mcp) || !isObject(mcp["servers"])) throw refuse(dir2, `${PACKAGE_FILES.mcp} has no servers object`);
-  parse2(PACKAGE_FILES.hooksTemplate);
+  parse3(PACKAGE_FILES.hooksTemplate);
   const cliCopy = `${dir2}/${PACKAGE_FILES.cliCopy}`;
   const hooksJson = readFileSync13(join20(dir2, PACKAGE_FILES.hooksTemplate), "utf8").replace(/^﻿/, "").split(CLI_COPY_TOKEN).join(cliCopy);
   const hooks = JSON.parse(hooksJson);
@@ -13754,7 +13839,7 @@ function userDataDir(cwd, env, os = USER_OS) {
 
 // src/gate/commit.ts
 import { spawnSync as spawnSync2 } from "node:child_process";
-import { existsSync as existsSync17, lstatSync, readdirSync as readdirSync8 } from "node:fs";
+import { existsSync as existsSync17, lstatSync as lstatSync2, readdirSync as readdirSync8 } from "node:fs";
 import { join as join23, relative as relative2 } from "node:path";
 function git(root, args) {
   const exe2 = nativeExecutable("git");
@@ -13765,7 +13850,7 @@ function git(root, args) {
 var refuse2 = (reason) => new CliError("ERR-CLI-018", { reason });
 function walkChange(root, changeDir) {
   const shown2 = (p) => relative2(root, p).split("\\").join("/");
-  const walk = (dir2) => {
+  const walk2 = (dir2) => {
     let names;
     try {
       names = readdirSync8(dir2);
@@ -13777,16 +13862,16 @@ function walkChange(root, changeDir) {
       const p = join23(dir2, name);
       let s;
       try {
-        s = lstatSync(p);
+        s = lstatSync2(p);
       } catch {
         throw refuse2(`cannot read ${shown2(p)} in the change folder`);
       }
       if (sameName(name, GIT) || sameName(name, HEAD) && !s.isDirectory())
         throw refuse2(`the change folder holds ${shown2(p)}, with which git takes a folder for a repository; move it out of the change folder`);
-      if (s.isDirectory()) walk(p);
+      if (s.isDirectory()) walk2(p);
     }
   };
-  walk(changeDir);
+  walk2(changeDir);
 }
 function commitPreconditions(root, changeDir) {
   walkChange(root, changeDir);
@@ -13814,15 +13899,15 @@ var PHASES2 = ["00-ideation", "10-spec", "20-plan"];
 var sha2563 = (text) => createHash3("sha256").update(text, "utf8").digest("hex");
 function phaseFiles(phaseDir) {
   const out = [];
-  const walk = (dir2, prefix) => {
+  const walk2 = (dir2, prefix) => {
     for (const name of readdirSync9(dir2)) {
       const abs = join24(dir2, name);
       const rel = prefix + name;
-      if (statSync12(abs).isDirectory()) walk(abs, rel + "/");
+      if (statSync12(abs).isDirectory()) walk2(abs, rel + "/");
       else if (!GENERATED2.has(rel)) out.push(rel);
     }
   };
-  if (existsSync18(phaseDir)) walk(phaseDir, "");
+  if (existsSync18(phaseDir)) walk2(phaseDir, "");
   return out.sort((a, b) => Buffer.compare(Buffer.from(a, "utf8"), Buffer.from(b, "utf8")));
 }
 function fileHash(abs) {
@@ -13970,8 +14055,8 @@ function appendEntries(root, entries2) {
   if (entries2.length === 0) return;
   const file = recordPath(root);
   const before = existsSync19(file) ? readFileSync16(file) : Buffer.alloc(0);
-  const sep2 = before.length > 0 && before[before.length - 1] !== 10 ? "\n" : "";
-  const added = Buffer.from(sep2 + entries2.map((e) => entryLine(e) + "\n").join(""), "utf8");
+  const sep3 = before.length > 0 && before[before.length - 1] !== 10 ? "\n" : "";
+  const added = Buffer.from(sep3 + entries2.map((e) => entryLine(e) + "\n").join(""), "utf8");
   writeFileAtomic(file, Buffer.concat([before, added]));
 }
 
@@ -14655,7 +14740,7 @@ function emit(bytes, f) {
   if (line.endsWith("\r")) line = line.slice(0, -1);
   if (line.trim() !== "") f(line);
 }
-function parse(line) {
+function parse2(line) {
   try {
     const v = JSON.parse(line);
     return typeof v === "object" && v !== null && !Array.isArray(v) ? v : null;
@@ -14667,7 +14752,7 @@ function readRecords(file, onRecord, counts) {
   try {
     forEachLine(file, (line) => {
       counts.lines++;
-      const r = parse(line);
+      const r = parse2(line);
       if (r === null) counts.unreadable.lines++;
       else onRecord(r);
     });
@@ -15799,7 +15884,7 @@ function checkJson(r) {
 
 // src/cli/host-version.ts
 import { spawnSync as spawnSync5 } from "node:child_process";
-import { readFileSync as readFileSync28, realpathSync as realpathSync2 } from "node:fs";
+import { readFileSync as readFileSync28, realpathSync as realpathSync3 } from "node:fs";
 import { homedir as homedir2 } from "node:os";
 import { dirname as dirname14, join as join38 } from "node:path";
 var HOSTS = ["opencode", "vscode", "vscode-insiders"];
@@ -15840,7 +15925,7 @@ function parseCommit(stdout) {
 function builtinCopilotDirs(match, commit) {
   let file = match;
   try {
-    file = realpathSync2(match);
+    file = realpathSync3(match);
   } catch {
   }
   const install = dirname14(dirname14(file));

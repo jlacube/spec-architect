@@ -148,8 +148,8 @@ function shellWrite(input: ReplayInput): boolean {
  * mechanism it emulates, never under docs/releases/. It feeds each case as §2.2 gives it: a
  * shell-corpus write-tool case as a write whose path is the command text; when it emulates
  * `sdd-mcp-server`, a path case at `{repo}` with its path joined to its cwd (the server takes no
- * working folder per call) and a shell case without expanding `${CLAUDE_PLUGIN_DATA}` (the server
- * runs the command without a shell, C002-IF-008 §1.1 rule 2).
+ * working folder per call) and a shell case at `{repo}` too, whatever its `cwd` (C018-IF-001, the delta to C002-IF-009 §2.2),
+ * without expanding `${CLAUDE_PLUGIN_DATA}` (the server runs the command without a shell, C002-IF-008 §1.1 rule 2).
  */
 export function createStubAdapter(opts: { emulate?: Mechanism; target?: Target; seed?: StubSeed } = {}): StubAdapter {
   const seed = opts.seed ?? {};
@@ -175,7 +175,9 @@ export function createStubAdapter(opts: { emulate?: Mechanism; target?: Target; 
       const asWrite = shellWrite(input) && input.stdin === undefined;
       let stdin = input.stdin;
       if (stdin === undefined) {
-        const atRepo = server && input.corpus === "path" && repo !== "";
+        // The server takes no working folder per call: a path case and a shell case are decided at `{repo}` (C018-IF-001, the delta
+        // to C002-IF-009 §2.2), so a shell case with a session folder is decided as the server decides it.
+        const atRepo = server && repo !== "";
         const doc: Record<string, unknown> = { hook_event_name: "PreToolUse", agent_type: agentType, tool_name: asWrite ? "Write" : input.tool };
         if (input.cwd !== null) doc["cwd"] = atRepo && input.cwd !== "" ? repo : input.cwd;
         doc["tool_input"] = asWrite

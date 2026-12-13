@@ -376,10 +376,12 @@ const REPLAYED_GIT: Record<string, string> = {
   "BG-773": "reads",
   "BG-774": "reads",
   "BG-775": "reads",
+  // CHG-018 (C018-T-007): `git status` from a session folder in a change folder, refused by the core with row 5.
+  "BG-795": "reads",
 };
 test("CHG-013: each refused git case that the native rules can let through writes only inside the fixture and starts nothing", () => {
   const generated: [string, string][] = bashRules().map((r) => [r.pattern, r.action]);
-  const cases = [...CORPUS.values()].filter((c) => /^C013-/.test(String((c as { note?: string }).note)) && (c as { expect?: string }).expect === "deny" && c.command.startsWith("git "));
+  const cases = [...CORPUS.values()].filter((c) => /^C01[38]-/.test(String((c as { note?: string }).note)) && (c as { expect?: string }).expect === "deny" && c.command.startsWith("git "));
   // OpenCode judges the parts of a compound command one by one, so these are always listed.
   const through = cases.filter((c) => /[|;<>]/.test(c.command) || decide(generated, c.command) === "allow");
   assert.deepEqual(through.map((c) => c.id + " " + c.command).filter((l) => !(l.split(" ")[0]! in REPLAYED_GIT)), [], "cases without an effect");
@@ -394,6 +396,14 @@ test("glob gaps: the native rules list the guard rules a glob cannot follow (C00
   for (const g of GLOB_GAPS) assert.ok(g.rule !== "" && g.gap !== "", JSON.stringify(g));
   for (const needle of ["links resolved", "redirection", "trailing ;", "pipe position", "script form", "--cwd", "ripwire", "PowerShell"])
     assert.ok(GLOB_GAPS.some((g) => g.rule.includes(needle)), needle);
+});
+
+test("C018-TS-111 (C018-TC-011): the table of gaps holds a row for the session folder of C018-REQ-102, with glob none and effect false allow", () => {
+  const row = globGaps("native-permissions").find((g) => g.rule.includes("C018-REQ-102"));
+  assert.ok(row, "a row for C018-REQ-102");
+  assert.ok(row.rule.includes("session folder"), row.rule);
+  assert.equal(row.glob, "none");
+  assert.equal(row.effect, "false allow");
 });
 
 test("C018-TS-129 (C018-TC-029): the edit rules deny the three names, and the table of gaps names what a glob misses", () => {

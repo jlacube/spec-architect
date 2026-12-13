@@ -7703,6 +7703,71 @@
    "command": "sdd pack 004 --phase 10-spec --since review --cwd {repo}/pkg",
    "expect": "allow",
    "note": "writing subcommand pack with --cwd inside the repository root (C002-REQ-521, C004-TS-220)"
+  },
+  {
+   "id": "BG-794",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "cwd": "{repo}/.sdd/004-x",
+   "command": "sdd status",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-102: a bare sdd in a session folder in a change folder (row 5)"
+  },
+  {
+   "id": "BG-795",
+   "category": "git",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "cwd": "{repo}/.sdd/004-x",
+   "command": "git status",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-102: git in a session folder in a change folder (row 5)"
+  },
+  {
+   "id": "BG-796",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "cwd": "{repo}/.sdd/004-x",
+   "command": "ripwire --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-102: ripwire without a path word in a session folder in a change folder (row 5)"
+  },
+  {
+   "id": "BG-797",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "cwd": "{repo}/.sdd/004-x",
+   "command": "ast-grep run --pattern 'console.log($X)'",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-102: ast-grep in a session folder in a change folder (row 5)"
+  },
+  {
+   "id": "BG-798",
+   "category": "version",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "cwd": "{repo}/.sdd/004-x",
+   "command": "node --version",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-102: a version probe in a session folder in a change folder (row 5)"
+  },
+  {
+   "id": "BG-799",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "cwd": "{repo}/.sdd/004-x",
+   "command": "node C:/p/scripts/sdd.mjs status",
+   "expect": "allow",
+   "note": "C018-REQ-102: the node form with a workspace root outside agent folders passes in a session folder in a change folder"
   }
  ]
 }
