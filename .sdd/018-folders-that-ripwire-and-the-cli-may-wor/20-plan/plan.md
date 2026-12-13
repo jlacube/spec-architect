@@ -532,7 +532,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** gate commit walk refuses rows 19 and 20 before any git call, archive lists row 21 also with --dry-run; 38 scenario and unit rows pass with 0 skipped, icacls row without elevation; regression set 894 pass; full check PASS on rerun after an unrelated timing flake; demo as expected
 
 ### C018-T-007 — Bash guard: session folder, workspace root and script word of the `node` form
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C018-T-005
 - **Implements:** C018-REQ-102
@@ -571,7 +571,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] No bench result of this task is left in `bench/results/`
   - [ ] Code, corpus, tests, tables, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** —
+- **Completed at:** 2026-12-13
+- **Commit:** 962644b
+- **Notes:** session folder in an agent folder admits only the node form with workspace roots outside agent folders; script word through the shared agent-folder test from each start; corpus cases BG-794 to BG-799; replays 0, 0, 0 and 346; bench p95 over 300 ms on a loaded machine with medians near 157 ms, reported; full check PASS on third run after two unrelated flakes; demo as expected
 
 ### C018-T-008 — Bash guard: path words of ripwire and ast-grep
 - **Status:** todo

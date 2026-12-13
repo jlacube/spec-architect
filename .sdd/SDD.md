@@ -39,7 +39,7 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 015 | Compaction and session state | 00-ideation | not-started | 0/0 | 0 | — |
 | 016 | Code review and smallest blast radius | 00-ideation | not-started | 0/0 | 0 | — |
 | 017 | User-driven ideation and spec | 00-ideation | not-started | 0/0 | 0 | — |
-| 018 | Folders that ripwire and the CLI may work in | 20-plan | approved | 6/14 | 0 | 2026-12-12 |
+| 018 | Folders that ripwire and the CLI may work in | 20-plan | approved | 7/14 | 0 | 2026-12-12 |
 | 019 | Lessons learned at archive | 00-ideation | not-started | 0/0 | 0 | — |
 | 020 | Scheduling tools in the conductor's tool list | 10-spec | approved | 0/1 | 0 | 2026-12-12 |
 <!-- sdd:status:end -->
