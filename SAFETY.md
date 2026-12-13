@@ -99,10 +99,11 @@ A PreToolUse hook on Bash and PowerShell. A quote-aware tokeniser splits the com
   variable, a wildcard, a brace group, a leading `~` or `#`, …) is denied in Bash and PowerShell unless it
   is quoted as the message says; for the few that no quotes keep, the message says what to do instead. On
   Windows a path that Git Bash can change, such as one with a leading `/`, is denied where the guard
-  judges a path (the script, every `--cwd`, Serena's data folder, the ripwire path and the ast-grep
+  judges a path (the script, every `--cwd`, the data folder of `sdd serena-config`, the ripwire path and the ast-grep
   paths): type it as `C:/…`.
 
-**Limits.** The guard sees the words of a command and nothing else:
+**Limits.** The guard sees the words of a command, and reads the file system only to resolve the paths it judges
+(links, the workspace, whether a ripwire path exists); it does not see what the programs then do:
 
 - It does not stop programs that your own git configuration names (an external diff, a text converter, a
   file monitor), nor the index refresh that `git status` writes.
