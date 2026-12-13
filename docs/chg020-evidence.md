@@ -65,3 +65,10 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
   the Desktop version noted as the transcript's, the app's shown version not noted; the undo of the Desktop set-up and the removal of
   `C:\s11` recorded as pending for P-01 at the commit. Recommendation passed on: C020-T-014 (item 5) and the `SAFETY.md` text of C020-T-011
   name the setting `agent` as the way to start the Desktop conductor.
+
+### Clean-up (step 8; "Live session set-up", item 5, step 6)
+
+- Done by P-01 on 2026-12-13, after the commit of the record: `architect@architect-s11` uninstalled, the marketplace `architect-s11`
+  removed, `architect@architect-local` enabled again (`claude plugin list`: enabled; `enabledPlugins` holds it as `true` and no scratch
+  plugin), `C:\c18x` and the content of `C:\s11` removed. The empty folder `C:\s11\repo` stayed, held by a process that still has it as its
+  working folder; it holds no file.
