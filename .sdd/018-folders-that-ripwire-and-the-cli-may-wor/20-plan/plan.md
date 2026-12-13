@@ -453,7 +453,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** fixtures hold src and src/a.ts; guard fixture of the spec; 186 allowed cases pinned and allowed; spellings read from the C018 scenarios, six rows of the Git Bash places open until C018-T-011; replay rule for a session folder with source corpus; replays 0 differing for Copilot hooks and the server, OpenCode native 340 as before; npm run check green
 
 ### C018-T-005 — Path guard: names refused in writes, with the OpenCode `edit` rules
-- **Status:** done
+- **Status:** in-progress
 - **Milestone:** M2
 - **Depends on:** C018-T-003, C018-T-004
 - **Implements:** C018-REQ-106
@@ -489,9 +489,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] `npm run generate` leaves the four tables unchanged after the commit
   - [ ] Code, corpus, tests, tables, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** 2026-12-12
+- **Completed at:** —
 - **Commit:** d2cb5b0
-- **Notes:** path guard refuses the names of rows 16 to 18 for three writers; OpenCode edit deny rules and gap row; corpus cases PG-257 to PG-270, 0 false allows; replays 0, 0, 0 and 340 unchanged; full check PASS; demo as expected
+- **Notes:** reopened by the review of C018-T-013 step 7: rows 16 to 18 show the segment with control characters and white space coded
 
 ### C018-T-006 — sdd CLI: gate commit walk and archive name check
 - **Status:** done
@@ -775,7 +775,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** SAFETY.md sections 3, 4 and 8 and the CHANGELOG 0.2.0 entry with the line of CHG-018; full check PASS; final implementation commit X of CHG-018
 
 ### C018-T-013 — Measurements, reviews and DoD evidence on the final implementation commit
-- **Status:** in-progress
+- **Status:** blocked
 - **Milestone:** M4
 - **Depends on:** C018-T-002, C018-T-012
 - **Implements:** C018-NFR-001, C018-REQ-109
@@ -814,6 +814,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The reviews of C018-TC-080 are recorded by someone who wrote none of it
   - [ ] Every DoD item but C018-DOD-010, C018-DOD-012, DOD-G-03 and DOD-G-06 has its evidence
 - **Completed at:** —
+- **Notes:** blocked: the review of step 7 found minor faults; P-01 chose to fix them: C018-T-005, C018-T-006, C018-T-008 and C018-T-012 reopen, then this task starts again on the new final commit
 
 ### C018-T-014 — Archive CHG-018 into the living specs, with the glossary rows
 - **Status:** todo
