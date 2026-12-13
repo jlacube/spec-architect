@@ -775,7 +775,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** SAFETY.md sections 3, 4 and 8 and the CHANGELOG 0.2.0 entry with the line of CHG-018; full check PASS; final implementation commit X of CHG-018
 
 ### C018-T-013 — Measurements, reviews and DoD evidence on the final implementation commit
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M4
 - **Depends on:** C018-T-002, C018-T-012
 - **Implements:** C018-NFR-001, C018-REQ-109
@@ -813,6 +813,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The decision time is recorded with p95 ≤ 300 ms
   - [ ] The reviews of C018-TC-080 are recorded by someone who wrote none of it
   - [ ] Every DoD item but C018-DOD-010, C018-DOD-012, DOD-G-03 and DOD-G-06 has its evidence
+- **Completed at:** —
 
 ### C018-T-014 — Archive CHG-018 into the living specs, with the glossary rows
 - **Status:** todo
