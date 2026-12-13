@@ -12163,6 +12163,7 @@ function walk(word, cwd) {
   let cur = "real" in first ? first.real : start;
   let missing = null;
   let unresolved = null;
+  let firstGone = null;
   for (const seg of s.slice(root.length).split(sep2)) {
     if (seg === "" || seg === ".") continue;
     if (seg === "..") {
@@ -12174,11 +12175,12 @@ function walk(word, cwd) {
     if ("real" in r) cur = r.real;
     else {
       cur = next;
+      firstGone ??= next;
       if ("missing" in r) missing ??= next;
       else unresolved ??= next;
     }
   }
-  return { path: cur, missing, unresolved };
+  return { path: cur, missing, unresolved, first: firstGone };
 }
 function readings(word, session, twoStarts) {
   const lexical = starts(session, twoStarts).map((start) => normalisePath(word, { cwd: start }));
@@ -12737,7 +12739,7 @@ function ripwirePathReason(words, cwd) {
   const realRoot = realPath(root);
   const outside = [[r.lexical[0], root], [r.real[0], realRoot], [r.physical.path, realRoot]].find(([p, base]) => !isInside(base, p));
   if (outside !== void 0) return `ripwire path ${w} lies outside the repository (${coded(outside[0])}); give a file or folder inside the repository`;
-  const gone = !existsSync13(r.real[0]) ? r.real[0] : r.physical.missing ?? r.physical.unresolved;
+  const gone = !existsSync13(r.real[0]) ? r.real[0] : r.physical.first;
   if (gone !== null) return `ripwire path ${w} names no existing file or folder (${coded(gone)}); give one that exists in the repository`;
   return null;
 }

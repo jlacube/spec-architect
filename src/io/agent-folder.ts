@@ -76,6 +76,8 @@ export interface Walk {
   missing: string | null;
   /** The first path at which the walk met an entry that exists but whose real path cannot be read; null when none. */
   unresolved: string | null;
+  /** The first of the two along the walk, the `<folder>` of row 10 of "Refusal texts"; null when the walk met neither. */
+  first: string | null;
 }
 
 /** The real path of an entry, normalised, or why it has none. */
@@ -109,6 +111,7 @@ export function walk(word: string, cwd: string): Walk {
   let cur = "real" in first ? first.real : start;
   let missing: string | null = null;
   let unresolved: string | null = null;
+  let firstGone: string | null = null;
   for (const seg of s.slice(root.length).split(sep)) {
     if (seg === "" || seg === ".") continue;
     if (seg === "..") {
@@ -120,11 +123,12 @@ export function walk(word: string, cwd: string): Walk {
     if ("real" in r) cur = r.real;
     else {
       cur = next;
+      firstGone ??= next;
       if ("missing" in r) missing ??= next;
       else unresolved ??= next;
     }
   }
-  return { path: cur, missing, unresolved };
+  return { path: cur, missing, unresolved, first: firstGone };
 }
 
 export interface Readings {

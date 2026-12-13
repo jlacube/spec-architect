@@ -156,7 +156,11 @@ test("C018-TC-061 — the walk of the link rows: the reading of physicalPath(), 
       const w = walk(word, t.repo);
       assert.equal(w.path, physicalPath(word, t.repo), word);
       assert.deepEqual({ missing: w.missing, unresolved: w.unresolved }, reports, word);
+      assert.equal(w.first, reports.missing ?? reports.unresolved, `${word}: the first of the two`);
     }
+    // Both met: `first` is the earlier along the walk, here the unresolvable junction before the missing name below it.
+    const both = walk("link-gone/missing2/../../src", t.repo);
+    assert.deepEqual([both.unresolved, both.missing, both.first], [`${t.repo}/link-gone`, `${t.repo}/link-gone/missing2`, `${t.repo}/link-gone`]);
     assert.equal(walk("link-out/../src", t.repo).path, `${t.base}/top/src`);
     assert.equal(walk("link-id/..", t.repo).path, `${t.repo}/app`);
     assert.equal(walk(`${t.repo}/link-out/../src`, "C:/elsewhere").path, `${t.base}/top/src`);

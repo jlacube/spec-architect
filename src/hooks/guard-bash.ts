@@ -739,7 +739,8 @@ function ripwirePathReason(words: string[], cwd: string): string | null {
   const realRoot = realPath(root);
   const outside = ([[r.lexical[0]!, root], [r.real[0]!, realRoot], [r.physical.path, realRoot]] as const).find(([p, base]) => !isInside(base, p));
   if (outside !== undefined) return `ripwire path ${w} lies outside the repository (${coded(outside[0])}); give a file or folder inside the repository`;
-  const gone = !existsSync(r.real[0]!) ? r.real[0]! : (r.physical.missing ?? r.physical.unresolved);
+  // <folder>: the real reading where it does not exist, else the first entry along the walk that has no name or cannot be resolved.
+  const gone = !existsSync(r.real[0]!) ? r.real[0]! : r.physical.first;
   if (gone !== null) return `ripwire path ${w} names no existing file or folder (${coded(gone)}); give one that exists in the repository`;
   return null;
 }
