@@ -12452,19 +12452,36 @@ function cwdWords(args) {
   });
   return found;
 }
-function cwdViolation(words, cwd) {
+function cwdViolation(words, cwd, twoStarts) {
   const args = subcommandArgs(words);
   const row3 = writingCommand(args);
-  if (row3 === null || row3.guard !== "cwd") return null;
+  const writing = row3 !== null && row3.guard === "cwd";
+  const name = subcommandName(args);
   const root = findRepositoryRoot(cwd);
+  const realRoot = realPath(root);
+  const [first, second] = starts(cwd, twoStarts);
   for (const folder of cwdWords(args)) {
-    if (folder === null || unresolvable(folder))
-      return `sdd ${row3.name} with a --cwd the guard cannot resolve (${folder ?? "--cwd"})`;
-    const at = locateInRepository(root, folder, cwd);
-    if (!at.insideWritten) return `sdd ${row3.name} with --cwd outside the repository (${at.written})`;
-    if (!at.insideReal) return `sdd ${row3.name} with --cwd outside the repository (${at.real})`;
+    const why = folder === null ? null : ambiguousWindowsPath(folder);
+    if (why !== null || writing && (folder === null || unresolvable(folder))) return `sdd ${name} with a --cwd the guard cannot resolve (${coded(folder ?? "--cwd")})`;
+    if (folder === null) continue;
+    const agent = firstInAgentFolder(readings(folder, cwd, twoStarts));
+    if (agent !== null)
+      return name === "task set" ? `sdd task set with --cwd in an agent folder (${coded(agent)}); give the full task ID C<NNN>-T-<nnn> in place of a change folder, or leave --cwd out` : `sdd ${name} with --cwd in an agent folder (${coded(agent)}); give --change <NNN> in place of a change folder, or leave --cwd out`;
+    if (!writing) continue;
+    const lexical = normalisePath(folder, { cwd: first });
+    const readingsOfRoot = [[lexical, root], [realPath(lexical), realRoot]];
+    if (second !== void 0) {
+      const after = normalisePath(folder, { cwd: second });
+      if (after !== lexical) readingsOfRoot.push([after, realRoot], [realPath(after), realRoot]);
+    }
+    const outside = readingsOfRoot.find(([p, base]) => !isInside(base, p));
+    if (outside !== void 0) return `sdd ${name} with --cwd outside the repository (${coded(outside[0])})`;
   }
   return null;
+}
+function subcommandName(args) {
+  const [first = "", second] = args;
+  return WRITING_GROUP_NAMES.has(first) && second !== void 0 && !second.startsWith("-") ? `${first} ${second}` : first;
 }
 function serenaFolderIndex(words) {
   const args = subcommandArgs(words);
@@ -12815,7 +12832,7 @@ function decideBash(input, options2 = {}) {
   }
   if (bad) return deny(RULE_COMPOUND, tool, cmd, `piped segment "${bad.words.join(" ")}" is not a pipe-only entry`);
   if (entry) {
-    const violation = deniedCommand(first.words) ?? serenaViolation(first.words, first.raw, cwd, dialect, shell) ?? cwdViolation(first.words, cwd);
+    const violation = deniedCommand(first.words) ?? serenaViolation(first.words, first.raw, cwd, dialect, shell) ?? cwdViolation(first.words, cwd, twoStarts);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
   if (shell) {

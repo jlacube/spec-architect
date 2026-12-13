@@ -3166,8 +3166,9 @@
    "tool": "Bash",
    "agent": "architect:sdd-conductor",
    "command": "sdd status --write --cwd {repo}/.sdd",
-   "expect": "allow",
-   "note": "--cwd inside the root (the workspace folder)"
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "--cwd inside the root (the workspace folder); C018-REQ-101: refused with row 1 for every caller, the folder is an agent folder"
   },
   {
    "id": "BG-361",
@@ -7842,6 +7843,151 @@
     "win32"
    ],
    "note": "C018-REQ-103: on Windows an ast-grep path word that the guard cannot resolve, outside agent folders (row 7)"
+  },
+  {
+   "id": "BG-807",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd trace 004 --write --cwd .sdd",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a writing subcommand with --cwd naming .sdd (row 1)"
+  },
+  {
+   "id": "BG-808",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd .sdd",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a reading subcommand with --cwd naming .sdd (row 1)"
+  },
+  {
+   "id": "BG-809",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd trace 004 --write --cwd .sdd/004-x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a writing subcommand with --cwd naming a folder below .sdd (row 1)"
+  },
+  {
+   "id": "BG-810",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd .sdd/004-x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a reading subcommand with --cwd naming a folder below .sdd (row 1)"
+  },
+  {
+   "id": "BG-811",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd trace 004 --write --cwd .claude/agent-memory/architect-sdd-cartographer",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a writing subcommand with --cwd naming a folder below .claude/agent-memory (row 1)"
+  },
+  {
+   "id": "BG-812",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd .claude/agent-memory/architect-sdd-cartographer",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a reading subcommand with --cwd naming a folder below .claude/agent-memory (row 1)"
+  },
+  {
+   "id": "BG-813",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd trace 002 --write --cwd .sdd/copy",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a writing subcommand with --cwd naming a folder with its own .sdd/ below .sdd (row 1)"
+  },
+  {
+   "id": "BG-814",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 002 --cwd .sdd/copy",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-101: a reading subcommand with --cwd naming a folder with its own .sdd/ below .sdd (row 1)"
+  },
+  {
+   "id": "BG-815",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd src.",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-101: on Windows a reading subcommand with a --cwd that the guard cannot resolve, outside agent folders (row 4)"
+  },
+  {
+   "id": "BG-816",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd {repo}/.SDD/004-x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-101: another letter case of .sdd as --cwd (C018-TS-102)"
+  },
+  {
+   "id": "BG-817",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd src/../.sdd/004-x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-101: .. segments that lead the --cwd into .sdd (C018-TS-102)"
+  },
+  {
+   "id": "BG-818",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd {repo}/.sdd./004-x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-101: a trailing . on .sdd as --cwd (C018-TS-102)"
+  },
+  {
+   "id": "BG-819",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 004 --cwd {repo}/.s​dd/004-x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-101: a default-ignorable character in .sdd as --cwd (C018-TS-102)"
   }
  ]
 }

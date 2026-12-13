@@ -25,7 +25,8 @@
    ".claude/agent-memory/architect-sdd-cartographer/MEMORY.md": "- [n](n.md)\n"
   },
   "dirs": [
-   ".sdd/005-y/inner"
+   ".sdd/005-y/inner",
+   ".sdd/copy/.sdd/002-y"
   ],
   "junctions": {
    ".sdd/link-to-src": "src",

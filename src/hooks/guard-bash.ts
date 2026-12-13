@@ -312,23 +312,52 @@ function cwdWords(args: string[]): (string | null)[] {
 }
 
 /**
- * The `--cwd` rule of C002-IF-008 §1.2 (C002-REQ-521): a writing command may carry `--cwd` only with a
- * folder that resolves, as written and after link resolution, to the repository root of §1.1 rule 3
- * or a folder under it. Returns the deny reason, or null when the command passes.
+ * The `--cwd` rule (C018-REQ-101, C018-IF-001 step 5; C002-IF-008 §1.2, C002-REQ-521): every `--cwd` before the first `--` of every
+ * subcommand, in turn: row 4 on the word as read (on Windows a word that ambiguousWindowsPath() flags; for a writing subcommand also a
+ * `--cwd` without a word and the words of `unresolvable()`); then rows 1 and 2 over every reading from each start; then, for a writing
+ * subcommand, row 3 over the lexical and the real reading from each start, the readings from the first start before any from the
+ * second ("Starts", "Root"). Returns the deny reason, or null when the command passes.
  */
-function cwdViolation(words: string[], cwd: string): string | null {
+function cwdViolation(words: string[], cwd: string, twoStarts: boolean): string | null {
   const args = subcommandArgs(words);
   const row = writingCommand(args);
-  if (row === null || row.guard !== "cwd") return null;
+  const writing = row !== null && row.guard === "cwd";
+  const name = subcommandName(args);
   const root = findRepositoryRoot(cwd);
+  const realRoot = realPath(root);
+  const [first, second] = starts(cwd, twoStarts);
   for (const folder of cwdWords(args)) {
-    if (folder === null || unresolvable(folder))
-      return `sdd ${row.name} with a --cwd the guard cannot resolve (${folder ?? "--cwd"})`;
-    const at = locateInRepository(root, folder, cwd);
-    if (!at.insideWritten) return `sdd ${row.name} with --cwd outside the repository (${at.written})`;
-    if (!at.insideReal) return `sdd ${row.name} with --cwd outside the repository (${at.real})`;
+    const why = folder === null ? null : ambiguousWindowsPath(folder);
+    if (why !== null || (writing && (folder === null || unresolvable(folder)))) return `sdd ${name} with a --cwd the guard cannot resolve (${coded(folder ?? "--cwd")})`;
+    if (folder === null) continue;
+    const agent = firstInAgentFolder(readings(folder, cwd, twoStarts));
+    if (agent !== null)
+      return name === "task set"
+        ? `sdd task set with --cwd in an agent folder (${coded(agent)}); give the full task ID C<NNN>-T-<nnn> in place of a change folder, or leave --cwd out`
+        : `sdd ${name} with --cwd in an agent folder (${coded(agent)}); give --change <NNN> in place of a change folder, or leave --cwd out`;
+    if (!writing) continue;
+    // Row 3: from the first start the lexical reading against the root as given and the real one against its real path; from the
+    // second start only a lexical reading of its own, both its readings against the real path of the root.
+    const lexical = normalisePath(folder, { cwd: first! });
+    const readingsOfRoot: [string, string][] = [[lexical, root], [realPath(lexical), realRoot]];
+    if (second !== undefined) {
+      const after = normalisePath(folder, { cwd: second });
+      if (after !== lexical) readingsOfRoot.push([after, realRoot], [realPath(after), realRoot]);
+    }
+    const outside = readingsOfRoot.find(([p, base]) => !isInside(base, p));
+    if (outside !== undefined) return `sdd ${name} with --cwd outside the repository (${coded(outside[0])})`;
   }
   return null;
+}
+
+/**
+ * The subcommand as the lookup of the CLI reads it (C018 "Refusal texts", `<subcommand>`): the first word after the CLI prefix, with the
+ * second for a group. The groups are those of the writing-command table, which the guard reads already (`src/cli/run.ts` takes its
+ * own from the command table; `template` is the one group without a writing row).
+ */
+function subcommandName(args: string[]): string {
+  const [first = "", second] = args;
+  return WRITING_GROUP_NAMES.has(first) && second !== undefined && !second.startsWith("-") ? `${first} ${second}` : first;
 }
 
 /** The index in `words` of the data-folder argument of a Serena command (the word `serenaViolation` judges), or -1. */
@@ -848,7 +877,7 @@ export function decideBash(input: HookInput | null, options: BashOptions = {}): 
   }
   if (bad) return deny(RULE_COMPOUND, tool, cmd, `piped segment "${bad.words.join(" ")}" is not a pipe-only entry`);
   if (entry) {
-    const violation = deniedCommand(first!.words) ?? serenaViolation(first!.words, first!.raw, cwd, dialect, shell) ?? cwdViolation(first!.words, cwd);
+    const violation = deniedCommand(first!.words) ?? serenaViolation(first!.words, first!.raw, cwd, dialect, shell) ?? cwdViolation(first!.words, cwd, twoStarts);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
   if (shell) {

@@ -1,0 +1,15 @@
+# Demo run of C018-T-009 (M3), 2026-12-13, REF-WIN, Node v22.22.3, run before the task commit
+# Each call is a file outside the repository, given to `node plugins/architect/scripts/sdd.mjs guard-bash` on standard input from the
+# repository root (<root>), with cwd <root>. The hook decides; nothing runs.
+
+## Step 1
+$ node plugins/architect/scripts/sdd.mjs guard-bash < call-1.json    (Bash: sdd lint 018 --cwd .sdd/018-folders-that-ripwire-and-the-cli-may-wor)
+GUARD-BASH-001: Bash on "sdd lint 018 --cwd .sdd/018-folders-that-ripwire-and-the-cli-may-wor" denied — sdd lint with --cwd in an agent folder (<root>/.sdd/018-folders-that-ripwire-and-the-cli-may-wor); give --change <NNN> in place of a change folder, or leave --cwd out. Allowed: sdd … or node <path>/sdd.mjs … (not install; serena-config and serena-launch only with --user-data or a data folder outside the repository; --cwd of a writing subcommand only with a folder inside the repository), ripwire read verbs or the bounded default map, ast-grep run --pattern, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |.
+[exit 2]
+Expected: exit code 2; the reason is row 1 and says to give --change <NNN> or leave --cwd out
+
+## Step 2
+$ node plugins/architect/scripts/sdd.mjs guard-bash < call-2.json    (Bash: sdd lint 018)
+(no output)
+[exit 0]
+Expected: exit code 0
