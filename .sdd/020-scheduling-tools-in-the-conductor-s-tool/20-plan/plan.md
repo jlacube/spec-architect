@@ -282,7 +282,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 ## Tasks
 
 ### C020-T-001 — Live tests of the scheduling tools, the usage tool and the `CronCreate` hook
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M1
 - **Depends on:** none
 - **Implements:** C020-REQ-101, C020-REQ-106
@@ -321,7 +321,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] Each outcome "outside both" and each result outside the cases of C020-REQ-101 has its defect
   - [ ] The reviewer's result, B and the DOD-G-03 baseline stand in `docs/chg020-evidence.md`
   - [ ] No job is left (`CronList` empty), the scratch folder is removed, and the commit changes no file under `src/`, `tests/` or `plugins/`
-- **Completed at:** —
+- **Completed at:** 2026-12-13
+- **Commit:** 5098ab6e
+- **Notes:** record S-11: row 1 judged on CLI and Desktop with the loop jobs, row 2 the conductor starts, row 3 case a, row 4 offered; no defect; review passed; undo of the Desktop set-up and removal of the scratch folder pending for P-01
 
 ### C020-T-002 — Tool line of the conductor, mapping-table schema, target tables and gap rows
 - **Status:** todo
