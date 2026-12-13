@@ -1,0 +1,169 @@
+{
+  "change": "CHG-019",
+  "generated_at": "2026-12-13T07:20:06.087Z",
+  "nodes": [
+    {
+      "id": "C019-DEC-001",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-001-sources-privacy-reach.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:41e7088df06d18f6a9ea01b99de0366c8760fe5ea2cbd0e8dc654a61b215aa46",
+      "status": "accepted"
+    },
+    {
+      "id": "C019-DEC-002",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-002-collector-trigger-output.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:af42c1d9b6689f3ee08f75a11258546f695f3f8138c8a8d3dfcfd4b674b5c09b",
+      "status": "accepted"
+    },
+    {
+      "id": "C019-DEC-003",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-003-transcript-extract.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:a018d30c0e10c16f7d2fc36eb50ab4b7add9703ee1966929e33a5de330c1f606",
+      "status": "accepted"
+    },
+    {
+      "id": "C019-DEC-004",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-004-recurrence-and-seeds.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:3449927b26aabf1f7ebba85c7cbb289edd7b83000e8605ca0df028ba1ef7950d",
+      "status": "accepted"
+    },
+    {
+      "id": "C019-DEC-005",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-005-two-files-and-consent.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:2d9f96b9966cc84610cd0cfcd5fe13a5025e3fd4d25efd06f2a02558bb432afb",
+      "status": "accepted"
+    },
+    {
+      "id": "C019-OA-001",
+      "type": "OA",
+      "file": "00-ideation/options/OA-001-who-collects.md",
+      "line": 1,
+      "title": "Who collects the lessons",
+      "content_hash": "sha256:2794da39045e4ccbfa8ff116c8dc459b85172513da9dd23c1a05fa8598497401",
+      "status": "draft"
+    },
+    {
+      "id": "C019-OA-002",
+      "type": "OA",
+      "file": "00-ideation/options/OA-002-transcript-handling.md",
+      "line": 1,
+      "title": "Transcript handling",
+      "content_hash": "sha256:8b0373e9426036d91de54cc58472da7b5f8af3808f509ac778617bec64ba597a",
+      "status": "draft"
+    },
+    {
+      "id": "C019-OA-003",
+      "type": "OA",
+      "file": "00-ideation/options/OA-003-recurrence-and-ranking.md",
+      "line": 1,
+      "title": "Recurrence and ranking of lessons",
+      "content_hash": "sha256:ba2e202cf81d4b945145e196514579cb0a4db531ad0de8715499658602a5c941",
+      "status": "draft"
+    },
+    {
+      "id": "C019-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-lessons-and-transcripts.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:8477c76c393b0e57d3fba04bffb39183f78c50c29f26d11ff64d5fc560a2d95e",
+      "status": "draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C019-DEC-001",
+      "to": "C019-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-001",
+      "to": "C019-DEC-005",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-001",
+      "to": "C019-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-002",
+      "to": "C019-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-003",
+      "to": "C019-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-003",
+      "to": "C019-DEC-005",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-003",
+      "to": "C019-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-003",
+      "to": "C019-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-004",
+      "to": "C019-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C019-DEC-004",
+      "to": "C019-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C019-OA-001",
+      "to": "C019-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C019-OA-001",
+      "to": "C019-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C019-OA-002",
+      "to": "C019-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C019-OA-002",
+      "to": "C019-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C019-OA-003",
+      "to": "C019-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C019-OA-003",
+      "to": "C019-OA-002",
+      "relation": "references"
+    }
+  ]
+}
