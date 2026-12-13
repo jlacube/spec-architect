@@ -654,7 +654,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** every --cwd of every subcommand: row 4, rows 1 and 2 from each start, row 3 for writing subcommands; corpus cases BG-807 to BG-819, BG-360 deny with row 1; 90 scenario rows pass with 0 skipped; replays 0, 0, 0 and 353; full check PASS; demo as expected
 
 ### C018-T-010 — Bash guard: Serena, the reasons of the `deny` rows and the summary
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M3
 - **Depends on:** C018-T-009
 - **Implements:** C018-REQ-105, C018-REQ-110
@@ -696,6 +696,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] `npm run generate` leaves the four tables unchanged after the commit
   - [ ] Code, corpus, tests, tables, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
+- **Completed at:** —
 
 ### C018-T-011 — Bash guard: places of Git Bash, allowed spellings and the count of C018-NFR-001
 - **Status:** todo
