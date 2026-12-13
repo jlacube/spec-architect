@@ -362,7 +362,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] One commit holds line, schema, tables, fixtures, readers, gap rows, tests and the regenerated files
 - **Completed at:** 2026-12-13
 - **Commit:** 01a0f45c
-- **Notes:** tool line of case a, schema patch with its pair test, four keys mapped to [] in seven tables, gap rows in both install notes, readers of row A0 updated, TS-219 pin updated by P-01 decision; 501 tests pass, target checks 0 errors, full check PASS
+- **Notes:** tool line of case a, schema patch with its pair test, four keys mapped to [] in seven tables, gap rows in both install notes, readers of row A0 updated, the tool pin of the conductor test in cap02 updated by P-01 decision; 501 tests pass, target checks 0 errors, full check PASS
 
 ### C020-T-003 — Scheduled-prompt marks module and schedule guard core
 - **Status:** todo
