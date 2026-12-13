@@ -453,7 +453,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** fixtures hold src and src/a.ts; guard fixture of the spec; 186 allowed cases pinned and allowed; spellings read from the C018 scenarios, six rows of the Git Bash places open until C018-T-011; replay rule for a session folder with source corpus; replays 0 differing for Copilot hooks and the server, OpenCode native 340 as before; npm run check green
 
 ### C018-T-005 — Path guard: names refused in writes, with the OpenCode `edit` rules
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M2
 - **Depends on:** C018-T-003, C018-T-004
 - **Implements:** C018-REQ-106
@@ -489,12 +489,12 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] `npm run generate` leaves the four tables unchanged after the commit
   - [ ] Code, corpus, tests, tables, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** —
-- **Commit:** d2cb5b0
-- **Notes:** reopened by the review of C018-T-013 step 7: rows 16 to 18 show the segment with control characters and white space coded
+- **Completed at:** 2026-12-13
+- **Commit:** d7cbde77
+- **Notes:** reopened for the review finding: segment of rows 16 to 18 coded through the shared coded(); replays 0, 0, 0 and 351; full check PASS on rerun after a timing flake of the spend test
 
 ### C018-T-006 — sdd CLI: gate commit walk and archive name check
-- **Status:** done
+- **Status:** in-progress
 - **Milestone:** M2
 - **Depends on:** C018-T-003
 - **Implements:** C018-REQ-107, C018-REQ-108
@@ -527,9 +527,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] `gateApprove()` differs from its state before the task by the argument only
   - [ ] Code, tests and bundle are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** 2026-12-12
+- **Completed at:** —
 - **Commit:** 62d1eaf
-- **Notes:** gate commit walk refuses rows 19 and 20 before any git call, archive lists row 21 also with --dry-run; 38 scenario and unit rows pass with 0 skipped, icacls row without elevation; regression set 894 pass; full check PASS on rerun after an unrelated timing flake; demo as expected
+- **Notes:** reopened by the review of C018-T-013 step 7: rows 19 and 20 show the entry coded
 
 ### C018-T-007 — Bash guard: session folder, workspace root and script word of the `node` form
 - **Status:** done
