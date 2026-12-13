@@ -617,7 +617,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** ripwire path word rows 6 to 10 and ast-grep path words rows 7 and 11; step 2 takes both path words by P-01 decision (from C018-T-011); corpus cases BG-800 to BG-806, three cases lose form_only, BG-671 deny; replays 0, 0, 0 and 354; bench p95 161 ms; full check PASS; demo step 1 refused at step 2 on REF-WIN, steps 2 and 3 as expected
 
 ### C018-T-009 — Bash guard: `--cwd` of every subcommand
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C018-T-008
 - **Implements:** C018-REQ-101
@@ -649,7 +649,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The replays of the Copilot guard hook and of the sdd MCP server report 0 differing
   - [ ] Code, corpus, tests, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** —
+- **Completed at:** 2026-12-13
+- **Commit:** 78881b5a
+- **Notes:** every --cwd of every subcommand: row 4, rows 1 and 2 from each start, row 3 for writing subcommands; corpus cases BG-807 to BG-819, BG-360 deny with row 1; 90 scenario rows pass with 0 skipped; replays 0, 0, 0 and 353; full check PASS; demo as expected
 
 ### C018-T-010 — Bash guard: Serena, the reasons of the `deny` rows and the summary
 - **Status:** todo
