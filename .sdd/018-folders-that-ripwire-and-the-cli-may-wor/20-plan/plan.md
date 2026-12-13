@@ -576,7 +576,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** session folder in an agent folder admits only the node form with workspace roots outside agent folders; script word through the shared agent-folder test from each start; corpus cases BG-794 to BG-799; replays 0, 0, 0 and 346; bench p95 over 300 ms on a loaded machine with medians near 157 ms, reported; full check PASS on third run after two unrelated flakes; demo as expected
 
 ### C018-T-008 — Bash guard: path words of ripwire and ast-grep
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C018-T-007
 - **Implements:** C018-REQ-103
@@ -612,9 +612,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] No bench result of this task is left in `bench/results/`
   - [ ] Code, corpus, tests, tables, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** —
-- **Commit:** 94d19f03
-- **Notes:** reopened by the review of C018-T-013 step 7: row 10 names the first entry of the walk that has no name or cannot be resolved
+- **Completed at:** 2026-12-13
+- **Commit:** 93afa965
+- **Notes:** reopened for the review finding: row 10 names the first entry of the walk; replays 0, 0, 0 and 351; bench p95 355 ms on a loaded machine; full check PASS
 
 ### C018-T-009 — Bash guard: `--cwd` of every subcommand
 - **Status:** done
@@ -744,7 +744,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** every --cwd of every subcommand is a place of step 2; one corpus case per row of the replaced scenarios, cases BG-823 to BG-841, BG-672 and BG-673 deny with form_only; open rows empty; count test 25 checks with a case each; replays 0, 0, 0 and 351; full check PASS; demo as expected
 
 ### C018-T-012 — `SAFETY.md` and the line of `CHANGELOG.md`
-- **Status:** done
+- **Status:** in-progress
 - **Milestone:** M4
 - **Depends on:** C018-T-001, C018-T-006, C018-T-011
 - **Implements:** C018-REQ-101, C018-REQ-102, C018-REQ-103, C018-REQ-104, C018-REQ-105, C018-REQ-106, C018-REQ-107, C018-REQ-108
@@ -770,9 +770,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] Each statement of C018-DOD-007 and each limit of C018-DOD-008 stands in its section
   - [ ] The line of C018-DOD-011 stands in the 0.2.0 entry
   - [ ] The commit is an ancestor of the commit of `C004-T-042`
-- **Completed at:** 2026-12-13
+- **Completed at:** —
 - **Commit:** 99a6fc56
-- **Notes:** SAFETY.md sections 3, 4 and 8 and the CHANGELOG 0.2.0 entry with the line of CHG-018; full check PASS; final implementation commit X of CHG-018
+- **Notes:** reopened by the review of C018-T-013 step 7: section 4 of SAFETY.md says what the shell guard reads besides the words; the data folder named is that of serena-config
 
 ### C018-T-013 — Measurements, reviews and DoD evidence on the final implementation commit
 - **Status:** blocked
