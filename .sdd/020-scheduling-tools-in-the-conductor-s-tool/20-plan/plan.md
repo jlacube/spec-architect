@@ -365,7 +365,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** tool line of case a, schema patch with its pair test, four keys mapped to [] in seven tables, gap rows in both install notes, readers of row A0 updated, the tool pin of the conductor test in cap02 updated by P-01 decision; 501 tests pass, target checks 0 errors, full check PASS
 
 ### C020-T-003 — Scheduled-prompt marks module and schedule guard core
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M2
 - **Depends on:** C020-T-001
 - **Implements:** C020-REQ-106, C020-REQ-107
@@ -392,7 +392,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] Every row of C020-TS-118 and C020-TS-119 decides in process as the scenario says; every leading character of C020-TS-123 is passed over by the match
   - [ ] No source file outside `src/hooks/schedule-marks.ts` holds the prefix or a marker
   - [ ] `npm run check` and the byte check of the bundle exit 0
-- **Completed at:** —
+- **Completed at:** 2026-12-14
+- **Commit:** 4079677f
+- **Notes:** prefix and marker module with both matches, decideSchedule by the six steps of the hook contract; 30 unit tests pass with 0 skipped; bundle unchanged; full check PASS
 
 ### C020-T-004 — sdd CLI: `now`, `guard-schedule`, the row ERR-CLI-037 and the mirror lists
 - **Status:** todo
