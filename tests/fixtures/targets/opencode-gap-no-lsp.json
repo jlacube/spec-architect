@@ -641,6 +641,10 @@
           "action": "deny"
         },
         {
+          "pattern": "sdd serena-launch *",
+          "action": "deny"
+        },
+        {
           "pattern": "sdd install *",
           "action": "deny"
         },
@@ -649,15 +653,7 @@
           "action": "deny"
         },
         {
-          "pattern": "sdd serena-launch *",
-          "action": "deny"
-        },
-        {
           "pattern": "sdd serena-config --user-data",
-          "action": "allow"
-        },
-        {
-          "pattern": "sdd serena-launch --user-data *",
           "action": "allow"
         },
         {

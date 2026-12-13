@@ -26,16 +26,17 @@ test("C002-TS-505: the deny of npm install names a bare sdd command and node --v
   const summary = r.stderr.slice(r.stderr.indexOf("Allowed: ") + "Allowed: ".length);
   assert.ok(summary.startsWith("sdd … or node <path>/sdd.mjs …"), summary);
   assert.ok(summary.includes("version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version)"), summary);
-  assert.ok(summary.endsWith("head -n N, tail -n N, wc -l, sort, uniq only after |.\n"), summary);
-  assert.ok(summary.includes(", ripwire read verbs or the bounded default map, ast-grep run --pattern, "), summary);
+  // C018-T-010: the text of C018-IF-001, "Summary after "Allowed:"" (C018-TC-068).
+  assert.ok(summary.endsWith("head -n N, tail -n N, wc -l, sort, uniq only after |; in a session folder in .sdd/ or .claude/agent-memory/ only node <path>/sdd.mjs … as the first command.\n"), summary);
+  assert.ok(summary.includes(", ripwire read verbs or the bounded default map on an existing file or folder of the repository outside .sdd/ and .claude/agent-memory/, ast-grep run --pattern on paths outside .sdd/ and .claude/agent-memory/, "), summary);
 });
 
-test("C002-TS-505 (revision D-024): the Allowed: summary is the CHG-002 text of C002-IF-008 §1, byte for byte", () => {
+test("C002-TS-505 (revision D-024; C018-T-010): the Allowed: summary is the text of C018-IF-001, \"Summary after Allowed:\", byte for byte", () => {
   const r = guard("Bash", "npm install");
   const summary = r.stderr.slice(r.stderr.indexOf("Allowed: ") + "Allowed: ".length).replace(/\.\n$/, "");
   assert.equal(
     summary,
-    "sdd … or node <path>/sdd.mjs … (not install; serena-config and serena-launch only with --user-data or a data folder outside the repository; --cwd of a writing subcommand only with a folder inside the repository), ripwire read verbs or the bounded default map, ast-grep run --pattern, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |",
+    "sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with --user-data or a data folder outside the repository; no --cwd in .sdd/ or .claude/agent-memory/, and for a writing subcommand only one inside the repository), ripwire read verbs or the bounded default map on an existing file or folder of the repository outside .sdd/ and .claude/agent-memory/, ast-grep run --pattern on paths outside .sdd/ and .claude/agent-memory/, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |; in a session folder in .sdd/ or .claude/agent-memory/ only node <path>/sdd.mjs … as the first command",
   );
 });
 

@@ -45,6 +45,14 @@ export function rowPattern(n: number, values: Record<string, string>): RegExp {
   return new RegExp("^" + parts.map((p) => (/^<[a-z]+>$/.test(p) ? (p in values ? escape(values[p]!) : ".+") : escape(p))).join("") + "$", "s");
 }
 
+/** The text of C018-IF-001, "Summary after "Allowed:"", as the spec gives it. */
+export function allowedSummary(): string {
+  const at = SPEC.indexOf('#### Summary after "Allowed:"');
+  const m = /```text\n([^\n]+)\n```/.exec(SPEC.slice(at).replace(/\r\n/g, "\n"));
+  if (at < 0 || m === null) throw new Error('no "Summary after Allowed:" in the spec');
+  return m[1]!;
+}
+
 /** The reason of a refusal: the text between "denied —" and ". Allowed:". */
 export function reasonOf(message: string): string {
   const from = message.indexOf(" denied — ") + " denied — ".length;

@@ -59,7 +59,7 @@ export function editRules(): PermissionRule[] {
  * map form falls to the catch-all deny, revised for defect D-024); `ast-grep run
  * *--pattern*`; the version probes and the pipe-only entries as exact strings (`N` → `*`); then the
  * deny forms: git output options, ast-grep rewrite options, the `deny` rows of the writing-command
- * table (`sdd install *`), the Serena commands, then their `--user-data` forms allowed again, and
+ * table (`sdd install *`, `sdd serena-launch *`: C018-REQ-105), `sdd serena-config *`, then its `--user-data` form allowed again, and
  * `sdd *--cwd*` last, after every `allow` rule of an `sdd` form. No rule for `node <path>/sdd.mjs`.
  */
 export function bashRules(): PermissionRule[] {
@@ -76,10 +76,10 @@ export function bashRules(): PermissionRule[] {
   for (const o of AST_GREP_WRITE_OPTIONS) out.push(rule(`ast-grep * ${o}`, "deny"));
   const firstWords = (guard: string) => [...new Set(WRITING_COMMANDS.filter((w) => w.guard === guard).map((w) => w.name.split(" ")[0]!))];
   for (const w of firstWords("deny")) out.push(rule(`sdd ${w} *`, "deny"));
+  // serena-launch is a deny row (C018-REQ-105), so the loop above denies every form of it; serena-config keeps its `--user-data` form.
   const serena = firstWords("serena");
   for (const w of serena) out.push(rule(`sdd ${w} *`, "deny"));
-  // The `--user-data` forms: `sdd serena-config --user-data`, `sdd serena-launch --user-data … -- …` (BG-381).
-  for (const w of serena) out.push(rule(w === "serena-launch" ? `sdd ${w} --user-data *` : `sdd ${w} --user-data`, "allow"));
+  for (const w of serena) out.push(rule(`sdd ${w} --user-data`, "allow"));
   out.push(rule("sdd *--cwd*", "deny"));
   return out;
 }
@@ -110,9 +110,9 @@ export const GLOB_GAPS: readonly GlobGap[] = [
   { rule: "a trailing ; and $((…)) are GUARD-BASH-002", glob: "none", effect: "false allow", gap: "OpenCode allows `git status;` and `git log $((1+1))` (S-07 F-3)" },
   { rule: "pipe position: a pipe-only entry only after | (C001-IF-07 §3)", glob: "the pipe-only entries as exact patterns", effect: "false allow and false deny", gap: "each pipe part is evaluated alone; other spellings are not named (S-07 F-3)" },
   { rule: "script form node <path>/sdd.mjs (C002-REQ-503)", glob: "none", effect: "false deny", gap: "the generated agents call bare sdd" },
-  { rule: "Serena data folder outside the repository (C002-REQ-517)", glob: "sdd serena-config|serena-launch denied, --user-data forms allowed", effect: "false deny", gap: "the repository is unknown when the package is generated" },
+  { rule: "Serena data folder of serena-config outside the repository (C002-REQ-517, C018-REQ-105); serena-launch is a deny row", glob: "sdd serena-config denied, its --user-data form allowed; sdd serena-launch denied in every form", effect: "false deny", gap: "the repository is unknown when the package is generated" },
   { rule: "git output options", glob: "git * <option>* denied", effect: "false allow", gap: "spellings a pattern misses" },
-  { rule: "--cwd of a writing sdd subcommand only inside the repository root (C002-REQ-521)", glob: "sdd *--cwd* denied last", effect: "false deny", gap: "the repository root is unknown when the package is generated" },
+  { rule: "--cwd of every sdd subcommand in no agent folder, and of a writing one only inside the repository root (C002-REQ-521, C018-REQ-101)", glob: "sdd *--cwd* denied last", effect: "false deny", gap: "the repository root is unknown when the package is generated" },
   { rule: "ripwire verb form: one read verb, bounded flags only (C001-IF-07 §3.1 rule 1, C001-IF-14 §2)", glob: "one allow rule per read verb", effect: "false allow", gap: "a command with two read verbs or another flag still matches an allow rule (an empty --test-gate=, two verbs)", examples: ["BG-449", "BG-451"] },
   {
     rule: "ripwire default-map form: no verb, at least one --max-tokens=N with digits-only N, at most one path word, only bound and output words besides (C001-IF-07 §3.1 rule 2; defect D-024)",

@@ -29,16 +29,16 @@ import { WRITING_COMMANDS, type WritingCommand } from "../cli/writing-commands.t
 import { firstInAgentFolder, inLinkedAgentFolder, readings, starts } from "../io/agent-folder.ts";
 import { existsSync } from "node:fs";
 import { ambiguousWindowsPath, IS_WINDOWS, isCommand, isInside, normalisePath, realPath } from "../io/paths.ts";
-import { findRepositoryRoot, locateInRepository } from "../io/repo-root.ts";
+import { findRepositoryRoot } from "../io/repo-root.ts";
 import { isArchitectAgent, type HookInput } from "./input.ts";
 
 export const RULE_ALLOWLIST = "GUARD-BASH-001";
 export const RULE_COMPOUND = "GUARD-BASH-002";
-// C002-IF-008 §1 deny summary. The parenthesis of the sdd CLI entry holds the install part of
-// C002-REQ-325, the Serena part of C002-REQ-517 and the --cwd part of C002-REQ-521; the ripwire part
-// names both ripwire forms, the read verbs and the bounded default map (revised for defect D-024).
+// The deny summary: the text of C018-IF-001, "Summary after "Allowed:"" (C002-IF-008 §1 as CHG-018 changes it). The parenthesis of
+// the sdd CLI entry holds the deny rows (install, serena-launch), the serena-config rule and the --cwd rules (C018-REQ-101); the ripwire
+// and ast-grep parts name their path words (C018-REQ-103); the last part the session folder (C018-REQ-102).
 const ALLOWED =
-  "sdd … or node <path>/sdd.mjs … (not install; serena-config and serena-launch only with --user-data or a data folder outside the repository; --cwd of a writing subcommand only with a folder inside the repository), ripwire read verbs or the bounded default map, ast-grep run --pattern, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |";
+  "sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with --user-data or a data folder outside the repository; no --cwd in .sdd/ or .claude/agent-memory/, and for a writing subcommand only one inside the repository), ripwire read verbs or the bounded default map on an existing file or folder of the repository outside .sdd/ and .claude/agent-memory/, ast-grep run --pattern on paths outside .sdd/ and .claude/agent-memory/, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |; in a session folder in .sdd/ or .claude/agent-memory/ only node <path>/sdd.mjs … as the first command";
 
 export type BashDecision = { allow: true } | { allow: false; message: string };
 export type Dialect = "bash" | "powershell";
@@ -234,7 +234,8 @@ function writingCommand(args: string[]): WritingCommand | null {
   return row;
 }
 
-const SERENA_COMMANDS = ["serena-config", "serena-launch"];
+// The Serena command that §1.1 decides; serena-launch is a deny row (C018-REQ-105), so its data folder is no place any more.
+const SERENA_COMMANDS = ["serena-config"];
 const PLUGIN_DATA_LITERAL = /^(\$\{CLAUDE_PLUGIN_DATA\}|"\$\{CLAUDE_PLUGIN_DATA\}")$/;
 
 /** A folder word the guard cannot resolve: `~…`, a shell expansion or wildcard, an ambiguous Windows path. */
@@ -243,30 +244,26 @@ function unresolvable(folder: string): boolean {
 }
 
 /**
- * The Serena rule of C002-IF-008 §1.1 (C002-REQ-517): a command whose words before the first `--`
- * name `serena-config` or `serena-launch` is allowed only with exactly one data-folder argument
- * (`--user-data`, the literal `${CLAUDE_PLUGIN_DATA}` in the Bash dialect, or a folder outside the
- * repository root, as written and after link resolution); `serena-launch` may also carry `--read-only`,
- * at most once, and is allowed with or without it (BG-381, C002-IF-008 §1.1).
- * The literal is resolved from this process's own environment (unset or empty: denied); with
- * `{ expands: false }` (the sdd MCP server, which runs no shell) it is not expanded. Returns the
- * deny reason, or null when the command is no Serena command or passes.
+ * The Serena rule of C002-IF-008 §1.1 (C002-REQ-517) as CHG-018 changes it (C018-REQ-105, C018-IF-001): a command whose words before
+ * the first `--` name `serena-config` is allowed only with exactly one data-folder argument (`--user-data`, the literal
+ * `${CLAUDE_PLUGIN_DATA}` in the Bash dialect, or a folder outside the repository root). Row 14 judges the word as read; row 13 the
+ * lexical and the real reading from each start, the readings from the first start before any from the second ("Starts", "Root").
+ * The literal is resolved from this process's own environment (unset or empty: denied); with `{ expands: false }` (the sdd MCP
+ * server, which runs no shell) it is not expanded. Returns the deny reason, or null when the command is no Serena command or passes.
  */
-function serenaViolation(words: string[], raw: string[], cwd: string, dialect: Dialect, expands: boolean): string | null {
+function serenaViolation(words: string[], raw: string[], cwd: string, dialect: Dialect, expands: boolean, twoStarts: boolean): string | null {
   const allWords = cliArgs(words);
   const allRaw = bareSdd(words) ? raw.slice(1) : raw.slice(2);
   const dashdash = allWords.indexOf("--");
   const args = dashdash < 0 ? allWords : allWords.slice(0, dashdash);
   const sub = args.find((w) => SERENA_COMMANDS.includes(w));
   if (sub === undefined) return null;
-  const cannot = (word: string) => `sdd ${sub} with an argument the guard cannot resolve (${word})`;
+  const cannot = (word: string) => `sdd ${sub} with an argument the guard cannot resolve (${coded(word)}); give --user-data or a folder outside the repository`;
   let subSeen = false;
-  let readOnlySeen = false;
   let folder: { word: string; raw: string } | null = null;
   for (let i = 0; i < args.length; i++) {
     const w = args[i]!;
     if (w === sub && !subSeen) subSeen = true;
-    else if (w === "--read-only" && sub === "serena-launch" && !readOnlySeen) readOnlySeen = true;
     else if (folder === null && (w === "--user-data" || !w.startsWith("-"))) folder = { word: w, raw: allRaw[i]! };
     else return cannot(w);
   }
@@ -279,9 +276,17 @@ function serenaViolation(words: string[], raw: string[], cwd: string, dialect: D
     target = value;
   } else if (unresolvable(target)) return cannot(target);
   if (ambiguousWindowsPath(target) !== null) return cannot(target);
-  const at = locateInRepository(findRepositoryRoot(cwd), target, cwd);
-  if (at.insideWritten) return `sdd ${sub} with a data folder inside the repository (${at.written})`;
-  if (at.insideReal) return `sdd ${sub} with a data folder inside the repository (${at.real})`;
+  const root = findRepositoryRoot(cwd);
+  const realRoot = realPath(root);
+  const [first, second] = starts(cwd, twoStarts);
+  const lexical = normalisePath(target, { cwd: first! });
+  const readingsOfRoot: [string, string][] = [[lexical, root], [realPath(lexical), realRoot]];
+  if (second !== undefined) {
+    const after = normalisePath(target, { cwd: second });
+    if (after !== lexical) readingsOfRoot.push([after, realRoot], [realPath(after), realRoot]);
+  }
+  const inside = readingsOfRoot.find(([p, base]) => isInside(base, p));
+  if (inside !== undefined) return `sdd ${sub} with a data folder inside the repository (${coded(inside[0])}); give --user-data or a folder outside the repository`;
   return null;
 }
 
@@ -292,13 +297,23 @@ function subcommandArgs(words: string[]): string[] {
   return dashdash < 0 ? all : all.slice(0, dashdash);
 }
 
+/** The reason of each `deny` row, by its first word: rows 12 and 15 of C018-IF-001, "Refusal texts". */
+const DENY_REASONS: Readonly<Record<string, string>> = {
+  install: "sdd install writes outside .sdd/; P-03 runs it in their own terminal",
+  "serena-launch": "sdd serena-launch starts Serena, which agents may not do; the host starts Serena from its own configuration",
+};
+
 /**
- * The deny rule of C002-IF-008 §1.2 (C002-REQ-325): a row marked `deny` (`install copilot`; a first
- * word `install` selects it whatever follows) is denied in every form. A later word `install`
- * (`sdd lint install`) is no subcommand. Returns the deny reason, or null.
+ * The deny rule of C002-IF-008 §1.2 (C002-REQ-325, C018-REQ-105): `serena-launch` among the words before the first `--` is refused with
+ * row 12 wherever it stands, also where the first word names no row; then a row marked `deny` (`install copilot`; a first word
+ * `install` selects it whatever follows) is denied in every form, with its own reason. A later word `install` (`sdd lint install`) is
+ * no subcommand. Returns the deny reason, or null.
  */
 function deniedCommand(words: string[]): string | null {
-  return writingCommand(subcommandArgs(words))?.guard === "deny" ? "sdd install writes outside .sdd/; P-03 runs it in their own terminal" : null;
+  const args = subcommandArgs(words);
+  if (args.includes("serena-launch")) return DENY_REASONS["serena-launch"]!;
+  const row = writingCommand(args);
+  return row?.guard === "deny" ? (DENY_REASONS[row.name.split(" ")[0]!] ?? `sdd ${row.name} is denied in every form`) : null;
 }
 
 /** Every `--cwd` folder word among `args` (`--cwd <dir>` or `--cwd=<dir>`); null for a `--cwd` without a word. */
@@ -877,7 +892,7 @@ export function decideBash(input: HookInput | null, options: BashOptions = {}): 
   }
   if (bad) return deny(RULE_COMPOUND, tool, cmd, `piped segment "${bad.words.join(" ")}" is not a pipe-only entry`);
   if (entry) {
-    const violation = deniedCommand(first!.words) ?? serenaViolation(first!.words, first!.raw, cwd, dialect, shell) ?? cwdViolation(first!.words, cwd, twoStarts);
+    const violation = deniedCommand(first!.words) ?? serenaViolation(first!.words, first!.raw, cwd, dialect, shell, twoStarts) ?? cwdViolation(first!.words, cwd, twoStarts);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
   if (shell) {

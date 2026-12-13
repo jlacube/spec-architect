@@ -56,5 +56,6 @@ test("the install rule comes before the --cwd rule, and a caller that is no Arch
 
 test("the Allowed: summary of every deny opens the sdd CLI entry with not install;", () => {
   const d = decideBash(parseHookInput(input("Bash", "npm install")));
-  assert.ok(!d.allow && d.message.includes("Allowed: sdd … or node <path>/sdd.mjs … (not install; serena-config and serena-launch only with"), JSON.stringify(d));
+  // C018-T-010: the summary of C018-IF-001 names serena-launch beside install.
+  assert.ok(!d.allow && d.message.includes("Allowed: sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with"), JSON.stringify(d));
 });

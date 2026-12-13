@@ -3372,7 +3372,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-conductor",
    "command": "sdd serena-launch --user-data -- start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "serena-launch, bare form, --user-data (C002-REQ-517, C002-IF-008 §1.1 rule 2)"
   },
   {
@@ -3381,7 +3382,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-conductor",
    "command": "sdd serena-launch {repo}/../fx-data -- start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "serena-launch, bare form, a data folder outside the repository root (C002-TS-527)"
   },
   {
@@ -3403,7 +3405,8 @@
    "env": {
     "CLAUDE_PLUGIN_DATA": "{repo}/../plugin-data"
    },
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "serena-launch, bare form, the literal ${CLAUDE_PLUGIN_DATA} resolved from the guard's environment to a folder outside the root (C002-TS-528)"
   },
   {
@@ -3422,7 +3425,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-conductor",
    "command": "node \"{sdd}\" serena-launch --user-data -- start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "serena-launch, script form, --user-data (C002-REQ-517, C002-IF-008 §1.1 rule 2)"
   },
   {
@@ -3431,7 +3435,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-conductor",
    "command": "node \"{sdd}\" serena-launch {repo}/../fx-data -- start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "serena-launch, script form, a data folder outside the repository root (C002-TS-527)"
   },
   {
@@ -3453,7 +3458,8 @@
    "env": {
     "CLAUDE_PLUGIN_DATA": "{repo}/../plugin-data"
    },
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "serena-launch, script form, the literal ${CLAUDE_PLUGIN_DATA} resolved from the guard's environment to a folder outside the root (C002-TS-528)"
   },
   {
@@ -3472,7 +3478,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-planner",
    "command": "sdd serena-launch --user-data --read-only -- start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "C002-TS-527 row 2: --user-data with --read-only"
   },
   {
@@ -3481,7 +3488,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-planner",
    "command": "node C:/p/scripts/sdd.mjs serena-launch {repo}/../fx-data -- start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "C002-TS-527 row 4: script form, folder outside"
   },
   {
@@ -3605,7 +3613,8 @@
    "env": {
     "CLAUDE_PLUGIN_DATA": "{repo}/../plugin-data"
    },
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "the .mcp.json launch line; the words after -- are not checked (C002-IF-008 §1.1 rule 1)"
   },
   {
@@ -3719,7 +3728,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-conductor",
    "command": "sdd serena-launch --read-only {repo}/../fx-data -- start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "--read-only before the folder (any order)"
   },
   {
@@ -6336,8 +6346,7 @@
    "platforms": [
     "win32"
    ],
-   "form_only": true,
-   "note": "C013-REQ-104, data folder (C013-TS-112)"
+   "note": "C013-REQ-104, data folder (C013-TS-112); C018-REQ-105: refused with row 12 for every caller, the data folder of serena-launch is no place of step 2 any more"
   },
   {
    "id": "BG-665",
@@ -6466,7 +6475,8 @@
    "tool": "Bash",
    "agent": "architect:sdd-cartographer",
    "command": "node C:/p/scripts/sdd.mjs serena-launch --user-data -- /c/repo",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "platforms": [
     "win32"
    ],
@@ -7446,7 +7456,8 @@
    "tool": "PowerShell",
    "agent": "architect:sdd-cartographer",
    "command": "sdd serena-launch --user-data '--' start-mcp-server",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "note": "C013-REQ-106, row 12 (C013-TS-123)"
   },
   {
@@ -7988,6 +7999,36 @@
     "win32"
    ],
    "note": "C018-REQ-101: a default-ignorable character in .sdd as --cwd (C018-TS-102)"
+  },
+  {
+   "id": "BG-820",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "node C:/p/scripts/sdd.mjs serena-launch --user-data -- start-mcp-server",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-110: serena-launch, node form, in Bash (row 12; C018-TS-143)"
+  },
+  {
+   "id": "BG-821",
+   "category": "powershell",
+   "tool": "PowerShell",
+   "agent": "architect:sdd-conductor",
+   "command": "node C:/p/scripts/sdd.mjs serena-launch --user-data '--' start-mcp-server",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-110: serena-launch, node form, in PowerShell (row 12; C018-TS-143)"
+  },
+  {
+   "id": "BG-822",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd serena-launch --user-data --cwd {repo}/../ -- start-mcp-server",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-110: serena-launch with --cwd outside the repository root, a deny row in every form (row 12; C018-TS-144)"
   }
  ]
 }

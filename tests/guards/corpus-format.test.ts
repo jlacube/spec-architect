@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { repoRoot } from "../helpers.ts";
 import { BASH_CATEGORIES, BASH_FIELDS, PATH_CATEGORIES, PATH_FIELDS, formatProblems } from "./fixture.ts";
+import { examples } from "./forms.ts";
 
 const raw = (name: string) =>
   (JSON.parse(readFileSync(join(repoRoot(), "tests", "guards", name), "utf8")) as { cases: Record<string, unknown>[] }).cases;
@@ -35,32 +36,21 @@ test("the shell corpus holds no raw control character, no-break space or U+FEFF"
   assert.deepEqual(rawCharacters('{\n "a": "x\u00a0",\n "b": "\ufeff\t"\n}'), ["line 2: U+00A0", "line 3: U+FEFF", "line 3: U+0009"]);
 });
 
-// C002-TS-610 rows of C002-T-008 (C002-REQ-503), C002-T-009, C002-T-010 and C002-T-059: the shell corpus holds the new kinds of case.
-const TS_610_SHELL: [kind: string, command: string, expect: "allow" | "deny"][] = [
-  ["bare sdd command", "sdd lint 002", "allow"],
-  ["node --version", "node --version", "allow"],
-  ["redirection inside an allowlisted command", "sdd status > out.txt", "deny"],
-  // C002-T-009 (C002-REQ-521): the fixture root {repo} stands for the spec's C:/repo.
-  ["writing sdd subcommand with --cwd outside the repository root", "sdd change stop 001 --reason x --cwd {repo}/../other-repo", "deny"],
-  ["writing sdd subcommand with --cwd inside the repository root", "sdd trace 001 --write --cwd {repo}/pkg", "allow"],
-  // C002-T-010 (C002-REQ-517): {repo}/../fx-data stands for the spec's C:/fx-data, outside the root.
-  ["serena-config with --user-data", "sdd serena-config --user-data", "allow"],
-  ["serena-config with a folder outside the repository", "sdd serena-config {repo}/../fx-data", "allow"],
-  ["serena-config with a folder inside the repository", "sdd serena-config src", "deny"],
-  ["serena-launch with --user-data", "sdd serena-launch --user-data -- start-mcp-server", "allow"],
-  ["serena-launch with a folder outside the repository", "sdd serena-launch {repo}/../fx-data -- start-mcp-server", "allow"],
-  ["serena-launch with a folder inside the repository", "sdd serena-launch src -- start-mcp-server", "deny"],
-  // C002-T-059 (C002-REQ-325).
-  ["Copilot install command, bare form", "sdd install copilot", "deny"],
-  ["Copilot install command, script form", "node C:/pkg/scripts/sdd.mjs install copilot --package C:/pkg", "deny"],
-  ["Copilot install command with --cwd inside the repository root", "sdd install copilot --cwd {repo}/pkg", "deny"],
-];
-for (const [kind, command, expect] of TS_610_SHELL) {
-  test(`C002-TS-610: the shell corpus holds a case of the kind "${kind}" (${command} → ${expect})`, () => {
-    const cases = raw("bash-corpus.json");
-    assert.ok(cases.some((c) => c["command"] === command && c["expect"] === expect && !("stdin" in c)), `${command} expecting ${expect}`);
+// C018-TC-043 (C018-TS-143), in place of C002-TS-610: the corpora hold a case of each kind, each row looked up by command (or path) and
+// decision. The fixture root {repo} stands for the spec's C:/repo, and {repo}/../fx-data and {repo}/../other-repo for C:/fx-data and
+// C:/other-repo, outside the root; C:/pkg and C:/p are names of the plugin package and stay as written.
+const inCorpus = (text: string) => text.split("C:/repo").join("{repo}").split("C:/fx-data").join("{repo}/../fx-data").split("C:/other-repo").join("{repo}/../other-repo");
+const ts143 = examples("C018-TS-143");
+ts143.rows.forEach((row) => {
+  const cell = (h: string) => row[ts143.header.indexOf(h)]!;
+  test(`C018-TS-143: the ${cell("corpus")} corpus holds a case of the kind "${cell("kind")}" (${cell("example")} → ${cell("decision")})`, () => {
+    const corpus = cell("corpus") === "path";
+    const field = corpus ? "path" : "command";
+    const cases = raw(corpus ? "path-corpus.json" : "bash-corpus.json");
+    const wanted = inCorpus(cell("example"));
+    assert.ok(cases.some((c) => c[field] === wanted && c["expect"] === cell("decision") && !("stdin" in c)), `${wanted} expecting ${cell("decision")}`);
   });
-}
+});
 
 test("the format check rejects an unknown field, an unknown category and a duplicate ID", () => {
   const base = { id: "BG-900", category: "sdd", tool: "Bash", agent: "architect:sdd-auditor", command: "sdd lint", expect: "allow" };

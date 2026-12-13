@@ -12099,7 +12099,8 @@ var WRITING_COMMANDS = [
   { name: "archive", when: "unless-dry-run", guard: "cwd" },
   { name: "extract-features", when: "always", guard: "cwd" },
   { name: "serena-config", when: "always", guard: "serena" },
-  { name: "serena-launch", when: "always", guard: "serena" },
+  // C018-IF-001, "Contract texts that change" (C002-IF-008 §1.2): denied in every form, reason of row 12 (C018-REQ-105).
+  { name: "serena-launch", when: "always", guard: "deny" },
   { name: "install copilot", when: "always", guard: "deny" },
   // CHG-004 (C004-IF-006 §1.2): `usage` appends baseline entries to .sdd/usage.jsonl whatever its options.
   { name: "usage", when: "always", guard: "cwd" },
@@ -12254,7 +12255,7 @@ function isArchitectAgent(input) {
 // src/hooks/guard-bash.ts
 var RULE_ALLOWLIST = "GUARD-BASH-001";
 var RULE_COMPOUND = "GUARD-BASH-002";
-var ALLOWED2 = "sdd … or node <path>/sdd.mjs … (not install; serena-config and serena-launch only with --user-data or a data folder outside the repository; --cwd of a writing subcommand only with a folder inside the repository), ripwire read verbs or the bounded default map, ast-grep run --pattern, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |";
+var ALLOWED2 = "sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with --user-data or a data folder outside the repository; no --cwd in .sdd/ or .claude/agent-memory/, and for a writing subcommand only one inside the repository), ripwire read verbs or the bounded default map on an existing file or folder of the repository outside .sdd/ and .claude/agent-memory/, ast-grep run --pattern on paths outside .sdd/ and .claude/agent-memory/, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |; in a session folder in .sdd/ or .claude/agent-memory/ only node <path>/sdd.mjs … as the first command";
 function dialectOf(toolName) {
   return toolName === "PowerShell" ? "powershell" : "bash";
 }
@@ -12399,26 +12400,24 @@ function writingCommand(args) {
   if (row3.when === "unless-dry-run") return args.includes("--dry-run") ? null : row3;
   return row3;
 }
-var SERENA_COMMANDS = ["serena-config", "serena-launch"];
+var SERENA_COMMANDS = ["serena-config"];
 var PLUGIN_DATA_LITERAL = /^(\$\{CLAUDE_PLUGIN_DATA\}|"\$\{CLAUDE_PLUGIN_DATA\}")$/;
 function unresolvable(folder) {
   return folder === "" || folder.startsWith("~") || /[$%`*?[\]]/.test(folder) || ambiguousWindowsPath(folder) !== null;
 }
-function serenaViolation(words, raw, cwd, dialect, expands) {
+function serenaViolation(words, raw, cwd, dialect, expands, twoStarts) {
   const allWords = cliArgs(words);
   const allRaw = bareSdd(words) ? raw.slice(1) : raw.slice(2);
   const dashdash = allWords.indexOf("--");
   const args = dashdash < 0 ? allWords : allWords.slice(0, dashdash);
   const sub = args.find((w) => SERENA_COMMANDS.includes(w));
   if (sub === void 0) return null;
-  const cannot = (word) => `sdd ${sub} with an argument the guard cannot resolve (${word})`;
+  const cannot = (word) => `sdd ${sub} with an argument the guard cannot resolve (${coded(word)}); give --user-data or a folder outside the repository`;
   let subSeen = false;
-  let readOnlySeen = false;
   let folder = null;
   for (let i = 0; i < args.length; i++) {
     const w = args[i];
     if (w === sub && !subSeen) subSeen = true;
-    else if (w === "--read-only" && sub === "serena-launch" && !readOnlySeen) readOnlySeen = true;
     else if (folder === null && (w === "--user-data" || !w.startsWith("-"))) folder = { word: w, raw: allRaw[i] };
     else return cannot(w);
   }
@@ -12431,9 +12430,17 @@ function serenaViolation(words, raw, cwd, dialect, expands) {
     target = value2;
   } else if (unresolvable(target)) return cannot(target);
   if (ambiguousWindowsPath(target) !== null) return cannot(target);
-  const at = locateInRepository(findRepositoryRoot(cwd), target, cwd);
-  if (at.insideWritten) return `sdd ${sub} with a data folder inside the repository (${at.written})`;
-  if (at.insideReal) return `sdd ${sub} with a data folder inside the repository (${at.real})`;
+  const root = findRepositoryRoot(cwd);
+  const realRoot = realPath(root);
+  const [first, second] = starts(cwd, twoStarts);
+  const lexical = normalisePath(target, { cwd: first });
+  const readingsOfRoot = [[lexical, root], [realPath(lexical), realRoot]];
+  if (second !== void 0) {
+    const after = normalisePath(target, { cwd: second });
+    if (after !== lexical) readingsOfRoot.push([after, realRoot], [realPath(after), realRoot]);
+  }
+  const inside = readingsOfRoot.find(([p, base]) => isInside(base, p));
+  if (inside !== void 0) return `sdd ${sub} with a data folder inside the repository (${coded(inside[0])}); give --user-data or a folder outside the repository`;
   return null;
 }
 function subcommandArgs(words) {
@@ -12441,8 +12448,15 @@ function subcommandArgs(words) {
   const dashdash = all.indexOf("--");
   return dashdash < 0 ? all : all.slice(0, dashdash);
 }
+var DENY_REASONS = {
+  install: "sdd install writes outside .sdd/; P-03 runs it in their own terminal",
+  "serena-launch": "sdd serena-launch starts Serena, which agents may not do; the host starts Serena from its own configuration"
+};
 function deniedCommand(words) {
-  return writingCommand(subcommandArgs(words))?.guard === "deny" ? "sdd install writes outside .sdd/; P-03 runs it in their own terminal" : null;
+  const args = subcommandArgs(words);
+  if (args.includes("serena-launch")) return DENY_REASONS["serena-launch"];
+  const row3 = writingCommand(args);
+  return row3?.guard === "deny" ? DENY_REASONS[row3.name.split(" ")[0]] ?? `sdd ${row3.name} is denied in every form` : null;
 }
 function cwdWords(args) {
   const found = [];
@@ -12832,7 +12846,7 @@ function decideBash(input, options2 = {}) {
   }
   if (bad) return deny(RULE_COMPOUND, tool, cmd, `piped segment "${bad.words.join(" ")}" is not a pipe-only entry`);
   if (entry) {
-    const violation = deniedCommand(first.words) ?? serenaViolation(first.words, first.raw, cwd, dialect, shell) ?? cwdViolation(first.words, cwd, twoStarts);
+    const violation = deniedCommand(first.words) ?? serenaViolation(first.words, first.raw, cwd, dialect, shell, twoStarts) ?? cwdViolation(first.words, cwd, twoStarts);
     if (violation !== null) return deny(RULE_ALLOWLIST, tool, cmd, violation);
   }
   if (shell) {

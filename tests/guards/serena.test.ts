@@ -37,11 +37,12 @@ test("the deny reasons name the subcommand and the resolved folder or the unreso
   const inside = decide("Bash", `sdd serena-config ${repo}/src`);
   assert.ok(!inside.allow && inside.message.startsWith("GUARD-BASH-001: "), JSON.stringify(inside));
   assert.ok(!inside.allow && inside.message.includes(`sdd serena-config with a data folder inside the repository (`), JSON.stringify(inside));
+  // C018-T-010: serena-launch is refused with row 12 whatever its other words (C018-REQ-105).
   const shape = decide("Bash", "sdd serena-launch --user-data --cwd . -- start-mcp-server");
-  assert.ok(!shape.allow && shape.message.includes("sdd serena-launch with an argument the guard cannot resolve (--cwd)"), JSON.stringify(shape));
+  assert.ok(!shape.allow && shape.message.includes("sdd serena-launch starts Serena, which agents may not do; the host starts Serena from its own configuration"), JSON.stringify(shape));
   const unset = decide("Bash", 'sdd serena-config "${CLAUDE_PLUGIN_DATA}"');
   assert.ok(!unset.allow && unset.message.includes("sdd serena-config with an argument the guard cannot resolve (${CLAUDE_PLUGIN_DATA}"), JSON.stringify(unset));
-  assert.ok(!unset.allow && unset.message.includes("(not install; serena-config and serena-launch only with --user-data or a data folder outside the repository; --cwd of"), JSON.stringify(unset));
+  assert.ok(!unset.allow && unset.message.includes("(not install or serena-launch; serena-config only with --user-data or a data folder outside the repository; no --cwd in"), JSON.stringify(unset));
 });
 
 test("without a shell (the sdd MCP server's run_command) the ${CLAUDE_PLUGIN_DATA} literal is denied even when the variable is set", () => {

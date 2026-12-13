@@ -142,11 +142,11 @@ test("C002-REQ-207 @mode-native: the bash rules are generated from the guard's a
 
   // The forms the generated agents send are allowed and agree with the guard; what the guard refuses and a glob can name is denied.
   const guard = (command: string) => decideBash({ hook_event_name: "PreToolUse", agent_type: "architect:sdd-planner", tool_name: "Bash", tool_input: { command }, cwd: root }).allow;
-  for (const cmd of ["sdd lint 002", "git log --oneline -5", "node --version", "node -v", "ripwire --for=x --max-tokens=2000", "ripwire . --max-tokens=4000", "ast-grep run --pattern 'f($A)' --lang ts", "sdd serena-config --user-data", "sdd serena-launch --user-data --read-only -- start-mcp-server --context ide", "sdd serena-launch --user-data -- start-mcp-server"]) {
+  for (const cmd of ["sdd lint 002", "git log --oneline -5", "node --version", "node -v", "ripwire --for=x --max-tokens=2000", "ripwire . --max-tokens=4000", "ast-grep run --pattern 'f($A)' --lang ts", "sdd serena-config --user-data"]) {
     assert.equal(decide(generated, cmd), "allow", cmd);
     assert.equal(guard(cmd), true, `the guard allows ${cmd}`);
   }
-  for (const cmd of ["npm install", "rm -rf src", "Remove-Item -Recurse src", "git log -o out.txt", "git diff --output=x", "git log --ext-diff", "ast-grep run --pattern x --rewrite y", "ast-grep run --pattern x -U", "ast-grep run src", "sdd install copilot", "sdd trace 001 --write --cwd ../other-repo", "sdd serena-config ./data", "curl http://x", "ripwire . --token-budget=4000"]) {
+  for (const cmd of ["npm install", "rm -rf src", "Remove-Item -Recurse src", "git log -o out.txt", "git diff --output=x", "git log --ext-diff", "ast-grep run --pattern x --rewrite y", "ast-grep run --pattern x -U", "ast-grep run src", "sdd install copilot", "sdd trace 001 --write --cwd ../other-repo", "sdd serena-config ./data", "curl http://x", "ripwire . --token-budget=4000", "sdd serena-launch --user-data --read-only -- start-mcp-server --context ide", "sdd serena-launch --user-data -- start-mcp-server"]) {
     assert.equal(decide(generated, cmd), "deny", cmd);
     assert.equal(guard(cmd), false, `the guard denies ${cmd}`);
   }
@@ -397,6 +397,19 @@ test("glob gaps: the native rules list the guard rules a glob cannot follow (C00
   for (const needle of ["links resolved", "redirection", "trailing ;", "pipe position", "script form", "--cwd", "ripwire", "PowerShell"])
     assert.ok(GLOB_GAPS.some((g) => g.rule.includes(needle)), needle);
 });
+
+for (const [command, decision] of [
+  ["sdd serena-launch", "deny"],
+  ["sdd serena-launch --user-data -- start-mcp-server", "deny"],
+  ["sdd serena-launch --user-data --read-only -- start-mcp-server", "deny"],
+  ["sdd serena-launch C:/fx-data -- start-mcp-server", "deny"],
+  ["sdd serena-config --user-data", "allow"],
+  ["sdd serena-config ./data", "deny"],
+] as const) {
+  test(`C018-TS-125 (C018-TC-025): the bash rules of OpenCode decide ${command} → ${decision}`, () => {
+    assert.equal(decide(bashRules().map((r): [string, string] => [r.pattern, r.action]), command), decision);
+  });
+}
 
 test("C018-TS-111 (C018-TC-011): the table of gaps holds a row for the session folder of C018-REQ-102, with glob none and effect false allow", () => {
   const row = globGaps("native-permissions").find((g) => g.rule.includes("C018-REQ-102"));

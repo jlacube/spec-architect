@@ -332,11 +332,10 @@
         { "pattern": "ast-grep * -U*", "action": "deny" },
         { "pattern": "ast-grep * --update-all*", "action": "deny" },
         { "pattern": "ast-grep * -i*", "action": "deny" },
+        { "pattern": "sdd serena-launch *", "action": "deny" },
         { "pattern": "sdd install *", "action": "deny" },
         { "pattern": "sdd serena-config *", "action": "deny" },
-        { "pattern": "sdd serena-launch *", "action": "deny" },
         { "pattern": "sdd serena-config --user-data", "action": "allow" },
-        { "pattern": "sdd serena-launch --user-data *", "action": "allow" },
         { "pattern": "sdd *--cwd*", "action": "deny" }
       ],
       "external_directory": "deny",

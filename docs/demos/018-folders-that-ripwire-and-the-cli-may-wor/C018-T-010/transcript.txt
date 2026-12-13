@@ -1,0 +1,16 @@
+# Demo run of C018-T-010 (M3), 2026-12-13, REF-WIN, Node v22.22.3, run before the task commit
+# Each call is a file outside the repository, given to `node plugins/architect/scripts/sdd.mjs guard-bash` on standard input from the
+# repository root (<root>), with cwd <root>, agent architect:sdd-conductor. The hook decides; nothing runs.
+
+## Step 1
+$ node plugins/architect/scripts/sdd.mjs guard-bash < call-1.json    (Bash: sdd serena-launch --user-data -- start-mcp-server)
+GUARD-BASH-001: Bash on "sdd serena-launch --user-data -- start-mcp-server" denied — sdd serena-launch starts Serena, which agents may not do; the host starts Serena from its own configuration. Allowed: sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with --user-data or a data folder outside the repository; no --cwd in .sdd/ or .claude/agent-memory/, and for a writing subcommand only one inside the repository), ripwire read verbs or the bounded default map on an existing file or folder of the repository outside .sdd/ and .claude/agent-memory/, ast-grep run --pattern on paths outside .sdd/ and .claude/agent-memory/, git log|show|diff|blame|ls-files|rev-parse|status|grep, version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version); head -n N, tail -n N, wc -l, sort, uniq only after |; in a session folder in .sdd/ or .claude/agent-memory/ only node <path>/sdd.mjs … as the first command.
+[exit 2]
+The list after "Allowed:" equals the spec's "Summary after "Allowed:"": yes
+Expected: exit code 2; the reason is row 12, and the list after "Allowed:" is the text of "Summary after "Allowed:""
+
+## Step 2
+$ node plugins/architect/scripts/sdd.mjs guard-bash < call-2.json    (Bash: sdd serena-config --user-data)
+(no output)
+[exit 0]
+Expected: exit code 0

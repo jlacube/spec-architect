@@ -33,8 +33,12 @@ interface SpecRow {
 function specRows(): SpecRow[] {
   const chg004 = tableRows("004", "C004-IF-006");
   for (const name of Object.keys(PENDING_SPEC_ROWS)) assert.ok(chg004.some((r) => r.name === name), `${name} is pending but not in C004-IF-006 §1.2`);
-  return [...tableRows("002", "C002-IF-008"), ...chg004.filter((r) => PENDING_SPEC_ROWS[r.name] === undefined)];
+  return [...tableRows("002", "C002-IF-008").map((r) => ({ ...r, ...SPEC_OVERRIDES[r.name] })), ...chg004.filter((r) => PENDING_SPEC_ROWS[r.name] === undefined)];
 }
+
+// Rows of the archived C002-IF-008 §1.2 that a later change's delta replaces; the archive stays as it is. C018-IF-001, "Contract texts
+// that change" (C002-IF-008 §1.2): the row serena-launch reads "deny GUARD-BASH-001, reason of row 12, in every form" (C018-REQ-105).
+const SPEC_OVERRIDES: Record<string, Partial<SpecRow>> = { "serena-launch": { guard: "deny" } };
 
 function tableRows(nnn: string, label: string): SpecRow[] {
   const text = readFileSync(specFile(nnn, "10-spec/50-interfaces/hooks-contract-delta.md"), "utf8").replace(/\r\n/g, "\n");
@@ -81,7 +85,9 @@ test("every writing-command entry names a COMMANDS row, which takes its writes p
   assert.equal(COMMANDS.find((c) => c.name === "status")?.writes, "with-write");
 });
 
-test("C002-TS-636: the shell corpus holds, per writing subcommand under the --cwd rule, a case, one with --cwd outside (deny) and one inside (allow); install copilot is denied in each", () => {
+// C018-TS-144 (C018-TC-044), in place of C002-TS-636: for each writing subcommand a case that runs it and one with --cwd outside the
+// repository root that expects deny with GUARD-BASH-001; the rows under the --cwd rule also one without --cwd (allow) and one inside.
+test("C018-TS-144: the shell corpus holds, per writing subcommand, a case and one with --cwd outside (deny); the --cwd rows one inside (allow); the deny rows (install copilot, serena-launch) are denied in each", () => {
   const cases = loadBashCorpus().filter((c) => typeof c.command === "string" && c.stdin === undefined);
   const runs = (command: string, w: WritingCommand) => {
     const words = command.split(" ");
@@ -103,6 +109,12 @@ test("C002-TS-636: the shell corpus holds, per writing subcommand under the --cw
     if (!mine.some((c) => !(c.command as string).includes("--cwd") && c.expect === "deny" && c.rule === "GUARD-BASH-001")) missing.push(`${w.name}: no case without --cwd`);
     if (!mine.some((c) => (c.command as string).includes("--cwd {repo}/../") && c.expect === "deny" && c.rule === "GUARD-BASH-001")) missing.push(`${w.name}: no --cwd outside case`);
     if (mine.some((c) => c.expect !== "deny")) missing.push(`${w.name}: a case is not denied`);
+  }
+  // The row under the Serena rule (serena-config): a case that runs it and one with --cwd outside the root, denied (C018-TS-144).
+  for (const w of WRITING_COMMANDS.filter((x) => x.guard === "serena")) {
+    const mine = cases.filter((c) => runs(c.command as string, w));
+    if (mine.length === 0) missing.push(`${w.name}: no case`);
+    if (!mine.some((c) => (c.command as string).includes("--cwd {repo}/../") && c.expect === "deny" && c.rule === "GUARD-BASH-001")) missing.push(`${w.name}: no --cwd outside case`);
   }
   assert.deepEqual(missing, []);
   // BG-019 stays allow: a subcommand that writes no file keeps --cwd unrestricted.
@@ -132,7 +144,7 @@ test("the deny names the subcommand and the resolved folder; letter case and dri
     if (!d.allow) {
       assert.ok(d.message.startsWith("GUARD-BASH-001: "), d.message);
       assert.ok(d.message.includes(`sdd change stop with --cwd outside the repository (`), d.message);
-      assert.ok(d.message.includes("; --cwd of a writing subcommand only with a folder inside the repository)"), d.message);
+      assert.ok(d.message.includes("; no --cwd in .sdd/ or .claude/agent-memory/, and for a writing subcommand only one inside the repository)"), d.message);
     }
     const u = decide("Bash", "sdd init --cwd ~/x");
     assert.ok(!u.allow && u.message.includes("sdd init with a --cwd the guard cannot resolve (~/x)"), JSON.stringify(u));
