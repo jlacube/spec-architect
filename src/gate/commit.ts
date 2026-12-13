@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync, readdirSync, type Stats } from "node:fs";
 import { join, relative } from "node:path";
 import { CliError } from "../cli/errors.ts";
-import { GIT, HEAD, sameName } from "../io/agent-folder.ts";
+import { coded, GIT, HEAD, sameName } from "../io/agent-folder.ts";
 import { nativeExecutable } from "../io/paths.ts";
 
 /**
@@ -28,7 +28,8 @@ const refuse = (reason: string) => new CliError("ERR-CLI-018", { reason });
  * `HEAD` when it is a file or a link, ends the walk with row 19; a folder that cannot be read ends it with row 20 (fail closed).
  */
 function walkChange(root: string, changeDir: string): void {
-  const shown = (p: string) => relative(root, p).split("\\").join("/");
+  // <entry>: relative to the workspace root, with `/`, and with what does not show coded (spec, "Refusal texts", placeholders).
+  const shown = (p: string) => coded(relative(root, p).split("\\").join("/"));
   const walk = (dir: string): void => {
     let names: string[];
     try {

@@ -43,6 +43,15 @@ test("names in code-point order: \\u{E000}/HEAD before \\u{10000}/.git", () => {
   });
 });
 
+// The placeholder <entry> shows a control character or white space other than a space by its code (spec, "Refusal texts"; review of
+// C018-T-013, step 7): U+FEFF is default-ignorable, so "<U+FEFF>.git" counts as .git and is named as "U+FEFF.git".
+test("the entry of row 19 is shown with U+FEFF coded", () => {
+  withChange((root, dir) => {
+    mkdirSync(join(dir, "﻿.git"));
+    assert.equal(reason(root, dir), "the change folder holds .sdd/001-x/U+FEFF.git, with which git takes a folder for a repository; move it out of the change folder");
+  });
+});
+
 test("a folder HEAD is entered and not refused", () => {
   withChange((root, dir) => {
     mkdirSync(join(dir, "HEAD"));

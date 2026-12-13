@@ -13935,7 +13935,7 @@ function git(root, args) {
 }
 var refuse2 = (reason) => new CliError("ERR-CLI-018", { reason });
 function walkChange(root, changeDir) {
-  const shown2 = (p) => relative2(root, p).split("\\").join("/");
+  const shown2 = (p) => coded(relative2(root, p).split("\\").join("/"));
   const walk2 = (dir2) => {
     let names;
     try {
