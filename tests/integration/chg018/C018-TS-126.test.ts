@@ -10,6 +10,15 @@ const copilotWrite = copilotWriter();
 const serverWrite = serverWriter(() => fill("{repo}"));
 const { header, rows } = examples("C018-TS-126");
 
+// The placeholder <segment> shows a control character or white space other than a space by its code (spec, "Refusal texts"): U+FEFF
+// is default-ignorable, so ".g<U+FEFF>it" counts as .git, and the reason names it as `.gU+FEFFit` (review of C018-T-013, step 7).
+test("C018-TS-126 — the reason shows the segment with U+FEFF coded", () => {
+  const repo = fill("{repo}");
+  const d = claudeWrite(repo, fill("{repo}/.sdd/018-x/.g﻿it/config"));
+  assert.equal(d.rule, "GUARD-PATH-001", d.message);
+  assert.equal(reasonOf(d.message), refusalRow(16).reason.replace("<segment>", ".gU+FEFFit"));
+});
+
 rows.forEach((row, i) => {
   const cell = (h: string) => row[header.indexOf(h)]!;
   test(`C018-TS-126 row ${i + 1} — ${cell("path")}: row ${cell("row")} with the name ${cell("segment")}`, async () => {

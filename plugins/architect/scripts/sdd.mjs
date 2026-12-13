@@ -12131,6 +12131,9 @@ function fold(s) {
   }
   return out;
 }
+function coded(text) {
+  return [...text].map((c) => c !== " " && /[\s\u0085\u0000-\u001f\u007f-\u009f]/.test(c) ? "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") : c).join("");
+}
 var sameName = (segment, name) => fold(segment) === fold(name);
 var segments = (path) => path.split("/").filter((s) => s !== "");
 function inAgentFolder(path) {
@@ -12377,9 +12380,6 @@ function workspaceRootsOutside(words, cwd, twoStarts) {
       return root !== null && firstInAgentFolder(readings(root, root, false)) === null;
     })
   );
-}
-function coded(path) {
-  return [...path].map((c) => c !== " " && (SPACE.test(c) || CONTROL.test(c)) ? "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0") : c).join("");
 }
 function bareSdd(words) {
   return words[0] === "sdd";
@@ -12876,10 +12876,10 @@ function gitName(readings2) {
   for (const reading of readings2) {
     const segments2 = reading.split("/").filter((s) => s !== "");
     for (const [k, segment] of segments2.entries()) {
-      if (sameName(segment, GIT)) return `the name ${segment} counts as .git, which makes git take the folder that holds it for a repository; write under another name`;
+      if (sameName(segment, GIT)) return `the name ${coded(segment)} counts as .git, which makes git take the folder that holds it for a repository; write under another name`;
       if (k < segments2.length - 1) continue;
-      if (sameName(segment, HEAD)) return `the file name ${segment} counts as HEAD, which makes git take its folder for a repository; write under another name`;
-      if (sameName(segment, GITATTRIBUTES)) return `the file name ${segment} counts as .gitattributes, which git reads for every file below its folder; write under another name`;
+      if (sameName(segment, HEAD)) return `the file name ${coded(segment)} counts as HEAD, which makes git take its folder for a repository; write under another name`;
+      if (sameName(segment, GITATTRIBUTES)) return `the file name ${coded(segment)} counts as .gitattributes, which git reads for every file below its folder; write under another name`;
     }
   }
   return null;

@@ -10,7 +10,7 @@
 // The allowed folder must not be (or lie behind) a link, nor the target be an existing hard-linked file.
 // Ambiguous Windows names (trailing dot or space, colons, device names, drive-relative paths) are denied. When in doubt the guard denies (fail closed).
 import { statSync } from "node:fs";
-import { GIT, GITATTRIBUTES, HEAD, sameName } from "../io/agent-folder.ts";
+import { coded, GIT, GITATTRIBUTES, HEAD, sameName } from "../io/agent-folder.ts";
 import { ambiguousWindowsPath, normalisePath, pathKey, physicalPath, realPath } from "../io/paths.ts";
 import { findWorkspace } from "../workspace/find.ts";
 import { isArchitectAgent, type HookInput } from "./input.ts";
@@ -53,10 +53,11 @@ function gitName(readings: readonly string[]): string | null {
   for (const reading of readings) {
     const segments = reading.split("/").filter((s) => s !== "");
     for (const [k, segment] of segments.entries()) {
-      if (sameName(segment, GIT)) return `the name ${segment} counts as .git, which makes git take the folder that holds it for a repository; write under another name`;
+      // The segment as the path spells it, with what does not show coded (spec, "Refusal texts", placeholders).
+      if (sameName(segment, GIT)) return `the name ${coded(segment)} counts as .git, which makes git take the folder that holds it for a repository; write under another name`;
       if (k < segments.length - 1) continue;
-      if (sameName(segment, HEAD)) return `the file name ${segment} counts as HEAD, which makes git take its folder for a repository; write under another name`;
-      if (sameName(segment, GITATTRIBUTES)) return `the file name ${segment} counts as .gitattributes, which git reads for every file below its folder; write under another name`;
+      if (sameName(segment, HEAD)) return `the file name ${coded(segment)} counts as HEAD, which makes git take its folder for a repository; write under another name`;
+      if (sameName(segment, GITATTRIBUTES)) return `the file name ${coded(segment)} counts as .gitattributes, which git reads for every file below its folder; write under another name`;
     }
   }
   return null;

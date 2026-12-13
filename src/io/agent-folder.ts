@@ -41,6 +41,14 @@ export function fold(s: string): string {
   return out;
 }
 
+/**
+ * A name or path for a reason (spec, "Refusal texts", placeholders): each control character and each white space other than a space
+ * shown by its code, as `U+FEFF`, so that a message stays one line and shows what does not show. One function for the three writers.
+ */
+export function coded(text: string): string {
+  return [...text].map((c) => (c !== " " && /[\s\u0085\u0000-\u001f\u007f-\u009f]/.test(c) ? "U+" + c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0") : c)).join("");
+}
+
 /** True when the segment counts as the name (C018-ADR-001, item 2). */
 export const sameName = (segment: string, name: string): boolean => fold(segment) === fold(name);
 

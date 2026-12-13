@@ -26,7 +26,7 @@
 // literal is denied like any other unresolvable folder, and no word is denied for what a shell would do.
 import { findWorkspace } from "../workspace/find.ts";
 import { WRITING_COMMANDS, type WritingCommand } from "../cli/writing-commands.ts";
-import { firstInAgentFolder, inLinkedAgentFolder, readings, starts } from "../io/agent-folder.ts";
+import { coded, firstInAgentFolder, inLinkedAgentFolder, readings, starts } from "../io/agent-folder.ts";
 import { existsSync } from "node:fs";
 import { ambiguousWindowsPath, IS_WINDOWS, isCommand, isInside, normalisePath, realPath } from "../io/paths.ts";
 import { findRepositoryRoot } from "../io/repo-root.ts";
@@ -194,10 +194,6 @@ function workspaceRootsOutside(words: string[], cwd: string, twoStarts: boolean)
   );
 }
 
-/** A path for a reason: each control character and each white space other than a space shown by its code (C018 "Refusal texts"). */
-function coded(path: string): string {
-  return [...path].map((c) => (c !== " " && (SPACE.test(c) || CONTROL.test(c)) ? "U+" + c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0") : c)).join("");
-}
 
 /** `sdd …` with `sdd` as the whole first word (C002-REQ-503): the sdd that PATH resolves, as for git. */
 function bareSdd(words: string[]): boolean {
