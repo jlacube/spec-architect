@@ -32,7 +32,24 @@ three** readings of the path:
 It also denies: an allowed folder that is itself (or lies behind) a link; existing files with more
 than one hard link; ambiguous Windows names (trailing dot or space, alternate data streams,
 `CON`/`NUL`/`COM1` device names, drive-relative `C:x`); device and UNC paths; malformed input. When
-in doubt it denies. A denial exits 2 with a message the agent sees:
+in doubt it denies.
+
+It also denies a write whose path, in any of the three readings, has a segment `.git` anywhere, or `HEAD` or
+`.gitattributes` as its last segment (CHG-018): git would take the folder that holds such an entry for a
+repository, or read its attributes. The names are compared in any letter case, also with characters that do
+not show (such as a zero-width space) and with letters outside ASCII whose capital is the letter of the name
+(`ı`, `ſ`); a folder `head` on the way and names that only hold these names (`HEAD.md`, `.github`, `.gitkeep`)
+stay allowed. The same rule holds for the Copilot guard hook and the write tool of the sdd MCP server.
+
+Two subcommands of the sdd CLI refuse in the same spirit, for every caller (CHG-018):
+
+- `sdd gate approve --commit` refuses (`ERR-CLI-018`), before any git call and before the approval is recorded,
+  while the change folder holds an entry `.git` of any kind or a file or link `HEAD`, at any depth, or a folder it
+  cannot read. Move the entry out of the change folder, or approve without `--commit`.
+- `sdd archive`, also with `--dry-run`, refuses (`ERR-CLI-009`) a lite change whose `capability` holds `/`, `\` or
+  `:`, which would place the living file outside `.sdd/_living/`. Give a name of one segment.
+
+A denial exits 2 with a message the agent sees:
 
 ```text
 GUARD-PATH-001: Write on C:/repo/src/app.ts denied — the path is outside .sdd/. Allowed: files under C:/repo/.sdd/ and C:/repo/.claude/agent-memory/architect-sdd-spec-writer/ (Architect agents write only inside .sdd/ and their own memory folder).
@@ -55,21 +72,35 @@ A PreToolUse hook on Bash and PowerShell. A quote-aware tokeniser splits the com
   - `node <path>/sdd.mjs …` — but not an `sdd.mjs` below a folder `.sdd/` or `.claude/agent-memory/`, of
     this repository or of another one (the places where agents can write, so a planted script cannot
     run), and not a path built from variables or wildcards;
-  - `ripwire [<path>] <one read verb> [bounding flags] [--json]` — never the span-editing verbs;
-  - `ast-grep run --pattern … [--lang] [paths] [--json]` — never `--rewrite`, `-U`, `-i`;
+  - `ripwire [<path>] <one read verb> [bounding flags] [--json]` — never the span-editing verbs. The path
+    must name an existing file or folder of the repository outside `.sdd/` and `.claude/agent-memory/`, as
+    written, after links, and with each link resolved before the `..` that follows it (CHG-018), so a place
+    outside the repository, a path that names nothing and a web address (`https://…`, `git@…`, `host:path`,
+    refused as such) do not pass;
+  - `ast-grep run --pattern … [--lang] [paths] [--json]` — never `--rewrite`, `-U`, `-i`; no path in
+    `.sdd/` or `.claude/agent-memory/` (CHG-018);
   - `git log|show|diff|blame|ls-files|rev-parse|status|grep …` — but not with the options that write a
     file or start a program, in any spelling that git accepts (shortened, joined with other options,
     with `=` or a separate value): `--output`, `--ext-diff` and, for `git grep`, `-O` with its long
     name `--open-files-in-pager`;
   - version probes (`node -v`, `node --version`, `git --version`, …);
-  - bare `sdd …`, the npm-installed CLI (CHG-002, C002-REQ-503); a writing `sdd` subcommand may use
-    `--cwd` only with a folder inside the repository (C002-REQ-521).
+  - bare `sdd …`, the npm-installed CLI (CHG-002, C002-REQ-503). No `sdd` command takes a folder in
+    `.sdd/` or `.claude/agent-memory/` as `--cwd`, whatever the subcommand (CHG-018): name a change by
+    `--change <NNN>` and a task by its full ID `C<NNN>-T-<nnn>`. A writing subcommand may use `--cwd` only
+    with a folder inside the repository (C002-REQ-521). `sdd install` and `sdd serena-launch` are refused in
+    every form: the host starts Serena from its own configuration, agents do not. `sdd serena-config` (with
+    `--user-data` or a data folder outside the repository) is the one allowed writer of a file outside the
+    repository, and that file's name and content are fixed.
+- **Session folder (CHG-018).** In a session that starts in `.sdd/` or `.claude/agent-memory/`, or below them,
+  only `node <path>/sdd.mjs …` passes as the first command, and only where the workspace that the CLI finds
+  from there lies outside those folders. Start the session in the root of the repository.
 - **Later pipe segments** may only be `head`, `tail`, `wc -l`, `sort`, `uniq` (with safe flags).
 - **The words judged are the words that run (GUARD-BASH-001).** A word that the shell would rewrite (a
   variable, a wildcard, a brace group, a leading `~` or `#`, …) is denied in Bash and PowerShell unless it
   is quoted as the message says; for the few that no quotes keep, the message says what to do instead. On
   Windows a path that Git Bash can change, such as one with a leading `/`, is denied where the guard
-  judges a path (the script, `--cwd` of a writing subcommand, Serena's data folder): type it as `C:/…`.
+  judges a path (the script, every `--cwd`, Serena's data folder, the ripwire path and the ast-grep
+  paths): type it as `C:/…`.
 
 **Limits.** The guard sees the words of a command and nothing else:
 
@@ -125,3 +156,19 @@ the test process and every CLI child process; any attempt is recorded and fails 
 - Reading: agents may read the whole repository (they need to, to understand it).
 - The plugin's MCP servers are read-only by configuration (Serena in a read-only mode), not by the
   hooks.
+- Programs that you have set up: those that your git configuration names, the hooks and the signing of the
+  real repository, and the tools that such a hook starts. Such a tool may read a settings file below `.sdd/`
+  that an agent wrote. What you can do: let such a hook leave `.sdd/` out.
+- The Serena that the host starts on the whole repository. Measured (record S-10, fact 3): Serena indexes a
+  code file below `.sdd/` and does not ignore it; it did not read a package file or a TypeScript settings file
+  there and started no program. What you can do: add `.sdd/` to the ignored paths of Serena's project
+  configuration.
+- `.gitattributes` files on the way to a path that an agent gives git in a session folder that is no agent
+  folder: git reads them as usual. They can name only programs that you have set up, and agents cannot write
+  a new one (section 3). What you can do: review the `.gitattributes` files of your repository.
+- A reading `sdd` subcommand with a `--cwd` outside the repository stays allowed: it reads there. What you can
+  do: deny such commands in your host's permission settings if agents should not read other folders.
+- On macOS, a spelling that a file system there opens as one of the names `.sdd`, `.claude`, `agent-memory`,
+  `.git`, `HEAD` or `.gitattributes`, and that the guards' comparison of names misses: no record of CHG-018
+  measured it, so the guards may allow it. What you can do: on macOS, look at what agents wrote below
+  `.sdd/` (`git status`) before you commit.

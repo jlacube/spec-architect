@@ -4,6 +4,20 @@ All notable changes to the Architect plugin suite (`plugins/architect`, `archite
 follow semantic versioning; `0.0.x` were development installs (C001-M-1 … M-6), `0.1.0` is the first
 release of CHG-001 (`.sdd/001-architect-agent-suite/20-plan/75-rollout.md`).
 
+## 0.2.0 — not yet released
+
+The release notes of CHG-004 complete this entry (C004-T-049).
+
+### Changed
+
+- **Folders that ripwire and the CLI may work in** (CHG-018, `.sdd/018-folders-that-ripwire-and-the-cli-may-wor/`):
+  Architect agents can no longer give a folder in `.sdd/` or `.claude/agent-memory/` as `--cwd`; run any command but
+  `node <path>/sdd.mjs …` in a session that starts in such a folder; give ripwire a path outside the repository, one
+  that names nothing or a web address; give ast-grep a path in such a folder; run `sdd serena-launch`; or write a
+  `.git`, `HEAD` or `.gitattributes`. The sdd CLI refuses `gate approve --commit` while the change folder holds a
+  `.git` or `HEAD` entry, and `archive` for a lite `capability` with `/`, `\` or `:`. `SAFETY.md` states the rules
+  and the limits.
+
 ## 0.1.1 — release commit `2fec7a8` (2026-11-18, not yet tagged)
 
 Patch release of CHG-005 "0.1.1 fixes" (`.sdd/005-0-1-1-fixes/`): the known gaps of 0.1.0 (CHG-001 defects D-032,
