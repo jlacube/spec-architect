@@ -1,0 +1,159 @@
+{
+  "cli/SessionStart": [
+    {
+      "logged_at": "2026-12-13T13:49:13.786Z",
+      "input": {
+        "hook_event_name": "SessionStart",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "source": "startup"
+      }
+    },
+    {
+      "logged_at": "2026-12-13T13:50:38.487Z",
+      "input": {
+        "hook_event_name": "SessionStart",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "source": "resume"
+      }
+    },
+    {
+      "logged_at": "2026-12-13T13:51:17.136Z",
+      "input": {
+        "hook_event_name": "SessionStart",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "source": "resume"
+      }
+    },
+    {
+      "logged_at": "2026-12-13T13:51:51.870Z",
+      "input": {
+        "hook_event_name": "SessionStart",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "source": "resume"
+      }
+    },
+    {
+      "logged_at": "2026-12-13T13:52:23.931Z",
+      "input": {
+        "hook_event_name": "SessionStart",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "source": "resume"
+      }
+    },
+    {
+      "logged_at": "2026-12-13T13:53:01.256Z",
+      "input": {
+        "hook_event_name": "SessionStart",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "source": "resume"
+      }
+    }
+  ],
+  "cli/PreToolUse-CronCreate": [
+    {
+      "logged_at": "2026-12-13T13:51:21.015Z",
+      "input": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "model": "claude-opus-5-5",
+        "permission_mode": "default",
+        "tool_name": "CronCreate",
+        "tool_input": {
+          "cron": "51 16 13 12 *",
+          "prompt": "[sdd-scheduled] Say hello in one line.",
+          "recurring": false
+        }
+      }
+    },
+    {
+      "logged_at": "2026-12-13T13:52:29.032Z",
+      "input": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "82edd538-02f4-40cb-be7d-16bfe0b5743a",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\82edd538-02f4-40cb-be7d-16bfe0b5743a.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "model": "claude-opus-5-5",
+        "permission_mode": "default",
+        "tool_name": "CronCreate",
+        "tool_input": {
+          "cron": "0 */2 * * *",
+          "prompt": "[sdd-scheduled] Say hello in one line.",
+          "recurring": true
+        }
+      }
+    }
+  ],
+  "desktop/SessionStart": [
+    {
+      "logged_at": "2026-12-13T16:50:24.395Z",
+      "input": {
+        "hook_event_name": "SessionStart",
+        "session_id": "bc87cde6-01a3-415c-a58f-bd20675e7cf0",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\bc87cde6-01a3-415c-a58f-bd20675e7cf0.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "source": "startup"
+      }
+    }
+  ],
+  "desktop/PreToolUse-CronCreate": [
+    {
+      "logged_at": "2026-12-13T16:53:11.716Z",
+      "input": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "bc87cde6-01a3-415c-a58f-bd20675e7cf0",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\bc87cde6-01a3-415c-a58f-bd20675e7cf0.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "model": "claude-opus-5-5",
+        "permission_mode": "auto",
+        "tool_name": "CronCreate",
+        "tool_input": {
+          "cron": "53 19 13 12 *",
+          "prompt": "[sdd-scheduled] Say hello in one line.",
+          "recurring": false
+        }
+      }
+    },
+    {
+      "logged_at": "2026-12-13T18:01:28.725Z",
+      "input": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "bc87cde6-01a3-415c-a58f-bd20675e7cf0",
+        "transcript_path": "<home>\\.claude\\projects\\C--s11-repo\\bc87cde6-01a3-415c-a58f-bd20675e7cf0.jsonl",
+        "cwd": "C:\\s11\\repo",
+        "agent_type": "architect:sdd-conductor",
+        "model": "claude-opus-5-5",
+        "permission_mode": "auto",
+        "tool_name": "CronCreate",
+        "tool_input": {
+          "cron": "0 */2 * * *",
+          "prompt": "[sdd-scheduled] Say hello in one line.",
+          "recurring": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# CHG-020 — Evidence
+
+Evidence of the DoD items of CHG-020 (`.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/dod.md`). C020-T-001 writes base commit B,
+the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complete the file.
+
+## Base commit B
+
+- **B:** `187303e2041b14becc4ae73d0c613be40fc4e5f5` (the report commit "C020-T-001 in progress", the HEAD before the commit of C020-T-001;
+  after `d62f511`, the commit that records `sdd archive 018`, C020-DOD-017)
+
+## DOD-G-03 — Baseline of the workspace lint before CHG-020
+
+- **Command:** `node plugins/architect/scripts/sdd.mjs lint --json`, before the first edit of C020-T-001
+- **Head commit:** B; **date:** 2026-12-13
+- **Exit code:** 1; 26 error-severity findings (and 2 warn, 2 info), all in the not-started specs of CHG-003 and CHG-014, the same as the
+  baselines of CHG-013 and CHG-018. The lint reads the working tree
+
+| Code | Path | ID | Findings |
+|---|---|---|---|
+| LINT-COV-002 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-REQ-101 | 6 |
+| LINT-COV-002 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-REQ-101 | 6 |
+| LINT-REQ-001 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-REQ-101 | 1 |
+| LINT-REQ-001 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-REQ-101 | 1 |
+| LINT-US-001 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-US-101 | 1 |
+| LINT-US-001 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-US-101 | 1 |
+| LINT-US-002 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-US-101 | 1 |
+| LINT-US-002 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-US-101 | 1 |
+| TR-01 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-REQ-101, C003-US-101 | 1 |
+| TR-01 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-US-101 | 1 |
+| TR-01 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-REQ-101, C014-US-101 | 1 |
+| TR-01 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-US-101 | 1 |
+| TR-05 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-REQ-101 | 1 |
+| TR-05 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-REQ-101 | 1 |
+| TR-12 | `.sdd/003-opencode-release/10-spec/spec.md` | C003-CAP-01 | 1 |
+| TR-12 | `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md` | C014-CAP-01 | 1 |
+
+## C020-DOD-011 — The live tests (record S-11)
+
+- **Record:** `docs/spikes/S-11-scheduling-live.md`, with `docs/spikes/s11/` (the logging hook, the messages of the Desktop session, the
+  copies of the scratch plugin's tool lines, hooks files and the scratch repository's settings, and the logged inputs)
+- **Sessions:** one headless CLI session (implementer, Claude Code 2.1.346, six turns) and one Desktop session (P-01, Desktop 2.1.345), both
+  on 2026-12-13 in the scratch repository `C:\s11\repo`
+- **Results:** row 1 judged on the CLI and in Desktop, the `/loop` jobs included (each `CronCreate` input with `agent_type`
+  `architect:sdd-conductor`, beside a logged `SessionStart` input of the same session); row 2: the conductor starts where the usage tool does
+  not resolve; row 3: case (a), the line `Case: a`; row 4: the scheduling tools are offered in Desktop. No defect opened
+- **Deviation, disclosed:** the Desktop conductor was started as the main thread through the scratch repository's `.claude/settings.json`
+  (`{"agent": "architect:sdd-conductor"}`), since the Desktop app has no other way to start a plugin agent as the main thread
+
+### Review
+
+- **Reviewer:** an independent review agent (model Claude Opus 5.5), started by the implementer for this review only, who wrote no part of
+  the record, its scripts or its logs. P-01 or the conductor can name another one.
+- **Date:** 2026-12-13. **Read only:** the record and `s11/`, held against C020-REQ-101, C020-REQ-106, the live-test table of C020-IF-004,
+  C020-DOD-011 and task C020-T-001 with "Live session set-up" and "What a result of the record leads to"; cross-checked against the raw
+  transcripts and logs of `C:\s11`.
+- **Result: passed.** Each of rows 1 to 4 has its result and outcome; each session names the items of the set-up, and each logged
+  `CronCreate` input stands beside a logged `SessionStart` input of the same session; exactly one line `Case: a`, which the Desktop
+  transcript supports (the usage tool called directly, no `ToolSearch`); every field of C020-DOD-011 present; the results agree with the
+  raw data; no result outside the cases, so no missed defect; the logged inputs hold only fields of the hook input and no personal data.
+  The start of the Desktop conductor through the setting `agent` is acceptable, not a defect: the transcript records the agent setting and
+  every hook input carries the conductor's `agent_type`.
+- **Minor findings, and what was done:** the `source` of the CLI `SessionStart` inputs (one `startup`, five `resume`) corrected; the CLI
+  start flag `--agent` added to the set-up table; the C020-IF-004 row ("judged") named for each call; the name of the logging script in the
+  copy (`hooks/s11-log.mjs`, byte-identical to `s11/log-hook.mjs`) and the Desktop copy's hooks file (`s11/copy/hooks-desktop.json`) added;
+  the Desktop version noted as the transcript's, the app's shown version not noted; the undo of the Desktop set-up and the removal of
+  `C:\s11` recorded as pending for P-01 at the commit. Recommendation passed on: C020-T-014 (item 5) and the `SAFETY.md` text of C020-T-011
+  name the setting `agent` as the way to start the Desktop conductor.
