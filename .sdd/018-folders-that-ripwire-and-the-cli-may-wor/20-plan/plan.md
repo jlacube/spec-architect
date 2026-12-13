@@ -494,7 +494,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** reopened for the review finding: segment of rows 16 to 18 coded through the shared coded(); replays 0, 0, 0 and 351; full check PASS on rerun after a timing flake of the spend test
 
 ### C018-T-006 — sdd CLI: gate commit walk and archive name check
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M2
 - **Depends on:** C018-T-003
 - **Implements:** C018-REQ-107, C018-REQ-108
@@ -527,9 +527,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] `gateApprove()` differs from its state before the task by the argument only
   - [ ] Code, tests and bundle are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** —
-- **Commit:** 62d1eaf
-- **Notes:** reopened by the review of C018-T-013 step 7: rows 19 and 20 show the entry coded
+- **Completed at:** 2026-12-13
+- **Commit:** 050f7f9a
+- **Notes:** reopened for the review finding: entry of rows 19 and 20 coded; regression set and scenario rows 933 pass with 0 skipped; full check PASS
 
 ### C018-T-007 — Bash guard: session folder, workspace root and script word of the `node` form
 - **Status:** done
@@ -576,7 +576,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** session folder in an agent folder admits only the node form with workspace roots outside agent folders; script word through the shared agent-folder test from each start; corpus cases BG-794 to BG-799; replays 0, 0, 0 and 346; bench p95 over 300 ms on a loaded machine with medians near 157 ms, reported; full check PASS on third run after two unrelated flakes; demo as expected
 
 ### C018-T-008 — Bash guard: path words of ripwire and ast-grep
-- **Status:** done
+- **Status:** in-progress
 - **Milestone:** M3
 - **Depends on:** C018-T-007
 - **Implements:** C018-REQ-103
@@ -612,9 +612,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] No bench result of this task is left in `bench/results/`
   - [ ] Code, corpus, tests, tables, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** 2026-12-13
+- **Completed at:** —
 - **Commit:** 94d19f03
-- **Notes:** ripwire path word rows 6 to 10 and ast-grep path words rows 7 and 11; step 2 takes both path words by P-01 decision (from C018-T-011); corpus cases BG-800 to BG-806, three cases lose form_only, BG-671 deny; replays 0, 0, 0 and 354; bench p95 161 ms; full check PASS; demo step 1 refused at step 2 on REF-WIN, steps 2 and 3 as expected
+- **Notes:** reopened by the review of C018-T-013 step 7: row 10 names the first entry of the walk that has no name or cannot be resolved
 
 ### C018-T-009 — Bash guard: `--cwd` of every subcommand
 - **Status:** done
