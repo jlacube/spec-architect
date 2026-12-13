@@ -406,6 +406,18 @@ test("C018-TS-111 (C018-TC-011): the table of gaps holds a row for the session f
   assert.equal(row.effect, "false allow");
 });
 
+for (const [what, needle] of [
+  ["the ripwire path word of C018-REQ-103", "ripwire path word"],
+  ["the ast-grep path words of C018-REQ-103", "ast-grep path words"],
+] as const) {
+  test(`C018-TS-117 (C018-TC-017): the table of gaps holds a row for ${what}, with glob none and effect false allow`, () => {
+    const row = globGaps("native-permissions").find((g) => g.rule.includes("C018-REQ-103") && g.rule.includes(needle));
+    assert.ok(row, what);
+    assert.equal(row.glob, "none");
+    assert.equal(row.effect, "false allow");
+  });
+}
+
 test("C018-TS-129 (C018-TC-029): the edit rules deny the three names, and the table of gaps names what a glob misses", () => {
   const edit = editRules().map((r): [string, string] => [r.pattern, r.action]);
   for (const p of [".sdd/018-x/.git", ".sdd/018-x/.git/config", ".sdd/018-x/bare/HEAD", ".sdd/018-x/.gitattributes"]) assert.equal(decide(edit, p), "deny", p);

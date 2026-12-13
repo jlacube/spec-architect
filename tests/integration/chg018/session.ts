@@ -57,6 +57,14 @@ export async function serverShell(cwd: string, shell: string, command: string): 
   }
 }
 
+/**
+ * The spellings of the spec that `guardFixture().fill` leaves (Acceptance, "Fixtures", "Spellings"): `{repo//}`, `{repo}` with `//` after
+ * its drive letter; `{\\?\repo}`, `{repo}` with `\` for each `/` and the prefix `\\?\`. Applied before `fill`.
+ */
+export function windowsSpellings(s: string, repo: string): string {
+  return s.split("{repo//}").join(repo.replace(/^([A-Za-z]:)\//, "$1//")).split("{\\\\?\\repo}").join("\\\\?\\" + repo.split("/").join("\\"));
+}
+
 /** The reason of row 5 of the refusal texts for the session folder `session` (normalised, with `/`). */
 export const row5 = (session: string): string => refusalRow(5).reason.replace("<session>", session);
 

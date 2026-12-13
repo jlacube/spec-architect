@@ -27,7 +27,8 @@
 import { findWorkspace } from "../workspace/find.ts";
 import { WRITING_COMMANDS, type WritingCommand } from "../cli/writing-commands.ts";
 import { firstInAgentFolder, inLinkedAgentFolder, readings, starts } from "../io/agent-folder.ts";
-import { ambiguousWindowsPath, IS_WINDOWS, isCommand, normalisePath } from "../io/paths.ts";
+import { existsSync } from "node:fs";
+import { ambiguousWindowsPath, IS_WINDOWS, isCommand, isInside, normalisePath, realPath } from "../io/paths.ts";
 import { findRepositoryRoot, locateInRepository } from "../io/repo-root.ts";
 import { isArchitectAgent, type HookInput } from "./input.ts";
 
@@ -348,8 +349,14 @@ function gitBashCanChange(path: string): boolean {
   return !/^[A-Za-z0-9.]/.test(path) || /[=,;:'"]/.test(path);
 }
 
-/** The first path of an sdd CLI command that Git Bash can change, at a place where the guard judges a path; else null. */
+/**
+ * The first path that Git Bash can change, at a place where the guard judges a path; else null. The ripwire path word and each
+ * ast-grep path word come from the functions of step 3 (C018-REQ-104; brought forward to C018-T-008 by P-01 for C018-TS-147).
+ */
 function changedPath(words: string[]): string | null {
+  const paths = ripwire(words) ? [ripwirePathWord(words)] : astGrep(words) ? astGrepPathWords(words) : [];
+  const path = paths.find((p) => p !== null && gitBashCanChange(p));
+  if (path !== undefined && path !== null) return path;
   const script = scriptWord(words);
   if (script === null && !bareSdd(words)) return null;
   const args = subcommandArgs(words);
@@ -605,6 +612,10 @@ const RIPWIRE_BOUNDS = ["--token-budget", RIPWIRE_MAP_BOUND, "--limit", "--offse
  * - default-map form: `ripwire [<path>] --max-tokens=N [bounds] [--json]`, no verb; `--max-tokens=N`
  *   (`RIPWIRE_MAP_BOUND`) is the only map bound, so `--token-budget=N` alone does not admit it.
  * A bound needs `=N` with digits only. At most one path word. A word that fits no class denies (fail closed).
+ * The guard reads the file system for the path word: it must name an existing file or folder inside the repository root and in no
+ * agent folder, as written, after links are resolved, and with each link resolved before the `..` that follows it (C018-REQ-103;
+ * `ripwirePathReason()`). The guard need not tell a file from a folder, since both pass. `ripwire --test-gate src/a.ts` holds one path
+ * word, the file, and the flag verb `--test-gate`, so the verb form allows it where that file exists.
  */
 function ripwire(words: string[]): boolean {
   if (!exe(words[0], "ripwire")) return false;
@@ -630,7 +641,80 @@ function ripwire(words: string[]): boolean {
 /** The ast-grep entry: its subcommand and the pattern option it needs (long form first). */
 export const AST_GREP_RUN = { subcommand: "run", pattern: ["--pattern", "-p"] } as const;
 
-/** `ast-grep run --pattern <p> [--lang <l>] [<paths>] [--json]`; rewriting flags are not on the list. */
+/**
+ * The ripwire path word (C018-REQ-103, "Path words"; C001-IF-07 §3.1): the one word that is not empty and does not start with `-`; the
+ * value of an option such as `--test-gate=<file>` is none. Null without one. The one function for this word, so that the checks of
+ * steps 2 and 3 cannot come to differ.
+ */
+function ripwirePathWord(words: string[]): string | null {
+  return words.slice(1).find((w) => w !== "" && !w.startsWith("-")) ?? null;
+}
+
+/** Options of ast-grep that take the next word as their value (C018-REQ-103, "Path words"). */
+const AST_GREP_VALUE_OPTIONS: readonly string[] = [...AST_GREP_RUN.pattern, "--lang", "-l"];
+
+/**
+ * The ast-grep path words (C018-REQ-103, "Path words"; E-84): each word after `ast-grep run` that is no option and no value of
+ * `--pattern`, `-p`, `--lang` or `-l`. The one function for these words, as `ripwirePathWord()` is for ripwire.
+ */
+function astGrepPathWords(words: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 2; i < words.length; i++) {
+    const w = words[i]!;
+    if (AST_GREP_VALUE_OPTIONS.includes(w)) i++;
+    else if (!w.startsWith("-")) out.push(w);
+  }
+  return out;
+}
+
+/**
+ * A web address (C018-REQ-103, "Path words"), told from the word alone: a scheme of two or more characters before `://`; a word that
+ * starts with `git@`; or a word with a `:` whose text before the first `:` has two or more characters and holds no `/` (the ssh form
+ * without a scheme). A drive letter, as in `C:/repo`, is one character, so it makes no web address.
+ */
+function webAddress(word: string): boolean {
+  const colon = word.indexOf(":");
+  return /^[A-Za-z][A-Za-z0-9+.-]+:\/\//.test(word) || word.startsWith("git@") || (colon >= 2 && !word.slice(0, colon).includes("/"));
+}
+
+/**
+ * Rows 6 to 10 of C018-IF-001 for the ripwire path word, in this order, or null: a web address (from the word alone, before the file
+ * system is read); a word the guard cannot resolve; a reading in an agent folder; a reading outside the repository root (lexical
+ * against the root as written, real and physical against its real path; every reading before row 10); a word that names nothing (its
+ * real reading does not exist, or the walk met a missing name or an entry that it cannot resolve).
+ */
+function ripwirePathReason(words: string[], cwd: string): string | null {
+  const word = ripwirePathWord(words);
+  if (word === null) return null;
+  const w = coded(word);
+  if (webAddress(word)) return `ripwire path ${w} is a web address; give a file or folder of the repository`;
+  const why = ambiguousWindowsPath(word);
+  if (why !== null) return `ripwire path ${w} is ambiguous (${why})`;
+  const r = readings(word, cwd, false);
+  const agent = firstInAgentFolder(r);
+  if (agent !== null) return `ripwire path ${w} lies in an agent folder (${coded(agent)}); give a file or folder of the repository outside .sdd/ and .claude/agent-memory/`;
+  const root = findRepositoryRoot(cwd);
+  const realRoot = realPath(root);
+  const outside = ([[r.lexical[0]!, root], [r.real[0]!, realRoot], [r.physical.path, realRoot]] as const).find(([p, base]) => !isInside(base, p));
+  if (outside !== undefined) return `ripwire path ${w} lies outside the repository (${coded(outside[0])}); give a file or folder inside the repository`;
+  const gone = !existsSync(r.real[0]!) ? r.real[0]! : (r.physical.missing ?? r.physical.unresolved);
+  if (gone !== null) return `ripwire path ${w} names no existing file or folder (${coded(gone)}); give one that exists in the repository`;
+  return null;
+}
+
+/** Rows 7 and 11 of C018-IF-001 for each ast-grep path word in turn, or null. */
+function astGrepPathReason(words: string[], cwd: string): string | null {
+  for (const word of astGrepPathWords(words)) {
+    const w = coded(word);
+    const why = ambiguousWindowsPath(word);
+    if (why !== null) return `ast-grep path ${w} is ambiguous (${why})`;
+    const agent = firstInAgentFolder(readings(word, cwd, false));
+    if (agent !== null) return `ast-grep path ${w} lies in an agent folder (${coded(agent)}); search folders of the repository outside .sdd/ and .claude/agent-memory/`;
+  }
+  return null;
+}
+
+/** `ast-grep run --pattern <p> [--lang <l>] [<paths>] [--json]`; rewriting flags are not on the list. Its path words lie in no agent folder (C018-REQ-103; `astGrepPathReason()`). */
 function astGrep(words: string[]): boolean {
   if (!exe(words[0], "ast-grep") || words[1] !== AST_GREP_RUN.subcommand) return false;
   let pattern = 0;
@@ -756,6 +840,11 @@ export function decideBash(input: HookInput | null, options: BashOptions = {}): 
   if (!allowed) {
     const reason = pipeOnly(first!.words) && rest.length === 0 ? `${first!.words[0]} is allowed only after |` : `${first!.words[0]} … is not on the allowlist`;
     return deny(rest.length > 0 ? RULE_COMPOUND : RULE_ALLOWLIST, tool, cmd, reason);
+  }
+  // Step 3, the entries narrowed (C018-REQ-103): the ripwire path word (rows 6 to 10), then each ast-grep path word (rows 7 and 11).
+  if (dialect === "bash") {
+    const path = ripwire(first!.words) ? ripwirePathReason(first!.words, cwd) : astGrep(first!.words) ? astGrepPathReason(first!.words, cwd) : null;
+    if (path !== null) return deny(rest.length > 0 ? RULE_COMPOUND : RULE_ALLOWLIST, tool, cmd, path);
   }
   if (bad) return deny(RULE_COMPOUND, tool, cmd, `piped segment "${bad.words.join(" ")}" is not a pipe-only entry`);
   if (entry) {

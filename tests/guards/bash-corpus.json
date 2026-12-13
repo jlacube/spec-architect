@@ -5221,7 +5221,6 @@
    "command": "ripwire src/* --callers=createIntent",
    "expect": "deny",
    "rule": "GUARD-BASH-001",
-   "form_only": true,
    "note": "C013-REQ-102, row 4 (C013-TS-106)"
   },
   {
@@ -5309,7 +5308,6 @@
    "command": "ripwire ~/src --callers=createIntent",
    "expect": "deny",
    "rule": "GUARD-BASH-001",
-   "form_only": true,
    "note": "C013-REQ-102, row 6 (C013-TS-106)"
   },
   {
@@ -5353,7 +5351,6 @@
    "command": "ripwire --callers=createIntent #src",
    "expect": "deny",
    "rule": "GUARD-BASH-001",
-   "form_only": true,
    "note": "C013-REQ-102, row 7 (C013-TS-106)"
   },
   {
@@ -6419,11 +6416,12 @@
    "tool": "Bash",
    "agent": "architect:sdd-cartographer",
    "command": "ripwire /c/repo --callers=createIntent",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "platforms": [
     "win32"
    ],
-   "note": "C013-REQ-106, row 7 (C013-TS-122)"
+   "note": "C013-REQ-106, row 7 (C013-TS-122); C018-REQ-103: refused with row 9 for every caller, its path word read as written lies outside the repository (C018-IF-001, Cases that flip)"
   },
   {
    "id": "BG-672",
@@ -7768,6 +7766,82 @@
    "command": "node C:/p/scripts/sdd.mjs status",
    "expect": "allow",
    "note": "C018-REQ-102: the node form with a workspace root outside agent folders passes in a session folder in a change folder"
+  },
+  {
+   "id": "BG-800",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire .sdd/004-x --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-103: a ripwire path word in an agent folder (row 8)"
+  },
+  {
+   "id": "BG-801",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire ../outside --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-103: a ripwire path word outside the repository (row 9)"
+  },
+  {
+   "id": "BG-802",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire missing --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-103: a ripwire path word that names nothing (row 10)"
+  },
+  {
+   "id": "BG-803",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire https://github.com/example/repo --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-103: a ripwire path word that is a web address (row 6)"
+  },
+  {
+   "id": "BG-804",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts .sdd/004-x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-103: an ast-grep path word in an agent folder (row 11)"
+  },
+  {
+   "id": "BG-805",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire src. --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-103: on Windows a ripwire path word that the guard cannot resolve, outside agent folders (row 7)"
+  },
+  {
+   "id": "BG-806",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts src.",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-103: on Windows an ast-grep path word that the guard cannot resolve, outside agent folders (row 7)"
   }
  ]
 }

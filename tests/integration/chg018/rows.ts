@@ -34,6 +34,17 @@ export function refusalRow(n: number): { code: string; reason: string } {
   return { code, reason: cells[4]!.replace(/^`|`$/g, "") };
 }
 
+/**
+ * A pattern for the reason of row `n` with the placeholders given in `values` filled in; a placeholder of the row not in `values`
+ * matches any text.
+ */
+export function rowPattern(n: number, values: Record<string, string>): RegExp {
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const { reason } = refusalRow(n);
+  const parts = reason.split(/(<[a-z]+>)/);
+  return new RegExp("^" + parts.map((p) => (/^<[a-z]+>$/.test(p) ? (p in values ? escape(values[p]!) : ".+") : escape(p))).join("") + "$", "s");
+}
+
 /** The reason of a refusal: the text between "denied —" and ". Allowed:". */
 export function reasonOf(message: string): string {
   const from = message.indexOf(" denied — ") + " denied — ".length;
