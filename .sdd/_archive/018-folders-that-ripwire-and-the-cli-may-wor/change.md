@@ -3,7 +3,7 @@ id: "CHG-018"
 title: "Folders that ripwire and the CLI may work in"
 kind: "brownfield"
 profile: "lite"
-status: active
+status: archived
 phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:56368e6a2f304d61aebac5d1ae0cd95b7326ebb445849d44ff3a90bac293d6b3", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }

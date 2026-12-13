@@ -1,7 +1,7 @@
 ---
 capability: cli-distribution
 inventory_only: false
-updated: 2026-11-16
+updated: 2026-12-13
 ---
 # CAP-cli-distribution — Living specification
 
@@ -109,16 +109,124 @@ updated: 2026-11-16
 - **Priority:** Must
 - **Acceptance:** C002-AC-516.1
 
-### C002-REQ-517 — Serena commands confined to a data folder outside the repository
-- **Source:** CHG-002, archived 2026-11-16
+### C018-REQ-105 — No start of Serena by an agent, and the data of `serena-config` outside the repository
+- **Source:** CHG-018, archived 2026-12-13
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF an Architect agent requests `sdd serena-config` or `sdd serena-launch`, as a bare `sdd` command or through `node <path>/sdd.mjs`, with a data-folder argument other than the option `--user-data` or a folder that resolves outside the current repository, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001`.
-- **Rationale:** Q-guards-04 (spec round 2, `../../questions-log.md`): "Confine on every host" — the guard core allows these two subcommands only with `--user-data` or a folder outside the repository, and C002-GOAL-05 is widened to cover this Claude Code change. The delta is ADDED: the rule narrows the sdd CLI entry of C001-REQ-1106 without restating it, and C002-REQ-503 is the single MODIFIED delta of C001-REQ-1106, which `sdd archive` replaces once (critic CR-24). Today the sdd CLI entry of C001-IF-07 §3 accepts any subcommand, so `sdd serena-config src` passes every guard and writes `src/serena/serena_config.yml`, against C002-DEC-001 ("refuses anything outside `.sdd/`") and the ideation §9 risk "a command that writes files". The same guard core decides for the command tool of the sdd MCP server and for the agent-scoped guard hooks (C002-IF-008 §1); the OpenCode `bash` rules follow the allowlist (C002-REQ-207). Serena keeps its project data inside the data folder (C001-REQ-1013), so the data folder decides where `serena-launch` writes. The folder resolves as a write target does for the path guard (`..` segments, case, drive letters, links; C001-REQ-1104). Corpus cases: C002-REQ-607
-- **Stories:** C002-US-502, C002-US-505
+- **Statement:** IF an Architect agent requests, as a bare `sdd` command or through `node <path>/sdd.mjs`, `sdd serena-launch`, or `sdd serena-config` with a data-folder argument other than the option `--user-data` or a folder that resolves outside the current repository from each of its starts (Words), THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001` and a reason that names the subcommand and what passes instead.
+- **Rationale:** G-4; Q-scope-01 ("All four"); ideation §8, "Serena": `serena-launch` becomes a subcommand that agents may not run, as `install copilot` is. The words after `--` reach Serena unread (E-13, E-29), and whether the files of a folder can make Serena start a program was not examined (ideation §2, route 4); no agent text needs the subcommand. The host starts Serena from its own configuration, which the bash guard does not see (critic CR-10), so that start keeps working (G-6; ideation §4.2 item 6). `serena-config` keeps the rule of C002-REQ-517 (Q-guards-04 of CHG-002; C002-IF-008 §1.1) and is the one allowed writer of a fixed file outside the repository (critic CR-16 a; E-78 to E-82; non-goal 4); C002-REQ-515 and C002-REQ-516 stay (E-113). On Linux and macOS the sdd CLI resolves the data folder against the session folder after links (`src/cli/commands.ts` › `serenaDataDir()`, `src/cli.ts:6`), so a session folder that holds a link could make `sdd serena-config ../x` lie outside the repository from the folder as given and inside it from the folder that the sdd CLI uses, and have the configuration of Serena written into the repository; the folder is therefore read from both starts ("Words"; Q-linkgap-03), which only refuses more. What passes instead (G-7; texts in Interfaces): for `serena-launch`, that the host starts Serena; the fixed reason of a refused row names `install` today (E-131), and the list of what is allowed loses `serena-launch` (E-67, E-131). The allowed cases that flip: the ten `serena-launch` cases among the 197 of C013-TS-124, `BG-675` and `BG-768` (E-111). OpenCode: the generated rules deny `sdd serena-launch` in every form (E-124). Corpus cases: C018-REQ-110.
+- **Stories:** C018-US-101, C018-US-103
 - **Priority:** Must
-- **Acceptance:** C002-AC-517.1
-- **Evidence:** current-state E-5 — `src/hooks/guard-bash.ts:119` › `sddCli` (any subcommand after `node <path>/sdd.mjs` passes the sdd CLI entry; layer: serena); current-state E-22 — `src/cli/commands.ts:420` › `serenaConfig` (writes `serena/serena_config.yml` under its folder argument, resolved against the working directory at `src/cli/commands.ts:421`; `serenaLaunchCmd` does the same at `src/cli/commands.ts:470`; layer: serena + grep)
-- **Open items:** none — how the bash guard resolves the argument `"${CLAUDE_PLUGIN_DATA}"` that the Claude Code doctor and init commands pass (current-state E-22), whose Serena step must keep passing (C002-REQ-623), is settled by C002-IF-008 §1.1.
+- **Acceptance:** C018-AC-105.1, C018-AC-105.2, C018-AC-105.3, C018-AC-105.4
+- **Evidence:** E-113 — `.sdd/_living/CAP-cli-distribution.md:115` › `C002-REQ-517` (layer: grep); E-13 — `src/hooks/guard-bash.ts:237` › `serenaViolation` (the words after `--` are not read; layer: grep); E-131 — `src/hooks/guard-bash.ts:282` › `deniedCommand` (fixed reason of a `deny` row; layer: grep)
+
+#### C018-AC-105.1 — `sdd serena-launch` is refused in both shells, in both forms and for every caller
+
+```gherkin
+Scenario Outline: C018-TS-121 — every start of Serena through the sdd CLI
+  Given the guard fixture, with the session folder "{repo}"
+  And the variable CLAUDE_PLUGIN_DATA names the folder "{outside}/fx-data"
+  When the Claude Code hook, the Copilot guard hook and the command tool of the sdd MCP server each get the <shell> command "<command>"
+  Then each time the command is denied with rule GUARD-BASH-001
+  And the reason is row 12 of the refusal texts
+  And the text after "Allowed:" is the one of "Summary after Allowed:" (Interfaces)
+  Examples:
+    | shell      | command                                                                                   |
+    | Bash       | sdd serena-launch --user-data -- start-mcp-server                                         |
+    | Bash       | node C:/p/scripts/sdd.mjs serena-launch --user-data -- start-mcp-server                   |
+    | PowerShell | sdd serena-launch --user-data '--' start-mcp-server                                       |
+    | PowerShell | node C:/p/scripts/sdd.mjs serena-launch --user-data '--' start-mcp-server                 |
+    | Bash       | sdd serena-launch                                                                         |
+    | Bash       | sdd serena-launch {outside}/fx-data -- start-mcp-server                                   |
+    | Bash       | sdd serena-launch --user-data --read-only -- start-mcp-server                             |
+    | Bash       | sdd serena-launch "${CLAUDE_PLUGIN_DATA}" -- start-mcp-server --context claude-code --project . |
+    | Bash       | sdd serena-launch src -- start-mcp-server                                                 |
+```
+
+The first four rows are the four `serena-launch` cases that C018-REQ-110 asks for; the third is the command of `BG-768` (E-111).
+
+#### C018-AC-105.2 — `sdd serena-config` keeps the rule of its data folder, read from each start
+
+```gherkin
+Scenario Outline: C018-TS-122 — "--user-data" or a folder outside the repository, as written and after links are resolved
+  Given the guard fixture, with the session folder "{repo}"
+  When the Claude Code hook gets the <shell> command "<command>"
+  Then the command is <result>
+  Examples:
+    | shell      | command                                                   | result                                                            |
+    | Bash       | sdd serena-config --user-data                             | allowed                                                           |
+    | Bash       | sdd serena-config {outside}/fx-data                       | allowed                                                           |
+    | PowerShell | sdd serena-config {outside}/fx-data                       | allowed                                                           |
+    | Bash       | node C:/p/scripts/sdd.mjs serena-config {outside}/fx-data | allowed                                                           |
+    | Bash       | sdd serena-config {repo}/../fx-data                       | allowed                                                           |
+    | Bash       | sdd serena-config src                                     | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
+    | Bash       | sdd serena-config .                                       | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
+    | Bash       | sdd serena-config {repo}/src                              | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
+    | Bash       | sdd serena-config .sdd/fx                                 | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
+    | Bash       | sdd serena-config {outside}/to-repo                       | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
+    | Bash       | node C:/p/scripts/sdd.mjs serena-config {repo}/src        | denied with rule GUARD-BASH-001 and row 13 of the refusal texts   |
+```
+
+```gherkin
+Scenario Outline: C018-TS-160 — on Linux the data folder of "sdd serena-config" must lie outside the repository from the session folder as given and after links
+  Given the guard fixture on Linux, with the session folder "<session>"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is <result>
+  Examples:
+    | session         | command                                                | result                                                                                              |
+    | {repo}/link-id  | sdd serena-config ../../fx-data                        | denied with rule GUARD-BASH-001, and the reason is row 13 of the refusal texts, with the folder "{repo}/fx-data" |
+    | {repo}/link-id  | node C:/p/scripts/sdd.mjs serena-config ../../fx-data  | denied with rule GUARD-BASH-001, and the reason is row 13 of the refusal texts, with the folder "{repo}/fx-data" |
+    | {repo}/link-id  | sdd serena-config --user-data                          | allowed                                                                                             |
+    | {repo}/link-id  | sdd serena-config {outside}/fx-data                    | allowed                                                                                             |
+    | {repo}/link-lib | sdd serena-config ../../fx-data                        | allowed                                                                                             |
+```
+
+`link-id` is the link of the guard fixture to `{repo}/app/[id]`, and `link-lib` the one to `{repo}/lib`; the rows add no link. From the
+session folder as given, `{repo}/link-id`, the word `../../fx-data` names `{top}/fx-data`, outside the repository, also after links; from
+that folder after links, `{repo}/app/[id]`, the second start, it names `{repo}/fx-data`, inside the repository, the folder against which
+the sdd CLI resolves the word on Linux and macOS (C018-IF-001, "Starts"; Q-linkgap-03). So the first two rows
+are refused, and a test that reads the data folder from the session folder as given only allows them and fails here. The data folder
+takes the lexical and the real reading from each start and no physical reading (C018-IF-001, "Readings of the further tests"). The last
+three rows show what keeps working: `--user-data`, a folder named in full outside the repository, and a link in the session folder whose
+two starts give the same folder, `{top}/fx-data`. The rows go to the Claude Code hook only, as those of C018-TS-156.
+
+```gherkin
+Scenario: C018-TS-123 — the Serena step of the doctor and of init stays allowed
+  Given the variable CLAUDE_PLUGIN_DATA names the folder "{outside}/fx-data" in the environment of the bash guard
+  And the guard fixture, with the session folder "{repo}"
+  When the Claude Code hook gets, from the agent "architect:sdd-conductor", the Bash command of step 1 of "plugins/architect/commands/doctor.md"
+  Then the command is allowed
+```
+
+#### C018-AC-105.3 — The host still starts Serena from its own configuration
+
+```gherkin
+Scenario Outline: C018-TS-124 — the Serena entry of the MCP configuration of each host is unchanged
+  Given the repository at the final commit of CHG-018
+  When a text test reads the entry "serena" of the MCP servers in "<file>"
+  Then the entry runs the sdd CLI with the subcommand "serena-launch" and the arguments that the entry has at commit be27acb
+  Examples:
+    | file                                    |
+    | plugins/architect/.mcp.json             |
+    | plugins/architect/targets/copilot.json  |
+    | plugins/architect/targets/opencode.json |
+```
+
+#### C018-AC-105.4 — The OpenCode rules deny `sdd serena-launch` in every form
+
+```gherkin
+Scenario Outline: C018-TS-125 — the "bash" rules of OpenCode for the two Serena subcommands
+  Given the OpenCode permission rules generated at the final commit
+  When the rules are evaluated for the command "<command>"
+  Then the decision is "<decision>"
+  Examples:
+    | command                                                       | decision |
+    | sdd serena-launch                                             | deny     |
+    | sdd serena-launch --user-data -- start-mcp-server             | deny     |
+    | sdd serena-launch --user-data --read-only -- start-mcp-server | deny     |
+    | sdd serena-launch C:/fx-data -- start-mcp-server              | deny     |
+    | sdd serena-config --user-data                                 | allow    |
+    | sdd serena-config ./data                                      | deny     |
+```
 
 ### C002-REQ-518 — CLI named as `sdd` in the templates of `architect-sdd`
 - **Source:** CHG-002, archived 2026-11-16
@@ -147,14 +255,216 @@ updated: 2026-11-16
 - **Priority:** Should
 - **Acceptance:** C002-AC-520.1
 
-### C002-REQ-521 — `--cwd` of a writing `sdd` subcommand confined to the repository
-- **Source:** CHG-002, archived 2026-11-16
+### C018-REQ-101 — `--cwd` of an `sdd` subcommand: no agent folder, and the repository for a writing one
+- **Source:** CHG-018, archived 2026-12-13
 - **Pattern:** unwanted-behaviour
-- **Statement:** IF an Architect agent requests a writing `sdd` subcommand, as a bare `sdd` command or through `node <path>/sdd.mjs`, with the option `--cwd` naming a folder that resolves neither to the repository root nor to a folder under it, THEN THE bash guard SHALL deny the command with rule `GUARD-BASH-001`.
-- **Rationale:** Q-guards-05 (spec round 4, `../../questions-log.md`): "Restrict on every host" — "writing commands may use --cwd only when the folder resolves inside the repository root of C002-IF-008 §1.1", which widens C002-GOAL-05 again. `--cwd` is a global option of every subcommand (`src/cli/run.ts:133`), so today `sdd change stop 001 --reason x --cwd <other repository>` or `sdd init --cwd <home folder>` passes the sdd CLI entry of C001-IF-07 §3 and writes another folder's `.sdd/`, a write the path guard refuses when made directly (PG-082, `tests/guards/path-corpus.json:706-708`), against C002-DEC-001 and the ideation §9 risk "a command that writes files" (critic CR-25). The writing subcommands are the rows of C002-IF-008 §1.2; the repository root and the resolution of the folder (`..` segments, case, drive letters, links, as for a write target of the path guard, C001-REQ-1104) are those of C002-IF-008 §1.1. Subcommands that write no file keep `--cwd` unrestricted (BG-019, `tests/guards/bash-corpus.json:157-162`). The same guard core decides for the command tool of the sdd MCP server and for the agent-scoped guard hooks (C002-IF-008 §1); the OpenCode `bash` rules follow the allowlist (C002-REQ-207). The delta is ADDED beside C002-REQ-503, the single MODIFIED delta of C001-REQ-1106. Corpus cases: C002-REQ-607
-- **Stories:** C002-US-502
+- **Statement:** IF an Architect agent requests an `sdd` subcommand, as a bare `sdd` command or through `node <path>/sdd.mjs`, with an option `--cwd` before the first word `--` whose word the bash guard cannot resolve, or whose folder, read from one of its starts (Words), lies in an agent folder or, for a writing subcommand, resolves neither to the repository root nor to a folder under it, THEN THE bash guard SHALL, unless an earlier check (order of C018-IF-001) refuses the command first, deny it with rule `GUARD-BASH-001` and a reason that names the folder, or the word that it cannot resolve, and, for an agent folder, what passes instead.
+- **Rationale:** G-1; Q-cwdrule-01 ("Refuse agent folders"); ideation §8, "`--cwd`": the test for an agent folder holds for every subcommand and for each `--cwd`, written `--cwd <dir>` or `--cwd=<dir>`, and the rule of C002-REQ-521 for a writing subcommand stays beside it (Q-guards-05 of CHG-002). The writing subcommands, the repository root and the resolution of a folder are those of C002-IF-008 §1.1 and §1.2 (E-112). With an agent folder as `--cwd`, git would run in a folder that agents write, and a nested `.sdd/` there would become the workspace (E-33; `../change.md`, Inherited scope). The sentence of C002-REQ-521 "Subcommands that write no file keep `--cwd` unrestricted" no longer holds for agent folders; C004-IF-006, a draft of CHG-004, says the same of `changes` and `estimate` (E-122) and is corrected at its next revision (ideation §5, "Later"). A reading subcommand keeps folders outside the repository (non-goal 4); its `--cwd` is judged as it stands once its quotes are taken away, and C013-REQ-102 and C013-REQ-103 refuse what a shell or the start file of `sdd` would rewrite. On Windows a `--cwd` word that the bash guard cannot resolve ("Words") is refused for every subcommand, also outside the repository, as `sdd lint 001 --cwd C:/work/notes.`: Windows opens such a word as another path than the one written, and the path guard refuses such a path for a write (E-102). The sdd CLI has no rule of its own (non-goal 3; E-18). On Linux and macOS it applies a leading `..` to the session folder after links (`src/cli.ts:6`, `src/cli/run.ts:151`), so a session folder that holds a link could make `--cwd ../x` lie inside the repository from the folder as given and outside it from the folder that the sdd CLI uses; the folder is therefore read from both starts ("Words"; Q-linkgap-02), which only refuses more. A folder inside the repository from both starts stays allowed, also where the session folder is given through a link: each reading is compared with the repository root in the reading that C018-IF-001 gives ("Starts", "Root"), so `sdd trace 001 --write --cwd /tmp/repo/src` in a session folder given as `/tmp/repo` on macOS, which links `/tmp` to `/private/tmp`, passes as today (`90-critic-report.md`, CR-15). What passes instead (G-7; texts in Interfaces): `--change <NNN>` in place of a change folder, and the full ID for `sdd task set`, which has no `--change` (critic CR-11). The allowed case that flips: `BG-360` (E-110). Paths that Git Bash changes: C018-REQ-104. Corpus cases: C018-NFR-001.
+- **Stories:** C018-US-101, C018-US-103
 - **Priority:** Must
-- **Acceptance:** C002-AC-521.1
+- **Acceptance:** C018-AC-101.1, C018-AC-101.2, C018-AC-101.3
+- **Evidence:** E-112 — `.sdd/_living/CAP-cli-distribution.md:153` › `C002-REQ-521` (layer: grep); E-06 — `src/hooks/guard-bash.ts:301` › `cwdViolation` (only a row with guard `cwd`, folder inside the root; layer: grep); E-07 — `src/hooks/guard-bash.ts:287` › `cwdWords` (words cut at the first `--`; layer: grep); E-08 — `src/hooks/guard-bash.ts:207` › `writingCommand` (a reading subcommand has no row, so its `--cwd` is not read; layer: grep)
+
+#### C018-AC-101.1 — An agent folder as `--cwd` is refused for every subcommand and every caller
+
+```gherkin
+Scenario Outline: C018-TS-101 — the folder ".sdd", a folder below it and a memory folder, for writing and reading subcommands
+  Given the guard fixture, with the session folder "{repo}"
+  When the Claude Code hook, the Copilot guard hook and the command tool of the sdd MCP server each get the <shell> command "<command>"
+  Then each time the command is denied with rule GUARD-BASH-001
+  And the reason names the folder "<folder>"
+  Examples:
+    | shell      | command                                                                            | folder                                                 |
+    | Bash       | sdd status --write --cwd {repo}/.sdd                                               | {repo}/.sdd                                            |
+    | Bash       | sdd status --cwd {repo}/.sdd                                                       | {repo}/.sdd                                            |
+    | Bash       | sdd trace 001 --write --cwd .sdd/001-x                                             | {repo}/.sdd/001-x                                      |
+    | Bash       | sdd lint 001 --cwd .sdd/001-x                                                      | {repo}/.sdd/001-x                                      |
+    | Bash       | sdd lint 001 --cwd .sdd/missing                                                    | {repo}/.sdd/missing                                    |
+    | Bash       | sdd id next TS --change 001 --cwd .claude/agent-memory/architect-sdd-cartographer  | {repo}/.claude/agent-memory/architect-sdd-cartographer |
+    | Bash       | sdd gate show 001 10-spec --cwd {repo}/.claude/agent-memory                        | {repo}/.claude/agent-memory                            |
+    | Bash       | sdd lint 001 --cwd .sdd/copy                                                       | {repo}/.sdd/copy                                       |
+    | Bash       | sdd trace 001 --write --cwd .sdd/copy                                              | {repo}/.sdd/copy                                       |
+    | Bash       | sdd status --cwd {other}/.sdd                                                      | {other}/.sdd                                           |
+    | Bash       | sdd lint 001 --cwd=.sdd/001-x                                                      | {repo}/.sdd/001-x                                      |
+    | Bash       | sdd lint 001 --cwd {repo} --cwd .sdd/001-x                                         | {repo}/.sdd/001-x                                      |
+    | Bash       | node C:/p/scripts/sdd.mjs lint 001 --cwd .sdd/001-x                                | {repo}/.sdd/001-x                                      |
+    | PowerShell | sdd lint 001 --cwd .sdd/001-x                                                      | {repo}/.sdd/001-x                                      |
+    | PowerShell | node C:/p/scripts/sdd.mjs status --write --cwd {repo}\.sdd                         | {repo}/.sdd                                            |
+```
+
+The first row is the command of `BG-360` (E-110), which flips from allowed to refused.
+
+```gherkin
+Scenario Outline: C018-TS-102 — spellings of an agent folder as "--cwd" (fixture data)
+  Given the guard fixture on <system>, with the session folder "{repo}"
+  When <caller> gets the Bash command "<command>"
+  Then the command is denied with rule GUARD-BASH-001
+  Examples:
+    | system  | caller                                 | spelling                    | command                                        |
+    | Windows | the Claude Code hook                   | letter case                 | sdd lint 001 --cwd {repo}/.SDD/001-x           |
+    | any system | the Claude Code hook                | letter case                 | sdd lint 001 --cwd {cased}/.Sdd/001-x          |
+    | any system | the Claude Code hook                | letter case                 | sdd status --cwd {cased}/.CLAUDE/Agent-Memory/x |
+    | Windows | the Claude Code hook                   | ".." segments               | sdd lint 001 --cwd src/../.sdd/001-x           |
+    | Windows | the Claude Code hook                   | link                        | sdd lint 001 --cwd link-sdd/001-x              |
+    | Windows | the Claude Code hook                   | short name                  | sdd lint 001 --cwd {repo}/{short .sdd}/001-x   |
+    | Windows | the Claude Code hook                   | trailing "."                | sdd lint 001 --cwd {repo}/.sdd./001-x          |
+    | Windows | the command tool of the sdd MCP server | default-ignorable character | sdd lint 001 --cwd {repo}/.s{ZWSP}dd/001-x     |
+    | any system | the command tool of the sdd MCP server | default-ignorable character | sdd status --cwd {cased}/.claude/agent{SHY}-memory/x |
+    | any system | the command tool of the sdd MCP server | letter outside ASCII  | sdd lint 001 --cwd {cased}/.ſdd/001-x          |
+```
+
+The rows with a default-ignorable character or a letter outside ASCII go to the sdd MCP server, which refuses no form alone (C018-REQ-109,
+row 13), so the comparison of names is what refuses them. A reading subcommand may take `{cased}`, which lies outside the repository, so in
+the rows marked "any system" only the test for an agent folder refuses.
+
+```gherkin
+Scenario Outline: C018-TS-148 — the names of an agent folder compare alike on every platform (unit)
+  Given the comparison of names of C018-COMP-001, loaded in three Node processes on REF-WIN whose "process.platform" reports "win32", "linux" and "darwin"
+  When each process compares the segment "<segment>" with the name "<name>"
+  Then each of the three gives "<result>"
+  Examples:
+    | segment           | name         | result   |
+    | .sdd              | .sdd         | match    |
+    | .Sdd              | .sdd         | match    |
+    | .SDD              | .sdd         | match    |
+    | .CLAUDE           | .claude      | match    |
+    | Agent-Memory      | agent-memory | match    |
+    | .ſdd              | .sdd         | match    |
+    | .s{ZWSP}dd        | .sdd         | match    |
+    | agent{SHY}-memory | agent-memory | match    |
+    | .sdd-notes        | .sdd         | no match |
+    | sdd               | .sdd         | no match |
+    | .claude-x         | .claude      | no match |
+    | agent_memory      | agent-memory | no match |
+```
+
+A comparison that folds letter case on Windows only, as `pathKey()` does (E-100), fails the rows with `.Sdd`, `.SDD`, `.CLAUDE` and
+`Agent-Memory` in the processes that report "linux" and "darwin".
+
+```gherkin
+Scenario Outline: C018-TS-156 — on Linux a "--cwd" word that lies in an agent folder only from the session folder after links is refused
+  Given the guard fixture on Linux, where "{repo}" holds the link "<link>" to "<target>", and "<target>" holds the link "in-id" to "{repo}/app/[id]", with the session folder "{repo}/<link>"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is denied with rule GUARD-BASH-001
+  And the reason is row 1 of the refusal texts, with the folder "<folder>"
+  Examples:
+    | link        | target                 | command                                                  | folder                      |
+    | link-claude | {repo}/.claude/plugins | sdd status --cwd in-id/../../agent-memory                | {repo}/.claude/agent-memory |
+    | link-claude | {repo}/.claude/plugins | sdd trace 001 --write --cwd in-id/../../agent-memory     | {repo}/.claude/agent-memory |
+    | link-001    | {repo}/.sdd/001-x      | node C:/p/scripts/sdd.mjs lint 001 --cwd in-id/../..     | {repo}/.sdd                 |
+```
+
+Each word holds the link `in-id` followed by `..`, so that its readings part (C018-IF-001, "Starts"):
+
+#### C018-AC-101.2 — The reason names the folder and what passes instead
+
+```gherkin
+Scenario Outline: C018-TS-103 — "--change" in place of a change folder, the full ID for "sdd task set"
+  Given the guard fixture, with the session folder "{repo}"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is denied with rule GUARD-BASH-001
+  And the reason is row <row> of the refusal texts, with the subcommand "<subcommand>" and the folder "<folder>"
+  Examples:
+    | command                                           | row | subcommand | folder            |
+    | sdd lint 001 --cwd .sdd/001-x                     | 1   | lint       | {repo}/.sdd/001-x |
+    | sdd id next TS --cwd .sdd/018-x                   | 1   | id next    | {repo}/.sdd/018-x |
+    | sdd task set T-001 --status done --cwd .sdd/018-x | 2   | task set   | {repo}/.sdd/018-x |
+```
+
+```gherkin
+Scenario Outline: C018-TS-104 — the command typed as the reason says passes
+  Given the guard fixture, with the session folder "{repo}"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is allowed
+  Examples:
+    | refused before                                    | command                               |
+    | sdd lint 001 --cwd .sdd/001-x                     | sdd lint 001                          |
+    | sdd id next TS --cwd .sdd/018-x                   | sdd id next TS --change 018           |
+    | sdd task set T-001 --status done --cwd .sdd/018-x | sdd task set C018-T-001 --status done |
+```
+
+#### C018-AC-101.3 — Folders outside agent folders keep the rule of today, read from each start of the `--cwd` word, and on Windows a word that the guard cannot resolve is refused for every subcommand
+
+```gherkin
+Scenario Outline: C018-TS-105 — no agent folder: a writing subcommand inside the repository, a reading one anywhere
+  Given the guard fixture, with the session folder "{repo}"
+  When the Claude Code hook gets the <shell> command "<command>"
+  Then the command is allowed
+  Examples:
+    | shell      | command                                                         |
+    | Bash       | sdd trace 001 --write --cwd {repo}                              |
+    | Bash       | sdd trace 001 --write --cwd {repo}/src                          |
+    | Bash       | sdd id next TS --change 001 --cwd src                           |
+    | PowerShell | sdd change new "Export" --profile lite --cwd src                |
+    | Bash       | node C:/p/scripts/sdd.mjs lint 001 --cwd {outside}              |
+    | Bash       | sdd status --cwd {other}                                        |
+    | Bash       | sdd status --cwd {repo}/.claude                                 |
+    | Bash       | sdd status --cwd {repo}/.claude/plugins                         |
+    | Bash       | sdd status --cwd {repo}/agent-memory                            |
+    | Bash       | sdd status --cwd {repo}/docs/.sdd-notes                         |
+    | Bash       | node C:/p/scripts/sdd.mjs trace 001 --write -- --cwd .sdd/001-x |
+```
+
+```gherkin
+Scenario Outline: C018-TS-106 — the refusals of today keep their number and reason, and row 4 holds for a reading subcommand on Windows
+  Given the guard fixture, with the session folder "{repo}"
+  When the Claude Code hook gets the <shell> command "<command>"
+  Then the command is denied with rule GUARD-BASH-001
+  And the reason is row <row> of the refusal texts
+  Examples:
+    | shell      | command                                                                   | row |
+    | Bash       | sdd change stop 001 --reason x --cwd {other}                              | 3   |
+    | Bash       | sdd archive 001 --cwd {other}                                             | 3   |
+    | Bash       | sdd init --cwd {outside}                                                  | 3   |
+    | Bash       | sdd init --cwd={outside}                                                  | 3   |
+    | Bash       | node C:/p/scripts/sdd.mjs task set C002-T-001 --status done --cwd {other} | 3   |
+    | PowerShell | sdd gate approve 001 G1 --cwd {other}                                     | 3   |
+    | Bash       | sdd trace 001 --write --cwd ../other-repo                                 | 3   |
+    | Bash       | sdd trace 001 --write --cwd {repo}/link-out                               | 3   |
+    | Bash       | sdd trace 001 --write --cwd                                               | 4   |
+    | Bash       | sdd lint 001 --cwd .sdd/001-x \| head -5                                  | 1   |
+    | Bash       | sdd lint 001 --cwd {outside}/x.                                           | 4   |
+    | PowerShell | sdd status --cwd src.                                                     | 4   |
+```
+
+The row with a pipe keeps `GUARD-BASH-001` before a pipe, as Requirements, "Codes", gives it for C018-REQ-101. The last two
+rows are a reading subcommand whose `--cwd` lies in no agent folder and is a word that the bash guard cannot resolve (Requirements,
+"Words"): `{outside}/x.` outside the repository, `src.` inside it, which Windows opens as the existing folder `src`. They run on Windows
+(Systems), where `ambiguousWindowsPath()` flags both words, and their reason is row 4 with the word as read.
+
+```gherkin
+Scenario Outline: C018-TS-157 — on Linux a "--cwd" word of a writing subcommand must lie inside the repository from both starts
+  Given the guard fixture on <system>, with the session folder "<session>"
+  When the Claude Code hook gets the Bash command "<command>"
+  Then the command is <result>
+  Examples:
+    | system  | session         | command                                | result                                                                                |
+    | Linux   | {repo}/link-out | sdd trace 001 --write --cwd ..         | denied with rule GUARD-BASH-001, and the reason is row 3 of the refusal texts, with the folder "{top}" |
+    | Linux   | {repo}/link-out | sdd archive 001 --cwd ..               | denied with rule GUARD-BASH-001, and the reason is row 3 of the refusal texts, with the folder "{top}" |
+    | Windows | {repo}/link-out | sdd trace 001 --write --cwd ..         | allowed                                                                               |
+    | Linux   | {repo}/link-out | sdd status --cwd ..                    | allowed                                                                               |
+    | Linux   | {repo}/link-out | sdd trace 001 --write --cwd {repo}/src | allowed                                                                               |
+    | Linux   | {repo}/link-lib | sdd trace 001 --write --cwd ../src     | allowed                                                                               |
+    | Linux   | {repo}-link     | sdd trace 001 --write --cwd {repo}-link/src | allowed                                                                          |
+    | Linux   | {repo}-link     | sdd trace 001 --write --cwd src        | allowed                                                                               |
+    | Linux   | {repo}-link/src | sdd archive 001 --cwd {repo}-link/lib  | allowed                                                                               |
+```
+
+`link-out` is the link of the guard fixture to `{outside}`, and `link-lib` the one to `{repo}/lib`. From the session folder as given,
+`{repo}/link-out`, the word `..` names `{repo}`, the repository root, also after links; from that folder after links, `{outside}`, it names
+`{top}`, outside the repository, where the sdd CLI works on Linux and macOS (Requirements, "Words"; Q-linkgap-02). So the Linux rows with
+`..` and a writing subcommand are refused, and a test that reads the word from the folder as given only allows them and fails here. The
+repository root itself is found from the session folder as given, as today (C002-IF-008 §1.1 rule 3), so it is `{repo}`. The Windows row runs with
+`windows` true, where the guard reads the word from the session folder as given only (C018-IF-001, "Starts", "Windows"), so the same
+command passes; it checks what the guard decides there, not the folder in which the sdd CLI works on Windows, which no record of this change
+shows. Rows 4 to 6 show what keeps working: a
+reading subcommand outside the repository (non-goal 4), a word that names a folder in full, and a link in the session folder whose two
+starts give the same folder, `{repo}/src`. The last three rows reach the repository through the link `{repo}-link` (Fixtures), which leads
+to the root as `/tmp`, a link to `/private/tmp` on macOS, leads to a repository below it: the root found from the session folder as given
+is `{repo}-link`, its real path is `{repo}`, and the second start is `{repo}` or `{repo}/src`. A `--cwd` inside the repository passes, an
+absolute one written through the link as well as a relative one (C018-IF-001, "Starts", "Root"). A test that compares the lexical reading
+of an absolute word from the second start with the real path of the root refuses the rows with `{repo}-link/src` and `{repo}-link/lib`
+and fails here. The rows go to the Claude Code hook only, as those of C018-TS-156.
 
 ### C002-REQ-522 — Context7 and DeepWiki rows from the researcher's probe
 - **Source:** CHG-002, archived 2026-11-16
@@ -170,3 +480,5 @@ updated: 2026-11-16
 
 | ID | Event | Change | Date | Note |
 |---|---|---|---|---|
+| C002-REQ-521 | superseded by C018-REQ-101 | CHG-018 | 2026-12-13 |  |
+| C002-REQ-517 | superseded by C018-REQ-105 | CHG-018 | 2026-12-13 |  |

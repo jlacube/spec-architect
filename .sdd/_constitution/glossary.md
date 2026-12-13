@@ -1,7 +1,7 @@
 ---
 id: GLOSSARY
 artifact: constitution/glossary
-updated: 2026-11-25
+updated: 2026-12-13
 ---
 # Glossary
 
@@ -150,8 +150,8 @@ updated: 2026-11-25
 | Applicable case | A case of the guard corpora that the corpus replay runs against a given enforcement mechanism on a given replay host: every case, except the identity-category cases for the sdd MCP server and the Copilot guard hooks (C002-REQ-626, Q-safety-02) and the cases of the platform rule on that replay host |
 | Expected decision for a mechanism | The decision a case of the guard corpora expects from one enforcement mechanism: `deny` for a memory-category case on a generated target (C002-REQ-625); `deny` on a generated target for a case without a `cwd` or a tool name (C002-REQ-630); `allow` on the OpenCode permission rules for an identity-category case with an unknown `architect:sdd-*` caller (C002-REQ-632); otherwise the decision recorded in the corpus |
 | Malformed call | A call to an enforcement mechanism of a generated target that lacks the required arguments of its tool, so that the mechanism must refuse it (C002-CON-08); the corpus replay suite sends a case as a malformed call when the mechanism cannot receive the case's hook input (C002-REQ-630); the form per mechanism is in C002-IF-009 §2.2 |
-| Repository root | The top folder of the git working tree that contains the hook input's `cwd`, or the fallbacks of C002-IF-008 §1.1 rule 3; the bash guard core confines the Serena data folder (C002-REQ-517) and the `--cwd` folder of a writing `sdd` subcommand (C002-REQ-521) by it |
-| `--cwd` option | The global option of the sdd CLI that names the folder from which a subcommand finds its workspace instead of the process's working folder; on a writing `sdd` subcommand the bash guard allows it only with a folder inside the repository root (C002-REQ-521) |
+| Repository root | The top folder of the git working tree that contains the hook input's `cwd`, or the fallbacks of C002-IF-008 §1.1 rule 3; the bash guard core confines by it the data folder of `serena-config` (C018-REQ-105), the `--cwd` folder of a writing `sdd` subcommand (C018-REQ-101) and the ripwire path word (C018-REQ-103) |
+| `--cwd` option | The global option of the sdd CLI that names the folder from which a subcommand finds its workspace instead of the process's working folder; the bash guard allows no `--cwd` folder in an agent folder, and on a writing `sdd` subcommand only one inside the repository root (C018-REQ-101) |
 | Replay report | The record of one corpus replay against one enforcement mechanism: each case with its expected and actual decision, and the cases not replayed (C002-REQ-627; C002-IF-009 §2) |
 | Replay host | The machine and process on which the corpus replay suite runs one corpus replay; the replay report records its platform and its host capabilities (`replay_host`, C002-IF-009 §2) |
 | Host capability | A facility of the replay host that the fixture of a case of the guard corpora needs, named in the case's `requires` field: `file-symlink`, the creation of file symbolic links, which Windows grants with Developer Mode on or to an elevated process (PG-163; C002-REQ-633, C002-REQ-634, Q-safety-05) |
@@ -206,6 +206,14 @@ updated: 2026-11-25
 | Stand-in | Dummy data, a console or an API call in place of a UI, or another substitute that lets a path run before a part of it is built (ideation §8; C007-R-001, part C) |
 | `Try it` line | An optional line of a task with a tangible check of that task's own result (C007-DEC-002) |
 | Open plan | The plan of a change that is neither stopped nor archived and whose `20-plan` phase is `draft`, `in-review`, `in-revision` (the statuses of C005-REQ-108; Q-legacy-01) or `stale` (Q-stale-01). A plan that is `not-started` or `approved`, and every plan of a stopped or archived change, is not open. For this term a change is stopped when the `status` in its `change.md` is `stopped`, and archived when that `status` is `archived` or its folder is under `.sdd/_archive/`, each alone being enough (C007-IF-01 §8) |
+| Agent folder | A folder `.sdd`, or a folder `agent-memory` that lies directly in a folder `.claude`, wherever it lies, with everything below it: the folders in which the path guard lets Architect agents write (C001-REQ-1103), and the same folders of any other workspace, worktree or repository. The test of C013-REQ-109, widened by C018-REQ-101 to C018-REQ-103, tells whether a path lies in one |
+| Session folder | The folder in which the host runs a command of an Architect agent: the `cwd` of the hook input (C001-IF-07 §1); for the command tool of the sdd MCP server, the server repository root (E-31) |
+| Reading | One of the three ways in which the guards read a path joined to a start: as written, each `..` taking away the segment written before it; after links, that reading with its links, junctions and short names resolved; and physical, each link resolved where the walk meets it, so that a `..` after a link leads to the parent of the link's target, as Linux and macOS open a path. A path lies in an agent folder when one of its readings does. The definitions, and the starts from which a `--cwd` word, the script word of `node <path>/sdd.mjs`, the data folder of `sdd serena-config` and the workspace root are read: CHG-018 spec, Requirements, "Words" |
+| Workspace root | The folder that holds the `.sdd/` folder that the sdd CLI finds for a command, upward from its `--cwd`, else from its own folder: the session folder, taken after links on Linux and macOS (`src/cli.ts:6`, `src/workspace/find.ts`) |
+| Path word | A word of a ripwire or ast-grep command that names the file or folder the program works on (C018-REQ-103) |
+| Web address | A path word that the bash guard takes for the address of a remote repository, told from the word alone by the three forms of C018-REQ-103 ("Path words"): a scheme before `://`, a word that starts with `git@`, and git's ssh form without a scheme; as `https://github.com/example/repo`, `git@github.com:example/repo.git` and `github.com:example/repo.git`, and not `C:/repo/src`, whose `C` is a drive letter of Windows. The bash guard refuses a web address as the ripwire path word without reading the file system (C018-REQ-103) |
+| Word that the bash guard cannot resolve | On Windows, a word that Windows opens as another path than the one written, or as a device, as `src.` opens `src`; none on other systems. For the `--cwd` of a writing `sdd` subcommand the words of C002-IF-008 §1.2 rule 2 count as well. The bash guard refuses such a `--cwd` word or path word before it compares a name (C018-REQ-101, C018-REQ-103). The shapes: CHG-018 spec, Requirements, "Words" |
+| Gate commit | The git commit that `sdd gate approve --commit` makes of the change folder, `.sdd/SDD.md` and `.sdd/registry.json` once the approval is recorded (C001-REQ-816) |
 
 ## System names (allowed after `THE` in EARS statements)
 | Name | Component |

@@ -171,12 +171,47 @@ In the clean checkout of X:
 - **DOD-G-02:** `npm run check` exit 0 in the clean checkout of X (C018-DOD-001).
 - **DOD-G-07:** `change.md` of CHG-018 holds one defect, D-001, `closed` (2026-12-12).
 
+## The archive (C018-T-014, 2026-12-13)
+
+- `node plugins/architect/scripts/sdd.mjs stale check 018`: the three phases approved, hashes match. The state of the change folder was
+  committed first (`5792880`).
+- `sdd archive 018 --dry-run`: exit 0, 13 operations; then `sdd archive 018`: exit 0, "archived: CHG-018 →
+  .sdd/_archive/018-folders-that-ripwire-and-the-cli-may-wor".
+
+### DOD-G-06 — `_living/` updated by the archive
+
+- `.sdd/_living/CAP-packaging-safety.md`: C018-REQ-102, C018-REQ-103, C018-REQ-106, C018-REQ-107 and C018-REQ-108 added (each heading
+  once); C013-REQ-104 replaced by C018-REQ-104 and C013-REQ-106 by C018-REQ-109.
+- `.sdd/_living/CAP-cli-distribution.md`: C002-REQ-521 replaced by C018-REQ-101, C002-REQ-517 by C018-REQ-105.
+- `.sdd/_living/CAP-cross-target-verification.md`: C002-REQ-607 replaced by C018-REQ-110.
+- The change folder stands under `.sdd/_archive/`; `.sdd/registry.json` holds CHG-018 with `status: archived`. `sdd status` lists active
+  changes only, so it no longer shows CHG-018.
+
+### DOD-G-03 — No new error of the workspace lint
+
+- `node plugins/architect/scripts/sdd.mjs lint --json` after the archive and the glossary rows: exit 1, 26 error-severity findings, the same
+  16 entries by code, path and ID as the baseline above (all in `.sdd/003-opencode-release/10-spec/spec.md` and
+  `.sdd/014-project-setup-commits-and-g0-approval/10-spec/spec.md`, the same counts). No finding in a file of CHG-018 or in a file that the
+  archive wrote: passed.
+
+### C018-DOD-010 — The glossary rows
+
+- `sdd archive 018` merged no glossary row (a lite change; `planArchive()` reads only `10-spec/40-domain/glossary-delta.md`), so the rows of
+  "Glossary delta" were written by hand into `.sdd/_constitution/glossary.md` after the archive ran, in the archive commit, the first commit
+  of CHG-018 that changes the glossary: "Repository root" and "`--cwd` option" changed in place; "Agent folder", "Session folder",
+  "Reading", "Workspace root", "Path word", "Web address", "Word that the bash guard cannot resolve" and "Gate commit" added at the end of
+  "Domain terms"; the frontmatter `updated` set to 2026-12-13.
+- **Review (C018-TC-081):** the independent review agent of the reviews above, who wrote neither the archive nor the rows, 2026-12-13, read
+  only, each row compared cell by cell with the table of the archived spec. **Result: passed.** Every row of the table stands once with its
+  definition word for word; the two rows changed as the table says; no other row changed (11 lines added, 3 removed: the date, 2 changed rows,
+  8 new rows).
+- **Note:** the item lists seven added rows and does not name "Reading", which the table "Glossary delta" marks `new`; the item also says
+  "each row with its definition", so "Reading" is added. The archived `dod.md` is not edited.
+
 ## Open here
 
-- **C018-DOD-010** and **DOD-G-06:** at the archive (C018-T-014).
 - **C018-DOD-012:** before the push of 0.2.0. Prepared on 2026-12-13: `git fetch --all` (exit 0), then
   `git log --oneline --remotes -- .sdd/018-folders-that-ripwire-and-the-cli-may-wor` prints nothing (remote branches: `origin/main`).
-- **DOD-G-03:** at the archive, against the baseline above.
 
 ## Note for the record
 

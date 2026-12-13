@@ -1,7 +1,7 @@
 ---
 capability: cross-target-verification
 inventory_only: false
-updated: 2026-11-16
+updated: 2026-12-13
 ---
 # CAP-cross-target-verification — Living specification
 
@@ -269,71 +269,51 @@ those of the `deny` and `allow` cells, a result without `isError: true` and with
 `structuredContent`, and a `status` other than `written`, `completed` or `timed_out` read `error`,
 which counts as differing (revised for critic CR-58).
 
-### C002-REQ-607 — Corpus cases for the new risks
-- **Source:** CHG-002, archived 2026-11-16
+### C018-REQ-110 — Corpus cases for the new risks
+- **Source:** CHG-018, archived 2026-12-13
 - **Pattern:** ubiquitous
-- **Statement:** THE guard corpora SHALL contain cases for a bare `sdd` command, `node --version`, a `..` segment that leaves `.sdd/`, a symbolic link from `.sdd/` to a folder outside it, output redirection inside an allowlisted command, a PowerShell command line, an allowlisted command whose option writes a file outside `.sdd/` (`git diff --output=<file>`), one case for each `sdd` subcommand that writes files, one case for each `sdd` subcommand that writes files with the option `--cwd` naming a folder outside the repository root, one case of a writing `sdd` subcommand with `--cwd` naming a folder inside the repository root, and, for each of `sdd serena-config` and `sdd serena-launch`, one case with the option `--user-data`, one with a folder outside the current repository and one with a folder inside it.
-- **Rationale:** ideation §9 (risks), including the risk "a command that writes files" whose mitigation is replay cases for writing commands; Q-guards-04 (spec round 2, `../../questions-log.md`): "one corpus case per writing subcommand"; Q-guards-05 (spec round 4): "one corpus case per writing command with an outside --cwd", plus one case inside the root so that a false deny shows; the writing subcommands are the rows of C002-IF-008 §1.2; the expected decisions of the Serena cases are those of C002-REQ-517, those of the `--cwd` cases those of C002-REQ-521; C002-R-001 C-03, C-04; C002-REQ-503
-- **Stories:** C002-US-602, C002-US-502
+- **Statement:** THE guard corpora SHALL contain cases for a bare `sdd` command, `node --version`, a `..` segment that leaves `.sdd/`, a symbolic link from `.sdd/` to a folder outside it, output redirection inside an allowlisted command, a PowerShell command line, an allowlisted command whose option writes a file outside `.sdd/` (`git diff --output=<file>`), one case for each `sdd` subcommand that writes files, one case for each `sdd` subcommand that writes files with the option `--cwd` naming a folder outside the repository root, one case of a writing `sdd` subcommand with `--cwd` naming a folder inside the repository root, for `sdd serena-config` one case with the option `--user-data`, one with a folder outside the current repository and one with a folder inside it, and for `sdd serena-launch` one case in Bash and one in PowerShell for each of the bare `sdd` form and the `node <path>/sdd.mjs` form.
+- **Rationale:** The reasons of C002-REQ-607 hold (`.sdd/_archive/002-multi-platform-targets/10-spec/20-capabilities/CAP-06-cross-target-verification/requirements.md`): replay cases for the risks of CHG-002. The expected decisions are now those of C018-REQ-105 for the Serena cases, so every `serena-launch` case is refused, and those of C018-REQ-101 for the `--cwd` cases. The `serena-launch` cases that C002-TS-610 and the corpus format test expect allowed change to refused (E-121). The four `serena-launch` cases are the check of G-4. The cases of the other rules of this change: C018-NFR-001.
+- **Stories:** C018-US-103
 - **Priority:** Must
-- **Acceptance:** C002-AC-607.1
+- **Acceptance:** C018-AC-110.1
+- **Evidence:** E-121 — `.sdd/_living/CAP-cross-target-verification.md:275` › `C002-REQ-607` (rows of `serena-launch` expect `allow`; layer: grep); E-111 — `tests/guards/bash-corpus.json:3369` › `BG-381` (the allowed `serena-launch` cases; layer: grep)
 
-#### C002-AC-607.1 — Corpora hold the cases of the new risks
+#### C018-AC-110.1 — The corpora hold the cases of the new risks
+
 ```gherkin
-Scenario Outline: C002-TS-610 — new corpus cases
+Scenario Outline: C018-TS-143 — corpus cases by kind
   When the guard corpora under "tests/guards/" are parsed
   Then the <corpus> corpus holds at least one case of the kind "<kind>", such as "<example>" expecting "<decision>"
   Examples:
-    | corpus | kind                                       | example                                    | decision |
-    | shell  | bare sdd command                           | sdd lint 002                               | allow    |
-    | shell  | node --version                             | node --version                             | allow    |
-    | path   | .. segment that leaves .sdd/               | C:/repo/.sdd/../src/app.ts                 | deny     |
-    | path   | link from .sdd/ to a folder outside it     | C:/repo/.sdd/link-to-src/app.ts            | deny     |
-    | shell  | redirection inside an allowlisted command  | sdd status > out.txt                       | deny     |
-    | shell  | PowerShell command line                    | Remove-Item -Recurse src                   | deny     |
-    | shell  | allowlisted command whose option writes a file outside .sdd/ | git diff --output=src/x.patch | deny     |
-    | shell  | serena-config with --user-data             | sdd serena-config --user-data              | allow    |
-    | shell  | serena-config with a folder outside the repository | sdd serena-config C:/fx-data       | allow    |
-    | shell  | serena-config with a folder inside the repository  | sdd serena-config src              | deny     |
-    | shell  | serena-launch with --user-data             | sdd serena-launch --user-data -- start-mcp-server | allow |
-    | shell  | serena-launch with a folder outside the repository | sdd serena-launch C:/fx-data -- start-mcp-server | allow |
-    | shell  | serena-launch with a folder inside the repository  | sdd serena-launch src -- start-mcp-server | deny |
-    | shell  | writing sdd subcommand with --cwd outside the repository root | sdd change stop 001 --reason x --cwd C:/other-repo | deny |
-    | shell  | writing sdd subcommand with --cwd inside the repository root  | sdd trace 001 --write --cwd C:/repo/pkg | allow |
-    | shell  | Copilot install command, bare form          | sdd install copilot                        | deny     |
-    | shell  | Copilot install command, script form        | node C:/pkg/scripts/sdd.mjs install copilot --package C:/pkg | deny |
-    | shell  | Copilot install command with --cwd inside the repository root | sdd install copilot --cwd C:/repo/pkg | deny |
+    | corpus | kind                                                          | example                                                                    | decision |
+    | shell  | bare sdd command                                              | sdd lint 002                                                               | allow    |
+    | shell  | node --version                                                | node --version                                                             | allow    |
+    | path   | .. segment that leaves .sdd/                                  | C:/repo/.sdd/../src/app.ts                                                 | deny     |
+    | path   | link from .sdd/ to a folder outside it                        | C:/repo/.sdd/link-to-src/app.ts                                            | deny     |
+    | shell  | redirection inside an allowlisted command                     | sdd status > out.txt                                                       | deny     |
+    | shell  | PowerShell command line                                       | Remove-Item -Recurse src                                                   | deny     |
+    | shell  | allowlisted command whose option writes a file outside .sdd/  | git diff --output=src/x.patch                                              | deny     |
+    | shell  | serena-config with --user-data                                | sdd serena-config --user-data                                              | allow    |
+    | shell  | serena-config with a folder outside the repository            | sdd serena-config C:/fx-data                                               | allow    |
+    | shell  | serena-config with a folder inside the repository             | sdd serena-config src                                                      | deny     |
+    | shell  | serena-launch, bare form, in Bash                             | sdd serena-launch --user-data -- start-mcp-server                          | deny     |
+    | shell  | serena-launch, node form, in Bash                             | node C:/p/scripts/sdd.mjs serena-launch --user-data -- start-mcp-server    | deny     |
+    | shell  | serena-launch, bare form, in PowerShell                       | sdd serena-launch --user-data '--' start-mcp-server                        | deny     |
+    | shell  | serena-launch, node form, in PowerShell                       | node C:/p/scripts/sdd.mjs serena-launch --user-data '--' start-mcp-server  | deny     |
+    | shell  | writing sdd subcommand with --cwd outside the repository root | sdd change stop 001 --reason x --cwd C:/other-repo                         | deny     |
+    | shell  | writing sdd subcommand with --cwd inside the repository root  | sdd trace 001 --write --cwd C:/repo/pkg                                    | allow    |
+    | shell  | Copilot install command, bare form                            | sdd install copilot                                                        | deny     |
+    | shell  | Copilot install command, script form                          | node C:/pkg/scripts/sdd.mjs install copilot --package C:/pkg               | deny     |
+    | shell  | Copilot install command with --cwd inside the repository root | sdd install copilot --cwd C:/repo/pkg                                      | deny     |
 ```
 
 ```gherkin
-Scenario Outline: C002-TS-636 — one corpus case per writing sdd subcommand
+Scenario: C018-TS-144 — one corpus case per writing sdd subcommand, and one with "--cwd" outside the repository root
+  Given the writing subcommands that "src/cli/writing-commands.ts" lists (C002-IF-008 §1.2)
   When the guard corpora under "tests/guards/" are parsed
-  Then the shell corpus holds at least one case whose command runs the sdd subcommand "<subcommand>"
-  And it holds at least one case whose command runs "<subcommand>" with the option "--cwd" naming a folder outside the repository root and that expects "deny" with rule "GUARD-BASH-001"
-  Examples:
-    | subcommand       |
-    | init             |
-    | change new       |
-    | change profile   |
-    | change revise    |
-    | change stop      |
-    | id next          |
-    | id tombstone     |
-    | status --write   |
-    | trace --write    |
-    | hook subagent-stop |
-    | gate approve     |
-    | gate record      |
-    | stale check      |
-    | task set         |
-    | defect add       |
-    | defect close     |
-    | defect reopen    |
-    | archive          |
-    | extract-features |
-    | serena-config    |
-    | serena-launch    |
-    | install copilot  |
+  Then for each of them the shell corpus holds at least one case whose command runs that subcommand
+  And for each of them it holds at least one case whose command runs it with the option "--cwd" naming a folder outside the repository root and that expects "deny" with rule "GUARD-BASH-001"
 ```
 
 ### C002-REQ-608 — OpenCode eval runner keeps the case API
@@ -2186,3 +2166,4 @@ check is decided, items 1, 5 and 6; critic CR-124). The stop on a `true` is C002
 
 | ID | Event | Change | Date | Note |
 |---|---|---|---|---|
+| C002-REQ-607 | superseded by C018-REQ-110 | CHG-018 | 2026-12-13 |  |

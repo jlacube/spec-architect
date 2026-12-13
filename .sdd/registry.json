@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-13T07:25:58Z",
+  "generated_at": "2026-12-13T13:27:40Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4233,7 +4233,7 @@
       "title": "Folders that ripwire and the CLI may work in",
       "kind": "brownfield",
       "profile": "lite",
-      "status": "active",
+      "status": "archived",
       "phase": "20-plan",
       "phases": {
         "00-ideation": {
