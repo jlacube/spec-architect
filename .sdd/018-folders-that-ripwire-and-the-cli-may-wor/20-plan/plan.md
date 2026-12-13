@@ -775,7 +775,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** reopened for the review findings: the limits sentence of section 4 and the data folder of serena-config; full check PASS; new final implementation commit X of CHG-018
 
 ### C018-T-013 — Measurements, reviews and DoD evidence on the final implementation commit
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M4
 - **Depends on:** C018-T-002, C018-T-012
 - **Implements:** C018-NFR-001, C018-REQ-109
@@ -813,8 +813,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The decision time is recorded with p95 ≤ 300 ms
   - [ ] The reviews of C018-TC-080 are recorded by someone who wrote none of it
   - [ ] Every DoD item but C018-DOD-010, C018-DOD-012, DOD-G-03 and DOD-G-06 has its evidence
-- **Completed at:** —
-- **Notes:** starts again on the new final commit after the review findings were fixed
+- **Completed at:** 2026-12-13
+- **Notes:** evidence commit fd8b156b on X 32c1908: clean checkout check PASS, 0 skipped scenario rows, NFR-001 counts 0, replays from X equal to the committed reports, reviews passed after fixes, bench p95 161 ms on the second run
+- **Commit:** 32c1908
 
 ### C018-T-014 — Archive CHG-018 into the living specs, with the glossary rows
 - **Status:** todo
