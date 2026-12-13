@@ -326,7 +326,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** record S-11: row 1 judged on CLI and Desktop with the loop jobs, row 2 the conductor starts, row 3 case a, row 4 offered; no defect; review passed; undo of the Desktop set-up and removal of the scratch folder pending for P-01
 
 ### C020-T-002 — Tool line of the conductor, mapping-table schema, target tables and gap rows
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M2
 - **Depends on:** C020-T-001
 - **Implements:** C020-REQ-101, C020-REQ-102
@@ -360,6 +360,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] No generated agent or prompt file grants a new tool; the four keys map to `[]` in the two tables and the five fixtures
   - [ ] The schema copy equals the CHG-002 contract after the patch; `PLG-TOOLS-001` and `TGT-TOOLS-001` pass
   - [ ] One commit holds line, schema, tables, fixtures, readers, gap rows, tests and the regenerated files
+- **Completed at:** —
 
 ### C020-T-003 — Scheduled-prompt marks module and schedule guard core
 - **Status:** todo
