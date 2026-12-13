@@ -701,7 +701,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Notes:** serena-launch denied with row 12 in every form, serena-config rows 13 and 14 from each start, one reason per deny row, new summary after Allowed; OpenCode tables follow; corpus cases BG-820 to BG-822, twelve serena-launch cases deny; 108 rows pass with 0 skipped; replays 0, 0, 0 and 344; full check PASS; demo as expected
 
 ### C018-T-011 — Bash guard: places of Git Bash, allowed spellings and the count of C018-NFR-001
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C018-T-010
 - **Implements:** C018-REQ-104, C018-REQ-109, C018-NFR-001
@@ -739,7 +739,9 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The replays of the Copilot guard hook and of the sdd MCP server report 0 differing
   - [ ] Code, corpus, tests, bundle and reports are in one commit; `npm run check` and the byte check of the bundle exit 0
   - [ ] Demo run gave its Expected result
-- **Completed at:** —
+- **Completed at:** 2026-12-13
+- **Commit:** dc67528e
+- **Notes:** every --cwd of every subcommand is a place of step 2; one corpus case per row of the replaced scenarios, cases BG-823 to BG-841, BG-672 and BG-673 deny with form_only; open rows empty; count test 25 checks with a case each; replays 0, 0, 0 and 351; full check PASS; demo as expected
 
 ### C018-T-012 — `SAFETY.md` and the line of `CHANGELOG.md`
 - **Status:** todo
