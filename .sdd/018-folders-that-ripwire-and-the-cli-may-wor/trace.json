@@ -1,6 +1,6 @@
 {
   "change": "CHG-018",
-  "generated_at": "2026-12-12T07:09:33.778Z",
+  "generated_at": "2026-12-13T00:05:07.478Z",
   "nodes": [
     {
       "id": "C018-AC-101.1",
@@ -667,7 +667,7 @@
       "id": "C018-RISK-001",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1035,
+      "line": 1054,
       "title": "The record of C018-T-001 contradicts the spec: NTFS opens a spelling as one of the six names that the comparison misses, or git or ast-grep starts a program where no requirement expects one. Concerns C018-T-001, C018-T-003, C018-COMP-001",
       "content_hash": "sha256:2c8a1b866d6a2ed232ae2ec57b6748e3d9e4885cf5d02465cf359c9fdbfd3b5d"
     },
@@ -675,7 +675,7 @@
       "id": "C018-RISK-002",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1036,
+      "line": 1055,
       "title": "Hotspots of the sdd CLI, `src/cli/commands.ts`, `src/gate/commit.ts` and `src/archive/plan.ts`: `C004-T-014`, `C004-T-015` and `C004-T-017` edit `src/cli/commands.ts` in the same tree, `C004-T-015` the function `gateApprove()`; CHG-010 rewrites `src/gate/commit.ts` later (`D-004`, `D-005`). Concerns C018-T-006, C018-COMP-005, C018-COMP-006",
       "content_hash": "sha256:49c8094520337a9e4234be0f1c4a03351d6e50659ea8fb3905b92ad94a488091"
     },
@@ -683,7 +683,7 @@
       "id": "C018-RISK-003",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1037,
+      "line": 1056,
       "title": "Hotspots `tests/guards/bash-corpus.json`, `tests/guards/path-corpus.json`, `tests/guards/bash-corpus.test.ts` and `tests/guards/writing-commands.test.ts`: two tasks edit them at once, or two cases get the same `BG-` number. Concerns C018-T-004, C018-T-005, C018-T-007, C018-T-008, C018-T-009, C018-T-010, C018-T-011, C018-COMP-009",
       "content_hash": "sha256:457bc51fbf260a92f8b7746389c122bc29d1d2a71dae24d00383a2d927e14e85"
     },
@@ -691,7 +691,7 @@
       "id": "C018-RISK-004",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1038,
+      "line": 1057,
       "title": "Hotspot `plugins/architect/scripts/sdd.mjs`: the build takes uncommitted source of another session into the bundle, or a conflict is merged by text. Concerns C018-T-003, C018-T-005, C018-T-006, C018-T-007, C018-T-008, C018-T-009, C018-T-010, C018-T-011, C018-COMP-009",
       "content_hash": "sha256:ab784a6da8d91958a8ff707e249b0451eac0e8d9ba50cd143951bfc5ff9f231a"
     },
@@ -699,7 +699,7 @@
       "id": "C018-RISK-005",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1039,
+      "line": 1058,
       "title": "Hotspot `docs/releases/opencode/0.0.1/replay-opencode-permissions.json` and the three other reports: a replay without `--version 0.0.1` overwrites the released reports of 0.1.1, or a report omits a new case and the release check fails. Concerns C018-T-004, C018-T-005, C018-T-007, C018-T-008, C018-T-009, C018-T-010, C018-T-011",
       "content_hash": "sha256:507eadb08756fa57c3590cbdc533c48518b5dacdc99d443c23e9474b48c6b319"
     },
@@ -707,7 +707,7 @@
       "id": "C018-RISK-006",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1040,
+      "line": 1059,
       "title": "Hotspots `src/hooks/guard-bash.ts` and `src/hooks/guard-path.ts`: a second `if (entry) {` or a moved anchor breaks `tests/integration/contracts/claude-behaviour.test.ts`; CHG-010 (`C010-T-031` to `C010-T-035`) and CHG-008 build on the code that this change rewrites. Concerns C018-T-005, C018-T-007, C018-T-008, C018-T-009, C018-T-010, C018-T-011, C018-COMP-002, C018-COMP-004",
       "content_hash": "sha256:8f1fe62d19f449b45253a329a32d1b7ef4e769891edad6dee41de5f6b5f2d7e3"
     },
@@ -715,7 +715,7 @@
       "id": "C018-RISK-007",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1041,
+      "line": 1060,
       "title": "A stricter rule refuses a command that passes today and is not on the list of `evidence/spec-evidence.md` §4, `BG-076` or `BG-441` above all (count (b) of C018-NFR-001); hotspot `tests/guards/shell-forms.test.ts` loses a row. Concerns C018-T-004, C018-T-007, C018-T-008, C018-T-009, C018-T-010, C018-T-011, C018-COMP-002",
       "content_hash": "sha256:47ff25a83db65e991dff05c2158badb923b048ada330e26f993f2de5e4055409"
     },
@@ -723,7 +723,7 @@
       "id": "C018-RISK-008",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1042,
+      "line": 1061,
       "title": "Hotspot `tests/replay/expect.ts`: the rule for a case with a session folder lets the server replay pass a case that another rule should refuse there. Concerns C018-T-004, C018-T-007, C018-COMP-009",
       "content_hash": "sha256:b5e6971b9a9870145f6a527f33b43d525693408902c8b009b2ce06ad8842eede"
     },
@@ -731,7 +731,7 @@
       "id": "C018-RISK-009",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1043,
+      "line": 1062,
       "title": "Order with CHG-004 on shared texts and on its final commit: the sentence in hotspot `plugins/architect/skills/sdd-conventions/SKILL.md` lands after `C004-T-022` has started; `CHANGELOG.md` or `.sdd/_constitution/glossary.md` meet `C004-T-049` or `C004-T-052`; `SAFETY.md` meets `C010-T-035` later; a CHG-018 commit outside `.sdd/` and `docs/` after `C004-T-042` makes it and `C004-T-043` run again (`C004-RISK-024`); a host-package task of CHG-004 (`C004-T-019`, `C004-T-020`, `C004-T-023`, `C004-T-025`, `C004-T-026`, `C004-T-027`, `C004-T-029`) generates the packages while a CHG-018 task has uncommitted generator rules or skill text, or the reverse; uncommitted CHG-018 files go into the plugin copy of a paid session of CHG-004 (`C004-T-022`, `C004-T-030`, `C004-T-031` with its one run of `TS-715`, `C004-T-032` to `C004-T-039`, `C004-T-044` to `C004-T-047`) or block it, or a commit that changes the bundle or a host package (C018-T-005 to C018-T-011) lands inside a series of these sessions and changes the bundle that the series measures. Concerns C018-T-002, C018-T-005, C018-T-006, C018-T-007, C018-T-008, C018-T-009, C018-T-010, C018-T-011, C018-T-012, C018-T-013, C018-T-014",
       "content_hash": "sha256:394823115f2cff2d77f1bf352fb7ff8c5a6cf9cf868b060d5f64fb7f26dcd4cb"
     },
@@ -739,7 +739,7 @@
       "id": "C018-RISK-010",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1044,
+      "line": 1063,
       "title": "A push of any session publishes the description of the gaps before the fix is released (C018-DOD-012). Concerns C018-T-013, C018-T-014",
       "content_hash": "sha256:d983c1a9ced7516ff1c60425780d1f874329bbe4125fbca3a0ffbed8b23b6e9d"
     },
@@ -747,7 +747,7 @@
       "id": "C018-RISK-011",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1045,
+      "line": 1064,
       "title": "The test machine lacks a host capability (Developer Mode or elevation for the file symbolic link `HEAD`, 8.3 short names on the temporary volume, a folder that the test can make unreadable), so rows are skipped and C018-DOD-001 fails. Concerns C018-T-005, C018-T-006, C018-T-013",
       "content_hash": "sha256:dec7b0d4215867fd9900b1e5f5295b324bffd2789f96816cd0bab5780a16c47d"
     },
@@ -755,7 +755,7 @@
       "id": "C018-RISK-012",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1046,
+      "line": 1065,
       "title": "The new reads of the file system (the walk, `findWorkspace()` once per start, tests of existence) raise the decision time of a hook above p95 300 ms. Concerns C018-T-003, C018-T-007, C018-T-008, C018-T-013, C018-COMP-001, C018-COMP-002",
       "content_hash": "sha256:baef9f5dc77d6b7c50366c28410d3aaf8d9a4ca37ef2bed51f043a2fb521cae3"
     },
@@ -763,7 +763,7 @@
       "id": "C018-RISK-013",
       "type": "RISK",
       "file": "20-plan/plan.md",
-      "line": 1047,
+      "line": 1066,
       "title": "Hotspots `scripts/generate/emit/opencode-permissions.ts`, `plugins/architect/targets/opencode.json` and `tests/integration/cap02/permissions.test.ts`: an `edit` pattern does not match as the pinned OpenCode 1.18.31 matches, or the four tables drift from `bashRules()` and `editRules()`; CHG-004 regenerates the packages (`C004-T-019`, `C004-T-020`, `C004-T-023`, `C004-T-025`, `C004-T-026`, `C004-T-027`, `C004-T-029`) and CHG-010 adds rules later (`C010-T-032`, `C010-T-033`). Concerns C018-T-005, C018-T-007, C018-T-008, C018-T-010, C018-COMP-008",
       "content_hash": "sha256:cd3638f43d2bc69c86b38be513b397f261f035815fd73c0cf8202954f39c0eed"
     },
@@ -773,61 +773,61 @@
       "file": "20-plan/plan.md",
       "line": 312,
       "title": "Record of the four facts, with its harmless scripts",
-      "content_hash": "sha256:91d5ba57e699a3c93a6e42278652266edb13a081106abbeb0e7faa824ee23925"
+      "content_hash": "sha256:9bf541bafa94a23975d06897d37f918455c382c768796857371d638a176df19c"
     },
     {
       "id": "C018-T-002",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 350,
+      "line": 353,
       "title": "The sentence on `--cwd` in the conventions",
-      "content_hash": "sha256:46e1784a9cf19d90ff21a7bc615234578efd7949feb8623607c920610af642f1"
+      "content_hash": "sha256:06a89f79cf6a6670029ae0a0ea7b9c6b5734f5e2d833d55a6c3f8493eb12a1f6"
     },
     {
       "id": "C018-T-003",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 376,
+      "line": 382,
       "title": "Name and agent-folder module",
-      "content_hash": "sha256:ea1c1163033b35bcfbe857d8a72c108d7968dfba87103efd679279caf4e7dcb9"
+      "content_hash": "sha256:d48c02f76a163e60ba3a2b11f1878eb2b859609b7c6e26d76c23da35f3828ab2"
     },
     {
       "id": "C018-T-004",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 407,
+      "line": 416,
       "title": "Fixtures with `src`, allowed cases pinned, replay rule for a session folder",
-      "content_hash": "sha256:c8cd522daf86dcb776a1fc66cdbb0fdb38ffec21e5e8ababb6ebf1f45325a38c"
+      "content_hash": "sha256:95b46a09741f1e3cf68c0eeb8f18afc75bed110d2aff6eff099724afcedb8c29"
     },
     {
       "id": "C018-T-005",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 443,
+      "line": 455,
       "title": "Path guard: names refused in writes, with the OpenCode `edit` rules",
-      "content_hash": "sha256:ae896e7bf8efde8c48b17b1e7d7e5ddcc9b7727f5c551aa100e3d1588d3c136c"
+      "content_hash": "sha256:392419f2cc44f9d9c872e53bdf01d0bd009e2eef9a61887d44e401b2f760df59"
     },
     {
       "id": "C018-T-006",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 481,
+      "line": 496,
       "title": "sdd CLI: gate commit walk and archive name check",
-      "content_hash": "sha256:61d0bfa028ac529b4e24a905972b64881d52c2d3dae7f73887ca910c8cf7c181"
+      "content_hash": "sha256:fad2a93c252a7ec329f85bb51233f88c3f3f5d06c99f52047e79db2dd18ee97c"
     },
     {
       "id": "C018-T-007",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 516,
+      "line": 534,
       "title": "Bash guard: session folder, workspace root and script word of the `node` form",
-      "content_hash": "sha256:ed3cd56decd801f3fea6ce42e95c50d4913ea17718f4319afb97e675d1b8f3dd"
+      "content_hash": "sha256:d1b0bb0beeb517103fd3b560994ae1fddc6aab7f8ca3cbbba8ef0501bfb98ec9"
     },
     {
       "id": "C018-T-008",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 557,
+      "line": 576,
       "title": "Bash guard: path words of ripwire and ast-grep",
       "content_hash": "sha256:ffa69ec97ab1bf4217dc586e047fdf7de3672353a22e780c690e3058b052b2ea"
     },
@@ -835,7 +835,7 @@
       "id": "C018-T-009",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 595,
+      "line": 614,
       "title": "Bash guard: `--cwd` of every subcommand",
       "content_hash": "sha256:5dd4f5e9b2d9418e0c8d944cef22d96860aede25b9b23faa560cb0d4073face8"
     },
@@ -843,7 +843,7 @@
       "id": "C018-T-010",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 629,
+      "line": 648,
       "title": "Bash guard: Serena, the reasons of the `deny` rows and the summary",
       "content_hash": "sha256:c1a25b120a8b172eeafd73d52c727fca87c85fd02fe2793b907f0c0976d4460f"
     },
@@ -851,7 +851,7 @@
       "id": "C018-T-011",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 673,
+      "line": 692,
       "title": "Bash guard: places of Git Bash, allowed spellings and the count of C018-NFR-001",
       "content_hash": "sha256:b61b0a0e4faa4c8036dcbc1d7d44b96d1fb679520e90dfc9ed07518a549b774d"
     },
@@ -859,7 +859,7 @@
       "id": "C018-T-012",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 713,
+      "line": 732,
       "title": "`SAFETY.md` and the line of `CHANGELOG.md`",
       "content_hash": "sha256:0639cdb08c2800c3843d510678487ba6532777b26335f7b6827e8f11ef485416"
     },
@@ -867,7 +867,7 @@
       "id": "C018-T-013",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 741,
+      "line": 760,
       "title": "Measurements, reviews and DoD evidence on the final implementation commit",
       "content_hash": "sha256:9a3a3e665db0277f0e620edb45a846779a6d2a0706bbde87e9818b7074aef17c"
     },
@@ -875,7 +875,7 @@
       "id": "C018-T-014",
       "type": "T",
       "file": "20-plan/plan.md",
-      "line": 781,
+      "line": 800,
       "title": "Archive CHG-018 into the living specs, with the glossary rows",
       "content_hash": "sha256:9a7026f9176075f324b0fbbb38d2ae5ea8412f7947583549ae34f7bc579343b7"
     },
@@ -883,7 +883,7 @@
       "id": "C018-TC-001",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 838,
+      "line": 857,
       "title": "C018-TS-101",
       "content_hash": "sha256:625907febbec8036794227d923921577cc78eb3e60c4c1eabb6f1da7db1382dc"
     },
@@ -891,7 +891,7 @@
       "id": "C018-TC-002",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 839,
+      "line": 858,
       "title": "C018-TS-102",
       "content_hash": "sha256:618bfb64bebc1acc8220a25b5faec38f3701dc910249c635673906ac903f2739"
     },
@@ -899,7 +899,7 @@
       "id": "C018-TC-003",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 840,
+      "line": 859,
       "title": "C018-TS-103",
       "content_hash": "sha256:6729b463e08734be87c1324577b2ad448b40e9712c53afbf1f8e13519dc3a80f"
     },
@@ -907,7 +907,7 @@
       "id": "C018-TC-004",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 841,
+      "line": 860,
       "title": "C018-TS-104",
       "content_hash": "sha256:dae04dba72ed2d98ff8d7bfa1005fd5f44ca541ae873b73cc5d2f15fbce13327"
     },
@@ -915,7 +915,7 @@
       "id": "C018-TC-005",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 842,
+      "line": 861,
       "title": "C018-TS-105",
       "content_hash": "sha256:94d82d170f7c5d741847ac0c153e4867f79b374c8d2b1e6a1b0d5320c4cdc32b"
     },
@@ -923,7 +923,7 @@
       "id": "C018-TC-006",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 843,
+      "line": 862,
       "title": "C018-TS-106",
       "content_hash": "sha256:f04293aab2dc7324e306c6772ae29eb54c793f6d82f70baf8ad9007cab148a5f"
     },
@@ -931,7 +931,7 @@
       "id": "C018-TC-007",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 844,
+      "line": 863,
       "title": "C018-TS-107",
       "content_hash": "sha256:43138ad891c12b3b67515cb55e369c44082d8fef93163400429f92408842ca14"
     },
@@ -939,7 +939,7 @@
       "id": "C018-TC-008",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 845,
+      "line": 864,
       "title": "C018-TS-108",
       "content_hash": "sha256:0730f3af5d9df9433289881d1cc6de9fd084cd885ab9c2a90e2e880d89de5fba"
     },
@@ -947,7 +947,7 @@
       "id": "C018-TC-009",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 846,
+      "line": 865,
       "title": "C018-TS-109",
       "content_hash": "sha256:05d8c8341f233343ae9a50dafb45d951db275f255b41766d5fedf421636b8bf0"
     },
@@ -955,7 +955,7 @@
       "id": "C018-TC-010",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 847,
+      "line": 866,
       "title": "C018-TS-110",
       "content_hash": "sha256:221ff63043428e2cb27d7f604c739053dc9ac597e746a9874c9ec6c1a4299735"
     },
@@ -963,7 +963,7 @@
       "id": "C018-TC-011",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 848,
+      "line": 867,
       "title": "C018-TS-111",
       "content_hash": "sha256:a3f930c9eaf0828f1abdf7db7d616a7860a2f1f0b2474f3007f77b105e0044f9"
     },
@@ -971,7 +971,7 @@
       "id": "C018-TC-012",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 849,
+      "line": 868,
       "title": "C018-TS-112",
       "content_hash": "sha256:b95ef25c1162576ae7b7f012cb952cbf72bb8a3e408d2737b2bbc2e259b704bd"
     },
@@ -979,7 +979,7 @@
       "id": "C018-TC-013",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 850,
+      "line": 869,
       "title": "C018-TS-113",
       "content_hash": "sha256:8deb2301955d2aac9390e767dc298eafb00949491eb5f23dc31bbf6c4e243dde"
     },
@@ -987,7 +987,7 @@
       "id": "C018-TC-014",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 851,
+      "line": 870,
       "title": "C018-TS-114",
       "content_hash": "sha256:9ee7fd93c4970d292750b7e28059fad74a3b5feb9ccd65ec972b58ad81c786cc"
     },
@@ -995,7 +995,7 @@
       "id": "C018-TC-015",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 852,
+      "line": 871,
       "title": "C018-TS-115",
       "content_hash": "sha256:fa4c2f645fca757f73ff780013d565cce78597af525ae9b8040223682b58f41d"
     },
@@ -1003,7 +1003,7 @@
       "id": "C018-TC-016",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 853,
+      "line": 872,
       "title": "C018-TS-116",
       "content_hash": "sha256:871d77cc5eb26e12df5251aa2f2e5aed49b2e369db41cbbe0df8a3a9b0cb778a"
     },
@@ -1011,7 +1011,7 @@
       "id": "C018-TC-017",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 854,
+      "line": 873,
       "title": "C018-TS-117",
       "content_hash": "sha256:d7629958f8cc451b9ba2f6d9d975a27c48a55fcfc99337f66ae0bdabfb35603c"
     },
@@ -1019,7 +1019,7 @@
       "id": "C018-TC-018",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 855,
+      "line": 874,
       "title": "C018-TS-118",
       "content_hash": "sha256:72875e8788bcbadf6ea1dce5787fb3c674e1aed7e069cb378ad18d7aa54ced0d"
     },
@@ -1027,7 +1027,7 @@
       "id": "C018-TC-019",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 856,
+      "line": 875,
       "title": "C018-TS-119",
       "content_hash": "sha256:67d7a9964043c8f3d11e6a030bbbf215c3cde11e902e5c3db898f3a280e973cc"
     },
@@ -1035,7 +1035,7 @@
       "id": "C018-TC-020",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 857,
+      "line": 876,
       "title": "C018-TS-120",
       "content_hash": "sha256:4b49e5e2067bd87d619e53ae58fbaaf738355740f1e8f47c5ab8881d2693e0f3"
     },
@@ -1043,7 +1043,7 @@
       "id": "C018-TC-021",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 858,
+      "line": 877,
       "title": "C018-TS-121",
       "content_hash": "sha256:a4a715ebe41966eca62e31e4c751698cac97b25678bb50b8425e4873ad8c8f9d"
     },
@@ -1051,7 +1051,7 @@
       "id": "C018-TC-022",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 859,
+      "line": 878,
       "title": "C018-TS-122",
       "content_hash": "sha256:bcaee9af327b90e03005f44de4f073abc1dfe0266654174b86c74d2d135f8e68"
     },
@@ -1059,7 +1059,7 @@
       "id": "C018-TC-023",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 860,
+      "line": 879,
       "title": "C018-TS-123",
       "content_hash": "sha256:c85cf09c1e6cf8a356a6d76b2ea9417216b591f9ddc46afc7230f9be41efc6e8"
     },
@@ -1067,7 +1067,7 @@
       "id": "C018-TC-024",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 861,
+      "line": 880,
       "title": "C018-TS-124",
       "content_hash": "sha256:17516239141fdf5e17d1653cfa7b04583c67bd568c454afdacddd0b109ef4fea"
     },
@@ -1075,7 +1075,7 @@
       "id": "C018-TC-025",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 862,
+      "line": 881,
       "title": "C018-TS-125",
       "content_hash": "sha256:da70491166ab54159fd4d3bdbf65b71ca157709f9952938e48445417cda3c9ea"
     },
@@ -1083,7 +1083,7 @@
       "id": "C018-TC-026",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 863,
+      "line": 882,
       "title": "C018-TS-126",
       "content_hash": "sha256:d952808e8842fa1c498bb69b1abaef66e9bf52c056412511f47017ade6f4cfd7"
     },
@@ -1091,7 +1091,7 @@
       "id": "C018-TC-027",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 864,
+      "line": 883,
       "title": "C018-TS-127",
       "content_hash": "sha256:350c850f88600b3a04d7db4f5484d14374e1dfd2fbb4d6ca0652328bc442bffc"
     },
@@ -1099,7 +1099,7 @@
       "id": "C018-TC-028",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 865,
+      "line": 884,
       "title": "C018-TS-128",
       "content_hash": "sha256:e7e2bdc2739855fa92d3af061097036da93e6cf751dc767c9186e23c05ed21e9"
     },
@@ -1107,7 +1107,7 @@
       "id": "C018-TC-029",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 866,
+      "line": 885,
       "title": "C018-TS-129",
       "content_hash": "sha256:c30db85503920fd6307f4d6e8818bdb1483b324f0cef6c3e9531c0f175dc5789"
     },
@@ -1115,7 +1115,7 @@
       "id": "C018-TC-030",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 867,
+      "line": 886,
       "title": "C018-TS-130",
       "content_hash": "sha256:b1a2051d653ce7fd88028816b8b42c25f2efbc1b6ac14074180e2e5e9c57172f"
     },
@@ -1123,7 +1123,7 @@
       "id": "C018-TC-031",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 868,
+      "line": 887,
       "title": "C018-TS-131",
       "content_hash": "sha256:eb4f44e54039095a784da9238993c58cf888b989fb4b8c74639f88765c0fc342"
     },
@@ -1131,7 +1131,7 @@
       "id": "C018-TC-032",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 869,
+      "line": 888,
       "title": "C018-TS-132",
       "content_hash": "sha256:6aae2a6eed20bfb5b4aad05ecca0b86cbd0f5fb445a21d04826102e8ed3cab41"
     },
@@ -1139,7 +1139,7 @@
       "id": "C018-TC-033",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 870,
+      "line": 889,
       "title": "C018-TS-133",
       "content_hash": "sha256:42d098342a9e75acd020248f203abf0e8155c83ee9bbc5189b6cbb7ab5f45042"
     },
@@ -1147,7 +1147,7 @@
       "id": "C018-TC-034",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 871,
+      "line": 890,
       "title": "C018-TS-134",
       "content_hash": "sha256:acae7fc9144a7326347e883986c5757cc64942bdd540717c31e9dd949be8f022"
     },
@@ -1155,7 +1155,7 @@
       "id": "C018-TC-035",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 872,
+      "line": 891,
       "title": "C018-TS-135",
       "content_hash": "sha256:5c1a387beaff1a54a254c20b2bcf994cdfb2e523041441932ff0c4c1be7e06bb"
     },
@@ -1163,7 +1163,7 @@
       "id": "C018-TC-036",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 873,
+      "line": 892,
       "title": "C018-TS-136",
       "content_hash": "sha256:688ad7c27d34d660a347acc1ed6ad6c3a55ea68a4d59cc247fa39b6e6cb99cef"
     },
@@ -1171,7 +1171,7 @@
       "id": "C018-TC-037",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 874,
+      "line": 893,
       "title": "C018-TS-137",
       "content_hash": "sha256:f5dc1d7bef0b48ca4c782e82cbdf7ac6f31c84b212d5e24e9a1a64440ce78a67"
     },
@@ -1179,7 +1179,7 @@
       "id": "C018-TC-038",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 875,
+      "line": 894,
       "title": "C018-TS-138",
       "content_hash": "sha256:39654b0debdc647ad0f7635bfc35c6d58bb0195e1a23a5eaf36fd4b7aff3acd9"
     },
@@ -1187,7 +1187,7 @@
       "id": "C018-TC-039",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 876,
+      "line": 895,
       "title": "C018-TS-139",
       "content_hash": "sha256:87f2f65189a4be5020884c7d99c5197c984f3e466dbb479170861747373a96be"
     },
@@ -1195,7 +1195,7 @@
       "id": "C018-TC-040",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 877,
+      "line": 896,
       "title": "C018-TS-140",
       "content_hash": "sha256:15e24aef81691334d463980b62798d5eec565bc295e957830b4be8368a339d68"
     },
@@ -1203,7 +1203,7 @@
       "id": "C018-TC-041",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 878,
+      "line": 897,
       "title": "C018-TS-141",
       "content_hash": "sha256:f16b45adc220b2f8081fdc316d97ba2a97129ebee96f551cb45003cc9fc5fa94"
     },
@@ -1211,7 +1211,7 @@
       "id": "C018-TC-042",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 879,
+      "line": 898,
       "title": "C018-TS-142",
       "content_hash": "sha256:09c8dc40b18105ca16df141b7fef1cfddc3b0638d0b8279fe429124212a32fac"
     },
@@ -1219,7 +1219,7 @@
       "id": "C018-TC-043",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 880,
+      "line": 899,
       "title": "C018-TS-143",
       "content_hash": "sha256:53445faf657244074af0e94e485d0f487803b747087655c2745272cabfe86648"
     },
@@ -1227,7 +1227,7 @@
       "id": "C018-TC-044",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 881,
+      "line": 900,
       "title": "C018-TS-144",
       "content_hash": "sha256:2a5453114f005db2a61ec818db968a3a205c0551f67b1666d8a731db6d7f0c9a"
     },
@@ -1235,7 +1235,7 @@
       "id": "C018-TC-045",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 882,
+      "line": 901,
       "title": "C018-TS-145",
       "content_hash": "sha256:0b58807c940edcde86b7a5ab54a4d9db09c0a74a8bcab2b4867a1a21ec7a3998"
     },
@@ -1243,7 +1243,7 @@
       "id": "C018-TC-046",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 883,
+      "line": 902,
       "title": "C018-TS-146",
       "content_hash": "sha256:9c4533296b2318117cc351134dd0c576b3366955989c1b930d0900b70401d4e4"
     },
@@ -1251,7 +1251,7 @@
       "id": "C018-TC-047",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 884,
+      "line": 903,
       "title": "C018-TS-147",
       "content_hash": "sha256:fada8a6f17eb172db7a43ef05df9a5e133ad6c528c316700c978288b5fca1ba2"
     },
@@ -1259,7 +1259,7 @@
       "id": "C018-TC-048",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 885,
+      "line": 904,
       "title": "C018-TS-148",
       "content_hash": "sha256:e5ad88be11c1df6684194fd3db03468566bb042295b10302df6becaf3248d04d"
     },
@@ -1267,7 +1267,7 @@
       "id": "C018-TC-049",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 886,
+      "line": 905,
       "title": "C018-TS-149",
       "content_hash": "sha256:debdc583635a8c0c28a5f262ec5b05e594953da8a14e5bd89e5b472df0520efe"
     },
@@ -1275,7 +1275,7 @@
       "id": "C018-TC-050",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 887,
+      "line": 906,
       "title": "C018-TS-150",
       "content_hash": "sha256:ab6f0da6f713b99880d87e9a8f25587e0a7cdcd54555e9b0d6930e07c5fba562"
     },
@@ -1283,7 +1283,7 @@
       "id": "C018-TC-051",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 888,
+      "line": 907,
       "title": "C018-TS-151",
       "content_hash": "sha256:d3cf34a4ad9e5e2e9efa569392100cd90f22b464ec062d1feb2ad91f18cbae79"
     },
@@ -1291,7 +1291,7 @@
       "id": "C018-TC-052",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 889,
+      "line": 908,
       "title": "C018-TS-152",
       "content_hash": "sha256:40ea3f620c50130f4cabeee05470ca275df2a16d3df9922b1c246dd83b80fadd"
     },
@@ -1299,7 +1299,7 @@
       "id": "C018-TC-053",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 890,
+      "line": 909,
       "title": "C018-TS-153",
       "content_hash": "sha256:fc531098939009c4be3b7b1e0616135fcaadddaf21dd9818980dba1668ecf3b6"
     },
@@ -1307,7 +1307,7 @@
       "id": "C018-TC-054",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 891,
+      "line": 910,
       "title": "C018-TS-154",
       "content_hash": "sha256:cf98c536b48200c2511fe1aaea944d01eb35040f04447c7fb3e09ccf44facf14"
     },
@@ -1315,7 +1315,7 @@
       "id": "C018-TC-055",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 892,
+      "line": 911,
       "title": "C018-TS-155",
       "content_hash": "sha256:ae762858209cc748fdf901c76f61a1972047e36ba07ec58f2c95ca235ab830e2"
     },
@@ -1323,7 +1323,7 @@
       "id": "C018-TC-056",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 893,
+      "line": 912,
       "title": "C018-TS-156",
       "content_hash": "sha256:858fb83d701b081592310342dadd9ebf89cf174b17820dedb1f78a55b098ca54"
     },
@@ -1331,7 +1331,7 @@
       "id": "C018-TC-057",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 894,
+      "line": 913,
       "title": "C018-TS-157",
       "content_hash": "sha256:cd1d0492f3445108747b64d6eb6dfbd363e96d19ba2f83547aa94e7b41d86b8c"
     },
@@ -1339,7 +1339,7 @@
       "id": "C018-TC-058",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 895,
+      "line": 914,
       "title": "C018-TS-158",
       "content_hash": "sha256:e20ab7d1075937a1867486378aa824814f20eb1966c3f50c442aa667302d9245"
     },
@@ -1347,7 +1347,7 @@
       "id": "C018-TC-059",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 896,
+      "line": 915,
       "title": "C018-TS-159",
       "content_hash": "sha256:0d9791e5a8800fe2916c8edd764a05cfc135a6b9a1034f604d835d11c9e3be51"
     },
@@ -1355,7 +1355,7 @@
       "id": "C018-TC-060",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 897,
+      "line": 916,
       "title": "C018-TS-160",
       "content_hash": "sha256:ea9822549044d317606e402f7a7d4b374e92f2857d212703817edd3bc931fbe8"
     },
@@ -1363,7 +1363,7 @@
       "id": "C018-TC-061",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 898,
+      "line": 917,
       "title": "C018-TS-148",
       "content_hash": "sha256:d519c986e3b93c3c9c600e9eb4615f13e4e4e3a356eb963e0539feb8a9c75e48"
     },
@@ -1371,7 +1371,7 @@
       "id": "C018-TC-062",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 899,
+      "line": 918,
       "title": "C018-TS-130",
       "content_hash": "sha256:966f7ea72cfca551899c0529621211801b03bab1109b3b9ff10f9fe2817250cc"
     },
@@ -1379,7 +1379,7 @@
       "id": "C018-TC-063",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 900,
+      "line": 919,
       "title": "C018-TS-140",
       "content_hash": "sha256:31a45b52a96c91954dfab9a69511890d31a87f2724123a738cbcd1d72d7bc549"
     },
@@ -1387,7 +1387,7 @@
       "id": "C018-TC-064",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 901,
+      "line": 920,
       "title": "C018-TS-126",
       "content_hash": "sha256:6d46a1ed44fa9b1ec159b1846c3b80fc0f9d3d529b706c381d7d63118935a442"
     },
@@ -1395,7 +1395,7 @@
       "id": "C018-TC-065",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 902,
+      "line": 921,
       "title": "C018-TS-149",
       "content_hash": "sha256:6843d3af05704ca88aad3c0f4797b25073ce2905d653922d26a688225b53f4e3"
     },
@@ -1403,7 +1403,7 @@
       "id": "C018-TC-066",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 903,
+      "line": 922,
       "title": "C018-TS-116",
       "content_hash": "sha256:d544b941dac152f778680f40ef1da63ec7a04dc4362a2b70cd0fed073275b0fc"
     },
@@ -1411,7 +1411,7 @@
       "id": "C018-TC-067",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 904,
+      "line": 923,
       "title": "C018-TS-112",
       "content_hash": "sha256:c234f022d66c11aad3e1b2b6681ec08be21e9b006119c694b5656002e7f8f667"
     },
@@ -1419,7 +1419,7 @@
       "id": "C018-TC-068",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 905,
+      "line": 924,
       "title": "C018-TS-121",
       "content_hash": "sha256:5227420bf37cded1fe336ea9e2393e8a160a7ad789b4cfa4afe0ed385d326f47"
     },
@@ -1427,7 +1427,7 @@
       "id": "C018-TC-069",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 906,
+      "line": 925,
       "title": "C018-TS-143",
       "content_hash": "sha256:390cc9e88e79ed0840798aa6bb3e097d890a83a1dd631c2986d4cf2eb9bd4c70"
     },
@@ -1435,7 +1435,7 @@
       "id": "C018-TC-070",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 907,
+      "line": 926,
       "title": "C018-TS-118",
       "content_hash": "sha256:729a3a0bbe1686f95c3d0bba736b8284d3ae2011f9f079c7092b3375b89266c5"
     },
@@ -1443,7 +1443,7 @@
       "id": "C018-TC-071",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 908,
+      "line": 927,
       "title": "C018-TS-107",
       "content_hash": "sha256:2fd81a9e4ea7f9b354414ee2a05587003d7cff3dd7ad2eaa0ff3a5da53fcd631"
     },
@@ -1451,7 +1451,7 @@
       "id": "C018-TC-072",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 909,
+      "line": 928,
       "title": "C018-TS-129",
       "content_hash": "sha256:4e58c4e5c7e70d66086330a709e66148e3f3b47f26f84c4c54afc897abe7e822"
     },
@@ -1459,7 +1459,7 @@
       "id": "C018-TC-073",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 910,
+      "line": 929,
       "title": "C018-TS-101",
       "content_hash": "sha256:1546b0ba7761cdb730b8d904463b8a6e5d2cb2233a3c7c2c040d768c5a7a7c2a"
     },
@@ -1467,7 +1467,7 @@
       "id": "C018-TC-074",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 911,
+      "line": 930,
       "title": "C018-TS-103",
       "content_hash": "sha256:fcb695cbdc45bc93813b94a95aa64980f4eb50e934eedfceefb2ac6eb3755a91"
     },
@@ -1475,7 +1475,7 @@
       "id": "C018-TC-075",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 912,
+      "line": 931,
       "title": "C018-TS-137",
       "content_hash": "sha256:2155c6d4e85a93bd175ddaa74d88df05ab20408455e644664265b905a988d4ca"
     },
@@ -1483,7 +1483,7 @@
       "id": "C018-TC-076",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 913,
+      "line": 932,
       "title": "C018-TS-128",
       "content_hash": "sha256:8a0a749863faf76cdc5cc73206f5253ab63cbf15babd86fb8d34218bd09c3673"
     },
@@ -1491,7 +1491,7 @@
       "id": "C018-TC-077",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 914,
+      "line": 933,
       "title": "C018-TS-132",
       "content_hash": "sha256:7f6d31b377f007de6beef058d206a5569e4c1438e95dd6feb75ab2e95bc9ed7c"
     },
@@ -1499,7 +1499,7 @@
       "id": "C018-TC-078",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 915,
+      "line": 934,
       "title": "C018-TS-136",
       "content_hash": "sha256:3e151e52f26848d15ba0a36ef7146771bf84bec6c5f4e55ffbd1e796f356b70f"
     },
@@ -1507,7 +1507,7 @@
       "id": "C018-TC-079",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 916,
+      "line": 935,
       "title": "C018-TS-125",
       "content_hash": "sha256:523c2430235fbdfe999e7f44c8208179dc489a2e07f20d8e40bb2be4b9b468b2"
     },
@@ -1515,7 +1515,7 @@
       "id": "C018-TC-080",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 917,
+      "line": 936,
       "title": "C018-TS-145",
       "content_hash": "sha256:9868e32e1c2132c65461c3e549cc324bfc88ce19d16df3f95d104bc2b9bda144"
     },
@@ -1523,7 +1523,7 @@
       "id": "C018-TC-081",
       "type": "TC",
       "file": "20-plan/plan.md",
-      "line": 918,
+      "line": 937,
       "title": "C018-TS-136",
       "content_hash": "sha256:da10e43c89b1a5e9311dbfc0fd92af0badd58657b1d9b242f22cee5732db325f"
     },
@@ -4610,6 +4610,11 @@
     },
     {
       "from": "C018-T-001",
+      "to": "C018-T-012",
+      "relation": "references"
+    },
+    {
+      "from": "C018-T-001",
       "to": "C018-T-013",
       "relation": "references"
     },
@@ -4862,6 +4867,11 @@
       "from": "C018-T-004",
       "to": "C018-RISK-008",
       "relation": "mitigates"
+    },
+    {
+      "from": "C018-T-004",
+      "to": "C018-T-011",
+      "relation": "references"
     },
     {
       "from": "C018-T-004",

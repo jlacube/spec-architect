@@ -818,7 +818,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
 - **Commit:** 32c1908
 
 ### C018-T-014 — Archive CHG-018 into the living specs, with the glossary rows
-- **Status:** todo
+- **Status:** in-progress
 - **Archive task:** true
 - **Milestone:** M4
 - **Depends on:** C018-T-013
@@ -851,6 +851,7 @@ The guards write no log and no metric; the reason in a refusal is their signal (
   - [ ] The glossary holds every row of "Glossary delta" with its definition, and the reviewer of step 6 found no fault
   - [ ] C018-DOD-010, DOD-G-03 and DOD-G-06 have their evidence
   - [ ] The final report names the follow-up of `handoff.md`, "After the last task"
+- **Completed at:** —
 
 ## Test mapping
 C018-TC-001 to C018-TC-060 test C018-TS-101 to C018-TS-160 in order (C018-TC-0nn tests C018-TS-1nn). C018-TC-061 to C018-TC-079 hold the unit
