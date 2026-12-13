@@ -11,18 +11,8 @@ export interface OpenRow {
   decides: string;
 }
 
-// C018-TS-138 rows of the places of C018-REQ-104 (`--cwd` and the path words of ripwire and ast-grep), whose corpus cases
-// C018-T-011 adds (C018-TC-038; it empties this list, C018-TC-070).
-const C018_REQ_104 = [
-  "sdd lint 001 --cwd {repo}/src",
-  "sdd lint 001 --cwd ../other-repo",
-  "ripwire ./src --hotspots",
-  "ripwire {repo}/src --hotspots",
-  "ast-grep run --pattern 'f($A)' --lang ts ../other-repo/src",
-  "ast-grep run --pattern 'f($A)' --lang ts {repo}/src",
-];
-
-export const OPEN_ROWS: readonly OpenRow[] = C018_REQ_104.map((command) => ({ ts: "C018-TS-138", command, decides: "C018-REQ-104" }));
+// Empty since C018-T-011, which added the corpus cases of the six rows of C018-TS-138 that C018-T-004 listed here (C018-TC-070).
+export const OPEN_ROWS: readonly OpenRow[] = [];
 
 /** The entry that keeps a row open, if any. */
 export function openRow(ts: string, command: string): OpenRow | undefined {

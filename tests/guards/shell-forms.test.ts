@@ -71,7 +71,8 @@ rows("C013-TS-106", "Bash", "GUARD-BASH-001");
 rows("C013-TS-107", "Bash", "GUARD-BASH-001");
 rows("C013-TS-109", "PowerShell", "GUARD-BASH-001");
 rows("C013-TS-110", "PowerShell", "GUARD-BASH-001");
-rows("C013-TS-112", "Bash", "GUARD-BASH-001", true);
+// C018-T-011 (C018-TC-018): the places of C018-REQ-104, read from C018-TS-118 in place of C013-TS-112.
+rows("C018-TS-118", "Bash", "GUARD-BASH-001", true);
 rows("C018-TS-137", "Bash", "allow");
 rows("C018-TS-138", "Bash", "allow", true);
 rows("C018-TS-139", "PowerShell", "allow");
@@ -81,17 +82,34 @@ for (const [i, [shell, cell]] of examples("C013-TS-105").rows.entries())
     assert.deepEqual(decide(shell!, typed(cell!), null, { windows: true }), { allow: true });
   });
 
-// The Linux rows are asked through the option `windows`, so they run on every system.
-for (const [i, [system, shell, cell, result]] of examples("C013-TS-113").rows.entries())
-  test(`C013-TS-113 row ${i + 1} — on ${system}, ${shell}: ${cell} is ${result}`, () => {
-    const d = decide(shell!, typed(cell!), undefined, { windows: system === "Windows" });
-    const denied = /^denied with rule (\S+) and the reason "(.+)"$/.exec(result!);
-    if (denied === null) assert.deepEqual([result, d], ["allowed", { allow: true }]);
-    else {
-      assert.equal(ruleOf(d), denied[1]);
-      assert.ok(reasonOf(d).includes(denied[2]!), reasonOf(d));
-    }
+// C018-T-011 (C018-TC-019, C018-TC-020): the hook rows of C018-TS-119, in place of C013-TS-113, and the rows of C018-TS-120. The Linux
+// rows are asked through the option `windows`, so they run on every system; a Windows row of C018-TS-120 runs on Windows only. The
+// server rows of C018-TS-119 are in tests/integration/mcp/shell.test.ts.
+{
+  const ts119 = examples("C018-TS-119");
+  ts119.rows.forEach((row, i) => {
+    const cell = (h: string) => row[ts119.header.indexOf(h)]!;
+    if (cell("caller") !== "the Claude Code hook") return;
+    test(`C018-TS-119 row ${i + 1} — on ${cell("system")}, ${cell("shell")}: ${cell("command")} is allowed`, () => {
+      assert.deepEqual(decide(cell("shell"), typed(cell("command")), undefined, { windows: cell("system") === "Windows" }), { allow: true });
+    });
   });
+  // Row 3 and row 12 of the refusal texts of CHG-018, told by their opening words.
+  const ROW_START: Record<string, RegExp> = { "3": /^sdd \S+(?: \S+)? with --cwd outside the repository \(/, "12": /^sdd serena-launch starts Serena, which agents may not do; / };
+  const ts120 = examples("C018-TS-120");
+  ts120.rows.forEach((row, i) => {
+    const cell = (h: string) => row[ts120.header.indexOf(h)]!;
+    test(`C018-TS-120 row ${i + 1} — on ${cell("system")}: ${cell("command")} is denied with row ${cell("row")}`, (t) => {
+      if (cell("system") === "Windows" && !WIN) {
+        t.skip("a row of Windows");
+        return;
+      }
+      const d = decide("Bash", typed(cell("command")), undefined, { windows: cell("system") === "Windows" });
+      assert.equal(ruleOf(d), "GUARD-BASH-001");
+      assert.match(reasonOf(d), ROW_START[cell("row")]!);
+    });
+  });
+}
 
 // C013-TC-036: the script lies on the disk, and its path leads into a folder where agents can write without naming it as
 // the rows above do. The files only print a word, and nothing here starts one.
@@ -205,11 +223,11 @@ test("C013-NFR-001 (c): each row of the form tables has the corpus cases that th
     take(ts, "Bash", "GUARD-BASH-001", (cell, command) => each(cell("row")).map((r) => `REQ-102 row ${r} ${isCli(command) ? "sdd" : program(command)}`));
   for (const ts of ["C013-TS-109", "C013-TS-110"])
     take(ts, "PowerShell", "GUARD-BASH-001", (cell, command) => (["11", "12", "13", "16"].includes(cell("row")!) ? program(command) === "sdd" : isCli(command)) ? [`REQ-103 row ${cell("row")}`] : []);
-  take("C013-TS-112", "Bash", "GUARD-BASH-001", (cell, command) => [cell("place") === "script" ? `REQ-104 script ${program(command)}` : `REQ-104 ${cell("place")}`]);
+  take("C018-TS-118", "Bash", "GUARD-BASH-001", (cell, command) => [cell("place") === "script" ? `REQ-104 script ${program(command)}` : `REQ-104 ${cell("place")}`]);
   take("C013-TS-131", "Bash", "GUARD-BASH-001", (cell) => [`REQ-108 ${cell("shell")}`]);
   take("C013-TS-132", "Bash", "GUARD-BASH-001", (cell) => (cell("result") === "allowed" ? [] : [`REQ-109 ${cell("shell")}`]));
   for (const [ts, tool] of [["C018-TS-137", "Bash"], ["C018-TS-138", "Bash"], ["C018-TS-139", "PowerShell"]] as const) take(ts, tool, "allow", (cell) => [`REQ-106 row ${cell("row")}`]);
-  for (const [req, scenarios] of [["REQ-102", ["C013-TS-106", "C013-TS-107"]], ["REQ-103", ["C013-TS-109", "C013-TS-110"]], ["REQ-104", ["C013-TS-112"]]] as const)
+  for (const [req, scenarios] of [["REQ-102", ["C013-TS-106", "C013-TS-107"]], ["REQ-103", ["C013-TS-109", "C013-TS-110"]], ["REQ-104", ["C018-TS-118"]]] as const)
     for (const ts of scenarios)
       take(ts, req === "REQ-103" ? "PowerShell" : "Bash", "GUARD-BASH-001", (_cell, command) => {
         const c = caseOf(req === "REQ-103" ? "PowerShell" : "Bash", typed(command), "GUARD-BASH-001");
@@ -220,12 +238,13 @@ test("C013-NFR-001 (c): each row of the form tables has the corpus cases that th
     ...["row 1 log", "row 1 diff", "row 1 grep", "row 2 grep", "row 3 log", "row 3 diff", "row 4 log", "row 4 diff", "row 4 grep"].map((p) => `REQ-101 ${p}`),
     ...Array.from({ length: 9 }, (_, i) => i + 1).flatMap((r) => ["sdd", "ripwire", "ast-grep", "git"].map((p) => `REQ-102 row ${r} ${p}`)),
     ...["1", "2", "3", "4", "5", "6", "7a", "7b", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"].map((r) => `REQ-103 row ${r}`),
-    ...["script node", "script node.exe", "--cwd", "data folder"].map((p) => `REQ-104 ${p}`),
+    // C018-TS-118 adds two places of C018-REQ-104: the ripwire path word and the ast-grep path words (86 places become 88).
+    ...["script node", "script node.exe", "--cwd", "data folder", "ripwire path", "ast-grep path"].map((p) => `REQ-104 ${p}`),
     ...["REQ-108", "REQ-109"].flatMap((r) => ["Bash", "PowerShell"].map((s) => `${r} ${s}`)),
     ...Array.from({ length: 12 }, (_, i) => `REQ-106 row ${i + 1}`),
     ...["REQ-102", "REQ-103", "REQ-104"].map((r) => `REQ-106 row 13 for ${r}`),
   ];
-  assert.equal(wanted.length, 86);
+  assert.equal(wanted.length, 88);
   for (const p of wanted) t.diagnostic(`${p}: ${[...(places.get(p) ?? [])].sort().join(", ") || (open.has(p) ? "open" : "MISSING")}`);
   const missing = wanted.filter((p) => !places.has(p) && !open.has(p));
   t.diagnostic(`places: ${wanted.length}, without a case: ${missing.length}, open: ${wanted.filter((p) => !places.has(p) && open.has(p)).length}`);

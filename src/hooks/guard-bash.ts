@@ -394,8 +394,10 @@ function gitBashCanChange(path: string): boolean {
 }
 
 /**
- * The first path that Git Bash can change, at a place where the guard judges a path; else null. The ripwire path word and each
- * ast-grep path word come from the functions of step 3 (C018-REQ-104; brought forward to C018-T-008 by P-01 for C018-TS-147).
+ * The first path that Git Bash can change, at a place where the guard judges a path; else null (C018-REQ-104, the table of places):
+ * the script word, each `--cwd` of every subcommand before the first `--`, the data folder of `serena-config`, the ripwire path word
+ * and each ast-grep path word, each taken from the same function as in steps 3 and 5. The ripwire and ast-grep places came first, in
+ * C018-T-008, by P-01's decision for C018-TS-147.
  */
 function changedPath(words: string[]): string | null {
   const paths = ripwire(words) ? [ripwirePathWord(words)] : astGrep(words) ? astGrepPathWords(words) : [];
@@ -405,7 +407,7 @@ function changedPath(words: string[]): string | null {
   if (script === null && !bareSdd(words)) return null;
   const args = subcommandArgs(words);
   const folder = serenaFolderIndex(words);
-  const places = [script, ...(writingCommand(args)?.guard === "cwd" ? cwdWords(args) : []), folder < 0 ? null : words[folder]!];
+  const places = [script, ...cwdWords(args), folder < 0 ? null : words[folder]!];
   return places.find((p) => p !== null && gitBashCanChange(p)) ?? null;
 }
 

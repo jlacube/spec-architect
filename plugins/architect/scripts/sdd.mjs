@@ -12515,7 +12515,7 @@ function changedPath(words) {
   if (script === null && !bareSdd(words)) return null;
   const args = subcommandArgs(words);
   const folder = serenaFolderIndex(words);
-  const places = [script, ...writingCommand(args)?.guard === "cwd" ? cwdWords(args) : [], folder < 0 ? null : words[folder]];
+  const places = [script, ...cwdWords(args), folder < 0 ? null : words[folder]];
   return places.find((p) => p !== null && gitBashCanChange(p)) ?? null;
 }
 var LETTER = /^[\p{L}\p{M}]/u;

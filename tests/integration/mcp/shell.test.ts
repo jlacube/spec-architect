@@ -282,11 +282,12 @@ test("C013-TS-132: the command tool refuses a script below .claude/agent-memory/
   });
 });
 
-// C013-TS-125 (C013-TC-025): the server starts the words as read, so it refuses nothing for a form alone. "Allowed" is a
-// command that ran, or one whose program could not be started (ERR-MCP-006).
-test("C013-TS-125: the command tool allows a command that only a shell would rewrite", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
-  const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-125");
-  assert.equal(rows.length, 18);
+// C018-TS-141 (C018-TC-041), in place of C013-TS-125: the server starts the words as read, so it refuses nothing for a form alone,
+// nor for a path that Git Bash would change (C018-REQ-104). "Allowed" is a command that ran, or one whose program could not be started
+// (ERR-MCP-006). The rows write nothing: `sdd serena-config /c/fx-data -- x` stops with a usage error of the CLI.
+test("C018-TS-141: the command tool allows a command that only a shell would rewrite", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
+  const { rows } = examplesOf(readFileSync(specFile("018", "10-spec/spec.md"), "utf8"), "C018-TS-141");
+  assert.equal(rows.length, 20);
   await withServer(async (call) => {
     for (const [form, shell, cell] of rows) {
       const r = await call({ command: typed(cell!), dialect: shell === "PowerShell" ? "powershell" : "bash" });
@@ -297,10 +298,25 @@ test("C013-TS-125: the command tool allows a command that only a shell would rew
   });
 });
 
-// C013-TS-126 (C013-TC-026): what another rule refuses stays refused, and no process starts.
-test("C013-TS-126: the command tool keeps the refusals of the other rules for a command with a form", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
-  const { rows } = examplesOf(readFileSync(specFile("013", "10-spec/spec.md"), "utf8"), "C013-TS-126");
-  assert.equal(rows.length, 4);
+// C018-TS-119 (C018-TC-019): the two rows of the server; the hook rows are in tests/guards/shell-forms.test.ts.
+test("C018-TS-119: the command tool allows a --cwd and an ast-grep path word that Git Bash would change", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
+  const { header, rows } = examplesOf(readFileSync(specFile("018", "10-spec/spec.md"), "utf8"), "C018-TS-119");
+  const server = rows.filter((r) => r[header.indexOf("caller")] === "the command tool of the sdd MCP server");
+  assert.equal(server.length, 2);
+  await withServer(async (call) => {
+    for (const row of server) {
+      const r = await call({ command: typed(row[header.indexOf("command")]!), dialect: "bash" });
+      if (r.isError === true) assertRefused(r, "ERR-MCP-006");
+      else assertCompleted(r);
+      assert.ok(!/GUARD-/.test(r.content[0]!.text), r.content[0]!.text);
+    }
+  });
+});
+
+// C018-TS-142 (C018-TC-042), in place of C013-TS-126: what another rule refuses stays refused, and no process starts.
+test("C018-TS-142: the command tool keeps the refusals of the other rules for a command with a form", { skip: !WIN && "cases of Git Bash on Windows" }, async () => {
+  const { rows } = examplesOf(readFileSync(specFile("018", "10-spec/spec.md"), "utf8"), "C018-TS-142");
+  assert.equal(rows.length, 7);
   const data = stubDir();
   try {
     await withServer(

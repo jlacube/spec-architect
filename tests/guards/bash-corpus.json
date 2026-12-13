@@ -6439,11 +6439,13 @@
    "tool": "Bash",
    "agent": "architect:sdd-cartographer",
    "command": "sdd lint 001 --cwd /c/repo",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "platforms": [
     "win32"
    ],
-   "note": "C013-REQ-106, row 7 (C013-TS-122)"
+   "form_only": true,
+   "note": "C013-REQ-106, row 7 (C013-TS-122); C018-REQ-104: the --cwd of a reading subcommand is a place of step 2 on the hooks; the server allows it (C018-TS-118)"
   },
   {
    "id": "BG-673",
@@ -6451,11 +6453,13 @@
    "tool": "Bash",
    "agent": "architect:sdd-cartographer",
    "command": "sdd archive 001 --dry-run --cwd /c/repo",
-   "expect": "allow",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
    "platforms": [
     "win32"
    ],
-   "note": "C013-REQ-106, row 7 (C013-TS-122)"
+   "form_only": true,
+   "note": "C013-REQ-106, row 7 (C013-TS-122); C018-REQ-104: the --cwd of archive --dry-run, a reading form, is a place of step 2 on the hooks; the server allows it (C018-TS-118)"
   },
   {
    "id": "BG-674",
@@ -8029,6 +8033,252 @@
    "expect": "deny",
    "rule": "GUARD-BASH-001",
    "note": "C018-REQ-110: serena-launch with --cwd outside the repository root, a deny row in every form (row 12; C018-TS-144)"
+  },
+  {
+   "id": "BG-823",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 001 --cwd=/c/repo",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: --cwd= of a reading subcommand, a path that Git Bash changes (C018-TS-118)"
+  },
+  {
+   "id": "BG-824",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd status --cwd {repo} --cwd \"/c/repo\"",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: the second --cwd of a reading subcommand, in quotes (C018-TS-118)"
+  },
+  {
+   "id": "BG-825",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "node C:/p/scripts/sdd.mjs gate show 001 10-spec --cwd /c/repo",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: --cwd of a reading group subcommand in the node form (C018-TS-118)"
+  },
+  {
+   "id": "BG-826",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 001 --cwd _x/y",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: a --cwd word that starts with a character Git Bash may change (C018-TS-118)"
+  },
+  {
+   "id": "BG-827",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire \"/c/repo\" --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: the ripwire path word in quotes, a path that Git Bash changes; the server refuses it with row 9 (C018-TS-118)"
+  },
+  {
+   "id": "BG-828",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire \\/c/repo --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: the ripwire path word escaped (C018-TS-118)"
+  },
+  {
+   "id": "BG-829",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire --test-gate /c/repo/src/a.ts",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: the ripwire path word after the flag verb --test-gate (C018-TS-118)"
+  },
+  {
+   "id": "BG-830",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire _x/y --hotspots",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: a ripwire path word that starts with a character Git Bash may change; the server refuses it with row 10 (C018-TS-118)"
+  },
+  {
+   "id": "BG-831",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts /c/repo/src",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: an ast-grep path word, a path that Git Bash changes (C018-TS-118)"
+  },
+  {
+   "id": "BG-832",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run -p 'new $C()' -l typescript src '/c/repo/lib'",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: the second ast-grep path word, in quotes (C018-TS-118)"
+  },
+  {
+   "id": "BG-833",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts a=/c/repo",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: an ast-grep path word with the path behind = (C018-TS-118)"
+  },
+  {
+   "id": "BG-834",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts é/x",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "platforms": [
+    "win32"
+   ],
+   "form_only": true,
+   "note": "C018-REQ-104: an ast-grep path word that starts with a letter outside ASCII (C018-TS-118)"
+  },
+  {
+   "id": "BG-835",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd serena-launch \"/c/fx-data\" -- start-mcp-server",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C018-REQ-104: the data folder of serena-launch is no place; row 12 refuses the command (C018-TS-120)"
+  },
+  {
+   "id": "BG-836",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 001 --cwd {repo}/src",
+   "expect": "allow",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: a --cwd from its drive letter on is left alone (C018-TS-138)"
+  },
+  {
+   "id": "BG-837",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "sdd lint 001 --cwd ../other-repo",
+   "expect": "allow",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: a plain relative --cwd of a reading subcommand is left alone (C018-TS-138)"
+  },
+  {
+   "id": "BG-838",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire ./src --hotspots",
+   "expect": "allow",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: a plain relative ripwire path word is left alone (C018-TS-138)"
+  },
+  {
+   "id": "BG-839",
+   "category": "ripwire",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ripwire {repo}/src --hotspots",
+   "expect": "allow",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: a ripwire path word from its drive letter on is left alone (C018-TS-138)"
+  },
+  {
+   "id": "BG-840",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts ../other-repo/src",
+   "expect": "allow",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: a plain relative ast-grep path word is left alone (C018-TS-138)"
+  },
+  {
+   "id": "BG-841",
+   "category": "ast-grep",
+   "tool": "Bash",
+   "agent": "architect:sdd-cartographer",
+   "command": "ast-grep run --pattern 'f($A)' --lang ts {repo}/src",
+   "expect": "allow",
+   "platforms": [
+    "win32"
+   ],
+   "note": "C018-REQ-104: an ast-grep path word from its drive letter on is left alone (C018-TS-138)"
   }
  ]
 }
