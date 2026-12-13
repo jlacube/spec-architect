@@ -397,7 +397,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** prefix and marker module with both matches, decideSchedule by the six steps of the hook contract; 30 unit tests pass with 0 skipped; bundle unchanged; full check PASS
 
 ### C020-T-004 — sdd CLI: `now`, `guard-schedule`, the row ERR-CLI-037 and the mirror lists
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M2
 - **Depends on:** C020-T-003
 - **Implements:** C020-REQ-104, C020-REQ-106, C020-REQ-107
@@ -429,7 +429,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The mirror tests pass with this change's `spec.md` listed; `PENDING_COMMANDS` and `PENDING_CODES` stay empty
   - [ ] No bench result of this task is left in `bench/results/`
   - [ ] `npm run check` and the byte check of the bundle exit 0
-- **Completed at:** —
+- **Completed at:** 2026-12-14
+- **Commit:** 0ac3a935
+- **Notes:** now and guard-schedule rows with the fail-closed fault, catalogue row 037, mirror lists read the CHG-020 spec, bench inputs with guard-schedule p95 199 ms; 677 tests pass with 0 skipped, cap11 127 pass, full check PASS
 
 ### C020-T-005 — The `CronCreate` hook entry of the Claude Code plugin
 - **Status:** todo
