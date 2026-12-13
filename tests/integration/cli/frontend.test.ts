@@ -17,8 +17,9 @@ import { makeWorkspace, minimalChange, runBundled, runInProcess } from "./helper
 // (CHG-002) and the delta C004-IF-001 with its errors (CHG-004), found through the spec-file locator so
 // the tests survive `sdd archive` (C002-T-006).
 const IF = "10-spec/50-interfaces/";
-const ERRORS_MD = [specFile("001", `${IF}errors.md`), specFile("002", `${IF}errors.md`), specFile("004", `${IF}errors.md`)];
-const SDD_CLI_MD = [specFile("001", `${IF}sdd-cli.md`), specFile("002", `${IF}sdd-cli-delta.md`), specFile("004", `${IF}sdd-cli-delta.md`)];
+// CHG-020 is a lite change: its catalogue row ERR-CLI-037 and its command rows (`now`, `guard-schedule`) are in its spec.md (C020-IF-005).
+const ERRORS_MD = [specFile("001", `${IF}errors.md`), specFile("002", `${IF}errors.md`), specFile("004", `${IF}errors.md`), specFile("020", "10-spec/spec.md")];
+const SDD_CLI_MD = [specFile("001", `${IF}sdd-cli.md`), specFile("002", `${IF}sdd-cli-delta.md`), specFile("004", `${IF}sdd-cli-delta.md`), specFile("020", "10-spec/spec.md")];
 
 // Contract rows not implemented yet, with the task that implements each. That task adds the code or
 // the `COMMANDS` row (with `sampleArgs` that neither hang nor read a real stdin) and removes it here.

@@ -10256,6 +10256,7 @@ var entries = [
   ["ERR-CLI-021", '`sdd install copilot` would replace a file or a server entry it did not write: an existing `.github/agents/<agent name>.agent.md` (such as `.github/agents/sdd-critic.agent.md`, C002-REQ-322) or `.github/hooks/architect-guard.json`, or a `servers` entry of `.vscode/mcp.json` with the name of a package server, that the install record does not list with its present SHA-256 and that differs from what the install would write; or `.vscode/mcp.json` does not parse as strict JSON or has no object at its top level or under `servers`. One line per file or server; nothing is written (C002-IF-007 §Install step 4). `<path>` is the repository-relative path of the file. `<reason>` is `was not written by sdd install copilot`, `server "<name>" was not written by sdd install copilot`, or `cannot be parsed as JSON without comments: <detail>`, where `<detail>` is the JSON parser\'s message, `the top level is not an object` or `"servers" is not an object`', "`install conflict: <path> <reason>`", "Rename or remove the named agent file, hook file or server entry of your own, or remove the comments from `.vscode/mcp.json`, then run the command again"],
   ["ERR-CLI-022", "`sdd install copilot` cannot use the Copilot package (C002-IF-007 §Install step 1); nothing is written. `<path>` is the package folder's absolute path, or the running CLI's file when no `--package` is given. `<reason>` is one of `no --package given, and the running CLI is not the scripts/sdd.mjs of a Copilot package`; `the path holds the character <character>, which a hook command cannot carry` (`<character>` is `\"`, `$`, `%` or a backtick, C002-IF-008 §4); `the path holds the control character U+<hex>, which a hook command cannot carry`; `the folder does not exist`; `the folder holds no architect-target.json`; `architect-target.json cannot be parsed: <detail>`; `architect-target.json is not a JSON object`; `architect-target.json names the target <value>, not \"copilot\"` (`<value>` is the manifest's `target` written as JSON); `architect-target.json gives no package_version`; `architect-target.json lists no agents/<agent name>.agent.md file`; `source file missing: <files>` or `source files missing: <files>`, `<files>` being the missing source files of C002-IF-005 §3, comma-separated, among the agent files the manifest lists, `install/plugin.json`, `install/mcp.json`, `install/hooks.template.json`, `hooks/tool-classes.json` and `scripts/sdd.mjs`; `<file> cannot be parsed: <detail>` (`<file>` is `install/mcp.json` or `install/hooks.template.json`); `install/mcp.json has no servers object`; `install/hooks.template.json has no PreToolUse entry`; `install/hooks.template.json has no single hook guard command with --agents` (the `PreToolUse` entries hold no or more than one `hook guard` command with a non-empty `--agents` value); `architect-target.json does not list <files>, which --agents names` (`<files>` are the files `agents/<name>.agent.md` of the agent names that the manifest's `files` do not list, comma-separated in the order of `--agents`); `architect-target.json lists <files>, which --agents does not name` (`<files>` are the files `agents/<name>.agent.md` that the manifest lists for a `<name>` that is no agent name, comma-separated in the manifest's order). The two `--agents` reasons follow the agent names of C002-IF-007 §Install step 1 (revised for critic CR-50)", "`cannot install from <path>: <reason>`", "Pass `--package` with the unpacked Copilot package folder, unpack the package again when a file is missing or does not parse, regenerate the package when its agent files differ from the guard hook's `--agents`, or move the package to a path without those characters"],
   ["ERR-CLI-023", "The baseline named to `sdd changes` or `sdd pack` does not exist (C004-IF-004 §2); nothing is written. `<baseline>` is `approval`, `review` or the revision as given; `<phase>` is the phase, or `any phase` when `changes` runs without `--phase` and no phase has the baseline. `<reason>` is `the phase has no approval`, `no review baseline is recorded for the phase`, `<revision> is not a commit of this repository` or `not a git repository`", "`no baseline <baseline> for <phase>: <reason>`", "Name an existing baseline: `approval` after `sdd gate approve`, `review` after `sdd review-baseline`, or a commit that `git log` lists"],
+  ["ERR-CLI-037", "`sdd gate approve`, `sdd gate record`, `sdd change revise` or `sdd change stop` is given a note or a reason whose text, once its leading white space, control and format characters are left out, starts with the prefix of a scheduled prompt or a known host marker (C020-IF-003 §3); nothing is read or written. `<option>` is the option that holds the text, `<marker>` the prefix or the marker as C020-IF-003 writes it", "`<option>` starts with `<marker>`, the mark of a prompt that P-01 did not type", "Record nothing for it and keep the text as it is: ask P-01 through the question tool, or let P-01 give the decision in a terminal"],
   ["WARN-CLI-001", "Task done while dependencies unfinished", "`<T>` done before `<deps>`", "Confirm order or update dependencies"],
   ["WARN-CLI-002", "Usage reading is on and the transcript folder of C004-IF-003 §2 does not exist. A gate event goes on and its entry has null figures; `sdd usage` appends no baseline entry; `sdd estimate` and `sdd gate show` print `not measured` for the open window", "`no session transcripts at <folder>; usage not measured`", "Run Claude Code in this repository on this machine, or set `CLAUDE_CONFIG_DIR` to the folder it uses"],
   ["WARN-CLI-003", "A gate event was recorded in `change.md`, and appending its usage entry to `.sdd/usage.jsonl` failed; the gate event stands", "`usage entry not recorded: could not write .sdd/usage.jsonl (<detail>)`", "Check disk space and permissions of `.sdd/`; the record misses this one event"],
@@ -10813,10 +10814,10 @@ function listChanges(sddDir) {
   }
   return out.sort((a, b) => a.folder.localeCompare(b.folder));
 }
-function rebuildRegistry(sddDir, now = /* @__PURE__ */ new Date()) {
+function rebuildRegistry(sddDir, now2 = /* @__PURE__ */ new Date()) {
   return {
     sdd_version: 1,
-    generated_at: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
+    generated_at: now2.toISOString().replace(/\.\d{3}Z$/, "Z"),
     changes: listChanges(sddDir).map((c) => changeEntry(c.dir, c.folder, c.archived))
   };
 }
@@ -10854,9 +10855,9 @@ function registryDrift(stored, rebuilt) {
   if (stored === null) return [{ path: "$", stored: null, expected: "a registry" }];
   return diffJson(stored, rebuilt).filter((d) => d.path !== "generated_at");
 }
-function writeStatus(sddDir, now = /* @__PURE__ */ new Date()) {
+function writeStatus(sddDir, now2 = /* @__PURE__ */ new Date()) {
   const adopted = existsSync3(join6(sddDir, "SDD.md")) ? adoptBootstrap(sddDir) : false;
-  const registry = rebuildRegistry(sddDir, now);
+  const registry = rebuildRegistry(sddDir, now2);
   const regPath = join6(sddDir, "registry.json");
   const stored = existsSync3(regPath) ? JSON.parse(readFileSync4(regPath, "utf8")) : null;
   const registryWritten = stored === null || registryDrift(stored, registry).length > 0;
@@ -12930,6 +12931,31 @@ function decidePath(input, options2 = {}) {
   return { allow: true };
 }
 
+// src/hooks/schedule-marks.ts
+var PREFIX = "[sdd-scheduled]";
+var HOST_MARKERS = ["[Scheduled prompt"];
+var MARKS = [PREFIX, ...HOST_MARKERS];
+function startsWithPrefix(text) {
+  return text.startsWith(`${PREFIX} `);
+}
+
+// src/hooks/guard-schedule.ts
+var RULE_SCHEDULE = "GUARD-SCHEDULE-001";
+var ALLOWED3 = `prompts that start with "${PREFIX} "`;
+function scheduleDeny(tool, prompt, reason) {
+  const shown2 = prompt.length > 200 ? prompt.slice(0, 200) + "…" : prompt;
+  return { allow: false, message: `${RULE_SCHEDULE}: ${tool} on ${JSON.stringify(shown2)} denied — ${reason}. Allowed: ${ALLOWED3}.` };
+}
+function decideSchedule(input) {
+  if (input === null) return scheduleDeny("tool call", "(unknown prompt)", "the hook input is not a JSON object");
+  if (!isArchitectAgent(input)) return { allow: true };
+  if (input.tool_name !== "CronCreate") return { allow: true };
+  const prompt = input.tool_input?.["prompt"];
+  if (typeof prompt !== "string") return scheduleDeny("CronCreate", "(no prompt)", "the tool input has no prompt");
+  if (!startsWithPrefix(prompt)) return scheduleDeny("CronCreate", prompt, `the prompt does not start with ${PREFIX} and a space; start every prompt that you schedule with them`);
+  return { allow: true };
+}
+
 // src/cli/output.ts
 function formatFinding(f) {
   const where = f.line !== void 0 ? `${f.path}:${f.line}` : f.path;
@@ -14246,11 +14272,11 @@ function windowsAt(windows, t) {
   const open2 = windows.filter((w) => isOpenAt(w, t)).sort((a, b) => PHASES_USAGE.indexOf(a.phase) - PHASES_USAGE.indexOf(b.phase));
   return { active: open2[0] ?? null, suspended: open2.slice(1) };
 }
-function activeIntervals(w, windows, now) {
-  let parts = [[w.opened, w.closed ?? now]];
+function activeIntervals(w, windows, now2) {
+  let parts = [[w.opened, w.closed ?? now2]];
   for (const e of windows) {
     if (PHASES_USAGE.indexOf(e.phase) >= PHASES_USAGE.indexOf(w.phase)) continue;
-    const [from, to] = [e.opened, e.closed ?? now];
+    const [from, to] = [e.opened, e.closed ?? now2];
     parts = parts.flatMap(([a, b]) => [[a, Math.min(b, from)], [Math.max(a, to), b]]);
     parts = parts.filter(([a, b]) => a < b);
   }
@@ -14350,8 +14376,8 @@ function readReviewBaselines(changeDir) {
   const p = join27(changeDir, REVIEW_BASELINE_FILE);
   return existsSync22(p) ? JSON.parse(readFileSync18(p, "utf8")) : {};
 }
-function recordReviewBaseline(changeDir, phase, now = /* @__PURE__ */ new Date()) {
-  const record2 = { recorded_at: isoTime(Math.floor(now.getTime() / 1e3) * 1e3), ids: idHashes(changeDir, phase) };
+function recordReviewBaseline(changeDir, phase, now2 = /* @__PURE__ */ new Date()) {
+  const record2 = { recorded_at: isoTime(Math.floor(now2.getTime() / 1e3) * 1e3), ids: idHashes(changeDir, phase) };
   const all = { ...readReviewBaselines(changeDir), [phase]: record2 };
   const ordered = Object.fromEntries(PHASES2.filter((p) => p in all).map((p) => [p, all[p]]));
   writeTextAtomic(join27(changeDir, REVIEW_BASELINE_FILE), JSON.stringify(ordered, null, 2) + "\n");
@@ -14361,11 +14387,11 @@ function recordReviewBaseline(changeDir, phase, now = /* @__PURE__ */ new Date()
 // src/gate/revise.ts
 var sorted = (xs) => [...xs].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
 function changedIds(changeDir, phase, baseline, graph = buildChangeGraph(changeDir)) {
-  const now = nodeHashes(graph.nodes, phase);
+  const now2 = nodeHashes(graph.nodes, phase);
   return {
-    added: sorted(Object.keys(now).filter((id) => !(id in baseline))),
-    modified: sorted(Object.keys(now).filter((id) => id in baseline && baseline[id] !== now[id])),
-    removed: sorted(Object.keys(baseline).filter((id) => !(id in now)))
+    added: sorted(Object.keys(now2).filter((id) => !(id in baseline))),
+    modified: sorted(Object.keys(now2).filter((id) => id in baseline && baseline[id] !== now2[id])),
+    removed: sorted(Object.keys(baseline).filter((id) => !(id in now2)))
   };
 }
 function linkedIds(graph, ids2) {
@@ -14468,8 +14494,8 @@ function impactLines(i) {
 // src/gate/pack.ts
 var PACKS_DIR = "packs";
 var LABEL = /^[a-z0-9-]{1,40}$/;
-function defaultLabel(phase, since, now) {
-  const t = isoTime(Math.floor(now.getTime() / 1e3) * 1e3);
+function defaultLabel(phase, since, now2) {
+  const t = isoTime(Math.floor(now2.getTime() / 1e3) * 1e3);
   return `${phase}-${sinceKind(since)}-${t.slice(0, 10).replace(/-/g, "")}-${t.slice(11, 19).replace(/:/g, "")}`;
 }
 function namedIds(graph, entries2) {
@@ -14492,7 +14518,7 @@ function block(file, from, to) {
   while (lines2.length > 0 && lines2.at(-1).trim() === "") lines2.pop();
   return lines2.join("\n");
 }
-function writePack(changeDir, phase, since, named, label, now = /* @__PURE__ */ new Date()) {
+function writePack(changeDir, phase, since, named, label, now2 = /* @__PURE__ */ new Date()) {
   const base = phaseBaseline(changeDir, phase, since);
   if ("missing" in base) throw new CliError("ERR-CLI-023", { baseline: since, phase, reason: base.missing });
   const graph = buildChangeGraph(changeDir);
@@ -14537,7 +14563,7 @@ function writePack(changeDir, phase, since, named, label, now = /* @__PURE__ */ 
     `phase: ${phase}`,
     "generated: true",
     `baseline: { kind: ${kind}, ref: ${JSON.stringify(base.ref)} }`,
-    `created: ${isoTime(Math.floor(now.getTime() / 1e3) * 1e3)}`,
+    `created: ${isoTime(Math.floor(now2.getTime() / 1e3) * 1e3)}`,
     `ids: [${named.join(", ")}]`,
     "---",
     `# Input pack — ${change} ${phase} since ${sinceLabel(kind, base.ref)}`,
@@ -15302,7 +15328,7 @@ var Workspace = class {
     return assignRequests({ mains: this.mains, dispatches: this.passes.flatMap((p) => p.dispatches) }, this.nameOf, all);
   }
 };
-var openWindow = (events, windows, now) => events?.at(-1)?.event === "stop" ? null : windowsAt(windows, now).active;
+var openWindow = (events, windows, now2) => events?.at(-1)?.event === "stop" ? null : windowsAt(windows, now2).active;
 var lastTime = (entries2) => entries2.length > 0 ? Math.max(...entries2.map((e) => Date.parse(e.time))) : null;
 function usageReport(root, change, env) {
   const reading = usageReadingOn(root);
@@ -15310,25 +15336,25 @@ function usageReport(root, change, env) {
   const report = { change, reading, appended: 0, entries: record2.filter((e) => e.change === change), open_window: null, unassigned: null, openUnknown: false, skipped, unreadable: null, warnings: [], read: null };
   if (!reading) return report;
   const started2 = performance.now();
-  const now = Date.now();
+  const now2 = Date.now();
   const nnn = change.slice("CHG-".length);
   const folder = transcriptFolder(env, findRepositoryRoot(root));
   const w = new Workspace(root, existsSync26(folder) ? folder : null, record2);
   if (!existsSync26(folder)) {
     report.warnings.push(new CliError("WARN-CLI-002", { folder }));
     const events2 = w.events(nnn);
-    const open3 = openWindow(events2, w.windows(nnn), now);
+    const open3 = openWindow(events2, w.windows(nnn), now2);
     if (open3) report.open_window = { phase: open3.phase, kind: open3.kind, since: isoTime(open3.opened), totals: null };
-    else report.openUnknown = events2 === null || events2.at(-1)?.event !== "stop" && w.needsEveryMain(nnn, now);
+    else report.openUnknown = events2 === null || events2.at(-1)?.event !== "stop" && w.needsEveryMain(nnn, now2);
     const last2 = lastTime(record2);
     if (last2 !== null) report.unassigned = { since: isoTime(last2), totals: null };
     return report;
   }
   const baseline = report.entries.length === 0;
-  if (baseline || w.needsEveryMain(nnn, now)) w.readEveryMain();
+  if (baseline || w.needsEveryMain(nnn, now2)) w.readEveryMain();
   const before = w.windows(nnn);
-  const measured = baseline ? before : [openWindow(w.events(nnn), before, now)].filter((x) => x !== null);
-  w.readPeriod(min([...measured.map((x) => x.opened), lastTime(record2)].filter((t) => t !== null)) ?? now);
+  const measured = baseline ? before : [openWindow(w.events(nnn), before, now2)].filter((x) => x !== null);
+  w.readPeriod(min([...measured.map((x) => x.opened), lastTime(record2)].filter((t) => t !== null)) ?? now2);
   const windows = w.windows(nnn);
   const assignment = w.assign(nnn, windows);
   report.unreadable = w.unreadable;
@@ -15344,40 +15370,40 @@ function usageReport(root, change, env) {
     }
   }
   const events = w.events(nnn);
-  const open2 = openWindow(events, windows, now);
+  const open2 = openWindow(events, windows, now2);
   if (open2) {
     const set = assignment.requests.filter((r) => r.window === open2);
-    report.open_window = { phase: open2.phase, kind: open2.kind, since: isoTime(open2.opened), totals: measure(set, assignment.activity, activeIntervals(open2, windows, now)).totals };
+    report.open_window = { phase: open2.phase, kind: open2.kind, since: isoTime(open2.opened), totals: measure(set, assignment.activity, activeIntervals(open2, windows, now2)).totals };
   } else report.openUnknown = events === null;
   if (last !== null) {
     const since = last;
     const set = assignment.requests.filter((r) => r.window === null && r.request.time > since);
-    report.unassigned = { since: isoTime(since), totals: measure(set, assignment.activity, [[since, now]]).totals };
+    report.unassigned = { since: isoTime(since), totals: measure(set, assignment.activity, [[since, now2]]).totals };
   }
   report.read = readTrace(w.passes, performance.now() - started2);
   return report;
 }
-function usageForGateEvent(root, input, env, now = Date.now()) {
+function usageForGateEvent(root, input, env, now2 = Date.now()) {
   if (!usageReadingOn(root)) return null;
   const started2 = performance.now();
   const { entries: record2 } = readRecord2(root);
   const folder = transcriptFolder(env, findRepositoryRoot(root));
   const present = existsSync26(folder);
   const w = new Workspace(root, present ? folder : null, record2);
-  const event = { phase: input.phase, event: input.event, time: now, opens: input.event === "revise" ? input.opens ?? "revision" : null };
+  const event = { phase: input.phase, event: input.event, time: now2, opens: input.event === "revise" ? input.opens ?? "revision" : null };
   const nnn = input.change;
   if (!present) {
     const entry2 = buildEntry({ change: nnn, event, baseline: false, windows: w.windows(nnn, event), assignment: null, earlier: record2, unreadable: { files: 0, lines: 0 } });
     return { entry: entry2, warnings: [new CliError("WARN-CLI-002", { folder })], read: null };
   }
-  if (w.needsEveryMain(nnn, now)) w.readEveryMain();
+  if (w.needsEveryMain(nnn, now2)) w.readEveryMain();
   const closed = closedBy(w.windows(nnn, event), event);
-  w.readPeriod(min([closed?.opened ?? null, lastTime(record2)].filter((t) => t !== null)) ?? now);
+  w.readPeriod(min([closed?.opened ?? null, lastTime(record2)].filter((t) => t !== null)) ?? now2);
   const windows = w.windows(nnn, event);
   const entry = buildEntry({ change: nnn, event, baseline: false, windows, assignment: w.assign(nnn, windows), earlier: record2, unreadable: w.unreadable });
   return { entry, warnings: [], read: readTrace(w.passes, performance.now() - started2) };
 }
-function openWindowFigures(root, nnn, env, now = Date.now()) {
+function openWindowFigures(root, nnn, env, now2 = Date.now()) {
   if (!usageReadingOn(root)) return null;
   const { entries: record2 } = readRecord2(root);
   const folder = transcriptFolder(env, findRepositoryRoot(root));
@@ -15385,18 +15411,18 @@ function openWindowFigures(root, nnn, env, now = Date.now()) {
   const w = new Workspace(root, present ? folder : null, record2);
   const shape = (o2, totals) => ({ phase: o2.phase, kind: o2.kind, since: isoTime(o2.opened), totals });
   if (!present) {
-    const o2 = openWindow(w.events(nnn), w.windows(nnn), now);
+    const o2 = openWindow(w.events(nnn), w.windows(nnn), now2);
     return { window: o2 && shape(o2, null), warnings: [new CliError("WARN-CLI-002", { folder })] };
   }
-  if (w.needsEveryMain(nnn, now)) w.readEveryMain();
-  const first = openWindow(w.events(nnn), w.windows(nnn), now);
+  if (w.needsEveryMain(nnn, now2)) w.readEveryMain();
+  const first = openWindow(w.events(nnn), w.windows(nnn), now2);
   if (!first) return { window: null, warnings: [] };
   w.readPeriod(first.opened);
   const windows = w.windows(nnn);
-  const o = openWindow(w.events(nnn), windows, now);
+  const o = openWindow(w.events(nnn), windows, now2);
   if (!o) return { window: null, warnings: [] };
   const assignment = w.assign(nnn, windows);
-  return { window: shape(o, measure(assignment.requests.filter((r) => r.window === o), assignment.activity, activeIntervals(o, windows, now)).totals), warnings: [] };
+  return { window: shape(o, measure(assignment.requests.filter((r) => r.window === o), assignment.activity, activeIntervals(o, windows, now2)).totals), warnings: [] };
 }
 function appendUsageEntry(root, entry) {
   try {
@@ -16189,13 +16215,13 @@ function testNow(ctx) {
   return Number.isFinite(t) ? t : void 0;
 }
 var testToday = (ctx) => {
-  const now = testNow(ctx);
-  return now === void 0 ? void 0 : isoDate(new Date(now));
+  const now2 = testNow(ctx);
+  return now2 === void 0 ? void 0 : isoDate(new Date(now2));
 };
 var usageHook = (ctx) => {
   const hook = { env: ctx.env, warnings: [], trace: (event, data) => ctx.out.trace(event, data) };
-  const now = testNow(ctx);
-  if (now !== void 0) hook.now = now;
+  const now2 = testNow(ctx);
+  if (now2 !== void 0) hook.now = now2;
   return hook;
 };
 var warnUsage = (ctx, hook) => {
@@ -16421,8 +16447,8 @@ function packCmd(ctx) {
   const list = ctx.values["ids"];
   const named = list === void 0 ? { ids: [] } : namedIds(buildChangeGraph(dir2), list.split(","));
   if ("bad" in named) throw usage(ctx.name, `--ids entry is not an ID that change ${ctx.args["NNN"]} defines: ${named.bad}`);
-  const now = /* @__PURE__ */ new Date();
-  const r = writePack(dir2, phase, since, named.ids, name ?? defaultLabel(phase, since, now), now);
+  const now2 = /* @__PURE__ */ new Date();
+  const r = writePack(dir2, phase, since, named.ids, name ?? defaultLabel(phase, since, now2), now2);
   ctx.out.trace("pack.write", { bytes: r.bytes, changed: r.changed, named: r.named, linked: r.linked, removed: r.removed, findings: r.findings });
   ctx.out.line(relativePath(ctx.root, r.path));
   return 0;
@@ -16559,6 +16585,28 @@ function guardBash(ctx) {
   ctx.out.errorLine(d.message);
   return 2;
 }
+function guardSchedule(ctx) {
+  const d = decideSchedule(parseHookInput(ctx.stdin()));
+  if (d.allow) return 0;
+  ctx.out.errorLine(d.message);
+  return 2;
+}
+function guardScheduleFault(e, out) {
+  const d = scheduleDeny("tool call", "(unknown prompt)", `internal error: ${e instanceof Error ? e.message : String(e)}`);
+  if (!d.allow) out.errorLine(d.message);
+  return 2;
+}
+function now(ctx) {
+  const t = Math.floor((testNow(ctx) ?? Date.now()) / 1e3) * 1e3;
+  const local = isoTime(t);
+  const utc = new Date(t).toISOString().replace(/\.\d{3}Z$/, "Z");
+  if (ctx.values["json"]) ctx.out.json({ local, utc });
+  else {
+    ctx.out.line(`local ${local}`);
+    ctx.out.line(`utc ${utc}`);
+  }
+  return 0;
+}
 function archiveCmd(ctx) {
   const dir2 = resolveChange(ctx, ctx.args["NNN"]);
   const today = ctx.env["SDD_TEST_TODAY"];
@@ -16635,6 +16683,7 @@ var ROWS = [
   { name: "archive", usage: "<NNN> [--dry-run]", summary: "Merge into _living/, move to _archive/", positionals: [P("NNN")], options: { "dry-run": B }, workspace: true, sampleArgs: ["004", "--dry-run"], run: archiveCmd },
   { name: "guard-path", usage: "hook JSON on stdin", summary: "Allow/deny a write (hook)", positionals: [], options: {}, workspace: false, sampleArgs: [], run: guardPath },
   { name: "guard-bash", usage: "hook JSON on stdin", summary: "Allow/deny a shell command (hook)", positionals: [], options: {}, workspace: false, sampleArgs: [], run: guardBash },
+  { name: "guard-schedule", usage: "hook JSON on stdin", summary: "Allow/deny a scheduled prompt (hook)", positionals: [], options: {}, workspace: false, sampleArgs: [], run: guardSchedule, onFault: guardScheduleFault },
   ...HOOK_ROWS,
   { name: "hook post-write", usage: "hook JSON on stdin", summary: "Quick lint of a written .sdd/ file", positionals: [], options: {}, workspace: false, sampleArgs: [], run: hookPostWrite },
   { name: "serena-launch", usage: "(<plugin-data-dir> | --user-data) [--read-only] -- <serena arguments>", summary: "Write Serena's config if missing, then run Serena", positionals: [P("plugin-data-dir", true)], options: { "user-data": B, "read-only": B }, workspace: false, sampleArgs: ["data", "--", "--version"], rest: true, run: serenaLaunchCmd },
@@ -16647,7 +16696,8 @@ var ROWS = [
   // The sample package does not exist under the test's working folder: a refusal (ERR-CLI-022) that writes nothing.
   { name: "install copilot", usage: "[--package <dir>]", summary: "Install the Copilot target package into this repository (P-03's terminal only)", positionals: [], options: { package: S2 }, workspace: false, sampleArgs: ["--package", "fx-pkg-cp"], run: installCopilot },
   { name: "usage", usage: "<NNN> [--json]", summary: "Print the usage entries of a change (baseline entries when usage reading is on)", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: usageCmd },
-  { name: "version", usage: "—", summary: "Print architect-plugin@<semver>", positionals: [], options: {}, workspace: false, sampleArgs: [], run: version }
+  { name: "version", usage: "—", summary: "Print architect-plugin@<semver>", positionals: [], options: {}, workspace: false, sampleArgs: [], run: version },
+  { name: "now", usage: "[--json]", summary: "Print the local time and UTC", positionals: [], options: {}, workspace: false, sampleArgs: [], run: now }
 ];
 var COMMANDS2 = ROWS.map((r) => ({ ...r, writes: WRITING_COMMANDS.find((w) => w.name === r.name)?.when ?? null }));
 function checkPositional(command, name, value2) {

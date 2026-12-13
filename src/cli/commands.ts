@@ -17,6 +17,7 @@ import { applyArchive } from "../archive/apply.ts";
 import { formatOp, planArchive } from "../archive/plan.ts";
 import { decideBash } from "../hooks/guard-bash.ts";
 import { decidePath } from "../hooks/guard-path.ts";
+import { decideSchedule, scheduleDeny } from "../hooks/guard-schedule.ts";
 import { parseHookInput } from "../hooks/input.ts";
 import { postWriteFeedback } from "../hooks/post-write.ts";
 import { changeLine } from "../hooks/session-start.ts";
@@ -35,6 +36,7 @@ import { commitApproval, commitPreconditions } from "../gate/commit.ts";
 import { GATES } from "../workspace/change-md.ts";
 import { phaseHash } from "../gate/hash.ts";
 import { defaultLabel, LABEL, namedIds, writePack } from "../gate/pack.ts";
+import { isoTime } from "../usage/entry.ts";
 import { ESTIMATE_KINDS, estimate, estimateJson, estimateLines } from "../usage/estimate.ts";
 import { recordReviewBaseline } from "../gate/review-baseline.ts";
 import { changesJson, changesLines, changesSince } from "../gate/revise.ts";
@@ -631,6 +633,43 @@ function guardBash(ctx: CommandContext): number {
 }
 
 /**
+ * PreToolUse hook on CronCreate (C020-IF-004): exit 0 allows, exit 2 denies with the GUARD-SCHEDULE-001 line on stderr. Reads no file
+ * and starts no program.
+ */
+function guardSchedule(ctx: CommandContext): number {
+  const d = decideSchedule(parseHookInput(ctx.stdin()));
+  if (d.allow) return 0;
+  ctx.out.errorLine(d.message);
+  return 2;
+}
+
+/**
+ * A fault inside `sdd guard-schedule`, from its option parsing on, denies (C020-IF-004, "Fault"; C020-CON-03): exit 2, never the
+ * ERR-CLI-016 of exit 3, which refuses nothing.
+ */
+function guardScheduleFault(e: unknown, out: Output): number {
+  const d = scheduleDeny("tool call", "(unknown prompt)", `internal error: ${e instanceof Error ? e.message : String(e)}`);
+  if (!d.allow) out.errorLine(d.message);
+  return 2;
+}
+
+/**
+ * `sdd now [--json]` (C020-IF-005, C020-REQ-104): the time of the call cut to the whole second, local with its offset (`isoTime()`,
+ * the form of `recorded_at`) and UTC. `SDD_TEST_NOW` replaces the time (tests only). No workspace, no file read or written.
+ */
+function now(ctx: CommandContext): number {
+  const t = Math.floor((testNow(ctx) ?? Date.now()) / 1000) * 1000;
+  const local = isoTime(t);
+  const utc = new Date(t).toISOString().replace(/\.\d{3}Z$/, "Z");
+  if (ctx.values["json"]) ctx.out.json({ local, utc });
+  else {
+    ctx.out.line(`local ${local}`);
+    ctx.out.line(`utc ${utc}`);
+  }
+  return 0;
+}
+
+/**
  * `sdd archive <NNN> [--dry-run]` (C001-REQ-913 … 921, 924): plan in memory, print every operation, then
  * apply. `SDD_TEST_TODAY=<YYYY-MM-DD>` replaces today's date (tests only; not a user-facing setting).
  */
@@ -725,6 +764,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "archive", usage: "<NNN> [--dry-run]", summary: "Merge into _living/, move to _archive/", positionals: [P("NNN")], options: { "dry-run": B }, workspace: true, sampleArgs: ["004", "--dry-run"], run: archiveCmd },
   { name: "guard-path", usage: "hook JSON on stdin", summary: "Allow/deny a write (hook)", positionals: [], options: {}, workspace: false, sampleArgs: [], run: guardPath },
   { name: "guard-bash", usage: "hook JSON on stdin", summary: "Allow/deny a shell command (hook)", positionals: [], options: {}, workspace: false, sampleArgs: [], run: guardBash },
+  { name: "guard-schedule", usage: "hook JSON on stdin", summary: "Allow/deny a scheduled prompt (hook)", positionals: [], options: {}, workspace: false, sampleArgs: [], run: guardSchedule, onFault: guardScheduleFault },
   ...HOOK_ROWS,
   { name: "hook post-write", usage: "hook JSON on stdin", summary: "Quick lint of a written .sdd/ file", positionals: [], options: {}, workspace: false, sampleArgs: [], run: hookPostWrite },
   { name: "serena-launch", usage: "(<plugin-data-dir> | --user-data) [--read-only] -- <serena arguments>", summary: "Write Serena's config if missing, then run Serena", positionals: [P("plugin-data-dir", true)], options: { "user-data": B, "read-only": B }, workspace: false, sampleArgs: ["data", "--", "--version"], rest: true, run: serenaLaunchCmd },
@@ -738,6 +778,7 @@ const ROWS: readonly Omit<CommandSpec, "writes">[] = [
   { name: "install copilot", usage: "[--package <dir>]", summary: "Install the Copilot target package into this repository (P-03's terminal only)", positionals: [], options: { package: S }, workspace: false, sampleArgs: ["--package", "fx-pkg-cp"], run: installCopilot },
   { name: "usage", usage: "<NNN> [--json]", summary: "Print the usage entries of a change (baseline entries when usage reading is on)", positionals: [P("NNN")], options: {}, workspace: true, sampleArgs: ["004"], run: usageCmd },
   { name: "version", usage: "—", summary: "Print architect-plugin@<semver>", positionals: [], options: {}, workspace: false, sampleArgs: [], run: version },
+  { name: "now", usage: "[--json]", summary: "Print the local time and UTC", positionals: [], options: {}, workspace: false, sampleArgs: [], run: now },
 ];
 
 /** The command table; each row's `writes` comes from WRITING_COMMANDS (C002-IF-008 §1.2), no second list. */

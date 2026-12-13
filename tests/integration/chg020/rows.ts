@@ -1,9 +1,11 @@
 // What the scenario tests of CHG-020 share (plan, "How the rows are tested"): the Examples of a scenario read from the spec of CHG-020
 // (specFile() also finds it once archived), row A0 of C020-IF-001, the tool lists of an agent's `tools` field, and the granted tools of a
 // generated package (C020-TS-105, C020-TS-106).
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
+import { approvedChange, type GateWorkspace } from "../cap08/gate-fixture.ts";
 import { main } from "../../../scripts/generate/main.ts";
 import { splitFrontmatter } from "../../../src/model/frontmatter.ts";
 import { specFile } from "../../helpers/spec-file.ts";
@@ -66,6 +68,34 @@ export function generated<T>(source: string, target: "copilot" | "opencode", fn:
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
+}
+
+/** The input of a `PreToolUse` hook as Claude Code sends it, as the text that goes on standard input. */
+export const hookInput = (fields: Record<string, unknown>): string => JSON.stringify({ session_id: "s", hook_event_name: "PreToolUse", cwd: tmpdir(), ...fields });
+
+/** Every file under `root` (`.git` included) by its path relative to `root`, with a hash of its content: "a hash and a listing". */
+export function snapshot(root: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  const walk = (dir: string) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else out[relative(root, p).split("\\").join("/")] = createHash("sha256").update(readFileSync(p)).digest("hex");
+    }
+  };
+  walk(root);
+  return out;
+}
+
+/**
+ * The CLI fixture (spec, Acceptance, "Fixtures"): change "004" with phase 00-ideation approved and phase 10-spec in review, built on
+ * the gate fixture of cap08 (plan, Test data).
+ */
+export function cliFixture(): GateWorkspace {
+  const ws = approvedChange(["00-ideation"]);
+  const file = join(ws.dir, "change.md");
+  writeFileSync(file, readFileSync(file, "utf8").replace("  10-spec: { status: draft }", "  10-spec: { status: in-review }"));
+  return ws;
 }
 
 /**
