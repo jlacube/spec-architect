@@ -12938,6 +12938,11 @@ var MARKS = [PREFIX, ...HOST_MARKERS];
 function startsWithPrefix(text) {
   return text.startsWith(`${PREFIX} `);
 }
+var LEADING = /^[\p{White_Space}\p{Cc}\p{Cf}]*/u;
+function leadingMark(text) {
+  const rest = text.replace(LEADING, "");
+  return MARKS.find((m) => rest.startsWith(m)) ?? null;
+}
 
 // src/hooks/guard-schedule.ts
 var RULE_SCHEDULE = "GUARD-SCHEDULE-001";
@@ -16722,7 +16727,16 @@ function checkOptions(spec, values) {
     if (phase !== void 0 && !PHASES.includes(phase)) throw usage(spec.name, `--phase must be one of ${PHASES.join(", ")}`);
     if (values["quick"] && values["file"] === void 0) throw usage(spec.name, "--quick requires --file");
   }
+  if (MARKED_TEXT_COMMANDS.includes(spec.name)) {
+    for (const option of MARKED_TEXT_OPTIONS) {
+      const text = values[option];
+      const marker = typeof text === "string" ? leadingMark(text) : null;
+      if (marker !== null) throw new CliError("ERR-CLI-037", { option: `--${option}`, marker });
+    }
+  }
 }
+var MARKED_TEXT_COMMANDS = ["gate approve", "gate record", "change revise", "change stop"];
+var MARKED_TEXT_OPTIONS = ["note", "reason", "waive-note"];
 
 // src/cli/run.ts
 var GLOBAL_OPTIONS = {

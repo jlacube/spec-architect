@@ -18,6 +18,7 @@ import { formatOp, planArchive } from "../archive/plan.ts";
 import { decideBash } from "../hooks/guard-bash.ts";
 import { decidePath } from "../hooks/guard-path.ts";
 import { decideSchedule, scheduleDeny } from "../hooks/guard-schedule.ts";
+import { leadingMark } from "../hooks/schedule-marks.ts";
 import { parseHookInput } from "../hooks/input.ts";
 import { postWriteFeedback } from "../hooks/post-write.ts";
 import { changeLine } from "../hooks/session-start.ts";
@@ -809,6 +810,19 @@ export function checkOptions(spec: CommandSpec, values: CommandContext["values"]
     if (phase !== undefined && !(PHASES as readonly string[]).includes(phase as string)) throw usage(spec.name, `--phase must be one of ${PHASES.join(", ")}`);
     if (values["quick"] && values["file"] === undefined) throw usage(spec.name, "--quick requires --file");
   }
+  // The text check of C020-IF-005 (C020-REQ-107): a note or reason that starts, after its leading invisible characters, with the prefix
+  // of a scheduled prompt or a known host marker is refused before the workspace lookup and anything read or written (C020-CON-05).
+  if (MARKED_TEXT_COMMANDS.includes(spec.name)) {
+    for (const option of MARKED_TEXT_OPTIONS) {
+      const text = values[option];
+      const marker = typeof text === "string" ? leadingMark(text) : null;
+      if (marker !== null) throw new CliError("ERR-CLI-037", { option: `--${option}`, marker });
+    }
+  }
 }
+
+/** The commands whose texts the check of C020-IF-005 reads, and their options that hold a text (`--waive-note` once CHG-010 adds it). */
+const MARKED_TEXT_COMMANDS: readonly string[] = ["gate approve", "gate record", "change revise", "change stop"];
+const MARKED_TEXT_OPTIONS: readonly string[] = ["note", "reason", "waive-note"];
 
 export { RULES };
