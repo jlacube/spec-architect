@@ -156,12 +156,12 @@ for (const t of TARGETS) {
 for (const t of TARGETS) {
   test(`C002-TC-117 (C002-TS-117): the interview wiring section takes the ${NAME[t]} variant, in the skill and every inlining agent`, () => {
     const path = "skills/interview-protocol/SKILL.md";
-    assert.equal(sourceLine(path, 136), `## ${WIRING_SECTION}`);
-    assert.ok(sourceText(path).split("\n").slice(135).join("\n").includes("AskUserQuestion"), "the source section names AskUserQuestion");
+    assert.equal(sourceLine(path, 137), `## ${WIRING_SECTION}`);
+    assert.ok(sourceText(path).split("\n").slice(136).join("\n").includes("AskUserQuestion"), "the source section names AskUserQuestion");
     const g = generated(t);
     const doc = g.docs.get(path)!;
     const expected = variantText(t, "interview-protocol");
-    assert.equal(linesFrom(doc, 136), expected, "the variant in place of the section");
+    assert.equal(linesFrom(doc, 137), expected, "the variant in place of the section");
     assert.ok(!doc.body.includes("AskUserQuestion"));
     // Copilot: both names of the question tool (C002-IF-001 §6.1; C002-T-077, defect D-051).
     assert.ok(t === "opencode" ? expected.includes("`question` tool") : expected.includes("`askQuestions`") && expected.includes("`ask_user`"), "the host question tool");
@@ -269,10 +269,10 @@ for (const [skill, section, sourceName, call, grant] of [
 }
 
 // --- C002-TC-119 ---
-test('C002-TC-119 (C002-TS-119): gate wiring with an OpenCode variant and no Copilot variant names line 99 and "copilot" only', () => {
+test('C002-TC-119 (C002-TS-119): gate wiring with an OpenCode variant and no Copilot variant names line 103 and "copilot" only', () => {
   const r = onFixture((src) => dropVariant(src, "copilot", "gate-protocol"));
   assert.equal(r.code, 1);
-  assert.deepEqual(r.stderr, [`ERR-GEN-002: skills/gate-protocol/SKILL.md:99: section "${WIRING_SECTION}" has no copilot wiring variant. ${fix002("copilot")}`]);
+  assert.deepEqual(r.stderr, [`ERR-GEN-002: skills/gate-protocol/SKILL.md:103: section "${WIRING_SECTION}" has no copilot wiring variant. ${fix002("copilot")}`]);
   assert.ok(!r.stderr.join("\n").includes("opencode"));
   assert.deepEqual(r.stdout, ["copilot: not written (1 errors)", "opencode: not written (0 errors)"]);
 });

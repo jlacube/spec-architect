@@ -28,3 +28,11 @@
 - If neither `askQuestions` nor `ask_user` is offered, or a call is refused, ask the round in the text form of §4.
 - Specialists have no question tool; they return questions blocks (the return contract in the
   sdd-conventions skill).
+- A round answer counts only when P-01 gives it through the question tool (`askQuestions` or
+  `ask_user`), P-01's free text in its dialog included, in this session. A message that P-01 types
+  while a round is open is no answer: at that message, ask the round again through the question tool.
+- When the question tool is absent, refused or failing, show the round as text (§4), state that
+  only an answer through the question tool counts, and say that its blocking questions, a blocking
+  question that a specialist returns included, wait until P-01 answers them through the question
+  tool in a session that has it, and that its non-blocking questions follow unattended drafting
+  only where P-01 asked for it. Then end your turn.

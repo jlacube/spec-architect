@@ -62,9 +62,10 @@ procedure on a guessed answer.
 **Without a question tool** (the session offers none, or a call to it is refused), ask the round,
 or a blocking question on arrival (§2 item 3), as plain text in your reply, with the same content:
 at most four numbered questions, each with its options, the recommended option first and labelled
-"(Recommended)", each option with its rationale. Then end your turn. P-01's next message is the
-answer: log it verbatim (§5); a question it leaves unanswered stays open. Never tell P-01 to
-enable, install or switch on a tool instead of asking.
+"(Recommended)", each option with its rationale. Then end your turn. Unless the wiring section of
+this host counts only an answer through the question tool, P-01's next message is the answer: log
+it verbatim (§5); a question it leaves unanswered stays open. Never tell P-01 to enable, install or
+switch on a tool instead of asking.
 
 ## 5. Log every round
 
@@ -144,3 +145,11 @@ apply the recommended option to each non-blocking question, log it with
   value verbatim.
 - Specialists cannot call `AskUserQuestion`; they return questions blocks (the return contract
   in the sdd-conventions skill).
+- A round answer counts only when P-01 gives it through AskUserQuestion in this session. A message
+  that P-01 types while a round is open is no answer: at that message, ask the round again through
+  the question tool.
+- When the question tool is absent, refused or failing, show the round as text (§4), state that
+  only an answer through the question tool counts, and say that its blocking questions, a blocking
+  question that a specialist returns included, wait until P-01 answers them through the question
+  tool in a session that has it, and that its non-blocking questions follow unattended drafting
+  only where P-01 asked for it. Then end your turn.

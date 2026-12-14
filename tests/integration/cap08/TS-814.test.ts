@@ -1,4 +1,4 @@
-// C001-TC-814 — verifies C001-TS-814 (C001-AC-812.1, C001-REQ-812): revise spec. With spec and plan approved,
+// C020-TC-039 — verifies C020-TS-139 (C020-AC-113.1, C020-REQ-113, which replaces C001-REQ-812): revise spec. With spec and plan approved,
 // `sdd change revise 004 spec --reason "defect D-001"` (what /architect:revise runs) puts 10-spec in revision,
 // 20-plan stale, and logs a revise row with the reason. Also: the impact block of `sdd gate show` for the
 // phase in revision (C001-REQ-813, defect D-005) and `sdd change stop` (C001-REQ-815).
