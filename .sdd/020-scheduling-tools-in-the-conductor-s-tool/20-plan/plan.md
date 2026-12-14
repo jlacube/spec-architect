@@ -630,7 +630,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** conductor rules for missing tools, the clock, injected prompts and own jobs, same text in the three packages; 735 tests pass with 0 skipped, target checks 0 errors, full check PASS within the size budgets
 
 ### C020-T-009 — Gate and interview protocols, gate and revise commands, Copilot wiring
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C020-T-008
 - **Implements:** C020-REQ-108, C020-REQ-109, C020-REQ-110, C020-REQ-111, C020-REQ-113
@@ -663,9 +663,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The diffs of the pinned tests change only line numbers that moved and lines that C020-IF-006 replaces (C020-DOD-005); `TS-814.test.ts` changes only its header
   - [ ] The OpenCode wiring files are those of B
   - [ ] One commit holds the texts, the tests, the moved pins and the regenerated files
-- **Completed at:** —
-- **Commit:** ca8a02e5
-- **Notes:** host-neutral texts keep the text form unless the wiring counts only the question tool, Claude Code and Copilot wiring count only the tool and confirm a revision, revise command gets its confirmation step, OpenCode wiring unchanged; 781 tests pass with 0 skipped, target checks 0 errors, full check PASS
+- **Completed at:** 2026-12-15
+- **Commit:** a42b02c3
+- **Notes:** Rework after D-001: gate way out says when each of the four commands applies, both scheduling-host wirings and the pin; full check passed
 - **Rework after D-001 (reopens; Q-gaterow-01):** the gate way out of C020-IF-006 §1 point 2 as the revised spec gives it, in the two wiring texts of the scheduling hosts and in its pin; nothing else of the task changes ("Revision after D-001").
   - **Targets:** modify `plugins/architect/skills/gate-protocol/SKILL.md` › `## Claude Code wiring`, the bullet of the absent, refused or failing question tool (117-120); modify `plugins/architect/targets/copilot/wiring/gate-protocol.md`, the same bullet (34-37); modify `tests/integration/chg020/rules.ts` › `GATE_NO_TOOL`; modify the pins that the longer bullet moves, if any (`tests/integration/cap01/wiring.test.ts`, `tests/integration/cap02/question-variants.test.ts`), and what the generator rewrites. `C020-TS-129.test.ts` reads the constant and needs no edit; `ROUND_NO_TOOL` and the two interview wirings stay as they are (they hold the non-blocking clause since `51cbdeea`); the revise command, the §4 bullets, gate-protocol §3 to §5 and the OpenCode variants stay
   - **The sentence:** one text for both hosts (it names no host tool). It keeps the text form (§3), the statement that only an answer through the question tool counts and the word "terminal", and says when each command applies: `sdd gate approve` records Approve or Approve with waivers; `sdd gate record` records Revise or Stop at this gate (gate-protocol §4); `sdd change stop` then stops the change after Stop; `sdd change revise` is no decision at this gate and reopens an approved phase later. It ends the turn as today
