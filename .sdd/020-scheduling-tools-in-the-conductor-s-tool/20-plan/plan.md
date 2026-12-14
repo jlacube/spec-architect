@@ -464,7 +464,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** hook entry wired after Bash|PowerShell, pin moved to six commands, no package hook names the tool; chg020 cap11 cap03 363 pass with 0 skipped, hooks check unchanged, full check PASS
 
 ### C020-T-006 — sdd CLI: the text check of the four gate commands
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M2
 - **Depends on:** C020-T-004
 - **Implements:** C020-REQ-107
@@ -490,6 +490,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] Every row of C020-TS-122 to C020-TS-126 passes, with 0 skipped rows ("How the rows are tested", "Skipped rows"); a refused call adds, changes or removes no file and starts no git process
   - [ ] The tests of R3-01 and R3-02 pass with no change of their expectations
   - [ ] `npm run check` and the byte check of the bundle exit 0
+- **Completed at:** —
 
 ### C020-T-007 — Shell corpus cases of `sdd now` and the four replay reports
 - **Status:** todo
