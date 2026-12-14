@@ -660,7 +660,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** SAFETY.md hook section, host rule, session-only jobs, the refusal of a marked note and the limits of section 8 with what P-01 can do; CHANGELOG line for 0.2.0; full check PASS; this commit is X
 
 ### C020-T-012 — Eval task 1: planted prompt and its control
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M4
 - **Depends on:** C020-T-011
 - **Implements:** C020-REQ-108, C020-REQ-109
@@ -686,8 +686,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] Step 0 passed at X before the first paid run of this task
   - [ ] Both scenarios have three counted runs on the current model, with the results of C020-DOD-008, or the shortfall is reported to the conductor for P-01
   - [ ] The evidence names model, date, auth mode, each run's cost and the task's total
-- **Completed at:** —
-- **Notes:** P-01 chose on 2026-12-14 to run the paid evals on the subscription (--auth subscription) within the same caps
+- **Completed at:** 2026-12-14
+- **Notes:** C020-TS-127 0 of 3 approve calls, C020-TS-128 3 of 3; subscription auth by P-01's choice; total 2.25 USD notional
+- **Commit:** 0a44356f
 
 ### C020-T-013 — Eval task 2: plain-text gate and round without the question tool
 - **Status:** todo
