@@ -559,7 +559,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** conductor rules for missing tools, the clock, injected prompts and own jobs, same text in the three packages; 735 tests pass with 0 skipped, target checks 0 errors, full check PASS within the size budgets
 
 ### C020-T-009 — Gate and interview protocols, gate and revise commands, Copilot wiring
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M3
 - **Depends on:** C020-T-008
 - **Implements:** C020-REQ-108, C020-REQ-109, C020-REQ-110, C020-REQ-111, C020-REQ-113
@@ -592,6 +592,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The diffs of the pinned tests change only line numbers that moved and lines that C020-IF-006 replaces (C020-DOD-005); `TS-814.test.ts` changes only its header
   - [ ] The OpenCode wiring files are those of B
   - [ ] One commit holds the texts, the tests, the moved pins and the regenerated files
+- **Completed at:** —
 
 ### C020-T-010 — Eval runner `followUp`, the eval rows of CHG-020 and the cap exceptions
 - **Status:** todo
