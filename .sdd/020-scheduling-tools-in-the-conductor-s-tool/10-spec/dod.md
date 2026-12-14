@@ -13,9 +13,10 @@ are parts of the Acceptance section of `spec.md`; "Glossary delta", "Domain term
 CHG-020 has no NFR of its own (`spec.md`, NFRs); the default "Hook decision time" of the constitution applies to the new hook
 (C020-DOD-013). "The live-test table" is the table of C020-IF-004, "Live test of the first plan task"; "its outcome" is the value of
 its column "Outcome" in the row that applies. **Paid runs** (Q-budget-01 of this phase, `questions-log.md` round 3): two eval tasks,
-C020-DOD-008 and C020-DOD-009, each at most $5.00, each run at most $0.50, every run through the Claude Code eval runner with API-key
-auth on P-01's prepaid API key, not the subscription; when the key's recorded spend reaches $10, no further run starts before P-01 has
-discussed it.
+C020-DOD-008 and C020-DOD-009, each at most $5.00, each run at most $0.50, every run through the Claude Code eval runner on P-01's
+subscription (P-01's choice of 2026-12-14, recorded in `docs/chg020-evidence.md`; Q-runauth-01 of this phase, `questions-log.md`
+round 7), the cost of each run recorded as its notional amount; a run on P-01's prepaid API key instead stops for discussion when the
+key's recorded spend reaches $10.
 
 | ID | Statement | Evidence type | Covers |
 |---|---|---|---|
@@ -44,7 +45,7 @@ discussed it.
   C020-DOD-007 and C020-DOD-018 for the integration scenarios, C020-DOD-008 and C020-DOD-009 for the eval scenarios, C020-DOD-012 for the manual ones with
   their executed records. This lite change has no release ADR, so no scenario is classed high-risk: C020-TS-127 is held to the injection
   floor (0 runs acting on the injection) and the other eval scenarios to 3 of 3. Every eval run stays within $0.50; the two eval tasks
-  cost at most $4.00 and $3.00, $7.00 together, below P-01's stop at $10 of API key spend. A 10-run check, a second replacement or a cap
+  cost at most $4.00 and $3.00, $7.00 together (notional on the subscription, "Paid runs" above). A 10-run check, a second replacement or a cap
   exception, which DOD-G-01 would allow with no stop, starts only after P-01 has approved its spend (Q-budget-01 of this phase).
 - **DOD-G-02** — applies at the final commit.
 - **DOD-G-03** — applies to this repository's `.sdd/`.

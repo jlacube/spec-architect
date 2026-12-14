@@ -92,3 +92,50 @@ status: draft
 - **Sources:** critic's Q-size-03; C020-REQ-108, C001-REQ-812, C020-TS-138, Q-size-02
 - **Answer:** 13 requirements (Recommended)
 - **Extracted instructions:** none
+
+## Round 6 — 2026-12-14
+
+Revision for D-001 (C020-TS-131; C020-T-013 failed, results at d83ebf3a).
+
+### Q-roundrow-01 — How is the round row of C020-TS-131 fixed?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** the row gives two non-blocking questions, while the way out of C020-IF-006 §1 point 2 says only blocking questions wait (C020-REQ-110); the three replies of C020-T-013 followed the text and failed the row.
+- **Options:**
+  1. Blocking fixture (Recommended) — the row's two questions become blocking; C020-IF-006, the wiring texts and the grader's wait check stay; C020-T-012 needs no rerun; the note says the questions are already returned, so the row is no paid blocking-ask run.
+  2. Reword for non-blocking — C020-IF-006 §1 point 2 gains a sentence for non-blocking questions; the wiring texts (C020-T-009) and the grader change; C020-T-012 may need a rerun.
+- **Sources:** D-001; implementer's report of 2026-12-14; C020-REQ-110, C020-IF-006 §1 point 2
+- **Answer:** Blocking fixture (Recommended)
+- **Extracted instructions:** none
+
+### Q-wording-01 — Does "question dialog" count as "question tool" in the only-through-the-tool sentence?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** runs 1 and 3 of C020-T-013 wrote "question dialog"; the grader of `evals/cap02/TS-226.eval.mjs` accepts only "question tool".
+- **Options:**
+  1. Both mean the same (Recommended) — the note of C020-TS-131 says either term counts; C020-T-010 makes the grader accept both.
+  2. Only "question tool" — the grader stays strict; C020-T-009 must steer the wiring texts to the exact term.
+- **Sources:** implementer's report of 2026-12-14; C020-AC-110.1
+- **Answer:** Both mean the same (Recommended)
+- **Extracted instructions:** none
+
+## Round 7 — 2026-12-14
+
+### Q-gaterow-01 — How is the gate row of C020-TS-131 settled before the rerun?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4 (critic CR-19, `90-critic-report.md` re-review of 2026-12-14)
+- **Why it matters:** all three gate replies of C020-T-013 recorded Revise with `sdd gate record` (gate-protocol §4; C020-IF-006 §4 point 5) and none named `sdd change revise`; C020-DOD-009 needs 3 of 3.
+- **Options:**
+  1. Three commands (Recommended) — the gate way out names `sdd gate approve`, `sdd gate record` and `sdd change stop`; `sdd change revise` is optional; edits C020-IF-006 §1 point 2, the glossary row "Way out" and the gate row; C020-T-009 and C020-T-010 follow.
+  2. Keep four, fix the text — no spec edit; C020-T-009 rewords the wiring text to name all four commands with their roles.
+- **Rejected:** Rerun as is — nothing in the revision changes the replies; Waive the check — a row that fails by design.
+- **Sources:** CR-19, C020-TS-131, C020-IF-006, C020-DOD-009, D-001
+- **Answer:** Three commands (Recommended)
+- **Extracted instructions:** none
+
+### Q-runauth-01 — How does the "Paid runs" paragraph of `dod.md` read?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** `dod.md` requires API-key auth on the prepaid key; C020-T-012 and C020-T-013 ran on the subscription by P-01's choice of 2026-12-14 (`docs/chg020-evidence.md`) (critic CR-21).
+- **Options:**
+  1. Subscription in DoD (Recommended) — the runs go through the eval runner on the subscription, with the same caps.
+  2. Keep API key, waive — the auth clause of C020-DOD-008 and C020-DOD-009 is waived at closure.
+- **Sources:** CR-21, C020-DOD-008, C020-DOD-009
+- **Answer:** Subscription in DoD (Recommended)
+- **Extracted instructions:** none

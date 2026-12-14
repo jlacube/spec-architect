@@ -4,11 +4,11 @@ title: "Scheduling tools in the conductor's tool list"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 20-plan
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:d1cfc521cfad5149fc3a946b645f354cda1ea171b6c48243be1e3553b85560af", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:cf2023b97574330112a718a6e07908695d4c8510e4a81f9f81f933c7e0257b61", approved_at: 2026-12-13, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:5c22c277ea3da36092aff1d5a52336dfc6b8375aa1be0500a55ed7e43ed2e661", approved_at: 2026-12-14, approved_by: "Jerome LACUBE" }
+  20-plan: { status: stale, approved_hash: "sha256:cf2023b97574330112a718a6e07908695d4c8510e4a81f9f81f933c7e0257b61", approved_at: 2026-12-13, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -29,3 +29,5 @@ waivers: []
 | 2026-12-12 | G1 (ideation) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-12 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-13 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-14 | G2 (spec) | **Revise** | "D-001: the round row of C020-TS-131 asks non-blocking questions to wait, against C020-REQ-110; C020-T-013 failed (d83ebf3a); P-01 chose revise and rerun" | none | unavailable |
+| 2026-12-14 | G2 (spec) | **Approved** | "Approve" | none | unavailable |

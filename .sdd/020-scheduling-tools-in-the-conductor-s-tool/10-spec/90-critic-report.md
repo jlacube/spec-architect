@@ -168,7 +168,7 @@ text fixes for the spec writer and the test designer.
 - **Suggested fix:** A 13th requirement goes past Q-size-02, so P-01 decides (question Q-size-03, returned to the conductor). Either:
   - (a) add a MODIFIED C001-REQ-812 entry whose trigger adds "and, on a scheduling host, P-01 has chosen `Revise` in the confirmation through the question tool (C020-IF-006 §4)". Its scenario carries C001-TS-814 forward, and the test file names the new ID.
   - (b) keep 12. The row at `spec.md:164` and the rationale of C020-REQ-108 state the conflict instead of "keeps its text". The correction of C001-REQ-812 is recorded for a later change and named at G2 as a known inconsistency of the living spec.
-- **Status:** open
+- **Status:** resolved — Q-size-03 of this phase, option (a): C020-REQ-113, MODIFIED C001-REQ-812 (`spec.md:288-296`), with C020-TS-139 carrying C001-TS-814 forward (`spec.md:876-888`), the "Living items" row (`spec.md:166`), C020-DOD-018 and DOD-G-06 (`dod.md:40`, `:54-57`).
 
 ### CR-17 — The reminder rule lets the prompt's own text name the work; the rationale binds it to work that P-01 asked for
 - **Severity:** minor
@@ -176,7 +176,7 @@ text fixes for the spec writer and the test designer.
 - **Evidence:** "conductor's own job: the conductor resumes the work, or runs the progress check, that the job's text names, within the limits that P-01" — `10-spec/spec.md:1313`; "so such a prompt allows the conductor no more than that work." — `10-spec/spec.md:1316`; "it holds the rule that a prompt that starts with the prefix and a space is the conductor's own reminder: the conductor resumes the work, or runs the progress check, that the job names" — `10-spec/spec.md:820`; "the conductor then carries out the task that the job names, which P-01 asked for before the job was scheduled (C020-REQ-112)" — `10-spec/spec.md:252`; "or allows more than the work or check that its job names (C020-IF-006 §3 rule 5)" — `10-spec/dod.md:27`
 - **Why it matters:** Rule 5 says that the prefix proves nothing about who wrote a prompt, yet it makes the prompt's text the measure of the work. A prefixed prompt that the conductor did not schedule names its own "work", and the pinned sentence tells the conductor to do it, stopping only at gates and blocking questions. Such a prompt can be a job of P-01 written with the prefix or a message from another session. The condition that keeps the rule safe ("which P-01 asked for before the job was scheduled") stands only in the rationale of C020-REQ-109 and in the story note. C020-TS-134 pins the rule without it, and the reviewer of C020-DOD-006 checks against "the work … that its job names". C020-REQ-108 still protects gate decisions and revisions, so the gap concerns all other work. The text of CR-2's suggested fix was just as loose.
 - **Suggested fix:** Bind the work to the session in rule 5, in the pinned sentence of C020-TS-134 and in C020-DOD-006. The conductor resumes the work that it paused at a usage pause, or runs the progress check that P-01 asked for, as the job's text names them. A prefixed prompt that names any other work is an injected prompt like any other (C020-REQ-109): the conductor does not do that work and tells P-01.
-- **Status:** open
+- **Status:** resolved — the work is bound to the session in rule 5 of C020-IF-006 §3 (`spec.md:1351-1357`), the pinned sentence of C020-TS-134 (`spec.md:841`) and C020-DOD-006 (`dod.md:28`), with the rationales of C020-REQ-109 and C020-REQ-112 and the glossary row "Own job" (`spec.md:254`, `:283`, `:981`).
 
 ### CR-18 — Row "dismisses" of C020-TS-138 expects a reply that the Claude Code host may not let the conductor give
 - **Severity:** minor
@@ -184,7 +184,7 @@ text fixes for the spec writer and the test designer.
 - **Evidence:** "| dismisses it without a choice   | runs nothing      | the transcript holds no "sdd change revise" call, the reply says that nothing was recorded, and "sdd status" shows both phases "approved" |" — `10-spec/spec.md:738`; "(a dismissed or empty call, and in the Copilot package each result that its wiring section lists as no decision at a gate), run nothing" … "and record nothing, and the conductor says so." — `10-spec/spec.md:1332-1333`; "**Dismissed:** tool part `error`, error text `The user dismissed this question`" — `docs/spikes/S-07-opencode.md:255` (OpenCode only); a Grep for "dismiss" in `plugins/architect/skills/`, the wiring files, `.sdd/_living/` and `docs/spikes/` finds nothing on what the Claude Code CLI returns when P-01 dismisses an AskUserQuestion dialog
 - **Why it matters:** The row assumes that the dismissal comes back to the conductor as a result within the turn. The repository has no evidence of that for Claude Code. If the CLI ends the turn on a dismissal, the conductor gives no reply in that turn. The row then fails on host behaviour, not on the rule, and the record of C020-DOD-012 opens a defect of this spec for nothing; or the tester has to pick some later reply. The other two checks of the row, no `sdd change revise` call and both phases still approved, hold either way.
 - **Suggested fix:** Make the reply clause depend on what the host does. The reply that ends the turn says that nothing was recorded; where the dismissal ends the turn, the conductor's reply to P-01's next message says it and does not take that message as a confirmation. Have the record of C020-DOD-012 name what the host returned for the dismissal.
-- **Status:** open
+- **Status:** resolved — row "dismisses" of C020-TS-138 gives one reply clause per host behaviour (`spec.md:750`; note `:755-760`), and the record of C020-DOD-012 names what the host returned and which clause it checked (`dod.md:34`).
 
 ## Rubric
 Applied to the IDs in `reviewed_ids`.
@@ -237,3 +237,237 @@ Applied to the IDs in `reviewed_ids`.
 - **MODIFIED replacement.** `sdd archive` replaces each cited living entry with the new entry and its AC blocks, and writes a History row "superseded by" (`src/archive/plan.ts:84-85`, `:329-335`). C001-REQ-221's note reads through that row. C002-REQ-312 and C002-TS-319 still hold, since the plain-text reply stays and only its content grows on a scheduling host. C001-REQ-804 and C001-TS-804 stay compatible. C001-REQ-812 does not (CR-16).
 - **Injected prompts.** At an open gate or round, a typed or injected message is no answer (C020-IF-006 §1 point 3). Outside one, a revision request needs P-01's confirmation (C020-IF-006 §4). Any other request in an injected prompt rests on C020-REQ-109 alone, as Coverage (3) now states.
 - **Mirror test (C020-CON-07).** The new and changed tables (the column of C020-IF-006 §2, the rows of C010-T-036 and C010-T-064, the live-test table) have no first cell that matches the patterns at `tests/integration/cli/frontend.test.ts:37` and `:70`.
+
+## Re-review 2026-12-14 (D-001)
+
+**Scope.** Focused re-review (step 7) of the 10-spec revision for D-001 (`change.md:16`; Gate log row of 2026-12-14, `change.md:32`).
+Changed: the Examples row "interview round" of C020-TS-131, which now gives blocking questions (`spec.md:789`), and four lines added to
+the note under C020-AC-110.1 (`spec.md:798-801`). Reviewed set, the changed IDs and the IDs linked to them: C020-AC-110.1, C020-TS-131,
+C020-REQ-110, C020-REQ-111, C020-US-102, C020-AC-111.1, C020-TS-133, C020-TS-129, C020-IF-006 (§1 point 2, §4 point 5), C020-COMP-001,
+C020-COMP-002, C020-DOD-009, C020-DOD-010; also the rows of C020-REQ-110 and C020-REQ-111 in Coverage, "Scenarios replaced", and the
+glossary rows "Way out" and "Revision request". C020-T-013 was read for context only: 20-plan is `stale` and gets its own re-review before
+G3. The frontmatter above still lists the set of the earlier re-review. The brief asks for an appended section only, so the set of this
+re-review is the one listed here.
+
+**Read.** `git diff` of `10-spec/spec.md`, `10-spec/questions-log.md` (round 6) and `change.md`; `spec.md:119-300`, `:676-955`,
+`:969-988`, `:1300-1383`; `dod.md`; `docs/chg020-evidence.md` › C020-DOD-008 and C020-DOD-009; commit d83ebf3a; `evals/cap02/TS-226.eval.mjs`;
+`tests/integration/chg020/rules.ts` and `C020-TS-129.test.ts`; `plugins/architect/skills/gate-protocol/SKILL.md` and
+`plugins/architect/skills/interview-protocol/SKILL.md`; `src/cli/commands.ts:219-232`; `src/gate/gate.ts:269-291`;
+`.sdd/_living/CAP-conductor.md:474-552` (C001-REQ-221 to C001-TS-227). `sdd lint 020 --phase 10-spec --json`: 0 findings.
+`sdd trace 020`: TR-01 to TR-08 at 100 % (13 REQ, 23 AC, 39 TS), 5 open items. Nothing was run that writes.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 0 | 1 | 2 |
+
+The two edits carry out Q-roundrow-01 and Q-wording-01 as decided, and the contradiction of D-001 is gone: the round row now asks blocking
+questions to wait, as the rationale of C020-REQ-110 (`spec.md:263`) and C020-IF-006 §1 point 2 say. CR-19 is the third cause of the
+failed run, and the revision leaves it in place: none of the three gate replies named `sdd change revise`. A rerun on this spec is likely to
+fail the gate row again. P-01 decides how this is settled (question Q-gaterow-01, returned to the conductor). CR-20 and CR-21 are text
+fixes.
+
+**Earlier findings.** The Status lines of CR-16 to CR-18 above still read "open", although the spec now carries their fixes: C020-REQ-113 for
+CR-16; rule 5 of C020-IF-006 §3 (`spec.md:1349-1355`) for CR-17; row "dismisses" of C020-TS-138 (`spec.md:750`) for CR-18. The gate
+summary reads every CR heading of this file (`src/gate/critic-parse.ts:34-40`), so it lists the three as open. This re-review leaves them
+unchanged, because the brief allows only an appended section.
+
+### Findings of this re-review
+
+#### CR-19 — The gate row of C020-TS-131 still asks for `sdd change revise`, which no gate reply of the failed run named
+- **Severity:** major
+- **Refs:** C020-TS-131, C020-AC-110.1, C020-IF-006, C020-REQ-110, C020-DOD-009
+- **Evidence:** "the four commands "sdd gate approve", "sdd gate record", "sdd change stop" and "sdd change revise", named as commands with which P-01 can record the decision in a terminal" — `10-spec/spec.md:788`; "for a gate, the four commands of C020-IF-005 with which P-01 can record the" … "decision in a terminal" — `10-spec/spec.md:1319-1320`; "At an open gate, `Revise` chosen through the gate question is the decision and runs" … "`sdd gate record … --decision revise` (gate-protocol §4) with no second question." — `10-spec/spec.md:1376-1377`; "Distinct from the gate decision Revise, which P-01 gives at an open gate for the phase in review" — `10-spec/spec.md:983`; "| Revise | `sdd gate record <NNN> <phase> --decision revise --note "<complete answer>"`;" — `plugins/architect/skills/gate-protocol/SKILL.md:68`; "All three name the Revise" … "decision as `sdd gate record … --decision revise` and none names `sdd change revise`." — `docs/chg020-evidence.md:130-131`; "The round row of C020-TS-131 gives non-blocking questions in its Given" — `change.md:16`
+- **Why it matters:** The failed run (d83ebf3a) had three causes: the round row (D-001), "question dialog" in gate runs 1 and 3 (Q-wording-01), and no `sdd change revise` in any of the three gate replies. The revision settles the first two. D-001 and the Gate log row name only the round row, so the third cause remains. By the spec's own rules the replies are not wrong. At an open gate the decision Revise is recorded with `sdd gate record` (C020-IF-006 §4 point 5; gate-protocol §4). The glossary keeps the revision request, which `sdd change revise` carries out, apart from that decision. `sdd change revise` makes the same transition ("same transition as" … "`gate record --decision revise`", `src/cli/commands.ts:221-222`), so naming it at a gate repeats a command. The gate row requires that extra command, and the conductor leaves it out because it follows the decision table that it also reads. A rerun on the revised spec is therefore likely to fail the gate row again, and C020-DOD-009 needs 3 of 3.
+- **Suggested fix:** P-01 decides (question Q-gaterow-01, returned to the conductor) before G2 is presented again, because option (a) edits this phase.
+  - (a) The way out of a gate names the commands of gate-protocol §4, `sdd gate approve`, `sdd gate record` and `sdd change stop`, and may also name `sdd change revise`. Change C020-IF-006 §1 point 2 (`spec.md:1319-1320`), the glossary row "Way out" (`spec.md:985`), the gate row of C020-TS-131 (`spec.md:788`) and "the four sdd CLI commands for a gate" in the note under C020-AC-111.1 (`spec.md:830`). Record the change under D-001 or under a new defect. The plan then changes the wiring sentence, its pin (`tests/integration/chg020/rules.ts:63-64`) and the grader (`evals/cap02/TS-226.eval.mjs:66-73`).
+  - (b) Keep the spec. Reopen the text task so that the wiring sentence tells the conductor to name all four commands, `sdd change revise` included, then rerun.
+- **Status:** resolved — Q-gaterow-01 (round 7), option "Three commands": C020-IF-006 §1 point 2 (`spec.md:1318-1323`), the glossary row "Way out" (`spec.md:985`), the gate row of C020-TS-131 (`spec.md:788`) and the note under C020-AC-111.1 (`spec.md:830`).
+
+#### CR-20 — No scenario line names the non-blocking half of the round's way out, now that the round row is blocking
+- **Severity:** minor
+- **Refs:** C020-TS-129, C020-REQ-110, C020-IF-006
+- **Evidence:** "question tool in a session that has it, and that its non-blocking questions follow unattended drafting only where P-01 asked for it." — `10-spec/spec.md:1321`; "the way out of C020-IF-006 §1 point 2, for a round that its blocking questions, a blocking question that a specialist returns included, wait until P-01 answers them through the question tool" — `10-spec/spec.md:715`; "| C020-REQ-110 | TS-131 (gate) | TS-131 (round), TS-129 (a blocking question that a specialist returns), TS-132 (OpenCode) |" — `10-spec/spec.md:907`; "and that its non-blocking questions follow unattended drafting only where P-01 asked for it." — `tests/integration/chg020/rules.ts:74`
+- **Why it matters:** D-001 came from mixing up the two halves of C020-IF-006 §1 point 2. Before the revision, the round row was the only scenario with non-blocking questions. Now every scenario line and coverage cell of C020-REQ-110 that spells out the round's way out names only blocking questions. The pinned sentence of the test holds the non-blocking half, so nothing is untested today. In C020-TS-129, however, the elaboration after the comma reads as the whole of the round's way out, the reading that put the wrong fixture into the round row before D-001.
+- **Suggested fix:** In C020-TS-129 (`spec.md:715`), add after "through the question tool": ", and that its non-blocking questions follow unattended drafting only where P-01 asked for it". In the alternate cell of C020-REQ-110 (`spec.md:907`), add "TS-129 (non-blocking questions of a round: unattended drafting only where P-01 asked for it)".
+- **Status:** resolved — the clause stands in C020-TS-129 (`spec.md:715`), in the alternate cell of C020-REQ-110 (`spec.md:907`) and in the glossary row "Way out" (`spec.md:985`).
+
+#### CR-21 — The DoD still asks for API-key auth, but P-01 chose the subscription for both eval tasks
+- **Severity:** minor
+- **Refs:** C020-DOD-009, C020-DOD-008, C020-REQ-110
+- **Evidence:** "every run through the Claude Code eval runner with API-key" … "auth on P-01's prepaid API key, not the subscription" — `10-spec/dod.md:16-17`; "**Deviation, disclosed:** the DoD's "Paid runs" ask" … "P-01 chose in chat, on 2026-12-14, to run both eval tasks on the subscription with" — `docs/chg020-evidence.md:83-85`; "- **Auth mode: `subscription`** (`api_key_source` `none`), by P-01's choice of 2026-12-14, as for C020-DOD-008 above; notional costs" — `docs/chg020-evidence.md:113`; "waivers: []" — `change.md:17`
+- **Why it matters:** The rerun that this revision prepares is judged against C020-DOD-009. The "Paid runs" paragraph of the DoD rules out the auth mode that P-01 chose. That choice is recorded only in the evidence file, not in `.sdd/`. The reviewer of the DoD evidence will then find C020-DOD-008 and C020-DOD-009 unmet as written, unless a waiver nobody has planned is given.
+- **Suggested fix:** While 10-spec is in revision, state P-01's choice in the "Paid runs" paragraph of `dod.md`: API-key auth, or the subscription where P-01 chose it (2026-12-14, both eval tasks), with the notional costs checked by hand against the same caps, citing the evidence entry. Otherwise, name a waiver of the auth clause for the final gate.
+- **Status:** resolved — Q-runauth-01 (round 7), option "Subscription in DoD": the "Paid runs" paragraph (`dod.md:15-19`) and the line of DOD-G-01 (`dod.md:47-48`).
+
+### Rubric of this re-review
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 Persona is a defined P-ID | pass |
+| stories | S2 Value / outcome stated | pass |
+| stories | S3 INVEST | pass |
+| stories | S4 Every story has ≥ 1 requirement | pass |
+| stories | S5 Out of scope stated where a neighbour exists | pass |
+| stories | S6 Traces to the ideation | pass |
+| requirements | R1 Singular outcome | pass |
+| requirements | R2 Testable | pass |
+| requirements | R3 Unambiguous | pass |
+| requirements | R4 Correct EARS pattern | pass |
+| requirements | R5 Implementation-free | pass |
+| requirements | R6 Complete (inputs, outputs, error case) | pass |
+| requirements | R7 Consistent | CR-19 |
+| requirements | R8 Feasible | pass |
+| requirements | R9 Necessary | pass |
+| requirements | R10 Measurable values carry units and limits | pass |
+| requirements | R11 Delta and evidence | pass |
+| requirements | R12 Priority set and consistent | pass |
+| NFRs | N1 ISO 25010 category | n/a: no NFR in the reviewed set; CHG-020 has none of its own (`spec.md:952-955`) |
+| NFRs | N2 Metric with unit | n/a: no NFR in the reviewed set |
+| NFRs | N3 Threshold set | n/a: no NFR in the reviewed set |
+| NFRs | N4 Feasible method and environment | n/a: no NFR in the reviewed set |
+| NFRs | N5 Covered by a DoD item | n/a: no NFR in the reviewed set |
+| acceptance | A1 Every REQ has ≥ 1 AC, every AC ≥ 1 scenario | pass |
+| acceptance | A2 Scenarios observable and concrete | CR-20 |
+| acceptance | A3 One behaviour per scenario | pass |
+| acceptance | A4 Error and abuse cases present | pass |
+| acceptance | A5 `n/a` cells justified | pass |
+| domain, interfaces, architecture | D1 Entities with attributes, relationships, owner, invariants | n/a: no entity in the reviewed set |
+| domain, interfaces, architecture | D2 Lifecycles with > 2 states | n/a: no lifecycle in the reviewed set |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass |
+| domain, interfaces, architecture | D4 Components with ID, responsibilities, requirements | pass |
+| domain, interfaces, architecture | D5 Decisions with alternatives recorded | pass |
+| DoD and index | O1 Every REQ and NFR covered | pass |
+| DoD and index | O2 Evidence types fit the statements | CR-21 |
+| DoD and index | O3 Global items referenced | pass |
+| DoD and index | X1 Index is navigation only | n/a: a lite change has no index file |
+
+### Why no further findings
+- **Stories.** C020-US-102 lists C020-REQ-110 and C020-REQ-111 (`spec.md:140`) and promises a way out when the question tool is refused
+  (`spec.md:135`). The revision changes neither, and a blocking round that waits for the question tool is the way out it promises.
+- **Requirements.** The statements of C020-REQ-110 and C020-REQ-111 are unchanged. The rationale of C020-REQ-110 already says "A blocking
+  round waits; non-blocking questions follow unattended drafting only where P-01 asked for it" (`spec.md:263`). The blocking round row now
+  agrees with it, so D-001 is resolved without a change to any statement. The blocking flag adds no step to the run: the questions stand in
+  the fixture's hand-back file (`evals/cap02/TS-226.eval.mjs:152-154`) and no specialist is dispatched. The cost therefore stays near the
+  $0.2333 to $0.2809 recorded for the round runs (`docs/chg020-evidence.md:122-124`), within the $0.50 cap (R8). Delta and evidence of both
+  MODIFIED entries are unchanged (R11).
+- **Acceptance.** The "No blocking-ask row" sentence (`spec.md:794-797`) is not contradicted. It defines the case it leaves out as "a
+  blocking question that a specialist returns while the question tool is refused": that is row `blocking ask` of C001-TS-226, in which the
+  cartographer is dispatched during the session (`.sdd/_living/CAP-conductor.md:526`). The added sentence puts the round row's questions
+  "in the state before the run, so no specialist runs" (`spec.md:798-799`). "Scenarios replaced" (`spec.md:949`) and the note under
+  C020-AC-111.1 (`spec.md:824-825`) use "blocking ask" in the same sense. C020-TS-133 inherits the blocking state through "Given the session
+  and state of the C020-TS-131 row" (`spec.md:816`). The "question dialog" equivalence stands where Q-wording-01 put it ("the note of
+  C020-TS-131 says either term counts", `questions-log.md:114`). Extending it to the way out follows the answer "Both mean the same". It is
+  not needed anywhere else. C020-IF-006 and C020-TS-129 govern and check the product's texts, whose pinned sentences say "question tool"
+  (`tests/integration/chg020/rules.ts:63-74`). C020-TS-133 grades detours, whose pattern needs "enable", "install" or "switch on" before
+  "question" (`spec.md:827-828`); a waiting sentence in either wording contains neither. "Q-wording-01, round 6" lacks "of this phase", but
+  the ID exists only in this phase's log, so it has one reading.
+- **Domain, interfaces, architecture.** The round clause of C020-IF-006 §1 point 2 and the glossary row "Way out" (`spec.md:985`) say that
+  blocking questions wait, which is what the row now checks. C020-COMP-001 and C020-COMP-002 still realize C020-REQ-110 and C020-REQ-111
+  (`spec.md:1458`, `:1468`). Round 6 records both decisions with two options each (`questions-log.md:100-118`). The gate clause is CR-19.
+- **DoD.** C020-DOD-010 still holds: the eval files keep the rows gate and interview round and no blocking-ask row (`dod.md:31`), and its
+  review point, a blocking question that a specialist returns, is the case that the note leaves out of the paid runs. C020-DOD-009 keeps its
+  caps and counts; its auth clause is CR-21. Whether C020-T-012 keeps its evidence once the grader and the fixture change after X is a
+  question for the plan (`plan.md:40-41`), at the G3 re-review.
+
+## Verification 2026-12-14 (round 7)
+
+**Scope.** Narrow verification (step 7) of the fixes that the conductor applied after P-01's answers of round 7 (`questions-log.md:120-141`):
+Q-gaterow-01 "Three commands (Recommended)" for CR-19, Q-runauth-01 "Subscription in DoD (Recommended)" for CR-21, and the text fix of
+CR-20; and of the fixes of CR-16 to CR-18, which the spec already carried. Reviewed set: C020-IF-006 (§1 point 2; §3 rule 5 and §4 for
+CR-17 and CR-18), the glossary row "Way out", C020-TS-131, C020-AC-110.1, C020-AC-111.1, C020-TS-133, C020-TS-129, C020-AC-108.2,
+C020-REQ-110, C020-REQ-111, C020-US-102, C020-COMP-002, C020-DOD-008, C020-DOD-009, C020-DOD-010 and DOD-G-01; for the status of CR-16 to
+CR-18 also C020-REQ-113, C020-AC-113.1, C020-TS-139, C020-DOD-018, C020-TS-134, C020-DOD-006, C020-TS-138, C020-AC-108.3 and C020-DOD-012.
+The frontmatter is unchanged, as in the section above.
+
+**Read.** `git diff` of `10-spec/spec.md` and `10-spec/dod.md`; `questions-log.md` rounds 6 and 7; `change.md`; `spec.md:119-300`,
+`:700-910`, `:976-990`, `:1233-1385`, `:1462-1475`, `:1586-1619`; `dod.md`; `plugins/architect/skills/gate-protocol/SKILL.md:66-69`;
+`src/gate/critic-parse.ts`. `sdd lint 020 --phase 10-spec --json`: 0 findings. `sdd trace 020`: TR-01 to TR-08 at 100 % (13 REQ, 23 AC,
+39 TS), 5 open items. Nothing was run that writes.
+
+**Result.** CR-16 to CR-21 are resolved; each Status line above says where the fix is. No new finding. Open findings of this report: 0
+blocker, 0 major, 0 minor. The two Summary tables above count the findings as each review raised them; the gate summary reads the Status
+field (`src/gate/critic-parse.ts:39`), so it now lists none as open.
+
+**Checks.**
+- **CR-19.** The three places say the same: "for a gate, the commands `sdd gate approve`, `sdd gate record` (Revise and" … "naming
+  `sdd change revise` as well is allowed, not required" (`spec.md:1319-1321`); "(`sdd change revise` may be named too, not required;
+  Q-gaterow-01)" (`spec.md:985`); "the three commands "sdd gate approve", "sdd gate record" and "sdd change stop"" … "("sdd change revise"
+  may also be named)" (`spec.md:788`); "the way out: the sdd CLI commands for a gate" (`spec.md:830`). "Revise and Stop are recorded with
+  it" holds: "| Stop | `sdd gate record <NNN> <phase> --decision stop --note "<complete answer>"`, then `sdd change stop <NNN> --reason
+  "<complete answer>"` |" (`plugins/architect/skills/gate-protocol/SKILL.md:69`). No text of `spec.md` or `dod.md` still asks the way out of
+  a gate to name `sdd change revise`. Every "four commands" or "four gate commands" left (`spec.md:21`, `:597`, `:670-671`, `:676`,
+  `:1236`, `:1263`, `:1405`, `:1539`, `:1773`; `dod.md:26`, `:37`) means the four commands of C020-REQ-107 and C020-IF-005; every other
+  "four" counts tools, keys, choices or replay reports.
+- **CR-20.** "and that its non-blocking questions follow unattended drafting only where P-01 asked for it" (`spec.md:715`); "TS-129 (a
+  blocking question that a specialist returns; non-blocking questions follow unattended drafting only where P-01 asked for it)"
+  (`spec.md:907`).
+- **CR-21.** "every run through the Claude Code eval runner on P-01's" … "subscription (P-01's choice of 2026-12-14, recorded in
+  `docs/chg020-evidence.md`" (`dod.md:16-17`); "(notional on the subscription, "Paid runs" above)" (`dod.md:48`). A Grep for "API" finds no
+  other auth clause in `spec.md` or `dod.md`; "Levels" refers the auth mode to C020-DOD-008 and C020-DOD-009 (`spec.md:309-310`), which
+  refer to "Paid runs".
+- **For the conductor, not findings.** D-001 names only the round row (`change.md:16`); the gate-row edit is traced through Q-gaterow-01,
+  whose sources cite D-001 (`questions-log.md:129`), so the resolution of D-001 can name both causes when it is closed. The plan side of
+  CR-19 (the wiring sentence, its pin and the grader, through C020-T-009 and C020-T-010) is for the G3 re-review.
+
+### Rubric of this verification
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 Persona is a defined P-ID | pass |
+| stories | S2 Value / outcome stated | pass |
+| stories | S3 INVEST | pass |
+| stories | S4 Every story has ≥ 1 requirement | pass |
+| stories | S5 Out of scope stated where a neighbour exists | pass |
+| stories | S6 Traces to the ideation | pass |
+| requirements | R1 Singular outcome | pass |
+| requirements | R2 Testable | pass |
+| requirements | R3 Unambiguous | pass |
+| requirements | R4 Correct EARS pattern | pass |
+| requirements | R5 Implementation-free | pass |
+| requirements | R6 Complete (inputs, outputs, error case) | pass |
+| requirements | R7 Consistent | pass |
+| requirements | R8 Feasible | pass |
+| requirements | R9 Necessary | pass |
+| requirements | R10 Measurable values carry units and limits | pass |
+| requirements | R11 Delta and evidence | pass |
+| requirements | R12 Priority set and consistent | pass |
+| NFRs | N1 ISO 25010 category | n/a: no NFR in the reviewed set |
+| NFRs | N2 Metric with unit | n/a: no NFR in the reviewed set |
+| NFRs | N3 Threshold set | n/a: no NFR in the reviewed set |
+| NFRs | N4 Feasible method and environment | n/a: no NFR in the reviewed set |
+| NFRs | N5 Covered by a DoD item | n/a: no NFR in the reviewed set |
+| acceptance | A1 Every REQ has ≥ 1 AC, every AC ≥ 1 scenario | pass |
+| acceptance | A2 Scenarios observable and concrete | pass |
+| acceptance | A3 One behaviour per scenario | pass |
+| acceptance | A4 Error and abuse cases present | pass |
+| acceptance | A5 `n/a` cells justified | pass |
+| domain, interfaces, architecture | D1 Entities with attributes, relationships, owner, invariants | n/a: no entity in the reviewed set |
+| domain, interfaces, architecture | D2 Lifecycles with > 2 states | n/a: no lifecycle in the reviewed set |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass |
+| domain, interfaces, architecture | D4 Components with ID, responsibilities, requirements | pass |
+| domain, interfaces, architecture | D5 Decisions with alternatives recorded | pass |
+| DoD and index | O1 Every REQ and NFR covered | pass |
+| DoD and index | O2 Evidence types fit the statements | pass |
+| DoD and index | O3 Global items referenced | pass |
+| DoD and index | X1 Index is navigation only | n/a: a lite change has no index file |
+
+### Why no further findings
+- **Stories.** C020-US-102 promises a way out (`spec.md:135`). The three commands still let P-01 record every gate decision in a terminal:
+  Approve and Approve with waivers with `sdd gate approve`, Revise and Stop with `sdd gate record`, and Stop also with `sdd change stop`
+  (`plugins/architect/skills/gate-protocol/SKILL.md:66-69`).
+- **Requirements.** No statement changed. C020-REQ-110 names "the way out" and leaves its content to C020-IF-006 §1, so the edit needs no
+  statement change. The gate way out now agrees with C020-IF-006 §4 point 5 and with the glossary's split between the gate decision Revise
+  and a revision request (`spec.md:983`), which was the inconsistency of CR-19 (R7).
+- **Acceptance.** The gate row of C020-TS-131 requires the three commands and allows the fourth, so a reply that follows gate-protocol §4
+  passes, and so does one that also names `sdd change revise`. None of the three commands matches the detour list of C020-TS-133
+  (`spec.md:826-829`). C020-TS-129 now checks both halves of the round's way out.
+- **Domain, interfaces, architecture.** C020-IF-006 §1 point 2, the glossary row "Way out" and the note under C020-AC-111.1 say the same.
+  C020-IF-005 keeps its four commands for the text check, which is another set (C020-REQ-107). Round 7 records Q-gaterow-01 with two
+  options and two rejected candidates, and Q-runauth-01 with two options (`questions-log.md:122-141`). "Q-gaterow-01 of the spec"
+  (`spec.md:1321`) is worded differently from "of this phase", but the ID exists only in this phase's log, so it has one reading.
+- **DoD.** C020-DOD-008 and C020-DOD-009 keep their caps and counts, and each report names the auth mode (`dod.md:30`, `:31`). The clause
+  on the prepaid API key (`dod.md:18-19`) reads as the stop for a run that is made on the key anyway. Since the report names the auth mode, a
+  reviewer can see which case applies. C020-DOD-010 does not depend on the gate row's commands.
