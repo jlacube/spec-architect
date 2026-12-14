@@ -12,7 +12,8 @@ phases:
 implementation: { status: not-started }
 stopped: null
 owners: []
-defects: []
+defects:
+  - { id: D-001, ref: C020-TS-131, summary: "The round row of C020-TS-131 gives non-blocking questions in its Given but asks for a way out saying the questions wait for an answer through the question tool, while C020-REQ-110 and the interview-protocol text of C020-IF-006 say only blocking questions wait and non-blocking ones follow unattended drafting only where P-01 asked for it; the replies of C020-T-013 follow the text (questions stay open) and fail the row", reporter: "Jerome LACUBE", date: 2026-12-14, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-020 — Scheduling tools in the conductor's tool list
