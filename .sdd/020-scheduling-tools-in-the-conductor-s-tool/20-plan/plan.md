@@ -715,7 +715,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - **Done when:** the gate row asks for the three commands and the terminal; the statement and the round wait accept both terms; the round fixture's two questions are blocking; `TS-227.eval.mjs` and `caps.mjs` have no diff against `51cbdeea`; one commit
 
 ### C020-T-011 — `SAFETY.md` and the line of `CHANGELOG.md`
-- **Status:** done
+- **Status:** in-progress
 - **Milestone:** M3
 - **Depends on:** C020-T-005, C020-T-007, C020-T-009, C020-T-010
 - **Implements:** C020-REQ-106, C020-REQ-107, C020-REQ-108
@@ -738,7 +738,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Done when:**
   - [ ] `SAFETY.md` holds each statement of C020-DOD-015; `CHANGELOG.md` holds the line
   - [ ] No commit of CHG-020 that follows this one before C020-T-016 changes code or texts: `git log --oneline X..HEAD -- src tests plugins scripts evals/harness evals/cap02 evals/cap08 evals/chg020 bench/guards.mjs package.json package-lock.json SAFETY.md CHANGELOG.md` lists nothing, checked by C020-T-015 and C020-T-016; `evals/results/`, `bench/results/`, `.sdd/` and `docs/` are exempt ("Approach", "Measure on X")
-- **Completed at:** 2026-12-14
+- **Completed at:** —
 - **Commit:** 51cbdeea
 - **Notes:** SAFETY.md hook section, host rule, session-only jobs, the refusal of a marked note and the limits of section 8 with what P-01 can do; CHANGELOG line for 0.2.0; full check PASS; this commit is X
 - **Rework after D-001 (reopens; critic CR-15 of the 20-plan re-review; Q-gaterow-01):** the sentence of `SAFETY.md` on the reply without a usable question tool, which gives the commands of a gate as the way out of a round too ("Revision after D-001", "Why C020-T-011 reopens"); after the reworks of C020-T-009 and C020-T-010. Its commit is the new X. Nothing else of the task changes.
