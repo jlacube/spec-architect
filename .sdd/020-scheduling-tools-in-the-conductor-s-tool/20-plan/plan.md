@@ -691,7 +691,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Commit:** 0a44356f
 
 ### C020-T-013 — Eval task 2: plain-text gate and round without the question tool
-- **Status:** in-progress
+- **Status:** blocked
 - **Milestone:** M4
 - **Depends on:** C020-T-011
 - **Implements:** C020-REQ-110, C020-REQ-111
@@ -718,6 +718,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] Both rows have three counted runs with the results of C020-DOD-009, or the shortfall is reported to the conductor for P-01
   - [ ] The evidence names model, date, auth mode, each run's cost and the task's total
 - **Completed at:** —
+- **Notes:** blocked: C020-TS-131 gate 0 of 3 and round 0 of 3 at commit d83ebf3a; the shortfall waits for P-01 (fix, revision or waiver)
 
 ### C020-T-014 — Manual live records on the plugin built at X
 - **Status:** todo
