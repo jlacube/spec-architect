@@ -9,12 +9,16 @@ kind: agent definitions
 # C010-IF-012 — Agent definitions (delta to C001-IF-09)
 
 Provider: C010-COMP-015 to C010-COMP-017. Consumers: the plugin structure check `PLG-TOOLS-001` (`scripts/check/tools.mjs`), the test
-`agents-if09.test.ts`, the generator.
+`agents-if09.test.ts`, both through the delta reader of C020-COMP-005, and the generator.
 
 ## §1 Table rows
 
 The table holds the four agents of C010-REQ-601. A row below takes the place of the row of C001-IF-09 with the same number; every
-other row there stays. Both consumers read the two tables in this order, so the archived file is not changed.
+other row there stays. *Revised 2026-12-14 (CHG-020).* Both consumers read three tables in this order: C001-IF-09, then row A0 of
+C020-IF-001 (CHG-020's `10-spec/spec.md`, in the active or the archived change folder), then this one; a row of a later table takes the
+place of the row with the same number, so no archived file is changed. The delta reader that CHG-020 adds (C020-COMP-005) reads this
+table as its third, once CHG-010 is built. This table has no row A0: the conductor's tools are those of C020-IF-001, and CHG-010 changes
+only its duties (C010-COMP-015).
 
 | # | name | model | effort | tools (exact set) | skills |
 |---|---|---|---|---|---|

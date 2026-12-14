@@ -31,7 +31,7 @@ path guard's refusal to write the state log by hand is C010-US-505.
 - **Priority:** Must · **Size hint:** M · **Capability:** C010-CAP-01
 - **Context & notes:** who may set which state: the state table of C010-OA-001 as changed by C010-DEC-004. An entry for P-01 keeps his words, because the questions log leaves the approval hash (C010-DEC-001, Consequences). Today the conductor edits the status by hand (survey, Details 1; `C-13`). It may write no review itself, since the registration cannot tell the author (C010-REQ-109, C010-REQ-507).
 - **Out of scope:** proof of who calls the sdd CLI (C010-NG-07); delegated decisions (C010-NG-01)
-- **Requirements:** C010-REQ-107, C010-REQ-108, C010-REQ-109, C010-REQ-110
+- **Requirements:** C010-REQ-107, C010-REQ-108, C010-REQ-109, C010-REQ-110, C010-REQ-117
 - **Traces to:** ideation §5 (item 1), §8 (Proof of P-01's decisions); C010-DEC-001
 
 ### C010-US-103 — Waivers and decisions recorded when I make them

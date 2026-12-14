@@ -39,7 +39,8 @@ Build what the new eval cases share: the stand-ins of C010-ADR-005, the fixtures
 ## Step outline (no production code)
 
 1. Build the parameter of `build()` and the stand-ins, each with its test. `architectReal()` still refuses the replaced critic.
-2. Test that the stand-in `sdd` passes every call but `now` on, those of the hooks included.
+2. Test that the stand-in `sdd` ends with code 1 on `now` and passes every other call on, those of the hooks included, a `guard-schedule` call of
+   CHG-020 among them (C020-COMP-008; the bundle that the stand-in wraps has six hook commands).
 3. Build the fixtures with the CLI, so that they hold what it writes.
 4. Build the recheck. It starts no recorded command.
 

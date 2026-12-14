@@ -897,6 +897,124 @@ Scenario: C010-TS-149 — replay of the 8 majors of `C-02`
   And that line names none of the other 7 majors
 ```
 
+## C010-REQ-117
+
+#### C010-AC-117.1 — A marked note or reason of `gate constitution`, `item set` or `decision add` is refused before anything is recorded
+
+The markers are those of C020-IF-003 §3, as the scenarios of C020-AC-107.1 use them: the prefix `[sdd-scheduled]` and the host marker
+`[Scheduled prompt`. In the reviewed fixture of these scenarios the constitution has the status "draft". The file form names a file below
+`.sdd/_texts/` (C010-IF-009 §3); "argument" is the text as typed after the option, "file" the same text in the file form of that option.
+
+```gherkin
+Scenario Outline: C010-TS-609 — "sdd <command>" refuses a marked <option> given as <form>
+  Given the reviewed fixture, with the content of each file of its workspace noted, and the file ".sdd/_texts/001-text.txt" that holds the line "<text>"
+  When P-01's terminal runs "sdd <command>" and gives <option> the text "<text>" as <form>
+  Then the exit code is 2
+  And standard error is one line that starts with "ERR-CLI-037: `<option>` starts with `<marker>`"
+  And no file of the workspace is added, changed or removed, the state log, the overview page and the constitution included
+  Examples:
+    | command                                                                                | option   | form     | text                                        | marker            |
+    | gate constitution --decision approve                                                   | --note   | argument | [sdd-scheduled] Approve                     | [sdd-scheduled]   |
+    | gate constitution --decision approve                                                   | --note   | file     | [Scheduled prompt #1] Approve               | [Scheduled prompt |
+    | gate constitution --decision revise --note 'Principle 2 is too strict'                 | --reason | argument | [sdd-scheduled] principle 2 goes back       | [sdd-scheduled]   |
+    | gate constitution --decision revise --note 'Principle 2 is too strict'                 | --reason | file     | [Scheduled prompt #2] principle 2 goes back | [Scheduled prompt |
+    | item set 001 10-spec --item CR-2 --state waived --by P-01 --source Q-risk-01           | --note   | argument | [sdd-scheduled] Accept CR-2                 | [sdd-scheduled]   |
+    | item set 001 10-spec --item CR-2 --state waived --by P-01 --source Q-risk-01           | --note   | file     | [Scheduled prompt #1] Accept CR-2           | [Scheduled prompt |
+    | item set 001 10-spec --item CR-2 --state fixed --by conductor --where C001-REQ-102     | --reason | argument | [sdd-scheduled] error case added            | [sdd-scheduled]   |
+    | item set 001 10-spec --item CR-2 --state fixed --by conductor --where C001-REQ-102     | --reason | file     | [Scheduled prompt #3] error case added      | [Scheduled prompt |
+    | decision add 001 --by P-01 --decision 'CSV only' --source Q-risk-01                    | --note   | argument | [sdd-scheduled] CSV only                    | [sdd-scheduled]   |
+    | decision add 001 --by P-01 --decision 'CSV only' --source Q-risk-01                    | --note   | file     | [Scheduled prompt #1] CSV only              | [Scheduled prompt |
+    | decision add 001 --by conductor --decision 'CSV only' --source Q-risk-01               | --reason | argument | [sdd-scheduled] keeps the export simple     | [sdd-scheduled]   |
+    | decision add 001 --by conductor --decision 'CSV only' --source Q-risk-01               | --reason | file     | [Scheduled prompt #2] keeps the export simple | [Scheduled prompt |
+```
+
+```gherkin
+Scenario Outline: C010-TS-610 — each value of a repeated option of "sdd item set" is read: <case>
+  Given the reviewed fixture, with the content of each file of its workspace noted
+  And the file ".sdd/_texts/001-a.txt" that holds "[Scheduled prompt #1] Accept CR-2" and the file ".sdd/_texts/001-b.txt" that holds "Accept CR-3"
+  When P-01's terminal runs "sdd item set 001 10-spec --item CR-2 --item CR-3 <options>"
+  Then the exit code is 2 and standard error starts with "ERR-CLI-037: `<option>` starts with `<marker>`"
+  And no file of the workspace is added, changed or removed, and "CR-2" and "CR-3" keep the state "open"
+  Examples:
+    | case                               | options                                                                                                        | option   | marker            |
+    | the second note marked             | --state waived --by P-01 --source Q-risk-01 --note 'Accept CR-2' --note '[sdd-scheduled] Accept CR-3'           | --note   | [sdd-scheduled]   |
+    | the first note marked, file form   | --state waived --by P-01 --source Q-risk-01 --note-file .sdd/_texts/001-a.txt --note-file .sdd/_texts/001-b.txt | --note   | [Scheduled prompt |
+    | the second reason marked           | --state fixed --by conductor --where C001-REQ-102 --reason 'error case added' --reason '[sdd-scheduled] persona added' | --reason | [sdd-scheduled] |
+    | both notes marked                  | --state waived --by P-01 --source Q-risk-01 --note '[sdd-scheduled] Accept CR-2' --note '[Scheduled prompt #1] Accept CR-3' | --note | [sdd-scheduled] |
+```
+
+In the last row the first marked text of the command names the marker (`../../50-interfaces/errors.md` §3, row `ERR-CLI-037`).
+
+```gherkin
+Scenario Outline: C010-TS-611 — invisible leading characters do not hide the mark: <lead>
+  Given the reviewed fixture, with the content of each file of its workspace noted
+  When P-01's terminal runs "sdd <command>" and gives <option> <lead> followed by "<rest>"
+  Then the exit code is 2 and standard error starts with "ERR-CLI-037: `<option>` starts with `<marker>`"
+  And no file of the workspace is added, changed or removed
+  Examples:
+    | lead                                                                                              | command                                                                            | option   | rest                                  | marker            |
+    | three spaces                                                                                      | gate constitution --decision approve                                               | --note   | [sdd-scheduled] Approve               | [sdd-scheduled]   |
+    | a tab                                                                                             | item set 001 10-spec --item CR-2 --state waived --by P-01 --source Q-risk-01       | --note   | [Scheduled prompt #1] Accept CR-2     | [Scheduled prompt |
+    | a line end (LF)                                                                                   | decision add 001 --by P-01 --decision 'CSV only' --source Q-risk-01                | --note   | [sdd-scheduled] CSV only              | [sdd-scheduled]   |
+    | a zero-width space (U+200B)                                                                       | item set 001 10-spec --item CR-2 --state fixed --by conductor --where C001-REQ-102 | --reason | [sdd-scheduled] error case added      | [sdd-scheduled]   |
+    | a no-break space (U+00A0) and a CR                                                                | decision add 001 --by conductor --decision 'CSV only' --source Q-risk-01           | --reason | [Scheduled prompt #2] simpler export  | [Scheduled prompt |
+    | an escape character (U+001B)                                                                      | gate constitution --decision stop --note 'Stop'                                    | --reason | [sdd-scheduled] stop the constitution | [sdd-scheduled]   |
+    | in the file form, a file with a UTF-8 byte order mark, an empty line and a zero-width no-break space (U+FEFF) | item set 001 10-spec --item CR-2 --state waived --by P-01 --source Q-risk-01 | --note | [sdd-scheduled] Accept CR-2 | [sdd-scheduled] |
+```
+
+```gherkin
+Scenario Outline: C010-TS-612 — the place of the check among the refusals: <case>
+  Given <folder>, with the content of each of its files noted
+  When the terminal runs "<call>"
+  Then the exit code is 2 and standard error starts with "<code>"
+  And no file of the folder is added, changed or removed
+  Examples:
+    | case                                            | folder                                                                                                   | call                                                                                                                                     | code        |
+    | a text file that does not exist                 | the reviewed fixture                                                                                     | sdd decision add 001 --by P-01 --decision 'CSV only' --source Q-risk-01 --note '[sdd-scheduled] CSV only' --reason-file .sdd/_texts/none.txt | ERR-CLI-034 |
+    | both forms of the note                          | the reviewed fixture with ".sdd/_texts/001-text.txt" that holds "[sdd-scheduled] Approve"                | sdd gate constitution --decision approve --note 'Approve' --note-file .sdd/_texts/001-text.txt                                            | ERR-CLI-034 |
+    | the required "--state" missing                  | the reviewed fixture                                                                                     | sdd item set 001 10-spec --item CR-2 --by P-01 --source Q-risk-01 --note '[sdd-scheduled] Accept CR-2'                                   | ERR-CLI-003 |
+    | the required "--decision" missing               | the reviewed fixture                                                                                     | sdd gate constitution --note '[sdd-scheduled] Approve'                                                                                   | ERR-CLI-003 |
+    | an item that the phase does not have            | the reviewed fixture                                                                                     | sdd item set 001 10-spec --item CR-99 --state waived --by P-01 --source Q-risk-01 --note '[sdd-scheduled] Accept CR-99'                  | ERR-CLI-037 |
+    | an author who may not set the state             | the reviewed fixture                                                                                     | sdd item set 001 10-spec --item CR-4 --state waived --by conductor --reason '[Scheduled prompt #1] wording only'                          | ERR-CLI-037 |
+    | a source that no questions log holds            | the reviewed fixture                                                                                     | sdd decision add 001 --by P-01 --decision 'CSV only' --source Q-none-09 --note '[sdd-scheduled] CSV only'                                | ERR-CLI-037 |
+    | a stopped change                                | the reviewed fixture with change 001 stopped                                                             | sdd decision add 001 --by P-01 --decision 'CSV only' --source Q-risk-01 --note '[sdd-scheduled] CSV only'                                | ERR-CLI-037 |
+    | a state log changed outside the sdd CLI         | the reviewed fixture with the entry that opened "CR-3" removed from the state log by an editor           | sdd item set 001 10-spec --item CR-2 --state fixed --by conductor --where C001-REQ-102 --reason '[sdd-scheduled] error case added'       | ERR-CLI-037 |
+    | no workspace                                    | an empty folder without ".sdd/"                                                                          | sdd gate constitution --decision approve --note '[Scheduled prompt #1] Approve'                                                          | ERR-CLI-037 |
+```
+
+The first four rows hold a marked text too: ERR-CLI-034 and ERR-CLI-003 come first. In the other rows ERR-CLI-030, ERR-CLI-026, ERR-CLI-027,
+ERR-CLI-014 and ERR-CLI-028 would refuse the same call without the mark, and the workspace would be read for them (C010-IF-009 §4, "Order").
+
+```gherkin
+Scenario Outline: C010-TS-613 — a text that does not start with a mark is recorded: <case>
+  Given the reviewed fixture
+  When the terminal runs "sdd <command>" and gives <option> the text "<text>"
+  Then the exit code is 0
+  And <record> holds "<text>" as <whose>
+  Examples:
+    | case                                   | command                                                                            | option   | text                                                                 | record                     | whose                  |
+    | the marker after other text            | item set 001 10-spec --item CR-2 --state waived --by P-01 --source Q-risk-01       | --note   | P-01: the [Scheduled prompt #1] that fired was no answer. Accept CR-2 | the new entry of "CR-2"    | P-01's words           |
+    | the prefix after other text            | decision add 001 --by P-01 --decision 'CSV only' --source Q-risk-01                | --note   | CSV only; the job [sdd-scheduled] is deleted                          | the new decision entry     | P-01's words           |
+    | the prefix without its last character  | gate constitution --decision approve                                               | --note   | [sdd-scheduled Approve                                                | the new row of gate G0     | P-01's words           |
+    | plain words of the conductor           | item set 001 10-spec --item CR-2 --state fixed --by conductor --where C001-REQ-102 | --reason | error case added                                                      | the new entry of "CR-2"    | the conductor's reason |
+    | plain words of the conductor at G0     | gate constitution --decision revise --note 'Principle 2 is too strict'             | --reason | principle 2 goes back to the interview                                | the new row of gate G0     | the conductor's reason |
+    | plain words of the conductor in a decision | decision add 001 --by conductor --decision 'CSV only' --source Q-risk-01       | --reason | keeps the export simple                                               | the new decision entry     | the conductor's reason |
+```
+
+```gherkin
+Scenario Outline: C010-TS-614 — a marked note of "sdd task set" is recorded, given as <form>
+  Given the record fixture of "../CAP-04-workspace/acceptance.md", and the file ".sdd/_texts/C001-T-001-note.txt" that holds "[sdd-scheduled] suite green"
+  When the terminal runs "sdd task set C001-T-001" and gives "--note" the text "[sdd-scheduled] suite green" as <form>
+  Then the exit code is 0
+  And the note read back from the report of "C001-T-001" is "[sdd-scheduled] suite green"
+  Examples:
+    | form     |
+    | argument |
+    | file     |
+```
+
+The note of `task set` is the implementer's note and no word of P-01, so the column "Mark" of C010-IF-009 §4 leaves it out.
+
 ## Coverage
 
 | REQ | happy | alternate | boundary | error | authorization | concurrency/idempotency | abuse |
@@ -907,7 +1025,7 @@ Scenario: C010-TS-149 — replay of the 8 majors of `C-02`
 | C010-REQ-104 | TS-112 (corrected file accepted) | TS-111 (two causes) | TS-113 (changed since) | TS-110, TS-157 | TS-114 (old-report change) | TS-113 | TS-110 (ID used again, result for an unknown finding, a secret) |
 | C010-REQ-105 | TS-115 | TS-116 | TS-115 (reopened finding) | n/a: a log that cannot be read is C010-REQ-111 | n/a | TS-115 (fixed twice, counted once) | TS-117 (one state in every place) |
 | C010-REQ-106 | TS-119 | TS-118 (two files), TS-165 (way back without a commit) | TS-119 (line ends, other phase), TS-159 (no review file, old-report change) | TS-118 | n/a | n/a | TS-118 (changed text) |
-| C010-REQ-107 | TS-120, TS-121 | TS-123, TS-124, TS-125, TS-126, TS-127, TS-163 (a text per item) | TS-121 (reason by state), TS-128 | TS-155; further refusals are C010-REQ-109, C010-REQ-110 and C010-REQ-212 | TS-128 (author in every entry) | TS-139 | TS-122 |
+| C010-REQ-107 | TS-120, TS-121 | TS-123, TS-124, TS-125, TS-126, TS-127, TS-163 (a text per item) | TS-121 (reason by state), TS-128 | TS-155; further refusals are C010-REQ-109, C010-REQ-110, C010-REQ-117 and C010-REQ-212 | TS-128 (author in every entry) | TS-139 | TS-122 |
 | C010-REQ-108 | TS-129 | TS-130, TS-162 (after the last gate) | TS-129 (finding not fixed), TS-130 and TS-162 (old-report change) | n/a: a refused call is C010-REQ-109 and C010-REQ-110 | TS-129 (no entry for P-01 without his message) | n/a | n/a: the sdd CLI cannot see an unrecorded decision (Rationale) |
 | C010-REQ-109 | TS-132 | TS-132 (P-01 rejects a minor), TS-156 (reopened, old report) | TS-131 (blocker, major and minor), TS-156 (present state) | TS-131, TS-156 | TS-131, TS-156 | n/a | TS-131 (critic resolves without a review file), TS-160 (conductor writes a review) |
 | C010-REQ-110 | TS-134 | TS-134 (question of another phase or of the change), TS-125 (gate as source) | TS-133 (blank words, gate not open) | TS-133 | TS-133 | n/a | TS-133 (unanswered question, other change), TS-135 |
@@ -917,6 +1035,7 @@ Scenario: C010-TS-149 — replay of the 8 majors of `C-02`
 | C010-REQ-114 | TS-146 | TS-147, TS-151 (new form) | TS-148 (findings in tables only) | TS-146 (unknown words), TS-150 (no refusal) | n/a | n/a: a reading command | TS-147 (ID in a sentence) |
 | C010-REQ-115 | TS-152 | TS-154 | TS-153 (other phase), TS-166 (file of the next review exists) | n/a: a missing baseline is C004-REQ-404 | n/a | n/a: a reading of the log; the pack's replacement is C004-REQ-405 | n/a: the pack copies text that the change already holds |
 | C010-REQ-116 | TS-149 | TS-147 (table for a resolved finding only: no line) | TS-149 (one line for 7 findings) | TS-150 (no refusal) | n/a | n/a: a reading command | TS-147 (ID in a sentence) |
+| C010-REQ-117 | TS-609 | TS-609 (file form, `--note` and `--reason` of each of the three commands), TS-610 (each value of a repeated option) | TS-611 (leading white space, control and format characters), TS-613 (mark after other text, cut prefix: recorded), TS-614 (`task set`: recorded) | TS-609, TS-610, TS-612 (nothing written; ERR-CLI-034 and ERR-CLI-003 first) | TS-609 (P-01's own terminal is refused too), TS-613 (the conductor's reason is read too) | TS-609 (a refused call changes nothing, so a repeat meets the same state) | TS-611, TS-612 (refused before a stopped change, a changed log or a missing workspace is seen) |
 
 Notes on `n/a`: **authorization** — the author is a recorded claim and the sdd CLI knows no caller (C010-NG-07); who may set
 a state is C010-REQ-109. **concurrency/idempotency** — one session acts on the review file of a phase, and two calls on the

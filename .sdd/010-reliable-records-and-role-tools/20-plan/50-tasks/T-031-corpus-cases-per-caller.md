@@ -11,7 +11,7 @@ implements: [C010-REQ-501, C010-REQ-502, C010-NFR-201]
 satisfies_ac: [C010-AC-501.1]
 verified_by: [C010-TS-506]
 components: [C010-COMP-012, C010-COMP-013]
-risk_refs: [C010-RISK-001, C010-RISK-003, C010-RISK-008, C010-RISK-010, C010-RISK-011, C010-RISK-012]
+risk_refs: [C010-RISK-001, C010-RISK-003, C010-RISK-008, C010-RISK-009, C010-RISK-010, C010-RISK-011, C010-RISK-012]
 estimate: M
 report: { commit: null, completed_at: null, notes: null }
 ---
@@ -37,6 +37,8 @@ Prepare the guard work without changing a decision: the corpus learns the field 
 
 - The freeze of C008-T-023 is done, or P-01 has released the guard tasks (C010-ADR-001 item 1). The report names which.
 - C010-T-023 done; CHG-013 archived; no open work of another session on these files.
+- The base is `src/hooks/guard-bash.ts` and the corpus as CHG-018 left them (archived: `.sdd/_archive/018-folders-that-ripwire-and-the-cli-may-wor/`),
+  with the cases of CHG-020 (from `BG-794`). Every case of both keeps its decision and its rule, and the copy of step 1 holds them.
 
 ## Step outline (no production code)
 

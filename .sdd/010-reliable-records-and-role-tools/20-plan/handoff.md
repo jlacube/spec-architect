@@ -16,7 +16,7 @@ It ships as 0.3.0. 65 tasks, 29 of them on the critical path. Paths below are re
 |---|---|
 | every task | G3 of CHG-010 is approved |
 | C010-T-002 | nothing more. It changes only `docs/`, so it can run now, beside CHG-004 and CHG-013 |
-| C010-T-001 and all others | 0.2.0 is published, and CHG-004 and CHG-013 are archived (C010-CON-01). Before that no commit of CHG-010 outside `.sdd/` and `docs/` enters `main` |
+| C010-T-001 and all others | 0.2.0 is published, and CHG-004 and CHG-013 are archived (C010-CON-01). Before that no commit of CHG-010 outside `.sdd/` and `docs/` enters `main`. CHG-018 is archived and the code of CHG-020 is in 0.2.0; tasks build on both (`10-strategy.md` §1, "Rules of CHG-018 and CHG-020 stand") |
 | C010-T-031 to C010-T-035 | in addition the freeze C008-T-023 is done, or P-01 has released them (C010-ADR-001). C010-T-041, C010-T-053, C010-T-054 and C010-T-055 wait with them |
 | set-up | REF-WIN, Node.js 22.22.3, `npm ci`, then `npm ci --prefix evals --omit=optional`; git 2.36 or later, for the tests with a hook; at least 2 GB free on the drive of the temporary folder |
 
@@ -85,7 +85,7 @@ The order of these tasks is free. "At the same time" holds only for the first th
 |---|---|---|---|
 | 1 | C010-T-002 | Facts on text files, texts with a slash, gh aliases and toolchains | `.sdd/010-reliable-records-and-role-tools/20-plan/50-tasks/T-002-host-shell-and-gh-facts.md` |
 | 2 | C010-T-001 | The eight git facts as a test, and the check of the base | `.sdd/010-reliable-records-and-role-tools/20-plan/50-tasks/T-001-git-facts-and-base-check.md` |
-| 3 | C010-T-003 | Contracts of CHG-010 in the mirror tests, and `sdd now` | `.sdd/010-reliable-records-and-role-tools/20-plan/50-tasks/T-003-mirror-lists-and-clock.md` |
+| 3 | C010-T-003 | Contracts of CHG-010 in the mirror tests, and the scenarios of `sdd now` | `.sdd/010-reliable-records-and-role-tools/20-plan/50-tasks/T-003-mirror-lists-and-clock.md` |
 | 4 | C010-T-004 | Free text from a file for every option that takes it | `.sdd/010-reliable-records-and-role-tools/20-plan/50-tasks/T-004-free-text-from-files.md` |
 | 5 | C010-T-005 | `sdd task set` replaces single values and keeps the failing run | `.sdd/010-reliable-records-and-role-tools/20-plan/50-tasks/T-005-task-report-values.md` |
 | 6 | C010-T-006 | Defects with a role, evidence and a cause | `.sdd/010-reliable-records-and-role-tools/20-plan/50-tasks/T-006-defect-evidence-and-cause.md` |
@@ -165,9 +165,11 @@ Set the task `blocked` with the facts in one line; the conductor asks P-01 and r
 | C010-T-058 to C010-T-061 | decides on a failed release run |
 | C010-T-063 | signs in to Copilot; decides before a batch passes his monthly allowance |
 | C010-T-064 | says yes to each publish step; makes the push, the tag and the GitHub release |
-| C010-T-065 | confirms the preview of the archive |
+| C010-T-065 | orders and approves the correction of `10-spec` that turns C010-REQ-405 into `MODIFIED C020-REQ-104` when C020-REQ-104 is living (task step 2); confirms the preview of the archive |
 
-The implementer asks the conductor, not P-01, when a duty does not fit the 26 lines of the critic (C010-T-026), when an old eval case would need another expected result (C010-T-037), and when the base differs (C010-T-001).
+The implementer asks the conductor, not P-01, when a duty does not fit the 26 lines of the critic (C010-T-026), when an old eval case would need another expected result (C010-T-037), and when the base differs (C010-T-001). In C010-T-065, when C020-REQ-104 is not living at step 2, the implementer sets the task `blocked` with
+the pair C010-REQ-405 and C020-REQ-104; the conductor owns that step from then on, records it as a dependency of the archive of CHG-020 in a note of its
+own for that archive (no file of CHG-020 is edited), and says so; then the implementer sets the task `in-progress` again.
 
 ## What happens on a spec defect
 

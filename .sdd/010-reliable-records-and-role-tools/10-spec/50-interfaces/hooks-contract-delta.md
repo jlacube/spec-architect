@@ -8,8 +8,11 @@ kind: hook protocol
 ---
 # C010-IF-011 — Guards: allowlist, pull request view, state log, review files, free text, messages
 
-Delta to C013-IF-001, the base for the bash guard, and to C001-IF-07 §3 and §4, C002-IF-008 §1 and §5, C004-IF-006 §1.2 and C002-IF-001 §6.3.
-"Step n" is a row of the table "Order of the checks" in C013-IF-001. Provider: C010-COMP-012; callers: C010-COMP-013; generated rules:
+Delta to C013-IF-001, the base for the bash guard, as C018-IF-001 changes it, and to C001-IF-07 §3 and §4, C002-IF-008 §1 and §5,
+C004-IF-006 §1.2 and C002-IF-001 §6.3. "Step n" is a row of the table "Order of the checks" in C013-IF-001, as C018-IF-001 changes it; the
+refusal texts of CHG-018 are the table "Refusal texts" of its spec (`../../../_archive/018-folders-that-ripwire-and-the-cli-may-wor/10-spec/spec.md`).
+*Revised 2026-12-14 (D-002, D-003): CHG-018 is archived and its contract comes before this delta; §1.2 and §5 name what changes with it.*
+Provider: C010-COMP-012; callers: C010-COMP-013; generated rules:
 C010-COMP-014. What the rows admit or refuse is stated in the tables of C010-REQ-501, C010-REQ-502 and C010-REQ-506; this contract gives the
 rules that a program needs to decide them. When a rule does not decide a word, the guard denies the command. `tokenise()` and the cases of
 GUARD-BASH-002 stay as they are.
@@ -43,6 +46,9 @@ table too. `now` gets no row.
 
 Rows that keep their decision and write more: `gate approve`, `gate record`, `change revise` and `change stop` also write the state log
 and its page; every command that reads a text file may write `.sdd/_texts/.gitignore` (C010-IF-009 §3).
+
+*Revised 2026-12-14 (D-003).* "`--cwd` as below" is the rule of C002-IF-008 §1.2 as C018-IF-001 ("Contract texts that change") changes it:
+every `--cwd` before the first `--` gets the test for an agent folder, with rows 1 to 4 of the refusal texts of CHG-018 (C018-REQ-101).
 
 ## §2 Pull request view
 
@@ -117,8 +123,16 @@ the case belongs to:
 | a word is missing | 3 | `"<words>" needs <what>`, for example a run number |
 | free text (§4) | none, between 3 and 4 | ``the text of --note holds `<form>`, which the shell can alter; write it to a file below .sdd/_texts/ and give it with --note-file <path>`` |
 | compound command | 1 | as before, with the character or the piped command named |
-| the sdd CLI rules of C002-IF-008 §1.1 and §1.2 | 3 | as before |
-| a path that Git Bash changes (step 2); a form that §4 leaves to step 6 | 2; 4 to 9 | as C013-IF-001 gives it |
+| a rule of CHG-018: the session folder, a ripwire or ast-grep path word (step 3); `install`, `serena-launch`, the data folder of `serena-config`, a `--cwd` (step 5) | 3 | the row of the refusal texts of CHG-018 that applies (rows 1 to 15), unchanged |
+| a path that Git Bash changes (step 2); a form that §4 leaves to step 6 | 2; 4 to 9 | as C018-IF-001 and C013-IF-001 give it |
+
+*Revised 2026-12-14 (D-002, D-003):* the row of the rules of CHG-018 takes the place of the row "the sdd CLI rules of C002-IF-008 §1.1 and
+§1.2, as before", and the `Allowed:` part below starts from the text of CHG-018.
+
+- **Reasons of CHG-018 stand.** In a session folder that lies in an agent folder, row 5 of those refusal texts comes first in step 3 and
+  gives the reason of every refusal of that step there; the first three cases of the table hold after it. Rows 6 to 11 judge the path words
+  of a ripwire or ast-grep command only once its words fit the entry, so they never meet the second and the third case. Step 5 gives rows 1 to
+  4 and 12 to 15 (C018-IF-001, "Order of the checks"). No case of this table changes the text of a row of CHG-018.
 
 - **A later word that fails.** The second and the third case take the place of `<word> … is not on the allowlist` in step 3, before a pipe too, where the
   number stays GUARD-BASH-002. They hold where an entry of the dialect has the first word. In PowerShell `git --version` is such an entry, so the
@@ -128,15 +142,19 @@ the case belongs to:
   there is one, such as `/` or `=/`. `--note` stands for the option of the text; for the title of `change new` the reason says `the title` and
   `--title-file`. `<path>` stands as written here.
 
-**Allowed: part**, in place of the text of C002-IF-008 §1. For the sdd MCP server:
+**Allowed: part**, in place of the text of C018-IF-001, "Summary after "Allowed:"" (`ALLOWED`). The text below keeps every part of that
+text in its words, so `serena-launch` stands among what an agent may not run, beside `install`, and no part allows it with `--user-data`
+(C018-REQ-105, row 12 of its refusal texts). CHG-010 adds `git tag` and `git branch` after the git read verbs and the probes of §1 to the
+version probes. For the sdd MCP server:
 
 ```text
-sdd … or node <path>/sdd.mjs … (not install; serena-config and serena-launch only with --user-data or a data folder outside the repository; --cwd of a writing subcommand only with a folder inside the repository), ripwire read verbs or the bounded default map, ast-grep run --pattern, git log|show|diff|blame|ls-files|rev-parse|status|grep, git tag [--list [<pattern>]], git branch [-a|-r|-v|-vv|--show-current], version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version, npm --version, python --version, python3 --version, java --version, dotnet --version); head -n N, tail -n N, wc -l, sort, uniq only after |
+sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with --user-data or a data folder outside the repository; no --cwd in .sdd/ or .claude/agent-memory/, and for a writing subcommand only one inside the repository), ripwire read verbs or the bounded default map on an existing file or folder of the repository outside .sdd/ and .claude/agent-memory/, ast-grep run --pattern on paths outside .sdd/ and .claude/agent-memory/, git log|show|diff|blame|ls-files|rev-parse|status|grep, git tag [--list [<pattern>]], git branch [-a|-r|-v|-vv|--show-current], version probes (node -v, node --version, git --version, claude --version, serena --version, ast-grep --version, uv --version, npm --version, python --version, python3 --version, java --version, dotnet --version); head -n N, tail -n N, wc -l, sort, uniq only after |; in a session folder in .sdd/ or .claude/agent-memory/ only node <path>/sdd.mjs … as the first command
 ```
 
 For the two hook callers `, cargo --version, rustc --version, go version` follows `dotnet --version` inside the parentheses. For a Bash command of
 the conductor on the Claude Code hook, `, gh pr list|view|checks and gh run list|view with the options of the pull request view` follows the
-closing parenthesis of the version probes.
+closing parenthesis of the version probes. The tests that pin `ALLOWED` today (`tests/integration/cli/guard-message.test.ts`; C018-TS-121)
+take this text, per caller.
 
 ## §6 Callers
 

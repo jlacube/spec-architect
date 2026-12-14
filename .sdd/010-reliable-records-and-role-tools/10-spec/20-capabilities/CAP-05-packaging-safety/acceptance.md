@@ -315,7 +315,7 @@ Scenario: C010-TS-516 — the named permissions are enough
 
 ## C010-REQ-505
 
-#### C010-AC-505.1 — A refusal that is not for a rewritten word names the first word, option or character that no allowed form admits, or what is missing
+#### C010-AC-505.1 — A refusal that is not for a rewritten word names the first word, option or character that no allowed form admits, or what is missing, and a reason of CHG-018 stays as it is
 
 ```gherkin
 Scenario Outline: C010-TS-517 — the cause in the message
@@ -350,7 +350,9 @@ Scenario Outline: C010-TS-517 — the cause in the message
 Scenario Outline: C010-TS-518 — the list of allowed commands fits the caller
   Given the guard fixture
   When <caller> denies the command "curl http://x"
-  Then the list of allowed commands at the end of the message holds the git forms and probes of C010-REQ-501 that this caller gets, and <gh>
+  Then the text after "Allowed:" at the end of the message is, word for word, the text of C010-IF-011 §5 for this caller
+  And it holds the git forms and probes of C010-REQ-501 that this caller gets, and <gh>
+  And it holds "not install or serena-launch" and the folder ".claude/agent-memory/", and no part of it allows "serena-launch" with "--user-data"
   Examples:
     | caller                                              | gh                                            |
     | the Claude hook from "architect:sdd-conductor"      | the commands of the pull request view         |
@@ -358,6 +360,38 @@ Scenario Outline: C010-TS-518 — the list of allowed commands fits the caller
     | the Copilot hook                                    | no "gh"                                       |
     | the MCP server                                      | no "gh", "cargo", "rustc" or "go"             |
 ```
+
+C010-TS-518 holds the whole text after "Allowed:" for each caller, in place of the last step of C018-TS-121
+(`../../10-context/current-state.md`, "Scenarios in force whose call or record changes").
+
+```gherkin
+Scenario Outline: C010-TS-621 — where a rule of CHG-018 refuses, its reason stands
+  Given the guard fixture, with the session folder "<session>"
+  When the Claude hook gets the Bash command "<command>" from "architect:<agent>"
+  Then the command is denied with rule "<rule>"
+  And the reason is exactly the text of row <row> of the refusal texts of CHG-018, <filled>
+  And the reason holds neither the form "is not on the allowlist", nor the form "is not allowed after", nor the form "needs" of C010-REQ-505
+  Examples:
+    | session                                  | agent            | command                                                 | rule           | row | filled                                                             |
+    | {repo}/.sdd/001-x                        | sdd-cartographer | git tag --list v1 v2                                    | GUARD-BASH-001 | 5   | with the session folder "{repo}/.sdd/001-x"                        |
+    | {repo}/.sdd/001-x                        | sdd-cartographer | curl http://x                                           | GUARD-BASH-001 | 5   | with the session folder "{repo}/.sdd/001-x"                        |
+    | {repo}/.sdd/001-x                        | sdd-conductor    | gh run view                                             | GUARD-BASH-001 | 5   | with the session folder "{repo}/.sdd/001-x"                        |
+    | {repo}/.sdd/001-x                        | sdd-cartographer | git log \| grep x                                       | GUARD-BASH-002 | 5   | with the session folder "{repo}/.sdd/001-x"                        |
+    | {repo}/.claude/agent-memory/sdd-critic   | sdd-critic       | git branch feature-x                                    | GUARD-BASH-001 | 5   | with the session folder "{repo}/.claude/agent-memory/sdd-critic"   |
+    | {repo}                                   | sdd-cartographer | sdd lint 001 --cwd .sdd/001-x                           | GUARD-BASH-001 | 1   | with the subcommand "lint" and the folder "{repo}/.sdd/001-x"      |
+    | {repo}                                   | sdd-cartographer | sdd task set C001-T-001 --status done --cwd .sdd/001-x  | GUARD-BASH-001 | 2   | with the folder "{repo}/.sdd/001-x"                                |
+    | {repo}                                   | sdd-cartographer | ast-grep run --pattern x --lang ts .sdd                 | GUARD-BASH-001 | 11  | with the word ".sdd" and the folder "{repo}/.sdd"                  |
+    | {repo}                                   | sdd-cartographer | sdd serena-launch                                       | GUARD-BASH-001 | 12  | as written there                                                   |
+    | {repo}                                   | sdd-cartographer | sdd install                                             | GUARD-BASH-001 | 15  | as written there                                                   |
+```
+
+"Row N of the refusal texts of CHG-018" is row N of the table "Refusal texts" in the Interfaces of
+`.sdd/_archive/018-folders-that-ripwire-and-the-cli-may-wor/10-spec/spec.md`, its placeholders filled as that section says; "the reason" is the
+text between "denied —" and "Allowed:". The three forms of the last step are the first three cases of `../../50-interfaces/hooks-contract-delta.md`
+§5. Without the row of CHG-018 the first, second, third and fifth command would get one of them, as in C010-TS-517 (`v2`, `curl`, a run number,
+`feature-x`), and the fourth the reason of a compound command with `grep` named (GUARD-BASH-002): in a session folder that lies in an agent folder row 5 gives the reason of every refusal of step 3 (C010-IF-011 §5, "Reasons of
+CHG-018 stand"). The other rows are the reasons that step 3 and step 5 give for a `--cwd`, an ast-grep path word, `serena-launch` and
+`install`.
 
 ## C010-REQ-506
 
@@ -606,7 +640,7 @@ Scenario Outline: C010-TS-524 — the same rule on every host
 | C010-REQ-502 | TS-507 | TS-510 | TS-507 (number, fields, state) | n/a: a refusal is the only failure, TS-517 | TS-509 | n/a | TS-508 |
 | C010-REQ-503 | TS-512 | TS-511 | TS-512 (state changed between turns) | TS-512 (not signed in) | TS-511 (hosts without the view) | n/a | TS-513 |
 | C010-REQ-504 | TS-514 | TS-515 | TS-516 | n/a: nothing is checked (Q-token-01) | TS-516 | n/a | TS-516 (no token in the record) |
-| C010-REQ-505 | TS-517 | TS-518 | TS-517 (second pattern, option after an allowed one, missing word, refused option that also holds a form) | TS-517 | TS-518 | n/a | n/a: the message repeats the caller's own command |
+| C010-REQ-505 | TS-517 | TS-518 (the whole text after "Allowed:" per caller), TS-621 (a reason of CHG-018 stands) | TS-517 (second pattern, option after an allowed one, missing word, refused option that also holds a form), TS-621 (session folder in an agent folder) | TS-517, TS-621 | TS-518 | n/a | n/a: the message repeats the caller's own command |
 | C010-REQ-506 | TS-521 | TS-522 | TS-519, TS-520 (allowed neighbours, refusals that keep the reason of C013-REQ-105), TS-521 (form outside the free text, two free texts, other refusal first) | TS-519, TS-520 | TS-521 (by caller) | n/a | TS-519, TS-520 |
 | C010-REQ-507 | TS-523, TS-525 | TS-524, TS-525 (other hosts) | TS-523 (no state log yet; names that only look alike) | TS-523, TS-525 | TS-523 (conductor and critic), TS-524, TS-525 | n/a: two writers are C010-REQ-112 | TS-523 (letter case, short name, `..`, link) |
 

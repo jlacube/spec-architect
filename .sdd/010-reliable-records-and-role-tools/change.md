@@ -4,16 +4,20 @@ title: "Reliable records and role tools"
 kind: "brownfield"
 profile: "full"
 status: active
-phase: 20-plan
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:b68a5244aa9d24cdbbeaa542e1f6309b91b6fe790863ba58f52da7adb08ebd46", approved_at: 2026-12-09, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:bcc243a209b6b4b0ad4427a8661755889d980ad5f4f0668d04e3d4ea5370364a", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:bc75918b55d6d925848258e238c79c03b1cded0fad71329912ad3681ef556ea0", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:5c4155cd1b454a38b5055e33306222e024b15f7c9da6adeb7dea828c3bd540d5", approved_at: 2026-12-14, approved_by: "Jerome LACUBE" }
+  20-plan: { status: in-revision, approved_hash: "sha256:bc75918b55d6d925848258e238c79c03b1cded0fad71329912ad3681ef556ea0", approved_at: 2026-12-11, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
 defects:
   - { id: D-001, ref: C010-REQ-506, summary: "Row 3, places a to c, misses texts in which two shapes meet or a letter outside ASCII stands first, such as (-n/x, a=-n/x and é/x: Git Bash probably changes them, by reading from S-09, B-407 and B-423; CHG-013 solved the same for paths by naming what passes (C013-REQ-104)", reporter: "Jerome LACUBE", date: 2026-12-10, status: closed, resolution: "Row 3 of C010-REQ-506 names what passes, part by part, instead of the shapes that Git Bash changes; examples in C010-TS-519", closed_at: 2026-12-10 }
+  - { id: D-002, ref: C010-IF-011, summary: "CHG-018 (G2 256cc5c): the Allowed: text of C010-IF-011 section 5 still allows sdd serena-launch with --user-data; C018-REQ-105 refuses serena-launch for agents (C018-IF-001 summary text). Fix before the CHG-010 tasks on src/hooks/guard-bash.ts start.", reporter: "Jerome LACUBE", date: 2026-12-11, status: open, resolution: null, closed_at: null }
+  - { id: D-003, ref: C010-REQ-505, summary: "CHG-018 (G2 256cc5c): C010-REQ-505 would override refusal reasons that CHG-018 sets (e.g. row 5 of the C018-IF-001 refusal texts, session folder in an agent folder). Align its reasons with C018-REQ-101/102/103/105 before the CHG-010 tasks on src/hooks/guard-bash.ts start.", reporter: "Jerome LACUBE", date: 2026-12-11, status: open, resolution: null, closed_at: null }
+  - { id: D-004, ref: C010-REQ-411, summary: "CHG-018 (G2 256cc5c): C010-REQ-411 wants one error naming every cause at the gate commit, while C018-REQ-107 (HEAD file or any .git entry in the change folder) runs first and stops. Settle the order and the message before the CHG-010 tasks on src/gate/commit.ts start.", reporter: "Jerome LACUBE", date: 2026-12-11, status: open, resolution: null, closed_at: null }
+  - { id: D-005, ref: C010-REQ-410, summary: "CHG-018 (G2 256cc5c): C010-REQ-410 changes the gate commit so the CHG-018 glossary row Gate commit (Domain notes of the CHG-018 spec) becomes inexact. Align the row or the requirement when CHG-010 is revised.", reporter: "Jerome LACUBE", date: 2026-12-11, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-010 — Reliable records and role tools
@@ -35,6 +39,9 @@ waivers: []
 | 2026-12-11 | G2 (spec) | **Revise** | "Q-criticcap-01: 1.50 USD for these two (Recommended); gaps found while planning: C010-ADR-003, corpus field callers, C010-AS-04" | none | unavailable |
 | 2026-12-11 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-11 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-14 | G2 (spec) | **Revise** | "D-002 to D-005 and the CHG-020 overlaps (P-01: Spec revision, gaps apart (Recommended))" | none | unavailable |
+| 2026-12-14 | G3 (plan) | **Revise** | "D-002 to D-005 and the CHG-020 overlaps (P-01: Spec revision, gaps apart (Recommended)); plan follows the spec revision" | none | unavailable |
+| 2026-12-14 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created on 2026-12-09 from P-01's request: "goal would be to start an ideation round after digesting this to address issues and improve behavior". P-01 chose "Three changes (Recommended)"; the other two are CHG-011 and CHG-012.

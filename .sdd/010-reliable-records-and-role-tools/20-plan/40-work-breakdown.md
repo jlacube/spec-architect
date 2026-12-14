@@ -17,7 +17,7 @@ flowchart TB
     C010_T_002["T-002 host texts, gh, toolchains"]
   end
   subgraph C010_M_02["M-02 Text files, clock, task and defect records"]
-    C010_T_003["T-003 mirror lists, sdd now"]
+    C010_T_003["T-003 mirror lists, sdd now scenarios"]
     C010_T_004["T-004 free text from files"]
     C010_T_005["T-005 task report values"]
     C010_T_006["T-006 defect evidence and cause"]
@@ -216,7 +216,7 @@ flowchart TB
 |---|---|---|---|---|
 | C010-M-01 | C010-T-001 | The eight git facts as a test, and the check of the base | M | — |
 | C010-M-01 | C010-T-002 | Facts on text files, texts with a slash, gh aliases and toolchains | M | — |
-| C010-M-02 | C010-T-003 | Contracts of CHG-010 in the mirror tests, and `sdd now` | M | C010-T-001 |
+| C010-M-02 | C010-T-003 | Contracts of CHG-010 in the mirror tests, and the scenarios of `sdd now` | M | C010-T-001 |
 | C010-M-02 | C010-T-004 | Free text from a file for every option that takes it | L | C010-T-002, C010-T-003 |
 | C010-M-02 | C010-T-005 | `sdd task set` replaces single values and keeps the failing run | M | C010-T-004 |
 | C010-M-02 | C010-T-006 | Defects with a role, evidence and a cause | M | C010-T-005 |
@@ -352,6 +352,14 @@ The task that changes the behaviour changes the test in the same commit. Source:
 | `cap08/TS-801`: the label `TR-05` of the line `Coverage`* | C010-T-018 |
 | the four replay reports under `0.0.1`*, read by `cap06/release-check.test.ts` | C010-T-031 to C010-T-035 |
 | graders and fixtures of earlier evals* | C010-T-037 |
+| `cli/frontend.test.ts`: the row ERR-CLI-037, read from the spec of CHG-020 | C010-T-021 |
+| `chg018/C018-TS-121.test.ts`: the last step, the text after `Allowed:` for every caller (superseded by C010-REQ-505) | C010-T-033; the view in C010-T-034 |
+| the tests of CHG-020 that pin lines of the conductor, the skills and the Copilot wiring (`cap01/wiring.test.ts`, `cap01/constructs.test.ts`, `cap02/question-variants.test.ts`) | C010-T-028, C010-T-029, only where a pinned line moves |
+| `chg020/C020-TS-126.test.ts`: rows 3 and 4, `text.txt` below `.sdd/_texts/` of the fixture in place of a temporary folder outside the workspace, which C010-IF-009 §2 refuses with ERR-CLI-034; the rows still expect ERR-CLI-037 | C010-T-004 |
+| `chg020/C020-TS-125.test.ts`: the cell "Words of approver" as `P-01's words: "<text>"` (C010-IF-006 §5) | C010-T-016 |
+
+The other tests of C020-TS-122 to C020-TS-126 are reached and do not fail. Rows 3 and 4 of C020-TS-126 run from the commit of C010-T-004 on, with
+their file moved as the row above says, and the options that C010-T-015, C010-T-016 and C010-T-021 mark are read by the same check.
 
 **Changed forms.** This list was taken at commit `c5159ac`, before CHG-004 was finished, and is not claimed to be complete. Another old test may be changed too when the assertion that fails holds a form of the
 table below. The task that changes the form changes the test, only in that assertion, and adds a row with test, form and requirement to the list "Further tests changed" in `docs/chg010-evidence.md`. C010-T-001 starts that list
@@ -366,7 +374,9 @@ with the tests that CHG-004 and CHG-013 have added. A test that fails for anothe
 | waivers | in `change.md` and `registry.json` | in the state log (C010-IF-001) | C010-T-016 |
 | cell with the words in the Gate log | the words alone | labelled (C010-IF-006 §5) | C010-T-016 |
 | lines of `sdd gate show` | as in CHG-004 | C010-IF-006 §4 | C010-T-016, C010-T-018 |
-| files and refusals of the gate commit | whole change folder; refused while anything is staged | C010-IF-010 §5 | C010-T-024 |
+| files and refusals of the gate commit | whole change folder; refused while anything is staged; one reason per refusal | C010-IF-010 §5: the walk of CHG-018 alone, then every other cause in one message | C010-T-024 |
+| condition of ERR-CLI-037 | the four commands of C020-REQ-107 | also `gate constitution`, `item set`, `decision add` (C010-REQ-117) | C010-T-015, C010-T-021 |
+| text after `Allowed:` | the summary of C018-IF-001 for every caller | C010-IF-011 §5 per caller | C010-T-033, C010-T-034 |
 | sentences of the critic, the conductor, the gate protocol and `sdd-conventions` | as in CHG-004 | the texts of CHG-010 | C010-T-026 to C010-T-029 |
 | results and reasons of the guards | as in CHG-013 | C010-IF-011 | C010-T-032 to C010-T-035 |
 

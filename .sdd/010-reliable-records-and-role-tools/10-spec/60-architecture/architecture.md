@@ -11,6 +11,12 @@ Delta architecture on the finished CHG-004 and CHG-013 (C010-CON-01). Evidence: 
 `../../00-ideation/evidence/baseline-survey.md`. "Architect check" marks a fact that the architect read in the working tree at commit
 `55e3d0a`. Serena and ripwire were not available, so every check is of the layer grep. Contracts: `../50-interfaces/`.
 
+*Revised 2026-12-14 (D-002 to D-005, CHG-020).* Two changes reach the same modules first: CHG-018, archived, with the refusal texts and
+the summary after `Allowed:` of the bash guard (C018-IF-001) and the walk before a gate commit (C018-IF-003); and CHG-020, built before
+this change, with the text check of the gate commands (C020-IF-005), row A0 of the conductor and its reader (C020-IF-001) and the
+answer per host (C020-IF-006). Their parts stay as they are; the components below that meet them say what they add. "Architect check
+f5e0fe85" marks a fact read in the working tree at that commit.
+
 ## 1. Context and scope
 
 CHG-010 adds one store (the state log with its page), one kind of file (the review file), a reader for text files and a committer of
@@ -35,18 +41,20 @@ reach a commit.
 - **Status:** modified
 - **Responsibility:** as before, plus: parse and route the commands and options of C010-IF-001, a positional that repeats
   (`commit`) and paired repeated options among them; accept the file form of every free-text option through C010-COMP-002;
-  print the clock; carry the codes of `../50-interfaces/errors.md`
+  print the clock; carry the codes of `../50-interfaces/errors.md`; run the text check of C020-IF-005, which CHG-020 puts into
+  `checkOptions()`, on every option that C010-IF-009 §4 marks, after the text files and the required options (*revised 2026-12-14*)
 - **Realizes:** C010-REQ-401, C010-REQ-405
 - **Interfaces:** C010-IF-001
 - **Depends on:** C010-COMP-002, C010-COMP-003, C010-COMP-004, C010-COMP-006, C010-COMP-007, C010-COMP-008, C010-COMP-009, C010-COMP-010, C010-COMP-011
 - **Owned data:** none (command table, writing list, error catalogue)
-- **Evidence:** survey E-25 (`src/cli/commands.ts:568` › `ROWS`, the free-text options, layer: grep); survey E-26 (`src/cli/run.ts:156` › `execute`, options from argv only, layer: grep); E-137 (`src/cli/errors.ts:16` › `CATALOGUE`, layer: grep)
+- **Evidence:** survey E-25 (`src/cli/commands.ts:568` › `ROWS`, the free-text options, layer: grep); survey E-26 (`src/cli/run.ts:156` › `execute`, options from argv only, layer: grep); E-137 (`src/cli/errors.ts:16` › `CATALOGUE`, layer: grep); architect check f5e0fe85 (`src/cli/commands.ts:796` › `checkOptions`, called by `src/cli/run.ts:149` › `execute` before the workspace lookup, the place of the text check of CHG-020, layer: grep)
 
 ### C010-COMP-002 — Text input
 - **Name:** new modules `src/cli/text-options.ts` (data) and `src/cli/text-input.ts` (reader)
 - **Status:** new
-- **Responsibility:** hold the list of free-text options as data for the parser and the guard; read, decode and check a text file before
-  the command writes anything; keep `.sdd/_texts/` out of git
+- **Responsibility:** hold the list of free-text options as data for the parser and the guard, with the mark of those that the text check
+  of C020-IF-005 reads (*revised 2026-12-14*); read, decode and check a text file before the command writes anything; keep `.sdd/_texts/`
+  out of git
 - **Realizes:** C010-REQ-401, C010-REQ-402, C010-REQ-403, C010-NFR-301
 - **Interfaces:** C010-IF-009
 - **Depends on:** C010-COMP-011
@@ -90,7 +98,8 @@ reach a commit.
 - **Name:** `src/gate/gate.ts` › `gateSummary()`, `approvalBlockers()`, `approve()`, `record()`
 - **Status:** modified
 - **Responsibility:** run the approval checks one after the other for an approval and all of them for the summary, the blockers of earlier
-  phases among them, and mark those that stop only the gate commit; resolve the items of a waiver and what one by path covers; take a gate
+  phases among them, and mark those that stop only the gate commit, the entry that the walk of C018-IF-003 finds listed among the causes of
+  the summary (*revised 2026-12-14, D-004*); resolve the items of a waiver and what one by path covers; take a gate
   as source of a revision or a stop only while it is open, its phase in review or in an open correction; print the summary of C010-IF-006 §4 on top of the lines of CHG-004; write waivers and the decision of every gate event through
   C010-COMP-003 and the row with the two labelled texts; check the defects that a revision names; record gate G0 with the
   hash of the approved text
@@ -124,17 +133,19 @@ reach a commit.
 - **Evidence:** E-141 (`.sdd/004-cost-and-token-efficiency/10-spec/50-interfaces/input-pack.md:30` › `§1`, baselines without a rule number, open findings by the old words, layer: grep); architect check (`src/gate/revise.ts:19` › `impact`, layer: grep)
 
 ### C010-COMP-009 — Record committer
-- **Name:** `src/gate/commit.ts` › `commitPreconditions()`, `commitApproval()`, extended to both kinds of commit
+- **Name:** `src/gate/commit.ts` › `commitPreconditions()`, `commitApproval()`, extended to both kinds of commit; `walkChange()` of CHG-018
+  unchanged
 - **Status:** modified
 - **Responsibility:** judge the open edits of a named file by its class, or take it as part of a phase that is approved as it stands; read
   the two commit settings of the constitution; build a commit from the checked bytes on an index of its own, with the `pre-commit` hook as a
   veto, also as the first commit of a repository, and again when the branch moved; choose the files of a gate commit, those that a revision
-  removed among them, and name what it removes, leaves out or could not commit; name before the approval what stops a gate commit
+  removed among them, and name what it removes, leaves out or could not commit; name before the approval what stops a gate commit: first
+  the walk of C018-IF-003, which ends the call alone, then every other cause in one refusal (*revised 2026-12-14, D-004*)
 - **Realizes:** C010-REQ-406, C010-REQ-407, C010-REQ-408, C010-REQ-410, C010-REQ-411, C010-NFR-202
 - **Interfaces:** C010-IF-010
 - **Depends on:** C010-COMP-003, C010-COMP-004, C010-COMP-007, C010-COMP-011
 - **Owned data:** none
-- **Evidence:** E-105 (`src/gate/commit.ts:25` › `commitPreconditions`, layer: grep); E-106 (`src/gate/commit.ts:34` › `commitApproval`, the whole change folder, layer: grep)
+- **Evidence:** E-105 (`src/gate/commit.ts:25` › `commitPreconditions`, layer: grep); E-106 (`src/gate/commit.ts:34` › `commitApproval`, the whole change folder, layer: grep); architect check f5e0fe85 (`src/gate/commit.ts:61` › `commitPreconditions`, the walk of `:30` › `walkChange` before the first git call, then one reason per refusal; `src/cli/commands.ts:187` › `gateApprove`, these preconditions before `approvalBlockers()`, layer: grep)
 
 ### C010-COMP-010 — Tracking engine
 - **Name:** `src/tracking/task.ts` › `setTask()`, `src/tracking/defect.ts`
@@ -162,15 +173,16 @@ reach a commit.
 ### C010-COMP-012 — Guard cores
 - **Name:** `src/hooks/guard-bash.ts` › `decideBash()`, `src/hooks/guard-path.ts` › `decidePath()`
 - **Status:** modified
-- **Responsibility:** as before, the bash guard core as C013-COMP-001 leaves it, plus: decide the added git shapes, version probes and pull
-  request rows per caller; name the file form where a free text holds a form that the shell could alter, and refuse a free text that Git Bash
-  would turn into a path; name the cause of a refusal; close the files of the state log to every agent and the review files to every agent
-  but the critic
+- **Responsibility:** as before, the bash guard core as C013-COMP-001 and C018-COMP-002 leave it, plus: decide the added git shapes, version
+  probes and pull request rows per caller; name the file form where a free text holds a form that the shell could alter, and refuse a free
+  text that Git Bash would turn into a path; name the cause of a refusal where no refusal text of CHG-018 gives it, and build the text after
+  `Allowed:` per caller from the text of CHG-018 (*revised 2026-12-14, D-002, D-003*); close the files of the state log to every agent and
+  the review files to every agent but the critic
 - **Realizes:** C010-REQ-501, C010-REQ-502, C010-REQ-505, C010-REQ-506, C010-REQ-507, C010-NFR-201
 - **Interfaces:** C010-IF-011
 - **Depends on:** C010-COMP-002
 - **Owned data:** none (exported rows)
-- **Evidence:** E-117 (`src/hooks/guard-bash.ts:400` › `decideBash`, three callers, one option, layer: grep); E-118 (`src/hooks/guard-bash.ts:292` › `VERSION_PROBES`, exported rows, layer: grep); E-115 (`src/hooks/guard-path.ts:56` › `decidePath`, folder rule only, layer: grep)
+- **Evidence:** E-117 (`src/hooks/guard-bash.ts:400` › `decideBash`, three callers, one option, layer: grep); E-118 (`src/hooks/guard-bash.ts:292` › `VERSION_PROBES`, exported rows, layer: grep); E-115 (`src/hooks/guard-path.ts:56` › `decidePath`, folder rule only, layer: grep); architect check f5e0fe85 (`src/hooks/guard-bash.ts:40` › `ALLOWED`, the text of C018-IF-001 with `not install or serena-launch`; `:852` › `decideBash`, row 5 of CHG-018 before the entries and rows 6 to 11 after them, layer: grep)
 
 ### C010-COMP-013 — Guard callers
 - **Name:** `sdd guard-bash` and `sdd guard-path` (`src/cli/commands.ts`), `src/hooks/copilot.ts`, `src/mcp/tools/shell.ts`, `src/mcp/tools/files.ts`
@@ -201,12 +213,15 @@ reach a commit.
   acceptance list, take the step for each point that P-01 does not accept, and ask the gate question when no cause is left that holds it
   back; pass P-01's whole answer as his words, by file, also when he orders a revision with `revise.md`; commit records of a change that
   awaits no gate, a missing gate commit included; write no review; answer on pull requests from a read of the same turn; read the time
-  with the clock verb and give date and IDs in the briefs of agents without a shell
+  with the clock verb and give date and IDs in the briefs of agents without a shell. *Revised 2026-12-14 (CHG-020, D-004):* the texts start
+  from those of CHG-020 (C020-IF-006); on a scheduling host an answer to the acceptance list counts only where C020-IF-006 §2 says, and
+  P-01's confirmation of a revision request goes to `--note` of `change revise` (C010-IF-009 §4); no gate question while the walk of
+  C018-IF-003 finds an entry in the change folder (C010-IF-006 §3)
 - **Realizes:** C010-REQ-108, C010-REQ-207, C010-REQ-211, C010-REQ-214, C010-REQ-217, C010-REQ-219, C010-REQ-409, C010-REQ-503, C010-REQ-602
 - **Interfaces:** C010-IF-001, C010-IF-006, C010-IF-009, C010-IF-010, C010-IF-012
 - **Depends on:** C010-COMP-001, C010-COMP-012, C010-COMP-016, C010-COMP-017
 - **Owned data:** questions logs (as before), the change questions log
-- **Evidence:** E-127 (`plugins/architect/agents/sdd-conductor.md:63` › `Hard rules`, Bash for `sdd`, git and versions only, layer: grep); E-143 (`plugins/architect/skills/gate-protocol/SKILL.md:63` › `Record`, one note per decision, layer: grep)
+- **Evidence:** E-127 (`plugins/architect/agents/sdd-conductor.md:63` › `Hard rules`, Bash for `sdd`, git and versions only, layer: grep); E-143 (`plugins/architect/skills/gate-protocol/SKILL.md:63` › `Record`, one note per decision, layer: grep); C020-IF-006 §2 and §4 (the host wiring and the confirmation of a revision that CHG-020 writes into these texts, CHG-020 spec)
 
 ### C010-COMP-016 — Critic and critique rubrics
 - **Name:** `plugins/architect/agents/sdd-critic.md`, skill `critique-rubrics`
@@ -306,7 +321,7 @@ rule 1 stay valid (C010-REQ-108; C010-TS-162).
 | Concern | Approach |
 |---|---|
 | Integrity of records | One writer module under one lock (C010-CON-09); a chain of hashes inside the log and the head beside it; every reader checks first; a failed check stops approvals and entries, never guesses |
-| Attribution | Author, source and words in each entry; the schema refuses pairs that the state machine excludes, so a line written by hand fails the same way |
+| Attribution | Author, source and words in each entry; the schema refuses pairs that the state machine excludes, so a line written by hand fails the same way. A text that starts with the mark of a prompt that P-01 did not type is refused in every option that holds his words or the reason beside them (C010-IF-009 §4; C020-IF-005; *revised 2026-12-14*) |
 | Security, commands | Exact rows per caller; a caller without a name gets less (C010-IF-011 §6); `gh` rows in a list that neither the generator nor the server reads (C010-CON-11); the shell starts `gh`, never an sdd process (C010-CON-03) |
 | Security, content | Output of `gh`, review files, text files and questions logs are data (C010-CON-08); a text file comes only from below `.sdd/`. LINT-SEC-001 reads review files, the change questions log and the state log: a secret in a quote is reported by the write hook, and the registration refuses the file while it can still be corrected; one in the state log or the change questions log refuses every gate of the change. An entry cannot be taken back, so a secret in P-01's words needs a rewrite of the git history, as in the Gate log |
 | Error handling | Refusals before the first write; all entries of a call or none; after the entries stand, a failed head or page is a warning, so nobody repeats the call; a failed write of `change.md` after the entries is ERR-CLI-017, and the call can be repeated |
@@ -466,6 +481,7 @@ sequenceDiagram
   C010_COMP_006->>C010_COMP_006: reviews per phase, open and fixed blockers and majors of earlier phases
   opt constitution says yes to gate commits
     C010_COMP_006->>C010_COMP_009: what stops a gate commit, each cause marked when it stops only the commit
+    C010_COMP_009->>C010_COMP_009: walk of C018-IF-003 over the change folder, its entry one cause line (revised D-004)
     C010_COMP_009->>C010_COMP_007: earlier approved phases, present content against the approved hash
   end
   C010_COMP_006->>C010_COMP_006: run every approval check, collect every cause
@@ -490,6 +506,7 @@ sequenceDiagram
   loop until he gives a choice, a rejection in his own words is recorded as his, a question or a remark records nothing
     C010_COMP_015->>P01: acceptance list, open majors, the fixed ones as a group, proposed waivers, and go on, Revise or Stop
     P01->>C010_COMP_015: ticks and choice, a rejection, or a question
+    Note over C010_COMP_015,P01: on a scheduling host only an answer through the question tool counts (C020-IF-006, revised)
   end
   C010_COMP_015->>C010_COMP_003: log the answer, then one sdd item set with a text per item (F2)
   alt Revise or Stop
@@ -504,7 +521,9 @@ sequenceDiagram
     C010_COMP_015->>P01: gate question with the summary
     P01->>C010_COMP_015: Approve, with more words
     C010_COMP_015->>C010_COMP_006: sdd gate approve NNN 10-spec --note-file path --commit
+    Note over C010_COMP_015,C010_COMP_006: before the gate engine, the CLI front-end refuses a marked text with ERR-CLI-037 (revised)
     C010_COMP_006->>C010_COMP_006: checks in order, the first that fails refuses and writes nothing
+    C010_COMP_006->>C010_COMP_009: check 3, the walk of C018-IF-003 alone, then every other cause in one ERR-CLI-018 (revised D-004)
     C010_COMP_006->>C010_COMP_003: under the lock, waivers of the call and the decision with both texts
     C010_COMP_006->>C010_COMP_007: approvals.json with rule 2, file hashes and ID hashes
     C010_COMP_006->>C010_COMP_006: change.md, status and Gate log row with labelled texts
@@ -688,7 +707,8 @@ sequenceDiagram
 
 The six columns of the Gate log and its rows; the subject of a gate commit; the stale rule (C001-REQ-810); the four gate choices; the
 round budget and the correction path of CHG-004, the fix check of C010-REQ-217 apart; the critic's rubrics; the refusal of `git -C`; `tokenise()`; the protection of the other CLI files by rule only; the
-commit of the result of `sdd archive` by whoever runs it (Q-archivecommit-01).
+commit of the result of `sdd archive` by whoever runs it (Q-archivecommit-01). *Revised 2026-12-14:* also the walk of C018-IF-003 with its
+place and its reasons, the refusal texts of CHG-018, and the message, fix and code of the text check of CHG-020 (ERR-CLI-037).
 
 ### 9.3 Tests that the change reaches
 
@@ -699,7 +719,11 @@ commit of the result of `sdd archive` by whoever runs it (Q-archivecommit-01).
 | `tests/integration/cli/guard-message.test.ts`, `tests/integration/cap02/permissions.test.ts` | the `Allowed:` text per caller; the reason for `npm install`; generated rules | E-120, E-121 |
 | `tests/guards/shell-forms.test.ts`, `tests/guards/shell-reasons.test.ts` with their list `tests/guards/open-rows.ts`; `tests/integration/cap03/hook-adapter.test.ts` | the rows of C013-TS-101, C013-TS-114 and C013-TS-120 that `../10-context/current-state.md` lists as no longer true (C010-IF-011 §1, §5). The first two files pass over a row that stands in the list; the third, for C013-TS-120, does not read it. C013-TS-117 needs no edit there: its test compares the list of allowed commands with the one for `npm install` | plan of CHG-013, "How the rows are tested" and its Test mapping |
 | `tests/integration/contracts/claude-behaviour.test.ts` | edits of `decideBash()` keep `if (entry) {` and `const dialect = dialectOf(tool);` in `guard-bash.ts` exactly once each | architect check (`tests/integration/contracts/claude-behaviour.test.ts:55` › `plant`, counts the anchor, layer: grep) |
-| `scripts/check/tools.mjs`, `tests/integration/cap02/agents-if09.test.ts` | read C010-IF-012 after C001-IF-09 | E-123 |
+| `scripts/check/tools.mjs`, `tests/integration/cap02/agents-if09.test.ts` | read C010-IF-012 after C001-IF-09 and row A0 of C020-IF-001, through the delta reader of C020-COMP-005 (*revised 2026-12-14*) | E-123 |
+| `tests/integration/chg018/C018-TS-121.test.ts` | pins, as `guard-message.test.ts` does, the text after `Allowed:` of CHG-018 for every caller; it takes the text of C010-IF-011 §5 per caller (*revised 2026-12-14, D-002*) | architect check f5e0fe85 (`src/hooks/guard-bash.ts:40` › `ALLOWED`, layer: grep) |
+| `tests/integration/chg020/C020-TS-122.test.ts` to `C020-TS-124.test.ts` | the text check of CHG-020 reads more options and the text of the file form (C010-IF-009 §4); their rows keep their codes under its order (*revised 2026-12-14*) | C020-AC-107.1 |
+| `tests/integration/chg020/C020-TS-125.test.ts` | it compares the cell "Words of approver" of the new Gate log row with the text in quotes; CHG-010 writes that cell as `P-01's words: "<words>"` (C010-IF-006 §5), so the test adds the label in the commit that writes it. `../10-context/current-state.md` names the scenario (*revised 2026-12-14, CR-51*) | C020-AC-107.1 |
+| `tests/integration/chg020/C020-TS-126.test.ts` | its rows 3 and 4 run from the commit that gives the four commands their file form. Their `text.txt` lies in a temporary folder outside the workspace, which C010-IF-009 §2 refuses first with ERR-CLI-034 "outside .sdd/" (C010-TS-407). In that commit CHG-010 moves the file in the test below `.sdd/_texts/` of the fixture, written before the workspace is noted and named by its path from the fixture root, so that the rows keep expecting ERR-CLI-037 and an unchanged workspace; a refused call writes no `.gitignore` there either (C010-IF-009 §4, "Order"). `../10-context/current-state.md` names the scenario (*revised 2026-12-14, CR-51*) | C020-AC-107.2 |
 | `tests/integration/cap01/TS-101.test.ts` to `TS-105.test.ts` | registry schema with the defect of C010-IF-007 | E-104 |
 | `tests/integration/cap08/TS-801`, `TS-805`, `TS-808`, `TS-809`, `TS-810`, `TS-813`, `TS-814`, `TS-818`, `TS-819` | summary lines, required words, item forms (`TR-03:<ID>` in place of the ID alone, no waiver of a code that the lint does not report), waivers in the log, row texts, files of the commit, a staged `README.md` that refuses no more (C001-TS-819) | architect check (`tests/integration/cap08/TS-808.test.ts:24` › `test`, waives an ID alone, layer: grep) |
 | `tests/integration/gate/record.test.ts` | both tests give `--note` to `gate record` while the gate is not open, a Revise on an approved phase and a Stop on a draft: C010-REQ-110 refuses both, so the phase goes to `in-review` first, or the text becomes `--reason` | author check (`tests/integration/gate/record.test.ts:11` › `test`, `:23` › `test`, layer: grep) |

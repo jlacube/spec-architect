@@ -39,7 +39,7 @@ Publish the release (C010-DOD-019) in the order of C004-T-051: npm, host package
 1. Run `npm run package`, the tarball check and `npm run smoke:npm`.
 2. Publish the npm package on P-01's word, then complete the records of the host packages to `released`.
 3. Update the marketplace entry. P-01 pushes, makes the tag `v0.3.0` and the GitHub release.
-4. Install the release in a clean profile and run `sdd --version` and `sdd now`.
+4. Install the release in a clean profile and run `sdd --version` and `sdd now`, as a check of the install: `sdd now` ships since 0.2.0 (CHG-020).
 5. Make the demo run and commit the evidence.
 
 ## Verification

@@ -11,7 +11,7 @@ implements: [C010-REQ-505, C010-REQ-506, C010-NFR-201, C010-NFR-301]
 satisfies_ac: [C010-AC-505.1, C010-AC-506.1]
 verified_by: [C010-TS-506, C010-TS-519, C010-TS-520, C010-TS-521, C010-TS-522]
 components: [C010-COMP-002, C010-COMP-012, C010-COMP-019]
-risk_refs: [C010-RISK-001, C010-RISK-003, C010-RISK-008, C010-RISK-011, C010-RISK-012, C010-RISK-014]
+risk_refs: [C010-RISK-001, C010-RISK-003, C010-RISK-008, C010-RISK-009, C010-RISK-011, C010-RISK-012, C010-RISK-014]
 estimate: L
 report: { commit: null, completed_at: null, notes: null }
 ---
@@ -35,6 +35,9 @@ Build the check of C010-IF-011 §4: a free text in the argument form that holds 
 ## Preconditions
 
 - C010-T-034 done; no open defect on the texts with a `/` of C010-T-002.
+- The rules of CHG-018 stand before the check: in a session folder of an agent folder row 5 of its refusal texts gives the reason, and a `--cwd`
+  or a path word that step 3 or 5 refuses keeps its row (C010-IF-011 §5, "Reasons of CHG-018 stand"). The check reads the options of
+  `src/cli/text-options.ts` and not its column "Mark", which is the text check's.
 
 ## Step outline (no production code)
 
@@ -46,7 +49,7 @@ Build the check of C010-IF-011 §4: a free text in the argument form that holds 
 
 ## Verification
 
-- `node scripts/test.mjs chg010 guards integration/mcp cap03/hook-adapter cli/guard-message contracts/claude-behaviour unit/replay cap06/release-check`
+- `node scripts/test.mjs chg010 chg018 guards integration/mcp cap03/hook-adapter cli/guard-message contracts/claude-behaviour unit/replay cap06/release-check`
 - `npm run replay -- suite`, `node bench/guards.mjs`
 - the closing steps, with the results named there
 - Demo run: perform the Steps of the row whose After names this task in `20-plan/10-strategy.md` §4, compare with its Expected result and record the output in

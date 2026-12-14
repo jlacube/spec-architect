@@ -106,7 +106,10 @@ match `CHG-<NNN>: <gate> approved by <name>`, which C004-IF-003 §9 reads back.
 
 ## §5 Gate commit
 
-`gate approve --commit` keeps its message and its option. New are its files, the way of §4 and what stops it.
+`gate approve --commit` keeps its message and its option. New are its files, the way of §4 and what stops it. It stays the gate commit of
+the glossary: the commit that `sdd gate approve --commit` makes once the approval is recorded, now of the files below and no longer of the
+whole change folder (C010-REQ-410). *Revised 2026-12-14 (D-004, D-005):* the walk of C018-IF-003 (C018-REQ-107), built by CHG-018 in
+`commitPreconditions()`, keeps its place and its reasons; the order and the message of the causes below follow it.
 
 **Files**, those without an open edit left out:
 
@@ -119,14 +122,31 @@ match `CHG-<NNN>: <gate> approved by <name>`, which C004-IF-003 §9 reads back.
   `state-overview.md` and `questions-log.md`;
 - `.sdd/SDD.md` and `.sdd/registry.json`.
 
-**Stops it before anything is recorded** (ERR-CLI-018, C010-REQ-411). `gate show` names the same causes:
+**Stops it before anything is recorded** (ERR-CLI-018, C010-REQ-411). `gate show` names the same causes (C010-IF-006 §3, check 3).
+
+**Order and message.** *Revised 2026-12-14 (D-004).*
+
+1. **The walk of C018-IF-003 first.** It reads the whole change folder, the parts that the commit leaves out included, before the first git
+   call. An entry that counts as `.git`, or a file or link that counts as `HEAD`, ends the call with ERR-CLI-018 and row 19 of the refusal
+   texts of CHG-018 as `<reason>`; a folder that it cannot read ends it with row 20. Nothing else is looked for, so the message names that
+   one entry, as C018-IF-003 shows it.
+2. **Then the other rows of the table below,** each looked for; staged content and ignored files only where git can make a commit.
+   `<reason>` holds the reason of each row that holds, in the order of the table, joined with `; `, so one refusal names every file, phase
+   and state of git that stops the commit (C010-REQ-411).
 
 | Reason in the message | When | Stops only the commit |
 |---|---|---|
+| row 19 or 20 of the refusal texts of CHG-018, alone (step 1) | the walk finds an entry `.git`, a file or link `HEAD`, or a folder that it cannot read (C018-REQ-107) | no: P-01 moves the entry out of the change folder, or makes the folder readable, before the gate question (C010-IF-006 §3) |
 | `not a git repository`, `git has no committer identity …`, `HEAD is detached: switch to a branch`, `a merge, rebase or cherry-pick is in progress`, `git: <detail>` | git can make no commit (§4) | yes |
 | `staged content: <path>, …` | a file of the list above has an index entry other than HEAD. Staged content of every other path stays staged and stops nothing | yes |
 | `ignored by git: <path>, …` | an untracked file in one of these phase folders that git ignores. The approval covers it, and the project keeps it out of git | yes |
 | `<phase> changed since its approval` | the present content of an earlier phase with the status `approved` differs from its `approved_hash` | no: the phase needs `sdd stale check` and a new approval, or its text back |
+
+For example, after a walk that found nothing:
+
+```text
+ERR-CLI-018: Cannot commit the approval: `staged content: .sdd/010-x/change.md; ignored by git: .sdd/010-x/10-spec/evidence/run.log; 00-ideation changed since its approval`. Fix: Remove the cause and run the command again, or approve without `--commit`; after a recorded approval commit the files named with `sdd commit`
+```
 
 **Same content as approved.** Before the branch moves, the CLI computes the hash of each approved phase over the files of its folder as the
 new commit holds them, so over what a fresh checkout gets, by the rule of its record (C010-IF-005 §5). A difference from `approved_hash`

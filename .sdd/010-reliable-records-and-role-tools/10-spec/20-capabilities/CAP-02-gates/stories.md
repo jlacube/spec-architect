@@ -62,7 +62,7 @@ What an approval covers, when a gate refuses, what it shows, and the constitutio
 - **So that** I approve a phase knowing what is still wrong in it
 - **Value / outcome:** C010-GOAL-02
 - **Priority:** Must · **Size hint:** M · **Capability:** C010-CAP-02
-- **Context & notes:** C010-DEC-004 (what is recorded, how long it holds, what stays with blockers, minors and assumptions, and why old reports are excepted). The gate says in plain words that nobody re-checked the group. The gate of a correction approves several phases with one answer (C004-REQ-309), so the rule meets each of them. P-01's answer names the majors in a list that he ticks, or in plain text numbers, before the gate question (Q-gateanswer-01). The same list holds the proposed waivers, and it lets him revise or stop without accepting anything. What he does not accept is fixed or checked once, not asked again (Q-notticked-01).
+- **Context & notes:** C010-DEC-004 (what is recorded, how long it holds, what stays with blockers, minors and assumptions, and why old reports are excepted). The gate says in plain words that nobody re-checked the group. The gate of a correction approves several phases with one answer (C004-REQ-309), so the rule meets each of them. P-01's answer names the majors in a list that he ticks, or, where the host keeps the text form, by their numbers in plain text, with or without a typed choice (C010-REQ-211), before the gate question (Q-gateanswer-01). The same list holds the proposed waivers, and it lets him revise or stop without accepting anything. What he does not accept is fixed or checked once, not asked again (Q-notticked-01).
 - **Out of scope:** the number of re-reviews (C004-REQ-202 stays as it is, the fix check on P-01's word apart)
 - **Requirements:** C010-REQ-107, C010-REQ-210, C010-REQ-211, C010-REQ-212, C010-REQ-217
 - **Traces to:** ideation §5 (item 3); Q-majors-01, Q-fixedmajors-01, Q-notticked-01
@@ -73,9 +73,9 @@ What an approval covers, when a gate refuses, what it shows, and the constitutio
 - **So that** a reader of the log knows what I said
 - **Value / outcome:** C010-GOAL-04
 - **Priority:** Must · **Size hint:** S · **Capability:** C010-CAP-02
-- **Context & notes:** approval and revise rows share one column (survey E-21, E-22; `C-11`). The Gate log keeps its one-line form, and the full words stay in the state log (ideation §8). CHG-004 fixes six columns with the usage cell last (C004-IF-005 §2; E-139). What I order outside a gate, for example with `/architect:revise`, counts as my words too.
+- **Context & notes:** approval and revise rows share one column (survey E-21, E-22; `C-11`). The Gate log keeps its one-line form, and the full words stay in the state log (ideation §8). CHG-004 fixes six columns with the usage cell last (C004-IF-005 §2; E-139). What I order outside a gate, for example with `/architect:revise`, counts as my words too. Where a revision is confirmed through the question tool, my answer to that question is my words, and the text of the request is never recorded as the conductor's reason (C010-REQ-214).
 - **Out of scope:** rows written before the update, which stay as they are (C010-CON-05)
-- **Requirements:** C010-REQ-213, C010-REQ-214
+- **Requirements:** C010-REQ-117, C010-REQ-213, C010-REQ-214
 - **Traces to:** ideation §5 (item 3), §8
 
 ### C010-US-207 — The constitution gate recorded by the sdd CLI

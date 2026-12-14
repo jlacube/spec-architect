@@ -266,6 +266,12 @@ Scenario Outline: C010-TS-416 — no file written, no workspace needed
     | an empty folder without ".sdd/" and ".git" |
 ```
 
+**Overlap with CHG-020** (*revised 2026-12-14*). C020-REQ-104 builds the clock verb, `sdd now`, to the statement of C010-REQ-405 word for
+word, and its scenarios C020-TS-111 to C020-TS-113 (`.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md`) check what
+C010-TS-415 and C010-TS-416 check: local time with its offset and UTC to the second, the moment of the call, no file written and no workspace
+needed, with one more offset (+05:45) there and the root of a workspace in place of the record fixture. Both scenarios of this criterion
+stay, so that C010-AC-405.1 keeps its evidence; they ask nothing that those three do not ask of the verb as built.
+
 ## C010-REQ-406
 
 #### C010-AC-406.1 — One commit with the checked content of exactly the named files
@@ -711,9 +717,26 @@ Scenario Outline: C010-TS-441 — another session's work in both kinds of commit
     | an index file that another program holds open, so that it cannot be replaced | the gate commit of "10-spec" of 002 | the commit holds no file of "src/", and the call ends with exit code 0 and "WARN-CLI-006", which names the committed files |
 ```
 
+```gherkin
+Scenario Outline: C010-TS-618 — a registered review file changed since its registration stays out and is named
+  Given the gate fixture with a review file of "00-ideation" of change 002 registered, <commit>, and then one word of its suggested fix changed by an editor
+  When "sdd gate approve 002 10-spec --commit" runs with P-01's words "Approve"
+  Then "10-spec" has the status "approved" and the gate commit is made
+  And the new commit <content>
+  And the output names that file with "left out: ", and the file in the working tree is byte-identical to its content before the call
+  And the new commit holds the registered review file of "10-spec"
+  Examples:
+    | commit                                                  | content                                                                       |
+    | the last commit holding it as it was registered         | holds that file with the content of the last commit, not the changed one      |
+    | no commit holding it                                    | does not hold that file                                                       |
+```
+
+The review file of an earlier phase refuses no approval when it is not as registered (C010-REQ-106), so the approval of "10-spec"
+goes on and only the commit leaves the file out (C010-IF-010 §5, "Files" and "Left out").
+
 ## C010-REQ-411
 
-#### C010-AC-411.1 — What stops a gate commit is named before the approval, and staged work of others does not
+#### C010-AC-411.1 — What stops a gate commit is named in one refusal before the approval, an entry of the walk of CHG-018 alone, and staged work of others stops nothing
 
 ```gherkin
 Scenario Outline: C010-TS-440 — refused before the approval
@@ -746,6 +769,39 @@ Scenario Outline: C010-TS-445 — staged work of the other session, and an old g
     | no "pre-commit" hook and a stand-in for git on PATH that has no "hook run"           |
 ```
 
+```gherkin
+Scenario Outline: C010-TS-619 — every cause that holds is named in one refusal
+  Given the gate fixture with "change.md" of change 002 staged, an untracked "10-spec/Thumbs.db" that ".gitignore" excludes and one word changed in "00-ideation/ideation.md" since its approval, <git>
+  When "sdd gate approve 002 10-spec --commit" runs with P-01's words "Approve"
+  Then the command fails with one "ERR-CLI-018" whose reason is <reason>, in this order, joined with "; "
+  And "10-spec" is not approved, no commit is made and nothing is written
+  Examples:
+    | git                       | reason                                                                                                                              |
+    | on a branch               | "staged content: " with the path of "change.md", "ignored by git: " with the path of "10-spec/Thumbs.db", and "00-ideation changed since its approval" |
+    | with a detached HEAD      | "HEAD is detached: switch to a branch" and "00-ideation changed since its approval", and neither "change.md" nor "10-spec/Thumbs.db" |
+```
+
+In the second row git can make no commit, so staged content and ignored files are not looked for (C010-IF-010 §5, "Order and
+message", step 2).
+
+```gherkin
+Scenario Outline: C010-TS-620 — an entry that the walk of CHG-018 finds refuses alone, before any git process
+  Given the gate fixture with <entry>, "change.md" of change 002 staged and one word changed in "00-ideation/ideation.md" since its approval
+  And, for the call, a stand-in for git on PATH that records each start
+  When "sdd gate approve 002 10-spec --commit" runs with P-01's words "Approve"
+  Then the command fails with "ERR-CLI-018" whose reason is row 19 of the refusal texts of CHG-018 with the entry <named>
+  And the message names neither "change.md" nor "00-ideation"
+  And the stand-in recorded no start, "10-spec" is not approved, no commit is made and nothing is written
+  Examples:
+    | entry                                                   | named                    |
+    | an empty folder "10-spec/evidence/.git" in change 002   | "10-spec/evidence/.git"  |
+    | a file "HEAD" at the root of change 002                 | "HEAD"                   |
+```
+
+The refusal texts of CHG-018 are those of `.sdd/_archive/018-folders-that-ripwire-and-the-cli-may-wor/10-spec/spec.md` (Interfaces,
+"Refusal texts"); the entry stands in them as a path relative to the workspace root. A file "HEAD" at the root of the change is no file that the
+gate commit takes and is refused all the same, since the walk reads the whole change folder (C010-REQ-410).
+
 ## Coverage
 
 | REQ | happy | alternate | boundary | error | authorization | concurrency/idempotency | abuse |
@@ -759,8 +815,8 @@ Scenario Outline: C010-TS-445 — staged work of the other session, and an old g
 | C010-REQ-407 | TS-423 to TS-428 (rows taken) | TS-424 (lite plan), TS-448 and TS-450 (gate commit made later), TS-449 (README) | TS-423 to TS-428 (neighbours refused), TS-448 and TS-429 (removed file), TS-451 (file left out of the call) | TS-430, TS-444, TS-441 (lock held, index not replaced) | TS-428 | TS-423 and TS-425 (records of another session), TS-429 (staged) | TS-429 |
 | C010-REQ-408 | TS-442 (verb open again) | TS-432 | TS-431 (rule set to not allowed), TS-442 (another section edited) | TS-431, TS-442 | TS-431 (approval by hand) | n/a: reads only before the refusal | TS-431 (rule added without G0) |
 | C010-REQ-409 | TS-434 | TS-433 | TS-435 | TS-436 | TS-435 (no rule) | TS-434 | n/a: misuse of the verb is C010-REQ-407, TS-429 |
-| C010-REQ-410 | TS-437 | TS-438 (new, removed and renamed file), TS-450 (without the commit) | TS-439, TS-446 (first commit) | TS-447 (approval recorded, no commit), TS-441 (lock held, index not replaced) | n/a | TS-441, TS-447 | TS-441 (link, commit hook) |
-| C010-REQ-411 | TS-445 | TS-440 (state of git, file, earlier phase) | TS-440 (part of a file staged, ignored file) | TS-440 | n/a | TS-445 (second session) | n/a: a refusal before any write |
+| C010-REQ-410 | TS-437 | TS-438 (new, removed and renamed file), TS-450 (without the commit) | TS-439, TS-446 (first commit), TS-618 (registered review file changed since) | TS-447 (approval recorded, no commit), TS-441 (lock held, index not replaced) | n/a | TS-441, TS-447 | TS-441 (link, commit hook), TS-618 (review text edited after its registration) |
+| C010-REQ-411 | TS-445 | TS-440 (state of git, file, earlier phase), TS-619 (every cause in one refusal) | TS-440 (part of a file staged, ignored file), TS-619 (no commit possible: staged and ignored files not looked for), TS-620 (entry of the walk beside the causes) | TS-440, TS-619, TS-620 | n/a | TS-445 (second session) | TS-620 (an entry ".git" or "HEAD" in the change folder refuses alone, before any git process) |
 
 Notes on `n/a`: **authorization** — the sdd CLI has no roles, and the author of a call is a recorded claim (C010-NG-07); where
 P-01's approval decides, the cell names the scenario. The measurements of C010-NFR-202 and of part (a) of C010-NFR-301 are

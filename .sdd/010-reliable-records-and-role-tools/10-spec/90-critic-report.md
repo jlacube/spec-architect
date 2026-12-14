@@ -2,24 +2,25 @@
 artifact: critic-report
 change: CHG-010
 phase: 10-spec
-reviewed_ids: [C010-AS-04, C010-IF-010, C010-IF-012, C010-REQ-402, C010-REQ-407, C010-REQ-409, C010-REQ-410, C010-REQ-411, C010-REQ-506, C010-AC-402.1, C010-AC-407.1, C010-AC-409.1, C010-AC-410.1, C010-AC-411.1, C010-AC-506.1, C010-TS-102, C010-TS-103, C010-TS-230, C010-TS-433, C010-TS-440, C010-TS-441, C010-TS-444, C010-TS-445, C010-TS-519, C010-TS-522, C010-NFR-202, C010-COMP-009, C010-DOD-007, C010-DOD-009, C010-DOD-012, C010-US-404, C010-US-405, C010-US-504]
+reviewed_ids: [C010-REQ-214, C010-AC-214.1, C010-TS-616, C010-TS-617, C010-TS-268, C010-US-206, C010-IF-009, C010-REQ-211, C010-AC-211.1, C010-TS-240, C010-REQ-217, C010-US-205, C010-IF-006, C010-REQ-411, C010-AC-411.1, C010-REQ-207, C010-IF-010, C010-TS-221, C010-TS-620, C010-REQ-117, C010-AC-117.1, C010-REQ-107, C010-REQ-110, C010-IF-001, C010-TS-609, C010-TS-611, C010-TS-613, C010-REQ-405, C010-AC-405.1, C010-US-403, C010-CON-01, C010-REQ-505, C010-AC-505.1, C010-REQ-501, C010-REQ-502, C010-TS-518, C010-TS-621, C010-IF-011, C010-REQ-402, C010-COMP-002]
 ---
 # Critic report — CHG-010 10-spec
 
-First critique, re-review 1, re-review 2, the review of revision 1, its re-review and the review of revision 2, all 2026-12-10; the review of revision 3 and its re-review, 2026-12-11. The first critique covered the whole specification; the sets of
-the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of revision 1 in "Revision 1" and in "Revision 1, re-review", that of revision 2 in "Revision 2", those of revision 3 in "Revision 3" and in "Revision 3, re-review", the last one also in the
-frontmatter. `sdd lint 010 --phase 10-spec` reports 0 errors, 0 warnings, 0 info after both fix rounds, on the revised text, after the fixes of CR-28 to CR-32, on the text of revision 2 and on that of revision 3; after the fixes of CR-39 to CR-44 the
-lint of the whole change does.
+First critique, re-review 1, re-review 2, the review of revision 1, its re-review and the review of revision 2, all 2026-12-10; the review of revision 3 and its re-review, 2026-12-11; the re-review of the revision of 2026-12-14 and the fix check of CR-45 to CR-50, both on that day. The first critique covered the whole specification; the sets of
+the re-reviews stand in the sections "Re-review 1" and "Re-review 2", those of revision 1 in "Revision 1" and in "Revision 1, re-review", that of revision 2 in "Revision 2", those of revision 3 in "Revision 3" and in "Revision 3, re-review", that of the revision of 2026-12-14 in
+"Re-review (revision of 2026-12-14)", that of the fix check in "Fix check of CR-45 to CR-50", the last one also in the frontmatter. `sdd lint 010 --phase 10-spec` reports 0 errors, 0 warnings, 0 info after both fix rounds, on the revised text, after the fixes of CR-28 to CR-32, on the text of revision 2 and on that of revision 3; after the fixes of CR-39 to CR-44 the
+lint of the whole change does. On the revision of 2026-12-14 it reported 14 errors, all TR-06 and TR-08, which the plan revision closes; after the fixes of CR-45 to CR-50 the lint of the whole change reports 0 errors and `sdd trace 010` 100 % on every row.
 
 **Paths.** A path without a root is below `.sdd/010-reliable-records-and-role-tools/10-spec/`. `CAP-01/` to `CAP-06/` stand for the folders of
 `20-capabilities/`, `IF/` for `50-interfaces/`. `C4/` is `.sdd/004-cost-and-token-efficiency/10-spec/`, `C13/` is
-`.sdd/013-git-option-hole-in-the-command-filter/`, `S09/` is `docs/spikes/s09/results/`.
+`.sdd/013-git-option-hole-in-the-command-filter/`, `S09/` is `docs/spikes/s09/results/`. `C18/` is
+`.sdd/_archive/018-folders-that-ripwire-and-the-cli-may-wor/10-spec/spec.md`, `C20/` is `.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md`.
 
 ## Limitations
 - Nothing was run but the lint, the status and the gate summary. Statements on today's code were read in `src/` (working tree).
 - The evidence of CR-1 to CR-21 quotes the text of the first critique, that of CR-22 to CR-25 the text of re-review 1, that of CR-26 and CR-27 the text of
   re-review 2, that of CR-28 to CR-32 the text of the review of revision 1, that of CR-33 to CR-35 the text of its re-review, that of CR-36 to CR-38 the text of the review of revision 2, that of CR-39 to CR-44 the text of the review
-  of revision 3; their lines have moved since.
+  of revision 3, that of CR-45 to CR-50 the text of the re-review of the revision of 2026-12-14; their lines have moved since.
 - The specification is not in git yet, so no diff was possible: what changed was taken from the briefs and from the quotes of the findings. (Up to
   re-review 2. Revision 1 was read as a diff against commit `7f32341`, the approval of G2, revision 2 as a diff against `be11b82`, the second approval, revision 3 as a diff against `1cc0822`, the third.)
 - Statements on git itself rest on general knowledge and were neither run nor looked up here: that `git checkout <commit> -- <file>` also writes
@@ -34,17 +35,97 @@ lint of the whole change does.
 - Revision 2: again nothing was typed in a shell or sent to a guard. The record is committed now; its fact numbers (B-nnn) are quoted. What Git Bash makes of
   the texts in CR-36 and CR-37 is general knowledge, neither run nor looked up, and marked there.
 - Revision 3 and its re-review: nothing was typed in a shell or sent to a guard. Which git version a Linux release ships (CR-39) is general knowledge, not looked up.
+- Revision of 2026-12-14: the revision is not committed; it was read as `git diff` of the working tree against `88be84fe`. Nothing was run but the lint.
+  The results of C010-TS-621 and of the rows of C010-TS-230, C010-TS-615, C010-TS-619 and C010-TS-620 were worked out against the code of CHG-018 in
+  `src/hooks/guard-bash.ts` and `src/gate/commit.ts`, not run. The plan revision that runs beside this one was not read.
+- Fix check of CR-45 to CR-50: read in the working tree against the quotes of the findings, beside the plan revision. Nothing was run but the lint and the trace. The tests of CHG-020 that CR-51 quotes,
+  `tests/integration/chg020/C020-TS-125.test.ts` and `C020-TS-126.test.ts`, are untracked (`C020-T-006` is in progress), so their lines may still change; the scenarios of `C20/` that they follow are approved.
 
 ## Summary
-Open findings after the re-review of revision 3. CR-1 to CR-44 are resolved.
+Open findings after the fix check of CR-45 to CR-50. CR-1 to CR-50 are resolved; CR-51 is new.
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+
+## Fix check of CR-45 to CR-50 (2026-12-14)
+
+**Set.** CR-45 to CR-50 with their Refs and the places that the fixes touched: the Rationale of C010-REQ-214, C010-US-206, "One meaning per name" in `IF/free-text.md`, C010-TS-616 and C010-TS-617 (CR-45); C010-REQ-211,
+the glossary row "Acceptance list", C010-US-205, the row "What counts as an answer" in `IF/gate-delta.md` §6 and the OpenCode row of C010-TS-240 (CR-46); C010-REQ-411, C010-REQ-207, the glossary row "Cause that stops only the
+gate commit", the row of the walk in `IF/gate-delta.md` §3, the Fix of ERR-CLI-018 and C010-TS-221 (CR-47); the row `decision add` of `IF/sdd-cli-delta.md` and C010-TS-613 (CR-48); the Open items of C010-REQ-405 (CR-49);
+C010-TS-518, the Rationale of C010-REQ-505 and the note below C010-TS-621 (CR-50). Linked: the frontmatter. Read beside the plan revision, whose tasks build these places, and against `C20/` and the tests of CHG-020.
+
+**Result.** The six fixes hold and add no requirement; the count stays at 66. One major is new. It came up when the plan was read against the tests of CHG-020: §9.3 calls the rows of C020-TS-126 for the file form
+armed by CHG-010, but C010-IF-009 refuses their file before the text check, and the specification does not name that scenario as changed (CR-51).
+
+| Finding | Result |
+|---|---|
+| CR-45 | Resolved. The Rationale of C010-REQ-214, "One meaning per name" (`IF/free-text.md:85-90`), C010-US-206 and C010-TS-616 say the same: P-01's answer to the confirmation as `--note` with its question as `--source`, `--reason` in the conductor's own wording, never the text of the request, which stays in the logged question. Statement and Rationale agree now. C010-TS-616 has a step for the answer and one for the text of the request; C010-TS-617 shows the row with both labels |
+| CR-46 | Resolved. "What counts as an answer" takes a choice typed as the next message where the host keeps the text form, alone or with numbers (`IF/gate-delta.md:178`); C010-REQ-211, the glossary row and C010-US-205 say the same; the OpenCode row of C010-TS-240 names "one of the three choices, or both" |
+| CR-47 | Resolved by the second way of the suggestion. The rule holds for every entry, with its reason in the row of the walk (`IF/gate-delta.md:80`) and in C010-REQ-411: the walk stops every gate commit of the change, only P-01 can move the entry, and one move before the question keeps approval and commit together. The glossary row excludes the entry; the Fix of ERR-CLI-018 names the move first and offers the approval without `--commit` only for the other reasons (`IF/errors.md:55`); C010-TS-221 has the row of a file `HEAD` at the change root |
+| CR-48 | Resolved. The row gives `--reason` as "the conductor's reason beside the decision, optional for either author" (`IF/sdd-cli-delta.md:46`), and C010-TS-613 has the row "plain words of the conductor in a decision" |
+| CR-49 | Resolved by the second way of the suggestion. The Open items of C010-REQ-405 give the step before `sdd archive` (Delta `MODIFIED C020-REQ-104`, statement unchanged, the living entry as Evidence, by a correction of `10-spec`) and the case of the other order. C010-T-065 builds it; its second branch is CR-16 of the report on the plan |
+| CR-50 | Resolved. C010-TS-518 holds the whole text after "Allowed:" word for word and the words of D-002 (`CAP-05/acceptance.md:353-355`); the Rationale of C010-REQ-505 names C010-REQ-501 and C010-REQ-502 as the requirements that supersede the step; the note below C010-TS-621 gives the fourth command the reason of a compound command (`CAP-05/acceptance.md:391-392`) |
+
+**For G2.** CR-51 should be fixed in this revision. The cheaper way is a correction of C020-TS-126 in CHG-020 while `C020-T-006`, which writes its test, is still open: a file below `.sdd/` of the workspace changes no
+result of CHG-020. Otherwise this specification names the two rows as changed. Either way the plan follows (CR-13 of its report).
+
+**Checked without a finding.**
+- **C010-TS-617.** Its `--reason`, "revision requested outside a gate, confirmed by P-01 in Q-revise-01", is a text of the conductor; the CLI does not judge which reason it holds, so the scenario fits the Rationale of C010-REQ-214.
+- **The reason in the conductor's own wording.** A wording of an injected reason stands under the label of its true author, the conductor, and the text of the request stays where `--source` points. That answers the fault of
+  CR-45 without a third label, which would have been P-01's decision.
+- **C020-TS-122 to C020-TS-124** keep their codes under the order of C010-IF-009 §4, `gate record` without `--decision` included (ERR-CLI-003 before ERR-CLI-037).
+
+## Re-review (revision of 2026-12-14)
+
+**Reason.** The spec was reopened on 2026-12-14 with "D-002 to D-005 and the CHG-020 overlaps (P-01: Spec revision, gaps apart (Recommended))" (`../change.md`).
+
+**Set.** Changed: C010-IF-011 §1 and §5 (D-002, D-003); C010-REQ-505, C010-AC-505.1, C010-TS-621 (D-003); C010-REQ-411, C010-REQ-208,
+C010-IF-010 §5, C010-IF-006 §3, ERR-CLI-018, C010-TS-221, C010-TS-230, C010-TS-615, C010-TS-619, C010-TS-620 (D-004); C010-REQ-410, the glossary
+row "Gate commit", C010-TS-618 (D-005); C010-REQ-405, C010-REQ-211, C010-REQ-214, C010-REQ-602, C010-IF-001, C010-IF-009 §4, C010-IF-012 §1,
+`IF/errors.md` §1 and §3, C010-TS-240, C010-TS-268, C010-TS-616, C010-TS-617 (CHG-020); the new C010-REQ-117 with C010-AC-117.1 and C010-TS-609 to
+C010-TS-614; C010-CON-01, C010-CON-02, C010-CON-10; C010-US-102, C010-US-205, C010-US-206; `10-context/`, `40-domain/glossary-delta.md`,
+`IF/README.md`, the revised parts of `60-architecture/architecture.md`, C010-DOD-001 and DOD-G-04; `questions-log.md` round 6. Linked: the
+criteria, stories, components and DoD items C010-REQ-602, C010-US-203, C010-US-204, C010-US-207, C010-US-403, C010-US-405, C010-US-503, C010-COMP-001, C010-COMP-002, C010-COMP-006, C010-COMP-009, C010-COMP-012,
+C010-COMP-015, C010-DOD-001, C010-DOD-002, C010-DOD-004 and C010-DOD-005. Read against `C18/` (Scope, "Later, CHG-010"; Interfaces, "Refusal texts",
+"Summary after "Allowed:"", C018-IF-003), the living entries C018-REQ-101 to C018-REQ-107 and C018-TS-121 in `.sdd/_living/CAP-packaging-safety.md`
+and `.sdd/_living/CAP-cli-distribution.md`, and `C20/` (C020-REQ-104, C020-REQ-107, C020-REQ-108, C020-IF-003 §3, C020-IF-005, C020-IF-006 §4,
+C020-TS-132; Architecture notes, "Items for CHG-010's revision").
+
+**Result.** The four defects are resolved as their summaries ask, and every row of "Items for CHG-010's revision" that concerns the
+specification has its place. One major is new: on a scheduling host the reason of a revision request is recorded as the conductor's reason,
+which brings CR-13 back on Claude Code and in the Copilot package (CR-45). Five minors follow (CR-46 to CR-50). None needs a new requirement;
+66 requirement headings were counted, the limit of C010-CON-02.
+
+| Point of the brief | Result |
+|---|---|
+| D-002, the `Allowed:` part | Resolved. The text of C010-IF-011 §5 holds the summary of `C18/` word for word, `not install or serena-launch` and the agent folders included, and adds only `git tag`, `git branch` and the probes; no other place of the specification allows `serena-launch`. Which scenario holds the whole text once the step of C018-TS-121 is given up: CR-50 |
+| D-003, reasons of the bash guard | Resolved. C010-REQ-505 yields to rows 1 to 15 of the refusal texts, and C010-IF-011 §5, "Reasons of CHG-018 stand", says where each comes in the order. The ten rows of C010-TS-621 were worked out against `C18/` and the built `decideBash()` (`src/hooks/guard-bash.ts:876-895`): rule, row and placeholders agree, `git log \| grep x` with GUARD-BASH-002 and `--lang ts` before `.sdd` included. The evidence lines of the living entries are right |
+| D-004, order and message | Resolved. The walk comes first and ends the call alone; every other cause follows in one ERR-CLI-018, staged and ignored files only where git can make a commit. C010-REQ-411, C010-REQ-208, C010-IF-010 §5, C010-IF-006 §3, `IF/errors.md`, C010-COMP-006 and C010-COMP-009 say the same, and C010-TS-615, C010-TS-619 and C010-TS-620 test both parts. What the conductor does with the entry of the walk: CR-47 |
+| D-005, glossary row "Gate commit" | Resolved. The row is redefined by the list "Files" of C010-IF-010 §5, with `.sdd/_constitution/glossary.md:216` as evidence in C010-REQ-410, and C010-REQ-410 says why the walk still reads the whole change folder |
+| C010-REQ-410, review files changed since their registration | Holds. The statement now has the class that C010-IF-010 §3 and §5 already gave ("registered and not changed since"), and C010-TS-618 shows both cases |
+| Items of CHG-020 for the specification | All placed: the clock verb (C010-REQ-405, whose statement equals C020-REQ-104 word for word: CR-49); P-01's answer to the confirmation as `--note` of `change revise` (C010-REQ-214, C010-IF-009: CR-45); ERR-CLI-037 in the paragraph after the table of C010-IF-006 §3; the options of the four commands and the column "Mark" (C010-IF-009 §4, C010-IF-001, C010-CON-10); row A0 before this table in C010-IF-012 §1; the plain-text rows (C010-REQ-211, C010-IF-006 §6: CR-46); the number of ERR-CLI-037 (`IF/errors.md` §1). The order "text files, required options, text check" is the one that C020-IF-005, "Place", sets for the time after CHG-010 |
+| C010-REQ-117 | One outcome; the EARS form fits; its terms are those of the Domain notes of CHG-020, which the glossary delta names; the matching is that of C020-IF-003 §3 (`White_Space`, `Cc`, `Cf`). The 40 example rows of C010-TS-609 to C010-TS-614 agree with C010-IF-009 §4, "Order" and "Rows left out". The `--reason` of `decision add` that four rows use: CR-48 |
+| Q-textcheck-01, Q-limit-02 | Logged with P-01's answers, and C010-REQ-117 and C010-CON-02 follow them. Q-textcheck-01 is marked material with two candidates considered, fewer than the four or five of the options method; both options were put to P-01, so it is no finding of the specification, but the conductor may say it at G2 |
+| Known item, row `decision add` | CR-48 |
+| Lint | 14 errors: TR-06 for C010-REQ-117 and TR-08 for C010-TS-609 to C010-TS-621, which the plan revision closes; nothing else |
+
+**For G2.** CR-45 should be fixed in this revision: it is a sentence of the Rationale of C010-REQ-214, one of `IF/free-text.md` and two rows
+of C010-TS-616, and left open it reaches the conductor's text through C010-T-028. CR-46 and CR-48 are a few words each and best go with it.
+CR-47, CR-49 and CR-50 can go with it or into the plan. P-01 should hear one point that is no finding: on Claude Code and in the Copilot
+package his own `/architect:revise` counts only once he confirms it through the question tool (C020-REQ-108); how its text is labelled then
+is CR-45.
+
+**Checked without a finding.**
+- **Codes.** `ERR-CLI-024` to `ERR-CLI-036` stay this change's and ERR-CLI-037 is CHG-020's, as C020-IF-005, "Codes", says; exit code 2 for ERR-CLI-037 agrees in C010-IF-001 and `C20/`.
+- **Readers of the agent tables.** C010-IF-012 §1 reads C001-IF-09, row A0 of C020-IF-001 and then its own table, which has no row A0, as the row of C010-T-027 in "Items for CHG-010's revision" asks.
+- **Context.** Each row of "What CHG-018 and CHG-020 deliver" in `10-context/current-state.md` names the rule that stands and the requirement of CHG-010 that names it; C010-CON-01 gives the order of building.
+- **IDs of the new scenarios.** C010-TS-609 to C010-TS-621 stand in CAP-01, CAP-02, CAP-04 and CAP-05 with numbers of the block 6. The lint accepts them and the meaning is clear, so it is no finding.
+- **Example of `gate show`.** `IF/gate-delta.md:114-115` still counts 65 requirements; it is an example of the output, not a count of this change.
 
 ## Revision 3, re-review
 
-**Set.** CR-39 to CR-44 with their Refs (frontmatter), and the two new rows of `10-context/current-state.md`. Read as a diff against `1cc0822`, and against C010-ADR-003, C010-T-001, C010-T-002, C010-T-022 to C010-T-024 and C010-T-028 of the plan.
+**Set.** CR-39 to CR-44 with their Refs, and the two new rows of `10-context/current-state.md`. Read as a diff against `1cc0822`, and against C010-ADR-003, C010-T-001, C010-T-002, C010-T-022 to C010-T-024 and C010-T-028 of the plan.
 
 **Result.** The six fixes hold and brought no new fault. No requirement was added and no statement of a requirement changed.
 
@@ -628,6 +709,74 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 - **Suggested fix:** "session cap of C010-DOD-007" in the test kinds of C010-CAP-01. In the Method of C010-NFR-202 add the two cases.
 - **Status:** resolved — `CAP-01/acceptance.md:21` names C010-DOD-007, and the Method of C010-NFR-202 has both cases, so that it covers the twelve of C010-TS-441
 
+### CR-45 — On a scheduling host the reason of a revision request is recorded as the conductor's reason, and CR-13 comes back
+- **Severity:** major
+- **Refs:** C010-REQ-214, C010-TS-616, C010-TS-268, C010-IF-009, C010-US-206
+- **Evidence:** The statement: "with P-01's complete answer unchanged as P-01's words and text of its own only as the conductor's reason" — `CAP-02/requirements.md:139`. The revised Rationale: "passes it as `--note` of `sdd change revise` with that ID as `--source`, while `--reason` keeps the reason that the request gave and the question showed, the conductor's reason" — `CAP-02/requirements.md:140`; the same in the contract, "`--reason` keeps the reason that the question showed" — `IF/free-text.md:88-89`, and in two rows of the text scenario, ""--reason" of "sdd change revise" keeps the reason that the request gave and the question showed" — `CAP-02/acceptance.md:806`, `:808`. The question shows "the reason as the request gave it", and the record takes "the reason that the question showed, verbatim" — `C20/:1362`, `:1365-1366` (C020-IF-006 §4 points 2 and 3). The request is "`/architect:revise` or the same request in words", and "P-01's own `/architect:revise` is confirmed too" — `C20/:1357-1359`. Only the host that keeps the text form keeps the old rule: "the conductor's reason holds only text of the conductor, and never P-01's sentence" — `CAP-02/acceptance.md:793`.
+- **Why it matters:** On Claude Code and in the Copilot package every revision outside a gate now takes this way. When P-01 types `/architect:revise 10-spec` with his reason, the Gate log row and the decision entry show his sentence under "Conductor's reason", which is the fault of CR-13: "their rows would read "Conductor's reason" over P-01's own sentence". When the request was injected, its words stand as the conductor's. Either way the label is wrong, against C010-GOAL-04 (who decided what). The statement and its Rationale now ask for two different texts, and C010-T-028 will follow the Rationale, since C010-TS-616 checks that one.
+- **Suggested fix:** Keep the statement. On a scheduling host let `--reason` hold the conductor's own words on the request, for example "revision requested outside a gate, confirmed by P-01 in Q-…", while the words of the request stay in the logged question that `--source` names. Correct the Rationale, the sentence in `IF/free-text.md` and the second and fourth rows of C010-TS-616, and add to C010-TS-616 that the text of the request is not passed as `--reason`. If P-01 wants the words of the request in the Gate log, that needs a third label in the row and the entry, which is his decision.
+- **Status:** resolved — the Rationale of C010-REQ-214, "One meaning per name" (`IF/free-text.md:85-90`), C010-US-206 and C010-TS-616 give P-01's answer to `--note` with its question as `--source` and the conductor's own wording to `--reason`, never the text of the request, which stays in the logged question; C010-TS-616 has a step for the answer and one for the text of the request, and C010-TS-617 shows the record
+
+### CR-46 — "What counts as an answer" leaves out a choice typed on the host that keeps the text form
+- **Severity:** minor
+- **Refs:** C010-REQ-211, C010-REQ-217, C010-IF-006, C010-TS-240
+- **Evidence:** "one given choice, given where the wiring section of the host lets an answer count (C020-IF-006 §2): exactly one of the three, through the question tool, or numbers alone in plain text where the host keeps the text form" — `IF/gate-delta.md:178`. The row above says that on that host "P-01 gives the numbers of the entries that he accepts, one of the choices, or both" — `IF/gate-delta.md:177`. CHG-020 keeps a typed decision there: "the OpenCode gate-protocol at the final commit says that a gate decision counts through the "question" tool or as the next message after the text form" — `C20/:805` (C020-TS-132).
+- **Why it matters:** Read as written, a typed `Revise`, `Stop` or `3, Go on` on OpenCode is no decision: the conductor asks the same list again, and P-01 reaches Revise and Stop there only through the question tool. Read with the row above, it counts. The conductor text of the OpenCode package has to pick one, and no row of C010-TS-240 decides it.
+- **Suggested fix:** "exactly one of the three, through the question tool or, where the host keeps the text form, also typed; or numbers alone in plain text there". Add to the OpenCode row of C010-TS-240 that a typed choice counts there.
+- **Status:** resolved — "What counts as an answer" takes a choice typed as the next message where the host keeps the text form, alone or with numbers (`IF/gate-delta.md:178`); C010-REQ-211, the glossary row "Acceptance list", C010-US-205 and the OpenCode row of C010-TS-240 say the same
+
+### CR-47 — The entry of the walk holds the gate question back also where no approval covers it, and ERR-CLI-018 still offers the approval without `--commit`
+- **Severity:** minor
+- **Refs:** C010-REQ-411, C010-REQ-207, C010-IF-006, C010-IF-010, C010-TS-221, C010-TS-620
+- **Evidence:** For the entry of the walk: "not asked. No agent may move or write such a name (C018-REQ-106), and an approval before would cover the files of an entry in the folder of the phase, which moving them out would then change." — `IF/gate-delta.md:80`; the same in C010-REQ-411, the entry "keeps the gate question back, as the changed phase does" — `CAP-04/requirements.md:125`. The walk reads the whole change folder, and C010-TS-620 refuses "a file "HEAD" at the root of change 002", which "is no file that the gate commit takes and is refused all the same" — `CAP-04/acceptance.md:798`, `:802-803`. The fix of the code, revised in this revision: "Remove the cause and run the command again, or approve without `--commit`" — `IF/errors.md:55`. The hash counts "Every file of the phase folder and its subfolders" — `IF/approval-record.md:30`.
+- **Why it matters:**
+  1. An entry at the change root, in `reviews/` or in the folder of a phase that is not approved is covered by no approval, yet the conductor holds the gate question until P-01 moves it; for the other causes that stop only the commit the choice stays his (C010-IF-006 §3).
+  2. P-01, or the implementer, who reads the refusal in a terminal is offered the approval without `--commit` also for a file `HEAD` in the folder of the phase. He approves, moves the file out as row 19 tells him, and the phase is stale: the case that the reason above wants to avoid.
+- **Suggested fix:** Limit "not asked" to an entry, or a folder that cannot be read, inside a folder that the approval covers, and mark the others as causes that stop only the gate commit; or keep the rule for every entry and give that reason in the row. Let the fix name the move first, for example "Move a named entry out of the change folder, or remove the cause, and run the command again; …".
+- **Status:** resolved — the rule holds for every entry, with its reason in the row of the walk (`IF/gate-delta.md:80`) and in C010-REQ-411; the glossary row "Cause that stops only the gate commit" excludes the entry; the Fix of ERR-CLI-018 names the move first and offers the approval without `--commit` only for the other reasons (`IF/errors.md:55`); C010-TS-221 has the row of a file `HEAD` at the change root
+
+### CR-48 — The row of `decision add` does not name `--reason`, which C010-REQ-117 and its scenarios use
+- **Severity:** minor
+- **Refs:** C010-REQ-117, C010-REQ-107, C010-REQ-110, C010-IF-001, C010-TS-609, C010-TS-611, C010-TS-613
+- **Evidence:** The synopsis: "sdd decision add <NNN> --by P-01|conductor [--decision <line>] [--ref <ID>] [--reason <text>] [--note <text>] [--source <place>]…" — `IF/sdd-cli-delta.md:25`. The row: "exactly one of `--decision` (one sentence) and `--ref` (the ID of a DEC or ADR file that the workspace defines); `--by`; for P-01 `--note` and one `--source <Q-id>`; for the conductor at least one `--source`" — `IF/sdd-cli-delta.md:46`. C010-IF-009 §4 marks "| `decision add` | `--note`, `--reason` | many | state log | yes |" — `IF/free-text.md:77`, and three rows of C010-TS-609 and C010-TS-611 give `--reason` to `decision add --by conductor` — `CAP-01/acceptance.md:927`, `:928`, `:960`.
+- **Why it matters:** The implementer cannot tell whether `--reason` is required for the conductor or optional, and whether it is refused for P-01, as `--note` is for another author in `item set`. The rows of C010-TS-609 to C010-TS-612 pass by the text check alone; C010-TS-613 has no call of `decision add` with plain text of the conductor, so a wrong choice shows in no scenario.
+- **Suggested fix:** Name `--reason` in the row, for the conductor (required or optional) and for P-01 (allowed or refused). Add a row with plain words of the conductor for `decision add` to C010-TS-613.
+- **Status:** resolved — the row gives `--reason` as "the conductor's reason beside the decision, optional for either author" (`IF/sdd-cli-delta.md:46`), and C010-TS-613 has the row "plain words of the conductor in a decision"
+
+### CR-49 — After both archives two living requirements state the clock verb, and no text says what happens then
+- **Severity:** minor
+- **Refs:** C010-REQ-405, C010-US-403, C010-AC-405.1, C010-CON-01
+- **Evidence:** "**Delta:** ADDED (built by CHG-020: C020-REQ-104 states it word for word)" — `CAP-04/requirements.md:51`; "the statement stays word for word that of C020-REQ-104, so that the two living entries say the same" — `CAP-04/requirements.md:54`. C020-REQ-104 is "**Delta:** ADDED" as well — `C20/:205`. The change has a place for such links that a Delta cannot hold yet: "Requirements of CHG-004 and CHG-013 that CHG-010 limits without a Delta. […] the limit stands here and is carried into the living text at the archive of CHG-010" — `10-context/current-state.md:55-56`.
+- **Why it matters:** Each archive adds its entry, so the living specification holds one behaviour twice under two IDs, against "one fact lives in one place". The next change of the clock verb has to find and modify both, and nothing in the living text points from one to the other.
+- **Suggested fix:** Name the pair in `10-context/current-state.md` beside the limits without a Delta, with the step for the archive of CHG-010: once CHG-020 is archived, the Delta of C010-REQ-405 becomes `MODIFIED C020-REQ-104` with the same statement, so that one living entry is left (C001-REQ-915) and C010-US-403 and C010-AC-405.1 keep their links. Or give C010-REQ-405 an Open item that says the same.
+- **Status:** resolved — the Open items of C010-REQ-405 give the step before `sdd archive` and the case of the other order (`CAP-04/requirements.md:58`); C010-T-065 builds it, and its second branch is CR-16 of the report on the plan
+
+### CR-50 — The step of C018-TS-121 is given up for a scenario that checks only part of the text, and two sentences say more than holds
+- **Severity:** minor
+- **Refs:** C010-REQ-505, C010-REQ-501, C010-REQ-502, C010-TS-518, C010-TS-621, C010-IF-011
+- **Evidence:**
+  1. "from then on that text is the one of C010-IF-011 §5 for the caller, which C010-TS-518 checks. This statement supersedes that step" — `CAP-05/requirements.md:76`. C010-TS-518 checks only that the list "holds the git forms and probes of C010-REQ-501 that this caller gets, and <gh>" — `CAP-05/acceptance.md:353`; no step looks at the parts that D-002 is about (`not install or serena-launch`, the agent folders). The statement of C010-REQ-505 says nothing on the list, and `10-context/current-state.md:85` gives the step to "C010-REQ-501, C010-REQ-502; C010-TS-518".
+  2. Below C010-TS-621: "Without the row of CHG-018 the first five commands would get one of them, as in C010-TS-517 (`v2`, `curl`, a run number, `grep`," — `CAP-05/acceptance.md:386`. There `git log \| grep x` gets the reason of a compound command, rule GUARD-BASH-002 — `CAP-05/acceptance.md:344`, which is none of the three forms.
+- **Why it matters:** Point 1: once the step of C018-TS-121 is given up, no scenario fails when a later edit brings back `serena-launch … only with --user-data`; only the test row of `60-architecture/architecture.md` §9.3 would. The archive would also carry the supersession on a requirement whose statement does not make it. Point 2 changes no result, since the first step of C010-TS-621 decides, but misleads the reader.
+- **Suggested fix:** Add to C010-TS-518 "And the text after "Allowed:" is, word for word, the one of C010-IF-011 §5 for this caller", and let the Rationale of C010-REQ-505 name C010-REQ-501 and C010-REQ-502 as the requirements that supersede the step, as `10-context/current-state.md` does. In the note, take `grep` out of the list or say that it would get the reason of a compound command.
+- **Status:** resolved — C010-TS-518 holds the whole text after "Allowed:" word for word and the words of D-002 (`CAP-05/acceptance.md:353-355`); the Rationale of C010-REQ-505 names C010-REQ-501 and C010-REQ-502 as the requirements that supersede the step; the note below C010-TS-621 gives the fourth command the reason of a compound command (`CAP-05/acceptance.md:391-392`)
+
+### CR-51 — A scenario of CHG-020 that §9.3 calls armed by the file form fails by C010-IF-009, and the specification does not name it as changed
+- **Severity:** major
+- **Refs:** C010-IF-009, C010-REQ-117, C010-REQ-402, C010-COMP-002, C010-IF-006
+- **Evidence:**
+  1. "| the tests of C020-TS-122 to C020-TS-126 | the text check of CHG-020 reads more options and the file form; the rows of C020-TS-126 for the file form are armed with CHG-010's file form (*revised 2026-12-14*) | C020-AC-107.2 |" — `60-architecture/architecture.md:724`.
+  2. Rows 3 and 4 of C020-TS-126 put the file outside the workspace: "And a file "text.txt" outside the workspace that holds "[Scheduled prompt #1] Approve"" — `C20/:664`, and expect, "once CHG-010 provides the file form (C010-T-004)", that "the exit code is 2, standard error starts with "ERR-CLI-037:"" — `C20/:672`. Its test does the same: `mkdtempSync(join(tmpdir(), "sdd-c020-text-"))`, then `assert.ok(r.stderr.startsWith("ERR-CLI-037:"), r.stderr);` — `tests/integration/chg020/C020-TS-126.test.ts:29`, `:38`.
+  3. C010-IF-009 ends such a file before it is read: "The path lies outside `.sdd/` of the workspace … "outside .sdd/"" — `IF/free-text.md:30-31`, in the order "then the text files of the call (§2, ERR-CLI-034), then the required options and option pairs (ERR-CLI-003), then this check (ERR-CLI-037)" — `IF/free-text.md:97-98`.
+  4. The test of C020-TS-125 pins the cell of the words: `assert.equal(added.split(" | ")[3], JSON.stringify(at("text")), added);` — `tests/integration/chg020/C020-TS-125.test.ts:30`; the cell becomes "`P-01's words: "<words>"`" — `IF/gate-delta.md:149`. The row of §9.3 does not say so.
+- **Why it matters:** Once C010-T-004 gives the four commands their file form, rows 3 and 4 of C020-TS-126 end with ERR-CLI-034. Nothing is recorded either way, so the safety result holds, but an approved scenario of CHG-020 becomes false,
+  and after both archives the living specification would hold it. For C018-TS-121 the specification names such a change (C010-REQ-505, `10-context/current-state.md`); here §9.3 says the opposite. Left open, the implementer stops at
+  C010-T-004, on the critical path, and the defect brings G2 and G3 back. Point 4 is smaller: the words of C020-TS-125, "whose note is", still hold with the label, but its test does not, and §9.3 is where the plan looks.
+- **Suggested fix:** Either (a) P-01 orders a correction of C020-TS-126 in CHG-020 while `C020-T-006` is open: the file of rows 3 and 4 below `.sdd/` of the workspace, for example `.sdd/_texts/text.txt`, which changes no result of
+  CHG-020; or (b) name rows 3 and 4 of C020-TS-126 in `10-context/current-state.md` beside C018-TS-121, with the file below `.sdd/_texts/` and ERR-CLI-034 "outside .sdd/" for a file outside. In both cases let the row of §9.3 name
+  what changes in the two tests: the place of the file in C020-TS-126 and the label of the cell in C020-TS-125.
+- **Status:** open
+
 ## Points of the brief (first critique)
 | Point | Result |
 |---|---|
@@ -640,49 +789,63 @@ or in the wording of a requirement; none needs a new requirement. That matters, 
 | Answers of P-01 that work against each other | Q-majors-01 and Q-fixedmajors-01 with Q-cap-01 of CHG-004 (CR-3); Q-approval-01 with Q-records-01 (CR-2, CR-9) |
 
 ## Rubric
-Results after the re-review of revision 3. "Was" names resolved findings; rows outside the sets of the re-reviews and of the revisions keep their earlier result.
+Results after the fix check of CR-45 to CR-50. "Was" names resolved findings; rows outside the sets of the re-reviews and of the revisions keep their earlier result.
 
 | Rubric | Item | Result |
 |---|---|---|
 | stories | S1 Persona is a defined P-ID | pass: P-01, P-02, P-05 |
 | stories | S2 Value or outcome stated | pass: each names its goal |
 | stories | S3 INVEST | pass |
-| stories | S4 At least one requirement | pass: lint TR-01 |
+| stories | S4 At least one requirement | pass: lint TR-01; C010-REQ-117 stands in C010-US-102 and C010-US-206 |
 | stories | S5 Out of scope stated | pass: C010-US-503 now leaves the reason for a rewritten word to CHG-013 |
-| stories | S6 Traces to the ideation | pass |
-| requirements | R1 Singular outcome | pass; was CR-17 |
+| stories | S6 Traces to the ideation | pass: C010-REQ-117 traces to C010-GOAL-04 through its two stories |
+| requirements | R1 Singular outcome | pass; was CR-17. C010-REQ-117 and the revised C010-REQ-411 have one outcome each |
 | requirements | R2 Testable | pass: duties of agents have an eval or a text scenario |
-| requirements | R3 Unambiguous | pass; was CR-18, CR-20, CR-24, CR-28, CR-34, CR-41. The rule of row 3 and the form in C010-IF-011 §5 have one reading each |
+| requirements | R3 Unambiguous | pass; was CR-18, CR-20, CR-24, CR-28, CR-34, CR-41, CR-46. The rule of row 3 and the form in C010-IF-011 §5 have one reading each |
 | requirements | R4 EARS pattern | pass |
 | requirements | R5 Implementation-free | pass: names and forms stand in the interfaces |
-| requirements | R6 Complete | pass; was CR-3, CR-5, CR-6, CR-8, CR-13, CR-18, CR-23, CR-25, CR-27, CR-28, CR-35, CR-36, CR-37, CR-42 |
-| requirements | R7 Consistent | pass; was CR-1, CR-2, CR-4, CR-7, CR-9 to CR-12, CR-14 to CR-16, CR-22, CR-26, CR-29, CR-33, CR-41, CR-43 |
+| requirements | R6 Complete | pass; was CR-3, CR-5, CR-6, CR-8, CR-13, CR-18, CR-23, CR-25, CR-27, CR-28, CR-35, CR-36, CR-37, CR-42, CR-48 |
+| requirements | R7 Consistent | CR-51; was CR-1, CR-2, CR-4, CR-7, CR-9 to CR-12, CR-14 to CR-16, CR-22, CR-26, CR-29, CR-33, CR-41, CR-43, CR-45, CR-47. C010-REQ-505, C010-REQ-411 and C010-REQ-410 agree with C018-REQ-101 to C018-REQ-107 and the refusal texts of CHG-018 |
 | requirements | R8 Feasible | pass; was CR-39, CR-40. Text encodings, shell rows and the `gh` alias have a test before they are relied on |
-| requirements | R9 Necessary | pass; was CR-21. Row 3 is the one refusal of its own in C010-REQ-506, the rest is the way out |
+| requirements | R9 Necessary | pass; was CR-21. C010-REQ-117 rests on Q-textcheck-01 |
 | requirements | R10 Measurable values carry units | pass |
-| requirements | R11 Delta and evidence | pass; was CR-19. C010-REQ-501 cites C002-REQ-503, which CHG-013 leaves as it is |
+| requirements | R11 Delta and evidence | pass; was CR-19, CR-49. The new evidence of C010-REQ-208, C010-REQ-410, C010-REQ-411 and C010-REQ-505 points to the right living entries |
 | requirements | R12 Priority set and consistent | pass |
 | NFRs | N1 Category | pass |
 | NFRs | N2 Metric with unit | pass |
 | NFRs | N3 Threshold | pass: C010-NFR-201 and C010-NFR-301 name what the corpus of CHG-013 already counts |
 | NFRs | N4 Feasible method and environment | pass; was CR-30, CR-44. The corpus has the case of CR-1 |
 | NFRs | N5 Covered by a DoD item | pass |
-| acceptance | A1 Criterion and scenario for every requirement | pass: lint TR-02, TR-03 |
-| acceptance | A2 Observable and concrete | pass; was CR-32. The rows of C010-TS-519 that CR-36 to CR-38 and CR-40 brought were worked out again, none is wrong |
+| acceptance | A1 Criterion and scenario for every requirement | pass: lint TR-02, TR-03; C010-AC-117.1 has six scenarios |
+| acceptance | A2 Observable and concrete | pass; was CR-32, CR-50. The rows of C010-TS-609 to C010-TS-621 were worked out again, none is wrong |
 | acceptance | A3 One behaviour per scenario | pass |
-| acceptance | A4 Error and abuse cases | pass; was CR-1, CR-7, CR-10, CR-12, CR-15, CR-18, CR-22, CR-23, CR-24, CR-26, CR-28, CR-29, CR-33 to CR-38, CR-40, CR-41 |
-| acceptance | A5 `n/a` cells justified | pass: the coverage cells of C010-REQ-407 and C010-REQ-410 name the new rows |
+| acceptance | A4 Error and abuse cases | pass; was CR-1, CR-7, CR-10, CR-12, CR-15, CR-18, CR-22, CR-23, CR-24, CR-26, CR-28, CR-29, CR-33 to CR-38, CR-40, CR-41. C010-TS-612 and C010-TS-620 hold the refusals in their order |
+| acceptance | A5 `n/a` cells justified | pass: the coverage cells of C010-REQ-117, C010-REQ-410 and C010-REQ-411 name the new rows |
 | domain, interfaces, architecture | D1 Entities with owner and invariants | pass: the change questions log has an owner, its invariants are stated as none |
 | domain, interfaces, architecture | D2 Lifecycles complete | pass; was CR-10, CR-27. The schema was read again against the tables and agrees |
-| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass; was CR-1, CR-7, CR-22, CR-25, CR-27, CR-41, CR-42. C010-IF-011 fits the options, the order and the reasons of C013-IF-001, and its §5 gives one form for each text that row 3 refuses |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass; was CR-1, CR-7, CR-22, CR-25, CR-27, CR-41, CR-42, CR-46, CR-48. ERR-CLI-018 and ERR-CLI-037 name their reasons in the order of C010-IF-010 §5 and C010-IF-009 §4 |
 | domain, interfaces, architecture | D4 Components with ID and requirements | pass; was CR-31 |
-| domain, interfaces, architecture | D5 Decisions recorded | pass; was CR-39. The minimum version of git is left for repositories with a `pre-commit` hook, and P-01 hears it at G2; the choices of the architect (chain with head, own index) stand in the ADRs of the plan |
-| DoD and index | O1 Every requirement and NFR covered | pass: lint TR-05 |
+| domain, interfaces, architecture | D5 Decisions recorded | pass; was CR-39. The minimum version of git is left for repositories with a `pre-commit` hook, and P-01 hears it at G2; the choices of the architect (chain with head, own index) stand in the ADRs of the plan; the extension of the text check is Q-textcheck-01 |
+| DoD and index | O1 Every requirement and NFR covered | pass: lint TR-05; C010-DOD-001 covers C010-REQ-117 |
 | DoD and index | O2 Evidence types fit | pass |
-| DoD and index | O3 Global items referenced | pass |
+| DoD and index | O3 Global items referenced | pass: DOD-G-04 names the row of ERR-CLI-037 and the column "Mark" |
 | DoD and index | X1 Index is navigation only | pass |
 
 ## Why no further findings
+**Fix check of CR-45 to CR-50,** which has one new finding:
+
+- **Stories.** C010-US-205 and C010-US-206 changed in their notes only. Persona, value, requirements and the trace to the ideation stand, and the new sentences say what C010-REQ-211 and C010-REQ-214 say.
+- **Requirements.** The fixes changed Rationales and an Open item (C010-REQ-214, C010-REQ-211, C010-REQ-411, C010-REQ-505, C010-REQ-405); no statement gained an outcome, so R1, R2, R4, R10 and R12 stand. The new sentences were
+  read against C020-IF-006 §4, C018-REQ-106 and C018-REQ-107 and contradict none of them. The Open item of C010-REQ-405 uses the correction path of C004-REQ-301 for an edit that adds no ID and changes no behaviour, which fits its criteria.
+- **NFRs.** No NFR was touched.
+- **Acceptance.** Each new or changed row (the ninth of C010-TS-221, the OpenCode row of C010-TS-240, the steps of C010-TS-518 and C010-TS-616, the sixth row of C010-TS-613, the note below C010-TS-621) states one observable result,
+  and each was worked out against the text that it reads or the command that it runs.
+- **Domain, interfaces, architecture.** The glossary rows "Acceptance list" and "Cause that stops only the gate commit", `IF/free-text.md` §4, `IF/gate-delta.md` §3 and §6, `IF/errors.md` and `IF/sdd-cli-delta.md` say the same as
+  the requirements. The one gap is the row of §9.3 and the scenario of CHG-020 behind it (CR-51).
+- **DoD and index.** No item changed; C010-DOD-001 and C010-DOD-002 cover the changed rows by capability.
+
+**Re-review of the revision of 2026-12-14,** which has six findings. What it checked without a finding stands in its own section, "Checked without a finding".
+
 **Re-review of revision 3,** which has no new finding:
 
 - **Stories.** C010-US-404, C010-US-405 and C010-US-504 were not edited, and none of them speaks of a git version, a warning or a text with a `:`.

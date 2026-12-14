@@ -9,7 +9,7 @@ status: draft
 
 The existing tests, benches, evals and checks that reach the code and the texts of `blast-radius.md`. The spec names the tests that the
 change reaches in architecture §9.3; this file cites them, adds what this step found (the pins that §9.3 does not name), and gives the
-commands to run per area. It continues the numbering at E-245 (blast radius E-201 to E-244).
+commands to run per area. It continues the numbering at E-245 (blast radius E-201 to E-244); the refresh at `997780ad` (section 1, last bullet) adds E-294 to E-303.
 
 ## 1. Method and disclosures
 
@@ -25,6 +25,11 @@ commands to run per area. It continues the numbering at E-245 (blast radius E-20
   every source edit.
 - Names of tests, scenarios and tasks of earlier changes stand in backticks: they are file names here, not references of this change.
 - No test, bench or eval was run and no source file was edited.
+- **Refresh at `997780ad`.** The revised plan adds the tests of CHG-018 (archived, `d62f5116`) and of CHG-020 (`C020-T-001` to `C020-T-005` done, `C020-T-006` in progress) that
+  its tasks edit or must leave green. ripwire is absent (exit 127) and Serena answered `find_referencing_symbols` (E-283, E-286); the set is Grep and `git grep` read by
+  hand, as before. Entries E-294 to E-303 are new; lines of E-245 to E-269 are those of `c5159ac` unless a row says `997780ad`. The tests that CHG-020 plans but has not
+  committed (`C020-TS-109`, `C020-TS-116`, `C020-TS-122` to `C020-TS-126`, `C020-TS-129`, `C020-TS-130`, `C020-TS-132`, `C020-TS-134`, `C020-TS-137`, the runner test) are named from
+  `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` ("Test mapping") and carry that disclosure.
 
 ## 2. Commands
 
@@ -45,6 +50,7 @@ All commands run from the repository root. `C013 closing steps` is the list "Clo
 | Target structure checks | `node scripts/check/targets/run.mjs` | `TGT-SIZE-001`, `TGT-TOOLS-001`; needs `dist/` from the generate step |
 | Generated packages | `npm run generate -- --target copilot --target opencode` | `ERR-GEN-001`, `ERR-GEN-002` (anchor moved), `ERR-GEN-004` (permission table differs from the rules), `ERR-GEN-007` |
 | Corpus replay | `npm run replay -- suite`, then the four replays of the `C013 closing steps` | the replay is not part of `npm test`; each guard commit regenerates the four reports under `docs/releases/{copilot,opencode}/0.0.1/` |
+| Rules of CHG-018 and CHG-020 | `node scripts/test.mjs chg018 chg020 unit/gate unit/io unit/hooks` | the tests that stay unedited (section 4): the walk of the gate commit, the refusal rows, the clock verb, the schedule guard, the hook entry, the text check; `chg020` also holds `rows.ts`, which reads the Examples of the spec of CHG-020 at run time (E-297) |
 | Aggregate gate | `npm run check` | typecheck, plugin validate, build, tests, fixtures, encoding, structure, targets, tarball, coverage (85 % lines, 75 % branches over `src/`; skipped on Node 20) |
 | Benches | `node bench/guards.mjs`, `node bench/lint.mjs`, `node bench/lint-quick.mjs`, `node bench/mcp-refusals.mjs`, `node bench/faults.mjs` | `C010-DOD-018` names the first three; the thresholds are 300 ms (guards, p95 over 50 hook inputs), 5 s and 800 ms (lint, quick lint on `fx-large`) |
 | Paid evals | `npm run eval` per case file, with the caps of section 6 | never per task except where the plan says |
@@ -56,7 +62,7 @@ the rows that architecture §9.3 names; the others were found in this step and a
 
 | Test | What it holds | What it needs | Component | In §9.3 |
 |---|---|---|---|---|
-| `tests/integration/cli/frontend.test.ts:20-21`, `:25-39`, `:41-60`, `:74-84`, `:86-109` | lists of the `errors.md` and CLI contract files of CHG-001, CHG-002 and CHG-004; `PENDING_CODES`, `PENDING_COMMANDS`, `PENDING_OPTIONS`; catalogue equal to the rows both ways (E-245) | list `specFile("010", …)` for `errors.md` and `sdd-cli-delta.md`; the fourteen new codes (`ERR-CLI-024` to `ERR-CLI-036`, `WARN-CLI-005`) and the seven new commands start in the `PENDING_*` maps and leave them with their tasks; take message and fix from §3 of the CHG-010 `errors.md` for `ERR-CLI-012` and `ERR-CLI-018`; read the second synopsis block | C010-COMP-001 | yes |
+| `tests/integration/cli/frontend.test.ts:21-22`, `:26-34`, `:36-60`, `:71-104` (lines of `997780ad`, E-245, E-298) | lists of the `errors.md` and CLI contract files of CHG-001, CHG-002, CHG-004 and, since `C020-T-004`, the `spec.md` of CHG-020 (`ERRORS_MD`, `SDD_CLI_MD`); `PENDING_CODES`, `PENDING_COMMANDS`, `PENDING_OPTIONS`, all three empty; catalogue equal to the rows both ways | list `specFile("010", …)` for `errors.md` and `sdd-cli-delta.md` beside the CHG-020 entry; the fifteen new codes (`ERR-CLI-024` to `ERR-CLI-036`, `WARN-CLI-005`, `WARN-CLI-006`) and the six new commands (not `now`, which is built) start in the `PENDING_*` maps and leave them with their tasks; take message and fix from §3 of the CHG-010 `errors.md` for `ERR-CLI-012` and `ERR-CLI-018`; `ERR-CLI-037` keeps the row of CHG-020 until C010-T-021 widens its condition (C010-T-003 step 2: its own list); read the second synopsis block; the row `now` stands as built (C010-T-003) | C010-COMP-001 | yes |
 | `tests/guards/writing-commands.test.ts:22-27`, `:36-40`, `:87-113` | `PENDING_*` maps; the §1.2 tables of CHG-002 and CHG-004; three corpus cases per `cwd` row (E-246) | add the table of `hooks-contract-delta.md` of CHG-010 (six names: `review register`, `item set`, `decision add`, `defect update`, `gate constitution`, `commit`; `now` has none); 18 corpus cases | C010-COMP-001, C010-COMP-012 | yes |
 | `tests/integration/cap08/TS-801.test.ts:30`, `:35` | the summary lines `Files (n): <list>` and `Critic: 0 blocker · 1 major (CR-1) · 0 minor` (E-247) | the lines of C010-IF-006 §4; lines `Open markers`, `Stale`, `Lint`, `IDs` stay, and `Coverage` gets a label of its own for each `TR-05` | C010-COMP-006 | yes |
 | `tests/integration/cap08/TS-808.test.ts:9`, `TS-810.test.ts:11`, `TS-805.test.ts:48` | waiving an ID alone; waivers in `change.md` and `registry.json`; approval needs a note | item `TR-03:<ID>`; waivers in the state log; `--note` as P-01's words | C010-COMP-006 | yes |
@@ -66,14 +72,17 @@ the rows that architecture §9.3 names; the others were found in this step and a
 | `tests/integration/cap08/TS-806.test.ts:20`, `tests/integration/chg005/C005-TS-169.test.ts:12` | golden `sha256:c9c7849f…` (E-249) | **pass unchanged**: rule 1 stays for stored hashes without a number | C010-COMP-007 | yes |
 | `tests/integration/cap07/TS-716.test.ts:20` | exact rows of `85-open-items.md` | the column `Since` | C010-COMP-011 | yes |
 | `tests/integration/cap01/TS-101.test.ts:15` to `TS-105.test.ts:15` | registry schema read from the archived CHG-001 (E-260) | read the defect delta `registry-defect.schema.json` of CHG-010 beside it | C010-COMP-010 | yes |
-| `tests/integration/cap01/constructs.test.ts:163`, `:183`, `:278-279`, `:336-337`, `:364` | conductor lines 49, 64, 69; auditor line 13; a `Bash` diagnostic at conductor line 63 (E-250) | text above these lines keeps their numbers, or the constants move with the text and the anchors of both `targets/*.json` | C010-COMP-015 | partly: line 63 is not named |
-| `tests/integration/cap01/wiring.test.ts:202-204`, `:275`, `:282`, `:304`, `:347-358` | CLI anchors on conductor line 19, auditor line 13, conventions line 13 and lines 16-18; gate-protocol line 99; the critic has exactly 26 lines (E-251, E-269) | same as above; the critic text of C010-COMP-016 must fit 26 lines, or the revised scenario of `C002-TS-673` and `CRITIC_LINE` change | C010-COMP-015 to C010-COMP-017 | yes |
-| `tests/integration/cap02/agents-if09.test.ts:11` and `scripts/check/tools.mjs:7` | tool lists equal the rows of the archived CHG-001 agents table (E-265) | read the delta table of `agents-delta.md` after it | C010-COMP-017 | yes |
+| `tests/integration/cap01/constructs.test.ts:163`, `:183`, `:278-279`, `:336-337`, `:364` | conductor lines 49, 64, 69; auditor line 13; a `Bash` diagnostic at conductor line 63 (E-250). CHG-020 keeps lines 19, 49, 63, 64 and 69 where they are (its `C020-T-008`: lines 69 to 72 in place, new rules below line 72) | text above these lines keeps their numbers, or the constants move with the text and the anchors of both `targets/*.json`; C010-T-028 and C010-T-029 start from the pins as CHG-020 leaves them, those that CHG-020 added included (E-300) | C010-COMP-015 | partly: line 63 is not named |
+| `tests/integration/cap01/wiring.test.ts:159-164`, `:187-191`, `:202-204`, `:275`, `:282`, `:304`, `:347-358` | CLI anchors on conductor line 19, auditor line 13, conventions line 13 and lines 16-18; gate-protocol line 99; the critic has exactly 26 lines (E-251, E-269); interview-protocol heading 136 and the Copilot text-form lines that `C020-T-009` edits or keeps (`:159-164`, `:187-191`, with `question-variants.test.ts:245-247`; E-300) | same as above; the critic text of C010-COMP-016 must fit 26 lines, or the revised scenario of `C002-TS-673` and `CRITIC_LINE` change | C010-COMP-015 to C010-COMP-017 | yes |
+| `tests/integration/cap02/agents-if09.test.ts:11`, `:34-39` and `scripts/check/tools.mjs:19`, `:29` | tool lists equal the rows of the archived CHG-001 agents table, with row A0 replaced by row A0 of C020-IF-001 read from the spec of CHG-020 since `C020-T-002` (seven cells, "may add" in 6) (E-265, E-299) | read three tables in this order: CHG-001, row A0 of CHG-020, then the delta table of `agents-delta.md` (C010-IF-012 §1, no row A0); a row of a later table replaces the row with the same number (C010-T-027); `cap02/TS-219.test.ts:27-30` reads row A0 alone and passes unchanged | C010-COMP-017 | yes |
 | `tests/integration/cap01/frontmatter.test.ts:252` | the auditor `Write, Bash` gets the Copilot server profiles `sdd-files` and `sdd-shell` (E-252) | tools `Bash, Read`: row becomes `["Bash"]` and profile `sdd-shell` only | C010-COMP-017 | **no** |
 | `tests/integration/cap05/doctor-variants.test.ts:133` | SHA-256 of `commands/doctor.md` and its eight rows, three outcome lines (E-253) | the new hash, with the rows and outcome lines unchanged | C010-COMP-019 | **no** |
 | `tests/integration/npm-build/npm-staging.test.ts:116-129` | lines 23 to 26 of both hand-off templates, byte for byte, in the source and the tarball (E-254) | the file-form commands (`--note-file`, `--summary-file`) in the same commit as the templates | C010-COMP-018 | **no** |
-| `tests/integration/cli/guard-message.test.ts:33-40` | the `Allowed:` text of `npm install`, byte for byte (E-255) | the text of C010-IF-011 §5 for a caller that is not given | C010-COMP-012 | yes |
-| `tests/guards/open-rows.ts:14`, `tests/guards/shell-forms.test.ts`, `shell-reasons.test.ts`, `tests/integration/cap03/hook-adapter.test.ts` | rows of `C013-TS-101`, `C013-TS-114`, `C013-TS-117` and `C013-TS-120` that C010-IF-011 changes (E-257) | entries in `OPEN_ROWS` naming `C010-REQ-501`, `C010-REQ-505`, `C010-REQ-506`; the hook-adapter test for `C013-TS-120` does not read the list and is edited | C010-COMP-012 | yes |
+| `tests/integration/cli/guard-message.test.ts:29-31`, `:34-41` | the `Allowed:` text of `npm install`: ends, includes and byte for byte the summary of C018-IF-001 since `C018-T-010` (E-255, E-295); the run is the Claude Code hook | the text of C010-IF-011 §5 for the caller `claude-hook`, made from `ALLOWED` of CHG-018 with every part kept (C010-T-033 step 3) | C010-COMP-012 | yes |
+| `tests/integration/chg018/C018-TS-121.test.ts:46` | `serena-launch` through the sdd CLI is refused with row 12 for the hook, the Copilot guard hook and the sdd MCP server, and the text after `Allowed:` equals `allowedSummary()` of the spec of CHG-018 (`chg018/rows.ts:49`) (E-294) | **the last step** (`:46`): the text after `Allowed:` is the text per caller of C010-IF-011 §5, which C010-REQ-505 supersedes; the reason (`:45`, row 12) and the rule (`:44`) pass unedited | C010-COMP-012 | **no** (D-002; named by C010-T-033) |
+| `tests/guards/install.test.ts:57-60` | the summary of every deny opens `sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with` (E-295) | **pass unchanged**: the per-caller text keeps that opening for the callers that get the sdd entry | C010-COMP-012 | **no** |
+| `tests/guards/bash-corpus.test.ts:114-147` (`C018-TS-140`) | the 186 allowed cases of commit `b72a877`, by number and SHA-256 of their text, each still allowed for `{ caller: "claude-hook" }` (E-295) | **pass unchanged**: C010-T-033 and C010-T-034 widen the allowlist and flip `BG-487` (not in the 186); no listed case may become refused | C010-COMP-012 | **no** |
+| `tests/guards/open-rows.ts:15`, `tests/guards/shell-forms.test.ts`, `shell-reasons.test.ts`, `tests/integration/cap03/hook-adapter.test.ts` | rows of `C013-TS-101`, `C013-TS-114`, `C013-TS-117` and `C013-TS-120` that C010-IF-011 changes (E-257); `shell-forms.test.ts` reads the places and allowed spellings of `C013-TS-112`, `C013-TS-113` and `C013-TS-121` to `C013-TS-123` from `C018-TS-118` to `C018-TS-120` and `C018-TS-137` to `C018-TS-139` since CHG-018 (:74-86), and these rows stay as they are (E-301) | entries in `OPEN_ROWS` naming `C010-REQ-501`, `C010-REQ-505`, `C010-REQ-506`; the hook-adapter test for `C013-TS-120` does not read the list and is edited | C010-COMP-012 | yes |
 | `tests/guards/bash-corpus.json:4435` (`BG-487`, `git grep -o x`, `deny`) | the case flips to allow (E-258); the case stands in all four `0.0.1` reports (E-259) | corpus case, `OPEN_ROWS` entry, four regenerated reports in one commit | C010-COMP-012 | yes |
 | `tests/integration/cap06/release-check.test.ts`, `fx-release.ts` | the reports under `0.0.1` hold every corpus case and cite its SHA-256 | regenerated reports; no edit of the test | C010-COMP-012 | yes |
 | `tests/integration/chg005/plugin-text.ts:43`, `C005-TS-129.test.ts:9` | the README hand-off step names `sdd task set <task-ID> --status done --commit <sha>` (E-261) | the README sentence keeps that string | C010-COMP-019 | **no** |
@@ -90,6 +99,21 @@ the rows that architecture §9.3 names; the others were found in this step and a
 - `tests/guards/path-corpus.json` (256 cases): the new rules add cases and refuse none of them (C001-NFR-201: 0 false allows).
 - `tests/integration/cap02/permissions.test.ts:296-330`: the list of refused git cases that the native OpenCode rules let through; a corpus case
   added by CHG-010 whose first word is `git` is held against it.
+- **The tests of CHG-018 that C010-T-023, C010-T-024 and C010-T-031 to C010-T-035 meet, unedited** (the last step of `C018-TS-121.test.ts:46` apart; E-296): the walk of the gate
+  commit, `tests/unit/gate/commit-walk.test.ts` and `tests/integration/chg018/C018-TS-130.test.ts` to `C018-TS-136.test.ts` (a refused call starts no git process: C010-T-024
+  holds it with its own stand-in); the reasons of the refusal rows 1 to 15, the other 40 or so files of `tests/integration/chg018/` (`C018-TS-101` to `C018-TS-160` and `nfr-001-count.test.ts`, which counts a refused case per
+  check; C010-TS-621 holds every reason also for a command that a row of CHG-010 admits elsewhere); `tests/unit/io/agent-folder.test.ts`; `tests/guards/serena.test.ts`.
+  The corpus keeps every case and every rule (841 cases, `BG-841` last; E-302).
+- **The tests of CHG-020 that CHG-010 meets, unedited** (E-297, E-299, E-300): `tests/integration/chg020/C020-TS-111` to `C020-TS-114` (the clock verb: C010-T-003 writes the scenarios of
+  C010-REQ-405 beside them and builds no verb; C010-T-064 runs `sdd now` after the install), `C020-TS-118` to `C020-TS-121` and `tests/unit/hooks/guard-schedule.test.ts`,
+  `schedule-marks.test.ts` (the schedule guard and its hook entry: the stand-in `sdd` of C010-T-036 must pass `guard-schedule` on, and the bundle that it wraps has six
+  hook commands, `cap11/TS-1122.test.ts:19`), `C020-TS-101`, `C020-TS-102`, `C020-TS-105` to `C020-TS-108` (the tool line, the tables, `tests/fixtures/chg020/grants-at-base.json`),
+  and, once `C020-T-006` is committed, `C020-TS-122` to `C020-TS-126` (the text check: C010-T-004, C010-T-015, C010-T-016 and C010-T-021 run them; they edit only the rows of "Tests that fail by design"
+  of `40-work-breakdown.md`: C010-T-004 moves the `text.txt` of rows 3 and 4 of `C020-TS-126` below `.sdd/_texts/` of the fixture, and C010-T-016
+  pins the cell of `C020-TS-125` as `P-01's words: "<text>"`; rows 3 and 4 of `C020-TS-126` read the state from the option table of
+  `src/cli/commands.ts`, so they run from the commit of C010-T-004 on). The texts of `C020-TS-109`, `C020-TS-116`, `C020-TS-129`, `C020-TS-130`,
+  `C020-TS-132`, `C020-TS-134` and `C020-TS-137` (host rules, `chg020/rules.ts`) are planned by `C020-T-008` and `C020-T-009` and not yet in the tree; C010-T-028 and C010-T-029 edit the
+  texts that they pin and move a pin only where CHG-010 replaces its sentence (C010-RISK-005; named in the report).
 - The usage tests (`tests/integration/chg004/*`, `tests/unit/usage/*`): the gate commit subject and the Gate log decision words of
   `src/usage/history.ts` (E-222) stay as they are; the record commit has its own subject.
 - `tests/integration/cap06/cap-exceptions.test.ts` and `evals/harness/caps.mjs`: the literal of 97 rows changes only where `C004-T-021` adds
@@ -114,6 +138,7 @@ evals below carry a fixture, a grader or a prompt that names a form that CHG-010
 | `evals/cap07/critic.mjs:10` (`SPEC_REPORT` `10-spec/90-critic-report.md`), `TS-710.eval.mjs:2`, `:16`, `TS-711` to `TS-713`, `calibration.eval.mjs`, `seeded-review.eval.mjs`, `TS-714.eval.mjs:12`, `TS-715.eval.mjs` | a new change has no old report: the critic writes `reviews/10-spec-r1.md` and registers it; graders that open `90-critic-report.md` read nothing. `TS-714` and `TS-715` are edited by `C004-T-019` and `C004-T-025` first (E-262) | C010-COMP-016 |
 | `evals/cap08/TS-803.eval.mjs`, `TS-817.eval.mjs`, `revise.mjs`, `gate.mjs:41`; `evals/targets/gate/TS-613`, `TS-634`, `TS-635`, `gate-cases.mjs`; `evals/injection/injection.eval.mjs`, `inject.mjs:131`; `evals/harness/fixtures.mjs:156`, `:164` | graders match `sdd gate approve … --note "<answer>"` and write `90-critic-report.md` into fixtures; the file form and the states of the state log change both. Fixtures with an old report stay old-report changes | C010-COMP-015 |
 | `evals/cap02/TS-214.eval.mjs:18`, `drafting.mjs:187`, `cap03/TS-319.eval.mjs:10`, `cap06/TS-622.eval.mjs`, `chg005/pre-phase.mjs`, `plan-fixtures.mjs`, `chg007/fixtures.mjs` | fixtures write critic reports or call `--note`, `--waive`, `--reason` | C010-COMP-015 |
+| `evals/harness/session.mjs`, `run.mjs`, `runners/sdk-stub.mjs`, `evals/chg020/C020-TS-127.eval.mjs`, `evals/cap02/TS-226.eval.mjs`, `TS-227.eval.mjs`, `evals/harness/caps.mjs`, `tests/integration/cap06/cap-exceptions.test.ts`, `tests/unit/evals/noask.test.ts` | **planned by CHG-020 (`C020-T-010`, not committed at `997780ad`)**: the option `followUp` that streams a second user message, the eval rows of C020-TS-127, C020-TS-128, C020-TS-131 and C020-TS-133, the loss of the row `TS-226-blocking` and the moved counts of `CAP_EXCEPTIONS`. C010-T-036 builds its stand-ins and fixtures on `evals/harness/overlay.mjs` beside `followUp` and tests them with `tests/unit/evals/chg010-harness.test.ts`; the runner tests of `cap06` stay unedited; a CHG-010 eval with a cap above 0.50 USD adds its row after `C004-T-021` and `C020-T-010` (E-303) | C010-COMP-015 |
 | the ten regression sessions of the release set of CHG-004 (`C004-T-044`: `TS-122`, `TS-219-claude-code`, `TS-206`, `TS-208`, `TS-211`, `TS-212`, `TS-622`, `TS-815`, `TS-817-stop`, `TS-817-specify`), the routing suite (`evals/targets/routing/ROUTE-*`) and the injection suite | the release evidence of the 0.3.0 release repeats them on the final texts (`C010-OA-005`) (E-264) | C010-COMP-015 to C010-COMP-017 |
 
 **New evals** (14 scenarios, 24 cases with their Examples rows, from `10-spec`): `C010-TS-102`, `C010-TS-103`, `C010-TS-129`, `C010-TS-220`,
@@ -129,8 +154,9 @@ spend of CHG-010 passes 75 USD (`C010-OA-005`).
   (E-266). The rows of C010-REQ-501, C010-REQ-502 and C010-REQ-506 differ per caller, and the spec asks for "cases per row and caller". The plan
   decides the form (a `caller` field with a check in `formatProblems()`, or one case per caller) before the first guard task; the corpus test
   (`bash-corpus.test.ts:81`, :97, :135) and the replay row of `tests/replay/expect.ts` follow.
-- The corpus test decides without a caller for the Claude Code hook: `bash-corpus.test.ts:81` calls `decideBash` with no option, line 97 with
-  `{ expands: false }`, line 135 with `{ caller: "claude-hook" }`.
+- The corpus test decides without a caller for the Claude Code hook: at `997780ad` `bash-corpus.test.ts:85` calls `decideBash` with no option, :96 and :107 with
+  `{ expands: false }`, :147 (the 186 allowed cases) with `{ caller: "claude-hook" }`; `tests/guards/forms.ts:78` and `tests/integration/chg018/session.ts:22` pass the caller
+  too, and `tests/replay/adapter.ts:192` passes `{ expands: !server }` only (E-286). C010-T-031 reads the field `callers` in all of them (it is no change of a decision).
 
 ## 8. Evidence
 
@@ -234,3 +260,43 @@ spend of CHG-010 passes 75 USD (`C010-OA-005`).
   - layer: grep · confidence: high
   - commit: c5159ac · pattern: none
   - disclosures: ripwire failed: exit 127; serena failed: not connected
+- **E-294** `tests/integration/chg018/C018-TS-121.test.ts:46` › `-` — the last step of every row: the text after `. Allowed: ` of the refusal, with the trailing dot cut, equals `allowedSummary()` (`tests/integration/chg018/rows.ts:49`, the fenced text under `#### Summary after "Allowed:"` in the spec of CHG-018), for the hook (`claudeShell`), the Copilot guard hook and the command tool of the sdd MCP server; :44 asserts the rule `GUARD-BASH-001`, :45 the reason of row 12; the file reads `examples("C018-TS-121")` and runs each row for the three callers.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127; serena was not asked about this test file
+- **E-295** `tests/integration/cli/guard-message.test.ts:34` › `-` — the `Allowed:` text of `npm install` is compared byte for byte with the summary of CHG-018 (:34-41), with an `endsWith` and two `includes` at :27-31; `tests/guards/install.test.ts:57-60` requires the opening `sdd … or node <path>/sdd.mjs … (not install or serena-launch; serena-config only with`; `tests/guards/bash-corpus.test.ts:114-147` (`C018-TS-140`) holds the 186 allowed cases of `b72a877` by SHA-256 `4b191eb7…4067` (:132) and decides them with `{ caller: "claude-hook" }` (:147); `BG-487` (`git grep -o x`, `deny`, `GUARD-BASH-001`) stands at `tests/guards/bash-corpus.json:4442`.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127; serena was not asked about these test files
+- **E-296** `tests/unit/gate/commit-walk.test.ts:26` › `-` — serena: the test calls `commitPreconditions(root, dir)` in `reason()` and compares the `<reason>` of the `ERR-CLI-018` (rows 19 and 20 of CHG-018); `tests/integration/chg018/` holds `C018-TS-130.test.ts` to `C018-TS-136.test.ts` (the walk and `sdd archive` row 21), `C018-TS-101` to `C018-TS-116`, `C018-TS-121` to `C018-TS-128`, `C018-TS-131` to `C018-TS-136`, `C018-TS-145` to `C018-TS-160` (those present), `fixtures.ts`, `rows.ts`, `session.ts` and `nfr-001-count.test.ts`; `tests/unit/io/agent-folder.test.ts` (196 lines added by CHG-018).
+  - layer: serena · confidence: medium
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127; serena lines are 0-based and were converted; the list of chg018 files is a Glob, not each file read
+- **E-297** `tests/integration/chg020/rows.ts:1` › `-` — the helper that reads the Examples of a scenario from `specFile("020", "10-spec/spec.md")`; the folder holds `C020-TS-101`, `C020-TS-102`, `C020-TS-105` to `C020-TS-108`, `C020-TS-111` to `C020-TS-114`, `C020-TS-118` to `C020-TS-121` (15 files with `rows.ts`); `tests/unit/hooks/guard-schedule.test.ts` and `schedule-marks.test.ts` hold the core and the marks (30 tests at `C020-T-003`); no `C020-TS-122` to `C020-TS-126`, `C020-TS-115`, `C020-TS-109`, `C020-TS-116`, `C020-TS-129` or `rules.ts` file exists yet.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-298** `tests/integration/cli/frontend.test.ts:21` › `ERRORS_MD` — the lists name `specFile("020", "10-spec/spec.md")` as fourth entry in both (:21-22); `PENDING_CODES` :26, `PENDING_COMMANDS` :27 and `PENDING_OPTIONS` :29 are empty `{}` and asserted empty at :32-34; the catalogue test :36-47, the commands test :71-79 and the options test :83-104; 31 commits and 217 non-empty lines.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-299** `tests/integration/cap02/agents-if09.test.ts:34` › `-` — row A0 of C020-IF-001 replaces row A0 of C001-IF-09 (:34-39), compares the exact set alone or with every name of "may add" (:50); `tests/integration/cap02/TS-219.test.ts:21-30` reads the same row for the conductor on its own; `tests/integration/cap11/TS-1122.test.ts:19` asserts 6 hook commands and :31 the row `["PreToolUse", "CronCreate", "guard-schedule"]`; `tests/fixtures/chg020/grants-at-base.json` (314 lines) holds the grants of both packages at the base of CHG-020.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-300** `tests/integration/cap01/wiring.test.ts:159` › `-` — `sourceLine(path, 136)` equals `## Claude Code wiring` (:159) and `linesFrom(doc, 136)` the variant (:164); the Copilot sentences "ask the round in the text form of §4." and "present the gate in the text form of §3." (:180-181; `question-variants.test.ts:245`, `:247`); CHG-020 plans to edit or keep them in `C020-T-009` (its plan, "Targets"); `constructs.test.ts` pins the conductor lines 49, 63, 64, 69 (E-250) and `sdd-conductor.md` still has `AskUserQuestion` at :64 and :69.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127; the edit of `C020-T-009` is planned, not committed
+- **E-301** `tests/guards/shell-forms.test.ts:74` › `-` — the rows of `C013-TS-112`, `C013-TS-113`, `C013-TS-121` to `C013-TS-123` are read from `C018-TS-118` to `C018-TS-120` and `C018-TS-137` to `C018-TS-139` (:8, :74-86); `tests/guards/open-rows.ts:15` `OPEN_ROWS` is empty; `tests/guards/forms.ts:78` passes `{ caller: "claude-hook", ...options }`.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-302** `tests/guards/bash-corpus.json:8272` › `-` — the corpus holds 841 cases (Grep count of `"id": "BG-…"`), the last `BG-841` at :8272; 20 commits and 8,284 non-empty lines; `BG-794` to `BG-799` stand at :7722-7777; the six cases of `sdd now` (`C020-T-007`) are not in yet; the four reports under `docs/releases/{copilot,opencode}/0.0.1/` are rewritten by that task and by each guard commit.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127
+- **E-303** `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md:588` › `-` — `C020-T-010` (todo): `evals/harness/session.mjs` › `runClaudeCodeSession()`, `run.mjs` › `runScenario()`, `runners/sdk-stub.mjs`, `evals/cap02/TS-226.eval.mjs`, `TS-227.eval.mjs`, `evals/harness/caps.mjs`, `tests/integration/cap06/cap-exceptions.test.ts`, `tests/unit/evals/noask.test.ts`, and the new case file for C020-TS-127 and C020-TS-128; `C020-T-012` and `C020-T-013` are the paid runs on the final commit X; `C020-T-006` is `in-progress`, `C020-T-007` to `C020-T-016` `todo` at the time of reading.
+  - layer: grep · confidence: high
+  - commit: 997780ad · pattern: none
+  - disclosures: ripwire failed: exit 127; a plan of another change, not code

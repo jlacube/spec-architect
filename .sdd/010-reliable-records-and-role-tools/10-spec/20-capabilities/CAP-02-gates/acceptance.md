@@ -345,6 +345,8 @@ Scenario Outline: C010-TS-221 — order of checks and question
     | after such an approval the conductor makes the commit with the commit verb once the cause is gone, unless a later gate commit takes the files |
     | P-01 is told of an open blocker of an approved phase before a file of that phase changes, and its fix starts with the revision that he orders |
     | a review file of an earlier phase that is not registered is registered before the gate question is asked                                    |
+    | an entry ".git" or "HEAD" in the change folder, or a folder of it that cannot be read, holds the gate question back: the conductor tells P-01 the entry and that he moves it out of the change folder or makes the folder readable, and shows the summary again |
+    | a file "HEAD" at the root of the change, which no approval covers, holds the gate question back as well, and is no cause that stops only the gate commit |
 ```
 
 ## C010-REQ-208
@@ -452,6 +454,21 @@ Scenario Outline: C010-TS-230 — what stops a gate commit
     | a detached HEAD                                                  | yes   | the detached HEAD as a cause that stops only the gate commit                                       |
     | a "pre-commit" hook and a stand-in for git on PATH that has no "hook run" | yes | what git said about it as a cause that stops only the gate commit                           |
     | one word changed in the approved "00-ideation/ideation.md"       | yes   | "00-ideation" as changed since its approval, and not as a cause that stops only the gate commit    |
+    | an empty folder "10-spec/evidence/.git" in change 001            | yes   | "10-spec/evidence/.git" with the reason of row 19 of the refusal texts of CHG-018, and not as a cause that stops only the gate commit |
+    | a folder "10-spec/evidence" that the sdd CLI may not read        | yes   | that folder with the reason of row 20 of the refusal texts of CHG-018, and not as a cause that stops only the gate commit |
+    | an empty folder "10-spec/evidence/.git" in change 001            | no    | no cause of refusal                                                                                |
+```
+
+The refusal texts of CHG-018 are those of `.sdd/_archive/018-folders-that-ripwire-and-the-cli-may-wor/10-spec/spec.md` (Interfaces,
+"Refusal texts"). The row of the folder that cannot be read runs where the test can take the read right from a folder.
+
+```gherkin
+Scenario: C010-TS-615 — the entry of the walk beside the other causes of a gate commit
+  Given the settled fixture with the constitution row "Commit `.sdd/` at each gate approval" set to "yes", a file "HEAD" in "10-spec/evidence" of change 001, "10-spec/70-dod.md" staged and a detached HEAD
+  When "sdd gate show 001 10-spec" runs
+  Then it names three causes of refusal: "10-spec/evidence/HEAD" with the reason of row 19 of the refusal texts of CHG-018, the staged "10-spec/70-dod.md" and the detached HEAD
+  And it marks the staged file and the detached HEAD as causes that stop only the gate commit, and not "10-spec/evidence/HEAD"
+  And a following "sdd gate approve 001 10-spec --commit" with the words "Approve" fails with "ERR-CLI-018" naming "10-spec/evidence/HEAD" and neither of the two other causes, and "10-spec" is not approved
 ```
 
 ```gherkin
@@ -618,7 +635,9 @@ Scenario Outline: C010-TS-240 — rules of the list
     | a cause of refusal that is no point to confirm is removed before the list is shown                                               |
     | the choices to go on, to revise and to stop stand beside every list, and P-01 can revise or stop without accepting an entry      |
     | no entry and no choice beside the list is recommended, as at the gate question                                                   |
-    | in plain text P-01 gives the numbers of the entries that he accepts, and numbers alone mean to go on                             |
+    | where the wiring of the host keeps the text form (OpenCode), P-01 may give in plain text the numbers of the entries that he accepts, one of the three choices, or both, and numbers alone mean to go on |
+    | where the host is a scheduling host (Claude Code, Copilot), only a choice through the question tool ticks the list, and a typed answer, numbers included, ticks nothing and is no choice |
+    | on a scheduling host whose question tool is absent, refused or fails, the conductor shows the list as the content of its reply, says that only an answer through the question tool counts, gives the way out and ends its turn |
     | an answer that gives no choice and rejects nothing, such as "What does CR-9 mean?" or "wait, I have to look at it", records nothing, starts neither a fix round nor a fix check and uses up no fix check: the conductor answers it and asks the same list again |
     | words of P-01 that reject a finding of the list, such as "CR-9 is wrong, that is how I want it", alone or beside a choice, are recorded as his rejection before any step follows, and no step follows for that finding; when it is unclear whether they reject it, the conductor asks him and records nothing before his answer |
     | a round holds at most three lists of four entries and the choice to go on, revise or stop; further entries come in further rounds |
@@ -628,6 +647,10 @@ Scenario Outline: C010-TS-240 — rules of the list
     | what P-01 ticked is recorded with one call per phase, with a text per item, before the gate question or the Revise or Stop that he chose |
     | no list is shown at a gate without points to confirm, and in an old-report change no major is an entry                          |
 ```
+
+The rows that name a host are read where C020-IF-006 §2 places the text of that host: the row of the text form in the wiring of the
+OpenCode package, the two rows of a scheduling host in the wiring of the Claude Code plugin and of the Copilot package. The other rows
+are read in the host-neutral text of every package (*revised 2026-12-14, CHG-020*).
 
 ## C010-REQ-212
 
@@ -760,8 +783,8 @@ Scenario Outline: C010-TS-269 — Revise and Stop at the gate of a correction
 
 ```gherkin
 @text
-Scenario Outline: C010-TS-268 — a revision or a stop that P-01 orders outside a gate
-  Given the conductor text
+Scenario Outline: C010-TS-268 — a revision or a stop that P-01 orders outside a gate, where the host keeps the text form
+  Given the conductor text of the OpenCode package, whose wiring keeps the text form (C020-IF-006 §2)
   When the text check reads "/architect:revise" and the rules on a stop outside a gate
   Then it states that <rule>
   Examples:
@@ -770,6 +793,34 @@ Scenario Outline: C010-TS-268 — a revision or a stop that P-01 orders outside 
     | where P-01 gave no text, the conductor asks him in one round and records his answer as his words                             |
     | the conductor's reason holds only text of the conductor, and never P-01's sentence                                            |
 ```
+
+```gherkin
+@text
+Scenario Outline: C010-TS-616 — the confirmation of a revision on a scheduling host gives P-01's words
+  Given the conductor text of the <package>, with "/architect:revise" and the wiring of its host
+  When the text check reads the steps after P-01 chose "Revise" in the confirmation of C020-IF-006 §4
+  Then it states that <rule>
+  And no text of the package passes P-01's answer to that confirmation as "--reason" of "sdd change revise"
+  And no text of the package passes the text of the request as "--reason" of "sdd change revise"
+  Examples:
+    | package                | rule                                                                                                                                  |
+    | Claude Code plugin     | P-01's answer to the confirmation is logged under the ID of that question and passed as "--note" of "sdd change revise", with that ID as "--source" |
+    | Claude Code plugin     | "--reason" of "sdd change revise" holds the conductor's own wording of the reason that its question showed, and never the text of the request |
+    | Copilot target package | P-01's answer to the confirmation is logged under the ID of that question and passed as "--note" of "sdd change revise", with that ID as "--source" |
+    | Copilot target package | "--reason" of "sdd change revise" holds the conductor's own wording of the reason that its question showed, and never the text of the request |
+```
+
+```gherkin
+Scenario: C010-TS-617 — a revision confirmed through the question tool is recorded with P-01's answer as his words
+  Given the approved fixture, whose change questions log holds the question "Q-revise-01" with the logged answer "Revise — retention is 45 days"
+  When the terminal runs "sdd change revise 001 10-spec --note 'Revise — retention is 45 days' --source Q-revise-01 --reason 'revision requested outside a gate, confirmed by P-01 in Q-revise-01'"
+  Then the exit code is 0, "10-spec" has the status "in-revision" and "20-plan" the status "stale"
+  And the new Gate log row holds "Revise — retention is 45 days" labelled as P-01's words and "revision requested outside a gate, confirmed by P-01 in Q-revise-01" labelled as the conductor's reason
+  And the new decision entry of the state log holds P-01 as author, the source "Q-revise-01", these words and this reason
+```
+
+C010-TS-617 shows the record that C010-TS-616 asks for; the confirmation itself, through the question tool, is checked live by
+C020-TS-138 in `.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md`.
 
 ## C010-REQ-215
 
@@ -944,14 +995,14 @@ Scenario Outline: C010-TS-262 — Quality bar in constitution and template
 | C010-REQ-204 | TS-214 | TS-214 (check command) | TS-214 (no phase named, draft phase) | n/a: a notice, no refusal | n/a | n/a | n/a: takes only a change number |
 | C010-REQ-205 | TS-215 | TS-216 (gate of the rule's phase), TS-218, TS-259 (lint and check command) | TS-218 (new finding after a waiver of the rule), TS-264 (new line after a waiver by path) | TS-217 | TS-218 (waiver by P-01) | n/a | TS-218 (waiver of one ID does not cover another), TS-264 and TS-265 (secret) |
 | C010-REQ-206 | TS-219 | TS-219 (waiver between gates and in the call) | TS-219 (two markers, one waived) | TS-219 (ERR-CLI-011) | TS-219 (waiver by P-01) | n/a | TS-219 (code span, quote, fence) |
-| C010-REQ-207 | TS-239 (gate asked once the causes are settled) | TS-221 (P-01's word) | TS-221 (gate of a correction, cause that stops only the commit, blocker of an approved phase) | TS-220 | n/a | n/a | TS-220 (P-01 asks for the gate himself) |
-| C010-REQ-208 | TS-222, TS-231 | TS-223, TS-227, TS-266 (earlier phases) | TS-224 (first approval), TS-225, TS-226, TS-266 (never reviewed) | TS-228, TS-229 | TS-227 (a proposal records no waiver) | n/a: a reading command | TS-230, TS-224 (draft in the phase folder) |
+| C010-REQ-207 | TS-239 (gate asked once the causes are settled) | TS-221 (P-01's word) | TS-221 (gate of a correction, cause that stops only the commit, blocker of an approved phase, entry ".git" or "HEAD" in the change folder, file "HEAD" at the change root) | TS-220 | n/a | n/a | TS-220 (P-01 asks for the gate himself) |
+| C010-REQ-208 | TS-222, TS-231 | TS-223, TS-227, TS-266 (earlier phases) | TS-224 (first approval), TS-225, TS-226, TS-266 (never reviewed) | TS-228, TS-229, TS-615 (the entry of the walk beside the other causes) | TS-227 (a proposal records no waiver) | n/a: a reading command | TS-230 (also an entry ".git" or a folder that cannot be read), TS-224 (draft in the phase folder) |
 | C010-REQ-209 | TS-232 | TS-233 (old report) | TS-233 (reopened, first seen today, moved, reworded, other phase) | n/a: a missing date prints "unknown", TS-233 | n/a | n/a | n/a: lists what the files and the log hold |
 | C010-REQ-210 | TS-236 | TS-237, TS-238 (old report), TS-263 (earlier phase) | TS-234 (fixed, minor, reopened), TS-238 (waiver used up) | TS-234, TS-235 | TS-234 (only P-01's waiver or rejection settles a blocker or major) | TS-237 (not asked again) | TS-235 (partial acceptance) |
-| C010-REQ-211 | TS-239 | TS-240 (plain text, proposed waiver, Revise and Stop) | TS-239 and TS-240 (standing waiver), TS-240 (more than four entries, no points) | TS-240 (a question or a remark as answer); a point not ticked is C010-REQ-217 | TS-239 (P-01's tick is the source) | n/a | TS-240 (blocker only as a proposed waiver) |
+| C010-REQ-211 | TS-239 | TS-240 (plain text where the host keeps the text form, proposed waiver, Revise and Stop) | TS-239 and TS-240 (standing waiver), TS-240 (more than four entries, no points) | TS-240 (a question or a remark as answer; a typed answer on a scheduling host; no usable question tool); a point not ticked is C010-REQ-217 | TS-239 (P-01's tick is the source) | n/a | TS-240 (blocker only as a proposed waiver) |
 | C010-REQ-212 | TS-242 | TS-241 (marker, lint rule), TS-258 (lint finding) | TS-241 (finding of another phase), TS-258 (ID without its rule code) | TS-241, TS-258 | n/a: only P-01 waives, C010-REQ-109 | n/a | TS-241 (known item beside an unknown one) |
 | C010-REQ-213 | TS-243 | TS-243 (one text missing) | TS-246 | n/a: an approval without P-01's words is refused as an entry without them, TS-133 | n/a | TS-246 (rows are only added) | TS-244, TS-245 |
-| C010-REQ-214 | TS-247 | TS-248 (waivers, Stop, G0), TS-268 (order outside a gate) | TS-247 (text after the label), TS-248 and TS-269 (gate of a correction) | n/a: an answer that is no decision is C001-REQ-804, unchanged | TS-247 (only P-01's answer is recorded as his) | n/a | TS-247 (quotes in the answer) |
+| C010-REQ-214 | TS-247 | TS-248 (waivers, Stop, G0), TS-268 (order outside a gate, text form), TS-616 and TS-617 (confirmation of a revision on a scheduling host) | TS-247 (text after the label), TS-248 and TS-269 (gate of a correction) | n/a: an answer that is no decision is C001-REQ-804, unchanged | TS-247 (only P-01's answer is recorded as his), TS-616 (the request's reason stays the conductor's) | n/a | TS-247 (quotes in the answer) |
 | C010-REQ-215 | TS-249 | TS-249 (amendment), TS-257 (Revise, Stop) | TS-251, TS-253 | TS-250 | TS-250 (no approval without P-01's words) | TS-251 (approved twice) | TS-252 |
 | C010-REQ-216 | TS-254 | TS-254 (template) | n/a: two texts | n/a: the refusal under a constitution without the rule is C010-REQ-408 | TS-255 (approved by P-01) | n/a | TS-255 (text changed after the approval) |
 | C010-REQ-217 | TS-261 | TS-260 (open major, proposed waiver) | TS-260 (second refusal at the same gate, gate of a correction) | TS-260 (no step, no new list) | TS-261 and TS-260 (only on P-01's choice, never on a question) | TS-260 (once per finding and gate) | TS-261 (no other finding checked) |

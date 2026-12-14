@@ -52,7 +52,7 @@ given for a waiver at an approval and is covered already gets no second entry; o
 |---|---|---|
 | 1 | the change is stopped or archived | ERR-CLI-014 |
 | 2 | the earlier phase is not approved | ERR-CLI-015 |
-| 3 | with `--commit`: what stops a gate commit (C010-IF-010 §5); in `gate show`, when the constitution's row on gate commits says yes | ERR-CLI-018 |
+| 3 | with `--commit`: what stops a gate commit (C010-IF-010 §5), the walk of C018-IF-003 first; in `gate show`, when the constitution's row on gate commits says yes | ERR-CLI-018 |
 | 4 | the log check fails | ERR-CLI-028 |
 | 5 | except in an old-report change: a review file of the phase is not registered, missing or changed | ERR-CLI-025 |
 | 6 | an error-severity lint finding of the phase (§1) that no standing waiver covers | ERR-CLI-010 |
@@ -60,8 +60,15 @@ given for a waiver at an approval and is covered already gets no second entry; o
 | 8 | a blocker or major of the phase or a blocker of an earlier phase in the state `open` or `fixed`, or in an old-report change a blocker of the phase that the old reader reads as open, that no standing waiver covers | ERR-CLI-012 |
 
 Checks 6 to 8 count the waivers of the running call as standing, so the items of the call are looked up before check 6: one that
-does not exist ends the call with ERR-CLI-030. P-01's words that are missing (ERR-CLI-003, ERR-CLI-027) refuse the call too. Both
-are no causes that `gate show` can know.
+does not exist ends the call with ERR-CLI-030. *Revised 2026-12-14 (CHG-020).* P-01's words that are missing (ERR-CLI-003,
+ERR-CLI-027) refuse the call too, and so does a text of the call that starts with the mark of a prompt that P-01 did not type (ERR-CLI-037; C020-IF-005, "Text check";
+C010-IF-009 §4). ERR-CLI-037 ends the call before check 1, after the text files are read and the usage errors judged. None of these is
+a cause that `gate show` can know: each depends on a text or an item that only the later call gives.
+
+**Check 3, two parts.** *Revised 2026-12-14 (D-004).* The walk of C018-IF-003 over the change folder comes first (C018-REQ-107). In
+`gate approve` an entry that it finds, or a folder that it cannot read, ends the call alone with its one reason, before the first git call;
+the causes of C010-IF-010 §5 are looked for only when the walk finds nothing, and then all of them, in one ERR-CLI-018. `gate show` runs
+both parts and lists the entry of the walk as one more line of cause 3.
 
 **What each cause does to the gate question** (C010-REQ-207, C010-REQ-211):
 
@@ -70,6 +77,7 @@ are no causes that `gate show` can know.
 | 2, for an earlier phase that the same gate approves; 3, for a state of git, staged content or an ignored file | asked all the same. For 3 the line ends with ` — stops only the gate commit`, and the question says that Approve records the approval without its commit; the conductor then leaves `--commit` out and commits with `sdd commit` as soon as the cause is gone and no later gate commit will take the files (C010-REQ-409) |
 | 8, for a major of the phase; 6, 7 and 8, for an item that the conductor proposes for a waiver | a point to confirm: the acceptance list (§6) comes first |
 | 8, for a fixed blocker at the gate of a correction | a point to confirm as well: no critic runs there (C004-REQ-306), so the conductor proposes the blocker for a waiver, with the reason that nobody re-checked its fix. When P-01 does not accept it, the table of C010-REQ-217 gives the step |
+| 3, for an entry that the walk of C018-IF-003 finds in the change folder, or a folder of it that the walk cannot read (*revised 2026-12-14, D-004*) | not asked, wherever the entry stands in the change folder. No agent may move or write such a name (C018-REQ-106). In the folder of a phase that the gate approves, an approval before would cover the files of the entry, which moving them out would then change; elsewhere no approval covers it, but the walk stops every gate commit of the change until it is gone, so P-01 moves it once before he is asked (C010-REQ-411). The conductor tells P-01 the entry and that he moves it out of the change folder, or makes the folder readable, and runs `gate show` again; it offers no approval without `--commit` for it |
 | 8, for an open blocker of an earlier approved phase that the conductor does not propose for a waiver, or whose waiver P-01 did not accept | not asked. The conductor changes nothing in the approved phase on its own: it tells P-01 the finding and asks him whether the phase is revised, or the finding waived or rejected. The fix then starts with `sdd change revise` on that phase, with his answer as his words and this question as source |
 | every other one, a changed earlier phase (3) among them | not asked; the conductor removes the cause |
 
@@ -166,9 +174,9 @@ follows C004-REQ-301 and C004-REQ-302; with `revision` it is the switch, which e
 | Which majors | those that `gate show` names under ERR-CLI-012; a major whose waiver stands is not among them |
 | How to go on | beside the list, one choice: `Go on` (what is ticked is accepted, the rest is worked on), `Revise`, `Stop`; none is recommended, as at the gate question |
 | Question tool | one round of up to four questions: at most three lists of four entries with several answers allowed, then the choice. More entries follow in further rounds, each with the choice; where the tool needs two entries, `None of these` is the second |
-| Plain text | the entries numbered through, then the three choices; P-01 gives the numbers of the entries that he accepts, one of the choices, or both. Numbers alone mean `Go on` |
-| What counts as an answer | one given choice: exactly one of the three, or numbers alone in plain text. Everything else but a rejection (next row), such as a question, a remark, a choice that he takes back or no answer, is no decision, also with ticks beside it: it is not logged as the answer, nothing is recorded, no step of C010-REQ-217 follows, and no fix check is used up. The conductor answers it and asks the same list again |
-| Rejection in his own words | words that reject a finding of the list, such as "CR-9 is wrong, that is how I want it", alone or beside a choice, are his decision on that finding. The conductor logs them, beside a choice as part of the answer, alone under a question ID of their own (C010-IF-003 §5), and records them with that question as source by `sdd item set … --state rejected --by P-01` before any step follows (for a blocker see also C010-REQ-219, in an old-report change C010-IF-004 §7). No step of C010-REQ-217 follows for the finding, and without a choice the list is asked again with the points that are left. When it is unclear whether his words reject a finding, for example because he ticked it too, the conductor asks him and records nothing before his answer |
+| Plain text | only where the wiring section of the host keeps the text form, OpenCode today (C020-IF-006 §2): the entries numbered through, then the three choices; P-01 gives the numbers of the entries that he accepts, one of the choices, or both. Numbers alone mean `Go on`. On a scheduling host the list stands in the reply only where the question tool is absent, refused or failing, with the statement and the way out of C020-IF-006 §1, and no typed answer counts (*revised 2026-12-14, CHG-020*) |
+| What counts as an answer | one given choice, given where the wiring section of the host lets an answer count (C020-IF-006 §2): exactly one of the three, through the question tool or, where the host keeps the text form, also typed as the next message, alone or with numbers; or numbers alone in plain text there, which mean `Go on` (*revised 2026-12-14, CHG-020*). Everything else but a rejection (next row), such as a question, a remark, a choice that he takes back or no answer, is no decision, also with ticks beside it: it is not logged as the answer, nothing is recorded, no step of C010-REQ-217 follows, and no fix check is used up. The conductor answers it and asks the same list again |
+| Rejection in his own words | words that reject a finding of the list, such as "CR-9 is wrong, that is how I want it", alone or beside a choice, and given where an answer counts (previous row; on a scheduling host through the question tool, its free text included; *revised 2026-12-14, CHG-020*), are his decision on that finding. The conductor logs them, beside a choice as part of the answer, alone under a question ID of their own (C010-IF-003 §5), and records them with that question as source by `sdd item set … --state rejected --by P-01` before any step follows (for a blocker see also C010-REQ-219, in an old-report change C010-IF-004 §7). No step of C010-REQ-217 follows for the finding, and without a choice the list is asked again with the points that are left. When it is unclear whether his words reject a finding, for example because he ticked it too, the conductor asks him and records nothing before his answer |
 
 **Recorded** with one call per phase, whatever he chose beside the list:
 `sdd item set <NNN> <phase> --item <item> … --state waived --by P-01 --source Q-confirm-<nn>`, with one `--item` per accepted finding or

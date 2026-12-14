@@ -15,7 +15,21 @@ C010-ADR-004 item 5; the chain of shared files is that of `30-impact/hotspots.md
 
 - **Start.** No commit of CHG-010 that changes a file outside `.sdd/` and `docs/` enters `main` before CHG-004 has published 0.2.0 and
   CHG-004 and CHG-013 are archived (C010-CON-01; `30-impact/hotspots.md` §4, "Release fence"). C010-T-002 changes only `docs/` and may
-  start before that.
+  start before that. CHG-018 is archived (2026-12-13), and CHG-020 is built before CHG-004 resumes, so its code is in 0.2.0 (its ideation §4.1
+  G-5). The fence therefore holds for both without a further condition, and every task of CHG-010 builds on their code.
+- **Rules of CHG-018 and CHG-020 stand** (C010-CON-01; `10-spec/10-context/current-state.md`, "What CHG-018 and CHG-020 deliver"). A task that edits
+  a part of theirs names it as its base, keeps their tests unedited but for the rows of `40-work-breakdown.md`, "Tests that fail by design", and
+  runs them (C010-RISK-009):
+  - `src/hooks/guard-bash.ts` (C010-T-031, C010-T-033 to C010-T-035): the refusal texts of CHG-018, rows 1 to 15, stay word for word, and the
+    `Allowed:` part of C010-IF-011 §5 starts from its `ALLOWED` (D-002, D-003).
+  - `src/gate/commit.ts` (C010-T-023, C010-T-024): the walk of C018-IF-003 runs first and alone; the causes of C010-REQ-411 follow in one refusal
+    (C010-IF-010 §5; D-004). The gate commit takes the files of §5 (D-005).
+  - `sdd now` (C010-T-003): CHG-020 built it to C010-REQ-405; C010-T-003 writes the scenarios and builds no verb.
+  - The text check of CHG-020 in `checkOptions()` (C010-T-004, C010-T-015, C010-T-016, C010-T-021): it reads the column "Mark" of
+    `src/cli/text-options.ts`, after the text files and the required options (C010-IF-009 §4, "Text check"); C010-T-021 widens the condition of
+    ERR-CLI-037, whose message, fix and code stay.
+  - Row A0 and its reader (C010-T-027), the conductor, gate-protocol, `revise.md` and the host wiring (C010-T-028, C010-T-029): the texts start
+    from those of CHG-020 (C020-IF-006).
 - **Facts before code.** C010-T-001 tests the eight git facts of C010-ADR-003, C010-T-002 the facts on text files, on texts with a `/`, on
   `gh` aliases and on toolchains. A fact that contradicts the spec is a defect, and only the tasks that name the fact wait for it. Commands under test stand
   in files and go to a shell that a script starts; no one types them in a session with a live guard.
@@ -28,6 +42,7 @@ C010-ADR-004 item 5; the chain of shared files is that of `30-impact/hotspots.md
   `40-work-breakdown.md`, "Tests that fail by design", names.
 - **Contracts in the mirror tests.** C010-T-003 makes `frontend.test.ts` and `writing-commands.test.ts` read the contracts of CHG-010, with
   pending lists of the codes, verbs, options and writing rows still to come. The task that builds an entry removes it. The lists are empty after C010-T-024, the corpus cases of the writing rows apart.
+  `sdd now` and ERR-CLI-037 come from CHG-020 and are not pending; the condition of ERR-CLI-037 keeps the text of CHG-020 until C010-T-021.
 - **Scenario tests.** An untagged or `@text` scenario becomes a test named by its TS ID under `tests/integration/chg010/`, each Examples row a case
   (C010-DOD-001). A scenario that several tasks list gets its file from the first of them, with the rows that can pass then; the later task adds the rest.
 - **Guards last, and apart.** C010-T-031 to C010-T-035 start after the freeze of C008-T-023 or after P-01 has released them (C010-ADR-001). Besides the
@@ -70,7 +85,9 @@ CHG-004 (Q-finalcommit-01 there). A later commit of any other task that changes 
 | Git facts before the builder | If fact 8 fails, another builder and another ADR take its place | C010-ADR-003 |
 | Host files and slash texts before the file form and the free-text check | The reader and row 3 rest on them | C010-AS-04; C010-REQ-506, Rationale |
 | `gh` alias test before the conductor text and the guard rows | An alias that hides a built-in command drops the rows | C010-DOD-014 |
+| CHG-018 and CHG-020 before any code of CHG-010 | Their parts are the base of the guard, the gate commit, the clock verb, the text check and the conductor's texts; a CHG-010 commit before them would build on parts that move | C010-CON-01; `10-spec/10-context/current-state.md` |
 | The file form before every other verb | Each new option takes free text, so it gets both forms at once | C010-IF-009 §4 |
+| The column "Mark" with the file form, the marked rows with their verbs | The text check reads the text that the file gives, after the text files and the required options; a verb that records P-01's words is refused a marked text from its first commit | C010-IF-009 §4, "Text check"; C010-REQ-117 |
 | Task and defect records before the hash rules | Both rules leave out the two new report fields | C010-IF-005 §1 |
 | Recorded files of the old CLI before S1 | The unnumbered fixture must come from a CLI that knows no rule number | CAP-02 acceptance, Fixtures |
 | Log engine, states, registrar and `item set` before S2 | S2 is one commit, so whatever can stand beside it lands first | C010-ADR-004 item 5 |
@@ -88,11 +105,11 @@ A scenario counts for a milestone with the rows that its tasks name; rows that a
 | ID | Name | Goal | Exit criterion | Tasks |
 |---|---|---|---|---|
 | C010-M-01 | Facts | The facts that the code rests on are tested | `git-facts.test.ts` passes; both records in `docs/spikes/` have a result per fact; each contradiction has a defect | C010-T-001, C010-T-002 |
-| C010-M-02 | Text files, clock, task and defect records | An implementer gives any text by file and corrects a record without a new status | C010-TS-301 to C010-TS-315, C010-TS-328, C010-TS-329, C010-TS-331, C010-TS-401, C010-TS-402, C010-TS-404, C010-TS-407, C010-TS-408, C010-TS-410, C010-TS-411 and C010-TS-413 to C010-TS-416 pass | C010-T-003, C010-T-004, C010-T-005, C010-T-006, C010-T-007 |
+| C010-M-02 | Text files, clock, task and defect records | An implementer gives any text by file and corrects a record without a new status | C010-TS-301 to C010-TS-315, C010-TS-328, C010-TS-329, C010-TS-331, C010-TS-401, C010-TS-402, C010-TS-404, C010-TS-407, C010-TS-408, C010-TS-410, C010-TS-411, C010-TS-413 to C010-TS-416 and C010-TS-614 pass | C010-T-003, C010-T-004, C010-T-005, C010-T-006, C010-T-007 |
 | C010-M-03 | Approvals cover text and links | New approvals carry rule 2; old ones stay valid | C010-TS-201 to C010-TS-216, C010-TS-256, C010-TS-259 and C010-TS-308 pass; the golden hash of rule 1 is unedited | C010-T-008, C010-T-009, C010-T-010, C010-T-011 |
-| C010-M-04 | State log and registered reviews | Reviews, fixes, waivers and decisions get entries that nobody can change unnoticed | C010-TS-105 to C010-TS-114, C010-TS-120 to C010-TS-124, C010-TS-126, C010-TS-127, C010-TS-131, C010-TS-132, C010-TS-134, C010-TS-135, C010-TS-137, C010-TS-139 to C010-TS-145, C010-TS-155 to C010-TS-158, C010-TS-163 and C010-TS-258 pass | C010-T-012, C010-T-013, C010-T-014, C010-T-015 |
-| C010-M-05 | Gates that P-01 can trust | The gate counts by the log, names every cause beforehand and keeps both texts apart | Every untagged scenario of C010-CAP-01, C010-CAP-02 and C010-CAP-03 passes, C010-TS-230 apart | C010-T-016, C010-T-017, C010-T-018, C010-T-019, C010-T-020, C010-T-021 |
-| C010-M-06 | Two commits beside a second session | Records and gates are committed without the work of others; the constitution allows it | Every untagged scenario of C010-CAP-04, and C010-TS-230, C010-TS-254, C010-TS-255 and C010-TS-262 pass; P-01's decision at G0 is recorded by the CLI, and committed by it when he allows record commits | C010-T-022, C010-T-023, C010-T-024, C010-T-025 |
+| C010-M-04 | State log and registered reviews | Reviews, fixes, waivers and decisions get entries that nobody can change unnoticed | C010-TS-105 to C010-TS-114, C010-TS-120 to C010-TS-124, C010-TS-126, C010-TS-127, C010-TS-131, C010-TS-132, C010-TS-134, C010-TS-135, C010-TS-137, C010-TS-139 to C010-TS-145, C010-TS-155 to C010-TS-158, C010-TS-163, C010-TS-258 and C010-TS-610 pass, and C010-TS-609, C010-TS-611 to C010-TS-613 with the rows of `item set` and `decision add` | C010-T-012, C010-T-013, C010-T-014, C010-T-015 |
+| C010-M-05 | Gates that P-01 can trust | The gate counts by the log, names every cause beforehand and keeps both texts apart | Every untagged scenario of C010-CAP-01, C010-CAP-02 and C010-CAP-03 passes, C010-TS-230 and C010-TS-615 apart | C010-T-016, C010-T-017, C010-T-018, C010-T-019, C010-T-020, C010-T-021 |
+| C010-M-06 | Two commits beside a second session | Records and gates are committed without the work of others; the constitution allows it | Every untagged scenario of C010-CAP-04, and C010-TS-230, C010-TS-254, C010-TS-255, C010-TS-262 and C010-TS-615 pass; P-01's decision at G0 is recorded by the CLI, and committed by it when he allows record commits | C010-T-022, C010-T-023, C010-T-024, C010-T-025 |
 | C010-M-07 | Agent texts and documentation | Conductor, critic and the other agents use the verbs; tools and duties match | Every `@text` scenario passes in the source plugin and both packages; the records of C010-TS-516 and C010-TS-605 say `passed` | C010-T-026, C010-T-027, C010-T-028, C010-T-029, C010-T-030 |
 | C010-M-08 | Guards | More reading forms, named causes, closed logs, the view for the conductor, no altered free text | Every untagged scenario of C010-CAP-05 passes; counts (a) to (c) of C010-NFR-201 and part (b) of C010-NFR-301 are 0; `OPEN_ROWS` names only the rows that CHG-010 changed | C010-T-031, C010-T-032, C010-T-033, C010-T-034, C010-T-035 |
 | C010-M-09 | Agent behaviour at the floor | Every eval case meets the floor of its class | The record names the counted runs of all 24 cases; the five high-risk cases pass 9 of 10, the others 3 of 3 or 9 of 10; each task sum is at most 5 USD, in C010-T-055 the sum of each check | C010-T-036, C010-T-037, C010-T-038, C010-T-039, C010-T-040, C010-T-041, C010-T-042, C010-T-043, C010-T-044, C010-T-045, C010-T-046, C010-T-047, C010-T-048, C010-T-049, C010-T-050, C010-T-051, C010-T-052, C010-T-053, C010-T-054, C010-T-055 |

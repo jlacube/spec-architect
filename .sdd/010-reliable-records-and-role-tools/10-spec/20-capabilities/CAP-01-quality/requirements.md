@@ -162,3 +162,13 @@ baseline survey (survey E-nn). A Rationale names the facts that a record must ho
 - **Stories:** C010-US-106
 - **Priority:** Must
 - **Acceptance:** C010-AC-116.1
+
+### C010-REQ-117 — The sdd CLI refuses a marked text in P-01's name outside the gate commands
+- **Delta:** ADDED
+- **Pattern:** unwanted-behaviour
+- **Statement:** IF the text of a note or a reason given to `sdd gate constitution`, `sdd item set` or `sdd decision add`, read from its text file where the file form is given, starts with the prefix of a scheduled prompt or a known host marker, its leading white space, control and format characters left out, THEN THE sdd CLI SHALL refuse the command with error `ERR-CLI-037` before it records anything, naming the option and the marker that it found.
+- **Rationale:** Q-textcheck-01 ("Extend to all three"); C010-GOAL-04. C020-REQ-107 refuses such a text at the four gate commands. These three record P-01's words too: his decision at gate G0 (C010-REQ-215), his waiver or rejection, also from the acceptance list (C010-REQ-107, C010-REQ-109; C010-IF-006 §6), and his decision entry (C010-REQ-108), so a prompt that he did not type would stand in his name there as through the four commands (C020-REQ-109). The check, its message and its fix are those of CHG-020 (C020-IF-005, "Text check" and "Codes"); `../../50-interfaces/errors.md` §3 widens the condition of ERR-CLI-037 to these commands. Which options it reads (the rows that C010-IF-009 §4 marks, each value of a repeated option) and its place in the order of the refusals, after the text files (ERR-CLI-034) and the required options (ERR-CLI-003) and before the command with its own checks: C010-IF-009 §4, "Text check". So a refused call writes nothing and reads no file of the workspace but its text files; the conductor records nothing for it and asks P-01 through the question tool (C020-REQ-108). As in CHG-020, the check says nothing about who typed a text without a mark.
+- **Stories:** C010-US-102, C010-US-206
+- **Priority:** Must
+- **Acceptance:** C010-AC-117.1
+- **Open items:** with this requirement CHG-010 holds 66 requirements; P-01 raised the limit of C010-CON-02 to 66 (Q-limit-02).

@@ -37,6 +37,21 @@ CHG-013 modifies no living requirement (its section Requirements, "Delta"), so C
 (C013-REQ-102 to C013-REQ-104), and the order of the checks with their reasons (C013-IF-001), each with its corpus cases. CHG-010 builds on
 them and repeats none of it in its plan.
 
+**What CHG-018 and CHG-020 deliver.** CHG-018 was archived on 2026-12-13: its requirements C018-REQ-101 to C018-REQ-110 stand in
+`.sdd/_living/` and its interfaces in `.sdd/_archive/018-folders-that-ripwire-and-the-cli-may-wor/10-spec/spec.md`. CHG-020 is approved at G3
+and built before CHG-010 (its ideation §4.1 G-5); what it leaves to this change: Architecture notes of
+`.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md`, "Items for CHG-010's revision". Their rules stand where CHG-010 meets them:
+
+| Behaviour | Rule that stands | Named in |
+|---|---|---|
+| Reasons of the bash guard (D-003) | C018-REQ-101 to C018-REQ-103, C018-REQ-105, with rows 1 to 15 of the refusal texts of CHG-018 | C010-REQ-505 |
+| "Allowed:" part of a refusal (D-002) | C018-REQ-105 and the summary of C018-IF-001 | C010-IF-011 §5 |
+| Causes of a gate commit (D-004) | C018-REQ-107, first and alone | C010-REQ-411, C010-REQ-208 |
+| Files of a gate commit (D-005) | the glossary row "Gate commit" of CHG-018, which C010-REQ-410 makes inexact | `../40-domain/glossary-delta.md` |
+| Clock verb | C020-REQ-104, built by CHG-020 | C010-REQ-405 |
+| Clock times of the conductor | C020-REQ-105 | C010-REQ-602 |
+| P-01's answer on a scheduling host | C020-REQ-108, C020-REQ-110, C020-IF-006 | C010-REQ-211 (the acceptance list), C010-REQ-214 (a revision outside a gate) |
+
 **Requirements of CHG-004 and CHG-013 that CHG-010 limits without a Delta.** A Delta that cites a requirement of one of these changes fails
 the lint as long as that change is not archived, so the limit stands here and is carried into the living text at the archive of CHG-010.
 
@@ -51,8 +66,10 @@ the lint as long as that change is not archived, so the limit stands here and is
 Which other living requirements a scope item touches: `evidence/spec-evidence.md` §2. C004-CON-11 keeps the approval hash
 algorithm unchanged for CHG-004; C010-DEC-003 then changes it.
 
-**Scenarios in force whose call or record changes.** They belong to requirements that CHG-010 modifies or limits; their tests change with
-them (`../60-architecture/architecture.md` §9.3).
+**Scenarios in force whose call or record changes.** They belong to requirements that CHG-010 modifies or limits, or a requirement of
+CHG-010 changes the file or the record that their test meets (the two rows of CHG-020, whose scenarios stand in
+`.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md` and are in force once CHG-020 is built, before CHG-010); their tests
+change with them (`../60-architecture/architecture.md` §9.3).
 
 | Scenario in force | What no longer holds | Now |
 |---|---|---|
@@ -67,6 +84,9 @@ them (`../60-architecture/architecture.md` §9.3).
 | C013-TS-120 (C013-REQ-105), row `git log $REF` | the reason is "git … is not on the allowlist" | the reason names the word `log`, as in the row above: C010-REQ-505; C010-TS-517 |
 | C013-TS-117 (C013-REQ-105) | the list of allowed commands is the one of commit `b72a877` | the list also holds the git forms and version probes that the caller gets: C010-REQ-501; C010-TS-518 |
 | C013-TS-127 (C013-REQ-107), first row on `SAFETY.md` | the statement is complete | it stays true for words that are no free text, and the added sentence stands beside it: C010-REQ-506 |
+| C018-TS-121 (C018-REQ-105) | the text after "Allowed:" is the summary of C018-IF-001 | it is the text of C010-IF-011 §5 for the caller: C010-REQ-501, C010-REQ-502; C010-TS-518 |
+| C020-TS-126 (C020-AC-107.2 of C020-REQ-107), rows 3 and 4 | the step "a file "text.txt" outside the workspace", with ERR-CLI-037 as the outcome: once the four commands take CHG-010's file form, such a file ends with ERR-CLI-034 "outside .sdd/" before the text check reads it (C010-IF-009 §2 step 2; §4, "Order") | CHG-010 moves the file of the two rows below `.sdd/_texts/` of the fixture in the test of the scenario, written before the files are noted, as in C010-TS-609; the rows keep ERR-CLI-037 and the line that names "[Scheduled prompt". A file outside `.sdd/` gets ERR-CLI-034: C010-REQ-402; C010-TS-407 |
+| C020-TS-125 (C020-AC-107.1 of C020-REQ-107) | its test pins the cell "Words of approver" of the new Gate log row as the text alone in double quotes (`tests/integration/chg020/C020-TS-125.test.ts:30`) | the cell holds the text with its label, `P-01's words: "<text>"` (C010-IF-006 §5), and CHG-010 updates the pin of the test; the words of the scenario, a row "whose note is" the text, stay true: C010-REQ-213; C010-TS-243 |
 
 **Words that PowerShell changes in quotes too.** CHG-013 made `~/x` and `--%` forms of C013-REQ-103 (rows 16 and 17), in quotes or not. Row 2 of
 C010-REQ-506 takes them in as it stands.

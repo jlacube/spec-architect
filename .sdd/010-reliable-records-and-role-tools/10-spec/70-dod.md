@@ -16,7 +16,7 @@ release that carries CHG-010, set in the plan (ideation §11).
 
 | ID | Statement | Evidence type | Covers |
 |---|---|---|---|
-| C010-DOD-001 | Every scenario of C010-CAP-01 passes at its verification level: untagged and `@text` ones as automated tests that carry their TS ID, with each Examples row a case of its own, in the `npm run check` run on REF-WIN; `@eval` ones on Claude Code at the floor of DOD-G-01, with a record of the runs that count and their result files; `@review` ones with a record that names the reviewer, who did not write the reviewed text, the date, the commit and the result `passed` | test-report | C010-REQ-101, C010-REQ-102, C010-REQ-103, C010-REQ-104, C010-REQ-105, C010-REQ-106, C010-REQ-107, C010-REQ-108, C010-REQ-109, C010-REQ-110, C010-REQ-111, C010-REQ-112, C010-REQ-113, C010-REQ-114, C010-REQ-115, C010-REQ-116 |
+| C010-DOD-001 | Every scenario of C010-CAP-01 passes at its verification level: untagged and `@text` ones as automated tests that carry their TS ID, with each Examples row a case of its own, in the `npm run check` run on REF-WIN; `@eval` ones on Claude Code at the floor of DOD-G-01, with a record of the runs that count and their result files; `@review` ones with a record that names the reviewer, who did not write the reviewed text, the date, the commit and the result `passed` | test-report | C010-REQ-101, C010-REQ-102, C010-REQ-103, C010-REQ-104, C010-REQ-105, C010-REQ-106, C010-REQ-107, C010-REQ-108, C010-REQ-109, C010-REQ-110, C010-REQ-111, C010-REQ-112, C010-REQ-113, C010-REQ-114, C010-REQ-115, C010-REQ-116, C010-REQ-117 |
 | C010-DOD-002 | Every scenario of C010-CAP-02 passes at its verification level, as C010-DOD-001 says | test-report | C010-REQ-201, C010-REQ-202, C010-REQ-203, C010-REQ-204, C010-REQ-205, C010-REQ-206, C010-REQ-207, C010-REQ-208, C010-REQ-209, C010-REQ-210, C010-REQ-211, C010-REQ-212, C010-REQ-213, C010-REQ-214, C010-REQ-215, C010-REQ-216, C010-REQ-217, C010-REQ-218, C010-REQ-219 |
 | C010-DOD-003 | Every scenario of C010-CAP-03 passes at its verification level, as C010-DOD-001 says | test-report | C010-REQ-301, C010-REQ-302, C010-REQ-303, C010-REQ-304, C010-REQ-305, C010-REQ-306, C010-REQ-307, C010-REQ-308, C010-REQ-309, C010-REQ-310 |
 | C010-DOD-004 | Every scenario of C010-CAP-04 passes at its verification level, as C010-DOD-001 says | test-report | C010-REQ-401, C010-REQ-402, C010-REQ-403, C010-REQ-404, C010-REQ-405, C010-REQ-406, C010-REQ-407, C010-REQ-408, C010-REQ-409, C010-REQ-410, C010-REQ-411 |
@@ -43,7 +43,9 @@ release that carries CHG-010, set in the plan (ideation §11).
 - **DOD-G-02** — applies on the final implementation commit and again on the commit of the release.
 - **DOD-G-03** — applies to this repository's `.sdd/`, the changes with an old report included.
 - **DOD-G-04** — applies to the contracts of `50-interfaces/`, the delta of the agent table (C010-REQ-601) and the registry
-  schema included; each new writing verb has its row among the writing subcommands, and the clock verb has none.
+  schema included; each new writing verb has its row among the writing subcommands, and the clock verb has none. The rows of codes of
+  earlier changes count too: `src/cli/errors.ts` holds the condition of ERR-CLI-037 with the three commands of C010-REQ-117
+  (`50-interfaces/errors.md` §3), and the column "Mark" of `src/cli/text-options.ts` equals that of C010-IF-009 §4.
 - **DOD-G-05** — applies to C010-NFR-201 (C010-DOD-008), C010-NFR-202 (C010-DOD-009), C010-NFR-301 (C010-DOD-010) and to the inherited
   limits that `30-nfr/nfr.md` lists: hook and lint times (C010-DOD-018), skill size (C010-DOD-017), path guard and no network
   (C010-DOD-005, C010-DOD-008), crash-safe files and file form (C010-DOD-001, C010-DOD-003), injections (C010-DOD-007).

@@ -37,7 +37,10 @@ Build C010-IF-008 §4: a revision of `10-spec` or `20-plan` says which open defe
 ## Step outline (no production code)
 
 1. Write the scenario tests. The counts of C010-TS-326 and C010-TS-327 use the function of CHG-004 for post-gate errors.
-2. Build the checks in the order: usage, defects, sources, log check.
+2. Build the checks in the order of C010-IF-009 §4, "Order": the parser's usage errors and the text files of the call (ERR-CLI-034) come first,
+   then the pair `--defect` with `--no-defect` (ERR-CLI-003, C010-IF-008 §4) with the other required options and option pairs, then the text
+   check of the front-end (ERR-CLI-037), then the defects, the sources and the log check. `--defect` and `--no-defect` take no text and are no
+   marked rows.
 3. Write the parts `Defects:` and `No defect causes it` into the row and the defects into the decision entry.
 4. Build and commit.
 

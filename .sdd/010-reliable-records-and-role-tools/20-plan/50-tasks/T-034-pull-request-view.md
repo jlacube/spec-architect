@@ -11,7 +11,7 @@ implements: [C010-REQ-502, C010-REQ-505, C010-NFR-201]
 satisfies_ac: [C010-AC-502.1, C010-AC-505.1]
 verified_by: [C010-TS-507, C010-TS-508, C010-TS-509, C010-TS-510, C010-TS-517, C010-TS-518]
 components: [C010-COMP-012, C010-COMP-013, C010-COMP-014]
-risk_refs: [C010-RISK-001, C010-RISK-008, C010-RISK-011, C010-RISK-012, C010-RISK-014, C010-RISK-019]
+risk_refs: [C010-RISK-001, C010-RISK-008, C010-RISK-009, C010-RISK-011, C010-RISK-012, C010-RISK-014, C010-RISK-019]
 estimate: M
 report: { commit: null, completed_at: null, notes: null }
 ---
@@ -33,6 +33,8 @@ Admit the five `gh` commands of C010-REQ-502 for the conductor in Bash on Claude
 ## Preconditions
 
 - C010-T-033 done. The alias part of C010-T-002 is recorded and opened no defect (C010-DOD-014); else this task waits for the revision.
+- The rules of CHG-018 stand before the view: in a session folder of an agent folder row 5 of its refusal texts refuses a `gh` command of the
+  conductor too (C010-TS-621, row 3), and the part of the view in the `Allowed:` text follows the text of C010-IF-011 §5.
 
 ## Step outline (no production code)
 
@@ -43,7 +45,7 @@ Admit the five `gh` commands of C010-REQ-502 for the conductor in Bash on Claude
 
 ## Verification
 
-- `node scripts/test.mjs chg010 guards integration/mcp integration/cli cap02/permissions cap03/hook-adapter unit/replay cap06/release-check`
+- `node scripts/test.mjs chg010 chg018 guards integration/mcp integration/cli cap02/permissions cap03/hook-adapter unit/replay cap06/release-check`
 - the closing steps, with the results named there
 
 ## Done when

@@ -20,7 +20,7 @@ those of CHG-004 and CHG-013 are the base (C010-CON-01). Components: `../60-arch
 | C010-IF-006 | Lint of a phase, items and waivers, approval checks, gate summary, Gate log row, acceptance list, gate G0 | Conventions | `gate-delta.md` | C010-COMP-006, C010-COMP-011 | C010-COMP-009, C010-COMP-015, P-01 | C010-REQ-205 to C010-REQ-215, C010-REQ-217 |
 | C010-IF-007 | Defect of `change.md` and `registry.json` | JSON document | `registry-defect.schema.json` | C010-COMP-010 | C010-COMP-006, C010-COMP-011 | C010-REQ-302, C010-REQ-304, C010-REQ-305, C010-REQ-310 |
 | C010-IF-008 | Task report, defect record, revision and defects, reporting commands | Conventions | `tracking-delta.md` | C010-COMP-006, C010-COMP-010, C010-COMP-018 | C010-COMP-007, C010-COMP-009, the implementer, C010-COMP-015 | C010-REQ-301 to C010-REQ-310, C010-REQ-404 |
-| C010-IF-009 | Free text in the file form | Conventions | `free-text.md` | C010-COMP-002 | C010-COMP-001, C010-COMP-012, all agents, the implementer | C010-REQ-401 to C010-REQ-404; C010-NFR-301 |
+| C010-IF-009 | Free text in the file form, and the options that the text check of CHG-020 reads | Conventions | `free-text.md` | C010-COMP-002 | C010-COMP-001, C010-COMP-012, C020-COMP-009, all agents, the implementer | C010-REQ-401 to C010-REQ-404; C010-NFR-301 |
 | C010-IF-010 | Record commit and gate commit | Conventions | `record-commit.md` | C010-COMP-009 | C010-COMP-006, C010-COMP-015, P-01 | C010-REQ-216, C010-REQ-406 to C010-REQ-411; C010-NFR-202 |
 | C010-IF-011 | Guards: allowlist, writing subcommands, pull request view, state log, review files, free text, messages, callers | Hook protocol | `hooks-contract-delta.md` | C010-COMP-012 | C010-COMP-013, C010-COMP-014 | C010-REQ-501 to C010-REQ-503, C010-REQ-505 to C010-REQ-507; C010-NFR-201 |
 | C010-IF-012 | Agent definitions and duties | Agent definitions | `agents-delta.md` | C010-COMP-015, C010-COMP-016, C010-COMP-017 | plugin structure check, generator | C010-REQ-101, C010-REQ-102, C010-REQ-217, C010-REQ-601, C010-REQ-602 |
@@ -47,4 +47,12 @@ neither needs a contract.
 | C005-IF-003 Reporting protocol | §3 | C010-IF-008 §5 |
 | C013-IF-001 bash guard | options, order of the checks, git words, reasons | C010-IF-011 §1, §4, §5, §6 |
 | C013-IF-002 shell corpus | mark `form_only` | C010-IF-011 §4 |
+| C018-IF-001 bash guard | "Summary after "Allowed:""; its refusal texts stay | C010-IF-011 §5 |
+| C018-IF-003 gate commit | the walk stays first; the causes after it | C010-IF-010 §5; C010-IF-006 §3 |
+| C020-IF-001 row A0 | the readers of the agent tables | C010-IF-012 §1 |
+| C020-IF-005 text check | the options that it reads; ERR-CLI-037 | C010-IF-009 §4; C010-IF-001; C010-IF-006 §3; `errors.md` §3 |
+| C020-IF-006 answer per host | acceptance list in plain text | C010-IF-006 §6 |
 | C001, C002 and C004 error catalogues | CLI errors, warnings, guard rules | `errors.md` |
+
+*Revised 2026-12-14 (D-002 to D-005, CHG-020):* the five rows of CHG-018 and CHG-020 above. Both changes come before this one: CHG-018 is
+archived, CHG-020 is built first. Their contracts stand, and each section named here says what CHG-010 adds to them.

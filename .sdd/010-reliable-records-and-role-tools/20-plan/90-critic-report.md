@@ -2,15 +2,15 @@
 artifact: critic-report
 change: CHG-010
 phase: 20-plan
-reviewed_ids: [C010-T-001, C010-T-002, C010-T-004, C010-T-005, C010-T-006, C010-T-015, C010-T-016, C010-T-018, C010-T-022, C010-T-023, C010-T-024, C010-T-025, C010-T-055, C010-T-062, C010-ADR-001, C010-ADR-003, C010-RISK-004, C010-RISK-009, C010-RISK-016, C010-RISK-018, C010-RISK-020, C010-RISK-022, C010-RISK-025, C010-RISK-028, C010-RISK-029, C010-RISK-032, C010-M-06, C010-M-09, C010-TC-096, C010-TC-206, C010-TC-207, C010-TC-210, C010-TC-211, C010-TC-236, C010-TC-260, C010-TC-269, C010-TC-293, C010-DOD-012, C010-DOD-013]
+reviewed_ids: [C010-T-001, C010-T-003, C010-T-004, C010-T-015, C010-T-016, C010-T-017, C010-T-019, C010-T-021, C010-T-023, C010-T-024, C010-T-027, C010-T-028, C010-T-029, C010-T-031, C010-T-033, C010-T-034, C010-T-035, C010-T-036, C010-T-064, C010-T-065, C010-RISK-009, C010-M-02, C010-M-04, C010-M-05, C010-M-06, C010-TC-087, C010-TC-096, C010-TC-106, C010-TC-133, C010-TC-169, C010-TC-181, C010-TC-182, C010-TC-235, C010-TC-262, C010-TC-268, C010-TC-298, C010-TC-299, C010-TC-300, C010-TC-301, C010-TC-302, C010-TC-303, C010-TC-304, C010-TC-305, C010-TC-306, C010-TC-307, C010-TC-308, C010-TC-309, C010-TC-310, C010-REQ-117, C010-REQ-208, C010-REQ-214, C010-REQ-405, C010-REQ-411, C010-REQ-505]
 ---
 # Critic report — CHG-010 20-plan
 
-First critique of the plan and re-review 1, both 2026-12-11. `sdd lint 010 --phase 20-plan` reports 0 errors, 0 warnings, 0 info on both texts; `sdd trace 010` gives every requirement a task, every scenario a test case
-and an acyclic graph. The first critique covered the whole plan; the set of the re-review stands in the frontmatter.
+First critique of the plan and re-review 1, both 2026-12-11; the re-review of the revision of 2026-12-14 on that day. `sdd lint 010 --phase 20-plan` reports 0 errors, 0 warnings, 0 info on all three texts; `sdd trace 010` gives every requirement a task, every scenario a test case
+and an acyclic graph (on the revision: TR-06 66/66, TR-08 263/263). The first critique covered the whole plan; the set of re-review 1 stands in its section, that of the revision of 2026-12-14 in its section and in the frontmatter.
 
 **Paths.** A path without a root is below `.sdd/010-reliable-records-and-role-tools/20-plan/`; `T-nnn` stands for the file of that task in `50-tasks/`. `SPEC/` is `../10-spec/`, `C4/` is
-`.sdd/004-cost-and-token-efficiency/`. IDs of earlier changes stand in backticks.
+`.sdd/004-cost-and-token-efficiency/`, `C20/` is `.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md`. IDs of earlier changes stand in backticks.
 
 ## Limitations
 - Nothing was run but the lint, the trace and read verbs of git. Statements on tests and benches were read in the working tree.
@@ -18,21 +18,70 @@ and an acyclic graph. The first critique covered the whole plan; the set of the 
   C010-T-061 to C010-T-065 and two of the six options analyses. Not opened: C010-T-043 to C010-T-053, C010-T-059 and C010-T-060.
 - HEAD moved from `c5159ac` to `ee806cd` while the plan was written and reviewed (`C013-T-004` is done).
 - The list of tests in CR-1 comes from a search for the forms that change. It is not claimed to be complete.
-- The evidence of CR-1 to CR-8 quotes the text of the first critique; lines have moved since. The plan is not in git yet, so no diff was possible: what changed was taken from the brief and from the quotes of the findings.
+- The evidence of CR-1 to CR-8 quotes the text of the first critique, that of CR-9 to CR-12 the text of re-review 1; lines have moved since. The plan was not in git at the first critique, so no diff was possible then: what changed was taken from the brief and from the quotes of the findings.
 - What newer versions of git do with hooks that are set in the configuration (CR-11) is general knowledge, not looked up.
+- Revision of 2026-12-14: the revision is not committed; it was read as `git diff` of the working tree against `997780ad`, against the spec as fixed for CR-45 to CR-50 of its report. The tests of CHG-020 were read in the working tree:
+  `tests/integration/chg020/C020-TS-122.test.ts` to `C020-TS-126.test.ts` are untracked (`C020-T-006` is in progress), so their assertions may still change; the scenarios of `C20/` that they follow are approved. The results in CR-13
+  were worked out from those tests and from C010-IF-009, not run.
+- `30-impact/` was being refreshed by a cartographer during this review: `blast-radius.md`, `regression-set.md` and `hotspots.md` changed while they were read, and `blast-radius.md` cites E-281 onwards, which its section 5 does not hold yet.
+  The three files were not reviewed and are not faulted.
 
 ## Summary
-Open findings after re-review 1. CR-1 to CR-8 are resolved; CR-9 to CR-12 are new.
+Open findings after the re-review of the revision of 2026-12-14. CR-1 to CR-12 are resolved (CR-9 to CR-12 were fixed before G3 and are marked so now); CR-13 to CR-16 are new.
 
 | blocker | major | minor |
 |---|---|---|
 | 0 | 1 | 3 |
 
-**For G3.** CR-9 needs a word of P-01 or two more reserve tasks, because the plan now lets one task pass the limit of 5 USD that he was told twice. CR-10 to CR-12 are one sentence or a few cells each and best go with it.
+## Re-review (revision of 2026-12-14)
+
+**Reason.** The plan was reopened on 2026-12-14 with "D-002 to D-005 and the CHG-020 overlaps (P-01: Spec revision, gaps apart (Recommended)); plan follows the spec revision" (`../change.md`).
+
+**Set.** The twenty tasks of the brief; in `10-strategy.md` the paragraph "Start", the block "Rules of CHG-018 and CHG-020 stand", the note on the mirror tests, the two new sequencing rows and the exit criteria of C010-M-02 and
+C010-M-04 to C010-M-06; in `60-test-plan.md` C010-TC-298 to C010-TC-310, the changed rows C010-TC-087, C010-TC-096, C010-TC-106, C010-TC-133, C010-TC-169, C010-TC-181, C010-TC-182, C010-TC-235, C010-TC-262 and C010-TC-268, the
+fixture row of the git stand-in, the counts of §1 and the DoD table; C010-RISK-009; in `handoff.md` the start condition and the stop row of C010-T-065. Linked: the three new rows of "Tests that fail by design" and the
+two new rows of "Changed forms" in `40-work-breakdown.md`, and the requirements that the tasks now implement (frontmatter). Read against the spec as fixed, the archived spec of CHG-018, `C20/` and the tests of CHG-020.
+
+**Result.** The revision carries D-002 to D-005 and the items of CHG-020 into the tasks that touch them, each with its base, a run of the tests of CHG-018 or CHG-020 and a done-check. The 13 new scenarios have test cases with
+the right tasks and rows, the milestones count them, and C010-RISK-009 names the new reach. One major is new: two tests of CHG-020 fail by design in C010-T-004 and C010-T-016, while three places say that they pass unedited (CR-13).
+Three minors follow (CR-14 to CR-16).
+
+| Point of the brief | Result |
+|---|---|
+| "Rules of CHG-018 and CHG-020 stand" | Holds: each part names its tasks, and each of them names the part as its base in its Preconditions or Targets and runs `chg018` or `chg020`. The rule "unedited but for 'Tests that fail by design'" does not fit two tests, and three tasks of the block lack C010-RISK-009: CR-13 |
+| D-002, D-003 (bash guard) | Hold. C010-T-033 builds the `Allowed:` part from `ALLOWED` of CHG-018 and keeps rows 1 to 15; C010-T-034 and C010-T-035 keep the reasons of CHG-018 before theirs; C010-TS-621 and the last step of C018-TS-121 have their task and, for the step, a row in "Tests that fail by design" |
+| D-004, D-005 (gate commit) | Hold. C010-T-024 keeps `walkChange()` first and alone, builds check 3 in two parts and holds C010-TS-615 and C010-TS-618 to C010-TS-620, C010-TS-620 with a stand-in that records each start; C010-T-023 leaves the walk as it is. The done-check on `gate show` against `gate approve --commit` agrees with C010-IF-006 §3, "Check 3, two parts" |
+| `sdd now` (C010-T-003, C010-T-064) | Holds. C010-T-003 builds no verb and writes C010-TS-415 and C010-TS-416 against the bundle; C010-TC-181 and C010-TC-182 say the same; `now` and ERR-CLI-037 are not pending in the mirror test |
+| Text check (C010-T-004, C010-T-015, C010-T-016, C010-T-021) | The column "Mark" lands with the table, the marked rows with their verbs, the condition of ERR-CLI-037 moves in C010-T-021. The rows of C010-TS-609 to C010-TS-612 are split between C010-T-015 and C010-T-021 as their commands require (checked row by row). The sixth row of C010-TS-613 has no task, and C010-T-019 reads the order differently: CR-14, CR-15. Two tests of CHG-020: CR-13 |
+| Row A0, conductor and wiring (C010-T-027 to C010-T-029) | Hold: three tables in their order, texts from those of CHG-020, the answer per host in the wiring sections only (C020-CON-06). C010-T-029 takes C010-TS-616 and C010-T-017 takes C010-TS-617, both as the fixed C010-REQ-214 asks |
+| C010-T-036 | Holds: the stand-in `sdd` passes `guard-schedule` on; six hook commands agree with the pin of `cap11/TS-1122.test.ts` |
+| C010-T-065 and its stop row | The first branch of step 2 fits the Open item of C010-REQ-405 and C004-REQ-301. The second hands its step to nobody: CR-16 |
+| Sequencing rows, milestone exit criteria | Hold: C010-M-02 takes C010-TS-614, C010-M-04 the rows of `item set` and `decision add`, C010-M-05 leaves C010-TS-615 to C010-M-06; every new scenario falls into the milestone of its task |
+| C010-TC-298 to C010-TC-310 | Each maps one new scenario, with fixture, rows and task; the counts of §1 (263 scenarios, 310 cases) and the DoD table add up. Three data cells lag behind the spec fixes, and a row of "Changed forms" is broken: CR-14 |
+| C010-RISK-009 | Names the reach and a trigger that fits; CR-13 for the tasks that do not carry it |
+| `handoff.md` | The start condition holds (`handoff.md:19`); the stop row of C010-T-065: CR-16 |
+| `30-impact/` | Under refresh (Limitations); not reviewed. Its claim on the tests of CHG-020 in `regression-set.md` §4 follows CR-13 |
+| CR-9 to CR-12 | Fixed before G3, marked resolved now: rule 3 with Q-reserve-01 (`10-strategy.md:66-67`), the rule of the bench in C010-T-016, items 3 and 4 of C010-ADR-003, and the cells of CR-12 |
+| Lint, trace | 0 errors; graph acyclic |
+
+**For G3.** CR-13 should be fixed in this revision, after the choice in CR-51 of the report on `10-spec`: left open, C010-T-004, on the critical path, stops at its first run of `chg020`, and the defect brings G2 and G3 back.
+The tests of CHG-020 are not committed yet (`C020-T-006` is in progress), so a correction of C020-TS-126 in CHG-020 is the cheaper way for its half. CR-14 to CR-16 are a few cells or one sentence each.
+
+**Checked without a finding.**
+- **Order against the bases.** No task that edits `guard-bash.ts`, `commit.ts`, `checkOptions()`, row A0 or the conductor texts can start before the code of CHG-018 and CHG-020 is there: the start condition of
+  `handoff.md:19` holds for C010-T-001, and every such task follows it through `depends_on`.
+- **Marked rows by task.** `--note` and `--reason` of `item set` and `decision add` in C010-T-015; `--reason` of `gate approve` and `gate record`, `--note` of `change revise` and `change stop` and `--waive-note` in
+  C010-T-016; `gate constitution` in C010-T-021. That is the column "Mark" of C010-IF-009 §4, and C010-TS-403 holds it from C010-T-021 on.
+- **C020-TS-122 to C020-TS-124 under the new order.** Worked out from the scenarios of `C20/`: every row keeps its code, `gate record` without `--decision` included (ERR-CLI-003 before ERR-CLI-037), and the revise of
+  `00-ideation` needs no defect option. Only C020-TS-125 and rows 3 and 4 of C020-TS-126 change (CR-13).
+- **Rows that name a host.** C010-T-029 reads them in the wiring of that host, as the note below C010-TS-240 says; C010-TC-106 and C010-TC-133 say the same.
+- **Release.** `sdd now` in step 4 of C010-T-064 is a check of the install only; the rollout needs no edit for this revision.
 
 ## Re-review 1
 
-**Set.** CR-1 to CR-8 with their Refs and everything that the fixes touched (frontmatter). Read against C010-IF-010 §4, C010-TS-230, C010-TS-440, C010-TS-441, C010-TS-444, C010-TS-445, C010-TS-519, the schema of a state log entry,
+**Set.** CR-1 to CR-8 with their Refs and everything that the fixes touched: C010-T-001, C010-T-002, C010-T-004 to C010-T-006, C010-T-015, C010-T-016, C010-T-018, C010-T-022 to C010-T-025, C010-T-055, C010-T-062,
+C010-ADR-001, C010-ADR-003, C010-RISK-004, C010-RISK-009, C010-RISK-016, C010-RISK-018, C010-RISK-020, C010-RISK-022, C010-RISK-025, C010-RISK-028, C010-RISK-029, C010-RISK-032, C010-M-06, C010-M-09, C010-TC-096,
+C010-TC-206, C010-TC-207, C010-TC-210, C010-TC-211, C010-TC-236, C010-TC-260, C010-TC-269, C010-TC-293, C010-DOD-012, C010-DOD-013. Read against C010-IF-010 §4, C010-TS-230, C010-TS-440, C010-TS-441, C010-TS-444, C010-TS-445, C010-TS-519, the schema of a state log entry,
 `bench/faults.mjs`, `C004-ADR-005` and the scenarios of `C004-REQ-301` to `C004-REQ-312`.
 
 **Result.** All eight fixes hold. They brought one major (CR-9) and three minors (CR-10 to CR-12).
@@ -47,6 +96,8 @@ Open findings after re-review 1. CR-1 to CR-8 are resolved; CR-9 to CR-12 are ne
 | C010-ADR-003 item 4 and C010-T-022 | Agree with C010-IF-010 §4. Item 4 and item 3 of the ADR do not agree: CR-11 |
 | Release texts | Hold. Rollout, C010-T-062, C010-TC-293 and C010-RISK-029 fit C010-DOD-012 and the narrower need for git 2.36 |
 | Two stops in `handoff.md`, half a sentence in the strategy | Hold |
+
+**For G3 (re-review 1).** CR-9 needs a word of P-01 or two more reserve tasks, because the plan now lets one task pass the limit of 5 USD that he was told twice. CR-10 to CR-12 are one sentence or a few cells each and best go with it.
 
 ## Findings
 
@@ -159,7 +210,7 @@ Open findings after re-review 1. CR-1 to CR-8 are resolved; CR-9 to CR-12 are ne
   cannot be met as written once a second case ends at 2 of 3, which is the case that the reserve was made for.
 - **Suggested fix:** Either make the second and the third check tasks of their own, each with 5 USD, dropped when no case needs them; nothing then differs from what P-01 was told. Or ask him one question, name its ID in rule 3 and in item 6 of
   the ADR, and write the exception into the three places.
-- **Status:** open
+- **Status:** resolved — checked in the re-review of 2026-12-14: P-01 answered Q-reserve-01 (`questions-log.md:62`); rule 3 gives each check its own label and limit of 5 USD with that ID (`10-strategy.md:66-67`), rule 1 names rule 3 as the exception (`:64`), the exit criterion of C010-M-09 says "in C010-T-055 the sum of each check", and C010-ADR-001 names the question (`20-decisions/ADR-001-order-release-and-eval-classes.md:22`, `:33`)
 
 ### CR-10 — The bench compares files with those of another run, and the state log holds a time
 - **Severity:** minor
@@ -171,7 +222,7 @@ Open findings after re-review 1. CR-1 to CR-8 are resolved; CR-9 to CR-12 are ne
   crash proof passes. `tests/integration/faults.test.ts:74` compares in the same way.
 - **Suggested fix:** Name the rule in the target. Either both runs get the same fixed clock, so that the bytes are equal; or the three files pass by the log check of C010-IF-003 §3, with the old entries unchanged and either all new entries of the
   call or none.
-- **Status:** open
+- **Status:** resolved — checked in the re-review of 2026-12-14: the target names the second rule ("they pass when the log check of C010-IF-003 §3 passes, the old entries stand unchanged, and either all new entries of the call are there or none" — `T-016:37`)
 
 ### CR-11 — The builder looks for the hook with a setting that hides every hook
 - **Severity:** minor
@@ -181,7 +232,7 @@ Open findings after re-review 1. CR-1 to CR-8 are resolved; CR-9 to CR-12 are ne
 - **Why it matters:** Built to the letter, the lookup reads the empty folder, finds no hook and leaves step 5 out, so the veto of a project is passed over without a word. The test with a hook that refuses (C010-TS-421) fails then, so it is found, but the
   ADR gives two rules for one command. By general knowledge, newer versions of git also run hooks that are set in the configuration; those have no file, and a lookup by file skips them although `hook run` would start them.
 - **Suggested fix:** Except the lookup in item 3 and in step 2 of C010-T-022. Or turn the order round, which also covers a hook without a file: run `hook run --ignore-missing` always, and look for a hook file only when git does not know the command.
-- **Status:** open
+- **Status:** resolved — checked in the re-review of 2026-12-14: item 3 now reads "every command but that of step 5 and the lookup of item 4", and item 4 runs step 5 always where git knows `hook run` and calls the lookup "the one call besides step 5 that keeps the `core.hooksPath` of the repository" (`20-decisions/ADR-003-commit-builder.md:43-47`)
 
 ### CR-12 — Rows in the test plan and the impact files still say what was true before the fixes
 - **Severity:** minor
@@ -194,6 +245,68 @@ Open findings after re-review 1. CR-1 to CR-8 are resolved; CR-9 to CR-12 are ne
   4. **A risk that moved.** C010-RISK-032 names C010-T-016 for the bench; `T-016:14` does not refer to it, and `T-015:14` still does.
 - **Why it matters:** Point 1 sends the implementer back to the stop of CR-2, since two files of the plan give opposite orders for one test. The others mislead who builds by the test plan.
 - **Suggested fix:** Point 1: in `60-test-plan.md` §7.2 except a test that "Changed forms" covers, and name the usage tests by their file names. Points 2 to 4: correct the cells.
+- **Status:** resolved — checked in the re-review of 2026-12-14: §7.2 lets every other test of the list change by "Changed forms" (`60-test-plan.md:494`); `30-impact/regression-set.md:61` gives `Coverage` its labels and `:105` names `gate approve` and `item set`; C010-TC-236 counts 58 notes, C010-TC-096 the states of C010-TS-230, C010-TC-211 the stand-in; C010-RISK-032 is in `T-016:14` and no longer in `T-015:14`
+
+### CR-13 — Two tests of CHG-020 fail by design in C010-T-004 and C010-T-016, and three places say that they pass unedited
+- **Severity:** major
+- **Refs:** C010-T-004, C010-T-016, C010-RISK-009, C010-REQ-117, C010-IF-009
+- **Evidence:**
+  1. **The claims.** "The tests of C020-TS-122 to C020-TS-126 are reached and do not fail: rows 3 and 4 of C020-TS-126 run from the commit of C010-T-004 on" — `40-work-breakdown.md:359`; "The tests of C020-TS-122 to C020-TS-126 pass
+     unedited, rows 3 and 4 of C020-TS-126 with the file form" — `T-004:67`; "The tests of C020-TS-122 to C020-TS-126 pass unedited, and C010-TS-403 shows the new options with their mark" — `T-016:63`. The rule: a task "keeps their
+     tests unedited but for the rows of `40-work-breakdown.md`, "Tests that fail by design"" — `10-strategy.md:21`.
+  2. **C020-TS-126, rows 3 and 4.** The test writes its text file into `mkdtempSync(join(tmpdir(), "sdd-c020-text-"))` and, once the four commands take a file form, asserts `r.stderr.startsWith("ERR-CLI-037:")` —
+     `tests/integration/chg020/C020-TS-126.test.ts:29`, `:38`, as its scenario says ("a file "text.txt" outside the workspace" — `C20/:664`). C010-IF-009 refuses that file before the text check: "The path lies outside `.sdd/` of the
+     workspace … "outside .sdd/"" — `SPEC/50-interfaces/free-text.md:30-31`, in the order "then the text files of the call (§2, ERR-CLI-034), then the required options and option pairs (ERR-CLI-003), then this check (ERR-CLI-037)" — `:97-98`.
+  3. **C020-TS-125.** The test pins the cell of the words: `assert.equal(added.split(" | ")[3], JSON.stringify(at("text")), added);` — `tests/integration/chg020/C020-TS-125.test.ts:30`. C010-T-016 writes "the parts of C010-IF-006 §5"
+     into `appendGateLog()` — `T-016:31`, so the cell becomes `P-01's words: "<text>"`; "Changed forms" lists that form for C010-T-016 — `40-work-breakdown.md:373`.
+  4. **The risk.** C010-RISK-009 fires on "a test of CHG-018 or CHG-020 fails that the list does not name" — `70-risks.md:32`. C010-T-015, C010-T-016 and C010-T-023, which the strategy block names for the text check and for
+     `commit.ts` (`10-strategy.md:25`, `:28`), do not carry it (`T-016:14`), and its mitigation does not name them.
+- **Why it matters:** At the commit of C010-T-004, the second task of the code and on the critical path, rows 3 and 4 of C020-TS-126 end with ERR-CLI-034; at C010-T-016 every row of C020-TS-125 fails. Neither done-check can be met,
+  and the strategy forbids the edit that would make the tests pass. For C020-TS-125 "Changed forms" allows it, so two files give opposite orders, the case of CR-12. The implementer stops and reports a defect, which brings G2 and G3
+  back. The safety result is not at stake: a refused file records nothing either.
+- **Suggested fix:** Follow the decision on CR-51 of the report on `10-spec`. Then add two rows to "Tests that fail by design": `chg020/C020-TS-126.test.ts`, the file of rows 3 and 4 below `.sdd/_texts/` of the fixture, for C010-T-004
+  (no row if CHG-020 corrects its scenario first), and `chg020/C020-TS-125.test.ts`, the cell `P-01's words: "<text>"`, for C010-T-016. Correct `40-work-breakdown.md:359` and the two done-checks ("pass, edited only in the rows of
+  'Tests that fail by design'"), and, once its refresh is done, the same claim in `30-impact/regression-set.md` §4. Give C010-T-015, C010-T-016 and C010-T-023 the risk C010-RISK-009 and name them in its mitigation.
+- **Status:** open
+
+### CR-14 — Three test cases lag behind the spec fixes, and one row of "Changed forms" swallows another
+- **Severity:** minor
+- **Refs:** C010-TC-302, C010-TC-087, C010-TC-305, C010-T-015, C010-T-029, C010-T-026
+- **Evidence:**
+  1. "5 texts without a mark at their start; entry or row read back | cli | C010-T-015 (rows 1, 2, 4), C010-T-021 (rows 3, 5)" — `60-test-plan.md:160`. C010-TS-613 has six rows since the fix of CR-48 of the spec report; the
+     sixth, "plain words of the conductor in a decision", gives `--reason` to `decision add 001 --by conductor` — `SPEC/20-capabilities/CAP-01-quality/acceptance.md:1001`.
+  2. "`gate-protocol`, source and packages; 8 rules, the entry of the walk of CHG-018 among them" — `60-test-plan.md:187`. C010-TS-221 has nine since the fix of CR-47; the ninth: "a file "HEAD" at the root of the change, which no
+     approval covers, holds the gate question back as well" — `SPEC/20-capabilities/CAP-02-gates/acceptance.md:349`.
+  3. "4 rules, and no `--reason` with P-01's answer" — `60-test-plan.md:236`. C010-TS-616 also asks "And no text of the package passes the text of the request as "--reason" of "sdd change revise"" —
+     `SPEC/20-capabilities/CAP-02-gates/acceptance.md:804`; the done-check of C010-T-029 has both (`T-029:67`).
+  4. "| text after `Allowed:` | the summary of C018-IF-001 for every caller | C010-IF-011 §5 per caller | C010-T-033, C010-T-034 || sentences of the critic, the conductor, the gate protocol and `sdd-conventions` | as in CHG-004 | the texts of CHG-010 | C010-T-026 to C010-T-029 |" — `40-work-breakdown.md:377`.
+- **Why it matters:** Who builds by the test plan writes C010-TS-613 without the row of `decision add --by conductor --reason`, the one that CR-48 asked for, and leaves a row of C010-TS-221 and a step of C010-TS-616 out of the count.
+  In point 4 a renderer drops the cells after the fourth, so the form "sentences of the critic, the conductor, the gate protocol and `sdd-conventions`" and its tasks C010-T-026 to C010-T-029 vanish from the table that lets them change a test.
+- **Suggested fix:** C010-TC-302: "6 texts", C010-T-015 rows 1, 2, 4 and 6. C010-TC-087: "9 rules, the entry of the walk and a file `HEAD` at the change root among them". C010-TC-305: "and neither P-01's answer nor the text of the request
+  as `--reason`". Point 4: a line break between the two rows.
+- **Status:** open
+
+### CR-15 — C010-T-019 puts the text check before a usage error that the contract places first
+- **Severity:** minor
+- **Refs:** C010-T-019, C010-REQ-308, C010-REQ-117, C010-IF-009
+- **Evidence:** "Build the checks in the order: usage, defects, sources, log check. The text files and the text check of the front-end (ERR-CLI-037) come before all of them (C010-IF-009 §4, "Order")" — `T-019:40-41`. The contract: "The parser's
+  usage errors (ERR-CLI-003), then the text files of the call (§2, ERR-CLI-034), then the required options and option pairs (ERR-CLI-003), then this check (ERR-CLI-037)" — `SPEC/50-interfaces/free-text.md:97-98`. The pair that the task
+  builds: "`--no-defect` | accepted; with `--defect` together ERR-CLI-003" — `SPEC/50-interfaces/tracking-delta.md:69`.
+- **Why it matters:** Read with "usage" as the pair of the task, `sdd change revise 001 10-spec --defect D-001 --no-defect --note '[sdd-scheduled] x' --source Q-x-01` ends with ERR-CLI-037 by the task and with ERR-CLI-003 by the
+  contract. No scenario holds that pair beside a marked text, so the difference stays unseen, while C010-T-015 (step 3) and C010-TS-612 follow the contract for the other verbs.
+- **Suggested fix:** "The text files come first, then the pair `--defect` with `--no-defect` and the other usage errors (ERR-CLI-003), then the text check (ERR-CLI-037), then defects, sources and the log check."
+- **Status:** open
+
+### CR-16 — The second branch of C010-T-065 hands its step to an archive that nobody tells
+- **Severity:** minor
+- **Refs:** C010-T-065, C010-REQ-405, C010-RISK-009
+- **Evidence:** "Not found (CHG-010 archived before CHG-020): the Delta stays ADDED, and this change folder is not edited for it. The step moves to the archive of CHG-020, where C020-REQ-104 takes it: name the pair in the note of this
+  task's report as a dependency of that archive, for the conductor to raise with P-01 there." — `T-065:47-49`. The Preconditions: "C010-T-064 done; CHG-004 and CHG-013 are archived; P-01's go-ahead." — `T-065:37`. The stop row
+  covers the first branch only: "orders and approves the correction of `10-spec` that turns C010-REQ-405 into `MODIFIED C020-REQ-104` when C020-REQ-104 is living (task step 2); confirms the preview of the archive" — `handoff.md:168`.
+- **Why it matters:** The note lands in a task report that the same task moves to `.sdd/_archive/`. Nothing in CHG-020 reads it, so the conductor that archives CHG-020 later has no pointer, and the living specification keeps the
+  clock verb twice, the case of CR-49 of the spec report. The branch is unlikely, since the code of CHG-020 is a start condition of every task here, but it is planned as a way and not as a stop.
+- **Suggested fix:** Add "CHG-020 is archived" to the Preconditions of C010-T-065 and drop the second branch; in the planned order that costs nothing. Or make the second branch a stop for P-01 in `handoff.md`, so that he decides
+  where the step is recorded for the archive of CHG-020.
 - **Status:** open
 
 ## Checked without a finding
@@ -214,15 +327,17 @@ Re-review 1:
 - **Spend with three checks.** 205 to 235 sessions, 57.6 to 66.6 USD: right. One check of ten sessions at 0.50 USD stays within its 5 USD, and the spend script sums by label (`C004-ADR-005` item 1), so three labels give three sums.
 - **Git without `hook run`.** C010-T-001, C010-T-022, the stand-in of the test plan, C010-TC-206, C010-TC-210 and C010-TC-260 have the case with a hook; C010-T-022 also has the one without.
 
+Re-review of the revision of 2026-12-14: in its own section, "Checked without a finding".
+
 ## Rubric
-Results after re-review 1. "Was" names resolved findings; rows outside the set keep their earlier result.
+Results after the re-review of the revision of 2026-12-14. "Was" names resolved findings; rows outside the sets of the re-reviews keep their earlier result.
 
 | Rubric | Item | Result |
 |---|---|---|
-| plan | P1 Every requirement covered by a task | pass: lint TR-06; the Targets of C010-T-003 to C010-T-035 were read against their requirements |
-| plan | P2 Targets, verification and done-checks | CR-10; was CR-1, CR-6 |
-| plan | P3 Acyclic graph, coherent milestones | CR-9 (exit criterion of C010-M-09); the graph is acyclic |
-| plan | P4 Every scenario maps to a planned test | pass for the scenarios; CR-12 for the data of three cases; was CR-3 |
-| plan | P5 Risks cover the hotspots | CR-12 (C010-RISK-032); was CR-2, CR-3, CR-4, CR-8 |
-| plan | P6 Rollout and rollback | pass; was CR-5, CR-7 |
-| plan | P7 ADRs for the remaining technical decisions | CR-9, CR-11; C010-ADR-001 to C010-ADR-005 have two presented options each |
+| plan | P1 Every requirement covered by a task | pass: TR-06 66/66; C010-REQ-117 in C010-T-004, C010-T-015 and C010-T-021, C010-REQ-405 in C010-T-003 and C010-T-065, the revised C010-REQ-208, C010-REQ-214, C010-REQ-411 and C010-REQ-505 in the tasks that build them |
+| plan | P2 Targets, verification and done-checks | CR-13, CR-15, CR-16; was CR-1, CR-6, CR-10 |
+| plan | P3 Acyclic graph, coherent milestones | pass: TR-11; the exit criteria of C010-M-02 and C010-M-04 to C010-M-06 count the new scenarios with the rows of their tasks; was CR-9 |
+| plan | P4 Every scenario maps to a planned test | pass for the scenarios (TR-08 263/263); CR-14 for the data of three cases; was CR-3, CR-12 |
+| plan | P5 Risks cover the hotspots | CR-13 (C010-RISK-009 on C010-T-015, C010-T-016, C010-T-023); was CR-2, CR-3, CR-4, CR-8, CR-12 |
+| plan | P6 Rollout and rollback | pass: unchanged by the revision; C010-T-064 runs `sdd now` as a check of the install only; was CR-5, CR-7 |
+| plan | P7 ADRs for the remaining technical decisions | pass: the revision adds no technical choice; order, walk and text check follow C010-CON-01, C010-IF-010 §5 and C010-IF-009 §4; was CR-9, CR-11 |

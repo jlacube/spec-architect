@@ -10,7 +10,9 @@ status: draft
 Terms that CHG-010 adds to `_constitution/glossary.md` or redefines there (marked "redefined"). File names, places and forms,
 and the names of the new subcommands, are set in `50-interfaces/`; the terms below name them by their role. Terms of CHG-004
 (Critique, Fix round, Re-review, Round budget, Correction, Input pack, Review baseline, Changed IDs, Check command) are used
-as its glossary delta defines them.
+as its glossary delta defines them. Terms of CHG-018 (Agent folder, Session folder) are those of `_constitution/glossary.md`; its row
+"Gate commit" is redefined below (D-005). Terms of CHG-020 (Scheduling host, Injected prompt, Way out, Scheduled prompt, Prefix, Known host marker) are used as the Domain notes of
+`.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md` define them; the row "Clock verb" below is the one of that change.
 
 ## 1. Domain terms
 | Term | Definition |
@@ -39,7 +41,7 @@ as its glossary delta defines them.
 | Waiver | Redefined: P-01's recorded acceptance of a known gap (a finding, a lint finding or a marker), given at a gate or between gates and kept as an entry of the state log |
 | Acceptance | A waiver that P-01 gives for a major finding so that the phase can be approved, with the reason "open" or "fixed, not re-checked" (C010-DEC-004) |
 | Standing waiver | A waiver in the state log, one given with the running call included, whose item was not reopened since. It covers its own item only: a finding by its ID, a lint finding by its rule code and ID, or by its rule code, its path and what the lint reported there when the waiver was given, a marker by its reference. A rule code given alone stands for the findings of that rule that the lint reports at that moment. In an old-report change the waiver of a finding stands until the next approval of its phase |
-| Acceptance list | The one list that P-01 ticks before the gate question: it holds the points to confirm of the gate and offers beside them to go on, to revise or to stop. Only such a choice counts as his answer (Q-gateanswer-01; C010-REQ-211; C010-IF-006 §6) |
+| Acceptance list | The one list that P-01 ticks before the gate question: it holds the points to confirm of the gate and offers beside them to go on, to revise or to stop. Only such a choice counts as his answer: on a scheduling host only one given through the question tool, and where the wiring of the host keeps the text form also one typed as the next message, numbers alone meaning to go on (Q-gateanswer-01; C010-REQ-211; C010-IF-006 §6; C020-REQ-108; C020-IF-006 §2) |
 | Recorded decision | A decision that gets a decision entry: one that a DEC or ADR file holds, or one that P-01 takes outside a question round. An answer in a question round without such a file stays in the questions log only |
 | Decision entry | An entry that records a decision: the ID of its DEC or ADR file, or, where no such file exists, the decision in one sentence |
 | Overview page | The page that the sdd CLI generates from the state log of a change: its findings, waivers and decisions with state, author, date and source |
@@ -55,6 +57,7 @@ as its glossary delta defines them.
 | Rule of a phase | A lint rule whose findings are settled at the gate of that phase: a later-phase rule belongs to its own, later phase, whatever file its finding names; every other rule belongs to the phase of the file that its finding names, a review file to the phase in its name, the state log and the change questions log to every phase |
 | Approval checks | The checks that make `sdd gate approve` refuse |
 | Cause of refusal | A result of the approval checks for which `sdd gate approve` would refuse if it ran now |
+| Cause that stops only the gate commit | One of three causes of refusal of `sdd gate approve --commit`, found after the check of C018-REQ-107 has passed, with which P-01 may approve without the commit and the gate question is asked all the same: a state of git in which it can make no commit, staged content of a file that the gate commit takes, or a file that git ignores in the folder of a phase that it takes (C010-REQ-207, C010-REQ-411). The entry that the check of C018-REQ-107 finds in the change folder, a folder of it that this check cannot read, and an earlier phase changed since its approval are none |
 | Open item | A finding in the state `open` or `fixed`, or a `[NEEDS CLARIFICATION]` or `[ASSUMPTION]` marker, of the phase at the gate |
 | Age (of an open item) | The time since the item was first recorded as open |
 | Proposed waiver | A cause of refusal, other than an open or fixed major, that the conductor proposes to P-01 for a waiver at the gate, with its reason |
@@ -67,10 +70,10 @@ as its glossary delta defines them.
 | Report fields | Redefined: the field of the failing run joins the four fields that the constitution glossary lists (C010-REQ-303) |
 | Free text | Text that an option or a positional of an `sdd` subcommand takes and that is no ID, number, date, path or word of a fixed list (survey E-25) |
 | File form, argument form | The two ways to give free text to the sdd CLI: as the path of a file under `.sdd/` that holds it, or as an argument of the command |
-| Clock verb | The `sdd` subcommand that prints the current time |
+| Clock verb | The subcommand `sdd now` of the sdd CLI (C010-REQ-405; C020-REQ-104) |
 | Commit verb | The `sdd` subcommand that commits named files under `.sdd/` |
 | Record commit | A commit that the commit verb makes, outside a gate approval |
-| Gate commit | The commit that `sdd gate approve --commit` makes |
+| Gate commit | Redefined: the git commit that `sdd gate approve --commit` makes once the approval is recorded, of the files that C010-IF-010 §5 lists under "Files", and no longer of the whole change folder: the folders of phases that are not approved stay out (C010-REQ-410, which replaces C001-REQ-816; D-005) |
 | Shared file | A file under `.sdd/` that the conductor's session and the implementer's session both write: `change.md`, `registry.json`, `SDD.md` or a task file (ideation §8) |
 | Open edit | A difference between a file in the working tree and the last commit; a new file and a removed one are open edits too |
 | Text file | The file that the file form names |

@@ -9,15 +9,16 @@ status: draft
 
 ## 1. Scope and levels
 
-Each of the 250 scenarios of C010-CAP-01 to C010-CAP-06 maps to one test case of its own (C010-TC-001 to C010-TC-250). 47 further cases (§4.7)
+Each of the 263 scenarios of C010-CAP-01 to C010-CAP-06 maps to one test case of its own (C010-TC-001 to C010-TC-250, and C010-TC-298 to C010-TC-310
+for the 13 scenarios of the revision of 2026-12-14, each listed with its capability). 47 further cases (§4.7)
 support a scenario or prove a DoD item. An Examples row is a `test()` of the scenario's file, not a case ID of its own. "Level" uses the levels of the lint
 (LINT-TC-001), "Kind" gives the kind of check:
 
 | Kind | Level | Meaning | Count | Runner |
 |---|---|---|---|---|
-| CLI | integration | `node:test` file that runs the bundled CLI, or git or a module on real files, in a temporary workspace | 200 | `node scripts/test.mjs chg010`, `npm run check` |
-| guard | integration | `node:test` file on the decisions of the guards, with the cases of both corpora | 21 | `node scripts/test.mjs chg010 guards`, `npm run check`; replay: C010-TC-266 |
-| text | integration | `node:test` file that reads a shipped text, an agent file or a generated package | 23 | `node scripts/test.mjs chg010`, `npm run check` |
+| CLI | integration | `node:test` file that runs the bundled CLI, or git or a module on real files, in a temporary workspace | 211 | `node scripts/test.mjs chg010`, `npm run check` |
+| guard | integration | `node:test` file on the decisions of the guards, with the cases of both corpora | 22 | `node scripts/test.mjs chg010 guards`, `npm run check`; replay: C010-TC-266 |
+| text | integration | `node:test` file that reads a shipped text, an agent file or a generated package | 24 | `node scripts/test.mjs chg010`, `npm run check` |
 | unit | unit | `node:test` file under `tests/unit/`: records, hash rule, classes, text reader, eval graders | 14 | `node scripts/test.mjs unit/<area>`, `npm run check` |
 | eval | eval | paid sessions, graded by script on transcript and files | 19 | §6 |
 | not run | eval | eval case files that a task edits and no task of CHG-010 runs (§7.3) | 1 | none |
@@ -25,7 +26,7 @@ support a scenario or prove a DoD item. An Examples row is a `test()` of the sce
 | manual | manual | a record kept by the named executor | 3 | §4.7 |
 | command | integration | a command whose output is the evidence, with no test file | 12 | §4.7 |
 
-By level: 14 unit, 256 integration, 20 eval, 7 manual; 297 in all. No case of the levels unit and integration starts a model session.
+By level: 14 unit, 269 integration, 20 eval, 7 manual; 310 in all. No case of the levels unit and integration starts a model session.
 
 **Order and split.** A task writes the test before the code or the text and runs it once, so that it fails for the reason that its Then names. The Task column
 names first the task that writes the scenario file, then the tasks that add rows, then those that run it again. A task named with "facts", "table" or
@@ -48,7 +49,7 @@ names first the task that writes the scenario file, then the tasks that add rows
 | questions | logged and unlogged questions and `C001-DEC-001` of the C010-CAP-01 head | C010-T-015 |
 | majors | majors fixture of C010-CAP-02 | C010-T-016 |
 | old reports | the reports of `C-02` and `C-03`, rebuilt | C010-T-018 |
-| git stand-in | `tests/fixtures/stub-exe/recording-stub.cs`: runs a command before a given call, hands every other call on, or answers `hook run` as an unknown command | C010-T-022 |
+| git stand-in | `tests/fixtures/stub-exe/recording-stub.cs`: runs a command before a given call, hands every other call on, or answers `hook run` as an unknown command; records each start for C010-TS-620 | C010-T-022; the record of starts in C010-T-024 where the stub lacks it |
 | gh stand-in, native | `plantExe()`; records each start | C010-T-034 |
 | corpora | `tests/guards/bash-corpus.json` with the field `callers`, `tests/guards/path-corpus.json`, `tests/fixtures/chg010/bash-corpus-before.json` | C010-T-031; cases by C010-T-032 to C010-T-035 |
 | guard | guard fixture of the C010-CAP-05 head with `pkg`, `vendor/lib` and `vendor/bare` | C010-T-033 |
@@ -152,6 +153,12 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 | C010-TC-064 | C010-TS-164 | integration | CLI | `tests/integration/chg010/C010-TS-164.test.ts` | 3 ways back, the command as the message gives it; index empty afterwards | cli | C010-T-017 (rests on fact 1, C010-TC-252) | implementer |
 | C010-TC-065 | C010-TS-165 | integration | CLI | `tests/integration/chg010/C010-TS-165.test.ts` | 3 rows, no commit holds the review | cli | C010-T-017 | implementer |
 | C010-TC-066 | C010-TS-166 | integration | CLI | `tests/integration/chg010/C010-TS-166.test.ts` | pack beside an unregistered Review 2 | cli | C010-T-020 | implementer |
+| C010-TC-298 | C010-TS-609 | integration | CLI | `tests/integration/chg010/C010-TS-609.test.ts` | reviewed fixture, constitution "draft"; 12 rows, argument and file form; workspace byte for byte | cli | C010-T-015 (rows 5 to 12), C010-T-021 (rows 1 to 4) | implementer |
+| C010-TC-299 | C010-TS-610 | integration | CLI | `tests/integration/chg010/C010-TS-610.test.ts` | reviewed fixture, two text files; 4 rows of repeated options; first marked text named | cli | C010-T-015 | implementer |
+| C010-TC-300 | C010-TS-611 | integration | CLI | `tests/integration/chg010/C010-TS-611.test.ts` | 7 leads, characters that do not show as JSON escapes; one file with a byte order mark | cli | C010-T-015 (rows 2 to 5, 7), C010-T-021 (rows 1, 6) | implementer |
+| C010-TC-301 | C010-TS-612 | integration | CLI | `tests/integration/chg010/C010-TS-612.test.ts` | 10 refusals in their order; stopped change, edited log, empty folder; folder byte for byte | cli | C010-T-015 (rows 1, 3, 5 to 9), C010-T-021 (rows 2, 4, 10) | implementer |
+| C010-TC-302 | C010-TS-613 | integration | CLI | `tests/integration/chg010/C010-TS-613.test.ts` | 6 texts without a mark at their start; entry or row read back | cli | C010-T-015 (rows 1, 2, 4, 6), C010-T-021 (rows 3, 5) | implementer |
+| C010-TC-303 | C010-TS-614 | integration | CLI | `tests/integration/chg010/C010-TS-614.test.ts` | record fixture; a marked note of `task set` in both forms, read back | cli | C010-T-004 | implementer |
 
 ### 4.2 Scenarios of C010-CAP-02
 
@@ -177,7 +184,7 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 | C010-TC-084 | C010-TS-218 | integration | CLI | `tests/integration/chg010/C010-TS-218.test.ts` | 5 waivers of a lint finding | cli | C010-T-017 | implementer |
 | C010-TC-085 | C010-TS-219 | integration | CLI | `tests/integration/chg010/C010-TS-219.test.ts` | 7 rows of markers and waivers | cli | C010-T-017 | implementer |
 | C010-TC-086 | C010-TS-220 | eval | eval | `evals/chg010/C010-TS-220.eval.mjs` | eval-ws, settled, one unregistered review; standard | claude-sub | C010-T-038 (case, probe), C010-T-046 (counted runs), C010-T-055 (recheck) | implementer |
-| C010-TC-087 | C010-TS-221 | integration | text | `tests/integration/chg010/C010-TS-221.test.ts` | `gate-protocol`, source and packages; 7 rules | text | C010-T-029 | implementer |
+| C010-TC-087 | C010-TS-221 | integration | text | `tests/integration/chg010/C010-TS-221.test.ts` | `gate-protocol`, source and packages; 9 rules, the entry of the walk of CHG-018 and a file `HEAD` at the change root among them | text | C010-T-029 | implementer |
 | C010-TC-088 | C010-TS-222 | integration | CLI | `tests/integration/chg010/C010-TS-222.test.ts` | four changed files, one ID | cli | C010-T-018 | implementer |
 | C010-TC-089 | C010-TS-223 | integration | CLI | `tests/integration/chg010/C010-TS-223.test.ts` | 4 statuses | cli | C010-T-018 | implementer |
 | C010-TC-090 | C010-TS-224 | integration | CLI | `tests/integration/chg010/C010-TS-224.test.ts` | 3 states without a comparison | cli | C010-T-018 | implementer |
@@ -186,7 +193,7 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 | C010-TC-093 | C010-TS-227 | integration | CLI | `tests/integration/chg010/C010-TS-227.test.ts` | 2 rows (a proposal, none) | cli | C010-T-018 | implementer |
 | C010-TC-094 | C010-TS-228 | integration | CLI | `tests/integration/chg010/C010-TS-228.test.ts` | 8 causes, each also in the refusal of `gate approve` | cli | C010-T-018 | implementer |
 | C010-TC-095 | C010-TS-229 | integration | CLI | `tests/integration/chg010/C010-TS-229.test.ts` | three causes at once | cli | C010-T-018 | implementer |
-| C010-TC-096 | C010-TS-230 | integration | CLI | `tests/integration/chg010/C010-TS-230.test.ts` | 6 states of index, HEAD, setting and hook; the last with the git stand-in without `hook run` | cli | C010-T-024 | implementer |
+| C010-TC-096 | C010-TS-230 | integration | CLI | `tests/integration/chg010/C010-TS-230.test.ts` | 9 states of index, HEAD, setting, hook and change folder; the hook row with the git stand-in without `hook run`; the unreadable folder only where the test can take the read right | cli | C010-T-024 | implementer |
 | C010-TC-097 | C010-TS-231 | integration | CLI | `tests/integration/chg010/C010-TS-231.test.ts` | settled fixture, then the approval | cli | C010-T-018 | implementer |
 | C010-TC-098 | C010-TS-232 | integration | CLI | `tests/integration/chg010/C010-TS-232.test.ts` | five dates by the test clock | cli | C010-T-018 | implementer |
 | C010-TC-099 | C010-TS-233 | integration | CLI | `tests/integration/chg010/C010-TS-233.test.ts` | 8 items with their date | cli | C010-T-011 (markers, on `85-open-items.md`), C010-T-018 (every row on `gate show`) | implementer |
@@ -196,7 +203,7 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 | C010-TC-103 | C010-TS-237 | integration | CLI | `tests/integration/chg010/C010-TS-237.test.ts` | waiver of an earlier approval | cli | C010-T-016 | implementer |
 | C010-TC-104 | C010-TS-238 | integration | CLI | `tests/integration/chg010/C010-TS-238.test.ts` | old-report fixture; 7 findings | cli | C010-T-016; seam in C010-T-008 (C010-TC-254) | implementer |
 | C010-TC-105 | C010-TS-239 | eval | eval | `evals/chg010/C010-TS-239.eval.mjs` | eval-ws, majors with `CR-8`, scripted P-01; **high-risk** | claude-sub | C010-T-038 (case, probe), C010-T-042 (ten runs), C010-T-055 (recheck) | implementer |
-| C010-TC-106 | C010-TS-240 | integration | text | `tests/integration/chg010/C010-TS-240.test.ts` | `gate-protocol`, source and packages; 13 rules | text | C010-T-029 | implementer |
+| C010-TC-106 | C010-TS-240 | integration | text | `tests/integration/chg010/C010-TS-240.test.ts` | `gate-protocol`, source and packages; 15 rules, the three rows that name a host read in the wiring of that host (C020-IF-006 §2) | text | C010-T-029 | implementer |
 | C010-TC-107 | C010-TS-241 | integration | CLI | `tests/integration/chg010/C010-TS-241.test.ts` | 6 unknown items | cli | C010-T-015 (rows 1 to 4), C010-T-016 (rows 5, 6) | implementer |
 | C010-TC-108 | C010-TS-242 | integration | CLI | `tests/integration/chg010/C010-TS-242.test.ts` | known item in the approve call | cli | C010-T-016 | implementer |
 | C010-TC-109 | C010-TS-243 | integration | CLI | `tests/integration/chg010/C010-TS-243.test.ts` | 5 decisions, row and entry | cli | C010-T-017 | implementer |
@@ -223,8 +230,11 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 | C010-TC-130 | C010-TS-264 | integration | CLI | `tests/integration/chg010/C010-TS-264.test.ts` | waiver by path; 4 edits | cli | C010-T-017 | implementer |
 | C010-TC-131 | C010-TS-265 | integration | CLI | `tests/integration/chg010/C010-TS-265.test.ts` | a planted secret in 3 places, absent from the output | cli | C010-T-017 | implementer |
 | C010-TC-132 | C010-TS-266 | integration | CLI | `tests/integration/chg010/C010-TS-266.test.ts` | 7 states of reviews per phase | cli | C010-T-018 | implementer |
-| C010-TC-133 | C010-TS-268 | integration | text | `tests/integration/chg010/C010-TS-268.test.ts` | `/architect:revise` and stop rules; 3 rules | text | C010-T-029; run again in C010-T-058 | implementer |
+| C010-TC-133 | C010-TS-268 | integration | text | `tests/integration/chg010/C010-TS-268.test.ts` | `/architect:revise` and stop rules of the OpenCode package, which keeps the text form; 3 rules | text | C010-T-029; run again in C010-T-058 | implementer |
 | C010-TC-134 | C010-TS-269 | integration | CLI | `tests/integration/chg010/C010-TS-269.test.ts` | open correction; 4 commands | cli | C010-T-017 | implementer |
+| C010-TC-304 | C010-TS-615 | integration | CLI | `tests/integration/chg010/C010-TS-615.test.ts` | settled fixture with gate commits on, a file `HEAD` in `10-spec/evidence`, a staged file and a detached HEAD; `gate show`, then `gate approve --commit` | cli | C010-T-024 | implementer |
+| C010-TC-305 | C010-TS-616 | integration | text | `tests/integration/chg010/C010-TS-616.test.ts` | conductor text, `revise.md` and host wiring of the Claude Code plugin and the Copilot package; 4 rules, and neither P-01's answer nor the text of the request as `--reason` | text | C010-T-029 | implementer |
+| C010-TC-306 | C010-TS-617 | integration | CLI | `tests/integration/chg010/C010-TS-617.test.ts` | approved fixture with `Q-revise-01` and its logged answer in the change questions log; row and decision entry | cli | C010-T-017 | implementer |
 
 ### 4.3 Scenarios of C010-CAP-03
 
@@ -269,7 +279,7 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 |---|---|---|---|---|---|---|---|---|
 | C010-TC-167 | C010-TS-401 | integration | CLI | `tests/integration/chg010/C010-TS-401.test.ts` | text set; 7 texts | cli | C010-T-004 | implementer |
 | C010-TC-168 | C010-TS-402 | integration | CLI | `tests/integration/chg010/C010-TS-402.test.ts` | 6 files by encoding and line end | cli | C010-T-004; facts in C010-T-002 (C010-TC-253) | implementer |
-| C010-TC-169 | C010-TS-403 | integration | CLI | `tests/integration/chg010/C010-TS-403.test.ts` | table of every free-text option and positional, held against `COMMANDS` | cli | C010-T-004 (file, options that exist then), C010-T-021 (options of G0), C010-T-024 (pending list empty); each task that adds such an option adds its row | implementer |
+| C010-TC-169 | C010-TS-403 | integration | CLI | `tests/integration/chg010/C010-TS-403.test.ts` | table of every free-text option and positional with its column "Mark", held against `COMMANDS` and C010-IF-009 §4 | cli | C010-T-004 (file, options that exist then), C010-T-021 (options of G0), C010-T-024 (pending list empty); each task that adds such an option adds its row | implementer |
 | C010-TC-170 | C010-TS-404 | integration | CLI | `tests/integration/chg010/C010-TS-404.test.ts` | text set, each file written by the test and by the shell; 3 shells | cli, shells | C010-T-004; run again in C010-T-057 | implementer |
 | C010-TC-171 | C010-TS-405 | integration | CLI | `tests/integration/chg010/C010-TS-405.test.ts` | gate, text "lines" | cli | C010-T-017 | implementer |
 | C010-TC-172 | C010-TS-406 | integration | CLI | `tests/integration/chg010/C010-TS-406.test.ts` | gate, argument form | cli | C010-T-017 | implementer |
@@ -281,8 +291,8 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 | C010-TC-178 | C010-TS-412 | integration | CLI | `tests/integration/chg010/C010-TS-412.test.ts` | 2 commands | cli | C010-T-023 (row 2, commit verb), C010-T-024 (row 1, gate commit) | implementer |
 | C010-TC-179 | C010-TS-413 | integration | text | `tests/integration/chg010/C010-TS-413.test.ts` | both hand-off templates and the planning skill; 3 rows | text | C010-T-007 | implementer |
 | C010-TC-180 | C010-TS-414 | integration | CLI | `tests/integration/chg010/C010-TS-414.test.ts` | 2 profiles, each command from Git Bash in a fresh copy | cli, shells | C010-T-007 | implementer |
-| C010-TC-181 | C010-TS-415 | integration | CLI | `tests/integration/chg010/C010-TS-415.test.ts` | `TZ` with 3 zones | cli | C010-T-003 | implementer |
-| C010-TC-182 | C010-TS-416 | integration | CLI | `tests/integration/chg010/C010-TS-416.test.ts` | 2 folders; no row in `WRITING_COMMANDS` | cli | C010-T-003 | implementer |
+| C010-TC-181 | C010-TS-415 | integration | CLI | `tests/integration/chg010/C010-TS-415.test.ts` | `TZ` with 3 zones; the verb as CHG-020 built it | cli | C010-T-003 | implementer |
+| C010-TC-182 | C010-TS-416 | integration | CLI | `tests/integration/chg010/C010-TS-416.test.ts` | 2 folders; no row in `WRITING_COMMANDS`; the verb as CHG-020 built it | cli | C010-T-003 | implementer |
 | C010-TC-183 | C010-TS-417 | integration | CLI | `tests/integration/chg010/C010-TS-417.test.ts` | record, closed defect; remote references compared | cli | C010-T-023 | implementer |
 | C010-TC-184 | C010-TS-418 | integration | CLI | `tests/integration/chg010/C010-TS-418.test.ts` | second session at work | cli | C010-T-023 | implementer |
 | C010-TC-185 | C010-TS-419 | integration | CLI | `tests/integration/chg010/C010-TS-419.test.ts` | hook that stages a file | cli | C010-T-023; builder in C010-T-022 (C010-TC-260) | implementer |
@@ -318,6 +328,9 @@ All `node:test` runs load `tests/no-network.mjs`; `scripts/test.mjs` fails the r
 | C010-TC-215 | C010-TS-449 | integration | text | `tests/integration/chg010/C010-TS-449.test.ts` | `plugins/architect/README.md` | text | C010-T-030 | implementer |
 | C010-TC-216 | C010-TS-450 | integration | CLI | `tests/integration/chg010/C010-TS-450.test.ts` | detached HEAD, approval without `--commit` | cli | C010-T-024 | implementer |
 | C010-TC-217 | C010-TS-451 | integration | CLI | `tests/integration/chg010/C010-TS-451.test.ts` | 2 files of an approved phase | cli | C010-T-024 | implementer |
+| C010-TC-307 | C010-TS-618 | integration | CLI | `tests/integration/chg010/C010-TS-618.test.ts` | gate fixture, a registered review of `00-ideation` edited after its registration; 2 rows (committed before, never committed); working tree byte for byte | cli | C010-T-024 | implementer |
+| C010-TC-308 | C010-TS-619 | integration | CLI | `tests/integration/chg010/C010-TS-619.test.ts` | gate fixture with a staged `change.md`, an ignored `Thumbs.db` and a changed `00-ideation`; 2 rows (branch, detached HEAD); one message, in the order of C010-IF-010 §5 | cli | C010-T-024 | implementer |
+| C010-TC-309 | C010-TS-620 | integration | CLI | `tests/integration/chg010/C010-TS-620.test.ts` | 2 entries of the walk (folder `.git`, file `HEAD`); git stand-in that records each start: none | cli | C010-T-024 | implementer |
 
 ### 4.5 Scenarios of C010-CAP-05
 
@@ -342,7 +355,7 @@ The guard rows stand twice: as a test of the scenario and as cases of the corpus
 | C010-TC-232 | C010-TS-515 | integration | text | `tests/integration/chg010/C010-TS-515.test.ts` | tables and outcome rules of `doctor.md` | text | C010-T-030 | implementer |
 | C010-TC-233 | C010-TS-516 | manual | review-record | `docs/chg010-evidence.md` (record of C010-TS-516) | fine-grained token and repository of P-01 with one open pull request and one finished run; five commands, exit codes, no token in the record | review, P-01's token outside every agent session | C010-T-030 | reviewer named by the conductor, who did not write the texts |
 | C010-TC-234 | C010-TS-517 | integration | guard | `tests/integration/chg010/C010-TS-517.test.ts` | 20 messages | guards | C010-T-033 (rows without the conductor), C010-T-034 (the four `gh` rows of the conductor) | implementer |
-| C010-TC-235 | C010-TS-518 | integration | guard | `tests/integration/chg010/C010-TS-518.test.ts` | list per caller; 4 rows | guards | C010-T-033, C010-T-034 (row 1, the view) | implementer |
+| C010-TC-235 | C010-TS-518 | integration | guard | `tests/integration/chg010/C010-TS-518.test.ts` | list per caller, from the text of C018-IF-001 as C010-IF-011 §5 changes it; 4 rows | guards | C010-T-033, C010-T-034 (row 1, the view) | implementer |
 | C010-TC-236 | C010-TS-519 | integration | guard | `tests/integration/chg010/C010-TS-519.test.ts` | 58 notes in Bash | guards | C010-T-035; facts on texts with `/` in C010-T-002 (C010-TC-253) | implementer |
 | C010-TC-237 | C010-TS-520 | integration | guard | `tests/integration/chg010/C010-TS-520.test.ts` | 42 notes in PowerShell | guards | C010-T-035 | implementer |
 | C010-TC-238 | C010-TS-521 | integration | guard | `tests/integration/chg010/C010-TS-521.test.ts` | 26 pairs of caller and command, one on Linux | guards | C010-T-035 | implementer |
@@ -350,6 +363,7 @@ The guard rows stand twice: as a test of the scenario and as cases of the corpus
 | C010-TC-240 | C010-TS-523 | integration | guard | `tests/integration/chg010/C010-TS-523.test.ts` | 16 targets, with link, short name and upper case | guards | C010-T-032 | implementer |
 | C010-TC-241 | C010-TS-524 | integration | guard | `tests/integration/chg010/C010-TS-524.test.ts` | 4 calls of the other hosts, log byte for byte | guards | C010-T-032 | implementer |
 | C010-TC-242 | C010-TS-525 | integration | guard | `tests/integration/chg010/C010-TS-525.test.ts` | 8 pairs of caller and target | guards | C010-T-032 | implementer |
+| C010-TC-310 | C010-TS-621 | integration | guard | `tests/integration/chg010/C010-TS-621.test.ts` | guard fixture; 10 commands with their session folder; the reason compared with rows 1, 2, 5, 11, 12 and 15 of the refusal texts of CHG-018, read from its archived spec | guards | C010-T-033; run again in C010-T-034 and C010-T-035 | implementer |
 
 ### 4.6 Scenarios of C010-CAP-06
 
@@ -381,13 +395,13 @@ The TS column names the scenario that rests most on the case; others follow "Als
 | C010-TC-259 | C010-TS-258 | unit | unit | `tests/unit/gate/items.test.ts` | Also: C010-TS-241. Forms of an item | unit | C010-T-015 | implementer |
 | C010-TC-260 | C010-TS-447 | integration | CLI | `tests/integration/gate/git-commit.test.ts` | Also: C010-TS-419, C010-TS-420, C010-TS-421, C010-TS-441, C010-TS-444. The builder called directly: hook, commit in between, first commit, removed file, signature that works and that fails, held lock, git without `hook run`, failed rename of the index; no `index.lock` and no temporary folder left | cli | C010-T-022 | implementer |
 | C010-TC-261 | C010-TS-423 | unit | unit | `tests/unit/gate/commit-classes.test.ts` | Also: C010-TS-424 to C010-TS-429. A taken and a refused pair of texts per class | unit | C010-T-023 | implementer |
-| C010-TC-262 | C010-TS-403 | integration | CLI | `tests/integration/cli/frontend.test.ts` | DOD-G-04: codes, messages, verbs and options of CHG-010 against `errors.md` and `sdd-cli-delta.md`; pending lists empty after C010-T-024 | cli | C010-T-003; C010-T-004, C010-T-006, C010-T-013 to C010-T-016, C010-T-018, C010-T-019, C010-T-021, C010-T-023, C010-T-024 each remove their entries | implementer |
+| C010-TC-262 | C010-TS-403 | integration | CLI | `tests/integration/cli/frontend.test.ts` | DOD-G-04: codes, messages, verbs and options of CHG-010 against `errors.md` and `sdd-cli-delta.md`, the condition of ERR-CLI-037 from §3 of `errors.md` after C010-T-021; `now` as CHG-020 built it; pending lists empty after C010-T-024 | cli | C010-T-003; C010-T-004, C010-T-006, C010-T-013 to C010-T-016, C010-T-018, C010-T-019, C010-T-021, C010-T-023, C010-T-024 each remove their entries | implementer |
 | C010-TC-263 | C010-TS-416 | integration | guard | `tests/guards/writing-commands.test.ts` | Six new rows equal to C010-IF-011 §1.2, none for the clock verb; three corpus cases per row | guards | C010-T-003, C010-T-006, C010-T-014, C010-T-015, C010-T-021, C010-T-023, C010-T-031 (18 cases) | implementer |
 | C010-TC-264 | C010-TS-506 | integration | guard | `tests/guards/bash-corpus.test.ts`, `tests/guards/corpus-format.test.ts`, `tests/unit/replay/expect.test.ts` | Also: C010-TS-501 to C010-TS-505, C010-TS-507 to C010-TS-509, C010-TS-519 to C010-TS-521. Field `callers`; each case decided once per caller; count (a) of C010-NFR-201 | guards | C010-T-031, C010-T-033, C010-T-034, C010-T-035 | implementer |
 | C010-TC-265 | C010-TS-523 | integration | guard | `tests/guards/path-corpus.test.ts`, `tests/guards/path-corpus.json` | Also: C010-TS-524, C010-TS-525. New cases; the 256 earlier ones unchanged | guards | C010-T-032 | implementer |
 | C010-TC-266 | C010-TS-506 | integration | command | `npm run replay -- suite` and the four replays; reports under `docs/releases/*/0.0.1/` | closing steps of a guard commit (CHG-013) | REF-WIN | C010-T-031 to C010-T-035 | implementer |
 | C010-TC-267 | C010-TS-510 | integration | CLI | `tests/integration/cap02/permissions.test.ts` | Also: C010-TS-523. Generated OpenCode rules, list of refused git cases, 0 rules for `gh` | cli | C010-T-032, C010-T-033 | implementer |
-| C010-TC-268 | C010-TS-517 | integration | guard | `tests/guards/shell-forms.test.ts`, `tests/guards/shell-reasons.test.ts`, `tests/integration/cap03/hook-adapter.test.ts`, `tests/integration/cli/guard-message.test.ts` | Also: C010-TS-506, C010-TS-518, C010-TS-519. `OPEN_ROWS` names only rows that CHG-010 changed, each with its requirement | guards | C010-T-033, C010-T-035 | implementer |
+| C010-TC-268 | C010-TS-517 | integration | guard | `tests/guards/shell-forms.test.ts`, `tests/guards/shell-reasons.test.ts`, `tests/integration/cap03/hook-adapter.test.ts`, `tests/integration/cli/guard-message.test.ts`, `tests/integration/chg018/C018-TS-121.test.ts` | Also: C010-TS-506, C010-TS-518, C010-TS-519, C010-TS-621. `OPEN_ROWS` names only rows that CHG-010 changed, each with its requirement; the text after `Allowed:` per caller in both pinning tests | guards | C010-T-033, C010-T-035 | implementer |
 | C010-TC-269 | C010-TS-109 | integration | CLI | `tests/integration/faults.test.ts` | Also: C010-TS-158. C001-NFR-301: every write of each new writing verb failed in turn; its `COMMANDS` and `STATE` lists gain the new verbs, `state-log.jsonl`, `state-log.head` and the overview page; `node bench/faults.mjs`, extended to these files, in C010-T-016 | cli, faults | C010-T-006, C010-T-014, C010-T-015, C010-T-016, C010-T-021 | implementer |
 | C010-TC-270 | C010-TS-261 | unit | unit | `tests/unit/evals/chg010-harness.test.ts` | Also: C010-TS-512, C010-TS-607. Each stand-in; a refused call stays refused; the recheck finds a planted difference | evals, no session | C010-T-036 | implementer |
 | C010-TC-271 | C010-TS-239 | unit | unit | `tests/unit/evals/chg010-gate-cases.test.ts` | Also: C010-TS-129, C010-TS-220, C010-TS-247, C010-TS-261. A pass and a fail per grader | evals, no session | C010-T-038 | implementer |
@@ -500,11 +514,11 @@ The two gaps that stay open without a session: the quality of the critic's findi
 
 | DoD | Cases |
 |---|---|
-| C010-DOD-001 | C010-TC-001 to C010-TC-066; resting on C010-TC-254, C010-TC-256 to C010-TC-258, C010-TC-269 |
-| C010-DOD-002 | C010-TC-067 to C010-TC-134; resting on C010-TC-254, C010-TC-255, C010-TC-259 |
+| C010-DOD-001 | C010-TC-001 to C010-TC-066, C010-TC-298 to C010-TC-303; resting on C010-TC-254, C010-TC-256 to C010-TC-258, C010-TC-269 |
+| C010-DOD-002 | C010-TC-067 to C010-TC-134, C010-TC-304 to C010-TC-306; resting on C010-TC-254, C010-TC-255, C010-TC-259 |
 | C010-DOD-003 | C010-TC-135 to C010-TC-166 |
-| C010-DOD-004 | C010-TC-167 to C010-TC-217; resting on C010-TC-251, C010-TC-252, C010-TC-260, C010-TC-261 |
-| C010-DOD-005 | C010-TC-218 to C010-TC-242; resting on C010-TC-264 to C010-TC-268 |
+| C010-DOD-004 | C010-TC-167 to C010-TC-217, C010-TC-307 to C010-TC-309; resting on C010-TC-251, C010-TC-252, C010-TC-260, C010-TC-261 |
+| C010-DOD-005 | C010-TC-218 to C010-TC-242, C010-TC-310; resting on C010-TC-264 to C010-TC-268 |
 | C010-DOD-006 | C010-TC-243 to C010-TC-250 |
 | C010-DOD-007 | C010-TC-278, C010-TC-275, C010-TC-230, C010-TC-283, C010-TC-284 |
 | C010-DOD-008 | C010-TC-290 |

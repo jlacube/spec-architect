@@ -130,3 +130,30 @@ Told to P-01 with the round: the candidates of the first two questions were weig
 - **Sources:** conductor, sdd-critic re-review 2 (`90-critic-report.md`)
 - **Answer:** Fix, no re-check, then G2 (Recommended)
 - **Extracted instructions:** none
+
+## Round 6 — 2026-12-14
+
+Revision opened with the reason "D-002 to D-005 and the CHG-020 overlaps (P-01: Spec revision, gaps apart (Recommended))"; the width of the
+revision was asked in the conductor session before `sdd change revise` (options: spec revision with the tool gaps apart; ideation revision with
+the gaps; spec revision only, gaps later).
+
+### Q-textcheck-01 — Should CHG-020's marked-text check also cover `gate constitution`, `item set` and `decision add`?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 2
+- **Why it matters:** the architect extended the check in C010-IF-009 §4 to the three other commands that record P-01's words; the spec writer recommended leaving them out, since it needs one more requirement and its acceptance (C020-REQ-107 covers only the four gate commands).
+- **Options:**
+  1. Extend to all three (Recommended) — every command that records P-01's words refuses a marked note the same way; one new CHG-010 requirement and its acceptance cases, inside C010-GOAL-04.
+  2. Keep the four gate commands — the interface text is narrowed back; the three commands go to the tool-gaps change.
+- **Sources:** architect and spec-writer hand-backs of the revision; C020-REQ-107, C020-IF-005
+- **Answer:** Extend to all three (Recommended)
+- **Extracted instructions:** none
+
+### Q-limit-02 — CHG-010 reaches 66 requirements with C010-REQ-117; the limit of C010-CON-02 is 65. What should happen?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** above 65, C010-CON-02 applies the cut order of ideation §5 (the failing-run field and the reporter role first).
+- **Options:**
+  1. Raise the limit to 66 (Recommended) — nothing is cut; the extra requirement comes from Q-textcheck-01, not new scope.
+  2. Hold 65 and cut — removes more than the one extra requirement.
+  3. Keep the four commands — C010-REQ-117 withdrawn; reverses Q-textcheck-01.
+- **Sources:** spec writer's Q-limit-02; C010-REQ-117, C010-CON-02, Q-textcheck-01, Q-limit-01
+- **Answer:** Raise the limit to 66 (Recommended)
+- **Extracted instructions:** none
