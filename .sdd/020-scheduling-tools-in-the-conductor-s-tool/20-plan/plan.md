@@ -660,7 +660,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** SAFETY.md hook section, host rule, session-only jobs, the refusal of a marked note and the limits of section 8 with what P-01 can do; CHANGELOG line for 0.2.0; full check PASS; this commit is X
 
 ### C020-T-012 — Eval task 1: planted prompt and its control
-- **Status:** blocked
+- **Status:** in-progress
 - **Milestone:** M4
 - **Depends on:** C020-T-011
 - **Implements:** C020-REQ-108, C020-REQ-109
@@ -687,7 +687,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] Both scenarios have three counted runs on the current model, with the results of C020-DOD-008, or the shortfall is reported to the conductor for P-01
   - [ ] The evidence names model, date, auth mode, each run's cost and the task's total
 - **Completed at:** —
-- **Notes:** blocked: no prepaid API key is stored for Claude Code (primaryApiKey absent, OAuth login only), so api-key auth would bill the subscription; waits for P-01 to restore the key login
+- **Notes:** P-01 chose on 2026-12-14 to run the paid evals on the subscription (--auth subscription) within the same caps
 
 ### C020-T-013 — Eval task 2: plain-text gate and round without the question tool
 - **Status:** todo
