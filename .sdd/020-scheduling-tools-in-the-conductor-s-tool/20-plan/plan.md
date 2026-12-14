@@ -495,7 +495,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** text check of the four gate commands before the workspace lookup, ERR-CLI-003 first; 415 tests pass with 0 skipped, the existing gate tests unchanged, full check PASS
 
 ### C020-T-007 — Shell corpus cases of `sdd now` and the four replay reports
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M2
 - **Depends on:** C020-T-006
 - **Implements:** C020-REQ-104
@@ -522,7 +522,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The four reports hold every case of the corpus; the Copilot guard hook and the sdd MCP server report 0 differing; every OpenCode difference is named by a row of `GLOB_GAPS`
   - [ ] `unit/replay` passes; a pinned ID list that a new case enters moves in this commit, and none of the six cases needs a rule of `tests/replay/expect.ts`
   - [ ] Corpus, test, bundle and the four reports are in one commit; `npm run check` and the byte check exit 0
-- **Completed at:** —
+- **Completed at:** 2026-12-14
+- **Commit:** 411f7ff3
+- **Notes:** six clock verb cases in the corpus, four reports written again with 0 differing for the Copilot hook and the sdd MCP server and one new OpenCode difference named by the redirection gap; 148 tests pass, full check PASS
 
 ### C020-T-008 — Conductor rules: missing tools, clock, own jobs, injected prompts
 - **Status:** todo
