@@ -1,6 +1,7 @@
 // C020-TC-023 (C020-TS-123, C020-AC-107.2, C020-REQ-107): invisible leading characters do not hide the mark, one test per Examples row
 // (rows from the spec): `sdd gate approve 004 10-spec --note` of the bundle in the CLI fixture with the lead built from escapes here and
-// the text passed as one argument with no shell; ERR-CLI-037 and no file added, changed or removed.
+// the text passed as one argument with no shell; the SDD_DEBUG=1 trace shows that the child received it unchanged; ERR-CLI-037 and no file
+// added, changed or removed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { runBundled } from "../cli/helpers.ts";
@@ -25,7 +26,12 @@ rows.forEach((row, i) => {
     const ws = cliFixture();
     try {
       const before = snapshot(ws.root);
-      const r = runBundled(["gate", "approve", "004", "10-spec", "--note", lead + at("rest")], { cwd: ws.root });
+      const args = ["gate", "approve", "004", "10-spec", "--note", lead + at("rest")];
+      // The child received its argument unchanged ("How the rows are tested", "Skipped rows"): the start line of the SDD_DEBUG=1 trace.
+      const traced = runBundled(args, { cwd: ws.root, env: { SDD_DEBUG: "1" } });
+      const start = traced.stderr.split("\n").find((l) => / start argv=/.test(l));
+      assert.equal(start?.slice(start.indexOf(" start argv=") + " start argv=".length), JSON.stringify(args.join(" ")), "the argument changed on its way to the child");
+      const r = runBundled(args, { cwd: ws.root });
       assert.equal(r.code, 2, r.stderr);
       assert.ok(r.stderr.startsWith(`ERR-CLI-037: \`--note\` starts with \`${at("marker")}\``), r.stderr);
       assert.deepEqual(snapshot(ws.root), before);
