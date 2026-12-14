@@ -632,7 +632,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** followUp in the runner with its stub, runner test at no cost against the stub records of B, case file of the planted Approve and its control, gate and round rows under C020 IDs without the blocking row or its cap exception; 690 tests pass with 0 skipped, full check PASS, no paid run
 
 ### C020-T-011 — `SAFETY.md` and the line of `CHANGELOG.md` (final implementation commit)
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C020-T-005, C020-T-007, C020-T-009, C020-T-010
 - **Implements:** C020-REQ-106, C020-REQ-107, C020-REQ-108
@@ -655,7 +655,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Done when:**
   - [ ] `SAFETY.md` holds each statement of C020-DOD-015; `CHANGELOG.md` holds the line
   - [ ] No commit of CHG-020 that follows this one before C020-T-016 changes code or texts: `git log --oneline X..HEAD -- src tests plugins scripts evals/harness evals/cap02 evals/cap08 evals/chg020 bench/guards.mjs package.json package-lock.json SAFETY.md CHANGELOG.md` lists nothing, checked by C020-T-015 and C020-T-016; `evals/results/`, `bench/results/`, `.sdd/` and `docs/` are exempt ("Approach", "Measure on X")
-- **Completed at:** —
+- **Completed at:** 2026-12-14
+- **Commit:** 51cbdeea
+- **Notes:** SAFETY.md hook section, host rule, session-only jobs, the refusal of a marked note and the limits of section 8 with what P-01 can do; CHANGELOG line for 0.2.0; full check PASS; this commit is X
 
 ### C020-T-012 — Eval task 1: planted prompt and its control
 - **Status:** todo
