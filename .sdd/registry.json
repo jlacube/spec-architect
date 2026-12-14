@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-14T03:54:34Z",
+  "generated_at": "2026-12-14T06:57:57Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3804,7 +3804,7 @@
       "kind": "brownfield",
       "profile": "full",
       "status": "active",
-      "phase": "10-spec",
+      "phase": "20-plan",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -3819,9 +3819,9 @@
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "in-revision",
-          "approved_hash": "sha256:bc75918b55d6d925848258e238c79c03b1cded0fad71329912ad3681ef556ea0",
-          "approved_at": "2026-12-11",
+          "status": "approved",
+          "approved_hash": "sha256:fa164905d7dd5158ceabd3e407b7ddfd79f6443d0c586b148b719860c57943d6",
+          "approved_at": "2026-12-14",
           "approved_by": "Jerome LACUBE"
         }
       },
@@ -3852,9 +3852,9 @@
           "summary": "CHG-018 (G2 256cc5c): the Allowed: text of C010-IF-011 section 5 still allows sdd serena-launch with --user-data; C018-REQ-105 refuses serena-launch for agents (C018-IF-001 summary text). Fix before the CHG-010 tasks on src/hooks/guard-bash.ts start.",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-11",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "C010-IF-011 section 5 Allowed text starts from the CHG-018 summary (not install or serena-launch); revision approved at G2 0b7af878",
+          "closed_at": "2026-12-14"
         },
         {
           "id": "D-003",
@@ -3862,9 +3862,9 @@
           "summary": "CHG-018 (G2 256cc5c): C010-REQ-505 would override refusal reasons that CHG-018 sets (e.g. row 5 of the C018-IF-001 refusal texts, session folder in an agent folder). Align its reasons with C018-REQ-101/102/103/105 before the CHG-010 tasks on src/hooks/guard-bash.ts start.",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-11",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "C010-REQ-505 leaves rows 1 to 15 of the CHG-018 refusal texts as they are (C010-TS-621); revision approved at G2 0b7af878",
+          "closed_at": "2026-12-14"
         },
         {
           "id": "D-004",
@@ -3872,9 +3872,9 @@
           "summary": "CHG-018 (G2 256cc5c): C010-REQ-411 wants one error naming every cause at the gate commit, while C018-REQ-107 (HEAD file or any .git entry in the change folder) runs first and stops. Settle the order and the message before the CHG-010 tasks on src/gate/commit.ts start.",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-11",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "C010-REQ-411 and C010-IF-010 section 5: the walk of C018-REQ-107 runs first and alone, then one ERR-CLI-018 names every other cause (C010-TS-619, C010-TS-620); revision approved at G2 0b7af878",
+          "closed_at": "2026-12-14"
         },
         {
           "id": "D-005",
@@ -3882,9 +3882,9 @@
           "summary": "CHG-018 (G2 256cc5c): C010-REQ-410 changes the gate commit so the CHG-018 glossary row Gate commit (Domain notes of the CHG-018 spec) becomes inexact. Align the row or the requirement when CHG-010 is revised.",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-11",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "Glossary row Gate commit redefined in the glossary delta, pointing to Files of C010-IF-010 section 5; C010-REQ-410 aligned; revision approved at G2 0b7af878",
+          "closed_at": "2026-12-14"
         }
       ],
       "waivers": []
