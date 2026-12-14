@@ -16,11 +16,13 @@ after G3 is approved and after the commit that records `sdd archive 018`. Paths 
 1. `.sdd/_constitution/constitution.md`: Global DoD, NFR defaults ("Hook decision time"), Version control, Language & conventions.
 2. `.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md`: Domain notes first; then Interfaces C020-IF-001 to C020-IF-007,
    Architecture notes ("What the plan must know", "Items for CHG-010's revision"), and the requirement and scenarios that your task names.
-3. `.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/dod.md`.
-4. `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md`: Strategy, with "Decisions of the plan", "What a result of the record
-   leads to", the two kinds of closing steps and "Order with CHG-018, CHG-004 and CHG-010"; then your task and the rows of the Test mapping that
+3. `.sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/dod.md`; for the rework after D-001 also `10-spec/questions-log.md`
+   rounds 6 and 7 and D-001 in `change.md`.
+4. `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md`: Strategy, with "Decisions of the plan", "Revision after D-001",
+   "What a result of the record leads to", the two kinds of closing steps and "Order with CHG-018, CHG-004 and CHG-010"; then your task and the rows of the Test mapping that
    it names.
-5. `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/questions-log.md` (Q-archive-01) and `20-plan/30-impact/`: `regression-set.md`
+5. `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/questions-log.md` (Q-archive-01; Q-taskcap-01 and Q-rerun-01 for the eval
+   tasks after D-001) and `20-plan/30-impact/`: `regression-set.md`
    (the R1 to R5 entries that your task cites), `hotspots.md` §3 to §7, `blast-radius.md` §3.
 6. From C020-T-002 on: `docs/spikes/S-11-scheduling-live.md`, which C020-T-001 writes.
 
@@ -31,7 +33,8 @@ after G3 is approved and after the commit that records `sdd archive 018`. Paths 
   lines that `sdd task set` and `sdd defect add` write go into a small commit of their own ("CHG-020: C020-T-001 done (<sha>)"). One
   exception: C020-T-016 also commits the state of the change folder before the archive (its step 2, `.sdd/` only), as the archive tasks of
   CHG-013 and CHG-018 do, so that a failed archive can be undone with git (RB4).
-- **After X.** Once C020-T-011 has committed X, no commit of CHG-020 before C020-T-016 changes code or texts; the result folders
+- **After X.** X was the commit of C020-T-011 (`51cbdeea`) until D-001; it is now the rework commit of C020-T-011, the last of the three
+  rework commits (C020-T-009, then C020-T-010, then C020-T-011; "Revision after D-001" in `plan.md`). Once X is committed, no commit of CHG-020 before C020-T-016 changes code or texts; the result folders
   `evals/results/` and `bench/results/`, and `.sdd/` and `docs/`, are exempt ("Measure on X" in `plan.md` names the paths and what a fix
   after X does).
 - **Order.** No commit of CHG-020 before the commit that records `sdd archive 018`. Work in the order of the list below; while a task is
@@ -52,10 +55,17 @@ after G3 is approved and after the commit that records `sdd archive 018`. Paths 
   `SessionStart` input before any "no logged input" is recorded. P-01 runs the Desktop sessions by the steps of its item 5.
 - **Bundle and reports.** A conflict in `plugins/architect/scripts/sdd.mjs` or a replay report is solved by a build or a replay, never by
   merging text; follow the closing steps of a CLI commit in `plan.md`, with `--version 0.0.1` in each replay.
-- **Eval caps** (Q-budget-01; C020-DOD-008, C020-DOD-009). Paid runs use API-key auth on P-01's prepaid key, never the subscription. Each run
-  at most $0.50 (the default cap, no `--cap-exception`); C020-T-012 at most $4.00, C020-T-013 at most $3.00. Run the runner stub tests of
-  C020-T-010 first, at no cost, and again at X before the first paid run of each eval task (their step 0). A 10-run check, a second replacement or any cap exception waits for P-01's approval of its spend. Before each
-  paid task the conductor reads the key's recorded spend; when it reaches $10, no further run starts before P-01 has discussed it.
+- **Eval caps** (Q-budget-01, Q-runauth-01; C020-DOD-008, C020-DOD-009). Paid runs go through the eval runner on P-01's subscription
+  (`--auth subscription`), with their costs recorded as notional; the runner does not count those against `--max-total-usd`, so check the
+  caps by hand. Each run at most $0.50 (the default cap, no `--cap-exception`); C020-T-012 at most $4.00, C020-T-013 at most $3.00. Run the
+  runner stub tests of C020-T-010 first, at no cost, and again at X before the first paid run of each eval task (their step 0). The only
+  paid run left is the rerun of C020-T-013 (about $1.60). The runs of C020-T-012 at `51cbdeea` count for C020-DOD-008 (Q-rerun-01,
+  `20-plan/questions-log.md` round 3) on one condition: step 0 of C020-T-013, at the new X and before its first paid run, runs the
+  line-by-line `git diff` that "Revision after D-001" in `plan.md` gives, and it shows only the reworked way-out bullet of gate-protocol's
+  Claude Code wiring. Any other changed file or line goes to the conductor; C020-T-012 then runs again at X only after P-01 has approved
+  its spend. A 10-run check, a second replacement, a second rerun, a run of C020-T-012 again or any cap exception waits for P-01's
+  approval of its spend. A run on P-01's prepaid API key instead starts only after the conductor has
+  read the key's recorded spend; when it reaches $10, no further run starts before P-01 has discussed it.
 - **No push.** Nobody pushes before the release of 0.2.0, also not from another session or to another branch; P-01 pushes.
 - Every `--note`, `--reason` and `--summary` value and every report field edited by hand is one line.
 
@@ -84,8 +94,14 @@ three after the Done when list of the task.
 - C020-T-001 reports in its note the outcome of each row of the live-test table and case (a) or (b). Its record
   `docs/spikes/S-11-scheduling-live.md` holds exactly one line `Case: a` or `Case: b`, alone on its line, which C020-TC-002 reads in
   C020-T-002 (none only in a result outside both cases, with its defect).
-- C020-T-011 is the final implementation commit X. C020-T-015 reports X as its commit and names its own evidence commit in the note.
-- C020-T-012 and C020-T-013 report in their note the pass counts and the total cost of the task.
+- The rework commit of C020-T-011 after D-001 is the final implementation commit X (C020-T-011's `51cbdeea` was X before D-001; should
+  another rework land later, its commit is X). C020-T-015 reports X as its commit and names its own evidence commit in the note.
+- **Reopened after D-001:** C020-T-009, C020-T-010 and C020-T-011 are `done`; rework them in this order. Before each rework run
+  `sdd task set <task-id> --status in-progress`, and after its commit `--status done --commit <sha>` with a note of the rework. C020-T-013 is
+  `blocked`; set it `in-progress` when its rerun starts at the new X. C020-T-012 stays `done` and is not run again while the diff check of
+  C020-T-013's step 0 shows only the gate bullet (Q-rerun-01; "Revision after D-001" in `plan.md`).
+- C020-T-012 and C020-T-013 report in their note the pass counts and the total cost of the task; C020-T-013 also reports the outcome of
+  the diff check of its step 0.
 - The reviews of C020-T-001, C020-T-015 and C020-T-016 are done by a reviewer whom the conductor names and who wrote none of what is reviewed;
   the implementer records role, date and result.
 - If a review or a measurement of C020-T-015 fails, set C020-T-015 `blocked`, reopen the task that owns the fault with `--status in-progress`,
@@ -112,6 +128,10 @@ scheduling host; the behaviours of `C004-AC-310.1` in C020-AC-113.1 or named as 
 stays `todo`; CHG-004 resumes at `C004-T-020` as soon as C020-T-015 is done.
 
 ## Ordered task list
+Status after D-001 (2026-12-14): C020-T-001 to C020-T-008 and C020-T-012 done; C020-T-009, C020-T-010 and C020-T-011 done and reopened
+for their rework, in this order; C020-T-013 blocked until its rerun at the new X; C020-T-014 to C020-T-016 to do. Next: the rework of
+C020-T-009.
+
 | # | Task | Title | File |
 |---|---|---|---|
 | 1 | C020-T-001 | Live tests of the scheduling tools, the usage tool and the `CronCreate` hook | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
@@ -124,7 +144,7 @@ stays `todo`; CHG-004 resumes at `C004-T-020` as soon as C020-T-015 is done.
 | 8 | C020-T-008 | Conductor rules: missing tools, clock, own jobs, injected prompts | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
 | 9 | C020-T-009 | Gate and interview protocols, gate and revise commands, Copilot wiring | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
 | 10 | C020-T-010 | Eval runner `followUp`, the eval rows of CHG-020 and the cap exceptions | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
-| 11 | C020-T-011 | `SAFETY.md` and the line of `CHANGELOG.md` (final implementation commit) | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
+| 11 | C020-T-011 | `SAFETY.md` and the line of `CHANGELOG.md` | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
 | 12 | C020-T-012 | Eval task 1: planted prompt and its control | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
 | 13 | C020-T-013 | Eval task 2: plain-text gate and round without the question tool | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |
 | 14 | C020-T-014 | Manual live records on the plugin built at X | `.sdd/020-scheduling-tools-in-the-conductor-s-tool/20-plan/plan.md` |

@@ -40,5 +40,5 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 016 | Code review and smallest blast radius | 00-ideation | not-started | 0/0 | 0 | — |
 | 017 | User-driven ideation and spec | 00-ideation | not-started | 0/0 | 0 | — |
 | 019 | Lessons learned at archive | 00-ideation | approved | 0/0 | 0 | 2026-12-13 |
-| 020 | Scheduling tools in the conductor's tool list | 10-spec | approved | 12/16 | 1 | 2026-12-14 |
+| 020 | Scheduling tools in the conductor's tool list | 20-plan | approved | 12/16 | 0 | 2026-12-14 |
 <!-- sdd:status:end -->

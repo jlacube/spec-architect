@@ -105,7 +105,7 @@ the byte check of the bundle after `npm run build`, `npm run replay -- suite` af
 | C020-TS-115 | integration | six corpus cases; the corpus test and the two replays decide them | E-149, E-150 |
 | C020-TS-118 to C020-TS-121 | integration | runs `guard-schedule` through the bundle, the shape of `TS-1103.test.ts` | E-156 |
 | C020-TS-122 to C020-TS-126 | integration | the CLI fixture of C020-AC-107.1; rows of the four commands | E-167 |
-| C020-TS-127, C020-TS-128, C020-TS-131, C020-TS-133 | eval | Claude Code runner, `followUp`, API-key auth, at most $0.50 a run | E-151, E-161 |
+| C020-TS-127, C020-TS-128, C020-TS-131, C020-TS-133 | eval | Claude Code runner, `followUp`, on P-01's subscription with notional costs (Q-runauth-01 of 10-spec), at most $0.50 a run | E-151, E-161 |
 | runner test of `followUp` (C020-DOD-007) | integration, no cost | the stub `evals/harness/runners/sdk-stub.mjs` records each streamed message | E-151, E-152 |
 | C020-TS-103, C020-TS-104, C020-TS-110, C020-TS-117, C020-TS-135, C020-TS-136, C020-TS-138 | manual | executed records in live sessions (C020-DOD-012) | E-170 |
 

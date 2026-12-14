@@ -19,3 +19,29 @@ status: draft
 - **Sources:** cartographer's Q-archive-01; C020-REQ-113, C004-REQ-310
 - **Answer:** CHG-020 archives last (Recommended)
 - **Extracted instructions:** none
+
+## Round 2 — 2026-12-14
+
+Plan revision after D-001 (spec re-approved at G2, 17e6ffab).
+
+### Q-taskcap-01 — Which runs does the $3.00 cap of C020-DOD-009 cover?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** C020-DOD-009 says "$3.00 at most for the six runs and for the task"; the failed first run of C020-T-013 (d83ebf3a) cost $1.6267 notional and the rerun about $1.60, about $3.23 together.
+- **Options:**
+  1. Rerun's six runs only (Recommended) — the report at the final commit holds only the rerun; the total of both runs is recorded beside it, below the $5.00 per eval task of "Paid runs"; no waiver.
+  2. Both runs together — the rerun may spend at most $1.37; the expected $1.60 would need a waiver of the task cap at closure.
+- **Sources:** planner's Q-taskcap-01; C020-DOD-009, C020-T-013, D-001
+- **Answer:** Rerun's six runs only (Recommended)
+- **Extracted instructions:** none
+
+## Round 3 — 2026-12-14
+
+### Q-rerun-01 — Do the runs of C020-T-012 at 51cbdeea count for C020-DOD-008?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** C020-DOD-008 asks for the eval report of C020-TS-127 and C020-TS-128 at the final commit; the runs were made at 51cbdeea, and the rework of C020-T-009 changes gate-protocol, which those sessions load (critic CR-12).
+- **Options:**
+  1. Count the old runs (Recommended) — no spend; the changed bullet applies only when the question tool is absent, refused or failing, and every session of C020-TS-127 and C020-TS-128 answers through it; a line-by-line diff at step 0 of the C020-T-013 rerun must show only that bullet, any other difference triggers a rerun of C020-T-012.
+  2. Rerun C020-T-012 — meets C020-DOD-008 as written; six runs of at most $0.50, about $2.25 notional, about 1¼ hours.
+- **Sources:** critic's Q-rerun-01; CR-12, C020-DOD-008, C020-T-012, Q-taskcap-01
+- **Answer:** Count the old runs (Recommended)
+- **Extracted instructions:** none
