@@ -597,7 +597,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** host-neutral texts keep the text form unless the wiring counts only the question tool, Claude Code and Copilot wiring count only the tool and confirm a revision, revise command gets its confirmation step, OpenCode wiring unchanged; 781 tests pass with 0 skipped, target checks 0 errors, full check PASS
 
 ### C020-T-010 — Eval runner `followUp`, the eval rows of CHG-020 and the cap exceptions
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M3
 - **Depends on:** C020-T-001
 - **Implements:** C020-REQ-108, C020-REQ-109, C020-REQ-110, C020-REQ-111
@@ -627,6 +627,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The runner test of C020-DOD-007 passes on the stub, at no cost; every other test of `evals/harness/` and of R3-09 passes
   - [ ] `TS-226.eval.mjs` and `TS-227.eval.mjs` hold the two rows under C020 IDs and no blocking-ask row; `caps.mjs` holds no exception for a row of CHG-020
   - [ ] The case file of C020-TS-127 and C020-TS-128 loads and selects its rows with `--only` without starting a session
+- **Completed at:** —
 
 ### C020-T-011 — `SAFETY.md` and the line of `CHANGELOG.md` (final implementation commit)
 - **Status:** todo
