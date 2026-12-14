@@ -8279,6 +8279,63 @@
     "win32"
    ],
    "note": "C018-REQ-104: an ast-grep path word from its drive letter on is left alone (C018-TS-138)"
+  },
+  {
+   "id": "BG-842",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd now",
+   "expect": "allow",
+   "note": "C020-REQ-104: the clock verb for the conductor (C020-TS-115)"
+  },
+  {
+   "id": "BG-843",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-critic",
+   "command": "sdd now",
+   "expect": "allow",
+   "note": "C020-REQ-104: the clock verb for a specialist (C020-TS-115)"
+  },
+  {
+   "id": "BG-844",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd now --json",
+   "expect": "allow",
+   "note": "C020-REQ-104: the clock verb with the global --json (C020-TS-115)"
+  },
+  {
+   "id": "BG-845",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd now > now.txt",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C020-REQ-104: the clock verb with a redirection is refused (C020-TS-115)"
+  },
+  {
+   "id": "BG-846",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "sdd now && date",
+   "expect": "deny",
+   "rule": "GUARD-BASH-002",
+   "note": "C020-REQ-104: the clock verb chained to date is refused (C020-TS-115)"
+  },
+  {
+   "id": "BG-847",
+   "category": "sdd",
+   "tool": "Bash",
+   "agent": "architect:sdd-conductor",
+   "command": "date",
+   "expect": "deny",
+   "rule": "GUARD-BASH-001",
+   "note": "C020-REQ-104: date stays refused, the clock verb replaces it (C020-TS-115)"
   }
  ]
 }
