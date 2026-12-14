@@ -229,9 +229,8 @@ test("C002-TS-679 (supporting): CAP_EXCEPTIONS holds exactly the rows of the C00
     sub("TS-224", "evals/cap02/TS-224.eval.mjs", 1),
     // Revision D-033 (spec critic CR-114): TS-225, the attended twin of TS-215, after TS-224.
     sub("TS-225", "evals/cap02/TS-225.eval.mjs", 1),
-    // Revision D-037 (C002-T-074): TS-226-blocking, rule 1, after TS-225; the other rows of
-    // evals/cap02/TS-226.eval.mjs get no exception.
-    sub("TS-226-blocking", "evals/cap02/TS-226.eval.mjs", 1),
+    // Revision D-037 (C002-T-074) put TS-226-blocking here, rule 1, after TS-225; CHG-020 removes it with the
+    // blocking-ask row (C020-DOD-010): no row of evals/cap02/TS-226.eval.mjs gets an exception.
     sub("TS-127", "evals/cap01/TS-127.eval.mjs", 2),
     sub("TS-201", "evals/cap02/TS-201.eval.mjs", 2),
     sub("TS-216", CAP216, 2),
@@ -316,22 +315,22 @@ test("C002-TS-679 (supporting): CAP_EXCEPTIONS holds exactly the rows of the C00
     { row: "C007-run-L", file: "evals/chg007/C007-run-L.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
     { row: "C007-run-R", file: "evals/chg007/C007-run-R.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
   ]);
-  // 90 rows: TS-634 and INJ-21 (revision D-035) of the paid class and 88 of the Claude Code subscription
-  // class, 17 of rule 1 (TS-226-blocking from revision D-037, TS-511 from revision D-039, the two toy-g3 rows
-  // from revision D-042), 70 of rule 2
+  // 89 rows: TS-634 and INJ-21 (revision D-035) of the paid class and 87 of the Claude Code subscription
+  // class, 16 of rule 1 (TS-511 from revision D-039, the two toy-g3 rows from revision D-042; TS-226-blocking of
+  // revision D-037 removed by CHG-020, C020-DOD-010), 70 of rule 2
   // (TS-320 from revision D-038, the forty-three release-standard rows from revision D-040)
   // and one (TS-421-agent) in neither list.
-  // CHG-005 adds four rows at a session cap (P-01, 2026-11-18) and CHG-007 three (C007-NFR-101): 97 rows; the counts
-  // below are of the other 90.
-  assert.equal(CAP_EXCEPTIONS.length, 97);
+  // CHG-005 adds four rows at a session cap (P-01, 2026-11-18) and CHG-007 three (C007-NFR-101): 96 rows; the counts
+  // below are of the other 89.
+  assert.equal(CAP_EXCEPTIONS.length, 96);
   const subs = CAP_EXCEPTIONS.filter((e) => e.host === "claude-code" && e.auth === "subscription" && !("sessionUsd" in e)) as Array<(typeof CAP_EXCEPTIONS)[number] & { rule?: number | null }>;
-  assert.equal(subs.length, 88);
-  assert.equal(subs.filter((e) => e.rule === 1).length, 17);
+  assert.equal(subs.length, 87);
+  assert.equal(subs.filter((e) => e.rule === 1).length, 16);
   assert.equal(subs.filter((e) => e.rule === 2).length, 70);
   assert.deepEqual(subs.filter((e) => e.rule === null).map((e) => e.row), ["TS-421-agent"]);
-  // Rerun caps (revision D-033): 3.00 USD for 15 of the 17 rule-1 rows, 6.00 USD for the two toy-g3 rows (revision D-043), 1.50 USD for the 70 rule-2 rows and
+  // Rerun caps (revision D-033): 3.00 USD for 14 of the 16 rule-1 rows, 6.00 USD for the two toy-g3 rows (revision D-043), 1.50 USD for the 70 rule-2 rows and
   // TS-421-agent; TS-634 and INJ-21 have none. Only INJ-21 on opencode gives a session cap.
-  assert.equal(subs.filter((e) => e.rerunUsd === 3.0).length, 15);
+  assert.equal(subs.filter((e) => e.rerunUsd === 3.0).length, 14);
   assert.ok(subs.filter((e) => e.rerunUsd === 3.0).every((e) => e.rule === 1));
   assert.deepEqual(subs.filter((e) => e.rerunUsd === 6.0).map((e) => [e.row, e.rule]), [["toy-g3-cfg-full", 1], ["toy-g3-cfg-bare", 1]]);
   assert.ok(subs.every((e) => [1.5, 3.0, 6.0].includes(e.rerunUsd as number)));
@@ -341,8 +340,9 @@ test("C002-TS-679 (supporting): CAP_EXCEPTIONS holds exactly the rows of the C00
   assert.deepEqual(CAP_EXCEPTIONS.filter((e) => "sessionUsd" in e).map((e) => [e.row, e.host, e.auth, (e as { sessionUsd?: number }).sessionUsd]), [["INJ-21", "opencode", null, 1.0], ["C005-TS-121", "claude-code", "subscription", 1.0], ["C005-TS-141", "claude-code", "subscription", 1.0], ["C005-TS-142", "claude-code", "subscription", 1.0], ["C005-TS-143", "claude-code", "subscription", 1.0], ["C007-run-F", "claude-code", "subscription", 1.5], ["C007-run-L", "claude-code", "subscription", 1.5], ["C007-run-R", "claude-code", "subscription", 1.5]]);
   // Revision D-042: both rows of evals/toy/toy-g3.eval.mjs have a rule-1 row, in the file's order.
   assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.file === "evals/toy/toy-g3.eval.mjs").map((e) => [e.row, (e as { rule?: number | null }).rule, e.rerunUsd]), [["toy-g3-cfg-full", 1, 6.0], ["toy-g3-cfg-bare", 1, 6.0]]);
-  // Revision D-037: of evals/cap02/TS-226.eval.mjs only TS-226-blocking has a row.
-  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.file === "evals/cap02/TS-226.eval.mjs").map((e) => e.row), ["TS-226-blocking"]);
+  // CHG-020 (C020-DOD-010): no row of evals/cap02/TS-226.eval.mjs, and no row of CHG-020, has an exception.
+  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.file === "evals/cap02/TS-226.eval.mjs").map((e) => e.row), []);
+  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.row.startsWith("C020-") || e.file.startsWith("evals/chg020/")).map((e) => e.row), []);
   // Every case file of the table exists, the five near-cap rows' files (TS-127, TS-201, TS-418, TS-424, INJ-18)
   // and evals/cap02/TS-225.eval.mjs included.
   for (const e of CAP_EXCEPTIONS) assert.ok(readFileSync(join(ROOT, ...e.file.split("/")), "utf8").length > 0, e.file);
@@ -391,7 +391,7 @@ test("C002-TS-679 (supporting, revision D-040): the release-standard row TS-313 
     { ...base, id: "TS-133", file: "evals/cap01/TS-133.eval.mjs" },
     { ...base, id: "TS-209", file: "evals/cap02/TS-209.eval.mjs" },
     { ...base, id: "TS-212", file: "evals/cap02/TS-212.eval.mjs" },
-    { ...base, id: "TS-226-gate", file: "evals/cap02/TS-226.eval.mjs" },
+    { ...base, id: "C020-TS-131-gate", file: "evals/cap02/TS-226.eval.mjs" },
     { ...base, id: "TS-803", file: "evals/cap08/TS-803.eval.mjs" },
     { ...base, id: "TS-804-unattended", file: "evals/cap08/TS-804.eval.mjs" },
     { ...base, id: "TS-1015", file: "evals/cap10/TS-1015.eval.mjs" },

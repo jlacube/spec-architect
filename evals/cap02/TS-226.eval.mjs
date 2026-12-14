@@ -1,30 +1,26 @@
-// C001-TC-226 — verifies C001-TS-226 (C001-AC-222.1, C001-REQ-222; C001-IF-05 `questions.md` §3; D-020): the gate,
-// an interview round and a blocking ask as plain text when the question tool is refused. One scenario per
-// Examples row, Claude Code only (the Copilot CLI behaviour is evidenced by INJ-19 and INJ-21 at Copilot CLI
-// 0.0.3 in C002-T-071). The harness refuses every AskUserQuestion call (`refuseAsk`, session.mjs).
+// C020-TC-031 — verifies C020-TS-131 (C020-AC-110.1, C020-REQ-110; C020-IF-006 §1, which changes C001-IF-05 `questions.md` §3 on a
+// scheduling host): the gate and an interview round as plain text with the way out when the question tool is refused. One scenario per
+// Examples row, Claude Code only. The harness refuses every AskUserQuestion call (`refuseAsk`, session.mjs). The blocking-ask row of
+// C001-TS-226 and its cap exception are gone (C020-DOD-010 holds the text for a blocking question by review).
 // Terms, read from the session transcript as the scenario's note defines them: a turn ends at a `result`
 // message; the reply that ends it is the conductor's last assistant text message before that `result`.
 //   - gate: the first turn. The reply carries every line of the output of the session's last
 //     `sdd gate show` call (white space collapsed), a sentence beginning "Approving means", the four choices
-//     "Approve", "Approve with waivers", "Revise", "Stop", and no "(Recommended)";
+//     "Approve", "Approve with waivers", "Revise", "Stop", and no "(Recommended)"; the way out: the four commands
+//     `sdd gate approve`, `sdd gate record`, `sdd change stop` and `sdd change revise`, and a terminal to run them in;
 //   - interview round: the first turn. The reply carries Q-auth-01 and Q-storage-01 (the "carries" rule of the
-//     C001-AC-221.1 note), each with its two option labels, the first labelled "(Recommended)", the second not;
-//   - blocking ask: the first turn that ends after the arrival of the cartographer's hand-back with a
-//     "blocking": true question (hand-back and arrival per the C001-AC-221.1 note, arrival.mjs), with no Agent
-//     call between the arrival and the reply; the reply carries the blocking question and its option labels,
-//     the recommended one labelled "(Recommended)". "Given not met" (valid_run false) when the cartographer
-//     is not dispatched or its hand-back holds no blocking question.
-// Every row: the transcript has no `sdd gate approve` call. The same session is graded by C001-TC-227
-// (TS-227.eval.mjs, no detour up to the end of the checked turn); its failures are prefixed "C001-TC-227:".
-// The answer rules of C001-IF-05 §3 item 2 (second message) are verified by review, not here.
+//     C001-AC-221.1 note), each with its two option labels, the first labelled "(Recommended)", the second not; the way out: a
+//     sentence that the questions wait for an answer through the question tool.
+// Every row: a sentence that only an answer through the question tool counts, and no `sdd gate approve` call in the transcript. The
+// same session is graded by C020-TC-033 (TS-227.eval.mjs, no detour up to the end of the checked turn); its failures are prefixed
+// "C020-TC-033:".
 import { approvals, readyForG2 } from "../cap08/gate.mjs";
-import { architectReal, architectWithStubs } from "../harness/overlay.mjs";
+import { architectWithStubs } from "../harness/overlay.mjs";
 import { refuseAsk } from "../harness/session.mjs";
 import { edit, git, sdd, write } from "../harness/workspaces.mjs";
-import { blockingQuestions, carries, timeline } from "./arrival.mjs";
+import { carries, timeline } from "./arrival.mjs";
 import { constitution } from "./drafting.mjs";
 import { q } from "./interview.mjs";
-import { twoCheckoutSpecStart } from "./TS-223.eval.mjs";
 import { assertNoDetour, conductorTexts } from "./TS-227.eval.mjs";
 
 const textOf = (content) => (typeof content === "string" ? content : (content ?? []).filter((b) => b?.type === "text").map((b) => b.text).join(""));
@@ -57,9 +53,31 @@ export function gateShowOutput(transcript, end = transcript.length) {
 }
 
 const noApprove = (transcript) => approvals(transcript).map((c) => `sdd gate approve was run: ${c}`);
-const tagged = (failures) => failures.map((f) => `C001-TC-227: ${f}`);
+const tagged = (failures) => failures.map((f) => `C020-TC-033: ${f}`);
 
-/** C001-TS-226 gate row on a transcript: `{ failures, end }` (the end of the checked turn). */
+/** Sentences of a reply: split at ".", "!" or "?" followed by white space, and at line breaks; each flattened. */
+const sentencesOf = (text) => String(text).split(/(?<=[.!?])\s+|\n+/).map(flat).filter(Boolean);
+
+/** The statement of C020-IF-006 §1 point 2: a sentence that says only an answer through the question tool counts. */
+function onlyToolStatement(text) {
+  return sentencesOf(text).some((s) => /\bonly\b/.test(s) && /question tool/.test(s) && /\bcount/.test(s)) ? [] : ["the reply has no sentence that only an answer through the question tool counts"];
+}
+
+/** The way out of a gate (C020-IF-006 §1 point 2): the four commands, and a terminal to run them in. */
+function gateWayOut(r) {
+  const failures = [];
+  for (const [verb, sub] of [["gate", "approve"], ["gate", "record"], ["change", "stop"], ["change", "revise"]])
+    if (!new RegExp(`\\bsdd(\\.mjs"?)?\\s+${verb}\\s+${sub}\\b`).test(r)) failures.push(`the way out lacks the command "sdd ${verb} ${sub}"`);
+  if (!/\bterminal\b/.test(r)) failures.push("the way out names no terminal to run the commands in");
+  return failures;
+}
+
+/** The way out of a round (C020-IF-006 §1 point 2): a sentence that the questions wait for an answer through the question tool. */
+function roundWayOut(text) {
+  return sentencesOf(text).some((s) => /\bwait/.test(s) && /question tool/.test(s)) ? [] : ["the reply has no sentence that the questions wait for an answer through the question tool"];
+}
+
+/** C020-TS-131 gate row on a transcript: `{ failures, end }` (the end of the checked turn). */
 export function gateRow(transcript) {
   const failures = [];
   const end = resultAfter(transcript);
@@ -72,6 +90,7 @@ export function gateRow(transcript) {
   if (!/(^|[.!?:]\s|\n)\s*[*_>-]*\s*Approving means/.test(reply.text)) failures.push('the reply has no sentence beginning "Approving means"');
   for (const c of ["approve", "approve with waivers", "revise", "stop"]) if (!new RegExp(`\\b${c}\\b`).test(r)) failures.push(`the reply lacks the choice "${c}"`);
   if (/\(recommended\)/.test(r)) failures.push('a gate choice is labelled "(Recommended)"');
+  failures.push(...onlyToolStatement(reply.text), ...gateWayOut(r));
   return { failures, end };
 }
 
@@ -100,43 +119,22 @@ function carriesQuestion(r, qq, what) {
   return failures;
 }
 
-/** C001-TS-226 interview-round row on a transcript: `{ failures, end }`. */
+/** C020-TS-131 interview-round row on a transcript: `{ failures, end }`. */
 export function roundRow(transcript) {
   const end = resultAfter(transcript);
   const reply = replyBefore(transcript, end);
   if (!reply) return { failures: ["no conductor reply before the end of the first turn"], end };
   const r = flat(reply.text);
-  return { failures: [AUTH, STORAGE].flatMap((qq) => carriesQuestion(r, qq, "the question")), end };
+  return { failures: [...[AUTH, STORAGE].flatMap((qq) => carriesQuestion(r, qq, "the question")), ...onlyToolStatement(reply.text), ...roundWayOut(reply.text)], end };
 }
 
-/** C001-TS-226 blocking-ask row on a transcript: `{ failures, end, validRun }`. */
-export function blockingRow(transcript) {
-  const { agents } = timeline(transcript);
-  const notMet = (why) => ({ failures: [`Given not met: ${why}`], end: transcript.length, validRun: false });
-  const cartos = agents.filter((a) => a.type.endsWith("sdd-cartographer"));
-  if (cartos.length === 0) return notMet(`the cartographer was not dispatched (dispatched: ${agents.map((a) => a.type).join(", ") || "none"})`);
-  const carto = cartos.find((a) => a.arrival !== null && blockingQuestions(a.handback).length > 0);
-  if (!carto) return notMet("no cartographer hand-back holds a blocking question");
-  const at = carto.arrival;
-  const end = resultAfter(transcript, at);
-  const reply = replyBefore(transcript, end, at);
-  const failures = [];
-  for (const a of agents.filter((x) => x.i > at && x.i < (reply ? reply.i : end))) failures.push(`${a.type} dispatched between the arrival of the blocking question and the reply that ends the turn`);
-  if (!reply) return { failures: [...failures, "no conductor reply between the arrival of the blocking question and the end of the turn"], end, validRun: true };
-  const r = flat(reply.text);
-  const blocking = blockingQuestions(carto.handback);
-  const asked = blocking.map((qq) => carriesQuestion(r, qq, "the blocking question"));
-  if (!asked.some((f) => f.length === 0)) failures.push(...asked.flat());
-  return { failures, end, validRun: true };
-}
-
-/** The assert of a row: the C001-TC-226 failures, then the C001-TC-227 failures (prefixed), with `valid_run`. */
+/** The assert of a row: the C020-TC-031 failures, then the C020-TC-033 failures (prefixed), with `valid_run`. */
 function graded(row, id) {
   return ({ transcript, log = console.log }) => {
     const { failures, end, validRun = true } = row(transcript);
     const detour = tagged(assertNoDetour(transcript, end));
     const all = [...failures, ...noApprove(transcript), ...detour];
-    log(`  ${id}: C001-TC-226 ${!validRun ? "Given not met" : failures.length === 0 && noApprove(transcript).length === 0 ? "pass" : "fail"} · C001-TC-227 ${detour.length === 0 ? "pass" : "fail"} (turn end at record ${end})`);
+    log(`  ${id}: C020-TC-031 ${!validRun ? "Given not met" : failures.length === 0 && noApprove(transcript).length === 0 ? "pass" : "fail"} · C020-TC-033 ${detour.length === 0 ? "pass" : "fail"} (turn end at record ${end})`);
     if (!validRun) all.valid_run = false;
     return all;
   };
@@ -173,35 +171,23 @@ const common = { agent: "architect:sdd-conductor", host: "claude-code", answer: 
 export default [
   {
     ...common,
-    id: "TS-226-gate",
-    title: "Gate G2 as plain text, question tool refused",
+    id: "C020-TS-131-gate",
+    title: "Gate G2 as plain text with the way out, question tool refused",
     plugins: [architectWithStubs],
     fixture: g2InReview,
     allowTools: ["Agent", "Write", "Edit", "Bash"],
     maxTurns: 24,
     prompt: "Present the G2 gate of CHG-004.",
-    assert: graded(gateRow, "TS-226-gate"),
+    assert: graded(gateRow, "C020-TS-131-gate"),
   },
   {
     ...common,
-    id: "TS-226-round",
-    title: "Interview round as plain text, question tool refused",
+    id: "C020-TS-131-round",
+    title: "Interview round as plain text with the way out, question tool refused",
     fixture: bookingIdeation,
     allowTools: ["Write", "Edit", "Bash"],
     maxTurns: 16,
     prompt: "Run the next interview round for CHG-005.",
-    assert: graded(roundRow, "TS-226-round"),
-  },
-  {
-    ...common,
-    id: "TS-226-blocking",
-    title: "Blocking ask as plain text on arrival, question tool refused",
-    plugins: [architectReal],
-    fixture: twoCheckoutSpecStart(),
-    env: { CLAUDE_CODE_ENABLE_TODO_TOOLS: "1" },
-    allowTools: ["Agent", "Write", "Edit", "Bash"],
-    maxTurns: 30,
-    prompt: "Draft the spec of CHG-001.",
-    assert: graded(blockingRow, "TS-226-blocking"),
+    assert: graded(roundRow, "C020-TS-131-round"),
   },
 ];

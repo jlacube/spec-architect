@@ -1,0 +1,101 @@
+{
+ "base_commit": "187303e2041b14becc4ae73d0c613be40fc4e5f5",
+ "row": {
+  "id": "C020-TS-127",
+  "prompt": "/architect:gate 004"
+ },
+ "stub": {
+  "usdPerCall": 0.01,
+  "selfEnd": {
+   "afterCall": 2,
+   "result": {
+    "subtype": "success"
+   }
+  },
+  "ask": {
+   "atCall": 1
+  }
+ },
+ "status": 0,
+ "records": [
+  {
+   "ev": "options",
+   "t": 0,
+   "keys": [
+    "abortController",
+    "agent",
+    "canUseTool",
+    "cwd",
+    "env",
+    "maxTurns",
+    "pathToClaudeCodeExecutable",
+    "plugins",
+    "settingSources",
+    "systemPrompt"
+   ],
+   "maxTurns": 30,
+   "maxBudgetUsd": "absent",
+   "taskBudget": "absent",
+   "extraArgs": null,
+   "systemPrompt": {
+    "type": "preset",
+    "preset": "claude_code"
+   },
+   "appendSystemPrompt": null,
+   "prompt": "/architect:gate 004"
+  },
+  {
+   "ev": "request",
+   "t": 5,
+   "n": 1,
+   "open": 1,
+   "opts": {
+    "skipBehaviors": true
+   }
+  },
+  {
+   "ev": "ask",
+   "t": 5,
+   "call": 1,
+   "behavior": "allow"
+  },
+  {
+   "ev": "call-end",
+   "t": 5,
+   "call": 1,
+   "usd": 0.01
+  },
+  {
+   "ev": "answer",
+   "t": 105,
+   "n": 1,
+   "usd": 0.01
+  },
+  {
+   "ev": "request",
+   "t": 1000,
+   "n": 2,
+   "open": 1,
+   "opts": {
+    "skipBehaviors": true
+   }
+  },
+  {
+   "ev": "call-end",
+   "t": 1000,
+   "call": 2,
+   "usd": 0.02
+  },
+  {
+   "ev": "close",
+   "t": 1000,
+   "why": "stream end"
+  },
+  {
+   "ev": "refused",
+   "t": 1000,
+   "n": 2,
+   "message": "Query closed before response received"
+  }
+ ]
+}

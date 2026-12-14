@@ -23,7 +23,10 @@
 // - `subagent` (`{ atCall }`): a subagent's model call that starts in parallel with that call of the
 //   session agent and streams its message (a new message ID, `parent_tool_use_id` set); its end and cost
 //   come after the interrupt (`afterInterrupt` `{ endCall }`);
-// - `ask` (`{ atCall, questions? }`; C002-T-072): an AskUserQuestion permission request sent through
+// - a streamed input (C020-IF-007): read message by message, each recorded (`log({ ev: "prompt", t, n, text, keys })`); the first
+//   starts the session; after the `selfEnd` result the stub waits for the next message, which starts a turn of one more call that
+//   ends with the same result, and an ended input ends the stream;
+// - `ask` (`{ atCall, questions? }`, or a list of them; C002-T-072): an AskUserQuestion permission request sent through
 //   `canUseTool` in that model call, after its blocks and before its end, so that the runner writes its
 //   `answer` record (`log({ ev: "ask", t, call, behavior })`);
 // - records `interrupt()` and the close (`log({ ev: "interrupt" | "close", t })`); after the interrupt it
@@ -121,9 +124,26 @@ export function sdkStub(config = {}) {
       usd = round(usd + cost);
     };
 
+    // A streamed input (C020-IF-007): read message by message, each text recorded in order (`log({ ev: "prompt", t, n, text, keys })`).
+    const input = typeof prompt === "string" || prompt === undefined || prompt === null ? null : prompt[Symbol.asyncIterator]();
+    let prompts = 0;
+    /** Reads the next streamed message; false when the input has ended. */
+    const nextPrompt = async () => {
+      const r = await input.next();
+      if (r.done) return false;
+      prompts += 1;
+      const content = r.value?.message?.content;
+      log({ ev: "prompt", t: now(), n: prompts, text: typeof content === "string" ? content : JSON.stringify(content), keys: Object.keys(r.value ?? {}).sort() });
+      return true;
+    };
+    const asks = Array.isArray(ask) ? ask : ask ? [ask] : [];
+    /** The call after which the current turn ends: `selfEnd.afterCall`, then one call more per further streamed message. */
+    let turnEnd = selfEnd ? selfEnd.afterCall : null;
+
     async function* stream() {
       try {
         yield { type: "system", subtype: "init", apiKeySource: subscription ? "none" : keySource, model, claude_code_version: version, session_id: "stub" };
+        if (input && !(await nextPrompt())) return;
         for (let call = 1; ; call++) {
           if (closed || interrupted) break;
           const at = schedule ? schedule[call - 1] : firstAtMs + (call - 1) * everyMs;
@@ -132,8 +152,8 @@ export function sdkStub(config = {}) {
           const id = `msg_${String(call).padStart(3, "0")}`;
           for (let b = 1; b <= blocks; b++) yield assistant(id, b);
           if (subagent && subagent.atCall === call) yield assistant(`msg_sub_${String(call).padStart(3, "0")}`, 1, "toolu_agent_1");
-          if (ask && ask.atCall === call) {
-            const questions = ask.questions ?? [{ question: "Which checkout is in scope?", header: "Scope", multiSelect: false, options: [{ label: "Web (Recommended)", description: "the web checkout" }, { label: "Kiosk", description: "the kiosk checkout" }] }];
+          for (const a of asks.filter((x) => x.atCall === call)) {
+            const questions = a.questions ?? [{ question: "Which checkout is in scope?", header: "Scope", multiSelect: false, options: [{ label: "Web (Recommended)", description: "the web checkout" }, { label: "Kiosk", description: "the kiosk checkout" }] }];
             const r = await options.canUseTool("AskUserQuestion", { questions }, { signal, toolUseID: `toolu_ask_${call}` });
             log({ ev: "ask", t: now(), call, behavior: r?.behavior ?? null });
           }
@@ -141,9 +161,11 @@ export function sdkStub(config = {}) {
           turns += 1;
           endCall(usdPerCall);
           log({ ev: "call-end", t: now(), call, usd });
-          if (selfEnd && selfEnd.afterCall === call) {
+          if (selfEnd && turnEnd === call) {
             yield resultMessage({ subtype: "success", ...(selfEnd.result ?? {}) });
-            return;
+            // A streamed input: the next message starts a turn of one call; an ended input ends the stream.
+            if (!input || closed || !(await nextPrompt())) return;
+            turnEnd = call + 1;
           }
           if (turns >= options.maxTurns) {
             yield resultMessage({ subtype: "error_max_turns" });

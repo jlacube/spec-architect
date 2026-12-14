@@ -83,7 +83,8 @@ export function createCaps({ maxTurns = DEFAULT_MAX_TURNS, maxBudgetUsd = DEFAUL
  *   C001-T-082 step 4 and C001-T-072, at the row's own caps with the rerun cap 1.50 USD; and, for defect
  *   D-033 (P-01, Q-cap-level-01, 2026-10-24; C002-T-070), the row TS-225 after TS-224 (spec critic CR-114,
  *   the attended twin of TS-215); and, for defect D-037 (C002-T-074), the row TS-226-blocking after
- *   TS-225, a fourteenth rule-1 row (the file's other rows get no exception); and, for defect D-038 (P-01,
+ *   TS-225, a fourteenth rule-1 row, removed by CHG-020 with the blocking-ask row (C020-DOD-010: no
+ *   exception for a row of CHG-020); and, for defect D-038 (P-01,
  *   Q-ts320-cap-01, 2026-10-30), the row TS-320 after TS-319, a twenty-eighth rule-2 row; and, for defect
  *   D-039 (P-01, Q-ts511-cap-01, 2026-11-06), the row TS-511 moved from rule 2 to rule 1 after TS-802, a
  *   fifteenth rule-1 row and 27 rule-2 rows; and, for defect D-040 (P-01, Q-std-cap-01, 2026-11-06), the
@@ -139,8 +140,6 @@ export const CAP_EXCEPTIONS = Object.freeze([
   SUB("TS-224", "evals/cap02/TS-224.eval.mjs", 1),
   // Defect D-033 (spec critic CR-114): TS-225, the attended twin of TS-215.
   SUB("TS-225", "evals/cap02/TS-225.eval.mjs", 1),
-  // Defect D-037 (C002-T-074): TS-226-blocking, the profile of TS-225; the file's other rows get no exception.
-  SUB("TS-226-blocking", "evals/cap02/TS-226.eval.mjs", 1),
   SUB("TS-127", "evals/cap01/TS-127.eval.mjs", 2),
   SUB("TS-201", "evals/cap02/TS-201.eval.mjs", 2),
   SUB("TS-216", "evals/cap02/TS-216.eval.mjs", 2),

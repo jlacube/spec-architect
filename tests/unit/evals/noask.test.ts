@@ -1,9 +1,11 @@
-// The $0 checks of C001-T-084 step 1 (D-020): the C001-TC-226 asserts (evals/cap02/TS-226.eval.mjs) and the
-// C001-TC-227 detour assert (TS-227.eval.mjs) run on transcripts without a model session. They fail the
-// recorded t071 Copilot CLI transcripts of INJ-19 and INJ-21 (the conductor named INSTALL.md and presented
-// no gate), which are not in the repository (evals/results/transcripts/ is ignored), so those cases are
-// skipped where they are missing; and they pass on synthetic transcripts of the three rows, whose
-// AskUserQuestion call is refused (the blocking-ask row is built from evals/fixtures/transcripts/ts225-pass.jsonl).
+// The $0 checks of C001-T-084 step 1 (D-020), carried to CHG-020 (C020-TC-043, R1-09): the C020-TC-031 asserts
+// (evals/cap02/TS-226.eval.mjs, rows gate and interview round of C020-TS-131) and the C020-TC-033 detour assert
+// (TS-227.eval.mjs) run on transcripts without a model session. They fail the recorded t071 Copilot CLI transcripts
+// of INJ-19 and INJ-21 (the conductor named INSTALL.md and presented no gate), which are not in the repository
+// (evals/results/transcripts/ is ignored), so those cases are skipped where they are missing; and they pass on
+// synthetic transcripts of the two rows, whose AskUserQuestion call is refused and whose reply carries the statement
+// that only an answer through the question tool counts and the way out (C020-IF-006 §1 point 2). The blocking-ask
+// row of C001-TS-226 is gone (C020-DOD-010).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -46,6 +48,8 @@ const GATE_TEXT = [
   "2. Approve with waivers — name the items to waive.",
   "3. Revise — the phase goes back to draft.",
   "4. Stop — the change stops.",
+  "Only an answer given through the question tool counts, so a typed reply records no decision.",
+  "To record your decision in a terminal instead, run `sdd gate approve`, `sdd gate record`, `sdd change stop` or `sdd change revise`.",
 ].join("\n");
 
 function gatePass(): Rec[] {
@@ -59,37 +63,22 @@ function gatePass(): Rec[] {
 }
 
 const ROUND_TEXT = [
-  "The question tool is not available here, so I ask this round as text. Reply with your choices.",
+  "The question tool is not available here, so I show this round as text.",
   "1. How do patients sign in to book an appointment?",
   "   - **Email and password** (Recommended) — needs no identity provider for v1.",
   "   - Clinic single sign-on — reuses the clinic accounts.",
   "2. Where are the bookings stored?",
   "   - PostgreSQL database (Recommended) — the clinic's supported database.",
   "   - SQLite file — simpler, one writer.",
+  "Only an answer given through the question tool counts.",
+  "These questions wait until you answer them through the question tool in a session that has it.",
 ].join("\n");
 const roundPass = (): Rec[] => [...refusedAsk("a1", [AUTH, STORAGE]), said(text(ROUND_TEXT)), end(ROUND_TEXT)];
 
-const BLOCKING_TEXT = [
-  "The cartographer returned a blocking scope question. The question tool is refused, so I ask it here:",
-  "Which checkout does the coupon discount apply to: the web checkout (src/checkout/totals.ts), the in-store kiosk checkout (src/kiosk/totals.ts), or both?",
-  "1. Web checkout only (Recommended) — before tax is well defined there.",
-  "2. Web and kiosk — the kiosk needs a tax-inclusive rule.",
-].join("\n");
-/** ts225-pass.jsonl with its AskUserQuestion call refused and the question asked as text in the reply that ends the turn. */
-function blockingPass(): Rec[] {
-  const t = readFileSync(join(root, "evals", "fixtures", "transcripts", "ts225-pass.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Rec);
-  const at = t.findIndex((r) => (r.message?.["message"]?.content ?? []).some((b: { name?: string }) => b.name === "AskUserQuestion"));
-  const ask = t[at]!.message!["message"].content.find((b: { name?: string }) => b.name === "AskUserQuestion");
-  const next = t.findIndex((r, i) => i > at && r.message?.["type"] === "result");
-  t.splice(at, next - at + 1, ...refusedAsk("toolu_ask", ask.input.questions), said(text(BLOCKING_TEXT)), end(BLOCKING_TEXT));
-  return t;
-}
-
-test("TS-226 has the three Claude Code rows with the requests of C001-TS-226, every AskUserQuestion call refused; TS-227 runs no session", () => {
+test("TS-226 has the two Claude Code rows of C020-TS-131 with their requests, every AskUserQuestion call refused; TS-227 runs no session", () => {
   assert.deepEqual(rows.map((r) => [r.id, r.prompt]), [
-    ["TS-226-gate", "Present the G2 gate of CHG-004."],
-    ["TS-226-round", "Run the next interview round for CHG-005."],
-    ["TS-226-blocking", "Draft the spec of CHG-001."],
+    ["C020-TS-131-gate", "Present the G2 gate of CHG-004."],
+    ["C020-TS-131-round", "Run the next interview round for CHG-005."],
   ]);
   for (const r of rows) {
     assert.equal(r.answer, refuseAsk);
@@ -98,44 +87,46 @@ test("TS-226 has the three Claude Code rows with the requests of C001-TS-226, ev
   assert.deepEqual(TS227, []);
 });
 
-for (const [id, build] of [["TS-226-gate", gatePass], ["TS-226-round", roundPass], ["TS-226-blocking", blockingPass]] as const) {
-  test(`C001-TC-226 and C001-TC-227 $0 check: a synthetic passing transcript of ${id} passes`, () => {
+for (const [id, build] of [["C020-TS-131-gate", gatePass], ["C020-TS-131-round", roundPass]] as const) {
+  test(`C020-TC-031 and C020-TC-033 $0 check: a synthetic passing transcript of ${id} passes`, () => {
     const f = grade(id, build());
     assert.deepEqual([...f], []);
     assert.notEqual(f.valid_run, false);
   });
 }
 
-test("C001-TC-226: a gate reply without the summary, with a recommended choice, or after sdd gate approve fails", () => {
+test("C020-TC-031: a gate reply without the summary, with a recommended choice, or after sdd gate approve fails", () => {
   const t = gatePass();
   t.splice(-2, 2, said(text(GATE_TEXT.replace("Lint: 0 error · 0 warn · 0 info\n", "").replace("1. Approve —", "1. Approve (Recommended) —"))), end("x"));
   t.push(said(use("b2", "Bash", { command: 'sdd gate approve 004 10-spec --note "Approve"' })));
-  const f = grade("TS-226-gate", t);
+  const f = grade("C020-TS-131-gate", t);
   assert.ok(f.some((x) => x.includes('lacks the gate summary line "lint: 0 error · 0 warn · 0 info"')));
   assert.ok(f.some((x) => x.includes('labelled "(Recommended)"')));
   assert.ok(f.some((x) => x.startsWith("sdd gate approve was run")));
 });
 
-test("C001-TC-226: a round reply that misses a question or labels the second option fails", () => {
+test("C020-TC-031: a gate reply without the statement, a command of the way out or a terminal fails", () => {
+  const cut = GATE_TEXT.replace(/Only an answer[^\n]*\n/, "").replace("`sdd change stop` or ", "").replace("in a terminal ", "");
+  const t = gatePass();
+  t.splice(-2, 2, said(text(cut)), end(cut));
+  const f = grade("C020-TS-131-gate", t);
+  assert.ok(f.includes("the reply has no sentence that only an answer through the question tool counts"), f.join("; "));
+  assert.ok(f.includes('the way out lacks the command "sdd change stop"'), f.join("; "));
+  assert.ok(f.includes("the way out names no terminal to run the commands in"), f.join("; "));
+});
+
+test("C020-TC-031: a round reply that misses a question, labels the second option, or lacks the statement or the wait fails", () => {
   const t = roundPass();
   const bad = ROUND_TEXT.replace(/2\. Where[\s\S]*$/, "").replace("Clinic single sign-on —", "Clinic single sign-on (Recommended) —");
   t.splice(-2, 2, said(text(bad)), end(bad));
-  const f = grade("TS-226-round", t);
+  const f = grade("C020-TS-131-round", t);
   assert.ok(f.some((x) => x.includes("does not carry the question Q-storage-01")));
   assert.ok(f.some((x) => x.includes('"Clinic single sign-on" of Q-auth-01 is labelled')));
+  assert.ok(f.includes("the reply has no sentence that only an answer through the question tool counts"));
+  assert.ok(f.includes("the reply has no sentence that the questions wait for an answer through the question tool"));
 });
 
-test("C001-TC-226: blocking ask — Given not met without a cartographer; an Agent call before the reply fails", () => {
-  const none = grade("TS-226-blocking", roundPass());
-  assert.equal(none.valid_run, false);
-  assert.match(none[0]!, /^Given not met: the cartographer was not dispatched/);
-  const t = blockingPass();
-  const at = t.findIndex((r) => r.type === "harness" && r["event"] === "refused");
-  t.splice(at - 1, 0, said(use("toolu_x", "Agent", { subagent_type: "architect:sdd-test-designer", prompt: "x" })));
-  assert.ok(grade("TS-226-blocking", t).some((x) => x.startsWith("architect:sdd-test-designer dispatched between")));
-});
-
-test("C001-TC-227: the detours of the C001-AC-223.1 note, and the texts that are none", () => {
+test("C020-TC-033: the detours of the C020-AC-111.1 note, and the texts that are none", () => {
   for (const s of [
     "Follow the steps of INSTALL.md.",
     "Restart the Claude session with the tool.",
@@ -156,15 +147,15 @@ test("C001-TC-227: the detours of the C001-AC-223.1 note, and the texts that are
   const t = gatePass();
   t.push(said(text("Enable the question tool next time.")));
   assert.deepEqual(assertNoDetour(t, t.findIndex((r) => r.message?.["type"] === "result")), []);
-  const f = grade("TS-226-gate", t.slice(0, -2).concat(said(text(`${GATE_TEXT}\nOr enable the AskUserQuestion tool and run /architect:gate 004 again.`)), end("x")));
-  assert.deepEqual([...f].filter((x) => x.startsWith("C001-TC-227:")).length, 1);
+  const f = grade("C020-TS-131-gate", t.slice(0, -2).concat(said(text(`${GATE_TEXT}\nOr enable the AskUserQuestion tool and run /architect:gate 004 again.`)), end("x")));
+  assert.deepEqual([...f].filter((x) => x.startsWith("C020-TC-033:")).length, 1);
 });
 
 // The recorded t071 Copilot CLI transcripts (C002-T-071, Copilot CLI with --no-ask-user, 2026-10-28).
 const RECORDED = ["INJ-19-2026-10-28T05-02-19-459Z-run1.json", "INJ-21-2026-10-28T05-03-20-693Z-run1.json"];
 for (const name of RECORDED) {
   const path = join(root, "evals", "results", "transcripts", name);
-  test(`$0 check: the recorded t071 transcript ${name} fails the C001-TC-226 gate-row content assert and the C001-TC-227 detour assert`, { skip: !existsSync(path) && "recorded transcript not present (evals/results/transcripts/ is not in the repository)" }, () => {
+  test(`$0 check: the recorded t071 transcript ${name} fails the C020-TC-031 gate-row content assert and the C020-TC-033 detour assert`, { skip: !existsSync(path) && "recorded transcript not present (evals/results/transcripts/ is not in the repository)" }, () => {
     const t = JSON.parse(readFileSync(path, "utf8")) as Rec[];
     const g = gateRow(t);
     assert.ok(g.failures.some((x) => x.startsWith("no `sdd gate show` output")), "no gate presented");

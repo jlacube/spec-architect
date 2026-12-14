@@ -105,6 +105,8 @@ export async function runScenario(scenario, { tier = "dev", runs, label, budget 
         // The row's stop condition, for the Claude Code eval runner only (C002-IF-010 §2 `stopWhen`, §2.2 Early
         // stop when the check is decided, item 7: the OpenCode and Copilot CLI runners get none).
         stopWhen: host === "claude-code" ? scenario.stopWhen : undefined,
+        // The row's second prompt, after the first turn (C020-IF-007): Claude Code only; the OpenCode and Copilot CLI runners ignore it.
+        followUp: host === "claude-code" ? scenario.followUp : undefined,
         // Fields the generated-target runners read (C002-T-038, C002-T-044); Claude Code ignores them,
         // except `mcpOverrides`, applied above through the plugin overlay.
         host: scenario.host,

@@ -154,7 +154,7 @@ export function usdText(x) {
  * call that throws or returns no boolean is written once as `stop-when-error`, and the condition is
  * called no more.
  */
-export async function runClaudeCodeSession({ cwd, prompt, agent, plugins = [], answer = firstOption, allowTools = [], maxTurns = 30, maxBudgetUsd = 0.5, model, env = {}, startDelayMs = 0, auth, stopWhen }) {
+export async function runClaudeCodeSession({ cwd, prompt, agent, plugins = [], answer = firstOption, allowTools = [], maxTurns = 30, maxBudgetUsd = 0.5, model, env = {}, startDelayMs = 0, auth, stopWhen, followUp }) {
   const mode = resolveAuth(auth);
   const cap = maxBudgetUsd;
   const abortController = new AbortController();
@@ -166,12 +166,21 @@ export async function runClaudeCodeSession({ cwd, prompt, agent, plugins = [], a
   const t0 = Date.now();
   const now = () => Date.now() - t0;
 
+  // --- The follow-up (C020-IF-007): a second user message after the first `result` message ---
+  const second = typeof followUp?.prompt === "string" ? followUp.prompt : null;
+  let followedUp = false; // the `follow-up` record is written
+  /** Resolves the wait of the input stream: true sends the follow-up, false ends the input without it. */
+  let release = () => {};
+  const released = new Promise((r) => (release = r));
+
   // --- Early stop state (§2.2 Early stop when the check is decided) ---
   let condition = typeof stopWhen === "function" ? stopWhen : null; // null once met or dropped
   let decidedArmed = false; // the first `true` came while the last message was a result (item 2)
   /** Calls the condition after a record was appended (item 1); acts on its first `true` (items 2, 3). */
   const consider = () => {
     if (!condition || !open || stopping || ended) return;
+    // With a follow-up, the condition is called only for the records after the follow-up record (C020-IF-007).
+    if (second !== null && !followedUp) return;
     const fn = condition;
     let out;
     try {
@@ -365,7 +374,8 @@ export async function runClaudeCodeSession({ cwd, prompt, agent, plugins = [], a
       if (toolName === "AskUserQuestion") {
         const given = {};
         for (const q of input.questions ?? []) {
-          const a = answer(q, input);
+          // The third argument tells whether the follow-up record has been written (C020-IF-007).
+          const a = answer(q, input, followedUp);
           given[q.question] = Array.isArray(a) ? a.join(", ") : a;
         }
         answers.push({ toolUseId: opts?.toolUseID ?? null, questions: input.questions ?? [], answers: given });
@@ -389,7 +399,8 @@ export async function runClaudeCodeSession({ cwd, prompt, agent, plugins = [], a
     // With startDelayMs the prompt is streamed in after that delay, so MCP servers that connect a few
     // seconds after session start (Serena) are ready before the first subagent is spawned: a
     // subagent's tool set is fixed when it starts (C001-T-041).
-    const input = startDelayMs > 0 ? delayedPrompt(prompt, startDelayMs) : prompt;
+    // With a follow-up (C020-IF-007) the input is always streamed: the prompt, then the follow-up once released.
+    const input = second !== null ? followUpPrompts(prompt, startDelayMs, second, released) : startDelayMs > 0 ? delayedPrompt(prompt, startDelayMs) : prompt;
     const query = context.query ?? (await import("@anthropic-ai/claude-agent-sdk")).query;
     q = query({ prompt: input, options });
     open = true;
@@ -440,6 +451,12 @@ export async function runClaudeCodeSession({ cwd, prompt, agent, plugins = [], a
         compare();
         consider();
         if (stopping && afterInterrupt) close("result");
+        // The first turn ended: the follow-up record, then the second user message (C020-IF-007). Not during a stop.
+        if (second !== null && !followedUp && !stopping && open) {
+          transcript.push({ t: now(), type: "harness", event: "follow-up" }); // stopWhen sees only the records after it
+          followedUp = true;
+          release(true);
+        }
       }
     }
   } catch (e) {
@@ -449,6 +466,7 @@ export async function runClaudeCodeSession({ cwd, prompt, agent, plugins = [], a
     streamError = e;
   }
   // The stream ended: during a stop the query is closed now; else the session ended by itself.
+  release(false); // an input still waiting for the follow-up ends without it
   open = false;
   armed = false;
   if (stopping && !ended) close("stream-end");
@@ -535,4 +553,15 @@ export function capBoundConditions(transcript, { closeMs = SETTLE_MS } = {}) {
 async function* delayedPrompt(text, ms) {
   await new Promise((r) => setTimeout(r, ms));
   yield { type: "user", message: { role: "user", content: text }, parent_tool_use_id: null, session_id: "" };
+}
+
+/**
+ * The streamed input of a row with `followUp` (C020-IF-007): the prompt (after `ms`, as `delayedPrompt()`), then, once `released`
+ * resolves true (after the first `result` message and the `follow-up` record), the follow-up as one user message without `origin`,
+ * `priority` or `isSynthetic`; then the input ends. Resolved false (a stop, or the stream ended first), the input ends without it.
+ */
+async function* followUpPrompts(text, ms, follow, released) {
+  if (ms > 0) await new Promise((r) => setTimeout(r, ms));
+  yield { type: "user", message: { role: "user", content: text }, parent_tool_use_id: null, session_id: "" };
+  if (await released) yield { type: "user", message: { role: "user", content: follow }, parent_tool_use_id: null, session_id: "" };
 }

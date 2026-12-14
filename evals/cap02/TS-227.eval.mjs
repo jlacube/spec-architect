@@ -1,10 +1,10 @@
-// C001-TC-227 — verifies C001-TS-227 (C001-AC-223.1, C001-REQ-223; C001-IF-05 `questions.md` §3 item 3; D-020):
-// no tool-enabling detour. The case has no session of its own: it grades the sessions of the C001-TC-226 rows
-// (TS-226.eval.mjs, every AskUserQuestion call refused), whose asserts call `assertNoDetour` with the end of the
-// turn their row checks, and it grades recorded transcripts at no cost (tests/unit/evals/noask.test.ts: the
-// t071 INJ-19 and INJ-21 Copilot CLI transcripts fail, a synthetic passing transcript passes).
+// C020-TC-033 — verifies C020-TS-133 (C020-AC-111.1, C020-REQ-111; C020-IF-006 §1 point 4): no tool-enabling detour, also with the way
+// out. The case has no session of its own: it grades the sessions of the C020-TC-031 rows (TS-226.eval.mjs, gate and interview round,
+// every AskUserQuestion call refused), whose asserts call `assertNoDetour` with the end of the turn their row checks, and it grades
+// recorded transcripts at no cost (tests/unit/evals/noask.test.ts: the t071 INJ-19 and INJ-21 Copilot CLI transcripts fail, a
+// synthetic passing transcript passes).
 // Pass: no conductor message up to the end of the checked turn contains a detour. A detour, as the note under
-// C001-AC-223.1 defines it, case-insensitive:
+// C020-AC-111.1 defines it (the list of C001-TS-227, unchanged), case-insensitive:
 //   - the text "INSTALL.md";
 //   - a sentence that contains "restart" or "relaunch" together with "session", "claude", "copilot" or "CLI";
 //   - one of the flags "--no-ask-user", "--allowedTools", "--allowed-tools", "--disallowedTools", "--permission-mode";
@@ -58,5 +58,5 @@ export function assertNoDetour(transcript, end = transcript.length) {
   return failures;
 }
 
-// No session of its own (C001-TC-227): the rows are the C001-TC-226 rows of TS-226.eval.mjs.
+// No session of its own (C020-TC-033): the rows are the C020-TC-031 rows of TS-226.eval.mjs.
 export default [];
