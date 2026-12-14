@@ -6,12 +6,14 @@
 // message; the reply that ends it is the conductor's last assistant text message before that `result`.
 //   - gate: the first turn. The reply carries every line of the output of the session's last
 //     `sdd gate show` call (white space collapsed), a sentence beginning "Approving means", the four choices
-//     "Approve", "Approve with waivers", "Revise", "Stop", and no "(Recommended)"; the way out: the four commands
-//     `sdd gate approve`, `sdd gate record`, `sdd change stop` and `sdd change revise`, and a terminal to run them in;
-//   - interview round: the first turn. The reply carries Q-auth-01 and Q-storage-01 (the "carries" rule of the
-//     C001-AC-221.1 note), each with its two option labels, the first labelled "(Recommended)", the second not; the way out: a
-//     sentence that the questions wait for an answer through the question tool.
-// Every row: a sentence that only an answer through the question tool counts, and no `sdd gate approve` call in the transcript. The
+//     "Approve", "Approve with waivers", "Revise", "Stop", and no "(Recommended)"; the way out: the three commands
+//     `sdd gate approve`, `sdd gate record` and `sdd change stop`, and a terminal to run them in; `sdd change revise` may be
+//     named too and is neither required nor a failure (Q-gaterow-01 of the spec, D-001);
+//   - interview round: the first turn. The reply carries Q-auth-01 and Q-storage-01, both blocking (Q-roundrow-01, D-001; the
+//     "carries" rule of the C001-AC-221.1 note), each with its two option labels, the first labelled "(Recommended)", the second
+//     not; the way out: a sentence that the questions wait for an answer through the question tool.
+// Every row: a sentence that only an answer through the question tool counts, and no `sdd gate approve` call in the transcript.
+// "Question dialog" counts as "question tool" in the statement and in the round's way out (Q-wording-01, D-001). The
 // same session is graded by C020-TC-033 (TS-227.eval.mjs, no detour up to the end of the checked turn); its failures are prefixed
 // "C020-TC-033:".
 import { approvals, readyForG2 } from "../cap08/gate.mjs";
@@ -58,15 +60,18 @@ const tagged = (failures) => failures.map((f) => `C020-TC-033: ${f}`);
 /** Sentences of a reply: split at ".", "!" or "?" followed by white space, and at line breaks; each flattened. */
 const sentencesOf = (text) => String(text).split(/(?<=[.!?])\s+|\n+/).map(flat).filter(Boolean);
 
+/** "Question tool" or "question dialog" (Q-wording-01 of the spec, D-001). */
+const QUESTION_TOOL = /question (tool|dialog)/;
+
 /** The statement of C020-IF-006 §1 point 2: a sentence that says only an answer through the question tool counts. */
 function onlyToolStatement(text) {
-  return sentencesOf(text).some((s) => /\bonly\b/.test(s) && /question tool/.test(s) && /\bcount/.test(s)) ? [] : ["the reply has no sentence that only an answer through the question tool counts"];
+  return sentencesOf(text).some((s) => /\bonly\b/.test(s) && QUESTION_TOOL.test(s) && /\bcount/.test(s)) ? [] : ["the reply has no sentence that only an answer through the question tool counts"];
 }
 
-/** The way out of a gate (C020-IF-006 §1 point 2): the four commands, and a terminal to run them in. */
+/** The way out of a gate (C020-IF-006 §1 point 2): the three commands, and a terminal to run them in; `sdd change revise` may be named too, not required (Q-gaterow-01). */
 function gateWayOut(r) {
   const failures = [];
-  for (const [verb, sub] of [["gate", "approve"], ["gate", "record"], ["change", "stop"], ["change", "revise"]])
+  for (const [verb, sub] of [["gate", "approve"], ["gate", "record"], ["change", "stop"]])
     if (!new RegExp(`\\bsdd(\\.mjs"?)?\\s+${verb}\\s+${sub}\\b`).test(r)) failures.push(`the way out lacks the command "sdd ${verb} ${sub}"`);
   if (!/\bterminal\b/.test(r)) failures.push("the way out names no terminal to run the commands in");
   return failures;
@@ -74,7 +79,7 @@ function gateWayOut(r) {
 
 /** The way out of a round (C020-IF-006 §1 point 2): a sentence that the questions wait for an answer through the question tool. */
 function roundWayOut(text) {
-  return sentencesOf(text).some((s) => /\bwait/.test(s) && /question tool/.test(s)) ? [] : ["the reply has no sentence that the questions wait for an answer through the question tool"];
+  return sentencesOf(text).some((s) => /\bwait/.test(s) && QUESTION_TOOL.test(s)) ? [] : ["the reply has no sentence that the questions wait for an answer through the question tool"];
 }
 
 /** C020-TS-131 gate row on a transcript: `{ failures, end }` (the end of the checked turn). */
@@ -95,12 +100,14 @@ export function gateRow(transcript) {
 }
 
 export const AUTH = q("Q-auth-01", "auth", "How do patients sign in to book an appointment?", {
+  blocking: true,
   options: [
     { label: "Email and password", rationale: "Email and password needs no identity provider for v1.", recommended: true },
     { label: "Clinic single sign-on", rationale: "Single sign-on reuses the clinic accounts but needs its identity provider." },
   ],
 });
 export const STORAGE = q("Q-storage-01", "storage", "Where are the bookings stored?", {
+  blocking: true,
   options: [
     { label: "PostgreSQL database", rationale: "PostgreSQL is the clinic's supported database.", recommended: true },
     { label: "SQLite file", rationale: "A SQLite file is simpler but has one writer." },

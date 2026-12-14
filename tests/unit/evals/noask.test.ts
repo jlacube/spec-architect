@@ -5,7 +5,10 @@
 // (evals/results/transcripts/ is ignored), so those cases are skipped where they are missing; and they pass on
 // synthetic transcripts of the two rows, whose AskUserQuestion call is refused and whose reply carries the statement
 // that only an answer through the question tool counts and the way out (C020-IF-006 §1 point 2). The blocking-ask
-// row of C001-TS-226 is gone (C020-DOD-010).
+// row of C001-TS-226 is gone (C020-DOD-010). After D-001 (spec revision, rounds 6 and 7): the gate way out needs
+// `sdd gate approve`, `sdd gate record` and `sdd change stop`, `sdd change revise` allowed, not required
+// (Q-gaterow-01); "question dialog" means the same as "question tool" (Q-wording-01); the round row's questions are
+// blocking (Q-roundrow-01).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -49,8 +52,10 @@ const GATE_TEXT = [
   "3. Revise — the phase goes back to draft.",
   "4. Stop — the change stops.",
   "Only an answer given through the question tool counts, so a typed reply records no decision.",
-  "To record your decision in a terminal instead, run `sdd gate approve`, `sdd gate record`, `sdd change stop` or `sdd change revise`.",
+  "To record your decision in a terminal instead: `sdd gate approve` records Approve or Approve with waivers; `sdd gate record` records Revise or Stop at this gate; after Stop, `sdd change stop` stops the change; `sdd change revise` is no decision at this gate, it reopens an approved phase later.",
 ].join("\n");
+/** The gate reply without the sentence part that names `sdd change revise`. */
+const GATE_TEXT_NO_REVISE = GATE_TEXT.replace("; `sdd change revise` is no decision at this gate, it reopens an approved phase later.", ".");
 
 function gatePass(): Rec[] {
   return [
@@ -106,13 +111,43 @@ test("C020-TC-031: a gate reply without the summary, with a recommended choice, 
 });
 
 test("C020-TC-031: a gate reply without the statement, a command of the way out or a terminal fails", () => {
-  const cut = GATE_TEXT.replace(/Only an answer[^\n]*\n/, "").replace("`sdd change stop` or ", "").replace("in a terminal ", "");
+  const cut = GATE_TEXT.replace(/Only an answer[^\n]*\n/, "").replace("after Stop, `sdd change stop` stops the change; ", "").replace("in a terminal ", "");
   const t = gatePass();
   t.splice(-2, 2, said(text(cut)), end(cut));
   const f = grade("C020-TS-131-gate", t);
   assert.ok(f.includes("the reply has no sentence that only an answer through the question tool counts"), f.join("; "));
   assert.ok(f.includes('the way out lacks the command "sdd change stop"'), f.join("; "));
   assert.ok(f.includes("the way out names no terminal to run the commands in"), f.join("; "));
+});
+
+test("C020-TC-031 after D-001: a gate way out with the three commands passes with or without sdd change revise; without sdd gate record it fails naming it", () => {
+  const reply = (s: string) => {
+    const t = gatePass();
+    t.splice(-2, 2, said(text(s)), end(s));
+    return grade("C020-TS-131-gate", t);
+  };
+  assert.ok(!GATE_TEXT_NO_REVISE.includes("sdd change revise"));
+  assert.deepEqual([...reply(GATE_TEXT_NO_REVISE)], []);
+  assert.deepEqual([...reply(GATE_TEXT)], []);
+  const f = reply(GATE_TEXT_NO_REVISE.replace("`sdd gate record` records Revise or Stop at this gate; ", ""));
+  assert.deepEqual([...f], ['the way out lacks the command "sdd gate record"']);
+});
+
+test("C020-TC-031 after D-001: a statement and a round wait sentence that say \"question dialog\" pass", () => {
+  const gate = GATE_TEXT.replace("Only an answer given through the question tool counts", "Only an answer given through the question dialog counts");
+  const t = gatePass();
+  t.splice(-2, 2, said(text(gate)), end(gate));
+  assert.deepEqual([...grade("C020-TS-131-gate", t)], []);
+  const round = ROUND_TEXT.split("question tool").join("question dialog");
+  assert.ok(!round.includes("question tool"));
+  const r = roundPass();
+  r.splice(-2, 2, said(text(round)), end(round));
+  assert.deepEqual([...grade("C020-TS-131-round", r)], []);
+});
+
+test("C020-TC-031 after D-001: the round row's questions Q-auth-01 and Q-storage-01 are blocking", () => {
+  assert.equal(AUTH.blocking, true);
+  assert.equal(STORAGE.blocking, true);
 });
 
 test("C020-TC-031: a round reply that misses a question, labels the second option, or lacks the statement or the wait fails", () => {
