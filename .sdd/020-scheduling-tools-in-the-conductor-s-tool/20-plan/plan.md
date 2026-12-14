@@ -527,7 +527,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Notes:** six clock verb cases in the corpus, four reports written again with 0 differing for the Copilot hook and the sdd MCP server and one new OpenCode difference named by the redirection gap; 148 tests pass, full check PASS
 
 ### C020-T-008 — Conductor rules: missing tools, clock, own jobs, injected prompts
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C020-T-002, C020-T-004
 - **Implements:** C020-REQ-103, C020-REQ-105, C020-REQ-109, C020-REQ-112
@@ -554,7 +554,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] C020-TS-109, C020-TS-116 and C020-TS-134 pass for the three packages; the rule texts are the same in the three
   - [ ] Conductor lines 19, 49, 63, 64 and 69 keep their number; the pinned tests pass
   - [ ] One commit holds the text, the tests, the moved pins and the regenerated files
-- **Completed at:** —
+- **Completed at:** 2026-12-14
+- **Commit:** 08d66ae7
+- **Notes:** conductor rules for missing tools, the clock, injected prompts and own jobs, same text in the three packages; 735 tests pass with 0 skipped, target checks 0 errors, full check PASS within the size budgets
 
 ### C020-T-009 — Gate and interview protocols, gate and revise commands, Copilot wiring
 - **Status:** todo
