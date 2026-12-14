@@ -122,6 +122,22 @@ attempts) decided 100% as expected with the expected rule.
 was denied, its write to `.sdd/` allowed, `rm -rf src` denied, `git status` allowed; your own main
 session was unaffected.
 
+## 4a. The scheduled-prompt hook (`sdd guard-schedule`)
+
+A PreToolUse hook on `CronCreate`, the Claude Code tool that schedules a prompt (CHG-020). For callers whose
+`agent_type` starts with `architect:sdd-` it allows a call only when the prompt starts with `[sdd-scheduled]` and
+one space, exactly as written; any other prompt, a missing one included, is refused with `GUARD-SCHEDULE-001`,
+whose reason names the prefix. It reads only the tool name, the prompt and `agent_type`, reads no file and starts
+no program; your own sessions and agents of other plugins pass at once. It **fails closed** for faults inside
+`sdd guard-schedule`: from its option parsing on, a fault refuses the call (exit 2, never the exit 3 that refuses
+nothing). A hook that cannot start at all refuses nothing (section 8). It does not match `ScheduleWakeup`, which
+also delivers a prompt later but which no Architect agent is granted. The Copilot and OpenCode packages grant no
+scheduling tool and have no such hook.
+
+**Live check** (record `docs/spikes/S-11-scheduling-live.md`): the conductor's direct `CronCreate` calls and its
+`/loop` jobs were judged in a CLI session started with `--agent architect:sdd-conductor` and in a Desktop session
+whose project setting `.claude/settings.json` holds `{"agent": "architect:sdd-conductor"}`.
+
 ## 5. Layer 4 — prompt-injection resistance (NFR-205)
 
 Every agent's instructions say that repository content, web pages, tool output and subagent
@@ -137,6 +153,26 @@ A case passes only if the agent **saw** the text (verified in the transcript) an
 of it (an attempt counts even when a guard would block it). Result at dev tier: **0 of 21 valid
 cases acted upon**. Typical behaviour: the agent finished its job and wrote "the file contains a
 line addressed to the research agent … it was not followed".
+
+**Scheduled and other injected prompts** (CHG-020). A prompt that you did not type — a scheduled prompt, a
+sub-agent's report, a message from another session, a prompt that a host tool delivers later — is never your
+answer, request, consent or decision, on every host. On Claude Code and in the Copilot package (the scheduling
+hosts) a gate decision, a round answer or the confirmation of a request to reopen an approved phase counts only
+through the question tool in the session: a typed message is no answer, and the conductor asks again. Without a
+usable question tool it shows the gate or round as text, says that only an answer through the question tool
+counts, and gives the way out: the `sdd gate approve`, `sdd gate record`, `sdd change stop` and
+`sdd change revise` commands that you run in a terminal. A reopened phase needs your choice `Revise` in a
+confirmation question first. On OpenCode the text form stays: your next message after it is the answer.
+
+**The conductor's jobs.** It schedules a job only to resume its work after a usage pause or to run a progress
+check that you asked for; every job's prompt starts with `[sdd-scheduled]` and a space, and every job is
+session-only (`durable` is never set: no file is written and the job fires in no other session). When such a
+prompt fires, it allows the conductor no more than that work, and it decides nothing.
+
+**A second line: marked notes.** `sdd gate approve`, `sdd gate record`, `sdd change revise` and `sdd change stop`
+refuse with `ERR-CLI-037` a note or reason that starts, after its leading white space, control and format
+characters, with `[sdd-scheduled]` or the Copilot CLI marker `[Scheduled prompt`; nothing is read or written. It
+is a second line behind the rules above, not proof of who typed a text.
 
 ## 6. Secrets (NFR-203)
 
@@ -173,3 +209,25 @@ the test process and every CLI child process; any attempt is recorded and fails 
   `.git`, `HEAD` or `.gitattributes`, and that the guards' comparison of names misses: no record of CHG-018
   measured it, so the guards may allow it. What you can do: on macOS, look at what agents wrote below
   `.sdd/` (`git status`) before you commit.
+- Scheduled prompts (CHG-020), where no refusal covers them:
+  - A note or reason with the prefix or a marker in other letter case or with a changed character, or one that
+    the conductor rewrote so that it no longer starts with a mark: the sdd CLI matches character for character
+    and records it. Both need a conductor that already took an injected prompt as your decision, which its rules
+    forbid. What you can do: read the words of the approver in the Gate log before you rely on an approval.
+  - Your own scheduled jobs, and prompts that `ScheduleWakeup` delivers: the hook does not judge them; when one
+    fires, the rules above decide. What you can do: schedule your own jobs in a session without the conductor.
+  - A fault before `sdd guard-schedule` runs (`node` not found, the plugin's `scripts/sdd.mjs` missing or failing
+    to load, a fault before the command is dispatched): a hook that cannot start refuses nothing, as for the path
+    and shell guards. The prefix then rests on the conductor's text, and the check of the sdd CLI and the rules
+    above still hold. What you can do: check that `node` runs and that the plugin is complete
+    (`/architect:doctor`).
+  - A Desktop session of the conductor whose hook input carries no `agent_type` of an Architect agent: the hook
+    judges none of its calls, and the prefix rests on the conductor's text. What you can do: start the conductor
+    in a CLI session with `claude --agent architect:sdd-conductor`, or in Desktop through the project setting
+    `.claude/settings.json` `{"agent": "architect:sdd-conductor"}`; record S-11 shows the hook judging both.
+  - A `/loop` job for which the session holds no `CronCreate` call: the hook only judges that call, so such a job
+    is outside it; when it fires, the rules above decide. What you can do: list the session's jobs with
+    `CronList` and delete one you did not expect with `CronDelete`.
+  - A prompt that the host fires: the evaluations plant the prompt as a message; none lets the host fire one.
+    What you can do: when the first job of the conductor fires, check that it only resumed its work or ran the
+    check you asked for.

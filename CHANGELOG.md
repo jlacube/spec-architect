@@ -17,6 +17,13 @@ The release notes of CHG-004 complete this entry (C004-T-049).
   `.git`, `HEAD` or `.gitattributes`. The sdd CLI refuses `gate approve --commit` while the change folder holds a
   `.git` or `HEAD` entry, and `archive` for a lite `capability` with `/`, `\` or `:`. `SAFETY.md` states the rules
   and the limits.
+- **Scheduling tools in the conductor** (CHG-020, `.sdd/020-scheduling-tools-in-the-conductor-s-tool/`): on Claude
+  Code the conductor may use the scheduling tools `CronCreate`, `CronList` and `CronDelete` and the usage tool of
+  Claude Code Desktop, schedules only session-only jobs whose prompt starts with `[sdd-scheduled]` (a hook refuses
+  any other), and takes the time of day from the new `sdd now`; on Claude Code and in the Copilot package a gate
+  decision, a round answer or the confirmation of a revision counts only through the question tool, and an
+  injected prompt is never P-01's word on any host; `sdd gate approve`, `gate record`, `change revise` and
+  `change stop` refuse a marked note or reason (ERR-CLI-037). `SAFETY.md` states the hook and its limits.
 
 ## 0.1.1 — release commit `2fec7a8` (2026-11-18, not yet tagged)
 
