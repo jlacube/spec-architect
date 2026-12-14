@@ -15,7 +15,8 @@ const PREFIX = 'node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs"';
 
 test("every hook command starts with the node CLI prefix and has no shell operators", () => {
   const commands = Object.values(doc.hooks).flatMap((entries) => entries.flatMap((e) => e.hooks.map((h) => h.command)));
-  assert.equal(commands.length, 5);
+  // Six since CHG-020: the CronCreate hook (C020-IF-004).
+  assert.equal(commands.length, 6);
   for (const c of commands) {
     assert.ok(c.startsWith(PREFIX), c);
     for (const op of ["&&", "||", ";", "|", ">", "$(", "`"]) assert.ok(!c.includes(op), `${op} in ${c}`);
@@ -27,6 +28,7 @@ test("events, matchers and arguments follow C001-IF-07 §2", () => {
   assert.deepEqual(rows, [
     ["PreToolUse", "Write|Edit|NotebookEdit", "guard-path"],
     ["PreToolUse", "Bash|PowerShell", "guard-bash"],
+    ["PreToolUse", "CronCreate", "guard-schedule"],
     ["PostToolUse", "Write|Edit", "hook post-write"],
     ["SubagentStop", "^architect:sdd-(spec-writer|architect|planner|test-designer)$", "trace --quiet --write --active"],
     ["SessionStart", "", "hook session-start"],

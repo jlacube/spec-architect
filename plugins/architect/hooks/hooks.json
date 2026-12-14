@@ -9,6 +9,10 @@
       {
         "matcher": "Bash|PowerShell",
         "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs\" guard-bash" }]
+      },
+      {
+        "matcher": "CronCreate",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs\" guard-schedule" }]
       }
     ],
     "PostToolUse": [
