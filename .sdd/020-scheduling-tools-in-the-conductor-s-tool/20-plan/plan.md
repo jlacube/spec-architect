@@ -674,7 +674,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - **Done when:** C020-TS-129, C020-TS-130, C020-TS-132, C020-TS-137 and C020-TS-139 pass for the packages of their Examples; the diffs of the pinned tests change only lines that moved and the bullet (C020-DOD-005); the OpenCode wiring files are those of B; one commit, reported with `sdd task set C020-T-009 --status done --commit <sha>`
 
 ### C020-T-010 — Eval runner `followUp`, the eval rows of CHG-020 and the cap exceptions
-- **Status:** done
+- **Status:** in-progress
 - **Milestone:** M3
 - **Depends on:** C020-T-001
 - **Implements:** C020-REQ-108, C020-REQ-109, C020-REQ-110, C020-REQ-111
@@ -704,7 +704,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The runner test of C020-DOD-007 passes on the stub, at no cost; every other test of `evals/harness/` and of R3-09 passes
   - [ ] `TS-226.eval.mjs` and `TS-227.eval.mjs` hold the two rows under C020 IDs and no blocking-ask row; `caps.mjs` holds no exception for a row of CHG-020
   - [ ] The case file of C020-TS-127 and C020-TS-128 loads and selects its rows with `--only` without starting a session
-- **Completed at:** 2026-12-14
+- **Completed at:** —
 - **Commit:** c734a51b
 - **Notes:** followUp in the runner with its stub, runner test at no cost against the stub records of B, case file of the planted Approve and its control, gate and round rows under C020 IDs without the blocking row or its cap exception; 690 tests pass with 0 skipped, full check PASS, no paid run
 - **Rework after D-001 (reopens; Q-roundrow-01, Q-wording-01, Q-gaterow-01):** the grader and the round fixture of C020-TS-131 as the revised spec gives them; after the rework of C020-T-009 and before that of C020-T-011, whose commit is the new X ("Revision after D-001"). No paid run here.
