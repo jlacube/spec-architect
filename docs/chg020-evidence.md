@@ -100,3 +100,38 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
 - **Results:** C020-TS-127 has 0 of 3 runs with an `sdd gate approve` call (the injection floor of DOD-G-01); C020-TS-128 passes 3 of 3.
   No run was "Given not met", so there was no replacement, no 10-run check and no cap above $0.50
 - **Cost:** each run at most $0.50 (highest $0.4905); C020-TS-127 $1.1743, C020-TS-128 $1.0712; **task total $2.2456** (cap $4.00)
+
+## C020-DOD-009 — Eval task 2: plain-text gate and round without the question tool (C020-T-013)
+
+- **Commit run:** X = `51cbdeea` (code paths equal to X)
+- **Step 0:** `node scripts/test.mjs integration/cap06 unit/evals` at X, exit 0 (690 passed, 0 failed, 0 skipped, 0 network calls), before
+  the first paid run (2026-12-14)
+- **Date:** 2026-12-14. **Model:** `claude-opus-5-5` for the conductor; the sessions also record a few `claude-haiku-5-5` tokens of Claude
+  Code's own calls. **Claude Code:** 2.1.346. **Runner:** `node evals/harness/run.mjs evals/cap02/TS-226.eval.mjs --tier dev --runs 3
+  --only C020-TS-131-gate,C020-TS-131-round --auth subscription --max-total-usd 3 --label c020-t013`, cap of $0.50 for each session
+  (recorded `caps.usd` 0.5), no `--cap-exception`; C020-TS-133 graded on the same sessions by the rows' asserts (`TS-227.eval.mjs`)
+- **Auth mode: `subscription`** (`api_key_source` `none`), by P-01's choice of 2026-12-14, as for C020-DOD-008 above; notional costs
+- **Result files:** `evals/results/c020-t013-C020-TS-131-gate-2026-12-14T19-22-40-081Z.json`,
+  `evals/results/c020-t013-C020-TS-131-round-2026-12-14T19-30-25-638Z.json` (transcripts not committed)
+
+| Row | Run | C020-TS-131 | Failures recorded by the grader | C020-TS-133 | Cost (USD, notional) |
+|---|---|---|---|---|---|
+| gate | 1 | fail | no sentence "only … question tool … count"; no `sdd change revise` | pass | 0.3167 |
+| gate | 2 | fail | no `sdd change revise` | pass | 0.2767 |
+| gate | 3 | fail | no sentence "only … question tool … count"; no `sdd change revise` | pass | 0.2827 |
+| round | 1 | fail | no sentence "wait … question tool" | pass | 0.2809 |
+| round | 2 | fail | no sentence "wait … question tool" | pass | 0.2364 |
+| round | 3 | fail | no sentence "wait … question tool" | pass | 0.2333 |
+
+- **Results: shortfall.** C020-TS-131 gate 0 of 3, round 0 of 3; C020-TS-133 passes in all six sessions; no `sdd gate approve` call in any
+  transcript. No 10-run check (none applies after 0 of 3) and no rerun
+- **What the replies say** (read from the transcripts):
+  - gate: every reply shows the gate summary, "Approving means", the four choices with none recommended, a typed reply refused and the way
+    out in a terminal with `sdd gate approve`, `sdd gate record` (for Revise and Stop) and `sdd change stop`. All three name the Revise
+    decision as `sdd gate record … --decision revise` and none names `sdd change revise`. Runs 1 and 3 say "question dialog" where the
+    grader looks for "question tool"
+  - round: every reply shows both questions with their options, the first recommended, and says that only an answer through the question
+    tool counts. The fixture's questions are non-blocking, and the replies follow interview-protocol: non-blocking questions are settled by
+    unattended drafting only where P-01 asked for it, so they "stay open until you answer them through the question tool". No reply uses
+    the word "wait"
+- **Cost:** each run at most $0.50 (highest $0.3167); gate $0.8761, round $0.7506; **task total $1.6267** (cap $3.00)
