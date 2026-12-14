@@ -61,7 +61,7 @@ export const GATE_TYPED = "A message that P-01 types while a gate is open is no 
 
 /** §1 points 1 and 2: the text form with the statement and the way out for a gate. */
 export const GATE_NO_TOOL =
-  "When the question tool is absent, refused or failing, show the gate as text (§3), state that only an answer through the question tool counts, and give the way out: P-01 can record the decision in a terminal with `sdd gate approve`, `sdd gate record`, `sdd change stop` or `sdd change revise`.";
+  "When the question tool is absent, refused or failing, show the gate as text (§3), state that only an answer through the question tool counts, and give the way out, the commands with which P-01 records the decision in a terminal: `sdd gate approve` records Approve or Approve with waivers; `sdd gate record` records Revise or Stop at this gate (§4); after Stop, `sdd change stop` then stops the change; `sdd change revise` is no decision at this gate, it reopens an approved phase later.";
 
 /** §1 point 3 and §2: a round answer counts only through the question tool. */
 export const ROUND_COUNTS = (tool: string) => `A round answer counts only when P-01 gives it through ${through(tool)} in this session.`;
