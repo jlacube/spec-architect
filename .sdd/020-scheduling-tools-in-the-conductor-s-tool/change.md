@@ -4,11 +4,11 @@ title: "Scheduling tools in the conductor's tool list"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 20-plan
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:5c22c277ea3da36092aff1d5a52336dfc6b8375aa1be0500a55ed7e43ed2e661", approved_at: 2026-12-14, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:86157f3b2ac74d549dcd5759e4b6ce5118c866fe34e5ce877cd9902e1a104574", approved_at: 2026-12-14, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:1ec1673c8c90d247ebb4178400d808e78b2e24878f1a403b524e1e0bcd69c22b", approved_at: 2026-12-15, approved_by: "Jerome LACUBE" }
+  20-plan: { status: stale, approved_hash: "sha256:86157f3b2ac74d549dcd5759e4b6ce5118c866fe34e5ce877cd9902e1a104574", approved_at: 2026-12-14, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -33,3 +33,5 @@ waivers: []
 | 2026-12-14 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-14 | G3 (plan) | **Revise** | "D-001 follow-up after G2 (17e6ffab): reopen C020-T-009 and C020-T-010, new final commit X, full check, rerun C020-T-013" | none | unavailable |
 | 2026-12-14 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-15 | G2 (spec) | **Revise** | "C020-T-013 rerun at de358c32 (ff7b5769): round row of C020-TS-131 0 of 3, the replies say the blocking questions stay open until answered through the question tool, without the word wait; P-01 chose to accept that wording (Q-wording-02)" | none | unavailable |
+| 2026-12-15 | G2 (spec) | **Approved** | "Approve" | none | unavailable |

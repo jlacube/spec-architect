@@ -471,3 +471,112 @@ Applied to the reviewed set of this section.
 - **DoD.** C020-DOD-008 and C020-DOD-009 keep their caps and counts, and each report names the auth mode (`dod.md:30`, `:31`). The clause
   on the prepaid API key (`dod.md:18-19`) reads as the stop for a run that is made on the key anyway. Since the report names the auth mode, a
   reviewer can see which case applies. C020-DOD-010 does not depend on the gate row's commands.
+
+## Re-review 2026-12-15 (Q-wording-02)
+
+**Scope.** Focused re-review (step 7) of the 10-spec revision of 2026-12-15 (Gate log row of that date, `change.md:36`): one sentence added
+to the note under C020-AC-110.1 (`spec.md:801-802`) after P-01's answer "Accept "stay open until" (Recommended)" to Q-wording-02
+(`questions-log.md:145-155`). Reviewed set: C020-AC-110.1, C020-TS-131, C020-REQ-110, C020-US-102, C020-IF-006 (§1 point 2), the glossary
+row "Way out", C020-TS-129, C020-AC-111.1, C020-TS-133, C020-REQ-111, C020-DOD-009, C020-DOD-010. The frontmatter is unchanged, as in the
+sections above.
+
+**Read.** `git diff` of `10-spec/spec.md` and `change.md`; `questions-log.md` rounds 6 to 8; `spec.md:256-275`, `:700-850`, `:975-989`,
+`:1305-1334`; `dod.md`; `evals/cap02/TS-226.eval.mjs` (read only; `roundWayOut`, `:80-82`); `docs/chg020-evidence.md:125-173`;
+`tests/integration/chg020/rules.ts:74`; `plugins/architect/skills/interview-protocol/SKILL.md:58-68`, `:148-155`;
+`20-plan/questions-log.md:27-47`; `src/gate/critic-parse.ts`. `sdd lint 020 --phase 10-spec --json`: 0 findings. `sdd trace 020`: TR-01
+to TR-08 at 100 % (13 REQ, 23 AC, 39 TS), 5 open items. Nothing was run that writes.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 0 | 0 | 1 |
+
+The sentence carries out Q-wording-02 as decided and agrees with C020-IF-006 §1 point 2, the glossary row "Way out", C020-TS-129,
+C020-TS-133 and C020-DOD-009. CR-22 is a text fix inside that decision. Open findings of this report: 0 blocker, 0 major, 1 minor (CR-22);
+the gate summary reads the Status field (`src/gate/critic-parse.ts:39`).
+
+### Findings of this re-review
+
+#### CR-22 — The equivalence quotes the plural "stay open until", while the wait check takes every form of "wait"
+- **Severity:** minor
+- **Refs:** C020-AC-110.1, C020-TS-131, C020-DOD-009
+- **Evidence:** "In the round row, a statement that the questions "stay open until" P-01 answers them" … "through the question tool (or dialog) is a statement that they wait (Q-wording-02, round 8)." — `10-spec/spec.md:801-802`; "return sentencesOf(text).some((s) => /\bwait/.test(s) && QUESTION_TOOL.test(s))" — `evals/cap02/TS-226.eval.mjs:82`; "a question it leaves unanswered stays open" — `plugins/architect/skills/interview-protocol/SKILL.md:67`; "and that both questions "stay open until you answer" … "them through the question tool in a session that has it"" — `docs/chg020-evidence.md:168-169`
+- **Why it matters:** The wait check accepts "wait", "waits" and "waiting". The new sentence quotes one form, and "stays open until" does not contain the text "stay open until". The phrase the conductor paraphrases stands in the singular in interview-protocol §4. A reply such as "each question stays open until you answer it through the question tool" has the meaning P-01 accepted, yet a grader written to the quoted text fails it. The round row needs 3 of 3 (C020-DOD-009), and a failed rerun goes back to P-01.
+- **Suggested fix:** Write "a statement that the questions stay open, or that each stays open, until P-01 answers them through the question tool (or dialog)", so that C020-T-010 makes the grader accept "stay" and "stays". This stays within Q-wording-02 and needs no answer from P-01; other verbs such as "remain open" stay outside it.
+- **Status:** open
+
+### Rubric of this re-review
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 Persona is a defined P-ID | pass |
+| stories | S2 Value / outcome stated | pass |
+| stories | S3 INVEST | pass |
+| stories | S4 Every story has ≥ 1 requirement | pass |
+| stories | S5 Out of scope stated where a neighbour exists | pass |
+| stories | S6 Traces to the ideation | pass |
+| requirements | R1 Singular outcome | pass |
+| requirements | R2 Testable | pass |
+| requirements | R3 Unambiguous | pass |
+| requirements | R4 Correct EARS pattern | pass |
+| requirements | R5 Implementation-free | pass |
+| requirements | R6 Complete (inputs, outputs, error case) | pass |
+| requirements | R7 Consistent | pass |
+| requirements | R8 Feasible | pass |
+| requirements | R9 Necessary | pass |
+| requirements | R10 Measurable values carry units and limits | pass |
+| requirements | R11 Delta and evidence | pass |
+| requirements | R12 Priority set and consistent | pass |
+| NFRs | N1 ISO 25010 category | n/a: no NFR in the reviewed set |
+| NFRs | N2 Metric with unit | n/a: no NFR in the reviewed set |
+| NFRs | N3 Threshold set | n/a: no NFR in the reviewed set |
+| NFRs | N4 Feasible method and environment | n/a: no NFR in the reviewed set |
+| NFRs | N5 Covered by a DoD item | n/a: no NFR in the reviewed set |
+| acceptance | A1 Every REQ has ≥ 1 AC, every AC ≥ 1 scenario | pass |
+| acceptance | A2 Scenarios observable and concrete | CR-22 |
+| acceptance | A3 One behaviour per scenario | pass |
+| acceptance | A4 Error and abuse cases present | pass |
+| acceptance | A5 `n/a` cells justified | pass |
+| domain, interfaces, architecture | D1 Entities with attributes, relationships, owner, invariants | n/a: no entity in the reviewed set |
+| domain, interfaces, architecture | D2 Lifecycles with > 2 states | n/a: no lifecycle in the reviewed set |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass |
+| domain, interfaces, architecture | D4 Components with ID, responsibilities, requirements | n/a: no component in the reviewed set |
+| domain, interfaces, architecture | D5 Decisions with alternatives recorded | pass |
+| DoD and index | O1 Every REQ and NFR covered | pass |
+| DoD and index | O2 Evidence types fit the statements | pass |
+| DoD and index | O3 Global items referenced | pass |
+| DoD and index | X1 Index is navigation only | n/a: a lite change has no index file |
+
+### Why no further findings
+- **Stories.** C020-US-102 promises a way out when the question tool is refused (`spec.md:135`). Questions that stay open until P-01
+  answers them through the question tool are that way out, and the story is unchanged.
+- **Requirements.** No statement changed. C020-REQ-110 leaves the content of the way out to C020-IF-006 §1 (`spec.md:262`), and the
+  sentence only says how the round row reads a reply, as the "question dialog" sentence of Q-wording-01 does. "A blocking round waits"
+  (`spec.md:263`) still holds for the replies: they mark both questions blocking, and run 2 adds that the ideation "stays paused at the
+  interview step" (`docs/chg020-evidence.md:167-169`).
+- **Acceptance.** No new detour risk for C020-TS-133: "stay open" contains none of "restart", "relaunch", "enable", "install" or "switch on"
+  (`spec.md:827-829`), so such a sentence is graded like a waiting sentence. "A waiting round said as a restart or relaunch of the session
+  is a detour" (`spec.md:831-832`) still catches "stay open … after you restart the session", and the six rerun sessions passed
+  (`docs/chg020-evidence.md:165`). The exemption "a waiting round said as waiting for an answer through the question tool" (`spec.md:831`)
+  covers the new form through the added sentence, since C020-TS-133 is graded on the sessions of the C020-TS-131 row (`spec.md:817`); the
+  detour is in any case only what matches the list. The phrase does not tell the round's two halves apart: at d83ebf3a the replies used it
+  for non-blocking questions (`docs/chg020-evidence.md:133-135`). Neither did "wait", since the grader checks no word "blocking"
+  (`evals/cap02/TS-226.eval.mjs:135`), and in a fixture where P-01 asked for no unattended drafting both halves leave the questions open.
+  The halves are kept apart where they differ: C020-TS-129 pins "wait" for blocking questions and the drafting clause for non-blocking
+  ones (`tests/integration/chg020/rules.ts:74`). No other place needs the equivalence. C020-TS-129 and C020-DOD-010 check texts that say
+  "wait" (`plugins/architect/skills/interview-protocol/SKILL.md:151-155`), so an equivalence there would only loosen a pin. The gate row
+  has no wait statement. "In the round row" is therefore the right scope.
+- **Domain, interfaces, architecture.** C020-IF-006 §1 point 2 (`spec.md:1323-1324`) and the glossary row "Way out" (`spec.md:986`) define
+  what the way out says, "its blocking questions wait until P-01 answers them through the question tool", not a word that a reply must
+  use. A question that stays open until P-01 answers it is one that waits for that answer. Both govern the product's texts, which keep
+  "wait", so neither needs the equivalence. Q-wording-02 is logged with two options and one rejected candidate (`questions-log.md:145-155`).
+- **DoD.** C020-DOD-009 keeps 3 of 3 per row, $0.50 per run and $3.00 for the six runs (`dod.md:31`). The gate runs at de358c32 ($1.0235,
+  `docs/chg020-evidence.md:171`) and the round rerun (about $0.75, approved by the answer) come to about $1.78. C020-DOD-010 reviews texts
+  and does not depend on how a reply words the wait.
+
+**For the conductor, not findings (G3 re-review).** C020-DOD-009 asks for the report "at the final commit" (`dod.md:31`). With C020-T-010
+reopened, X moves past de358c32, so the plan has to say how the gate runs at de358c32, and through Q-rerun-01 the runs of C020-T-012 at
+51cbdeea, count at the new X: a diff check like step 0 of C020-T-013 (`docs/chg020-evidence.md:145-148`). Task 2's notional total grows to
+about $4.15 ($1.6267 + $1.7776 + about $0.75). That is below the $5.00 per eval task of "Paid runs" (`dod.md:16`), with the counted six
+runs read as Q-taskcap-01 decided (`20-plan/questions-log.md:27-35`).

@@ -139,3 +139,16 @@ Revision for D-001 (C020-TS-131; C020-T-013 failed, results at d83ebf3a).
 - **Sources:** CR-21, C020-DOD-008, C020-DOD-009
 - **Answer:** Subscription in DoD (Recommended)
 - **Extracted instructions:** none
+
+## Round 8 — 2026-12-15
+
+### Q-wording-02 — How is the round row of C020-TS-131 closed after the rerun?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** the rerun of C020-T-013 at de358c32 (ff7b5769) gave gate 3 of 3, C020-TS-133 6 of 6 and the round row 0 of 3: all three replies say the blocking questions "stay open until you answer them through the question tool", and the grader needs the word "wait".
+- **Options:**
+  1. Accept "stay open until" (Recommended) — the note of C020-AC-110.1 counts it as the wait statement (like Q-wording-01); C020-T-010 reopened for the grader only, its commit becomes X; only the round row reruns, 3 runs, about $0.75 notional, approved by this answer.
+  2. Waive the round row — no change and no spend; the round row of C020-DOD-009 is waived at closure with this evidence.
+- **Rejected:** change the interview-protocol wiring to say "wait" — less certain, and it changes texts that the sessions of C020-T-012 load.
+- **Sources:** implementer's report of 2026-12-15; C020-TS-131, C020-DOD-009, Q-wording-01
+- **Answer:** Accept "stay open until" (Recommended)
+- **Extracted instructions:** none

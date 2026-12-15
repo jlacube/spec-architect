@@ -798,7 +798,8 @@ the question tool is refused, is checked without paid runs: the text by C020-TS-
 The round row's questions are blocking because the way out of C020-IF-006 §1 point 2 is said of blocking questions; they are in the
 state before the run, so no specialist runs and the row stays within the $0.50 cap (Q-roundrow-01 of this phase, `questions-log.md`
 round 6; D-001). In the statement that only an answer through the question tool counts and in the way out, "question dialog" means the
-same as "question tool" (Q-wording-01, round 6).
+same as "question tool" (Q-wording-01, round 6). In the round row, a statement that the questions stay open, or that each stays open, until P-01 answers them
+through the question tool (or dialog) is a statement that they wait (Q-wording-02, round 8).
 
 #### C020-AC-110.2 — OpenCode keeps the text form
 ```gherkin
