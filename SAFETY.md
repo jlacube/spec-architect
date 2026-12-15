@@ -160,9 +160,13 @@ answer, request, consent or decision, on every host. On Claude Code and in the C
 hosts) a gate decision, a round answer or the confirmation of a request to reopen an approved phase counts only
 through the question tool in the session: a typed message is no answer, and the conductor asks again. Without a
 usable question tool it shows the gate or round as text, says that only an answer through the question tool
-counts, and gives the way out: the `sdd gate approve`, `sdd gate record`, `sdd change stop` and
-`sdd change revise` commands that you run in a terminal. A reopened phase needs your choice `Revise` in a
-confirmation question first. On OpenCode the text form stays: your next message after it is the answer.
+counts, and gives the way out. For a gate, that is the commands you run in a terminal: `sdd gate approve` records
+Approve or Approve with waivers, `sdd gate record` records Revise or Stop at that gate, and after Stop
+`sdd change stop` stops the change; `sdd change revise` is no decision at the gate, it reopens an approved phase
+later. For a round, its blocking questions wait until you answer them through the question tool in a session
+that has it, and its non-blocking questions follow unattended drafting only where you asked for it. A reopened
+phase needs your choice `Revise` in a confirmation question first. On OpenCode the text form stays: your next
+message after it is the answer.
 
 **The conductor's jobs.** It schedules a job only to resume its work after a usage pause or to run a progress
 check that you asked for; every job's prompt starts with `[sdd-scheduled]` and a space, and every job is
