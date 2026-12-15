@@ -897,7 +897,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Commit:** 9d7f6ffd
 
 ### C020-T-014 — Manual live records on the plugin built at X
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M4
 - **Depends on:** C020-T-011, C020-T-009, C020-T-010
 - **Implements:** C020-REQ-101, C020-REQ-103, C020-REQ-105, C020-REQ-108, C020-REQ-112, C020-REQ-113
@@ -920,6 +920,8 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Done when:**
   - [ ] The seven scenarios pass with an executed record each; a failure is reported to the conductor and reopens the task that owns it
   - [ ] No job of the conductor is left and the scratch repositories are removed
+- **Notes:** Scratch repositories and steps ready in C:/c20x; waits for P-01's live sessions
+- **Completed at:** —
 
 ### C020-T-015 — Measurements, reviews and DoD evidence on X
 - **Status:** todo
