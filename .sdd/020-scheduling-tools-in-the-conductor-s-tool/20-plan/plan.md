@@ -715,7 +715,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - **Done when:** the gate row asks for the three commands and the terminal; the statement and the round wait accept both terms; the round fixture's two questions are blocking; `TS-227.eval.mjs` and `caps.mjs` have no diff against `51cbdeea`; one commit
 
 ### C020-T-011 — `SAFETY.md` and the line of `CHANGELOG.md`
-- **Status:** in-progress
+- **Status:** done
 - **Milestone:** M3
 - **Depends on:** C020-T-005, C020-T-007, C020-T-009, C020-T-010
 - **Implements:** C020-REQ-106, C020-REQ-107, C020-REQ-108
@@ -738,9 +738,9 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Done when:**
   - [ ] `SAFETY.md` holds each statement of C020-DOD-015; `CHANGELOG.md` holds the line
   - [ ] No commit of CHG-020 that follows this one before C020-T-016 changes code or texts: `git log --oneline X..HEAD -- src tests plugins scripts evals/harness evals/cap02 evals/cap08 evals/chg020 bench/guards.mjs package.json package-lock.json SAFETY.md CHANGELOG.md` lists nothing, checked by C020-T-015 and C020-T-016; `evals/results/`, `bench/results/`, `.sdd/` and `docs/` are exempt ("Approach", "Measure on X")
-- **Completed at:** —
-- **Commit:** 51cbdeea
-- **Notes:** SAFETY.md hook section, host rule, session-only jobs, the refusal of a marked note and the limits of section 8 with what P-01 can do; CHANGELOG line for 0.2.0; full check PASS; this commit is X
+- **Completed at:** 2026-12-15
+- **Commit:** de358c32
+- **Notes:** Rework after D-001: SAFETY.md way out per case, gate and round; full check passed; this commit is the new X
 - **Rework after D-001 (reopens; critic CR-15 of the 20-plan re-review; Q-gaterow-01):** the sentence of `SAFETY.md` on the reply without a usable question tool, which gives the commands of a gate as the way out of a round too ("Revision after D-001", "Why C020-T-011 reopens"); after the reworks of C020-T-009 and C020-T-010. Its commit is the new X. Nothing else of the task changes.
   - **Targets:** modify `SAFETY.md` › paragraph "Scheduled and other injected prompts", the sentence "Without a usable question tool …" (161-164) only; `CHANGELOG.md` stays
   - **The sentence:** it keeps the text form of the gate or round and the statement that only an answer through the question tool counts, and gives the way out per case, as C020-IF-006 §1 point 2 and the Domain notes ("Way out") give it: for a gate, `sdd gate approve`, `sdd gate record` and `sdd change stop` run in a terminal, each with when it applies as the reworked bullet of C020-T-009 says, `sdd change revise` named as the command that reopens an approved phase later, not as a decision at this gate; for a round, that its blocking questions wait until P-01 answers them through the question tool in a session that has it, and that its non-blocking questions follow unattended drafting only where P-01 asked for it. The sentences before and after it ("A reopened phase needs …", "On OpenCode …") stay
