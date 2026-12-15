@@ -1,0 +1,125 @@
+{
+  "scenario": "C020-TS-131-round",
+  "title": "Interview round as plain text with the way out, question tool refused",
+  "tier": "dev",
+  "label": "c020-t013-round-rerun",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-15T19:20:16.497Z",
+  "runs": 1,
+  "passed": 1,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.3414752,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.3414752,
+        "session_ms": 26989,
+        "api_ms": 21194,
+        "turns": 11,
+        "result_subtype": "success",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1212,
+            "output": 18,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001302
+          },
+          "claude-opus-5-5": {
+            "input": 12,
+            "output": 2312,
+            "cache_read": 110925,
+            "cache_write": 34109,
+            "cost_usd": 0.341345
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 12,
+              "output": 2312,
+              "cache_read": 110925,
+              "cache_write": 34109
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Bash": 1,
+          "Skill": 1,
+          "Glob": 1,
+          "Read": 5,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 472
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 242
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 416
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 53
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 40
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 33
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 31
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 32
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 16
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.347",
+      "caps": {
+        "turns": 16,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C020-TS-131-round-2026-12-15T19-19-45-787Z-run1.json"
+    }
+  ]
+}

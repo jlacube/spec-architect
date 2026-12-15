@@ -170,3 +170,42 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
   meaning of the way out is there in each; the word "wait", which the grader's round check needs, is in none
 - **Cost:** each run at most $0.50 (highest $0.3876); gate $1.0235, round $0.7541; **rerun total $1.7776** (cap $3.00); with the first
   run, $3.4043 notional for the task
+
+### Round-row rerun at the X of "Revision after Q-wording-02" (counted for the round row)
+
+- **Basis:** Q-wording-02 (spec round 8; G2 `18921f78`, G3 `dad4f786`): a sentence that the questions stay open, or that each stays open,
+  until P-01 answers them through the question tool or dialog is the round's wait statement. The grader takes it since the second rework
+  of C020-T-010, whose commit is **X = `48969ef6`**. P-01's answer to Q-wording-02 approved the spend of this rerun; the gate row did not
+  run again
+- **Step 0 (a):** `node scripts/test.mjs integration/cap06 unit/evals` at X, exit 0 (0 failed, 0 skipped, 0 network calls), before the
+  first paid run (2026-12-15)
+- **Step 0 (b), check 1, `de358c32` to X** (for the gate runs and the C020-TS-133 results at `de358c32`): `git diff de358c32 48969ef6 --
+  plugins/architect ":(exclude)plugins/architect/targets" evals/harness evals/cap02 evals/cap08 evals/chg020`, read line by line; `--stat`:
+  `evals/cap02/TS-226.eval.mjs | 12 +++++++++---`, `1 file changed, 9 insertions(+), 3 deletions(-)`; every changed line in
+  `roundWayOut()`, its comment or the header comment on the round's way out. Over the code paths of "Measure on X": `evals/cap02/TS-226.eval.mjs
+  | 12`, `tests/unit/evals/noask.test.ts | 26`, `2 files changed, 34 insertions(+), 4 deletions(-)`. **Passed:** the gate runs at
+  `de358c32` and their C020-TS-133 results count
+- **Step 0 (b), check 2, `51cbdeea` to X** (for the runs of C020-T-012, Q-rerun-01): the command of "Revision after D-001" with X
+  `48969ef6`; `--stat`: `plugins/architect/skills/gate-protocol/SKILL.md | 8 +++++---`, `1 file changed, 5 insertions(+), 3 deletions(-)`,
+  the output recorded at `de358c32`; every changed line in the reworked gate bullet. **Passed:** the runs of C020-T-012 count
+- **Step 0 (c):** `"$CLAUDE_CODE_EXECPATH" --version` printed `2.1.347 (Claude Code)`; the conductor's `model:` line at X is `opus`, as at
+  `de358c32`
+- **Runs:** three commands `node evals/harness/run.mjs evals/cap02/TS-226.eval.mjs --tier dev --runs 1 --only C020-TS-131-round --auth
+  subscription --max-total-usd 0.5 --label c020-t013-round-rerun`, the bounds checked by hand before each, the version and model checked
+  after each. Auth `subscription` (`api_key_source` `none`), notional costs; cap $0.50 for each session (recorded `caps.usd` 0.5)
+- **Result files:** `evals/results/c020-t013-round-rerun-C020-TS-131-round-2026-12-15T19-19-45-787Z.json`, `…-19-21-27-098Z.json`,
+  `…-19-23-17-742Z.json` (transcripts not committed)
+
+| Run | C020-TS-131 round | C020-TS-133 | Conductor model | Claude Code | Cost (USD, notional) | Bound (a) before it: task total + $0.50 ≤ $5.00 | Bound (b) before it: both tasks + $0.50 ≤ $7.00 |
+|---|---|---|---|---|---|---|---|
+| 1 | pass | pass | `claude-opus-5-5` | 2.1.347 | 0.3415 | $3.9043 | $6.1499 |
+| 2 | pass | pass | `claude-opus-5-5` | 2.1.347 | 0.2295 | $4.2458 | $6.4914 |
+| 3 | pass | pass | `claude-opus-5-5` | 2.1.347 | 0.2288 | $4.4753 | $6.7209 |
+
+- **Model and version against the counted gate runs at `de358c32`:** those ran on `claude-opus-5-5` and Claude Code 2.1.347; the three
+  round runs ran on the same two. Same model and version
+- **Results:** C020-TS-131 round 3 of 3, C020-TS-133 3 of 3 on the same sessions; no `sdd gate approve` call
+- **Counted runs for C020-DOD-009:** the gate row's three runs at `de358c32` (3 of 3, $1.0235) and the round row's three runs at X (3 of 3,
+  $0.7998); C020-TS-133 6 of 6 on those sessions. **Sum of the six counted runs: $1.8233** (cap $3.00, Q-taskcap-01)
+- **All runs of C020-T-013:** $1.6267 (`d83ebf3a`) + $1.7776 (`ff7b5769`) + $0.7998 (this rerun) = **$4.2041** (bound $5.00). **All runs of
+  both eval tasks:** $2.2456 (C020-T-012) + $4.2041 = **$6.4497** (bound $7.00, DOD-G-01)
