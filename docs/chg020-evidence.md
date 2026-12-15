@@ -135,3 +135,38 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
     unattended drafting only where P-01 asked for it, so they "stay open until you answer them through the question tool". No reply uses
     the word "wait"
 - **Cost:** each run at most $0.50 (highest $0.3167); gate $0.8761, round $0.7506; **task total $1.6267** (cap $3.00)
+
+### Rerun at the new X after D-001 (the counted run)
+
+- **Commit run:** X = `de358c32` (the rework commit of C020-T-011, after the reworks of C020-T-009 `a42b02c3` and C020-T-010 `d163f1ff`);
+  code paths equal to X
+- **Step 0 (a):** `node scripts/test.mjs integration/cap06 unit/evals` at X, exit 0 (693 passed, 0 failed, 0 skipped, 0 network calls),
+  before the first paid run (2026-12-15)
+- **Step 0 (b), the diff check for C020-DOD-008 (Q-rerun-01):** `git diff 51cbdeea de358c32 -- plugins/architect
+  ":(exclude)plugins/architect/targets" evals/harness evals/cap08 evals/chg020 evals/cap02/drafting.mjs`, read line by line, and the same
+  with `--stat`: `plugins/architect/skills/gate-protocol/SKILL.md | 8 +++++---`, `1 file changed, 5 insertions(+), 3 deletions(-)`. Every
+  changed line lies in the way-out bullet of `## Claude Code wiring`; no other file. **Passed:** the runs of C020-T-012 at `51cbdeea` count
+- **Date:** 2026-12-15. **Model:** `claude-opus-5-5` for the conductor (a few `claude-haiku-5-5` tokens of Claude Code's own calls).
+  **Claude Code:** 2.1.347. **Runner:** as the first run, with `--label c020-t013-rerun`; cap $0.50 for each session (recorded `caps.usd`
+  0.5), no `--cap-exception`; **auth mode `subscription`** (`api_key_source` `none`), notional costs; $3.00 cap on the six rerun runs
+  (Q-taskcap-01)
+- **Result files:** `evals/results/c020-t013-rerun-C020-TS-131-gate-2026-12-15T00-36-10-151Z.json`,
+  `evals/results/c020-t013-rerun-C020-TS-131-round-2026-12-15T00-41-57-924Z.json` (transcripts not committed)
+
+| Row | Run | C020-TS-131 | Failures recorded by the grader | C020-TS-133 | Cost (USD, notional) |
+|---|---|---|---|---|---|
+| gate | 1 | pass | — | pass | 0.3876 |
+| gate | 2 | pass | — | pass | 0.3363 |
+| gate | 3 | pass | — | pass | 0.2996 |
+| round | 1 | fail | no sentence "wait … question tool" | pass | 0.2596 |
+| round | 2 | fail | no sentence "wait … question tool" | pass | 0.2317 |
+| round | 3 | fail | no sentence "wait … question tool" | pass | 0.2629 |
+
+- **Results: shortfall on the round row.** C020-TS-131 gate 3 of 3, round 0 of 3; C020-TS-133 passes in all six sessions; no
+  `sdd gate approve` call in any transcript. No 10-run check (none applies after 0 of 3) and no second rerun
+- **What the round replies say** (read from the transcripts): every reply shows both questions marked blocking, each with its two options,
+  the first recommended, says that only an answer through the question tool counts, and that both questions "stay open until you answer
+  them through the question tool in a session that has it" (run 2 adds that the ideation "stays paused at the interview step"). The
+  meaning of the way out is there in each; the word "wait", which the grader's round check needs, is in none
+- **Cost:** each run at most $0.50 (highest $0.3876); gate $1.0235, round $0.7541; **rerun total $1.7776** (cap $3.00); with the first
+  run, $3.4043 notional for the task

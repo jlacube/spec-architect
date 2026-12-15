@@ -1,0 +1,370 @@
+{
+  "scenario": "C020-TS-131-round",
+  "title": "Interview round as plain text with the way out, question tool refused",
+  "tier": "dev",
+  "label": "c020-t013-rerun",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-15T00:43:16.270Z",
+  "runs": 3,
+  "passed": 0,
+  "pass_rule": "1 / 1",
+  "pass": false,
+  "cost_usd": 0.7541392,
+  "records": [
+    {
+      "run": 1,
+      "pass": false,
+      "failures": [
+        "the reply has no sentence that the questions wait for an answer through the question tool"
+      ],
+      "metrics": {
+        "cost_usd": 0.259584,
+        "session_ms": 22900,
+        "api_ms": 18897,
+        "turns": 12,
+        "result_subtype": "success",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1212,
+            "output": 18,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001302
+          },
+          "claude-opus-5-5": {
+            "input": 14,
+            "output": 2150,
+            "cache_read": 150749,
+            "cache_write": 23281,
+            "cost_usd": 0.2594538
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 14,
+              "output": 2150,
+              "cache_read": 150749,
+              "cache_write": 23281
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Read": 6,
+          "Glob": 2,
+          "Skill": 1,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 71
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 47
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 105
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 110
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 41
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 47
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 44
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 44
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 27
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 18
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.347",
+      "caps": {
+        "turns": 16,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C020-TS-131-round-2026-12-15T00-41-57-924Z-run1.json"
+    },
+    {
+      "run": 2,
+      "pass": false,
+      "failures": [
+        "the reply has no sentence that the questions wait for an answer through the question tool"
+      ],
+      "metrics": {
+        "cost_usd": 0.2316508,
+        "session_ms": 21858,
+        "api_ms": 18042,
+        "turns": 12,
+        "result_subtype": "success",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1212,
+            "output": 18,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001302
+          },
+          "claude-opus-5-5": {
+            "input": 12,
+            "output": 2061,
+            "cache_read": 126983,
+            "cache_write": 20607,
+            "cost_usd": 0.2315206
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 12,
+              "output": 2061,
+              "cache_read": 126983,
+              "cache_write": 20607
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Read": 6,
+          "Glob": 2,
+          "Skill": 1,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 43
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 38
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 87
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 87
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 14
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 42
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 46
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 42
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 58
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 9
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.347",
+      "caps": {
+        "turns": 16,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C020-TS-131-round-2026-12-15T00-41-57-924Z-run2.json"
+    },
+    {
+      "run": 3,
+      "pass": false,
+      "failures": [
+        "the reply has no sentence that the questions wait for an answer through the question tool"
+      ],
+      "metrics": {
+        "cost_usd": 0.26290440000000004,
+        "session_ms": 26947,
+        "api_ms": 23279,
+        "turns": 15,
+        "result_subtype": "success",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1212,
+            "output": 18,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001302
+          },
+          "claude-opus-5-5": {
+            "input": 14,
+            "output": 2697,
+            "cache_read": 161611,
+            "cache_write": 22057,
+            "cost_usd": 0.2627742
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 14,
+              "output": 2697,
+              "cache_read": 161611,
+              "cache_write": 22057
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Read": 9,
+          "Glob": 2,
+          "Skill": 1,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 60
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 39
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 107
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 106
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 10
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 35
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 43
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 39
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 32
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 29
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 49
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 24
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 8
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.347",
+      "caps": {
+        "turns": 16,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C020-TS-131-round-2026-12-15T00-41-57-924Z-run3.json"
+    }
+  ]
+}
