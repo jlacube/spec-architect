@@ -856,7 +856,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **After D-001 (Q-rerun-01, `questions-log.md` round 3: "Count the old runs"):** not rerun; its runs at `51cbdeea` count for C020-DOD-008 on the condition that the line-by-line diff check of "Revision after D-001", run at step 0 of C020-T-013 at the new X (at `de358c32`, passed, and again at the X of "Revision after Q-wording-02", check 2), shows only the reworked way-out bullet of gate-protocol's Claude Code wiring; C020-T-015 records the check and the reason in the entry C020-DOD-008. The steps above are those of the first run only. Should the check show any other difference, this task is reopened (`sdd task set C020-T-012 --status in-progress`) and runs again at the new X only after P-01 has approved its spend (about $2.25 notional): a step 0 at the new X as above; step 1 with `--auth subscription` and the label `c020-t012-rerun`, notional costs checked by hand against $0.50 per run; P-01's approval names which runs the $4.00 cap covers, as Q-taskcap-01 did for C020-DOD-009; the rerun's runs are the counted ones, recorded beside those of `51cbdeea`.
 
 ### C020-T-013 — Eval task 2: plain-text gate and round without the question tool
-- **Status:** blocked
+- **Status:** in-progress
 - **Milestone:** M4
 - **Depends on:** C020-T-011, C020-T-009, C020-T-010
 - **Implements:** C020-REQ-110, C020-REQ-111
@@ -893,7 +893,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The six counted runs cost at most $3.00, all runs of the task at most $5.00 and all runs of both eval tasks at most $7.00, the three sums in the evidence
   - [ ] The evidence names model, Claude Code version, date, auth mode, each run's cost, the counted runs, the task's total and the total of both eval tasks
 - **Completed at:** —
-- **Notes:** blocked: Rerun at X: gate 3 of 3, round 0 of 3 (replies say the questions stay open, never the word wait); diff check passed; shortfall goes to the conductor for P-01
+- **Notes:** Round-row rerun at X 48969ef6 after Q-wording-02
 
 ### C020-T-014 — Manual live records on the plugin built at X
 - **Status:** todo
