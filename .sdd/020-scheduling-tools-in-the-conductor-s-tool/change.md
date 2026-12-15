@@ -4,11 +4,11 @@ title: "Scheduling tools in the conductor's tool list"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:1ec1673c8c90d247ebb4178400d808e78b2e24878f1a403b524e1e0bcd69c22b", approved_at: 2026-12-15, approved_by: "Jerome LACUBE" }
-  20-plan: { status: stale, approved_hash: "sha256:86157f3b2ac74d549dcd5759e4b6ce5118c866fe34e5ce877cd9902e1a104574", approved_at: 2026-12-14, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:8cbcd5519edc673e283ff51b24e2959cc3c14a8acfd1d5741e6f214686e6171f", approved_at: 2026-12-15, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -35,3 +35,5 @@ waivers: []
 | 2026-12-14 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-15 | G2 (spec) | **Revise** | "C020-T-013 rerun at de358c32 (ff7b5769): round row of C020-TS-131 0 of 3, the replies say the blocking questions stay open until answered through the question tool, without the word wait; P-01 chose to accept that wording (Q-wording-02)" | none | unavailable |
 | 2026-12-15 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-15 | G3 (plan) | **Revise** | "Q-wording-02 after G2 (18921f78): reopen C020-T-010 for the grader only, new X, rerun the round row of C020-TS-131 (3 runs, about 0.75 USD notional, approved by P-01), earlier runs counted by a diff check" | none | unavailable |
+| 2026-12-15 | G3 (plan) | **Approved** | "Approve" | none | unavailable |

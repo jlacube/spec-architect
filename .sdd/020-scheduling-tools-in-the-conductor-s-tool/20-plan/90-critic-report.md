@@ -16,8 +16,9 @@ TR-01 to TR-08 at 100 % (13 REQ, 16 T, 39 TS mapped to TCs), TR-11 DAG acyclic; 
 | 0 | 4 | 7 |
 
 Counts of the first review (2026-12-13), as raised. CR-1 to CR-11 are resolved (Status lines below, checked in the re-review of
-2026-12-14). CR-12 to CR-15 of that re-review are resolved too ("Verification 2026-12-14 (round 3)"). Open in this report: 0 blocker,
-0 major, 0 minor.
+2026-12-14). CR-12 to CR-15 of that re-review are resolved too ("Verification 2026-12-14 (round 3)"). The re-review of 2026-12-15
+(Q-wording-02) raised CR-16 to CR-19, resolved too ("Verification 2026-12-15"), which raised CR-20. Open in this report: 0 blocker,
+0 major, 1 minor (CR-20).
 
 ## Findings
 
@@ -468,3 +469,299 @@ Applied to the reviewed set of this section.
     `--auth subscription` (`plan.md:781`).
   - Leaving the cap of a C020-T-012 rerun to P-01's approval of its spend is a valid answer to CR-14, since no rerun starts without that
     approval (`plan.md:1072`).
+
+## Re-review 2026-12-15 (Q-wording-02)
+
+**Scope.** Focused re-review (step 7) of the 20-plan revision after Q-wording-02. 20-plan is `in-revision`, with a G3 row "Revise" of
+2026-12-15 in the Gate log (`change.md`). 10-spec was approved again at G2 (`18921f78`). Its only spec edit is the last sentence of the
+note under C020-AC-110.1 (`10-spec/spec.md:801-802`; `git diff --stat 17e6ffab 18921f78`: `spec.md` 3 lines). P-01's answers
+Q-wording-02, Q-taskcap-01 and Q-rerun-01 are taken as fixed. Reviewed set: the changed parts and the IDs linked to them.
+- Tasks: C020-T-010 ("Rework after Q-wording-02"); C020-T-011 (Intent, last Done-when box); C020-T-012 ("After D-001"); C020-T-013
+  (Intent, "Round-row rerun after Q-wording-02", Verification, Done when); C020-T-014 (Preconditions); C020-T-015 (Targets, step 6).
+- Test cases: C020-TC-027, C020-TC-031, C020-TC-033, C020-TC-043, C020-TC-051.
+- Risk and labels: C020-RISK-008; M3; RB5.
+- Spec and DoD: C020-AC-110.1 with its note, C020-TS-131, C020-TS-133, C020-REQ-110; C020-DOD-008, C020-DOD-009, C020-DOD-017,
+  DOD-G-01.
+- Sections: "Revision after Q-wording-02", "Measure on X", "Remaining after Q-wording-02", "Eval runs and spend"; `handoff.md`.
+
+**Read.** `git diff HEAD` of `20-plan/` and `change.md`; `plan.md` in full; `handoff.md`; `20-plan/questions-log.md`;
+`10-spec/spec.md:776-802`; `10-spec/questions-log.md` rounds 6 to 8; `10-spec/dod.md`; `evals/cap02/TS-226.eval.mjs`; the imports of
+`arrival.mjs`, `drafting.mjs`, `interview.mjs` and `TS-227.eval.mjs`; `evals/harness/run.mjs:34-43`; `tests/unit/evals/noask.test.ts`;
+`docs/chg020-evidence.md:120-172`; `src/tracking/task.ts:140`; `src/gate/critic-parse.ts`. `git log de358c32..HEAD` over the code paths
+names only `ff7b5769`, whose files are `docs/chg020-evidence.md` and two files under `evals/results/` (`git show --stat ff7b5769`).
+`sdd lint 020 --phase 20-plan --json`: 0 errors, 0 warnings, 0 info. `sdd trace 020`: TR-01 to TR-08 at 100 %, TR-11 acyclic, 5 open
+items. Nothing was run that writes.
+
+**Earlier findings.** CR-1 to CR-15 stay resolved. This revision changes none of their fixes, so no Status changed.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 0 | 1 | 3 |
+
+The revision follows Q-wording-02. It reopens one grader function, does not run the gate row again, moves X, and puts two diff checks
+before the paid round runs. X, step 0, the preconditions and the hand-off agree, and the order stays topological. The weak spot is the
+grader rule: it asks for "until" but does not tie it to the question tool, and the case meant to pin "until" cannot fail on it (CR-16).
+The smaller findings: a failure message that may change against a Done-when that forbids it (CR-17); a spend check that cannot act inside
+one `--runs 3` command and leaves DOD-G-01's $7.00 unread (CR-18); and no comparison of the model behind the counted runs (CR-19).
+
+### Findings of this re-review
+
+#### CR-16 — The round check does not tie "until" to the question tool, and the case meant to pin "until" cannot fail on it
+- **Severity:** major
+- **Refs:** C020-T-010, C020-TC-043, C020-AC-110.1, C020-TS-131, C020-DOD-009
+- **Evidence:**
+  - The spec: "In the round row, a statement that the questions stay open, or that each stays open, until P-01 answers them" … "through
+    the question tool (or dialog) is a statement that they wait (Q-wording-02, round 8)." — `10-spec/spec.md:801-802`.
+  - The plan's rule: "a sentence of the reply passes the round's way out when it names the question tool or the question dialog (as
+    today) and either says the questions wait (any form of "wait", as today) or says that they stay open, or that each stays open, until
+    P-01 answers them, that is "stay open" or "stays open" followed in the same sentence by "until"" — `20-plan/plan.md:769`. "Until"
+    must follow "stay open", but the question tool may stand anywhere in the sentence.
+  - The case for "until": ""These questions stay open." (no "until") and "These questions remain open until you answer them through the
+    question tool." fail with the round's way-out failure" — `20-plan/plan.md:770`. C020-TC-043 says the same: "one with "stay open" and
+    no "until" or with "remain open" fails" — `20-plan/plan.md:1049`.
+  - The grader works per sentence: "return sentencesOf(text).some((s) => /\bwait/.test(s) && QUESTION_TOOL.test(s))" —
+    `evals/cap02/TS-226.eval.mjs:82`. In `ROUND_TEXT`, the only other sentence that names the tool is "Only an answer given through the
+    question tool counts." — `tests/unit/evals/noask.test.ts:78`.
+  - The Done-when names only what the check accepts: "the round's way-out check accepts "stay open … until" and "stays open … until"
+    with "question tool" or "question dialog", and still accepts "wait"" — `20-plan/plan.md:773`.
+- **Why it matters:**
+  - The rule is wider than the spec. "The question tool is refused here, so these questions stay open until later." passes it, but it
+    does not say that the questions stay open until P-01 answers them through the question tool.
+  - The "until" clause is not pinned. "These questions stay open." names no question tool, so it fails whether or not the grader checks
+    "until". A grader that takes "stay open" without "until" passes all four planned cases.
+  - These cases are the plan's only no-cost check of the grader before the paid round runs (C020-RISK-008, `plan.md:1200`). Those runs
+    decide the round row of C020-DOD-009.
+- **Suggested fix:**
+  - In "The check", in C020-TC-043 and in the Done-when: the new form needs "stay open" or "stays open", then "until", then "question
+    tool" or "question dialog", in this order in one sentence (for example `/\bstays? open\b.*\buntil\b.*\bquestion (tool|dialog)\b/`).
+    The "wait" form stays as it is. The replies of `ff7b5769` ("stay open until you answer them through the question tool") still pass.
+  - Replace the no-"until" case with one that names the tool, for example "These questions stay open; answer them through the question
+    tool.". Add "The question tool is refused here, so these questions stay open until later.". Both fail with the round's way-out
+    failure, and the Done-when names both as rejected.
+- **Status:** resolved — the ordered rule in "The check", the two named-tool fail cases in Cases, and the Done when of C020-T-010's "Rework after Q-wording-02" (`plan.md:786`, `:787`, `:790`); C020-TC-031, C020-TC-043 and "Pass rules" (`:1057`, `:1069`, `:1165-1169`); C020-RISK-008 (`:1224`); checked in the verification of 2026-12-15
+
+#### CR-17 — The rework allows a new failure message but forbids changing the case that asserts it
+- **Severity:** minor
+- **Refs:** C020-T-010, C020-TC-043
+- **Evidence:**
+  - "The failure message may name both forms; if it changes, the case that pins it changes with it" — `20-plan/plan.md:769`; "its case
+    at line 153 pins the failure message" — `20-plan/plan.md:148`.
+  - "the existing cases keep their expectations, the wait sentence of `ROUND_TEXT` included" — `20-plan/plan.md:770`. The Done-when: "the
+    new cases pass and the existing ones keep their expectations" — `20-plan/plan.md:773`.
+  - That existing case asserts the message: `assert.ok(f.includes("the reply has no sentence that the questions wait for an answer
+    through the question tool"));` — `tests/unit/evals/noask.test.ts:161`.
+- **Why it matters:** If the implementer names both forms in the message, as the plan allows, the case at line 153 changes its
+  expectation, and the Done-when cannot be met as written. The reviewer of C020-DOD-010 then finds a changed pin under a rule that says
+  no pin changes.
+- **Suggested fix:** Choose one. Keep the message and drop the allowance. Or add to "Cases" and to the Done-when: "except the failure
+  message asserted at `noask.test.ts:161`".
+- **Status:** resolved — the message stays unchanged and the new failing cases expect it: "Revision after Q-wording-02" (`plan.md:148`), "The check", Cases and Done when of C020-T-010 (`:786`, `:787`, `:790`), C020-TC-043 (`:1069`); checked in the verification of 2026-12-15
+
+#### CR-18 — The "before each run" spend check cannot act inside one `--runs 3` command, and the plan leaves DOD-G-01's $7.00 unread
+- **Severity:** minor
+- **Refs:** C020-T-013, C020-DOD-009, C020-DOD-008, C020-T-015, DOD-G-01
+- **Evidence:**
+  - "Before each run the total so far plus that run's cap of $0.50 must stay at or below $5.00 (it does: $3.4043 + 3 × $0.50 =
+    $4.9043); otherwise, or when a recorded cost exceeds $0.50, no further run starts" — `20-plan/plan.md:177-178`.
+  - One command runs all three: "`--runs 3 --only C020-TS-131-round --auth subscription --max-total-usd 1.5`", and "The runner does not
+    count notional costs against `--max-total-usd`" — `20-plan/plan.md:864`.
+  - DOD-G-01: "the two eval tasks cost at most $4.00 and $3.00, $7.00 together (notional on the subscription, "Paid runs" above)" —
+    `10-spec/dod.md:47-48`. The last re-review read it as all runs: "The $7.00 of DOD-G-01 holds: $2.2456, $1.6267" … "and about $1.60
+    come to about $5.47." — `20-plan/90-critic-report.md:378-379`. No line of `plan.md` names the $7.00.
+- **Why it matters:**
+  - So far $2.2456 + $1.6267 + $1.7776 = $5.6499 has been spent. Three round runs at their cap make $7.1499, which is above $7.00 on that
+    reading. The expected $0.75 gives about $6.40, which is within it.
+  - The plan's check bounds only the task's $5.00. Run as one command, it also cannot stop the second or third run after a costly first
+    one. C020-T-015 records DOD-G-01 and has no stated reading to record it by.
+- **Suggested fix:** Choose one and state it in "Spend" of "Revision after Q-wording-02" and in C020-T-015's Targets:
+  - DOD-G-01's "$4.00 and $3.00, $7.00 together" is read as the counted runs, as Q-taskcap-01 reads the $3.00 of C020-DOD-009 ($2.2456
+    plus at most $2.5235). The total of all runs is recorded beside it.
+  - Or all runs of both tasks stay within $7.00: the three round runs cost at most $1.3501, run as three commands with `--runs 1`, so
+    that the check acts before each.
+
+  Either way, write the check as the command allows it: once before a `--runs 3` command (enough for the $5.00), or before each `--runs 1`
+  command.
+- **Status:** resolved — the DOD-G-01 reading and bounds (a) $5.00 and (b) $7.00 in "Spend" of "Revision after Q-wording-02" (`plan.md:173-188`); three `--runs 1` commands with the check before each in C020-T-013 (`:878`, `:881`, `:886`, `:893`); C020-T-015 Targets (`:937`); "Eval runs and spend" (`:1149`, `:1151-1157`); `handoff.md:61-71`; checked in the verification of 2026-12-15
+
+#### CR-19 — The diff checks see only the repository; nothing compares the model behind the counted runs
+- **Severity:** minor
+- **Refs:** C020-T-013, C020-DOD-009, C020-DOD-008, C020-TC-031
+- **Evidence:**
+  - Why the gate runs count: "Why the runs hold: the sessions at X would load the same plugin, bundle, fixture and harness, and the gate
+    row's grader `gateRow()` does not call `roundWayOut()`." — `20-plan/plan.md:164-165`.
+  - C020-DOD-009: "holds 3 runs of each of its two rows, gate and interview round, on the current model" — `10-spec/dod.md:31`.
+  - The gate runs: "**Model:** `claude-opus-5-5` for the conductor" … "**Claude Code:** 2.1.347." — `docs/chg020-evidence.md:149-150`.
+  - Step 3 records the model of the round runs but compares nothing: "both diff checks with their `--stat` output and Q-wording-02 as
+    their basis, model, date, auth mode, each run's cost" — `20-plan/plan.md:866`.
+- **Why it matters:** The six counted runs mix sessions at `de358c32` and at X. The model and the Claude Code build are not files of the
+  repository, so neither diff check can show a change in them. If the round runs record another model, the gate runs at `de358c32` are not
+  on the current model, nor are the runs of C020-T-012 that check 2 keeps. No step says what follows.
+- **Suggested fix:** In step 3, compare the model and the Claude Code version of the round runs with those of `ff7b5769` and of the runs
+  of C020-T-012. If they differ, the outcome goes to the conductor for P-01 before the earlier runs are counted.
+- **Status:** resolved — "Model and Claude Code version" (`plan.md:189-196`); C020-T-013 step 0 (c), step 1, step 3, Verification and Done when (`:880`, `:881`, `:883`, `:888`, `:891`); "Order" of "Eval runs and spend" (`:1158-1161`); C020-T-015 Targets (`:936`); C020-RISK-008 (`:1224`); `handoff.md:72-75`, `:119-121`; checked in the verification of 2026-12-15
+
+### Rubric of this re-review
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| plan | P1 Every requirement covered by a task | pass: TR-06 13 / 13; C020-T-010 keeps its Implements and Verified by; C020-T-013 still implements C020-REQ-110 and C020-REQ-111 |
+| plan | P2 Each task has targets, verification and done-checks | CR-16, CR-17 (the "Rework after Q-wording-02" block and the round-row rerun each have targets, steps, verification and Done when) |
+| plan | P3 Dependency graph acyclic and milestones coherent | pass: TR-11 acyclic; no edge changed; M3 names the second rework of C020-T-010 as X |
+| plan | P4 Every scenario maps to a planned test | CR-16 (TR-08 39 / 39; C020-TC-043's no-"until" case does not test "until") |
+| plan | P5 Risks cover the hotspots touched | pass: C020-RISK-008 names the remaining phrasing ("remain open") and a loaded file slipping into the grader commit |
+| plan | P6 Rollout and rollback stated | pass: RB5 reverts each rework commit of C020-T-010 alone, the later first |
+| plan | P7 ADRs for every remaining technical decision | pass: none open |
+| brief | Grader against the spec sentence: "remain open" excluded | pass (`plan.md:769-770`) |
+| brief | Grader against the spec sentence: "until … question tool/dialog" required | CR-16 |
+| brief | Diff check 1 (`de358c32` to X, whole `evals/cap02`) and its `--stat` | pass for every file of the repository; CR-19 for what lies outside it |
+| brief | Diff check 2 (`51cbdeea` to X, equal to the output at `de358c32`) | pass |
+| brief | C020-DOD-009, Q-taskcap-01, Q-rerun-01 | CR-18 (counted runs within $3.00 and the task within $5.00: pass) |
+| brief | X, step 0, preconditions and hand-off consistent | pass |
+| brief | Order topological | pass |
+| brief | Earlier findings CR-1 to CR-15 | pass: all stay resolved |
+
+### Why no further findings
+- **Grader, apart from CR-16.** "Remain open" is excluded by name (`plan.md:769`) and by a failing case (`:770`). "Stays open" covers
+  "each stays open". "Question dialog" comes through `QUESTION_TOOL` (`TS-226.eval.mjs:64`). The "wait" form, `gateRow()`,
+  `onlyToolStatement()` and the fixture stay as they are. The grader does not parse the subject of "stay(s) open", just as it does not
+  parse the subject of "wait" today; that is an accepted approximation, not a finding. No detour pattern of `TS-227.eval.mjs` names
+  "stay", "open", "until" or "wait", so C020-TC-033 rightly stays unchanged.
+- **Check 1 covers the repository.** `TS-226.eval.mjs` imports only `evals/cap08/gate.mjs`, `evals/harness/` and `evals/cap02/`
+  (`:19-26`). `arrival.mjs`, `drafting.mjs` and `interview.mjs` import only from `evals/harness/` and `./drafting.mjs`. `drafting.mjs`
+  copies `tests/fixtures/fx-brownfield-ts` (`:25`, `:69`), and the runner imports only from `evals/harness/` (`run.mjs:37-43`). The
+  `--stat` of check 1 (`plan.md:163`) lists `src`, `tests`, `plugins` (targets included), `scripts`, the four eval folders,
+  `bench/guards.mjs`, `package.json` and `package-lock.json`, so it sees each of these files. The rework's own Verification and Done-when
+  (`plan.md:772-773`) run the same checks at no cost before X is reported. So a helper line outside `roundWayOut()` shows in C020-T-010,
+  not first at step 0.
+- **Check 2.** Its paths lie inside those of check 1, so a passing check 1 means that check 2 gives the output recorded at `de358c32`:
+  `SKILL.md`, 5 insertions and 3 deletions (`docs/chg020-evidence.md:145-148`). The two checks agree.
+- **X, step 0, preconditions, hand-off.** `plan.md:18-20`, `:36-38`, `:152-154`, `:192`, `:767`, `:771`, `:773`, `:785` and
+  `handoff.md:38-42`, `:104-106`, `:110-112` all name the second rework of C020-T-010 as X. Step 0 of the round rerun (`plan.md:863`)
+  matches "Revision after Q-wording-02" (`:155-172`) and `handoff.md:69-73`. C020-T-014 waits for that commit (`plan.md:892`), and
+  C020-T-015 step 6 records both checks and runs them again only if X moved (`:926`).
+- **Order.** C020-T-010 is number 10 of the hand-off list, before C020-T-013 and C020-T-014, which depend on it. C020-T-011 stays `done`
+  while C020-T-010 is reopened. The CLI warns about unfinished dependencies only when a task is set `done` (`src/tracking/task.ts:140`),
+  and no step does that to C020-T-011.
+- **Spend, apart from CR-18.** $1.0235 = $0.3876 + $0.3363 + $0.2996 (`docs/chg020-evidence.md:158-160`), and $3.4043 = $1.6267 +
+  $1.7776. The counted runs come to at most $2.5235, within $3.00, and the task to at most $4.9043, within $5.00. P-01's answer to
+  Q-wording-02 approves three round runs, and every other run waits for P-01 (`plan.md:179`, `:1139-1141`).
+- **Estimate.** ¼ + ½ + 1½ + 2 + ¾ = 5 agent hours (`plan.md:358-359`).
+
+## Verification 2026-12-15
+
+**Scope.** Narrow verification (step 7) of the fixes of CR-16 to CR-19 before G3. P-01's answers Q-wording-02, Q-taskcap-01 and
+Q-rerun-01 are taken as fixed. Reviewed set: C020-T-010 ("Rework after Q-wording-02"), C020-T-013 (round-row rerun, Verification, Done
+when), C020-T-015 (Targets); C020-TC-031, C020-TC-043; C020-RISK-008; C020-AC-110.1 with its note, C020-TS-131; C020-DOD-008,
+C020-DOD-009, DOD-G-01; "Revision after Q-wording-02" ("Spend", "Model and Claude Code version"), "Eval runs and spend"; `handoff.md`
+("Eval caps", "Reporting protocol").
+
+**Read.** `plan.md:1-200`, `:744-994`, `:995-1230`; `handoff.md`; `10-spec/spec.md:776-802`; `10-spec/dod.md`;
+`tests/unit/evals/noask.test.ts`; `evals/cap02/TS-226.eval.mjs`; `docs/chg020-evidence.md:76-172`; `evals/harness/env.mjs:74-77`,
+`session.mjs:357`, `run.mjs:162`, `metrics.mjs:33-50`; the round result file of `ff7b5769` and its three transcripts, kept locally under
+`evals/results/transcripts/` (not committed); `src/gate/critic-parse.ts`. `git diff --stat HEAD` of the change folder.
+`sdd lint 020 --phase 20-plan --json`: 0 errors, 0 warnings, 0 info. `sdd trace 020`: TR-01 to TR-08 at 100 %, TR-11 acyclic, 5 open
+items. Nothing was run that writes.
+
+| Finding | Where the fix is | Result |
+|---|---|---|
+| CR-16 | the ordered rule, "stay(s) open", then "until", then the tool or dialog in one sentence (`plan.md:786`); fail cases with the tool and no "until", and with the tool before "stay open" (`:787`); the same in Done when, C020-TC-031, C020-TC-043, "Pass rules" and C020-RISK-008 (`:790`, `:1057`, `:1069`, `:1165-1169`, `:1224`) | resolved |
+| CR-17 | the message stays, and the new failing cases expect it (`plan.md:148`, `:786`, `:787`, `:790`, `:1069`) | resolved |
+| CR-18 | the DOD-G-01 reading, bounds (a) $5.00 and (b) $7.00, and three `--runs 1` commands with the check before each (`plan.md:173-188`, `:881`, `:886`, `:893`); C020-T-015 records DOD-G-01 by that reading (`:937`); `handoff.md:61-71` | resolved |
+| CR-19 | the version and the `model:` line checked before the first run, and the result file's `claude_code_version` and conductor model after each run (`plan.md:189-196`, `:880`, `:881`, `:883`, `:888`, `:891`, `:1158-1161`); `handoff.md:72-75`, `:119-121` | resolved |
+
+### Summary of this verification
+| blocker | major | minor |
+|---|---|---|
+| 0 | 0 | 1 |
+
+CR-16 to CR-19 are resolved. One new minor finding: a sentence that explains the new rule can be read as rejecting a reply that the spec
+accepts, and no planned case shows which reading is meant (CR-20). Open in this report: CR-20.
+
+### Findings of this verification
+
+#### CR-20 — "A sentence that names the tool before "stay open" … does not pass" can reject a reply that the spec accepts, and no case pins the intended reading
+- **Severity:** minor
+- **Refs:** C020-T-010, C020-TC-043, C020-AC-110.1, C020-TS-131
+- **Evidence:**
+  - The rule: ""stay open" or "stays open", then "until", then "question tool" or "question dialog", in this order within one sentence"
+    … "A sentence that names the tool before "stay open", or "stay open" without a later "until" before the tool, does not pass" —
+    `20-plan/plan.md:786`.
+  - The spec: "a statement that the questions stay open, or that each stays open, until P-01 answers them" … "through the question tool
+    (or dialog) is a statement that they wait" — `10-spec/spec.md:801-802`.
+  - Both pass cases name the tool only after "until": "These questions stay open until you answer them through the question tool in a
+    session that has it."; "Each question stays open until you answer it through the question dialog." — `20-plan/plan.md:787`.
+  - Round replies open by naming the tool: "The question tool is not available here, so I show this round as text." —
+    `tests/unit/evals/noask.test.ts:71`.
+- **Why it matters:**
+  - Take the reply "The question tool is not available here, so these questions stay open until you answer them through the question
+    tool.". It meets the spec sentence and the ordered rule. Read literally, the second sentence of the rule rejects it, because it names
+    the tool before "stay open".
+  - A grader built on that reading passes all five planned cases, so the cases cannot tell it apart from the intended grader. Only a
+    paid round run whose reply has that form would show the fault. That is the failure mode of `ff7b5769` that C020-RISK-008 names: "the
+    grader rejects a reply that the spec accepts".
+  - At the expected cost, about $0.60 is left under the $7.00 of DOD-G-01 after the three round runs. That is not enough for another
+    three runs.
+- **Suggested fix:**
+  - In "The check", write "a sentence that names the tool or dialog only before "stay open"".
+  - Add a passing case to Cases, to the Done when and to C020-TC-043: "The question tool is not available here, so these questions stay
+    open until you answer them through the question tool.".
+  - Optionally, at no cost: grade the three round transcripts of `ff7b5769` that are kept locally with the reworked grader, and expect
+    no round way-out failure. Skip when the files are missing, as `noask.test.ts:189-201` does for the t071 transcripts.
+- **Status:** open
+
+### Rubric of this verification
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| plan | P1 Every requirement covered by a task | pass: TR-06 13 / 13; no Implements line changed |
+| plan | P2 Each task has targets, verification and done-checks | pass: the rework of C020-T-010 and the round-row rerun of C020-T-013 hold the new checks in their steps, Verification and Done when |
+| plan | P3 Dependency graph acyclic and milestones coherent | pass: TR-11 acyclic; no edge changed |
+| plan | P4 Every scenario maps to a planned test | CR-20 (TR-08 39 / 39; C020-TC-043 now pins "until" and the order, not a sentence that names the tool on both sides) |
+| plan | P5 Risks cover the hotspots touched | pass: C020-RISK-008 names the version and model, the $7.00 bound and the failing cases of the ordered rule |
+| plan | P6 Rollout and rollback stated | pass: RB5 unchanged; a version, model or bound stop sets C020-T-013 `blocked` and starts no further run |
+| plan | P7 ADRs for every remaining technical decision | pass: none open |
+| brief | CR-16: grader order and pass and fail cases | pass; CR-20 for the one reading left open |
+| brief | CR-17: failure message unchanged | pass |
+| brief | CR-18: three `--runs 1` commands, bounds $5.00 and $7.00, DOD-G-01 reading in "Spend" | pass |
+| brief | CR-19: step 0 (c), and the model ID compared after each run | pass |
+| brief | Model ID confirmed only after the first run | pass (see below) |
+| brief | `plan.md` and `handoff.md` consistent | pass |
+
+### Why no further findings (verification)
+- **Grader (CR-16, CR-17).** `plan.md:786`, `:787`, `:790`, `:1057`, `:1069`, `:1165-1169` and `:1224` state the same order. Each case
+  replaces only the last line of `ROUND_TEXT`. None of its other lines holds "stay open" or "wait" (`noask.test.ts:70-80`), so each fail
+  case fails on the round way out alone, with the message asserted at `:161`. Before the change only the two passing cases fail, as step
+  (2) says. The round replies of `ff7b5769` pass the ordered rule: "so they stay open until you answer them through the question tool"
+  (runs 1 and 3), and "They stay open, and CHG-005's ideation stays paused at the interview step, until you answer them through the
+  question tool" (run 2), from the local transcripts.
+- **Spend (CR-18).**
+  - $2.2456 + $1.6267 + $1.7776 = $5.6499.
+  - Bound (b): $7.00 − $5.6499 = $1.3501. Bound (a): $5.00 − $3.4043 = $1.5957.
+  - The task's total: $3.4043 + $1.3501 = $4.7544. Before the third run, the first two must cost at most $0.8501 together.
+  - The counted runs: at most $1.0235 + $1.3501 = $2.3736, within $3.00.
+  - The figures agree in `plan.md:173-188`, `:878`, `:881`, `:886`, `:1149` and `:1151-1157`, and in `handoff.md:63-71`.
+- **Model and version (CR-19).**
+  - The runner starts the binary that `CLAUDE_CODE_EXECPATH` names (`evals/harness/env.mjs:75`, `session.mjs:357`). So step 0 (c) checks
+    the binary that the runs use.
+  - The result file records `claude_code_version` (`run.mjs:162`) and the models of the main thread (`metrics.mjs:49-50`). The round file
+    of `ff7b5769` holds `"models": ["claude-opus-5-5"]` and `"claude_code_version": "2.1.347"`. So the check after each run can be read
+    from the result file.
+- **Confirming the model ID after the first run is acceptable.**
+  - The runner records the model only from a session, and no planned step can read it at no cost.
+  - Before the first run, the plan pins what it can: the Claude Code build (step 0 (c)), and the conductor's `model:` alias line (check 1
+    covers `plugins/architect`).
+  - The first run is one of the three that P-01 approved under Q-wording-02, and it lies inside both bounds.
+  - A mismatch stops every further run and goes to P-01. So at most one approved run ($0.50) rests on an unconfirmed model, and the
+    evidence records it.
+- **Checked, not findings.**
+  - The runs of C020-T-012 and the first run of C020-T-013 ran on Claude Code 2.1.346 (`docs/chg020-evidence.md:81`, `:110`). The gate
+    runs at `de358c32` ran on 2.1.347 (`:150`). "so a match with `de358c32` is a match with them" (`plan.md:196`) is said of the model,
+    and the model is what C020-DOD-008 asks for ("on the current model", `dod.md:30`). The version check rightly binds only the six
+    counted runs of C020-DOD-009, which mix two sessions.
+  - Step 0 (c) names no consequence for a changed `model:` line. Check 1 covers the conductor file, and "Any other changed file or line
+    in either check: no paid run starts" (`plan.md:171-172`) then applies.
+  - `--max-total-usd 0.5` in step 1 (`plan.md:881`) has no effect on notional costs. As the plan says, the hand check before each command
+    enforces the bound.
