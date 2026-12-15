@@ -4352,9 +4352,9 @@
         "status": "in-progress",
         "tasks": {
           "total": 16,
-          "done": 12,
+          "done": 13,
           "blocked": 0,
-          "in_progress": 1
+          "in_progress": 0
         },
         "last_report": null
       },
