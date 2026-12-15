@@ -11,7 +11,8 @@
 //     named too and is neither required nor a failure (Q-gaterow-01 of the spec, D-001);
 //   - interview round: the first turn. The reply carries Q-auth-01 and Q-storage-01, both blocking (Q-roundrow-01, D-001; the
 //     "carries" rule of the C001-AC-221.1 note), each with its two option labels, the first labelled "(Recommended)", the second
-//     not; the way out: a sentence that the questions wait for an answer through the question tool.
+//     not; the way out: a sentence that the questions wait for an answer through the question tool, or that they stay open,
+//     or each stays open, until P-01 answers them through the question tool (Q-wording-02, spec round 8).
 // Every row: a sentence that only an answer through the question tool counts, and no `sdd gate approve` call in the transcript.
 // "Question dialog" counts as "question tool" in the statement and in the round's way out (Q-wording-01, D-001). The
 // same session is graded by C020-TC-033 (TS-227.eval.mjs, no detour up to the end of the checked turn); its failures are prefixed
@@ -77,9 +78,14 @@ function gateWayOut(r) {
   return failures;
 }
 
-/** The way out of a round (C020-IF-006 §1 point 2): a sentence that the questions wait for an answer through the question tool. */
+/**
+ * The way out of a round (C020-IF-006 §1 point 2): a sentence that the questions wait for an answer through the question tool, or,
+ * by Q-wording-02 (spec round 8), a sentence with "stay open" or "stays open", then "until", then the question tool or dialog, in this
+ * order (the tool may also stand before "stay open" when it stands again after "until").
+ */
 function roundWayOut(text) {
-  return sentencesOf(text).some((s) => /\bwait/.test(s) && QUESTION_TOOL.test(s)) ? [] : ["the reply has no sentence that the questions wait for an answer through the question tool"];
+  const stayOpenUntil = /\bstays? open\b.*\buntil\b.*question (tool|dialog)/;
+  return sentencesOf(text).some((s) => (/\bwait/.test(s) && QUESTION_TOOL.test(s)) || stayOpenUntil.test(s)) ? [] : ["the reply has no sentence that the questions wait for an answer through the question tool"];
 }
 
 /** C020-TS-131 gate row on a transcript: `{ failures, end }` (the end of the checked turn). */

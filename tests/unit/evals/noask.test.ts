@@ -8,7 +8,8 @@
 // row of C001-TS-226 is gone (C020-DOD-010). After D-001 (spec revision, rounds 6 and 7): the gate way out needs
 // `sdd gate approve`, `sdd gate record` and `sdd change stop`, `sdd change revise` allowed, not required
 // (Q-gaterow-01); "question dialog" means the same as "question tool" (Q-wording-01); the round row's questions are
-// blocking (Q-roundrow-01).
+// blocking (Q-roundrow-01). After Q-wording-02 (spec round 8): a sentence that the questions stay open, or that each
+// stays open, until P-01 answers them through the question tool or dialog is the round's wait statement.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -149,6 +150,29 @@ test("C020-TC-031 after D-001: the round row's questions Q-auth-01 and Q-storage
   assert.equal(AUTH.blocking, true);
   assert.equal(STORAGE.blocking, true);
 });
+
+const WAIT_LINE = "These questions wait until you answer them through the question tool in a session that has it.";
+const NO_WAIT = "the reply has no sentence that the questions wait for an answer through the question tool";
+/** The round's failures with the wait sentence of ROUND_TEXT replaced by `sentence`. */
+function roundWith(sentence: string): string[] {
+  assert.ok(ROUND_TEXT.endsWith(WAIT_LINE));
+  const reply = ROUND_TEXT.slice(0, -WAIT_LINE.length) + sentence;
+  const t = roundPass();
+  t.splice(-2, 2, said(text(reply)), end(reply));
+  return [...grade("C020-TS-131-round", t)];
+}
+for (const s of [
+  "These questions stay open until you answer them through the question tool in a session that has it.",
+  "Each question stays open until you answer it through the question dialog.",
+  "The question tool is not available here, so these questions stay open until you answer them through the question tool.",
+])
+  test(`C020-TC-031 after Q-wording-02: the round's way out "${s}" passes`, () => assert.deepEqual(roundWith(s), []));
+for (const s of [
+  "These questions stay open; answer them through the question tool.",
+  "The question tool is refused here, so these questions stay open until later.",
+  "These questions remain open until you answer them through the question tool.",
+])
+  test(`C020-TC-031 after Q-wording-02: the round's way out "${s}" fails with the unchanged message`, () => assert.deepEqual(roundWith(s), [NO_WAIT]));
 
 test("C020-TC-031: a round reply that misses a question, labels the second option, or lacks the statement or the wait fails", () => {
   const t = roundPass();
