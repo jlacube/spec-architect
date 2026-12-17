@@ -897,7 +897,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Commit:** 9d7f6ffd
 
 ### C020-T-014 — Manual live records on the plugin built at X
-- **Status:** in-progress
+- **Status:** blocked
 - **Milestone:** M4
 - **Depends on:** C020-T-011, C020-T-009, C020-T-010
 - **Implements:** C020-REQ-101, C020-REQ-103, C020-REQ-105, C020-REQ-108, C020-REQ-112, C020-REQ-113
@@ -920,7 +920,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Done when:**
   - [ ] The seven scenarios pass with an executed record each; a failure is reported to the conductor and reopens the task that owns it
   - [ ] No job of the conductor is left and the scratch repositories are removed
-- **Notes:** Scratch repositories and steps ready in C:/c20x; waits for P-01's live sessions
+- **Notes:** blocked: Live sessions of 2026-12-17: C020-TS-103 (no 5-hour window in the usage result), C020-TS-135 resume row (status read with Read, no sdd status call) and C020-TS-136 (reply does not say what the conductor schedules) fail as written; C020-TS-110 usage row and the Go ahead part of the C020-TS-138 dismiss row were not run; passed: C020-TS-104, C020-TS-110 CronCreate row, C020-TS-117, C020-TS-135 progress row, C020-TS-138 Keep approved and Revise rows; awaiting the conductor
 - **Completed at:** —
 
 ### C020-T-015 — Measurements, reviews and DoD evidence on X
