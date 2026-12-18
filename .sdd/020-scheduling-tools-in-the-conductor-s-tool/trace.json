@@ -1,6 +1,6 @@
 {
   "change": "CHG-020",
-  "generated_at": "2026-12-18T23:19:32.550Z",
+  "generated_at": "2026-12-18T23:22:30.489Z",
   "nodes": [
     {
       "id": "C020-AC-101.1",
@@ -933,7 +933,7 @@
       "file": "20-plan/plan.md",
       "line": 951,
       "title": "Measurements, reviews and DoD evidence on X",
-      "content_hash": "sha256:31139a3542c946575cdbcc1244d0dc2afdb9bf85c82c4b8ec6aa1e8e54b7aeeb"
+      "content_hash": "sha256:8e138fece838bc70f498191c09a8d93a9a86e88b975527f6f0677f70634d6cdd"
     },
     {
       "id": "C020-T-016",
@@ -1301,7 +1301,7 @@
       "file": "20-plan/plan.md",
       "line": 1101,
       "title": "C020-TS-118",
-      "content_hash": "sha256:786c860f76e85391f5872ddfb88e30f821b26150e216dab4349c22921768de15"
+      "content_hash": "sha256:e17e4e5000a3bf3bb10126bc68c1e4db71bb7f98d769ab8bfe16a12433b59d58"
     },
     {
       "id": "C020-TC-046",
