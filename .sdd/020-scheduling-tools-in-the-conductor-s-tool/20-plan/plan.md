@@ -949,7 +949,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Commit:** d706b980
 
 ### C020-T-015 — Measurements, reviews and DoD evidence on X
-- **Status:** todo
+- **Status:** in-progress
 - **Milestone:** M4
 - **Depends on:** C020-T-012, C020-T-013, C020-T-014
 - **Implements:** C020-REQ-106, C020-REQ-108
@@ -983,6 +983,8 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] p95 of `guard-schedule` ≤ 300 ms with at least 100 runs per input
   - [ ] The reviews are recorded by someone who wrote none of it, with no open fault
   - [ ] Every DoD item but C020-DOD-016, DOD-G-03 and DOD-G-06 has its evidence
+- **Notes:** Evidence of the DoD items on X 48969ef6; steps 1 to 4 and 6 passed in the clean clone, reviews passed 2026-12-18
+- **Completed at:** —
 
 ### C020-T-016 — Archive CHG-020 after CHG-004, with the glossary rows
 - **Status:** todo
