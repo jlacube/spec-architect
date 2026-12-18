@@ -11,8 +11,8 @@
     }
   },
   "10-spec": {
-    "hash": "sha256:fa48e6e1b1efcf7f30da3697fea628d5bf68651db8d0681672b2033385e470f1",
-    "approved_at": "2026-12-18",
+    "hash": "sha256:a729aa730634c3bbf5f64c9e0e478e3a9875d61d4de7e6d65d9c67979c6cfe54",
+    "approved_at": "2026-12-19",
     "files": 6,
     "ids": {
       "C020-AC-101.1": "sha256:2b85fbccb50fcee63949a745e2b1b71749fda6391b5d761e1d62100d7a7cce65",
@@ -72,7 +72,7 @@
       "C020-DOD-010": "sha256:eaaffa4b7d7b8c19e1fc6ff2f0de8bf10b424bdd9b7cedff430a81e36ff8da47",
       "C020-DOD-011": "sha256:cb89e38edcf1abb299831abd947c6b0d112a2372f7141869bd6ead0a2c1f4990",
       "C020-DOD-012": "sha256:9142f2c64013fe55d61a0d7761318c2762e3b91be6abd2a80b68b69c8d4e70bf",
-      "C020-DOD-013": "sha256:a246d6aaaa4bb97cef7e79efaaaa8b23ff3aeaf0eb5b0c7d72604f091f8e62a3",
+      "C020-DOD-013": "sha256:6c210278ee34334d3f0ad9ff72ebf6db7cda195a1c88fb5e87f66422d92f55be",
       "C020-DOD-014": "sha256:a294777f9d4f58aea0ea7cc40715c388074104acb28268297f5b7e5facde2aaf",
       "C020-DOD-015": "sha256:5e1dd43c62ed71104a2b288c4c449ba51df7bf8e23f6bc5caac4373ae730ab40",
       "C020-DOD-016": "sha256:0da565391241c2c67e1c7ba86386650d3d1eb9a57e9610b70a6b643204c41c21",

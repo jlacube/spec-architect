@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-18T11:50:53Z",
+  "generated_at": "2026-12-18T23:20:59Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4327,7 +4327,7 @@
       "kind": "brownfield",
       "profile": "lite",
       "status": "active",
-      "phase": "20-plan",
+      "phase": "10-spec",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -4337,12 +4337,12 @@
         },
         "10-spec": {
           "status": "approved",
-          "approved_hash": "sha256:fa48e6e1b1efcf7f30da3697fea628d5bf68651db8d0681672b2033385e470f1",
-          "approved_at": "2026-12-18",
+          "approved_hash": "sha256:a729aa730634c3bbf5f64c9e0e478e3a9875d61d4de7e6d65d9c67979c6cfe54",
+          "approved_at": "2026-12-19",
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "approved",
+          "status": "stale",
           "approved_hash": "sha256:bd8326e60a583d6db15c8ba446566388c415bb111231cf650556e082f981fdf9",
           "approved_at": "2026-12-18",
           "approved_by": "Jerome LACUBE"
@@ -4408,6 +4408,16 @@
           "status": "closed",
           "resolution": "Spec revised and approved at G2 (6a536916): in manual scenarios wording clauses of replies and questions, detours included, are judged by meaning; eval graders stay literal (Q-detour-01); C020-T-014 re-judges the CronCreate row of C020-TS-110",
           "closed_at": "2026-12-18"
+        },
+        {
+          "id": "D-006",
+          "ref": "C020-DOD-013",
+          "summary": "The DoD item asks at least 100 runs per input of C020-TS-118, but bench/guards.mjs at X times 110 runs over 11 inputs (10 per input), p95 161 ms (spec round 11, Q-benchruns-01)",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-19",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []

@@ -227,3 +227,16 @@ Revision for D-001 (C020-TS-131; C020-T-013 failed, results at d83ebf3a).
 - **Sources:** P-01's remark of 2026-12-18; conductor's root-cause note
 - **Answer:** Fix blocker/major only (Recommended)
 - **Extracted instructions:** none
+
+## Round 11 — 2026-12-19
+
+### Q-benchruns-01 — How is the run count of C020-DOD-013 settled?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4
+- **Why it matters:** C020-DOD-013 asks for at least 100 runs per input of C020-TS-118; `bench/guards.mjs` at X (`48969ef6`, frozen) times 110 runs over 11 inputs (10 per input), p95 161 ms against 300 ms; a side measurement on the same bundle and inputs gave 159–165 ms per input (D-006).
+- **Options:**
+  1. Reword the DoD item (Recommended) — "at least 100 runs over the inputs of C020-TS-118"; the counted result stands, the side measurement is supporting evidence; spec-only, X stays.
+  2. Fix the bench — reopen C020-T-004 for 100 runs per input; X moves, a plan revision allows `bench/guards.mjs` in the side diff check, C020-T-015 steps and reviews run again.
+- **Rejected:** a waiver at the pre-archive gate — leaves C020-T-015 undone until after C004-T-052; the side measurement as the counted evidence — not run with `bench/guards.mjs`, which the item names.
+- **Sources:** implementer's report of 2026-12-18 (C020-T-015 blocked, `611c2a55`); C020-DOD-013, D-006
+- **Answer:** Reword the DoD item (Recommended)
+- **Extracted instructions:** none
