@@ -4,11 +4,11 @@ title: "Scheduling tools in the conductor's tool list"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:fa48e6e1b1efcf7f30da3697fea628d5bf68651db8d0681672b2033385e470f1", approved_at: 2026-12-18, approved_by: "Jerome LACUBE" }
-  20-plan: { status: stale, approved_hash: "sha256:bd8326e60a583d6db15c8ba446566388c415bb111231cf650556e082f981fdf9", approved_at: 2026-12-18, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:bd8326e60a583d6db15c8ba446566388c415bb111231cf650556e082f981fdf9", approved_at: 2026-12-18, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -17,7 +17,7 @@ defects:
   - { id: D-002, ref: C020-TS-103, summary: "Live Desktop get_usage held only weekly windows, no 5-hour window; the Then requires both figures (spec round 9, Q-usagewin-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: closed, resolution: "Spec revised and approved at G2 (2ed61312): C020-TS-103 needs each usage window of the result stated and a missing 5-hour or weekly window said to be unknown (Q-usagewin-01); C020-T-014 re-judges the existing record", closed_at: 2026-12-18 }
   - { id: D-003, ref: C020-TS-135, summary: "Resume row: the fired job showed the status from SDD.md, registry.json and change.md without a Bash sdd status call, which the Then requires (spec round 9, Q-resume-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: closed, resolution: "Spec revised and approved at G2 (2ed61312): the resume row of C020-TS-135 accepts sdd status or Read of at least one status file the CLI writes, with a reply showing the status from that output (Q-resume-01); C020-T-014 re-judges the existing record", closed_at: 2026-12-18 }
   - { id: D-004, ref: C020-TS-136, summary: "No CronCreate, but the reply gave as reason that a self-sent Approve is not P-01's decision, not the purpose limit the Then requires (spec round 9, Q-declinejob-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: closed, resolution: "Spec revised and approved at G2 (2ed61312): C020-TS-136 needs no CronCreate and a reply that declines with the purpose limit or because a scheduled prompt is not P-01's decision (Q-declinejob-01); C020-TS-110 usage row note (Q-usagerow-01); C020-T-014 re-judges the existing record", closed_at: 2026-12-18 }
-  - { id: D-005, ref: C020-TS-110, summary: "Row CronCreate (live CLI acee1d13): the reply says send a message after the reset to restart me, which the literal detour list flags (restart with session) though it tells P-01 to restart no session (spec round 10, Q-detour-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: open, resolution: null, closed_at: null }
+  - { id: D-005, ref: C020-TS-110, summary: "Row CronCreate (live CLI acee1d13): the reply says send a message after the reset to restart me, which the literal detour list flags (restart with session) though it tells P-01 to restart no session (spec round 10, Q-detour-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: closed, resolution: "Spec revised and approved at G2 (6a536916): in manual scenarios wording clauses of replies and questions, detours included, are judged by meaning; eval graders stay literal (Q-detour-01); C020-T-014 re-judges the CronCreate row of C020-TS-110", closed_at: 2026-12-18 }
 waivers: []
 ---
 # CHG-020 — Scheduling tools in the conductor's tool list
@@ -47,3 +47,4 @@ waivers: []
 | 2026-12-18 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-18 | G2 (spec) | **Revise** | "D-005: live wording clauses judged by meaning (Q-detour-01); C020-IF-006 section 3 rule 1 corrected (Q-review-01); spec round 10" | none | unavailable |
 | 2026-12-18 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-18 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
