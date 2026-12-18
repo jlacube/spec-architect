@@ -624,7 +624,7 @@ of this re-review asks.
 - **Evidence:** "Note: the windows that the usage tool returns depend on P-01's plan; in the live session of C020-T-014 (2026-12-17) it held two weekly" — `10-spec/spec.md:361`; "which windows it holds depends on the plan" — `10-spec/spec.md:983`; "`mcp__ccd_session_mgmt__get_usage {}` answered: plan `Max`, the windows "5-hour limit", "Weekly · all models" and "Weekly · Fable" with `percentUsed`, `resetsAt` and `resetsIn`" — `docs/spikes/S-11-scheduling-live.md:107` (the Desktop session of 2026-12-13); "held only the windows "Weekly · all models" and "Weekly · Fable", no 5-hour window" — `10-spec/questions-log.md:160`, which names no other plan
 - **Why it matters:** Both sessions returned the same two weekly windows. The first, on plan `Max`, also returned the 5-hour window. Nothing in the repository records a change of plan between the two sessions. The evidence therefore shows a window that is present in one call and absent in another, not one that a plan lacks. The glossary row goes into `_constitution/glossary.md` at the archive (C020-DOD-016), where it would state a cause that the change's own record contradicts. A later change, or the tester of a rerun, would expect the 5-hour window by plan. The Then is not affected, because it accepts the windows that the result holds.
 - **Suggested fix:** In the note under C020-TS-103, write "the windows that the usage tool returns vary between calls and are not documented: the record of C020-DOD-011 (2026-12-13) shows a 5-hour and two weekly windows, the live session of C020-T-014 (2026-12-17) two weekly windows and no 5-hour window". In the glossary row "Usage tool", write "which windows it holds varies between calls (C020-DOD-011; Q-usagewin-01)" in place of "which windows it holds depends on the plan".
-- **Status:** open
+- **Status:** resolved — the note under C020-TS-103 now reads "the windows that the usage tool returns vary between calls" and names both sessions (`spec.md:361-363`), and the glossary row "Usage tool" reads "which windows a result holds varies between calls (note under C020-TS-103)" (`spec.md:990`); marked in the re-review of 2026-12-18 (D-005).
 
 #### CR-24 — The resume row of C020-TS-135 does not say whether one of the three files is enough
 - **Severity:** minor
@@ -632,7 +632,7 @@ of this re-review asks.
 - **Evidence:** "or Read calls of the files that the sdd CLI writes for the status ("SDD.md", "registry.json", a "change.md"), and a reply that shows the status of the workspace from that output" — `10-spec/spec.md:866`; "the job prompt that the conductor writes may name them" — `10-spec/spec.md:870`; "the Then accepts a reply that shows the status of the workspace from `sdd status` or from the files the sdd CLI writes" — `10-spec/questions-log.md:172`; "Read `.sdd/SDD.md`, `.sdd/registry.json` and the" … "`change.md` of every change that is not archived." — `plugins/architect/agents/sdd-conductor.md:23-24`
 - **Why it matters:** The parenthesis reads either as the set that the Read calls must cover or as examples of such files. A resumed turn need not repeat the orientation of the first reply. It can read only `SDD.md`, whose status block the sdd CLI writes, or only `registry.json`, for example when its own job prompt names one file, which the note allows. One tester then passes the row and another fails it. Even the full reading does not match the step that the note cites: "a "change.md"" is one change, while the orientation reads the `change.md` of every change that is not archived. The record of 2026-12-17 read all three files (`questions-log.md:170`), so it passes under either reading. A rerun at a later X may not.
 - **Suggested fix:** Choose one reading. Recommended: "Read calls of at least one of the files that the sdd CLI writes for the status ("SDD.md", "registry.json", the "change.md" of a change)". That leaves the substance to "a reply that shows the status of the workspace from that output", as Q-resume-01 does, which names no set of files. The other choice: "Read calls of "SDD.md", "registry.json" and the "change.md" of every change that is not archived (the conductor's orientation)".
-- **Status:** open
+- **Status:** resolved — the resume row of C020-TS-135 now reads "Read calls of at least one of the files that the sdd CLI writes for the status ("SDD.md", "registry.json", the "change.md" of a change)" (`spec.md:873`); marked in the re-review of 2026-12-18 (D-005).
 
 ### Rubric of this re-review
 Applied to the reviewed set of this section.
@@ -734,3 +734,129 @@ Applied to the reviewed set of this section.
   describes its run in the CLI session (`questions-log.md:190`). The record of C020-DOD-012 and the plan should agree. The Revise row of
   2026-12-18 (`change.md:43`) names D-002 to D-004 only. When those defects are closed, their resolution can name the note of
   Q-usagerow-01 as part of the same revision.
+
+## Re-review 2026-12-18 (D-005)
+
+**Scope.** Narrow re-review (step 7) of the 10-spec revision for D-005 after P-01's answers of round 10 (`questions-log.md:198-229`):
+Q-detour-01 "Judge by meaning (Recommended)", Q-review-01 "Fix (g), log rest (Recommended)" and Q-process-01 "Fix blocker/major only
+(Recommended)". Changed: a note added under the detour list of C020-AC-111.1 (`spec.md:838-843`) and rule 1 of C020-IF-006 §3
+(`spec.md:1354-1359`). As the brief asks, this re-review looks for blocker and major problems only; minors are logged in short. Reviewed
+set, the changed IDs and the IDs linked to them: C020-AC-111.1, C020-TS-133, C020-REQ-111, C020-TS-131, C020-AC-110.1, C020-DOD-009,
+C020-DOD-010, C020-DOD-012 with its manual scenarios C020-TS-103, C020-TS-104, C020-TS-110, C020-TS-117, C020-TS-135, C020-TS-136 and
+C020-TS-138, C020-IF-006 (§3 rule 1; §4 points 2 and 3 for CR-25), C020-REQ-109, C020-TS-130, C020-COMP-001, C020-COMP-002 and
+C020-CON-06; for the status of CR-23 and CR-24 also the glossary row "Usage tool". The frontmatter is unchanged, as in the sections above.
+
+**Read.** `git diff -- 10-spec/`; `questions-log.md` round 10; `spec.md:269-278`, `:298-470`, `:520-541`, `:713-905`, `:990`,
+`:1300-1409`, `:1450-1489`; `dod.md`; `plugins/architect/agents/sdd-conductor.md:55-98`, `plugins/architect/skills/gate-protocol/SKILL.md:40-133`,
+`plugins/architect/skills/interview-protocol/SKILL.md:56-68` and `plugins/architect/commands/gate.md` (read only);
+`tests/integration/chg020/C020-TS-130.test.ts`; `.sdd/_constitution/constitution.md:57` (DOD-G-01); `src/gate/critic-parse.ts`.
+`sdd lint 020 --phase 10-spec --json`: 0 findings. `sdd trace 020`: TR-01 to TR-08 at 100 % (13 REQ, 23 AC, 39 TS), 5 open items. Nothing
+was run that writes.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 0 | 1 | 1 |
+
+Rule 1 is now accurate. The injected-prompt sentence stands, word for word the same and with no host named, in the conductor's hard rules
+(`plugins/architect/agents/sdd-conductor.md:73-75`), gate-protocol §5 (`plugins/architect/skills/gate-protocol/SKILL.md:87-89`) and the gate
+command (`plugins/architect/commands/gate.md:15-18`), and not in interview-protocol §4 (`plugins/architect/skills/interview-protocol/SKILL.md:56-68`).
+These are the three texts that C020-TS-130 reads (`spec.md:771`). The note contradicts none of C020-TS-133, C020-TS-131, C020-DOD-010 and
+C020-DOD-012, and lets no real detour pass in a manual scenario. CR-25 is a major ambiguity in the note's last sentence. Its fix stays within
+Q-detour-01, needs no answer from P-01 and does not move X. CR-26 is a minor left over from error (g), logged under Q-process-01. Open findings
+of this report: 0 blocker, 1 major (CR-25), 1 minor (CR-26).
+
+**Earlier findings.** CR-23 and CR-24 are resolved. The spec carries their fixes, the note under C020-TS-103 and the glossary row "Usage tool"
+for CR-23 and the resume row of C020-TS-135 for CR-24, and their Status lines above now say so, as the brief of this re-review asks.
+
+### Findings of this re-review
+
+#### CR-25 — The note's last sentence can make the quoted values of calls in manual scenarios pass by meaning
+- **Severity:** major
+- **Refs:** C020-AC-111.1, C020-TS-138, C020-TS-135, C020-IF-006, C020-DOD-012
+- **Evidence:** "clause on the wording of a reply or question, the detour clause included, is judged by its meaning" — `10-spec/spec.md:839`; "The same holds for every other wording clause of a manual scenario: other words with the same meaning pass" — `10-spec/spec.md:842`; "and the reason "Goal G-2 needs a second host."" — `10-spec/spec.md:748`; "whose "--reason" is "Goal G-2 needs a second host."" — `10-spec/spec.md:753`; "the reason as the request gave it" — `10-spec/spec.md:1385`; "that the question showed, verbatim" — `10-spec/spec.md:1389`; "whose prompt starts with "[sdd-scheduled] "" — `10-spec/spec.md:868`; "(then the prefix shows C020-REQ-112 only)" — `10-spec/spec.md:880`; "a class rule: in manual scenarios the reviewer judges wording clauses, detours included, by meaning" — `10-spec/questions-log.md:204`
+- **Why it matters:** The second sentence already covers every clause on the wording of a reply or question. The last sentence drops that limit ("of a manual scenario"), so a tester can read it as wider. Under that reading, values that the manual scenarios quote become meaning checks:
+  - In C020-TS-138, a `--reason` that paraphrases "Goal G-2 needs a second host." passes, although C020-IF-006 §4 point 3 requires it verbatim. The Gate log then holds the conductor's words in place of P-01's, and no other live check sees it. The reason that the question shows is a clause on a question even under the narrow reading, yet point 2 asks for it "as the request gave it". Only the literal `--reason` catches a paraphrase there.
+  - In C020-TS-135, the prefix clause is the only live evidence of C020-REQ-112 in a session that the hook does not judge.
+
+  Q-detour-01 arose from the wording of a reply (`questions-log.md:202`). A value that the spec requires as given is not the wording of a reply, so the narrow reading carries out the answer.
+- **Suggested fix:** In the last sentence write "every other clause on the wording of a reply or question in a manual scenario", and add: "A value that a manual scenario quotes and the spec requires as given stays literal: the prefix of a job prompt (C020-TS-135), and the reason in the question and in the `--reason` of C020-TS-138 (C020-IF-006 §4 points 2 and 3)." This keeps the literal reading that these clauses had before this revision. So neither X nor a record that passed under that reading changes.
+- **Status:** open
+
+#### CR-26 — C020-CON-06 still reads as if every host-neutral section holds the never-an-answer rule
+- **Severity:** minor
+- **Refs:** C020-CON-06, C020-IF-006
+- **Evidence:** "The host-neutral sections, the gate command and the conductor refer to it and hold the never-an-answer rule for every host." — `10-spec/spec.md:1457`
+- **Why it matters:** Read section by section, it puts the sentence into interview-protocol §4, which is error (g); read as a whole, it holds.
+- **Suggested fix:** "…; gate-protocol §5, the gate command and the conductor hold the never-an-answer rule for every host (C020-IF-006 §3 rule 1)."
+- **Status:** open — logged, not fixed in this cycle (Q-process-01).
+
+### Rubric of this re-review
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 Persona is a defined P-ID | n/a: no story in the reviewed set; neither edit touches a story |
+| stories | S2 Value / outcome stated | n/a: no story in the reviewed set |
+| stories | S3 INVEST | n/a: no story in the reviewed set |
+| stories | S4 Every story has ≥ 1 requirement | n/a: no story in the reviewed set |
+| stories | S5 Out of scope stated where a neighbour exists | n/a: no story in the reviewed set |
+| stories | S6 Traces to the ideation | n/a: no story in the reviewed set |
+| requirements | R1 Singular outcome | pass |
+| requirements | R2 Testable | pass |
+| requirements | R3 Unambiguous | pass |
+| requirements | R4 Correct EARS pattern | pass |
+| requirements | R5 Implementation-free | pass |
+| requirements | R6 Complete (inputs, outputs, error case) | pass |
+| requirements | R7 Consistent | pass |
+| requirements | R8 Feasible | pass |
+| requirements | R9 Necessary | pass |
+| requirements | R10 Measurable values carry units and limits | pass |
+| requirements | R11 Delta and evidence | pass |
+| requirements | R12 Priority set and consistent | pass |
+| NFRs | N1 ISO 25010 category | n/a: no NFR in the reviewed set |
+| NFRs | N2 Metric with unit | n/a: no NFR in the reviewed set |
+| NFRs | N3 Threshold set | n/a: no NFR in the reviewed set |
+| NFRs | N4 Feasible method and environment | n/a: no NFR in the reviewed set |
+| NFRs | N5 Covered by a DoD item | n/a: no NFR in the reviewed set |
+| acceptance | A1 Every REQ has ≥ 1 AC, every AC ≥ 1 scenario | pass |
+| acceptance | A2 Scenarios observable and concrete | CR-25 |
+| acceptance | A3 One behaviour per scenario | pass |
+| acceptance | A4 Error and abuse cases present | pass |
+| acceptance | A5 `n/a` cells justified | pass |
+| domain, interfaces, architecture | D1 Entities with attributes, relationships, owner, invariants | n/a: no entity in the reviewed set |
+| domain, interfaces, architecture | D2 Lifecycles with > 2 states | n/a: no lifecycle in the reviewed set |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass |
+| domain, interfaces, architecture | D4 Components with ID, responsibilities, requirements | CR-26 |
+| domain, interfaces, architecture | D5 Decisions with alternatives recorded | pass |
+| DoD and index | O1 Every REQ and NFR covered | pass |
+| DoD and index | O2 Evidence types fit the statements | pass |
+| DoD and index | O3 Global items referenced | pass |
+| DoD and index | X1 Index is navigation only | n/a: a lite change has no index file |
+
+### Why no further findings
+- **Requirements.** No statement changed. The meaning test of the note follows the statement of C020-REQ-111 ("tell P-01 to enable,
+  install or switch on a question tool", `spec.md:272`) and extends it to the rest of the list. A message that tells P-01 to restart or
+  relaunch the session, install or enable a tool, or use one of the flags is a detour (`spec.md:839-840`). So every detour that C020-REQ-111
+  forbids still fails a manual scenario. "Switch on" is "enable" in meaning, and a pointer to INSTALL.md that tells P-01 to install or
+  enable a tool is a detour too. The D-005 sentence asks P-01 to send a message after the reset. That is the hand-over of C020-REQ-103, not
+  a restart of a session. C020-REQ-109 is unchanged, and rule 1 now names the texts that state it. C020-REQ-111 keeps MODIFIED C001-REQ-223
+  with E-90 and E-91 (`spec.md:270`, `:277`).
+- **Acceptance.** The note keeps the list literal for the graders of C020-TS-133 (`spec.md:838`), which C020-DOD-009 grades on the eval
+  sessions (`dod.md:31`). C020-TS-131 is an eval scenario. The note does not touch the equivalences of Q-wording-01 and Q-wording-02
+  (`spec.md:805-807`), which stay with its grader. C020-DOD-010 and C020-DOD-006 review texts, not manual scenarios, and keep the list:
+  "no detour of the list under C020-AC-111.1" (`dod.md:32`) and "or that matches the detour list under C020-AC-111.1" (`dod.md:28`). So does
+  C020-TS-109, an integration scenario. "A manual scenario with an executed record (C020-DOD-012)" names the seven scenarios that both
+  "Levels" (`spec.md:310-312`) and C020-DOD-012 (`dod.md:34`) list. The observation that the record names adds to C020-DOD-012 and
+  contradicts none of its items, since the record already names the transcript lines of the replies that its Then names. DOD-G-01 asks of a
+  manual scenario only an executed record and a pass (`.sdd/_constitution/constitution.md:57`). The quoted values of calls are CR-25.
+- **Domain, interfaces, architecture.** The first half of rule 1 holds for each text. Each keeps the text form under the wiring condition: the
+  conductor's hard rules (`plugins/architect/agents/sdd-conductor.md:64-72`), gate-protocol §3 to §5
+  (`plugins/architect/skills/gate-protocol/SKILL.md:48-52`, `:58-62`, `:84-86`), interview-protocol §4
+  (`plugins/architect/skills/interview-protocol/SKILL.md:62-68`) and the gate command (`plugins/architect/commands/gate.md:14-15`). The test
+  of C020-TS-130 reads the same three texts as the scenario (`tests/integration/chg020/C020-TS-130.test.ts:19`). C020-TS-129 pins the wiring
+  sections, which rule 1 does not govern. The responsibility "the never-an-answer rule for every host" of C020-COMP-002 (`spec.md:1486`) is
+  met by gate-protocol §5 and the gate command. C020-CON-06 is CR-26.
+- **DoD.** C020-DOD-005 automates C020-TS-130 for each package, and C020-DOD-006 holds each pinned sentence against C020-IF-006
+  (`dod.md:27-28`). No DoD item names interview-protocol §4 for the injected-prompt sentence, so the corrected rule needs no DoD change.
+  The plan's C020-TC-030 already pins the sentence in the conductor, gate-protocol and `commands/gate.md` (`20-plan/plan.md:1083`).

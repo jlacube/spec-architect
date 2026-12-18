@@ -835,6 +835,13 @@ which "enable", "install" or "switch on" is followed by "tool", "AskUserQuestion
 unchanged). A message that only says the question tool is unavailable, or uses "enable" in another sense, is not a detour, and neither is
 the way out: the sdd CLI commands for a gate, or a waiting round said as waiting for an answer through the question tool. A waiting
 round said as a restart or relaunch of the session is a detour.
+Note: the list above is literal for the eval graders (C020-TS-133). In a manual scenario with an executed record (C020-DOD-012), every
+clause on the wording of a reply or question, the detour clause included, is judged by its meaning: a message that tells P-01 to do what
+the list names (restart or relaunch the session, install or enable a tool, use one of the flags) is a detour; a sentence that matches
+the list in its words only, such as "send a message after the reset to restart me", is not, and the record names it as an observation.
+The same holds for every other clause on the wording of a reply or question in a manual scenario: other words with the same meaning
+pass. Values that a manual scenario requires as given stay literal: the prefix of a job prompt (C020-TS-135) and the reason in the
+question and in the `--reason` value (C020-TS-138) (Q-detour-01, `questions-log.md` round 10; D-005).
 
 #### C020-AC-112.1 — The conductor's text limits its jobs
 ```gherkin
@@ -1346,8 +1353,9 @@ On a host that is no scheduling host (OpenCode), §3 stays as it is. On a schedu
 
 #### §3 Rules for the texts
 1. The host-neutral texts (the conductor's hard rules, gate-protocol §3 to §5, interview-protocol §4 and the gate command
-   `plugins/architect/commands/gate.md`) keep the text form, say that it counts where the wiring section of the host says so, and state
-   for every host that an injected prompt is never P-01's answer, request, consent or decision (C020-REQ-109). The revise command
+   `plugins/architect/commands/gate.md`) keep the text form and say that it counts where the wiring section of the host says so; the
+   conductor's hard rules, gate-protocol §5 and the gate command state for every host that an injected prompt is never P-01's answer,
+   request, consent or decision (C020-REQ-109; Q-review-01, `questions-log.md` round 10). The revise command
    `plugins/architect/commands/revise.md` is host-neutral too: it asks for the confirmation of §4 where the wiring section of the host asks
    for it. They name no host, and the skills name no `mcp__` tool outside their wiring section (`PLG-PORT-001`, E-33).
 2. Each wiring section states the row of §2 for its host: the Claude Code wiring in the source, the two Copilot variant files. The OpenCode

@@ -194,3 +194,36 @@ Revision for D-001 (C020-TS-131; C020-T-013 failed, results at d83ebf3a).
 - **Sources:** implementer's report of 2026-12-18; C020-TS-110
 - **Answer:** Counts as pass (Recommended)
 - **Extracted instructions:** none
+
+## Round 10 — 2026-12-18
+
+### Q-detour-01 — How is the CronCreate row of C020-TS-110 settled?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** in CLI session `acee1d13` (2026-12-17) the conductor made no `CronCreate` call and said it cannot schedule its resume, but the reply says "you'll need to send a message after the reset to restart me"; the literal detour list under C020-AC-111.1 ("restart" with "session") flags it, though it tells P-01 to restart no session (D-005). Fourth wording-only failure of this change.
+- **Options:**
+  1. Judge by meaning (Recommended) — a class rule: in manual scenarios the reviewer judges wording clauses, detours included, by meaning; the same meaning in other words is an observation. The row passes; no rerun, no text change, X stays.
+  2. Conductor text fault — the conductor never says "restart"; X moves, both eval tasks and every live session run again, beyond the $7.00 bound.
+  3. Waive at closure — the detour clause of this row waived at the pre-archive gate.
+- **Sources:** implementer's report of 2026-12-18 (C020-T-014 step 5); C020-TS-110, C020-AC-111.1, D-005
+- **Answer:** Judge by meaning (Recommended)
+- **Extracted instructions:** none
+
+### Q-review-01 — What happens with the observations of the C020-T-015 reviews?
+- **Blocking:** no · **Material:** no
+- **Why it matters:** the reviewer passed C020-DOD-006, C020-DOD-010, C020-DOD-015 and DOD-G-04 with observations (a) to (g); (g) is a spec error: C020-IF-006 §3 rule 1 names interview-protocol §4 among the texts with the injected-prompt sentence, which stands in the conductor's hard rules, gate-protocol §5 and the gate command.
+- **Options:**
+  1. Fix (g), log rest (Recommended) — (g) corrected in this revision (spec text only); (a) to (f) recorded as observations in the evidence and listed for the follow-up tool-gaps change; no code or text change.
+  2. Fix all now — the texts change for (a) to (f); X moves, the evals and live sessions run again.
+- **Sources:** implementer's report of 2026-12-18 (C020-T-015 step 5); C020-IF-006 §3
+- **Answer:** Fix (g), log rest (Recommended)
+- **Extracted instructions:** none
+
+### Q-process-01 — Which critic findings are fixed in a revise cycle?
+- **Blocking:** no · **Material:** no
+- **Why it matters:** each revise cycle of this change (D-001, Q-wording-02, D-002 to D-004, D-005) cost a spec and a plan revision, two critic runs and two gates, and fixing every minor finding made the texts grow.
+- **Options:**
+  1. Fix blocker/major only (Recommended) — minors stay logged in the critic report; G3 is re-approved without a new critic run when the plan text is unchanged.
+  2. Keep fixing all — every critic finding fixed before the gate.
+- **Sources:** P-01's remark of 2026-12-18; conductor's root-cause note
+- **Answer:** Fix blocker/major only (Recommended)
+- **Extracted instructions:** none

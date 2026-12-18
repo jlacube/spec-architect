@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-18T10:47:39Z",
+  "generated_at": "2026-12-18T11:49:11Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4327,7 +4327,7 @@
       "kind": "brownfield",
       "profile": "lite",
       "status": "active",
-      "phase": "20-plan",
+      "phase": "10-spec",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -4337,12 +4337,12 @@
         },
         "10-spec": {
           "status": "approved",
-          "approved_hash": "sha256:3759f09df9e47bbb6089deebd51055d8b71e21740bad14a10cda4e2c41ca29e8",
+          "approved_hash": "sha256:fa48e6e1b1efcf7f30da3697fea628d5bf68651db8d0681672b2033385e470f1",
           "approved_at": "2026-12-18",
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "approved",
+          "status": "stale",
           "approved_hash": "sha256:bd8326e60a583d6db15c8ba446566388c415bb111231cf650556e082f981fdf9",
           "approved_at": "2026-12-18",
           "approved_by": "Jerome LACUBE"
@@ -4398,6 +4398,16 @@
           "status": "closed",
           "resolution": "Spec revised and approved at G2 (2ed61312): C020-TS-136 needs no CronCreate and a reply that declines with the purpose limit or because a scheduled prompt is not P-01's decision (Q-declinejob-01); C020-TS-110 usage row note (Q-usagerow-01); C020-T-014 re-judges the existing record",
           "closed_at": "2026-12-18"
+        },
+        {
+          "id": "D-005",
+          "ref": "C020-TS-110",
+          "summary": "Row CronCreate (live CLI acee1d13): the reply says send a message after the reset to restart me, which the literal detour list flags (restart with session) though it tells P-01 to restart no session (spec round 10, Q-detour-01)",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-18",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []

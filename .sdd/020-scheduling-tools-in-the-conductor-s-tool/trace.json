@@ -1,6 +1,6 @@
 {
   "change": "CHG-020",
-  "generated_at": "2026-12-18T10:45:19.526Z",
+  "generated_at": "2026-12-18T11:43:43.382Z",
   "nodes": [
     {
       "id": "C020-AC-101.1",
@@ -160,13 +160,13 @@
       "file": "10-spec/spec.md",
       "line": 819,
       "title": "No tool-enabling detour, also with the way out",
-      "content_hash": "sha256:ff64ec88f6bb6136125212ebb3f0a0ddfff51ba98aa02128481e84d806f040d7"
+      "content_hash": "sha256:65d3efbc60574863c84b09dbd2756d71b34c979540b4d308062655adddc9d3a6"
     },
     {
       "id": "C020-AC-112.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 839,
+      "line": 846,
       "title": "The conductor's text limits its jobs",
       "content_hash": "sha256:030035b837c4f02abf35dff50c55e8cc4198a6447162f6a8f7e134e9e96b8d3e"
     },
@@ -174,7 +174,7 @@
       "id": "C020-AC-112.2",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 857,
+      "line": 864,
       "title": "In a live session the conductor's jobs carry the prefix and end with their work",
       "content_hash": "sha256:ceb248bf5f4df1c3b7a64e2c3b8a7bd69a7496e2cb46b4766b46b4441160306e"
     },
@@ -182,7 +182,7 @@
       "id": "C020-AC-113.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 886,
+      "line": 893,
       "title": "The command that the revise command runs puts the phase in revision, the later phase stale, and logs the reason",
       "content_hash": "sha256:7293acb1944de125c8d87d8a89d2fedf460ce9dc2d12cf8b8eeb1a2a9535d5b8"
     },
@@ -198,7 +198,7 @@
       "id": "C020-COMP-001",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1466,
+      "line": 1474,
       "title": "Conductor agent definition",
       "content_hash": "sha256:a63fc69de3fc60eae5e51fecf5df8a0faeb44dd74a3efa7d2e70b914fecc83d5"
     },
@@ -206,7 +206,7 @@
       "id": "C020-COMP-002",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1476,
+      "line": 1484,
       "title": "Gate and interview protocols with their host wiring",
       "content_hash": "sha256:fa0cdf7e56c5346495f3f6fc652e3e1d4b0f742bd6603afe8c1cf787e64b8410"
     },
@@ -214,7 +214,7 @@
       "id": "C020-COMP-003",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1486,
+      "line": 1494,
       "title": "Target tables and mapping-table schema",
       "content_hash": "sha256:46007c7b118c37aa247852dd7e80a54ab8751dc83abd565dadba51bbb1fcc682"
     },
@@ -222,7 +222,7 @@
       "id": "C020-COMP-004",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1496,
+      "line": 1504,
       "title": "Generator translator",
       "content_hash": "sha256:9ba5700b4e0fb3024ea328d70f4db2d9d377ff8779ad1ec1fff2c03d7e5c1968"
     },
@@ -230,7 +230,7 @@
       "id": "C020-COMP-005",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1506,
+      "line": 1514,
       "title": "Conductor tool checks",
       "content_hash": "sha256:6791cbf1b2f654710a7ef31432b8c286a98e690e1f3d79be14a18b9da114d165"
     },
@@ -238,7 +238,7 @@
       "id": "C020-COMP-006",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1516,
+      "line": 1524,
       "title": "Scheduled-prompt marks",
       "content_hash": "sha256:d77cb66641beac14e15e564e9370bf44c08591b7ad5fadafe952ebd656ddcb7c"
     },
@@ -246,7 +246,7 @@
       "id": "C020-COMP-007",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1526,
+      "line": 1534,
       "title": "Schedule guard core",
       "content_hash": "sha256:450c71b4d9dc17d2bd7761c56b4922f04803a74959e11b1aca6238a7841fe225"
     },
@@ -254,7 +254,7 @@
       "id": "C020-COMP-008",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1536,
+      "line": 1544,
       "title": "Claude Code hook wiring",
       "content_hash": "sha256:81b4184f00b52d6e8dd668ffcaef7dd4dfee5522e0a6e84e257a446a7ce8be32"
     },
@@ -262,7 +262,7 @@
       "id": "C020-COMP-009",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1546,
+      "line": 1554,
       "title": "Text check of the gate commands",
       "content_hash": "sha256:c85b3d09f6aa003dd7209292eb9f1c3546fc3299be0d87d93074d81ef04f9a0e"
     },
@@ -270,7 +270,7 @@
       "id": "C020-COMP-010",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1556,
+      "line": 1564,
       "title": "Clock verb",
       "content_hash": "sha256:8dac9460cf43caef2d4692a86bf8761ee73c74ac07eb4aeca0d5d8020ffc03ee"
     },
@@ -278,7 +278,7 @@
       "id": "C020-COMP-011",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1566,
+      "line": 1574,
       "title": "Contract mirror tests",
       "content_hash": "sha256:6dd485d5d9496e0ecf6d970cdcc582d1c796f41cff2e70399566c1addd929cf2"
     },
@@ -286,7 +286,7 @@
       "id": "C020-COMP-012",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1576,
+      "line": 1584,
       "title": "Shell corpus and replay reports",
       "content_hash": "sha256:8ed7612d7f278bed1d33a080411310de9b646a27892aa6c3d8e120c71d5de3c6"
     },
@@ -294,7 +294,7 @@
       "id": "C020-COMP-013",
       "type": "COMP",
       "file": "10-spec/spec.md",
-      "line": 1586,
+      "line": 1594,
       "title": "Claude Code eval runner",
       "content_hash": "sha256:fe3ada93b4cb5a770a7eda73f715eefde8eff908ede5d9d48e43141f2ccbc755"
     },
@@ -302,7 +302,7 @@
       "id": "C020-CON-01",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1424,
+      "line": 1432,
       "title": "One home for the prefix and the host markers",
       "content_hash": "sha256:b7b4c8ebfb0c92290d8ea73f3486c9e6016cb0816988551736820714233628f6"
     },
@@ -310,7 +310,7 @@
       "id": "C020-CON-02",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1429,
+      "line": 1437,
       "title": "A host's MCP tool is a key of `tools`",
       "content_hash": "sha256:46038df33a7f7d537c128287d31e0a5f93b2fa288b8f0f7c19358d4babcd2344"
     },
@@ -318,7 +318,7 @@
       "id": "C020-CON-03",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1434,
+      "line": 1442,
       "title": "The schedule guard judges Architect agents only, and fails closed for faults inside the command",
       "content_hash": "sha256:98e4ffd7245705bed3f80981716254bc42b613df883925f07985d16bd2d7aa00"
     },
@@ -326,7 +326,7 @@
       "id": "C020-CON-04",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1439,
+      "line": 1447,
       "title": "No tool that delivers a later prompt without the hook",
       "content_hash": "sha256:89cfedae0c6cac98c288cab82f363a8c5de36d3752a27bbdcf93364c2ddd35f7"
     },
@@ -334,7 +334,7 @@
       "id": "C020-CON-05",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1444,
+      "line": 1452,
       "title": "The text check refuses before the first read and write",
       "content_hash": "sha256:8274fcac3fc3736517746d5248bfd214059386a6032b3ebcc4269ea05fee07b0"
     },
@@ -342,7 +342,7 @@
       "id": "C020-CON-06",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1449,
+      "line": 1457,
       "title": "The host difference stands only in the wiring sections",
       "content_hash": "sha256:aaabb1555e1caa51c914116b207fba0189b14085288d181eee50bb89e3734ff3"
     },
@@ -350,7 +350,7 @@
       "id": "C020-CON-07",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1454,
+      "line": 1462,
       "title": "Rows of this file that the mirror test reads",
       "content_hash": "sha256:875f21cbc3288bf7cac5adc12e76f097aeea1e2e298785a78b603144c8b7d268"
     },
@@ -358,7 +358,7 @@
       "id": "C020-CON-08",
       "type": "CON",
       "file": "10-spec/spec.md",
-      "line": 1459,
+      "line": 1467,
       "title": "The clock verb writes nothing and changes no guard",
       "content_hash": "sha256:344ebb0d8ac63adfc50d158a1bc8634e042f01264cfcd3ae2c8b7d3aa01cedf4"
     },
@@ -510,7 +510,7 @@
       "id": "C020-IF-001",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1016,
+      "line": 1023,
       "title": "Conductor row A0 (delta to C001-IF-09)",
       "content_hash": "sha256:a47de38a6f7964d88d519aa7d6a47a6db8234959c5c2acd63b6b2288989c5072"
     },
@@ -518,7 +518,7 @@
       "id": "C020-IF-002",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1037,
+      "line": 1044,
       "title": "Usage tool name, target tables and gap rows (delta to C002-IF-001)",
       "content_hash": "sha256:aad857b5c52e697832d8a880fac1499677e6d571ca3345af42715aef912d8700"
     },
@@ -526,7 +526,7 @@
       "id": "C020-IF-003",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1096,
+      "line": 1103,
       "title": "The prefix and the known host markers",
       "content_hash": "sha256:e179ab87fd0fded7c86d99f97e4e573b9c202b1b850b9f7604eea3c1869486df"
     },
@@ -534,7 +534,7 @@
       "id": "C020-IF-004",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1146,
+      "line": 1153,
       "title": "The `CronCreate` hook (delta to C001-IF-07 §1, §2 and §4)",
       "content_hash": "sha256:8f9396d239bb4c452158f9ed1a63e72f39481f0d6746ed30a6b75f3c5ec540d5"
     },
@@ -542,7 +542,7 @@
       "id": "C020-IF-005",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1243,
+      "line": 1250,
       "title": "sdd CLI: `now`, `guard-schedule` and the marked text (delta to C001-IF-01 and C004-IF-001)",
       "content_hash": "sha256:59a9a55186eb0433e9e57e3fb27bba7c365adcddaeeab9da94881c292bcfd91e"
     },
@@ -550,15 +550,15 @@
       "id": "C020-IF-006",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1312,
+      "line": 1319,
       "title": "P-01's answer per host, and the reply without a usable question tool (delta to C001-IF-05 `questions.md` §3)",
-      "content_hash": "sha256:92dd6a771decb5076ed9e350799f675076f4ef060affe25f9086d39aa315cb47"
+      "content_hash": "sha256:021a5f9da8cebd5394a29e4992b77625419caa54822661d6d7ba938e03932c00"
     },
     {
       "id": "C020-IF-007",
       "type": "IF",
       "file": "10-spec/spec.md",
-      "line": 1396,
+      "line": 1404,
       "title": "Eval runner: a second prompt in one Claude Code session (delta to C002-IF-010 §2)",
       "content_hash": "sha256:78e8bedcf20ac127c5954a58a8b0f6a8a7414f2d5678064576308070dbdf233b"
     },
@@ -925,7 +925,7 @@
       "file": "20-plan/plan.md",
       "line": 899,
       "title": "Manual live records on the plugin built at X",
-      "content_hash": "sha256:528aea4d95d79b40bb9da6ff3f81c40f61a57182ad04d5c7796b107783969fd4"
+      "content_hash": "sha256:d817aaa0032cd9217e038d151f67b8e29664d075fdf892502761f1bd6ec9594f"
     },
     {
       "id": "C020-T-015",
@@ -1635,7 +1635,7 @@
       "id": "C020-TS-134",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 841,
+      "line": 848,
       "title": "the conductor of the <package> names the purposes and the form of a job and what it does when its own job fires",
       "content_hash": "sha256:bf1fcbcf6eb5a12d7682c58c7f6d0bd1842b6449e9bb8ac56dea663162efc130"
     },
@@ -1643,7 +1643,7 @@
       "id": "C020-TS-135",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 859,
+      "line": 866,
       "title": "the conductor's job for a <job>",
       "content_hash": "sha256:494e7e312d75c320c2513a486cfb856049369414a32839773e9a4a2a7b031072"
     },
@@ -1651,7 +1651,7 @@
       "id": "C020-TS-136",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 877,
+      "line": 884,
       "title": "a job for another purpose is not scheduled",
       "content_hash": "sha256:654549facfd1ab4e711c8c37442ee95d3ed87016d7df99253cf72d072214ff91"
     },
@@ -1675,7 +1675,7 @@
       "id": "C020-TS-139",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 888,
+      "line": 895,
       "title": "revise spec: 10-spec in revision, 20-plan stale, and a Gate log row with the reason",
       "content_hash": "sha256:07c74b0b9069b44a6e4bdb173169b18ef4ae371479c961478b619ee519b18726"
     },
@@ -1949,13 +1949,33 @@
     },
     {
       "from": "C020-AC-111.1",
+      "to": "C020-DOD-012",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-111.1",
       "to": "C020-TS-131",
       "relation": "references"
     },
     {
       "from": "C020-AC-111.1",
       "to": "C020-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-111.1",
+      "to": "C020-TS-133",
       "relation": "scenario-of"
+    },
+    {
+      "from": "C020-AC-111.1",
+      "to": "C020-TS-135",
+      "relation": "references"
+    },
+    {
+      "from": "C020-AC-111.1",
+      "to": "C020-TS-138",
+      "relation": "references"
     },
     {
       "from": "C020-AC-112.1",
