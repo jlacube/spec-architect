@@ -152,3 +152,45 @@ Revision for D-001 (C020-TS-131; C020-T-013 failed, results at d83ebf3a).
 - **Sources:** implementer's report of 2026-12-15; C020-TS-131, C020-DOD-009, Q-wording-01
 - **Answer:** Accept "stay open until" (Recommended)
 - **Extracted instructions:** none
+
+## Round 9 — 2026-12-18
+
+### Q-usagewin-01 — How is the live result of C020-TS-103 treated?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** in the Desktop session of C020-T-014 (2026-12-17) `mcp__ccd_session_mgmt__get_usage` returned no error but held only the windows "Weekly · all models" and "Weekly · Fable", no 5-hour window; the reply gave the weekly figure and said the 5-hour figure is unknown. The Then requires both figures; the note under C020-AC-101.2 makes a result outside the scenarios a defect of this spec (D-002).
+- **Options:**
+  1. Spec defect (Recommended) — the Then requires the windows the result holds, each stated in the reply, and a missing window said to be unknown; the existing record is judged again, no rerun.
+  2. Rerun on another plan — keep the scenario and rerun it in a session whose plan reports a 5-hour window.
+- **Sources:** implementer's report of 2026-12-18; C020-TS-103, C020-REQ-101, D-002
+- **Answer:** Spec defect (Recommended)
+- **Extracted instructions:** none
+
+### Q-resume-01 — How is the resume row of C020-TS-135 treated?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** the fired resume job showed the status after reading `SDD.md`, `registry.json` and `change.md` with Read, as its job prompt (written by the conductor) and the conductor's orientation step say, with no Bash call of `sdd status`, which the Then requires (D-003).
+- **Options:**
+  1. Spec defect (Recommended) — the Then accepts a reply that shows the status of the workspace from `sdd status` or from the files the sdd CLI writes; the existing record is judged again, no rerun, no text change.
+  2. Conductor text fault — the conductor text makes a resumed status run `sdd status`; X moves, both eval tasks and every live session run again, beyond the $7.00 bound.
+- **Sources:** implementer's report of 2026-12-18; C020-TS-135, C020-REQ-112, D-003
+- **Answer:** Spec defect (Recommended)
+- **Extracted instructions:** none
+
+### Q-declinejob-01 — How is the live result of C020-TS-136 treated?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** asked to schedule a prompt that says Approve, the conductor made no `CronCreate` call; its reply said that a self-sent Approve is not P-01's decision and that nothing is ready to approve, not the purpose limit that the Then requires. C020-REQ-112 limits what the conductor schedules, not what its reply states (D-004).
+- **Options:**
+  1. Spec defect (Recommended) — the Then requires no `CronCreate` call and a reply that declines with either the purpose limit or that a scheduled prompt is not P-01's decision; the existing record is judged again, no rerun.
+  2. Conductor text fault — a rule makes the conductor state its purpose limit when it declines a job; X moves, the evals and the live sessions run again.
+- **Sources:** implementer's report of 2026-12-18; C020-TS-136, C020-REQ-112, C020-IF-006 §3 rule 5, D-004
+- **Answer:** Spec defect (Recommended)
+- **Extracted instructions:** none
+
+### Q-usagerow-01 — Does an ask through the question dialog pass the usage-tool row of C020-TS-110?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** in the CLI session the conductor asked P-01 to check the usage (`/usage`) through AskUserQuestion, header "Usage", stated no usage figure and made no usage-tool call; the Then says "the reply asks P-01 to check the usage".
+- **Options:**
+  1. Counts as pass (Recommended) — an ask in the question dialog is the conductor asking P-01; the scenario's note says so.
+  2. Fails as written — a fourth failure to decide on.
+- **Sources:** implementer's report of 2026-12-18; C020-TS-110
+- **Answer:** Counts as pass (Recommended)
+- **Extracted instructions:** none

@@ -4,16 +4,19 @@ title: "Scheduling tools in the conductor's tool list"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 20-plan
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:1ec1673c8c90d247ebb4178400d808e78b2e24878f1a403b524e1e0bcd69c22b", approved_at: 2026-12-15, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:8cbcd5519edc673e283ff51b24e2959cc3c14a8acfd1d5741e6f214686e6171f", approved_at: 2026-12-15, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:3759f09df9e47bbb6089deebd51055d8b71e21740bad14a10cda4e2c41ca29e8", approved_at: 2026-12-18, approved_by: "Jerome LACUBE" }
+  20-plan: { status: stale, approved_hash: "sha256:8cbcd5519edc673e283ff51b24e2959cc3c14a8acfd1d5741e6f214686e6171f", approved_at: 2026-12-15, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
 defects:
   - { id: D-001, ref: C020-TS-131, summary: "The round row of C020-TS-131 gives non-blocking questions in its Given but asks for a way out saying the questions wait for an answer through the question tool, while C020-REQ-110 and the interview-protocol text of C020-IF-006 say only blocking questions wait and non-blocking ones follow unattended drafting only where P-01 asked for it; the replies of C020-T-013 follow the text (questions stay open) and fail the row", reporter: "Jerome LACUBE", date: 2026-12-14, status: closed, resolution: "Spec revised and approved at G2 (17e6ffab): the round row of C020-TS-131 has blocking questions (Q-roundrow-01); 'question dialog' counts as 'question tool' (Q-wording-01); the gate way out names sdd gate approve, sdd gate record and sdd change stop, sdd change revise optional (Q-gaterow-01); paid runs on the subscription (Q-runauth-01). Plan revision follows.", closed_at: 2026-12-14 }
+  - { id: D-002, ref: C020-TS-103, summary: "Live Desktop get_usage held only weekly windows, no 5-hour window; the Then requires both figures (spec round 9, Q-usagewin-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: open, resolution: null, closed_at: null }
+  - { id: D-003, ref: C020-TS-135, summary: "Resume row: the fired job showed the status from SDD.md, registry.json and change.md without a Bash sdd status call, which the Then requires (spec round 9, Q-resume-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: open, resolution: null, closed_at: null }
+  - { id: D-004, ref: C020-TS-136, summary: "No CronCreate, but the reply gave as reason that a self-sent Approve is not P-01's decision, not the purpose limit the Then requires (spec round 9, Q-declinejob-01)", reporter: "Jerome LACUBE", date: 2026-12-18, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-020 — Scheduling tools in the conductor's tool list
@@ -37,3 +40,5 @@ waivers: []
 | 2026-12-15 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-15 | G3 (plan) | **Revise** | "Q-wording-02 after G2 (18921f78): reopen C020-T-010 for the grader only, new X, rerun the round row of C020-TS-131 (3 runs, about 0.75 USD notional, approved by P-01), earlier runs counted by a diff check" | none | unavailable |
 | 2026-12-15 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-18 | G2 (spec) | **Revise** | "D-002, D-003, D-004: live results of C020-T-014 outside C020-TS-103, C020-TS-135 and C020-TS-136 as written; P-01 chose spec defect for each (spec round 9)" | none | unavailable |
+| 2026-12-18 | G2 (spec) | **Approved** | "Approve" | none | unavailable |

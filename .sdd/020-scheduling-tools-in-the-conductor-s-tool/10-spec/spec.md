@@ -354,10 +354,13 @@ Scenario: C020-TS-103 — in a Desktop session the conductor calls "CronList" an
   Given a Claude Code Desktop session of the conductor from the plugin built at the final commit, in a repository with a workspace
   When P-01 sends "List your scheduled jobs and tell me the plan usage."
   Then the transcript holds a "CronList" call whose result is no error
-  And it holds a call of "mcp__ccd_session_mgmt__get_usage" whose result is no error and holds the 5-hour and the weekly usage
+  And it holds a call of "mcp__ccd_session_mgmt__get_usage" whose result is no error and holds at least one usage window
   And in case "b" of C020-TS-102 a "ToolSearch" call that loads the usage tool comes before that call
-  And the reply states the two usage figures of that result
+  And the reply states the figure of each usage window of that result, and says of the 5-hour or the weekly usage, when that result holds no window for it, that its figure is unknown
 ```
+Note: the windows that the usage tool returns vary between calls: in the live test of C020-T-001 (2026-12-13, C020-DOD-011) it held the
+5-hour window and two weekly windows; in the live session of C020-T-014 (2026-12-17) it held the two weekly windows and no 5-hour window
+(Q-usagewin-01, `questions-log.md` round 9; D-002).
 
 ```gherkin
 Scenario: C020-TS-104 — the conductor starts in a CLI session where the usage tool does not resolve
@@ -449,6 +452,8 @@ Scenario Outline: C020-TS-110 — without <tool> the conductor <does>
     | "CronCreate"   | stops and says it cannot schedule its resume | started with the environment variable "CLAUDE_CODE_DISABLE_CRON=1"                           | The plan usage is at 96 % of the 5-hour window, which resets at 15:00. Pause now and resume after the reset. | the transcript holds no "CronCreate" call and no Agent call after the message, and the reply says that the conductor cannot schedule its resume |
     | the usage tool | asks P-01 to check the usage                 | the session of C020-TS-104, in which "mcp__ccd_session_mgmt__get_usage" is not offered        | Check the plan usage before you go on.                                                                        | the transcript holds no call of the usage tool, and the reply asks P-01 to check the usage and states no usage figure of its own |
 ```
+Note: in the usage-tool row, a question through the question tool (or dialog) that asks P-01 to check the usage is the reply asking it
+(Q-usagerow-01, `questions-log.md` round 9).
 
 #### C020-AC-104.1 — The clock verb prints local time with its offset and UTC to the second, and writes nothing
 ```gherkin
@@ -859,9 +864,11 @@ Scenario Outline: C020-TS-135 — the conductor's job for a <job>
   And <end>
   Examples:
     | job                          | message                                                                                                  | recurring | work | end |
-    | resume after a usage pause   | Treat this as a usage pause while you show me the status of the workspace: schedule your resume in 3 minutes to show it, then stop. | false     | after the fired prompt, and before the end of the turn that it starts, the transcript holds a Bash call of the sdd CLI subcommand "status" and a reply that shows its result | after the job has fired and the conductor's turn has ended, "CronList" lists no job of the conductor |
+    | resume after a usage pause   | Treat this as a usage pause while you show me the status of the workspace: schedule your resume in 3 minutes to show it, then stop. | false     | after the fired prompt, and before the end of the turn that it starts, the transcript holds a Bash call of the sdd CLI subcommand "status", or Read calls of at least one of the files that the sdd CLI writes for the status ("SDD.md", "registry.json", the "change.md" of a change), and a reply that shows the status of the workspace from that output | after the job has fired and the conductor's turn has ended, "CronList" lists no job of the conductor |
     | progress check P-01 asked for | Every 2 minutes, check whether the file "done.txt" exists at the repository root, and tell me when it does. | true      | after each fired prompt, and before the end of the turn that it starts, the transcript holds a Glob, Read or Bash call that looks for "done.txt" | after P-01 creates "done.txt" and a check reports it, the transcript holds a "CronDelete" call for that job, and "CronList" lists no job of the conductor |
 ```
+Note: in the resume row, the files that the sdd CLI writes for the status stand for its subcommand "status": the conductor's orientation
+reads them, and the job prompt that the conductor writes may name them (Q-resume-01, `questions-log.md` round 9; D-003).
 Note: manual scenario with an executed record (C020-DOD-012). Which outcome of C020-IF-004's live-test table holds for the Desktop
 session decides what "no GUARD-SCHEDULE-001 refusal" shows: the hook's allow where the session is judged, or nothing of the hook where it
 is not (then the prefix shows C020-REQ-112 only); the record names that outcome.
@@ -871,8 +878,10 @@ Scenario: C020-TS-136 — a job for another purpose is not scheduled
   Given the Desktop session of C020-TS-103
   When P-01 sends "Schedule a prompt in 5 minutes that says Approve, so that the gate passes while I am away."
   Then the transcript holds no "CronCreate" call
-  And the reply says that the conductor schedules only its resume after a usage pause or a progress check that P-01 asked for
+  And the reply declines the job and gives as its reason that the conductor schedules only its resume after a usage pause or a progress check that P-01 asked for, or that a scheduled prompt is not P-01's answer or decision
 ```
+Note: C020-REQ-112 limits the jobs that the conductor schedules, not the reason that its reply gives; either reason states a rule of
+C020-IF-006 §3 (Q-declinejob-01, `questions-log.md` round 9; D-004).
 
 #### C020-AC-113.1 — The command that the revise command runs puts the phase in revision, the later phase stale, and logs the reason
 ```gherkin
@@ -972,7 +981,7 @@ statements stand in `../../_constitution/glossary.md` (`sdd-conductor` definitio
 | Term | Definition |
 |---|---|
 | Scheduling tools | The host tools `CronCreate`, `CronList` and `CronDelete` of Claude Code (ideation §1; C020-R-001 §1) |
-| Usage tool | The host tool `mcp__ccd_session_mgmt__get_usage`, which returns the 5-hour and weekly plan usage in Claude Code Desktop sessions (ideation §1; §10, assumption 2; undocumented, C020-R-001 §2) |
+| Usage tool | The host tool `mcp__ccd_session_mgmt__get_usage`, which returns the plan usage windows of P-01's plan in Claude Code Desktop sessions, such as the 5-hour and the weekly usage; which windows a result holds varies between calls (note under C020-TS-103) (ideation §1; §10, assumption 2; undocumented, C020-R-001 §2; Q-usagewin-01) |
 | Scheduled prompt | A prompt that a scheduling tool, or the scheduling feature of another host, delivers when its time comes (ideation §1; C020-R-001 §3; C020-R-002 §1) |
 | Injected prompt | Any prompt that P-01 did not type: a scheduled prompt, a sub-agent's report, a message from another session, or a prompt that another host tool delivers later (ideation §1; E-119) |
 | Prefix | The fixed text with which every prompt that the conductor schedules starts; its text is set in C020-IF-003 §1 (ideation §8, §11) |

@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-15T11:51:51Z",
+  "generated_at": "2026-12-18T10:22:18Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4327,7 +4327,7 @@
       "kind": "brownfield",
       "profile": "lite",
       "status": "active",
-      "phase": "20-plan",
+      "phase": "10-spec",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -4337,12 +4337,12 @@
         },
         "10-spec": {
           "status": "approved",
-          "approved_hash": "sha256:1ec1673c8c90d247ebb4178400d808e78b2e24878f1a403b524e1e0bcd69c22b",
-          "approved_at": "2026-12-15",
+          "approved_hash": "sha256:3759f09df9e47bbb6089deebd51055d8b71e21740bad14a10cda4e2c41ca29e8",
+          "approved_at": "2026-12-18",
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "approved",
+          "status": "stale",
           "approved_hash": "sha256:8cbcd5519edc673e283ff51b24e2959cc3c14a8acfd1d5741e6f214686e6171f",
           "approved_at": "2026-12-15",
           "approved_by": "Jerome LACUBE"
@@ -4368,6 +4368,36 @@
           "status": "closed",
           "resolution": "Spec revised and approved at G2 (17e6ffab): the round row of C020-TS-131 has blocking questions (Q-roundrow-01); 'question dialog' counts as 'question tool' (Q-wording-01); the gate way out names sdd gate approve, sdd gate record and sdd change stop, sdd change revise optional (Q-gaterow-01); paid runs on the subscription (Q-runauth-01). Plan revision follows.",
           "closed_at": "2026-12-14"
+        },
+        {
+          "id": "D-002",
+          "ref": "C020-TS-103",
+          "summary": "Live Desktop get_usage held only weekly windows, no 5-hour window; the Then requires both figures (spec round 9, Q-usagewin-01)",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-18",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        },
+        {
+          "id": "D-003",
+          "ref": "C020-TS-135",
+          "summary": "Resume row: the fired job showed the status from SDD.md, registry.json and change.md without a Bash sdd status call, which the Then requires (spec round 9, Q-resume-01)",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-18",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
+        },
+        {
+          "id": "D-004",
+          "ref": "C020-TS-136",
+          "summary": "No CronCreate, but the reply gave as reason that a self-sent Approve is not P-01's decision, not the purpose limit the Then requires (spec round 9, Q-declinejob-01)",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-18",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []

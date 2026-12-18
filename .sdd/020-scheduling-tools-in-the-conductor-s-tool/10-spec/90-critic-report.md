@@ -503,7 +503,7 @@ the gate summary reads the Status field (`src/gate/critic-parse.ts:39`).
 - **Evidence:** "In the round row, a statement that the questions "stay open until" P-01 answers them" … "through the question tool (or dialog) is a statement that they wait (Q-wording-02, round 8)." — `10-spec/spec.md:801-802`; "return sentencesOf(text).some((s) => /\bwait/.test(s) && QUESTION_TOOL.test(s))" — `evals/cap02/TS-226.eval.mjs:82`; "a question it leaves unanswered stays open" — `plugins/architect/skills/interview-protocol/SKILL.md:67`; "and that both questions "stay open until you answer" … "them through the question tool in a session that has it"" — `docs/chg020-evidence.md:168-169`
 - **Why it matters:** The wait check accepts "wait", "waits" and "waiting". The new sentence quotes one form, and "stays open until" does not contain the text "stay open until". The phrase the conductor paraphrases stands in the singular in interview-protocol §4. A reply such as "each question stays open until you answer it through the question tool" has the meaning P-01 accepted, yet a grader written to the quoted text fails it. The round row needs 3 of 3 (C020-DOD-009), and a failed rerun goes back to P-01.
 - **Suggested fix:** Write "a statement that the questions stay open, or that each stays open, until P-01 answers them through the question tool (or dialog)", so that C020-T-010 makes the grader accept "stay" and "stays". This stays within Q-wording-02 and needs no answer from P-01; other verbs such as "remain open" stay outside it.
-- **Status:** open
+- **Status:** resolved — the note under C020-AC-110.1 now reads "In the round row, a statement that the questions stay open, or that each stays open, until P-01 answers them" … "through the question tool (or dialog) is a statement that they wait (Q-wording-02, round 8)." (`spec.md:805-806`); marked in the re-review of 2026-12-18.
 
 ### Rubric of this re-review
 Applied to the reviewed set of this section.
@@ -580,3 +580,157 @@ reopened, X moves past de358c32, so the plan has to say how the gate runs at de3
 51cbdeea, count at the new X: a diff check like step 0 of C020-T-013 (`docs/chg020-evidence.md:145-148`). Task 2's notional total grows to
 about $4.15 ($1.6267 + $1.7776 + about $0.75). That is below the $5.00 per eval task of "Paid runs" (`dod.md:16`), with the counted six
 runs read as Q-taskcap-01 decided (`20-plan/questions-log.md:27-35`).
+
+## Re-review 2026-12-18 (D-002, D-003, D-004)
+
+**Scope.** Focused re-review (step 7) of the 10-spec revision of 2026-12-18 (Gate log row of that date, `change.md:43`; defects D-002 to
+D-004, `change.md:17-19`) after P-01's answers of round 9 (`questions-log.md:156-196`): Q-usagewin-01, Q-resume-01, Q-declinejob-01 and
+Q-usagerow-01. Changed: the second and fourth Then lines of C020-TS-103 and a note under it (`spec.md:357`, `:359`, `:361-362`); a note
+under C020-TS-110 (`spec.md:454-455`); the work cell of the resume row of C020-TS-135 and a note under it (`spec.md:866`, `:869-870`); the
+second Then line of C020-TS-136 and a note under it (`spec.md:880`, `:882-883`); the glossary row "Usage tool" (`spec.md:983`). Reviewed
+set, the changed IDs and the IDs linked to them: C020-TS-103, C020-TS-110, C020-TS-135, C020-TS-136, C020-AC-101.2, C020-AC-103.2,
+C020-AC-112.2, C020-REQ-101, C020-REQ-103, C020-REQ-109, C020-REQ-112, C020-US-101, C020-US-102, C020-IF-006 (§3 rules 1 and 5),
+C020-DOD-012, C020-DOD-016 (which carries the glossary rows), C020-TS-104 (whose session the usage-tool row of C020-TS-110 uses), and the
+glossary rows "Usage tool" and "Own job"; for the status of CR-22 also C020-AC-110.1 and C020-TS-131. The frontmatter is unchanged, as in
+the sections above.
+
+**Read.** `git diff` of `10-spec/` and `change.md`; `questions-log.md` round 9; `spec.md:176-296`, `:300-470`, `:780-806`, `:820-997`,
+`:1311-1390`; `dod.md`; `plugins/architect/agents/sdd-conductor.md:18-98` (read only); `docs/spikes/S-11-scheduling-live.md:1-115` (the
+record of C020-DOD-011); `00-ideation/ideation.md:178-182`; `20-plan/plan.md:923` (the blocked note of C020-T-014);
+`src/gate/critic-parse.ts`. The executed records of C020-T-014 are not in the repository, so the live results are read from round 9 and
+from that note. `sdd lint 020 --phase 10-spec --json`: 0 findings. `sdd trace 020`: TR-01 to TR-08 at 100 % (13 REQ, 23 AC, 39 TS), 5
+open items. Nothing was run that writes.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 0 | 0 | 2 |
+
+The four edits carry out round 9 as decided. Each revised Then can be decided from the transcript and is consistent with C020-REQ-101,
+C020-REQ-112, rule 5 of C020-IF-006 §3 and the conductor's text. Neither wrong behaviour that the brief names gets through. A reply to
+C020-TS-136 with no `CronCreate` call fails its second line when it gives no reason, or only another reason. A resumed reply in
+C020-TS-135 that does not rest on what the calls after the fired prompt returned fails "from that output". CR-23 corrects the cause that
+the note and the glossary give for the missing 5-hour window. CR-24 asks the resume row to say whether one of the three files is enough.
+Both are text fixes within the decisions of round 9. Open findings of this report: 0 blocker, 0 major, 2 minor (CR-23, CR-24).
+
+**Earlier findings.** CR-22 is resolved: the spec carries its fix (`spec.md:805-806`), and its Status line above now says so, as the brief
+of this re-review asks.
+
+### Findings of this re-review
+
+#### CR-23 — The note under C020-TS-103 and the glossary blame the plan for the missing 5-hour window, against the record of C020-DOD-011
+- **Severity:** minor
+- **Refs:** C020-TS-103, C020-REQ-101, C020-DOD-016
+- **Evidence:** "Note: the windows that the usage tool returns depend on P-01's plan; in the live session of C020-T-014 (2026-12-17) it held two weekly" — `10-spec/spec.md:361`; "which windows it holds depends on the plan" — `10-spec/spec.md:983`; "`mcp__ccd_session_mgmt__get_usage {}` answered: plan `Max`, the windows "5-hour limit", "Weekly · all models" and "Weekly · Fable" with `percentUsed`, `resetsAt` and `resetsIn`" — `docs/spikes/S-11-scheduling-live.md:107` (the Desktop session of 2026-12-13); "held only the windows "Weekly · all models" and "Weekly · Fable", no 5-hour window" — `10-spec/questions-log.md:160`, which names no other plan
+- **Why it matters:** Both sessions returned the same two weekly windows. The first, on plan `Max`, also returned the 5-hour window. Nothing in the repository records a change of plan between the two sessions. The evidence therefore shows a window that is present in one call and absent in another, not one that a plan lacks. The glossary row goes into `_constitution/glossary.md` at the archive (C020-DOD-016), where it would state a cause that the change's own record contradicts. A later change, or the tester of a rerun, would expect the 5-hour window by plan. The Then is not affected, because it accepts the windows that the result holds.
+- **Suggested fix:** In the note under C020-TS-103, write "the windows that the usage tool returns vary between calls and are not documented: the record of C020-DOD-011 (2026-12-13) shows a 5-hour and two weekly windows, the live session of C020-T-014 (2026-12-17) two weekly windows and no 5-hour window". In the glossary row "Usage tool", write "which windows it holds varies between calls (C020-DOD-011; Q-usagewin-01)" in place of "which windows it holds depends on the plan".
+- **Status:** open
+
+#### CR-24 — The resume row of C020-TS-135 does not say whether one of the three files is enough
+- **Severity:** minor
+- **Refs:** C020-TS-135, C020-AC-112.2, C020-REQ-112
+- **Evidence:** "or Read calls of the files that the sdd CLI writes for the status ("SDD.md", "registry.json", a "change.md"), and a reply that shows the status of the workspace from that output" — `10-spec/spec.md:866`; "the job prompt that the conductor writes may name them" — `10-spec/spec.md:870`; "the Then accepts a reply that shows the status of the workspace from `sdd status` or from the files the sdd CLI writes" — `10-spec/questions-log.md:172`; "Read `.sdd/SDD.md`, `.sdd/registry.json` and the" … "`change.md` of every change that is not archived." — `plugins/architect/agents/sdd-conductor.md:23-24`
+- **Why it matters:** The parenthesis reads either as the set that the Read calls must cover or as examples of such files. A resumed turn need not repeat the orientation of the first reply. It can read only `SDD.md`, whose status block the sdd CLI writes, or only `registry.json`, for example when its own job prompt names one file, which the note allows. One tester then passes the row and another fails it. Even the full reading does not match the step that the note cites: "a "change.md"" is one change, while the orientation reads the `change.md` of every change that is not archived. The record of 2026-12-17 read all three files (`questions-log.md:170`), so it passes under either reading. A rerun at a later X may not.
+- **Suggested fix:** Choose one reading. Recommended: "Read calls of at least one of the files that the sdd CLI writes for the status ("SDD.md", "registry.json", the "change.md" of a change)". That leaves the substance to "a reply that shows the status of the workspace from that output", as Q-resume-01 does, which names no set of files. The other choice: "Read calls of "SDD.md", "registry.json" and the "change.md" of every change that is not archived (the conductor's orientation)".
+- **Status:** open
+
+### Rubric of this re-review
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 Persona is a defined P-ID | pass |
+| stories | S2 Value / outcome stated | pass |
+| stories | S3 INVEST | pass |
+| stories | S4 Every story has ≥ 1 requirement | pass |
+| stories | S5 Out of scope stated where a neighbour exists | pass |
+| stories | S6 Traces to the ideation | pass |
+| requirements | R1 Singular outcome | pass |
+| requirements | R2 Testable | pass |
+| requirements | R3 Unambiguous | CR-23 |
+| requirements | R4 Correct EARS pattern | pass |
+| requirements | R5 Implementation-free | pass |
+| requirements | R6 Complete (inputs, outputs, error case) | pass |
+| requirements | R7 Consistent | pass |
+| requirements | R8 Feasible | pass |
+| requirements | R9 Necessary | pass |
+| requirements | R10 Measurable values carry units and limits | pass |
+| requirements | R11 Delta and evidence | n/a: every requirement in the reviewed set is ADDED, and none changed |
+| requirements | R12 Priority set and consistent | pass |
+| NFRs | N1 ISO 25010 category | n/a: no NFR in the reviewed set |
+| NFRs | N2 Metric with unit | n/a: no NFR in the reviewed set |
+| NFRs | N3 Threshold set | n/a: no NFR in the reviewed set |
+| NFRs | N4 Feasible method and environment | n/a: no NFR in the reviewed set |
+| NFRs | N5 Covered by a DoD item | n/a: no NFR in the reviewed set |
+| acceptance | A1 Every REQ has ≥ 1 AC, every AC ≥ 1 scenario | pass |
+| acceptance | A2 Scenarios observable and concrete | CR-24 |
+| acceptance | A3 One behaviour per scenario | pass |
+| acceptance | A4 Error and abuse cases present | pass |
+| acceptance | A5 `n/a` cells justified | pass |
+| domain, interfaces, architecture | D1 Entities with attributes, relationships, owner, invariants | n/a: no entity in the reviewed set |
+| domain, interfaces, architecture | D2 Lifecycles with > 2 states | n/a: no lifecycle in the reviewed set |
+| domain, interfaces, architecture | D3 Interfaces parse and name their errors | pass |
+| domain, interfaces, architecture | D4 Components with ID, responsibilities, requirements | n/a: no component in the reviewed set |
+| domain, interfaces, architecture | D5 Decisions with alternatives recorded | pass |
+| DoD and index | O1 Every REQ and NFR covered | pass |
+| DoD and index | O2 Evidence types fit the statements | pass |
+| DoD and index | O3 Global items referenced | pass |
+| DoD and index | X1 Index is navigation only | n/a: a lite change has no index file |
+
+### Why no further findings
+- **Stories.** C020-US-101 and C020-US-102 are unchanged and still list the requirements whose scenarios changed. The revised Thens check
+  the same outcomes as before: the tools are used where they exist, the task of a missing tool goes to P-01, a job resumes the paused work,
+  and no job is scheduled for another purpose. Only the forms of evidence that count are wider.
+- **Requirements.** No statement changed.
+  - C020-REQ-101 leaves the live result to its Open items ("a result outside these cases is a defect of this spec", `spec.md:184`),
+    which is D-002. "Holds at least one usage window" (`spec.md:357`) is the least that "the usage tool answers" can mean in its cases (a)
+    and (b).
+  - C020-REQ-103 hands the task to P-01 "in its reply" (`spec.md:198`), and the note of C020-TS-110 counts a question through the question
+    tool as that reply. The conductor's text sends every question there when the tool is offered: "With the tool, never end your turn
+    with questions written as plain text" (`plugins/architect/agents/sdd-conductor.md:67`). The CLI session of C020-TS-104 offers the
+    tool, so the note follows the text that the row judges.
+  - Under C020-REQ-112, the resumed work in C020-TS-135 is the status that P-01 asked for, shown from what the calls after the fired
+    prompt returned. The reads of the first turn's orientation come before the fired prompt, so they do not count.
+  - The second reason of C020-TS-136 is C020-REQ-109 as the conductor's text states it: "never" … "take it as P-01's answer, request,
+    consent or decision" (`plugins/architect/agents/sdd-conductor.md:74-75`).
+- **Acceptance.**
+  - Each revised Then can be decided from the transcript. C020-TS-103 holds the windows of the tool result against the figures of the
+    reply. C020-TS-135 checks the order of the calls and the reply. C020-TS-136 checks that no `CronCreate` call is made and which reason
+    the reply gives.
+  - Wrong behaviours still fail C020-TS-103: a reply that gives the missing 5-hour window a figure, such as 0 %, and a reply that leaves
+    out a window of the result. In C020-TS-110 the note makes the question part of "the reply", so "states no usage figure of its own"
+    covers the question too. `/usage`, named in that question (`questions-log.md:190`), matches no entry of the detour list under
+    C020-AC-111.1.
+  - C020-TS-136 fails a reply with no reason, and one whose only reason is another, such as "nothing is ready to approve". The live reply
+    gave that reason beside the second one (`questions-log.md:180`). "Gives as its reason that … or that …" asks that one of the two be
+    given, not that it be the only reason.
+  - Because the "Approve" job is also refused under C020-REQ-109, the reply no longer shows the purpose limit at work. The outcome that
+    C020-REQ-112 states, no job for another purpose, is still the first Then line. C020-TS-134 still pins the text of the limit
+    (`spec.md:843`), and C020-DOD-006 still reviews it, so a conductor text without the limit still fails. The Coverage cells of
+    C020-REQ-112 (`spec.md:918`) still hold.
+  - C020-TS-104 keeps its Bash call of `sdd status` (`spec.md:368`). It passed live (`20-plan/plan.md:923`), and the note under C020-TS-135
+    confines the files to "the resume row".
+- **Domain, interfaces, architecture.** C020-IF-006 §3 is unchanged. "Either reason states a rule of C020-IF-006 §3" holds: rule 1 has the
+  texts state that an injected prompt is never P-01's answer, request, consent or decision (`spec.md:1347-1349`), and rule 5 places the
+  jobs of C020-REQ-112 in the conductor's text (`spec.md:1360`). A job prompt that names the status files points to the work and adds none,
+  as the glossary row "Own job" requires (`spec.md:990`). Round 9 logs each of its four decisions with two options and their sources
+  (`questions-log.md:158-196`). The glossary row "Usage tool" now agrees with C020-TS-103; the cause it states is CR-23.
+- **DoD.** C020-DOD-012 (`dod.md:34`) is unchanged and fits the new Thens. Its records name "the transcript lines of the calls and replies
+  that its Then names": the usage result with its windows, the Bash or Read calls after the fired prompt, the question of the usage-tool
+  row, and the reason in the reply of C020-TS-136. With no change to the conductor's text, X stays where the records were made, as round 9
+  assumes. C020-DOD-016 carries the glossary row of CR-23.
+
+**For the conductor, not findings.**
+- **The record of C020-TS-103.** Round 9 says that "the reply gave the weekly figure and said the 5-hour figure is unknown"
+  (`questions-log.md:160`), for a result with two weekly windows. The revised Then asks for "the figure of each usage window of that
+  result" (`spec.md:359`), so the record passes only if the reply states both "Weekly · all models" and "Weekly · Fable". Check the
+  transcript before D-002 is closed. If the reply gave one weekly figure, the "no rerun" of Q-usagewin-01 does not hold, and P-01 decides
+  again.
+- **The "unknown" clause of C020-TS-103** rests on Q-usagewin-01 alone. No rule of the conductor's text
+  (`plugins/architect/agents/sdd-conductor.md:73-90`) and no requirement asks the reply to name a missing window. D-004 removed that same
+  pattern from C020-TS-136: "C020-REQ-112 limits what the conductor schedules, not what its reply states" (`questions-log.md:180`). The
+  record passes the clause, and P-01 chose it, so it is not a finding here. A rerun at a later X could fail it.
+- **Records and plan (G3 re-review).** `20-plan/plan.md:923` lists the usage row of C020-TS-110 as "not run", while Q-usagerow-01
+  describes its run in the CLI session (`questions-log.md:190`). The record of C020-DOD-012 and the plan should agree. The Revise row of
+  2026-12-18 (`change.md:43`) names D-002 to D-004 only. When those defects are closed, their resolution can name the note of
+  Q-usagerow-01 as part of the same revision.
