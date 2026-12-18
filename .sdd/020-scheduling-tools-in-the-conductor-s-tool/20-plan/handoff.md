@@ -116,6 +116,12 @@ three after the Done when list of the task.
 - **Reopened after Q-wording-02:** C020-T-010 a second time, for the grader only. Run `sdd task set C020-T-010 --status in-progress`,
   then after its commit `--status done --commit <sha>` with a note of the rework; that commit is X. C020-T-013 is `blocked`; set it
   `in-progress` when its round-row rerun starts at X ("Round-row rerun after Q-wording-02" in the task).
+- **After D-002 to D-004** (spec round 9, G2 `2ed61312`): C020-T-014 is `blocked`; set it `in-progress` for its step 5, the re-judgment of
+  the existing live records against the revised C020-TS-103, C020-TS-135 (resume row) and C020-TS-136, the note of C020-TS-110 (usage-tool
+  row) and the "Go ahead." part of the dismiss row of C020-TS-138. No new session, no spend, no code or text change, so X stays `48969ef6`.
+  A row that still fails, or a part with no transcript, goes back to the conductor. The reviews of C020-T-015 step 5 may run before
+  C020-T-014 is done, read only and uncommitted (exception to the order below); a fault they find goes to the conductor before any task
+  is reopened.
 - C020-T-012 and C020-T-013 report in their note the pass counts and the total cost of the task; C020-T-013 also reports the outcome of
   the diff checks and the version check of its step 0, the model and Claude Code version of the round runs, and the sum of its six
   counted runs beside the total of all its runs and the total of both eval tasks.
@@ -145,10 +151,9 @@ scheduling host; the behaviours of `C004-AC-310.1` in C020-AC-113.1 or named as 
 stays `todo`; CHG-004 resumes at `C004-T-020` as soon as C020-T-015 is done.
 
 ## Ordered task list
-Status after Q-wording-02 (2026-12-15): C020-T-001 to C020-T-012 done, the reworks after D-001 of C020-T-009, C020-T-010 and C020-T-011
-included; C020-T-010 reopened a second time for the grader only (its commit becomes X); C020-T-013 blocked until its round-row rerun at
-that X (gate row 3 of 3 and C020-TS-133 6 of 6 at `de358c32`, round row 0 of 3 on wording, `ff7b5769`); C020-T-014 to C020-T-016 to do.
-Next: the second rework of C020-T-010, then the round-row rerun of C020-T-013, then C020-T-014. The order below is unchanged.
+Status after D-002 to D-004 (2026-12-18): C020-T-001 to C020-T-013 done, X `48969ef6` (second rework of C020-T-010; C020-T-013 round row
+3 of 3 at X, `9d7f6ffd`); C020-T-014 blocked until its step 5, the re-judgment of the existing live records; C020-T-015 and C020-T-016 to
+do. Next: C020-T-014 step 5, then C020-T-015. The order below is unchanged.
 
 | # | Task | Title | File |
 |---|---|---|---|

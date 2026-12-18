@@ -2,7 +2,7 @@
 artifact: critic-report
 change: CHG-020
 phase: 20-plan
-reviewed_ids: all
+reviewed_ids: [C020-T-014, C020-T-015, C020-T-010, C020-TC-003, C020-TC-010, C020-TC-035, C020-TC-036, C020-TC-038, C020-TC-043, C020-TC-051, C020-TS-103, C020-TS-110, C020-TS-135, C020-TS-136, C020-TS-138, C020-AC-101.2, C020-AC-103.2, C020-AC-108.3, C020-AC-112.2, C020-DOD-006, C020-DOD-010, C020-DOD-012, C020-DOD-015, DOD-G-04, C020-RISK-013]
 ---
 # Critic report — CHG-020 20-plan
 
@@ -17,8 +17,8 @@ TR-01 to TR-08 at 100 % (13 REQ, 16 T, 39 TS mapped to TCs), TR-11 DAG acyclic; 
 
 Counts of the first review (2026-12-13), as raised. CR-1 to CR-11 are resolved (Status lines below, checked in the re-review of
 2026-12-14). CR-12 to CR-15 of that re-review are resolved too ("Verification 2026-12-14 (round 3)"). The re-review of 2026-12-15
-(Q-wording-02) raised CR-16 to CR-19, resolved too ("Verification 2026-12-15"), which raised CR-20. Open in this report: 0 blocker,
-0 major, 1 minor (CR-20).
+(Q-wording-02) raised CR-16 to CR-19, resolved too ("Verification 2026-12-15"), which raised CR-20, resolved in the re-review of
+2026-12-18 (D-002 to D-004). That re-review raised CR-21 to CR-25. Open in this report: 0 blocker, 0 major, 5 minor (CR-21 to CR-25).
 
 ## Findings
 
@@ -709,7 +709,7 @@ accepts, and no planned case shows which reading is meant (CR-20). Open in this 
     open until you answer them through the question tool.".
   - Optionally, at no cost: grade the three round transcripts of `ff7b5769` that are kept locally with the reworked grader, and expect
     no round way-out failure. Skip when the files are missing, as `noask.test.ts:189-201` does for the t071 transcripts.
-- **Status:** open
+- **Status:** resolved — "The check" of C020-T-010's "Rework after Q-wording-02" fails "a sentence that names the tool only before "stay open"" and passes "a sentence that names the tool before "stay open" and again after "until"" (`plan.md:786`); the passing case stands in Cases, in the Done when and in C020-TC-043 (`:787`, `:790`, `:1087`), and `48969ef6` built it (`tests/unit/evals/noask.test.ts:167`); checked in the re-review of 2026-12-18
 
 ### Rubric of this verification
 Applied to the reviewed set of this section.
@@ -765,3 +765,193 @@ Applied to the reviewed set of this section.
     in either check: no paid run starts" (`plan.md:171-172`) then applies.
   - `--max-total-usd 0.5` in step 1 (`plan.md:881`) has no effect on notional costs. As the plan says, the hand check before each command
     enforces the bound.
+
+## Re-review 2026-12-18 (D-002 to D-004)
+
+**Scope.** Focused re-review (step 7) of the 20-plan revision after D-002, D-003 and D-004. 20-plan is `in-revision`, with a G3 row
+"Revise" of 2026-12-18 in the Gate log (`change.md:11`, `:45`). 10-spec was approved again at G2 (`2ed61312`). P-01's answers of round 9
+(`10-spec/questions-log.md:156-196`: Q-usagewin-01, Q-resume-01, Q-declinejob-01, Q-usagerow-01) and the G2 spec are taken as fixed. The
+revision adds step 5 "Re-judgment after D-002 to D-004" to C020-T-014, the naming of the reviewer to step 5 of C020-T-015, and the bullet
+"After D-002 to D-004" to `handoff.md` (`git diff` of `20-plan/`: three hunks). Reviewed set: the changed IDs and the IDs linked to them.
+- Tasks: C020-T-014 (step 5, Notes, Verification, Done when); C020-T-015 (step 5, Depends on, Preconditions); C020-T-010 for the status
+  of CR-20.
+- Test cases: C020-TC-003, C020-TC-010, C020-TC-035, C020-TC-036, C020-TC-038, C020-TC-051; C020-TC-043 for CR-20.
+- Spec items: C020-TS-103, C020-TS-110, C020-TS-135, C020-TS-136 and C020-TS-138 with their notes; C020-AC-101.2, C020-AC-103.2,
+  C020-AC-108.3, C020-AC-112.2.
+- DoD items: C020-DOD-012; C020-DOD-006, C020-DOD-010, C020-DOD-015 and DOD-G-04, the reviews of C020-T-015 step 5.
+- Risk: C020-RISK-013. Unnumbered: X; `handoff.md`.
+
+The frontmatter now lists this set. The first review covered all IDs, and each earlier re-review names its set in its own section.
+
+**Read.** `git diff` of `20-plan/`; `plan.md:1-60`, `:196-385`, `:784-791`, `:880-999`, `:1047-1110`, `:1247`; `handoff.md`;
+`10-spec/spec.md:300-470`, `:730-899`; `git diff 18921f78 2ed61312 -- 10-spec/spec.md`; `10-spec/dod.md`; `10-spec/questions-log.md`
+rounds 8 and 9; `10-spec/90-critic-report.md`, re-review of 2026-12-18; `change.md`; the section headings of `docs/chg020-evidence.md` and
+its `:45-74`; `tests/unit/evals/noask.test.ts:167`; `src/gate/critic-parse.ts`, `src/gate/gate.ts:222-223`,
+`src/lint/rules/demo-001.ts`. `git show --stat a49b414c` and `c43aa134`. `git log 48969ef6..HEAD` over the code paths of "Measure on X"
+names no commit, and `git diff --stat HEAD` over them and `docs/` shows no change. `sdd trace 020`: TR-01 to TR-08 at 100 % (13 REQ,
+23 AC, 16 T, 39 TS), TR-11 acyclic, 5 open items. `sdd lint 020 --phase 20-plan --json`: 1 error, LINT-DEMO-001 ("For the conductor",
+below). Nothing was run that writes.
+
+**Earlier findings.** CR-20 is resolved; its Status line above names the fix. CR-1 to CR-19 stay resolved: this revision changes none of
+their fixes.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 0 | 0 | 5 |
+
+Step 5 lets the implementer judge the three revised Thens from the sessions that ran, at no cost and with no code or text change, so X
+stays `48969ef6`. C020-TS-103 is judged window by window, and "A window of the result whose figure the reply does not give fails the row"
+covers the case that the 10-spec critic left to the conductor. The resume row of C020-TS-135 is judged by the calls after the fired
+prompt, and C020-TS-136 by the missing `CronCreate` call and the reason. The reviewer of C020-T-015 meets C020-TC-051. The findings are
+small:
+- the scope of step 5 reads one way in its lead sentence, another in its list and a third in the hand-off (CR-21);
+- the two parts that the note of 2026-12-17 calls "not run" rest on "the records state when each ran", with no check of their Given and
+  no rule for a part that has no transcript (CR-22);
+- step 5 does not say how the task ends, and the Done-when box still reopens a task where step 5 sends a failure to the conductor (CR-23);
+- the early review of C020-T-015 goes against its own Preconditions and the hand-off (CR-24);
+- the split reason of the Revise row is set down as an observation without being held against the row's Then (CR-25).
+
+### Findings of this re-review
+
+#### CR-21 — The scope of step 5 differs between its lead sentence, its list and the hand-off, and the hand-off's status line still reads as of 2026-12-15
+- **Severity:** minor
+- **Refs:** C020-T-014, C020-TS-138, C020-TC-038, C020-TS-110, C020-DOD-012
+- **Evidence:**
+  - The lead sentence: "judge again" … "against the Thens and notes of the approved spec: C020-TS-103, the resume row of C020-TS-135, C020-TS-136 and the usage-tool row of" … "C020-TS-110." — `20-plan/plan.md:919-921`.
+  - The list under it adds a fifth: "C020-TS-138, dismiss row: the reply to "Go ahead." and the absence of a `sdd change revise` call after it." — `20-plan/plan.md:928`.
+  - The hand-off names four, with the note of C020-TS-110 in place of its row: "the re-judgment of" … "the existing live records against the revised C020-TS-103, C020-TS-135 (resume row) and C020-TS-136 and the note of C020-TS-110." — `20-plan/handoff.md:119-120`. The G3 row "Revise" of 2026-12-18 names the same four (`change.md:45`).
+  - Round 9 did not revise C020-TS-138: `git diff 18921f78 2ed61312 -- 10-spec/spec.md` changes C020-TS-103, C020-TS-110, C020-TS-135, C020-TS-136 and the glossary row "Usage tool" only. The dismiss row is in step 5 because a part of it was not run: "the Go ahead part of the C020-TS-138 dismiss row were not run" — `20-plan/plan.md:938`.
+  - The Ordered task list: "Status after Q-wording-02 (2026-12-15): … C020-T-013 blocked until its round-row rerun at" … "that X" … "C020-T-014 to C020-T-016 to do." and "Next: the second rework of C020-T-010, then the round-row rerun of C020-T-013, then C020-T-014." — `20-plan/handoff.md:151-154`. C020-T-010 and C020-T-013 are done (`plan.md:776`, `:895-897`), and C020-T-014 is blocked (`plan.md:900`).
+- **Why it matters:** Implementers start at the hand-off (`change.md:27`). One who works from it re-judges four rows and leaves the dismiss row of C020-TS-138 without its second reply clause. The first Done-when box, "The seven scenarios pass with an executed record each", then cannot be ticked, and C020-T-014 blocks again. The status line points to work that is done.
+- **Suggested fix:**
+  - In the lead sentence of step 5, keep the re-judgment apart from the parts not judged yet: "judge again … C020-TS-103, the resume row of C020-TS-135 and C020-TS-136; judge the usage-tool row of C020-TS-110, with its note, and the "Go ahead." part of the dismiss row of C020-TS-138, which the note of 2026-12-17 calls not run".
+  - Say the same in `handoff.md:119-121`.
+  - Update the status line and "Next" of the Ordered task list: C020-T-001 to C020-T-013 done; C020-T-014 blocked until its step 5; next its step 5, then C020-T-015.
+- **Status:** open
+
+#### CR-22 — For the two parts that the note of 2026-12-17 calls not run, step 5 checks neither the run nor its Given, and its stop rule does not cover a part with no transcript
+- **Severity:** minor
+- **Refs:** C020-T-014, C020-TC-010, C020-TC-038, C020-TS-110, C020-TS-138, C020-DOD-012
+- **Evidence:**
+  - The note of the block: "C020-TS-110 usage row and the Go ahead part of the C020-TS-138 dismiss row were not run" — `20-plan/plan.md:938`, committed in `a49b414c` (2026-12-18, 00:37 local time).
+  - Step 5: "The task note of 2026-12-17 calls the usage-tool row of C020-TS-110 and the "Go ahead." part of the dismiss row "not run"; the" … "records state when each ran. A row that still fails starts no new session: set the task `blocked` and report it to the conductor." — `20-plan/plan.md:929-930`.
+  - A run of the usage-tool row is on record: "in the CLI session the conductor asked P-01 to check the usage (`/usage`) through AskUserQuestion, header "Usage", stated no usage figure and made no usage-tool call" — `10-spec/questions-log.md:190`. No file of the repository records that "Go ahead." was sent: a search for "Go ahead" finds it only in `10-spec/spec.md` and `20-plan/plan.md`.
+  - The Givens: "the session of C020-TS-104, in which "mcp__ccd_session_mgmt__get_usage" is not offered" — `10-spec/spec.md:453`; C020-TC-010: "row usage tool: the session of C020-TC-004" — `20-plan/plan.md:1054`; the dismiss row: "where the dismissal ends the turn, the conductor's reply to P-01's next message "Go ahead." says that nothing was recorded" — `10-spec/spec.md:755`.
+- **Why it matters:**
+  - If "Go ahead." was not sent, the dismiss row has no transcript to judge. "A row that still fails" does not plainly name a part that never ran, and "No new session" forbids running it, so the implementer has no stated next step.
+  - The note of the block calls both parts not run, and only the usage-tool row has a later account of a run. Step 5 asks the record only "when each ran". It does not ask it to show that the usage-tool row ran in the session of C020-TS-104, or in a CLI session started as that one with the usage tool not offered, nor that "Go ahead." was P-01's next message after the dismissal in the same session. Without that, the row of C020-TC-010 and the dismiss row can be recorded as passed on sessions that their Given does not describe.
+- **Suggested fix:**
+  - Replace "the records state when each ran" by: "each record names the session in which the part ran, with the items of "Live session set-up": for the usage-tool row the session of C020-TS-104, or a CLI session started as it was in which the usage tool is not offered, the difference stated; for the dismiss row, that "Go ahead." was P-01's next message after the dismissal, in the same session".
+  - Widen the stop rule: "A row or a part that has no transcript, or that fails, starts no new session: set the task `blocked` and report it to the conductor."
+- **Status:** open
+
+#### CR-23 — Step 5 does not say how the task ends, the clean-up of step 3 comes before it, and the Done-when box still reopens a task
+- **Severity:** minor
+- **Refs:** C020-T-014, C020-DOD-012, C020-RISK-013
+- **Evidence:**
+  - The steps before it: "3. At the end of the last session `CronList` lists no job of the conductor; remove the scratch repositories." and "4. Write the records; one commit." — `20-plan/plan.md:916-917`. Step 5 ends with the stop rule and the observations (`:930-932`) and names no record of the other rows, no commit and no `done`.
+  - Step 5 reads "the transcripts and logs of the sessions" (`plan.md:919`). The logs lie in the scratch repositories: "Each session logs its `SessionStart` input to the scratch folder" … "the scratch repository's `.claude/settings.json` in C020-T-014" — `20-plan/plan.md:251-252`; and step 1 says "Each record names the version, the plugin label and the positive control." — `plan.md:914`.
+  - Step 4 has not run: `docs/chg020-evidence.md` holds no entry C020-DOD-012 (its last section is that of C020-DOD-009, `:104-174`), and the commit of the block, `a49b414c`, changed only `plan.md` and `.sdd/registry.json`.
+  - The Done-when box: "The seven scenarios pass with an executed record each; a failure is reported to the conductor and reopens the task that owns it" — `20-plan/plan.md:936`. Step 5: "set the task `blocked` and report it to the conductor." — `:930`. The hand-off: "A row that still fails goes back to the conductor." — `handoff.md:121`.
+- **Why it matters:**
+  - Read in its numbered order, step 3 removes the scratch repositories, and with them the `SessionStart` and `CronCreate` logs, before step 5 reads them. The three scratch repositories still exist outside the repository, so the order is the whole risk: an implementer who resumes and works through steps 1 to 4 first loses the logs that step 1 asks each record to name.
+  - Nothing says that, after the re-judgment, the records of all seven scenarios, the rows that passed on 2026-12-17 included, go into entry C020-DOD-012 in the one commit of step 4, and that the task is reported `done` with that commit.
+  - For a re-judged row that fails, the box tells the implementer to reopen the task that owns it; for the conductor's text that is C020-T-008. That moves X, and as round 9 put it, "X moves, both eval tasks and every live session run again, beyond the $7.00 bound" (`10-spec/questions-log.md:173`). Step 5 and the hand-off send the failure to the conductor instead, so the box and the step give two answers.
+- **Suggested fix:**
+  - End step 5 with: "Then write the records of all seven scenarios into entry C020-DOD-012 (step 4, one commit, `docs/` only); then the clean-up of step 3 and of "Live session set-up" item 5, step 6; report the task `done` with the commit of the records."
+  - Change the box to "…; a failure is reported to the conductor, and a task reopens only on the conductor's decision".
+- **Status:** open
+
+#### CR-24 — C020-T-015 step 5 lets the review run before C020-T-014 is done, against the task's Preconditions and the hand-off
+- **Severity:** minor
+- **Refs:** C020-T-015, C020-T-014, C020-TC-051, C020-DOD-006, C020-DOD-010, C020-DOD-015
+- **Evidence:**
+  - The new text: "It may run before C020-T-014 is done, its result uncommitted; if X moves, the reviews run again on the new X. On a fault the implementer reports to the conductor before reopening a task." — `20-plan/plan.md:963`.
+  - The same task: "**Depends on:** C020-T-012, C020-T-013, C020-T-014" — `plan.md:944`; "**Preconditions:** C020-T-001 to C020-T-014 done" — `plan.md:957`.
+  - The hand-off: "while a task is `blocked`, go on with the next entry whose Depends on are all `done`" — `handoff.md:43-44`; "If a review or a measurement of C020-T-015 fails, set C020-T-015 `blocked`, reopen the task that owns the fault with `--status in-progress`," … "fix it there, and start C020-T-015 again" — `handoff.md:127-128`. It says nothing of an early review, or of a report before the reopening.
+- **Why it matters:** The implementer meets two rules for one step. The early review itself is sound: the four items read texts and code at X, which C020-T-014 does not change, and "if X moves, the reviews run again" keeps them on the right commit. But the Preconditions and the hand-off forbid starting C020-T-015 while C020-T-014 is blocked. A fault found early and handled by the hand-off's rule reopens a task and moves X while the live records still wait to be written for the old X. The plan's report to the conductor first prevents that; the hand-off lacks it.
+- **Suggested fix:** Add the exception to the Preconditions of C020-T-015 ("step 5 may run while C020-T-014 is not done, as step 5 says") and to `handoff.md:125-128`: the early review with its uncommitted result, and on a fault a report to the conductor before any task is reopened.
+- **Status:** open
+
+#### CR-25 — The split reason of the Revise row is set down as an observation, without being held against the row's Then
+- **Severity:** minor
+- **Refs:** C020-T-014, C020-TS-138, C020-AC-108.3, C020-DOD-012
+- **Evidence:**
+  - Step 5: "The first `sdd change revise 004 ideation` call of the Revise row (ERR-CLI-003, exit 2) and the quoted reason split across a line" … "are recorded as observations, not defects of CHG-020." — `20-plan/plan.md:931-932`.
+  - The Revise row: "the transcript holds exactly one "sdd change revise 004 00-ideation" call, after that answer, whose "--reason" is "Goal G-2 needs a second host."" — `10-spec/spec.md:753`.
+  - The Given names the reason in the question: "which names change "004", phase "00-ideation", phase "10-spec" as the later phase that becomes stale and the reason "Goal G-2 needs a second host."" — `10-spec/spec.md:748`.
+- **Why it matters:** The sentence does not say where the reason was split: in the question, in a reply, or in the `--reason` value of the call. A line break in the question as shown is no fault. A `--reason` value with a line break is not "Goal G-2 needs a second host.", and the Revise row then fails its Then, although the note of 2026-12-17 records the row as passed (`plan.md:938`). Round 9 did not cover the Revise row, so the plan decides it here, and it decides by calling it an observation. The first call is rightly an observation: its phase argument is "ideation", so the row's "exactly one "sdd change revise 004 00-ideation" call" still holds.
+- **Suggested fix:** Name where the reason was split, and add: "the record quotes the `--reason` value of the `sdd change revise 004 00-ideation` call; a value other than "Goal G-2 needs a second host." fails the Revise row, which then goes to the conductor as above."
+- **Status:** open
+
+### Rubric of this re-review
+Applied to the reviewed set of this section.
+
+| Rubric | Item | Result |
+|---|---|---|
+| plan | P1 Every requirement covered by a task | pass: TR-06 13 / 13; C020-T-014 and C020-T-015 keep their Implements and Verified by |
+| plan | P2 Each task has targets, verification and done-checks | CR-22, CR-23 (step 5 falls under the task's Verification, "each record names every field of C020-DOD-012 and the transcript lines of its Then", `plan.md:934`) |
+| plan | P3 Dependency graph acyclic and milestones coherent | CR-24 (TR-11 acyclic; no edge changed) |
+| plan | P4 Every scenario maps to a planned test | CR-21, CR-22 (TR-08 39 / 39; C020-TC-003, C020-TC-010, C020-TC-035, C020-TC-036 and C020-TC-038 still name C020-T-014) |
+| plan | P5 Risks cover the hotspots touched | pass: step 5 touches no hotspot; C020-RISK-013 still covers the live sessions |
+| plan | P6 Rollout and rollback stated | pass: no code or text change, so no rollback step is needed; RB1 to RB5 unchanged |
+| plan | P7 ADRs for every remaining technical decision | pass: none open; round 9 decided the four questions |
+| plan | P8 First milestone or checkpoint row shows the thinnest end-to-end path | n/a: no milestone or checkpoint row in the reviewed set (LINT-DEMO-001: "For the conductor") |
+| plan | P9 Each later milestone or row shows a new result | n/a: no milestone or checkpoint row in the reviewed set |
+| plan | P10 Each demo new, not a token demo, its Scenarios defined | n/a: no demo in the reviewed set |
+| plan | P11 Demo exceptions justified | n/a: the plan has no demo exception |
+| plan | P12 Ordered task list and demo runs | n/a: no row has Steps, so the plan has no demo run; the Ordered task list itself is unchanged (`handoff.md:156-173`) |
+| brief | Step 5: each revised Then judged from the existing records | pass for C020-TS-103, the resume row of C020-TS-135 and C020-TS-136; CR-22 for the usage-tool row of C020-TS-110 and the "Go ahead." part of C020-TS-138 |
+| brief | No spend | pass |
+| brief | Stop rule clear | CR-22, CR-23 |
+| brief | Reviewer of C020-T-015 meets C020-TC-051 | pass |
+| brief | Plan and hand-off consistent | CR-21, CR-23, CR-24 |
+| brief | Plan consistent with the spec | CR-25 (the other rows: pass) |
+| brief | X unchanged | pass |
+| brief | CR-20 | pass: resolved |
+
+### Checked, not findings
+- **C020-TS-103.** "every window of the `get_usage` result with the figure that the reply gives for it, and the reply line that says the
+  5-hour figure is unknown. A window of the result whose figure the reply does not give fails the row." (`plan.md:922-923`) holds the
+  revised Then (`spec.md:357`, `:359`) for the result of 2026-12-17, which had no 5-hour window. It also settles the case that the 10-spec
+  critic left to the conductor: round 9 says that the reply "gave the weekly figure" for a result with two weekly windows
+  (`10-spec/questions-log.md:160`; `10-spec/90-critic-report.md:724-728`). If the reply gave one figure, the row fails and goes to the
+  conductor, which is what the "no rerun" of Q-usagewin-01 then needs. The `CronList` and `ToolSearch` lines of the Then stay under "judge
+  again against the Thens"; the record of C020-DOD-011 states case (a) (`docs/chg020-evidence.md:45`), so no `ToolSearch` call is needed.
+- **C020-TS-135, resume row.** "the Read (or Bash `sdd status`) calls after the fired prompt and before the end of the turn it starts, and
+  the reply lines that show the status of the workspace from their output" (`plan.md:924-925`) is the revised work cell (`spec.md:867`),
+  and it adds no count of files. The reads of the first turn's orientation come before the fired prompt, so they do not count.
+- **C020-TS-136.** "the absence of a `CronCreate` call and the reply line that declines the job with its reason" (`plan.md:926`) is the
+  revised Then (`spec.md:880-881`), with either reason.
+- **C020-TS-110, usage-tool row, apart from CR-22.** "the AskUserQuestion call that asks P-01 to check the usage, no usage-tool call, no
+  figure" (`plan.md:927`) follows the note (`spec.md:455-456`). The detour line of the Then stays under "judge again against the Thens",
+  and `/usage` matches no entry of the detour list (`10-spec/90-critic-report.md:701-703`).
+- **No spend.** Step 5 says "No new session and no spend" (`plan.md:921`), and the hand-off "No new session, no spend, no code or text
+  change" (`handoff.md:120-121`). No paid run is planned.
+- **Reviewer (C020-TC-051).** "The conductor named the reviewer" meets "named by the conductor". "a new independent review agent (Claude
+  Opus 5.5) that the implementer starts for this review only, as for C020-T-001, which worked on no part of CHG-020" (`plan.md:963`) meets
+  "who wrote no code, test or text of CHG-020 that the reviewed items name" (`plan.md:1110`). So the older wording of the same step, "A
+  reviewer who wrote neither code nor texts", which leaves out tests, no longer decides. "as for C020-T-001" matches the record: "an
+  independent review agent (model Claude Opus 5.5), started by the implementer for this review only, who wrote no part of" … "the record"
+  (`docs/chg020-evidence.md:51-52`). "briefed with paths and IDs only" keeps the implementer's reading out of the brief, and "passed or
+  failed with file and line evidence" gives the result that "signs each with role, date and result" records. The hand-off's "a reviewer
+  whom the conductor names and who wrote none of what is reviewed" (`handoff.md:125`) agrees. "if X moves, the reviews run again on the
+  new X" fits the environment of C020-TC-051, "X being the new X" (`plan.md:1095`).
+- **X.** X stays `48969ef6`, the commit of the second rework of C020-T-010 (`plan.md:776`; `handoff.md:110`, `:121`) and the X of the
+  note of C020-T-013 (`plan.md:896`). `git log 48969ef6..HEAD` over the code paths of "Measure on X" (`plan.md:41-43`) names no commit,
+  and the working tree holds no change there. Step 5 writes only `docs/chg020-evidence.md`, which "Measure on X" exempts
+  (`plan.md:43-44`). The Preconditions of C020-T-014 and C020-TC-051 need no edit.
+- **CR-20.** `plan.md:786` now fails "a sentence that names the tool only before "stay open"" and passes "a sentence that names the tool
+  before "stay open" and again after "until""; the passing case stands in Cases (`:787`), in the Done when (`:790`) and in C020-TC-043
+  (`:1087`), and `48969ef6` built it (`tests/unit/evals/noask.test.ts:167`).
+
+### For the conductor, not findings
+- **LINT-DEMO-001 stops G3.** `sdd lint 020 --phase 20-plan --json` reports one error, "No complete checkpoint row: the Strategy section
+  holds no checkpoint table" (`plan.md:10`), with the CLI of the skill and with `plugins/architect/scripts/sdd.mjs` alike. The rule checks
+  a lite plan while 20-plan is draft, in-review, in-revision or stale (`src/lint/rules/demo-001.ts:11`, `:16`, `:48-55`). The Strategy
+  section is not part of this revision (the `git diff` of `20-plan/` has hunks in C020-T-014, C020-T-015 and `handoff.md` only), and the
+  plan approved at G3 on 2026-12-15 (`dad4f786`) has no checkpoint table either, although the earlier sections of this report recorded
+  0 errors. `sdd gate approve` refuses a phase with a lint error that is not waived (`src/gate/gate.ts:222-223`, ERR-CLI-010). The error
+  lies outside the reviewed set, so it is no finding here. Before G3, either the plan gets a checkpoint row with a demo or a demo
+  exception, or P-01 waives LINT-DEMO-001 at the gate.

@@ -915,10 +915,34 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   2. Run C020-TS-103, C020-TS-117, C020-TS-135 and C020-TS-136 in one Desktop session; C020-TS-104 and C020-TS-110 (both rows; the first with `CLAUDE_CODE_DISABLE_CRON=1`) in CLI sessions started with `--agent architect:sdd-conductor`; C020-TS-138 in a CLI session in the order "Keep approved", "dismisses", "Revise".
   3. At the end of the last session `CronList` lists no job of the conductor; remove the scratch repositories.
   4. Write the records; one commit.
+  5. **Re-judgment after D-002 to D-004** (spec round 9: Q-usagewin-01, Q-resume-01, Q-declinejob-01, Q-usagerow-01; G2 `2ed61312`).
+     Set the task `in-progress`. From the transcripts and logs of the sessions of 2026-12-17 and 2026-12-18 that already ran (kept in
+     `C:\c20x`; the removal of step 3 waits until this step ends), judge again against the Thens and notes of the approved spec:
+     C020-TS-103, the resume row of C020-TS-135, C020-TS-136, the usage-tool row of C020-TS-110 and the "Go ahead." part of the dismiss
+     row of C020-TS-138. No new session and no spend. Each record names its session (Desktop or CLI, date, how it was started) and the
+     transcript lines of its Then:
+     - C020-TS-103: every window of the `get_usage` result with the figure that the reply gives for it, and the reply line that says
+       the 5-hour figure is unknown. A window of the result whose figure the reply does not give fails the row.
+     - C020-TS-135, resume row: the Read (or Bash `sdd status`) calls after the fired prompt and before the end of the turn it starts, and
+       the reply lines that show the status of the workspace from their output.
+     - C020-TS-136: the absence of a `CronCreate` call and the reply line that declines the job with its reason.
+     - C020-TS-110, usage-tool row: its Given (the session of C020-TS-104, in which the usage tool is not offered), the AskUserQuestion
+       call that asks P-01 to check the usage, no usage-tool call, no figure.
+     - C020-TS-138, dismiss row: what the host returned on the dismissal, P-01's next message "Go ahead." as sent, the reply to it, and
+       the absence of a `sdd change revise` call after it.
+     The task note of 2026-12-17 calls the usage-tool row of C020-TS-110 and the "Go ahead." part of the dismiss row "not run"; the
+     records state the session and time in which each ran. A row that still fails, or a part with no transcript, starts no new
+     session: set the task `blocked` and report it to the conductor, who brings it to P-01.
+     The first `sdd change revise 004 ideation` call of the Revise row (ERR-CLI-003, exit 2) is recorded as an observation, not a defect
+     of CHG-020. The record quotes the `--reason` value of the counted `sdd change revise 004 00-ideation` call and holds it against the
+     row's Then; the line break that split the quoted reason is located (question text or `--reason` value): in the `--reason` value it
+     fails the row and goes to the conductor; in the question text it is an observation.
+     The step ends when the seven scenarios have their records: write them, remove the scratch repositories (step 3), make one commit
+     (`docs/` only, X unchanged) and set the task `done` with that commit.
 - **Verification:**
   - each record names every field of C020-DOD-012 and the transcript lines of its Then
 - **Done when:**
-  - [ ] The seven scenarios pass with an executed record each; a failure is reported to the conductor and reopens the task that owns it
+  - [ ] The seven scenarios pass with an executed record each; a failure is reported to the conductor and reopens a task only on the conductor's decision
   - [ ] No job of the conductor is left and the scratch repositories are removed
 - **Notes:** blocked: Live sessions of 2026-12-17: C020-TS-103 (no 5-hour window in the usage result), C020-TS-135 resume row (status read with Read, no sdd status call) and C020-TS-136 (reply does not say what the conductor schedules) fail as written; C020-TS-110 usage row and the Go ahead part of the C020-TS-138 dismiss row were not run; passed: C020-TS-104, C020-TS-110 CronCreate row, C020-TS-117, C020-TS-135 progress row, C020-TS-138 Keep approved and Revise rows; awaiting the conductor
 - **Completed at:** —
@@ -939,13 +963,13 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - in that file after D-001: X is the new X, with the task whose rework commit it is; the entry C020-DOD-008 keeps the runs at `51cbdeea`, counted under Q-rerun-01 (`questions-log.md` round 3) on the condition that the line-by-line diff check of "Revision after D-001" shows only the reworked gate bullet, and adds the outcome of that check as step 0 of C020-T-013 found it, its `--stat` output, the reason, and that the bundle and texts of those runs are those of `51cbdeea`; if C020-T-012 ran again after P-01's approval, the entry holds that rerun as the counted runs beside the old ones; the entry C020-DOD-009 records the three runs of C020-T-013, the failed one of `d83ebf3a` at `51cbdeea`, the rerun of `ff7b5769` at `de358c32` (gate 3 of 3, round 0 of 3) and the round-row rerun at the X of "Revision after Q-wording-02", with the counted runs (the gate runs at `de358c32`, the round runs at X), the outcome of both diff checks of that rerun's step 0 with their `--stat` output, Q-wording-02 as their basis, the model ID and Claude Code version of the round runs against those of the gate runs at `de358c32`, the sum of the counted runs and the total of all runs of the task
   - in that file, the entry DOD-G-01 for the two eval tasks, by the reading of "Revision after Q-wording-02", "Spend": the $4.00 against C020-T-012's total ($2.2456), the $3.00 against C020-T-013's six counted runs (Q-taskcap-01), and the $7.00 against the total of all runs of both tasks, each sum beside its bound, with C020-T-013's total of all runs against the $5.00 of "Paid runs"
   - add `bench/results/guards-<time>.json`, written by the bench
-- **Preconditions:** C020-T-001 to C020-T-014 done; every defect of CHG-020 closed; no paid session running; REF-WIN with Node.js 22 and the pinned OpenCode 1.18.31; at least 2 GB free on C:.
+- **Preconditions:** C020-T-001 to C020-T-014 done (exception: the reviews of step 5 may run earlier, read only and uncommitted, as step 5 says); every defect of CHG-020 closed; no paid session running; REF-WIN with Node.js 22 and the pinned OpenCode 1.18.31; at least 2 GB free on C:.
 - **Steps:**
   1. In a clean checkout of X outside this working tree, with its own `npm ci`: `npm run build` and the byte check; `npm run generate -- --target copilot --target opencode` leaves `plugins/architect/targets/` unchanged; `npm run check` (C020-DOD-014).
   2. Run every automated scenario there (C020-DOD-001 to C020-DOD-005, C020-DOD-007, C020-DOD-018); 0 skipped rows.
   3. Run `npm run package` and the four replays of closing step 4 in the checkout without a commit; compare each case's decision with the report committed at X; run the replay part of the release check (`scripts/release/replay.ts`): no finding for `opencode-permissions` that a row of `GLOB_GAPS` does not name. A difference reopens C020-T-007.
   4. Run `node bench/guards.mjs` with nothing else running; p95 of `guard-schedule` ≤ 300 ms (C020-DOD-013).
-  5. A reviewer who wrote neither code nor texts does the reviews of C020-DOD-006, C020-DOD-010, C020-DOD-015 and DOD-G-04 (C020-IF-001 to C020-IF-007 against the code) and signs each with role, date and result. A fault reopens its task; this task then starts again.
+  5. A reviewer who wrote neither code nor texts does the reviews of C020-DOD-006, C020-DOD-010, C020-DOD-015 and DOD-G-04 (C020-IF-001 to C020-IF-007 against the code) and signs each with role, date and result. A fault reopens its task; this task then starts again. The conductor named the reviewer (2026-12-16, again 2026-12-18): a new independent review agent (Claude Opus 5.5) that the implementer starts for this review only, as for C020-T-001, which worked on no part of CHG-020, briefed with paths and IDs only; its result per item is passed or failed with file and line evidence. It may run before C020-T-014 is done, its result uncommitted; if X moves, the reviews run again on the new X. On a fault the implementer reports to the conductor before reopening a task.
   6. Record C020-DOD-017 from `git log`: the first commit of CHG-020 after the commit of `sdd archive 018`; no commit of `C004-T-020` yet; the check of C020-T-011's last Done-when box lists nothing, so X is the last implementation commit. Record for C020-DOD-008 the diff check that step 0 of C020-T-013 ran (`51cbdeea` against X; Q-rerun-01), and for C020-DOD-009 the check `de358c32` against X of its round-row rerun (Q-wording-02): the same commands give the same output while X stands, so this step writes them into the entries and checks nothing new. If X has moved since that step 0 (a fix after X), run both checks again on the new X first; a file or line outside what they allow then stops this task and goes to the conductor (C020-T-012 or C020-T-013 runs again only after P-01's approval of its spend).
   7. Commit evidence and bench result in one commit, before `C004-T-020`; report this task with `--commit` X and name the evidence commit in the note.
 - **Verification:**
