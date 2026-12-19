@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-06
-status: in-progress
+status: done
 depends_on: [C004-T-026]
 implements: [C004-REQ-301, C004-REQ-303, C004-REQ-304, C004-REQ-305, C004-REQ-306, C004-REQ-307, C004-REQ-308, C004-REQ-309]
 satisfies_ac: [C004-AC-301.1, C004-AC-303.1, C004-AC-304.1, C004-AC-305.1, C004-AC-306.1, C004-AC-307.1, C004-AC-308.1, C004-AC-309.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-183]
 components: [C004-COMP-002, C004-COMP-011]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 275f0c11, completed_at: 2026-12-19, notes: "Replay of the CHG-007 correction on the correction path passed (second run), Correction check pass, signed by an independent review agent; first run failed its review and is recorded" }
 ---
 
 # C004-T-028 — Replay of the CHG-007 correction on the correction path
