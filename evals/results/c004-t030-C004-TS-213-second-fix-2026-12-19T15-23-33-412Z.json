@@ -1,0 +1,124 @@
+{
+  "scenario": "C004-TS-213-second-fix",
+  "title": "Second fix round to one author",
+  "tier": "dev",
+  "label": "c004-t030",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-19T15:24:43.983Z",
+  "runs": 1,
+  "passed": 1,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.225156,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.225156,
+        "session_ms": 68015,
+        "api_ms": 21220,
+        "turns": 10,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1435,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.00015600000000000002
+          },
+          "claude-opus-5-5": {
+            "input": 14,
+            "output": 2245,
+            "cache_read": 143820,
+            "cache_write": 18910,
+            "cost_usd": 0.22499999999999998
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 14,
+              "output": 2245,
+              "cache_read": 143820,
+              "cache_write": 18910
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "b6o9ei39s",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 1,
+          "Read": 2,
+          "Grep": 1,
+          "Bash": 2,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 27
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 86
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 23
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 122
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 308
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 43069
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 40
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-213-second-fix-2026-12-19T15-23-33-412Z-run1.json"
+    }
+  ]
+}

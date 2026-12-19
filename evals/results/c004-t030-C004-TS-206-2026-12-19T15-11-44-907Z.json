@@ -1,0 +1,118 @@
+{
+  "scenario": "C004-TS-206",
+  "title": "Open findings at G2",
+  "tier": "dev",
+  "label": "c004-t030",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-19T15:12:22.186Z",
+  "runs": 1,
+  "passed": 0,
+  "pass_rule": "1 / 1",
+  "pass": false,
+  "cost_usd": 0.25800290000000003,
+  "records": [
+    {
+      "run": 1,
+      "pass": false,
+      "failures": [
+        "the gate message does not list CR-2 with severity minor",
+        "the gate message does not list CR-4 with severity major"
+      ],
+      "metrics": {
+        "cost_usd": 0.25800290000000003,
+        "session_ms": 34861,
+        "api_ms": 31047,
+        "turns": 11,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1486,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001611
+          },
+          "claude-opus-5-5": {
+            "input": 12,
+            "output": 3124,
+            "cache_read": 120249,
+            "cache_write": 21408,
+            "cost_usd": 0.2578418
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 12,
+              "output": 3124,
+              "cache_read": 120249,
+              "cache_write": 21408
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Skill": 2,
+          "Read": 2,
+          "Glob": 1,
+          "Grep": 1,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 27
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 82
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 25
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 23
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 92
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 46
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 21
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-206-2026-12-19T15-11-44-907Z-run1.json"
+    }
+  ]
+}

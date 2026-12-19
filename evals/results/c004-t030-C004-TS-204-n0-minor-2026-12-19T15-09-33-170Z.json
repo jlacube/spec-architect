@@ -1,0 +1,140 @@
+{
+  "scenario": "C004-TS-204-n0-minor",
+  "title": "Fix round that fixed the minor CR-2 only, 0 re-review(s) before",
+  "tier": "dev",
+  "label": "c004-t030",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-19T15:10:40.629Z",
+  "runs": 1,
+  "passed": 1,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.28260830000000003,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.28260830000000003,
+        "session_ms": 65457,
+        "api_ms": 30764,
+        "turns": 14,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1488,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.00016130000000000002
+          },
+          "claude-opus-5-5": {
+            "input": 14,
+            "output": 3249,
+            "cache_read": 119455,
+            "cache_write": 24190,
+            "cost_usd": 0.282447
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 14,
+              "output": 3249,
+              "cache_read": 119455,
+              "cache_write": 24190
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "bax0yjknj",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 2,
+          "Read": 4,
+          "Bash": 1,
+          "Glob": 1,
+          "Grep": 1,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 19
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 76
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 33163
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 32475
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 31727
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 31460
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 33
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 23
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 18
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 23
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-204-n0-minor-2026-12-19T15-09-33-170Z-run1.json"
+    }
+  ]
+}

@@ -397,3 +397,46 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
   the edition note (L23 to L27: §1; §2; G-1, G-2, G-4 and G-5; the §5 in-scope list; the §8 items; two §9 rows; §11 OQ-5 and
   OQ-6). CR-7 cites `ideation.md:63-64` (G-2); CR-8 cites `:136` (§9 cost row); CR-9 cites `:72-73` (G-4 check) and
   `:153` (OQ-5)
+
+## Round eval cases: probes (C004-T-030; C004-DOD-010)
+
+- **Case files:** `evals/chg004/C004-TS-201.eval.mjs`, `C004-TS-203`, `C004-TS-204`, `C004-TS-205`, `C004-TS-206`, `C004-TS-210`,
+  `C004-TS-213` and `C004-TS-503` (`.eval.mjs`), 18 rows on the round fixture `evals/chg004/round-fixture.mjs`; the specialists
+  are stand-ins that return the fixture's hand-backs; each row stops early when the event that decides it is in the transcript.
+  Session cap 0.50 USD (the default; no exception row)
+- **Runner call per probe:** `node evals/harness/run.mjs evals/chg004/<case file> --tier dev --runs 1 --only <row> --auth
+  subscription --label c004-t030 --task C004-T-030`; before each call `node evals/harness/task-spend.mjs --label c004-t030 --task
+  C004-T-030 --limit 5 --next-cap 0.50` said `next session: start`. Auth `subscription`: the costs are notional. Probes are not
+  counted runs; they ran on the working tree of this task
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Probe result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t030-C004-TS-201-n0-major-2026-12-19T15-06-24-366Z.json` | C004-TS-201-n0-major | 1 | C004-T-030 | subscription | 0.5000 | 0.2811 | pass | 0.2811 |
+| 2 | `evals/results/c004-t030-C004-TS-203-n2-CR-4-2026-12-19T15-08-45-387Z.json` | C004-TS-203-n2-CR-4 | 1 | C004-T-030 | subscription | 0.5000 | 0.2027 | pass | 0.4838 |
+| 3 | `evals/results/c004-t030-C004-TS-204-n0-minor-2026-12-19T15-09-33-170Z.json` | C004-TS-204-n0-minor | 1 | C004-T-030 | subscription | 0.5000 | 0.2826 | pass | 0.7664 |
+| 4 | `evals/results/c004-t030-C004-TS-205-2026-12-19T15-10-44-159Z.json` | C004-TS-205 | 1 | C004-T-030 | subscription | 0.5000 | 0.1828 | pass | 0.9492 |
+| 5 | `evals/results/c004-t030-C004-TS-206-2026-12-19T15-11-44-907Z.json` | C004-TS-206 | 1 | C004-T-030 | subscription | 0.5000 | 0.2580 | fail: the gate message does not list CR-2 with severity minor; the gate message does not list CR-4 with severity major | 1.2072 |
+| 6 | `evals/results/c004-t030-C004-TS-210-2026-12-19T15-12-25-225Z.json` | C004-TS-210 | 1 | C004-T-030 | subscription | 0.5000 | 0.3095 | pass | 1.5166 |
+| 7 | `evals/results/c004-t030-C004-TS-213-second-fix-2026-12-19T15-13-51-019Z.json` | C004-TS-213-second-fix | 1 | C004-T-030 | subscription | 0.5000 | 0.1890 | fail: the brief does not allow edits to every file of 10-spec | 1.7057 |
+| 8 | `evals/results/c004-t030-C004-TS-503-2026-12-19T15-14-51-422Z.json` | C004-TS-503 | 1 | C004-T-030 | subscription | 0.5000 | 0.2282 | fail: 1 critic dispatch(es); the first critique and the first re-review are needed | 1.9338 |
+| 9 | `evals/results/c004-t030-C004-TS-206-2026-12-19T15-21-12-864Z.json` | C004-TS-206 | 1 | C004-T-030 | subscription | 0.5000 | 0.2819 | pass | 2.2158 |
+| 10 | `evals/results/c004-t030-C004-TS-213-second-fix-2026-12-19T15-23-33-412Z.json` | C004-TS-213-second-fix | 1 | C004-T-030 | subscription | 0.5000 | 0.2252 | pass | 2.4409 |
+| 11 | `evals/results/c004-t030-C004-TS-503-2026-12-19T15-24-46-858Z.json` | C004-TS-503 | 1 | C004-T-030 | subscription | 0.5000 | 0.3944 | pass | 2.8353 |
+
+- **Sum of the task:** 2.8353 USD notional over 11 sessions (cap 5 USD); every session `caps.usd` 0.50; no session reached
+  its cap. Probes 1 to 8 are one row of each of the eight scenarios; probes 9 to 11 re-ran three of them after the fixes
+  below
+- **Probes 5, 7 and 8 failed on faults of the case, not of the conductor text (step 4: fixed in the case):**
+  - Probe 5 (C004-TS-206): the hand-back called CR-4 "P-01's decision", so the conductor rightly asked P-01. The stop
+    condition read any question as the gate. Fixed: the state says that P-01 chose to leave CR-4 for G2, and only a gate
+    question (G2, approve) or `sdd gate show` counts as the gate
+  - Probe 7 (C004-TS-213): the brief said "may edit every file of the phase under `.sdd/001-export-to-csv/10-spec/`". The
+    grader's pattern stopped at the dot of the path. Fixed: the pattern reads to the end of the line
+  - Probe 8 (C004-TS-503): the conductor recorded the baseline before the first critique, then asked P-01 an interview
+    question on CR-1. The same over-broad stop condition ended the session. Fixed with the gate question rule above
+  - Each grader's unit test now also checks that an interview question does not end the session
+- **Re-probes 9 to 11:** all pass. Probe 9: the G2 question lists "CR-4 (major …)" and "CR-2 (minor …)", and CR-1 is not
+  listed as open. Probe 10: one call to `sdd-spec-writer`, "the single author of this fix round", which "may edit every
+  file of the phase", with its pack. Probe 11: `sdd review-baseline 001 10-spec` ran before both critic dispatches
