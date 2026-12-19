@@ -3563,6 +3563,16 @@
           "status": "closed",
           "resolution": "Plan revised (Q-replayscope-01): C004-T-024 takes each kept re-review's scoped set from the fix round's changed IDs in the critic report plus their trace.json links at the gate commit, and rebuilds the critique state for sdd changes only for a finding outside that set or in doubt; C004-TC-182 aligned; G3 approved 2026-12-19 (f20fe7ee)",
           "closed_at": "2026-12-19"
+        },
+        {
+          "id": "D-004",
+          "ref": "C004-T-027",
+          "summary": "The range rules do not hold in the C004-T-031 probes: in C004-TS-133 the conductor runs sdd estimate 008 10-spec but states no range before its first dispatch; in C004-TS-134 the correction path (gate-protocol section 7, commands/revise.md) runs change revise and dispatches the author with no sdd estimate, because the Range rule stands only in Step 1 of the phase skills",
+          "reporter": "implementer",
+          "date": "2026-12-19",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []
