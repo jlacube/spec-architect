@@ -108,3 +108,27 @@ Code user settings (C004-AS-05).
   C004-DOD-020 present passed; 8 no wrong or unsupported statement passed. Optional notes (approve commands taken from the
   replay script; two wording alignments counted among the replacements) are stated above
 - **Result: passed**
+
+## Review of the README comparison with a plain session (C004-T-041, C004-TS-145, C004-DOD-003)
+
+- **Reviewer:** an independent review agent (model Claude Opus 5.5), started by the implementer for this review only, named by
+  the conductor (2026-12-19); it wrote no part of the README section. **Date:** 2026-12-19. **Read only:** the section
+  "Architect compared with a plain session" of `README.md`, against C004-R-001, the three cited pages (fetched on 2026-12-19)
+  and `docs/chg004-usage/baseline.md`; C004-REQ-119
+- **First review, README commit `7e33e37a`: failed** on one minor point: the limit of the $13 and $30 per-day figures said
+  "averages over all users", while the cost page scopes them to enterprise deployments (a word that R-001's record of
+  2026-11-25 does not hold). Optional: the agent-teams limit read as if plan mode were the experimental feature
+- **Fix:** README commit `f9393f7a`: "averages across enterprise deployments of Claude Code, as the page states them on
+  2026-12-19"; "agent teams, an experimental feature that Architect does not use, with teammates in plan mode". R-001 stays as
+  recorded (approved phase)
+- **Re-review, README commit `f9393f7a`: passed**, per source:
+
+| Source | Figures and claims | Match | Limit stated and fair | Result |
+|---|---|---|---|---|
+| Anthropic, "How we built our multi-agent research system" | agents about 4 times the tokens of a chat, multi-agent systems about 15 times | yes ("about 4× more tokens than chat interactions", "about 15× more tokens than chats") | yes: a research task, Anthropic's own evaluation, 2025 | passed |
+| Claude Code, "Manage costs effectively" (cost per day) | about $13 per developer per active day; below $30 for 90 % of users | yes ("Across enterprise deployments … around $13 … below $30 per active day for 90% of users") | yes: enterprise deployments, dated; not a forecast for one change | passed |
+| Claude Code, "Manage costs effectively" (agent teams) | about 7 times the tokens of a standard session | yes ("approximately 7x more tokens than standard sessions when teammates run in plan mode") | yes: agent teams, experimental, plan mode; subagents not covered | passed |
+| Kiro, "Understanding Kiro pricing" | roughly one Spec request per task run from the task list | yes ("Starting a task directly from your tasks.md file will be 1 spec request") | yes: August 2025, replaced in part, requests not tokens | passed |
+| `docs/chg004-usage/baseline.md` | 43,210,284 tokens (input, cache creation, output), 89.8 % in subagents, planning of three changes | yes (item 1 of the file) | yes: this repository's own transcripts, no plain session to compare with | passed |
+
+- **Result: passed** (C004-TS-145 at README commit `f9393f7a`)
