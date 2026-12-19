@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-06
-status: in-progress
+status: done
 depends_on: [C004-T-025]
 implements: [C004-REQ-301, C004-REQ-302, C004-REQ-304, C004-REQ-305, C004-REQ-306, C004-REQ-307, C004-REQ-308, C004-REQ-309, C004-REQ-311]
 satisfies_ac: [C004-AC-301.1, C004-AC-302.1, C004-AC-304.1, C004-AC-305.1, C004-AC-306.1, C004-AC-307.1, C004-AC-308.1, C004-AC-309.1, C004-AC-311.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-301, C004-TS-302, C004-TS-307, C004-TS-308, C004-TS-309, C
 components: [C004-COMP-010, C004-COMP-011]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 08f76c75, completed_at: 2026-12-19, notes: "Correction path in gate-protocol section 7 and the revise command with --kind; eleven text tests pass on the plugin and both packages" }
 ---
 
 # C004-T-026 — Correction path in the gate protocol and the revise command
