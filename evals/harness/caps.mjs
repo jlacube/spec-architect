@@ -226,6 +226,10 @@ export const CAP_EXCEPTIONS = Object.freeze([
   Object.freeze({ row: "C007-run-F", file: "evals/chg007/C007-run-F.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.5, rerunUsd: null }),
   Object.freeze({ row: "C007-run-L", file: "evals/chg007/C007-run-L.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.5, rerunUsd: null }),
   Object.freeze({ row: "C007-run-R", file: "evals/chg007/C007-run-R.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.5, rerunUsd: null }),
+  // CHG-004 (C004-IF-007 §1; P-01, Q-evalcap-01 and Q-evalspend-01, 2026-11-26): the two rows of the planted-defect pair at the session
+  // cap 1.50 USD, modelled on C007-run-F; no rerun cap.
+  Object.freeze({ row: "C004-pair-scoped", file: "evals/cap07/C004-pair.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.5, rerunUsd: null }),
+  Object.freeze({ row: "C004-pair-whole", file: "evals/cap07/C004-pair.eval.mjs", host: "claude-code", auth: "subscription", usd: DEFAULT_MAX_BUDGET_USD, turns: DEFAULT_MAX_TURNS, sessionUsd: 1.5, rerunUsd: null }),
 ]);
 
 /**

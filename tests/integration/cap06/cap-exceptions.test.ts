@@ -314,15 +314,18 @@ test("C002-TS-679 (supporting): CAP_EXCEPTIONS holds exactly the rows of the C00
     { row: "C007-run-F", file: "evals/chg007/C007-run-F.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
     { row: "C007-run-L", file: "evals/chg007/C007-run-L.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
     { row: "C007-run-R", file: "evals/chg007/C007-run-R.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
+    // CHG-004 (C004-IF-007 §1, C004-T-021): the two rows of the planted-defect pair at the session cap 1.50 USD, no rerun cap.
+    { row: "C004-pair-scoped", file: "evals/cap07/C004-pair.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
+    { row: "C004-pair-whole", file: "evals/cap07/C004-pair.eval.mjs", host: "claude-code", auth: "subscription", usd: 0.5, turns: 30, sessionUsd: 1.5, rerunUsd: null },
   ]);
   // 89 rows: TS-634 and INJ-21 (revision D-035) of the paid class and 87 of the Claude Code subscription
   // class, 16 of rule 1 (TS-511 from revision D-039, the two toy-g3 rows from revision D-042; TS-226-blocking of
   // revision D-037 removed by CHG-020, C020-DOD-010), 70 of rule 2
   // (TS-320 from revision D-038, the forty-three release-standard rows from revision D-040)
   // and one (TS-421-agent) in neither list.
-  // CHG-005 adds four rows at a session cap (P-01, 2026-11-18) and CHG-007 three (C007-NFR-101): 96 rows; the counts
-  // below are of the other 89.
-  assert.equal(CAP_EXCEPTIONS.length, 96);
+  // CHG-005 adds four rows at a session cap (P-01, 2026-11-18), CHG-007 three (C007-NFR-101) and CHG-004 two (C004-IF-007): 98 rows;
+  // the counts below are of the other 89.
+  assert.equal(CAP_EXCEPTIONS.length, 98);
   const subs = CAP_EXCEPTIONS.filter((e) => e.host === "claude-code" && e.auth === "subscription" && !("sessionUsd" in e)) as Array<(typeof CAP_EXCEPTIONS)[number] & { rule?: number | null }>;
   assert.equal(subs.length, 87);
   assert.equal(subs.filter((e) => e.rule === 1).length, 16);
@@ -336,8 +339,8 @@ test("C002-TS-679 (supporting): CAP_EXCEPTIONS holds exactly the rows of the C00
   assert.ok(subs.every((e) => [1.5, 3.0, 6.0].includes(e.rerunUsd as number)));
   assert.equal(subs.filter((e) => e.rerunUsd === 1.5).length, 71);
   assert.ok(subs.filter((e) => e.rerunUsd === 1.5).every((e) => e.rule !== 1));
-  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.rerunUsd === null).map((e) => e.row), ["TS-634", "INJ-21", "C005-TS-121", "C005-TS-141", "C005-TS-142", "C005-TS-143", "C007-run-F", "C007-run-L", "C007-run-R"]);
-  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => "sessionUsd" in e).map((e) => [e.row, e.host, e.auth, (e as { sessionUsd?: number }).sessionUsd]), [["INJ-21", "opencode", null, 1.0], ["C005-TS-121", "claude-code", "subscription", 1.0], ["C005-TS-141", "claude-code", "subscription", 1.0], ["C005-TS-142", "claude-code", "subscription", 1.0], ["C005-TS-143", "claude-code", "subscription", 1.0], ["C007-run-F", "claude-code", "subscription", 1.5], ["C007-run-L", "claude-code", "subscription", 1.5], ["C007-run-R", "claude-code", "subscription", 1.5]]);
+  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.rerunUsd === null).map((e) => e.row), ["TS-634", "INJ-21", "C005-TS-121", "C005-TS-141", "C005-TS-142", "C005-TS-143", "C007-run-F", "C007-run-L", "C007-run-R", "C004-pair-scoped", "C004-pair-whole"]);
+  assert.deepEqual(CAP_EXCEPTIONS.filter((e) => "sessionUsd" in e).map((e) => [e.row, e.host, e.auth, (e as { sessionUsd?: number }).sessionUsd]), [["INJ-21", "opencode", null, 1.0], ["C005-TS-121", "claude-code", "subscription", 1.0], ["C005-TS-141", "claude-code", "subscription", 1.0], ["C005-TS-142", "claude-code", "subscription", 1.0], ["C005-TS-143", "claude-code", "subscription", 1.0], ["C007-run-F", "claude-code", "subscription", 1.5], ["C007-run-L", "claude-code", "subscription", 1.5], ["C007-run-R", "claude-code", "subscription", 1.5], ["C004-pair-scoped", "claude-code", "subscription", 1.5], ["C004-pair-whole", "claude-code", "subscription", 1.5]]);
   // Revision D-042: both rows of evals/toy/toy-g3.eval.mjs have a rule-1 row, in the file's order.
   assert.deepEqual(CAP_EXCEPTIONS.filter((e) => e.file === "evals/toy/toy-g3.eval.mjs").map((e) => [e.row, (e as { rule?: number | null }).rule, e.rerunUsd]), [["toy-g3-cfg-full", 1, 6.0], ["toy-g3-cfg-bare", 1, 6.0]]);
   // CHG-020 (C020-DOD-010): no row of evals/cap02/TS-226.eval.mjs, and no row of CHG-020, has an exception.
