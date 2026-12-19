@@ -67,6 +67,31 @@ and the count of the specialists' `sdd` calls, with the change, phase, revision 
 gate event; no prompt and no file content. While it is off, the CLI opens no transcript and the Usage
 cell of the Gate log reads `unavailable`.
 
+## Architect compared with a plain session
+
+Architect plans a change with a conductor and specialist subagents, each with its own context, so it
+reads and writes more tokens than one plain session that plans the same change. What is published
+about that difference, each source with its limit:
+
+- Anthropic reports that agents use about 4 times the tokens of a chat, and multi-agent systems about
+  15 times ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)).
+  Limit: a research task measured on Anthropic's own evaluation in 2025, not a planning workflow.
+- Claude Code's cost page gives about $13 per developer per active day, and below $30 per active day
+  for 90 % of users ([Manage costs effectively](https://code.claude.com/docs/en/costs)).
+  Limit: averages over all users of Claude Code, not a forecast for one change.
+- The same page states that agent teams use about 7 times the tokens of a standard session
+  ([Manage costs effectively](https://code.claude.com/docs/en/costs)). Limit: agent teams in plan
+  mode, an experimental feature that Architect does not use; subagents are not covered.
+- Kiro counts roughly one Spec request per task run from its task list
+  ([Understanding Kiro pricing](https://kiro.dev/blog/understanding-kiro-pricing-specs-vibes-usage-tracking/)).
+  Limit: a post of August 2025 that a newer pricing post replaces in part, in requests, not tokens.
+
+Our own baseline, before the cost work of CHG-004: the planning of three changes of this repository
+took 43,210,284 tokens (input, cache creation and output), 89.8 % of it in subagents
+([docs/chg004-usage/baseline.md](docs/chg004-usage/baseline.md)). Limit: measured on this
+repository's own transcripts, without a plain session to compare with. The measured pair, the same
+change planned with Architect and with a plain session, joins this section with the 0.2.0 release.
+
 ## Troubleshooting
 
 Every doctor finding has a fix in the [plugin README — Troubleshooting](plugins/architect/README.md#troubleshooting).
