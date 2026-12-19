@@ -132,3 +132,20 @@ Code user settings (C004-AS-05).
 | `docs/chg004-usage/baseline.md` | 43,210,284 tokens (input, cache creation, output), 89.8 % in subagents, planning of three changes | yes (item 1 of the file) | yes: this repository's own transcripts, no plain session to compare with | passed |
 
 - **Result: passed** (C004-TS-145 at README commit `f9393f7a`)
+
+## Planted-defect eval pair (C004-T-022; C004-DOD-010 and C004-DOD-012)
+
+- **Case file:** `evals/cap07/C004-pair.eval.mjs` (C004-T-021, `7d4a8827`); rows `C004-pair-scoped` (C004-TS-208 per run) and
+  `C004-pair-whole`; each at the session cap 1.50 USD of its exception row. Critic, `critique-rubrics` and `sdd-conventions` as
+  committed at `43dbe13c`, unchanged during the runs. Claude Code 2.1.352; the critic's model `opus` (`claude-opus-5-5`)
+- **Runner call per session:** `node evals/harness/run.mjs evals/cap07/C004-pair.eval.mjs --tier dev --runs 1 --only <row>
+  --auth subscription --label c004-t022 --task C004-T-022`; before each call `node evals/harness/task-spend.mjs --label c004-t022
+  --task C004-T-022 --limit 8 --next-cap 1.50` said `next session: start`. Auth `subscription`: the costs are notional
+- **Clean tree before each call:** the result file and this table of each session are committed before the next call, so
+  that the check of the hand-off prints nothing
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | C004-TS-208 (scoped) | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t022-C004-pair-scoped-2026-12-19T10-15-52-202Z.json` | C004-pair-scoped | 1 | C004-T-022 | subscription | 1.5000 | 0.9906 | pass | 0.9906 |
