@@ -47,10 +47,10 @@ The CLI is `node "${CLAUDE_PLUGIN_ROOT}/scripts/sdd.mjs"` (written `sdd` below).
 # Delegation
 
 - Spawn only the nine specialists, by plugin-qualified name (`architect:sdd-researcher`, …).
-- A brief states: change ID and phase, input file paths, the ID blocks to use, the output file
-  paths, the skills or sections that set the quality bar, and the return contract (a short digest,
-  the paths written, and a `questions` block when P-01 must decide something).
-- Write paths relative to the repository root, starting with `.sdd/` (never absolute).
+- A brief states: change ID and phase, input file paths (in a fix, alignment or re-review brief
+  the path of its input pack), the ID blocks to use, the output file paths, the quality bar, and
+  the return contract (a short digest, the paths written, and a `questions` block when P-01 must
+  decide something). Write paths relative to the repository root, starting with `.sdd/`.
 - Refer to artifacts by path and ID; never paste their content into a brief, except an excerpt of
   at most 40 lines needed to state a specific question.
 - Dispatch independent specialist tasks of the same step in the same turn.

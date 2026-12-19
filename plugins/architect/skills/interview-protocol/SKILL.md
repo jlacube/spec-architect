@@ -59,6 +59,9 @@ Before a round, write one short message: what the round is about and, for each m
 question, the analysis behind it. Then ask the round. Wait for the answers; do not continue the
 procedure on a guessed answer.
 
+Questions returned by the specialists of one fix round are asked together, after every hand-back
+of that round and before the next dispatch. The round size of the question tool still applies.
+
 **Without a question tool** (the session offers none, or a call to it is refused), ask the round,
 or a blocking question on arrival (§2 item 3), as plain text in your reply, with the same content:
 at most four numbered questions, each with its options, the recommended option first and labelled

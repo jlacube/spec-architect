@@ -45,6 +45,9 @@ where the decision is made. It contains:
   P-01's): Approve · Approve with waivers · Revise · Stop, in that order, each with a one-sentence
   consequence.
 
+The gate presentation lists each critic finding of the phase still open, with its ID and severity,
+under "What to look at", at every gate.
+
 **Without a question tool** (the session offers none, or a call to it is refused), present the
 gate as plain text in your reply: the summary, the "Approving means …" sentence, what to look at,
 and the four choices numbered 1 Approve, 2 Approve with waivers, 3 Revise, 4 Stop, each with its

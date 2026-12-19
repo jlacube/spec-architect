@@ -80,9 +80,22 @@ capability only.
 
 ## Step 7 — Critique and clarify
 
+- Before each dispatch of `sdd-critic`, run `sdd review-baseline <NNN> 10-spec`.
 - Dispatch `sdd-critic` (`90-critic-report.md`). Resolve `blocker` findings with the owning
   author; ask P-01 about each `[NEEDS CLARIFICATION: …]` marker (interview-protocol) and apply
   the answers. Re-run step 6 after changes.
+- Fix the findings under these round rules:
+  - The fixes of every finding of one critique sent for fixing are dispatched in one turn.
+  - Questions returned by the specialists of one fix round are asked together, after every
+    hand-back of that round and before the next dispatch. The round size of the question tool
+    still applies.
+  - Before you dispatch a fix round, an alignment or a re-review, run
+    `sdd pack <NNN> --phase 10-spec --since review` in a first pass, or `--since approval` in a
+    revision, and name the path of that pack in the brief.
+  - A re-review follows a fix round that fixed at least one blocker or major finding.
+  - After two re-reviews, a further re-review follows only a fix round that fixed a blocker.
+  - No re-review follows a fix round that fixed no blocker or major finding.
+  - Each minor finding goes to at most one fix round.
 - **Exit:** no open blocker; no unresolved clarification marker (or a waiver P-01 will decide
   at the gate).
 

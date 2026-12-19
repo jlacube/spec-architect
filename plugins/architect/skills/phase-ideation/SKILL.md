@@ -140,11 +140,23 @@ Link, don't summarise: the indexes point to the notes; facts live in their own a
 
 ## Step 7 — Readiness review
 
+- Before each dispatch of `sdd-critic`, run `sdd review-baseline <NNN> 00-ideation`.
 - Dispatch `sdd-critic` for the ideation readiness review (`critic-report.md`) and `sdd-auditor`
   for lint and trace (`sdd trace <NNN> --write`), in one turn.
 - Readiness: problem statement, goals, non-goals, scope boundary and key decisions present;
   every open question answered or deferred with an owner; no `blocker` finding open.
-- Fix findings (or ask P-01 about them) and re-run until ready.
+- Fix the findings, or ask P-01 about them, under these round rules:
+  - The fixes of every finding of one critique sent for fixing are dispatched in one turn.
+  - Questions returned by the specialists of one fix round are asked together, after every
+    hand-back of that round and before the next dispatch. The round size of the question tool
+    still applies.
+  - Before you dispatch a fix round, an alignment or a re-review, run
+    `sdd pack <NNN> --phase 00-ideation --since review` in a first pass, or `--since approval` in a
+    revision, and name the path of that pack in the brief.
+  - A re-review follows a fix round that fixed at least one blocker or major finding.
+  - After two re-reviews, a further re-review follows only a fix round that fixed a blocker.
+  - No re-review follows a fix round that fixed no blocker or major finding.
+  - Each minor finding goes to at most one fix round.
 - **Exit:** no open blocker; lint without errors.
 
 ## Step 8 — Gate G1
@@ -181,6 +193,8 @@ marked as an excerpt with its source path and line range.
 - **Task:** <what to produce and why, 2–6 sentences; the decision or question it serves>
 - **Inputs (read these):**
   - `.sdd/<NNN>-<slug>/<path>` — <what to take from it>
+  - `.sdd/<NNN>-<slug>/packs/<label>.md` — the input pack of a fix round, an alignment or a re-review
+    (written by `sdd pack` just before the dispatch)
   - …
 - **IDs to use:** <ID types and blocks, e.g. "allocate REQ and NFR with
   `sdd id next REQ --change <NNN>`; CAP-03 requirements use the 3xx block"; IDs to reference>

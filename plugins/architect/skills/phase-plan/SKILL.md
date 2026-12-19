@@ -55,8 +55,22 @@ profile) or `plan.md` + `handoff.md` (lite).
 
 ## Step 7 — Trace, lint and critique
 
+- Before each dispatch of `sdd-critic`, run `sdd review-baseline <NNN> 20-plan`.
 - `sdd-auditor` (trace and lint), then `sdd-critic` (plan rubric). Route findings to their owners;
-  re-run until lint has no error and no blocker is open.
+  run the auditor again after the fixes, until lint has no error.
+- Fix the findings under these round rules:
+  - The fixes of every finding of one critique sent for fixing are dispatched in one turn.
+  - Questions returned by the specialists of one fix round are asked together, after every
+    hand-back of that round and before the next dispatch. The round size of the question tool
+    still applies.
+  - Before you dispatch a fix round, an alignment or a re-review, run
+    `sdd pack <NNN> --phase 20-plan --since review` in a first pass, or `--since approval` in a
+    revision, and name the path of that pack in the brief.
+  - A re-review follows a fix round that fixed at least one blocker or major finding.
+  - After two re-reviews, a further re-review follows only a fix round that fixed a blocker.
+  - No re-review follows a fix round that fixed no blocker or major finding.
+  - Each minor finding goes to at most one fix round.
+- **Exit:** lint without errors; no open blocker.
 
 ## Step 8 — Gate G3
 
