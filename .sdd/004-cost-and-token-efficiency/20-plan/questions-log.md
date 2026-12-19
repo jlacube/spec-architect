@@ -116,3 +116,17 @@ status: draft
 - **Sources:** conductor (`/architect:revise plan 004` without `--reason`), CR-15 of `90-critic-report.md`
 - **Answer:** Fix critic minor CR-15 (Recommended)
 - **Extracted instructions:** none
+
+## Round 7 — 2026-12-19
+
+### Q-replayscope-01 — How does C004-T-024 get the scoped set of a kept re-review?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4
+- **Why it matters:** D-003: the critiques of CHG-005 to CHG-007 ran on uncommitted trees, so no commit exists for `sdd changes --since <commit of its critique>` (step 3 of C004-T-024, C004-TC-182); C004-DOD-019 asks for the scoped set, not the method.
+- **Options:**
+  1. Notes-based, check doubts (Recommended) — scoped set from the IDs the preceding fix round changed (edition notes and Status lines of the critic report) plus their linked IDs from `trace.json` at the gate commit; the reviewer checks each row; a finding at or outside the boundary gets its critique state rebuilt from the transcripts and `sdd changes` run on it.
+  2. Rebuild every state — rebuild the phase at each of about 20 critiques from the transcripts in a scratch clone and run `sdd changes` as planned; most faithful, about a day, depends on complete local transcripts.
+  3. Notes-based only — option 1 without the rebuild of doubtful rows; fastest, a borderline judgement goes unchecked.
+- **Rejected:** `sdd changes` against the previous gate commit — over-states the scoped set, so a finding outside the real scope would pass unseen and the replay could pass falsely.
+- **Sources:** D-003 (implementer report of 2026-12-19, its options 1 to 3), C004-T-024, C004-TC-182, C004-DOD-019
+- **Answer:** Notes-based, check doubts (Recommended)
+- **Extracted instructions:** none

@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-19T08:48:03.015Z",
+  "generated_at": "2026-12-19T12:22:41.899Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2513,7 +2513,7 @@
       "line": 1,
       "title": "Planted-defect pair case file, cap exception rows and the task-spend script",
       "content_hash": "sha256:a04a1ac2a70c19cbe9ce1616f02ed5bb466087f30159ee7daefdf339ed859a59",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-022",
@@ -2522,7 +2522,7 @@
       "line": 1,
       "title": "Planted-defect eval pair, three runs per brief (cap 8 USD, sessions 1.50 USD)",
       "content_hash": "sha256:8c1596d3e1c621c916ee9a9b83d4cf7fa45329437ecf25620f9cac79fc890211",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-023",
@@ -2539,8 +2539,8 @@
       "file": "20-plan/50-tasks/T-024-replay-chg005-to-chg007.md",
       "line": 1,
       "title": "Replay of the critic reports and fix rounds of CHG-005 to CHG-007",
-      "content_hash": "sha256:33c450f90e9ab499b676796e73dbd235e8682693dcaeb72f1b502131d8e901e6",
-      "status": "todo"
+      "content_hash": "sha256:230db224406726ec0abf7c8a1e36635fca5a467992976d4d7b4d3e985ce6d571",
+      "status": "blocked"
     },
     {
       "id": "C004-T-025",
@@ -2576,7 +2576,7 @@
       "line": 1,
       "title": "Replay of the CHG-007 correction on the correction path",
       "content_hash": "sha256:c8bbd72d3efa459ed7d046b32876cac11a62040f29189f00068932f8e958ebea",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-029",
@@ -2684,7 +2684,7 @@
       "line": 1,
       "title": "Docs: README usage reading, C004-NFR-101 in place of C001-NFR-106, plugin README",
       "content_hash": "sha256:f4ebf9d5c6fbdb430c836570712306b3b2ec15ed0c3599464d15bb1f23ea1154",
-      "status": "in-progress"
+      "status": "done"
     },
     {
       "id": "C004-T-041",
@@ -2693,7 +2693,7 @@
       "line": 1,
       "title": "README comparison with a plain session, sourced, and its review record",
       "content_hash": "sha256:eff9e89ddac6e2e91b16294851578d69bda06b3ebdf9c316942dd64fcfb23f6a",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-042",
@@ -4249,7 +4249,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 300,
       "title": "C004-TS-202",
-      "content_hash": "sha256:47af586e615326c23f9077be6c573920462be5c34bd495a94358cc3a83c43736"
+      "content_hash": "sha256:27828a692830f26cb6666b2e512708ab572c86ce7f99bf3f84ca5e214c2bb7be"
     },
     {
       "id": "C004-TC-183",

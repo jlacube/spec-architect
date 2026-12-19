@@ -8,7 +8,7 @@ phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:2baee512e6ccaf02f13b854392b9b61ae8e3a1bf9927ed97c83ff1d3ca228e96", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:a2fc2998614d0c1dfe31fea19032bf77ef50413e5d164185f21095207242c8a4", approved_at: 2026-12-19, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:734d16aa21e798abc7a774235e5b724aa259a890e286f79cfece6c4525b4f8f9", approved_at: 2026-12-19, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -40,6 +40,8 @@ waivers: []
 | 2026-12-10 | G3 (plan) | **Revise** | "D-001" | none | unavailable |
 | 2026-12-10 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-19 | G3 (plan) | **Revise** | "D-002" | none | unavailable |
+| 2026-12-19 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-19 | G3 (plan) | **Revise** | "D-003" | none | unavailable |
 | 2026-12-19 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)

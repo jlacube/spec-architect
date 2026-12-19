@@ -41,16 +41,25 @@ would have been lost. With the pair of C004-T-022 it is the condition of C004-RE
 1. List every critic report and fix round of the three archived changes from their `90-critic-report.md` files, questions logs
    and Gate logs, in order.
 2. Apply the round budget to each re-review: kept or dropped (C004-REQ-201 to C004-REQ-204).
-3. For each kept re-review compute its scoped set with the built CLI against the commit of its critique
-   (`sdd changes <NNN> --since <commit> --phase <phase>` in a clone where the change folder sits at its active path), changed
-   IDs plus linked IDs.
+3. For each kept re-review take its scoped set as changed IDs plus linked IDs (Q-replayscope-01, `questions-log.md` round 7;
+   D-003: the critiques ran on uncommitted trees, so no commit of a critique exists):
+   - changed IDs: the IDs that the fix round before the re-review changed, as the edition notes and Status lines of the
+     phase's critic report name them;
+   - linked IDs: the IDs linked to them in the `trace.json` of the change at the gate commit that closes the phase;
+   - record the source line of each changed ID; the reviewer checks each row.
 4. Mark a dropped re-review that holds a blocker or major finding, and a finding of a kept re-review outside its scoped set.
+   For a finding that lies outside the scoped set of step 3, or that the reviewer marks as doubtful, rebuild the phase at that
+   critique in a scratch clone from the Write and Edit calls of the session transcripts, commit that state and the state
+   before the fix round, and run `sdd changes <NNN> --since <commit> --phase <phase>` with the built CLI, the change folder at
+   its active path; that output decides the row. A state that the transcripts cannot rebuild: the row stays as step 3 gives
+   it, marked `not rebuilt`, and the reviewer decides it.
 5. State `passed` when neither occurs, else `failed`; the reviewer checks the record and signs it with the date. On `failed`, set
    this task `done` with the result recorded and tell the conductor that C004-T-029 must not start.
 
 ## Verification
 
-- `node plugins/architect/scripts/sdd.mjs changes <NNN> --since <commit> --phase <phase>` per kept re-review, outputs kept with the record
+- Per kept re-review, the source lines of its changed IDs and the `trace.json` commit of its linked IDs, kept with the record
+- `node plugins/architect/scripts/sdd.mjs changes <NNN> --since <commit> --phase <phase>` per rebuilt row of step 4, outputs kept with the record
 - The record names the reviewer, the date and the commit, and states `passed` or `failed`
 - Demo run: perform the Steps of the row whose After names this task in `20-plan/10-strategy.md` §4, compare with its Expected
   result and record the output in `docs/demos/004-cost-and-token-efficiency/C004-T-024/`
