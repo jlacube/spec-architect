@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: in-progress
+status: done
 depends_on: [C004-T-020, C004-T-021]
 implements: [C004-REQ-206, C004-NFR-302, C004-NFR-104]
 satisfies_ac: [C004-AC-206.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-208, C004-TS-209]
 components: [C004-COMP-012, C004-COMP-017]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: ee248e05, completed_at: 2026-12-19, notes: "Six sessions at 1.50 USD cap, 5.7430 USD notional of 8; C004-TS-208 3 of 3; C004-TS-209 pass, planted defects scoped 6 against whole phase 6" }
 ---
 
 # C004-T-022 — Planted-defect eval pair, three runs per brief (cap 8 USD, sessions 1.50 USD)
