@@ -103,6 +103,8 @@ removes the October subagent files; C001-T-074 cites it.
   With cache reads: 457,125,286.
 - **C001-NFR-106 does not apply:** CHG-002 had 121 REQs at its first G3, above the medium-feature range
   (5–40 REQs) of C001-NFR-106 and C001-SC-08, so the figures serve cost visibility (C001-SC-06) only.
+  The token target in force is now C004-NFR-101 (CHG-004), which replaces C001-NFR-106; the
+  C001-NFR-106 figures in this file stay as the record of their date.
 
 ## 2026-11-15 — CHG-001 greenfield dogfood "Voice dictation to Markdown notes" (C001-T-073)
 

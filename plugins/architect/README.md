@@ -139,6 +139,12 @@ Nothing is approved without your answer, and your words are recorded verbatim in
 Commands run in the conductor session; started elsewhere they tell you to start
 `claude --agent architect:sdd-conductor`.
 
+Behind them the conductor runs these `sdd` verbs itself: `sdd check <NNN>` (lint, trace, stale phases
+and status in one call), `sdd review-baseline <NNN> <phase>` before a critique, `sdd changes <NNN>
+--since approval|review` and `sdd pack <NNN> --phase <phase> --since approval|review` for re-reviews
+and fix rounds, `sdd estimate <NNN> <phase>` for the range of a phase, and `sdd usage <NNN>` for the
+usage record (`sdd help` lists them).
+
 ## Agents
 
 | Agent | Model | Role |
@@ -169,10 +175,13 @@ other plugins' agents are never restricted.
 ├── _decisions/                project-wide decision records
 ├── _living/                   CAP-<capability>.md: current truth after archives
 ├── _archive/                  archived changes
+├── usage.jsonl                usage record: numbers per gate event, only with usage reading on
 └── 001-coupon-codes/          one folder per change
     ├── change.md              phases, statuses, defects, waivers, Gate log
     ├── ids.json               ID ledger (allocated and retired IDs)
     ├── approvals.json         approved phase hashes
+    ├── review-baseline.json   per-ID hashes of each phase at its last critique (`sdd review-baseline`)
+    ├── packs/                 input packs of fix rounds and re-reviews (`sdd pack`)
     ├── trace.json             traceability graph
     ├── 00-ideation/           ideation.md, research/, options and decisions, questions-log.md
     ├── 10-spec/               stories, requirements, acceptance, NFRs, domain, interfaces, architecture, DoD

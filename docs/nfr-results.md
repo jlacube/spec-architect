@@ -25,7 +25,7 @@ F-7 coverage skip). Commit pending; the T-080 report gives it.
 | C001-NFR-103 Hook overhead | ≤ 300 ms p95 of 50, Node start-up included | 169 ms (Node 20); 145 ms (Node 22); path and bash guards | **pass** | `bench/results/guards-2026-10-21T19-16-57-937Z.json`, `guards-2026-10-21T20-41-17-076Z.json` |
 | C001-NFR-104 Session-start brief | ≤ 1 s p95 of 10 on fx-large | 418 ms (Node 20); 327 ms (Node 22) (`sdd hook session-start`) | **pass** | `bench/results/session-start-2026-10-21T19-17-07-079Z.json`, `session-start-2026-10-21T20-41-24-189Z.json` |
 | C001-NFR-105 Preloaded skill budget | ≤ 24,000 chars per skill, ≤ 64,000 per agent | PLG-SIZE-001: 0 findings | **pass** | `npm run check` step "plugin structure checks" (§3) |
-| C001-NFR-106 Medium-feature tokens | ≤ 3,000,000 tokens per medium feature | not measured: needs the dogfood changes (C001-T-073, T-074, both todo); gate-log Usage cells of CHG-001 read `unavailable` | **not measured** | `docs/dogfood.md` (no token totals yet) |
+| C001-NFR-106 Medium-feature tokens | ≤ 3,000,000 tokens per medium feature | not measured: needs the dogfood changes (C001-T-073, T-074, both todo); gate-log Usage cells of CHG-001 read `unavailable`. Replaced by C004-NFR-101 (CHG-004), the target in force; its row is in §9 | **not measured** | `docs/dogfood.md` (no token totals yet) |
 | C001-NFR-201 No code modification | 100% denial, ≥ 200 cases | 256 path cases, 0 false allows, 0 false denies (re-run in every check run of §3) | **pass** | `tests/guards/path-corpus.test.ts`; `docs/security-results.md` §1 |
 | C001-NFR-202 No network from scripts | 0 connections | 0 recorded calls in each of the 4 check runs (tests and fixture suite) | **pass** | `scripts/test.mjs` line "network calls during the tests: 0" |
 | C001-NFR-203 No secrets in artifacts | ≥ 95% detection, ≤ 2% false positives | 69/69 detected (100%), 0/107 false positives (0%) | **pass** | `tests/security/secrets.test.ts` (output of the coverage run, §4) |
@@ -49,7 +49,7 @@ F-7 coverage skip). Commit pending; the T-080 report gives it.
 | C001-NFR-801 License compliance | 0 files or packages outside the allowlist | build licence check passes; SPDX header scan of the fresh tarball: 0 errors | **pass** | `npm run check` steps "build" and "architect-sdd tarball check" |
 
 Verdict counts (2026-10-21; rows of 2026-10-22 as re-measured by C001-T-080): 22 pass (one static
-only), 0 fail, 1 open until its owner task (NFR-503), 5 not measured here (NFR-106, 205, 304, 602 and
+only), 0 fail, 1 open until its owner task (NFR-503), 5 not measured here (NFR-106, now replaced by C004-NFR-101 in §9; 205, 304, 602 and
 the real-OS part of NFR-402).
 
 The two test cases of this task: **C001-TC-705** (`tests/integration/cap07/TS-705.test.ts`) and
@@ -357,7 +357,7 @@ folder holds only `sdd.mjs` (`tests/smoke.test.ts`).
 | F-6 (**resolved** by C001-T-080 round 2, b606935: the bench applies the C001-TC-1126 rule and exits non-zero on a failing file; D-015 **resolved** by C001-T-081, a0c86b3 (the T-081 report gives it): a re-run of `sdd archive` after an interrupted run finishes the remaining operations without duplicates, C001-REQ-924, C001-TC-1131; fault campaign rerun 0 failing files, §1) | C001-NFR-301 | A kill of `sdd archive` between its in-place writes (living specs, glossary, `change.md` with `status: archived`) and the move of the change folder leaves a change folder that says `archived` but is not under `_archive/` (1 of 1,000 bench runs; 1 of 400 probe runs). Every file is complete. Re-running `sdd archive` after a failed archive also merges the living entries twice (seen while extending `tests/integration/faults.test.ts`: `C001-REQ-101` twice in `CAP-area-1.md`). Needs a decision: either the bench counts any complete version the command writes, or `archive` gets recovery or idempotent merging. | §1; `bench/results/faults-2026-10-22T09-15-24-050Z.json` |
 | F-7 (**resolved** by C001-T-080 round 2, b606935: on Node 20 the coverage step reports skipped with its reason and counts as passed, Q-cov-node20-01) | C001-NFR-401, 502 | On Node 20.20.2 the coverage step cannot produce a figure: Node 20's test runner fails to merge coverage of several processes (`TypeError … reading 'startOffset'`), so `npm run check` exits 1 on Node 20 in both shells, although every test passes. Needs a decision: run the coverage step on Node 22 only (Node 20 reports it as skipped with the reason), or accept the Node 20 failure. | §2, §4 |
 
-Not findings, but open: NFR-106, NFR-304 until C001-T-073/T-074; NFR-602
+Not findings, but open: NFR-106 (replaced by C004-NFR-101, §9), NFR-304 until C001-T-073/T-074; NFR-602
 and TS-1102 until C001-T-072; NFR-205 milestone tier before release; macOS/Linux runs of NFR-402 via
 the dormant workflow.
 
@@ -387,3 +387,18 @@ Prompt `where` also lists the executor's own global installs after it, which PAT
 outputs: `C001-T-001: todo → in-progress`, `C001-T-001: in-progress → done`, `C001-T-002: in-progress → blocked`,
 `D-001: open on C001-REQ-101 (CHG-001)`. **C005-NFR-001 met.** The same check with the local tarball passed 5 / 5 in
 each shell before publication (`docs/release-0.1.1-evidence.md`, section "Check").
+
+## 9. CHG-004: tokens, working time, `sdd` calls and post-gate errors of a change (C004-DOD-009)
+
+C004-NFR-101 replaces C001-NFR-106 as the token target in force. The four rows below are measured from the usage record
+(`.sdd/usage.jsonl`) at the last G3 approval (C004-NFR-301: at the archive) of the next full and the next lite change
+after CHG-004 is archived, with usage reading on since the G0 amendment of 2026-12-19, made when the one-time extraction
+ran (C004-T-009; Q-optin-01 as amended by Q-stats-02). The baselines are the baseline entries in the usage record; the
+extraction found none for CHG-005 (WARN-CLI-004, `docs/chg004-evidence.md`), so the lite baseline holds CHG-006 only.
+
+| NFR | Metric | Threshold | Method | Result |
+|---|---|---|---|---|
+| C004-NFR-101 Tokens of a change, idea to approved plan | total (input + cache creation + output) of every phase window of the change, all revision kinds, main sessions and dispatches, by the assignment rule; cache reads and output shown beside it, not counted | ≤ 80 % of the profile baseline (full: CHG-007; lite: CHG-005 and CHG-006, their mean) | the target line of the G3 gate summary at the last G3 approval of each of the two changes; baseline figures from the usage record only | **pending** |
+| C004-NFR-102 Working time of a change | working time (elapsed time less waiting for P-01) summed over the phase windows of C004-NFR-101 | ≤ 90 % of the profile baseline of working time | as C004-NFR-101 | **pending** |
+| C004-NFR-103 Specialists' `sdd` calls of a change | count of the specialists' `sdd` calls in the phase windows of C004-NFR-101 | ≤ 50 % of the profile baseline (full ≤ 280, lite ≤ 174 per change, indicative) | as C004-NFR-101 | **pending** |
+| C004-NFR-301 Post-gate errors not above the baseline | post-gate error count by the counting rule of Q-quality-02, read from the change's Gate log | ≤ the pass line of the change's profile (the highest count among its baseline changes) | the count at the archive of each of the two changes; the G3 gate summary shows the count so far | **pending** |

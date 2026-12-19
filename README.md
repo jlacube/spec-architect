@@ -55,6 +55,18 @@ Everything lives under `.sdd/` in your repository: `SDD.md`, `registry.json`, `_
 `_decisions/`, `_living/`, `_archive/` and one folder per change. Reference:
 [plugin README — Workspace layout](plugins/architect/README.md#workspace-layout).
 
+## Usage reading
+
+Usage reading is off until your constitution says otherwise: its `## Usage` section has the setting
+`Read session usage`, `no` in a new constitution ([template](plugins/architect/templates/constitution/constitution.md)).
+When you set it to `yes`, the `sdd` CLI reads the Claude Code session transcripts of this repository on
+this machine at each gate approval, revise and stop, and in `sdd usage`, `sdd estimate` and
+`sdd gate show`. It reads local files only (under `~/.claude/projects/`) and sends nothing off the
+machine. It appends only numbers to `.sdd/usage.jsonl`: token totals by type and by role, working time
+and the count of the specialists' `sdd` calls, with the change, phase, revision kind and time of the
+gate event; no prompt and no file content. While it is off, the CLI opens no transcript and the Usage
+cell of the Gate log reads `unavailable`.
+
 ## Troubleshooting
 
 Every doctor finding has a fix in the [plugin README — Troubleshooting](plugins/architect/README.md#troubleshooting).
