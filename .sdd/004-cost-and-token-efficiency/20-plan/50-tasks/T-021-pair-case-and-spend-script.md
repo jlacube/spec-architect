@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: blocked
+status: in-progress
 depends_on: [C004-T-013]
 implements: [C004-REQ-206, C004-NFR-104, C004-NFR-302]
 satisfies_ac: [C004-AC-206.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-208, C004-TS-209]
 components: [C004-COMP-017]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: "blocked: Defect D-002: the plan asks the cap-exceptions total 99, the list after CHG-020 gives 98; work built and npm run check exit 0, uncommitted until the conductor decides" }
+report: { commit: null, completed_at: null, notes: "D-002 closed (G3 76e5d174): total 98" }
 ---
 
 # C004-T-021 — Planted-defect pair case file, cap exception rows and the task-spend script
