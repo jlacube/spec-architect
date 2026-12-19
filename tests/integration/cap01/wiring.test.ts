@@ -269,10 +269,10 @@ for (const [skill, section, sourceName, call, grant] of [
 }
 
 // --- C002-TC-119 ---
-test('C002-TC-119 (C002-TS-119): gate wiring with an OpenCode variant and no Copilot variant names line 106 and "copilot" only', () => {
+test('C002-TC-119 (C002-TS-119): gate wiring with an OpenCode variant and no Copilot variant names line 143 and "copilot" only', () => {
   const r = onFixture((src) => dropVariant(src, "copilot", "gate-protocol"));
   assert.equal(r.code, 1);
-  assert.deepEqual(r.stderr, [`ERR-GEN-002: skills/gate-protocol/SKILL.md:106: section "${WIRING_SECTION}" has no copilot wiring variant. ${fix002("copilot")}`]);
+  assert.deepEqual(r.stderr, [`ERR-GEN-002: skills/gate-protocol/SKILL.md:143: section "${WIRING_SECTION}" has no copilot wiring variant. ${fix002("copilot")}`]);
   assert.ok(!r.stderr.join("\n").includes("opencode"));
   assert.deepEqual(r.stdout, ["copilot: not written (1 errors)", "opencode: not written (0 errors)"]);
 });

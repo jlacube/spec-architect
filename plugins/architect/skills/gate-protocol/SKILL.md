@@ -103,6 +103,43 @@ open markers) with "Approving means the constitution applies to every change", a
 choices, and on Approve set `status: approved` in its frontmatter and record the date and
 P-01's words in a `## Approval` section at its end.
 
+## 7. Correction path
+
+The correction criteria of the glossary: the change replaces a value or a wording with one that
+P-01 gave, adds and removes no ID, and adds or changes no behaviour. A change ordered for an
+approved phase or at a gate that meets the correction criteria of the glossary is handled by the
+correction path: one author, no critic and one gate for every affected phase. A change ordered as
+a correction is handled by the full revision path when it adds an ID, removes an ID, adds or
+changes a behaviour, sets a value that P-01 did not give, or fails the correction check of
+`sdd gate show` after the author's work. The critic is not dispatched while a correction is open.
+
+1. A correction runs `sdd change revise <NNN> <phase> --kind correction` on the earliest phase of
+   the change in which the old value stands (through `/architect:revise`).
+2. One author replaces the old value in every artifact of the change that states it:
+   `sdd-spec-writer` where an artifact of `10-spec` states it, else `sdd-planner` where an
+   artifact of `20-plan` states it. The conductor is that author when only ideation artifacts
+   state the old value. Questions logs and critic reports keep the old value.
+3. The conductor runs `sdd check <NNN>` before it presents the gate of the correction. Before the
+   gate, P-01 is shown every place of the change where the old value still stands, or told that
+   none is left; questions logs and critic reports are listed as kept.
+4. The gate of a correction is one gate that shows the old value and the new value of the
+   correction and, for every phase in revision or stale, the modified IDs that `sdd changes` lists
+   since that phase's last approval. The command is `sdd changes <NNN> --since approval --phase
+   <phase>`. The phase whose gate was open when P-01 ordered the correction is shown at that same
+   gate.
+5. After P-01 approves the gate of a correction, the conductor runs `sdd gate approve` for every
+   phase in revision or stale, and for the phase whose gate was open when P-01 ordered the
+   correction, in phase order, with P-01's answer as `--note`. No phase is approved before P-01's
+   answer.
+
+**Switch.** A correction that fails the correction criteria is switched by
+`sdd change revise <NNN> <phase> --kind revision`, which ends the correction; the full revision
+path then dispatches `sdd-critic` for its re-review.
+
+**Impact list.** The gate of a revision or a correction presents, for every phase it re-approves,
+the IDs added, modified and removed since that phase's last approval, each with its linked IDs, as
+`sdd changes` lists them.
+
 ## Claude Code wiring
 
 - The gate question carries the presentation, because P-01 decides in the question dialog:

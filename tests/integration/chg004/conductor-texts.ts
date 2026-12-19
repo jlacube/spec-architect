@@ -13,7 +13,7 @@ import { flat, PACKAGES, type Package } from "./author-texts.ts";
 export { PACKAGES, type Package };
 
 /** The Examples of a scenario of CAP-02 or CAP-05 of CHG-004. */
-export function examples(cap: "CAP-02-quality" | "CAP-05-conductor", ts: string): { header: string[]; rows: string[][] } {
+export function examples(cap: "CAP-02-quality" | "CAP-03-gates" | "CAP-05-conductor", ts: string): { header: string[]; rows: string[][] } {
   return examplesOf(readFileSync(specFile("004", `10-spec/20-capabilities/${cap}/acceptance.md`), "utf8"), ts);
 }
 
@@ -40,8 +40,8 @@ export type PhaseSkill = keyof typeof PHASE_SKILLS;
 
 /** The phase commands (C004-TS-221). */
 export const PHASE_COMMANDS = ["cmd:ideate", "cmd:specify", "cmd:plan"] as const;
-type Name = PhaseSkill | "gate-protocol" | "interview-protocol" | "sdd-conductor" | "sdd-auditor" | (typeof PHASE_COMMANDS)[number];
-const NAMES: Name[] = ["phase-ideation", "phase-spec", "phase-plan", "gate-protocol", "interview-protocol", "sdd-conductor", "sdd-auditor", ...PHASE_COMMANDS];
+type Name = PhaseSkill | "gate-protocol" | "interview-protocol" | "sdd-conductor" | "sdd-auditor" | (typeof PHASE_COMMANDS)[number] | "cmd:revise";
+const NAMES: Name[] = ["phase-ideation", "phase-spec", "phase-plan", "gate-protocol", "interview-protocol", "sdd-conductor", "sdd-auditor", ...PHASE_COMMANDS, "cmd:revise"];
 const SOURCE = join(repoRoot(), "plugins", "architect");
 
 function path(pkg: Package, name: Name): string {
