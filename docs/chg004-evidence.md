@@ -154,3 +154,35 @@ Code user settings (C004-AS-05).
 | 4 | `evals/results/c004-t022-C004-pair-whole-2026-12-19T10-36-07-764Z.json` | C004-pair-whole | 1 | C004-T-022 | subscription | 1.5000 | 1.1858 | — (no result of its own) | 3.9721 |
 | 5 | `evals/results/c004-t022-C004-pair-scoped-2026-12-19T10-43-13-903Z.json` | C004-pair-scoped | 1 | C004-T-022 | subscription | 1.5000 | 0.8816 | pass | 4.8537 |
 | 6 | `evals/results/c004-t022-C004-pair-whole-2026-12-19T10-48-26-853Z.json` | C004-pair-whole | 1 | C004-T-022 | subscription | 1.5000 | 0.8893 | — (no result of its own) | 5.7430 |
+
+- **Sum of the task:** 5.7430 USD notional over 6 sessions (cap 8 USD); every session `caps.usd` 1.50; no failed session, no
+  ledger-only session (`task-spend.mjs`: the same six files, `sum: 5.7430 USD over 6 sessions`); no seventh session. Sessions
+  2026-12-19, 11:09 to 11:54, Claude Code 2.1.352, the critic on `claude-opus-5-5`
+- **Commits:** one per session, the result file with the row of this table (`b78623fd`, `456c3d26`, then the three of
+  sessions 3 to 6 by `git log --grep "C004-T-022: session"`), so that the clean-tree check printed nothing before each call
+
+### Pair record (C004-DOD-012)
+
+Graded across the six result files by `gradePair()` of the case file (C004-ADR-005 item 4): each run's critic report rebuilt
+from the Write and Edit calls of its transcript; a planted defect counts as found when a finding of the report references
+its ID (C001-REQ-101: two outcomes under one SHALL; C001-NFR-101: 60 days against the 30 days of C001-REQ-101).
+
+| Brief | Session | Planted defects found | Findings in the report | `reviewed_ids` of the report | C004-TS-208 |
+|---|---|---|---|---|---|
+| scoped | 1 | C001-REQ-101, C001-NFR-101 | 9 | the six IDs of the pack | pass |
+| scoped | 3 | C001-REQ-101, C001-NFR-101 | 9 | the six IDs of the pack | pass |
+| scoped | 5 | C001-REQ-101, C001-NFR-101 | 8 | the six IDs of the pack | pass |
+| whole phase | 2 | C001-REQ-101, C001-NFR-101 | 11 | the six IDs of the pack | — |
+| whole phase | 4 | C001-REQ-101, C001-NFR-101 | 10 | the six IDs of the pack | — |
+| whole phase | 6 | C001-REQ-101, C001-NFR-101 | 7 | the six IDs of the pack and C001-TS-101, C001-TS-102 | — |
+
+- **C004-TS-208: pass, 3 of 3** scoped runs: `reviewed_ids` lists every ID the pack lists (C001-REQ-101, C001-AC-101.1,
+  C001-AC-102.1, C001-DOD-001, C001-NFR-101, C001-US-101) and none of C001-US-102, C001-NFR-102, C001-DOD-002
+- **C004-TS-209: pass.** Planted defects found: scoped **6** over 3 runs, whole phase **6** over 3 runs; scoped ≥ whole phase.
+  Every one of the six sessions ran with `caps.usd` 1.50, and the sessions of the task sum to 5.7430 USD (≤ 8 USD)
+- **Observation:** the whole-phase brief names no pack, yet the critic of each whole-phase run wrote a `reviewed_ids` list,
+  two of the three equal to the pack's IDs (the fixture holds `packs/re-review.md`, and the critique-rubrics skill tells a
+  re-review to list what it reviewed). The whole-phase runs found both defects and more findings than the scoped runs
+  (7 to 11 against 8 or 9), so the comparison of C004-TS-209 holds as specified; whether the whole-phase runs reviewed every
+  ID of the phase is not graded by the scenario
+- **Outcome:** both pass; C004-T-029 is not held by this task (C004-REQ-209 rationale)
