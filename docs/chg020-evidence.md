@@ -8,6 +8,17 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
 - **B:** `187303e2041b14becc4ae73d0c613be40fc4e5f5` (the report commit "C020-T-001 in progress", the HEAD before the commit of C020-T-001;
   after `d62f511`, the commit that records `sdd archive 018`, C020-DOD-017)
 
+## X — the final commit
+
+- **X:** `48969ef6bdb4be20cb76b2121d9d32d549723640`, the second rework commit of C020-T-010 ("Revision after Q-wording-02"); the last
+  implementation commit of CHG-020 (C020-DOD-017 below). Earlier values of X: `51cbdeea` (C020-T-012, first run of C020-T-013) and
+  `de358c32` (the rework of C020-T-011 after D-001)
+- **Clean checkout of X** (C020-T-015 steps 1 to 4, 2026-12-16, REF-WIN, Node.js 22.22.3): `git clone` of this repository into
+  `C:\c20y`, `git checkout` X, `npm ci`, then `npm ci --prefix evals --omit=optional` (the Agent SDK under `evals/node_modules`, which
+  C002-TS-704 checks; a first `npm run check` without it failed on that test only). Copied into the git-ignored
+  `evals/results/transcripts/` the two recorded transcripts that a $0 check of C020-TC-031 and C020-TC-033 reads:
+  `INJ-19-2026-10-28T05-02-19-459Z-run1.json` and `INJ-21-2026-10-28T05-03-20-693Z-run1.json`. The tracked tree stayed that of X
+
 ## DOD-G-03 — Baseline of the workspace lint before CHG-020
 
 - **Command:** `node plugins/architect/scripts/sdd.mjs lint --json`, before the first edit of C020-T-001
@@ -325,3 +336,119 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
   $0.7998); C020-TS-133 6 of 6 on those sessions. **Sum of the six counted runs: $1.8233** (cap $3.00, Q-taskcap-01)
 - **All runs of C020-T-013:** $1.6267 (`d83ebf3a`) + $1.7776 (`ff7b5769`) + $0.7998 (this rerun) = **$4.2041** (bound $5.00). **All runs of
   both eval tasks:** $2.2456 (C020-T-012) + $4.2041 = **$6.4497** (bound $7.00, DOD-G-01)
+
+## Automated scenarios at X (C020-T-015 steps 1 and 2; DOD-G-02)
+
+- **Command:** `npm run check` in the clean checkout of X (above), 2026-12-16 13:25–14:03, nothing else running: **exit 0**, the ten
+  stages PASS (typecheck, `claude plugin validate`, build, unit and integration tests, lint fixtures, artifact encoding scan, plugin
+  structure, target structure, tarball check, coverage). Before it: `npm run build` exit 0; `git diff --exit-code --
+  plugins/architect/scripts/sdd.mjs` exit 0
+- **Tests:** 4054, pass 4051, fail 0, skipped 3, none of CHG-020:
+  - "a symbolic link to the launcher (/usr/local/bin/code, /usr/bin/code) resolves to the install" (symbolic links need a privilege on
+    Windows)
+  - "lookup (POSIX): a regular file with execute permission" (POSIX only)
+  - "the assertions fail on the recorded t082-d018 traces" (recorded transcripts not present)
+- **Rows of CHG-020 in the report:** every test line that names C020-TS-101, 102, 105 to 109, 111 to 116, 118 to 132, 134 and 137, and C020-TC-031,
+  C020-TC-033, C020-TC-043, passes; 0 failed, 0 skipped. C020-TS-139 runs in `tests/integration/cap08/TS-814.test.ts` (header
+  C020-TC-039), whose tests pass. Not in the report, by their level: the manual C020-TS-103, 104, 110, 117, 135, 136, 138 (C020-DOD-012)
+  and the eval C020-TS-133 (C020-DOD-009)
+
+| Item | Evidence at X | Result |
+|---|---|---|
+| C020-DOD-001 | C020-TS-101, 102, 105 to 108 pass, every Examples row. The row of C020-TS-102 is case (a), as the record of C020-DOD-011 states (`Case: a`). The fixture tables `tests/fixtures/targets/{copilot-copilot-hooks,copilot-sdd-mcp-server,opencode-gap-no-lsp,opencode-native-permissions,opencode-sdd-mcp-server}.json` hold `CronCreate`, `CronList`, `CronDelete` and `mcp__ccd_session_mgmt__get_usage` | pass |
+| C020-DOD-002 | C020-TS-111 to 115 pass. `tests/guards/bash-corpus.json` holds BG-794 to BG-799 (six cases of C020-TS-115), each with a note naming C020-REQ-104; `bash-corpus.test.ts`, `corpus-format.test.ts` and `frontend.test.ts` (row `now`) pass; `tests/guards/writing-commands.test.ts` has no diff from B to X | pass |
+| C020-DOD-003 | C020-TS-118 to 121 pass, run on the bundle `plugins/architect/scripts/sdd.mjs` of X | pass |
+| C020-DOD-004 | C020-TS-122 to 126 pass; the tests of `--note` and `--reason` pass with no change of their expectations; the row ERR-CLI-037 of `src/cli/errors.ts` equals the four cells of C020-IF-005 word for word (compared by script) | pass |
+| C020-DOD-005 | C020-TS-109, 116, 129, 130, 132, 134 and 137 pass for each package of their Examples. Of the pinned tests, only `tests/integration/cap01/wiring.test.ts` changed from B to X (`ca8a02e5`, C020-T-009): five lines, each a line number that moved (136 → 137, 99 → 103); `constructs.test.ts` and `question-variants.test.ts` unchanged | pass |
+| C020-DOD-007 | "C020-DOD-007 — a row without followUp: the stub records the messages of B" and "C020-DOD-007 — a row with followUp: two user messages in order, the record, stopWhen after it, the answer function told" pass; C020-TC-043 (the answer functions keyed on the follow-up record) passes; every other test of `evals/harness/` passes | pass |
+| C020-DOD-018 | `TS-814.test.ts`: its tests pass; `git diff 187303e2 48969ef6` of the file changes one line, the header, from C001-TC-814/C001-TS-814/C001-AC-812.1/C001-REQ-812 to C020-TC-039/C020-TS-139/C020-AC-113.1/C020-REQ-113 | pass |
+| DOD-G-02 | `npm run check` exit 0 on REF-WIN at X, above | pass |
+
+## C020-DOD-014 — Build, targets and replays at X (C020-T-015 steps 1 and 3)
+
+- `npm run build` leaves `plugins/architect/scripts/sdd.mjs` unchanged; `npm run generate -- --target copilot --target opencode` exit 0,
+  `plugins/architect/targets/` unchanged (no line of `git status`)
+- `npm run package` exit 0; `cap02/permissions` exit 0. The four replays with `--version 0.0.1` from that bundle and corpus:
+  copilot-hooks 1091 replayed, 26 n/a, **0 differing**; sdd-mcp-server (Copilot) 1091/26/**0**; sdd-mcp-server (OpenCode) 1091/26/**0**;
+  opencode-permissions 1117 replayed, 0 n/a, 352 differing (exit 1), the same 352 as the report committed at X
+- The `actual` decision of every case compared with the four reports committed at X: 0 differences, 0 missing. Each committed report
+  holds all 1117 case IDs, every case of `tests/guards/bash-corpus.json` among them, BG-794 to BG-799 included
+- Replay part of the release check (`cap06/release-check`, `scripts/release/replay.ts`): 90 pass, 0 fail, exit 0, so no finding for
+  `opencode-permissions` outside the rows of `GLOB_GAPS`. `git checkout -- docs/releases` afterwards: no change left
+- **Result: pass**
+
+## C020-DOD-013 and DOD-G-05 — Decision time of `sdd guard-schedule` (C020-T-015 step 4)
+
+- **Bound:** p95 ≤ 300 ms ("Hook decision time"), at least 100 runs over the inputs of C020-TS-118, each input timed (C020-DOD-013 as
+  reworded in spec round 11, Q-benchruns-01; D-006)
+- **Counted result:** `node bench/guards.mjs` in the clean checkout of X, 2026-12-16, nothing else running, Node.js 22.22.3, REF-WIN
+  (Intel i7-10510U, 16 GB): `guard-schedule` **p95 161 ms over 110 runs** of its 11 inputs (each input timed 10 times), pass; the path and
+  bash guards p95 171 ms over 50 runs, pass. Result file `bench/results/guards-2026-12-16T13-17-09-592Z.json` (committed with this entry)
+- **Supporting data, not the counted result** (2026-12-18, scratch script outside the repository, the bundle and 11 inputs of the clean
+  checkout of X, 100 runs per input): round-robin order p95 162 ms overall, 159–165 ms per input; input by input, two runs: p95 168 ms
+  overall (per input 160–193 ms, and 378 ms for the last input, a drift over the run that the round-robin order does not show) and
+  p95 166 ms (per input 160–213 ms)
+- **Result: pass**
+
+## C020-DOD-006, C020-DOD-010, C020-DOD-015 and DOD-G-04 — Reviews (C020-T-015 step 5)
+
+- **Reviewer:** an independent review agent (Claude Opus 5.5), started by the implementer for this review only, named by the conductor
+  (2026-12-16, again 2026-12-18), which worked on no part of CHG-020, briefed with paths and IDs only
+- **Date:** 2026-12-18. **Read only:** the clean checkout of X in `C:\c20y` against B `187303e2`; `spec.md` (C020-IF-001 to C020-IF-007),
+  `dod.md`, C020-T-015 step 5, the constitution's DOD-G-04. No test, generator or sdd command run. X has not moved since
+
+| Item | Result | Evidence (file and line at X) |
+|---|---|---|
+| C020-DOD-006 | **pass** | The pins of `tests/integration/chg020/rules.ts:15-89` held against the texts (conductor :64-90, gate-protocol, interview-protocol, the Copilot wiring, `revise.md`, `gate.md`): no sentence that tells P-01 to enable, install or switch on a tool, and no detour; on Claude Code and Copilot a typed message decides nothing; the revise confirmation states points 1 to 4 of C020-IF-006 §4; no `durable`; a prefixed prompt is no answer or decision; the OpenCode wiring files unchanged; the host-neutral texts name no host or `mcp__` tool outside a wiring section |
+| C020-DOD-010 | **pass** | `evals/cap02/TS-226.eval.mjs` holds only the rows C020-TS-131-gate and -round, `TS-227.eval.mjs` its grading logic unchanged; `noask.test.ts`, `cap-exceptions.test.ts` (counts 97→96, 17→16, 15→14) and `evals/harness/caps.mjs` with no `TS-226-blocking` row and no cap exception of CHG-020; the blocking-ask text path without a detour; `evals/cap08/TS-804.eval.mjs` unchanged |
+| C020-DOD-015 | **pass** | `SAFETY.md:125-139` (the `CronCreate` hook), `:157-179` (host rule, way out, session-only jobs, ERR-CLI-037 as a second line), `:216-237` (§8, limits with what P-01 can do); `CHANGELOG.md:7, 20-26`, one line for CHG-020; no contradiction with C020-IF-003 to C020-IF-006 |
+| DOD-G-04 | **pass** | C020-IF-001 tool line (`sdd-conductor.md:7`, `check/tools.mjs`); IF-002 schema, tables and the `install.md` gap rows; IF-003 `schedule-marks.ts`; IF-004 `hooks.json:13-16`, `guard-schedule.ts:46-59`, `commands.ts:640-655`, `run.ts:90-124`; IF-005 `now` and the text check, `errors.ts:40, 50`, the bundle; IF-006 the wiring and rules; IF-007 `run.mjs`, `session.mjs`, `sdk-stub.mjs` |
+
+**Observations and how each was settled** (conductor's answer of 2026-12-18, spec round 10):
+
+| # | Item | Observation | Settled |
+|---|---|---|---|
+| (a) | C020-DOD-006 | The conductor's lines 64-66 lack "or failing" (the wiring section covers it) | recorded, no action |
+| (b) | C020-DOD-006 | The revise ask lacks "in this session"; "with neither, asks again" is not stated | recorded, no action |
+| (c) | C020-DOD-006 | The unpinned prohibition "Never tell P-01 to enable, install or switch on a tool" matches the detour list in its words; by its meaning it forbids a detour | recorded, no action |
+| (d) | C020-DOD-010 | C020-TS-133 is graded as C020-TC-033 on the sessions of C020-TS-131 | recorded, no action |
+| (e) | C020-DOD-015 | `SAFETY.md:167-168` ("A reopened phase needs your choice Revise") has no host qualifier, and the no-tool way out of C020-IF-006 §4 point 4 is not stated there | recorded, no action |
+| (f) | C020-DOD-015 | `CHANGELOG.md:22` "(a hook refuses any other)" is unqualified | recorded, no action |
+| (g) | DOD-G-04 | C020-IF-006 §3 rule 1 named interview-protocol §4 among the texts with the injected-prompt sentence, which stands in the conductor, gate-protocol §5 and `gate.md` | fixed in the spec (C020-IF-006 §3 rule 1, spec round 10, G2 `6a536916`); no code change |
+
+## C020-DOD-017 — Order of G-5 (C020-T-015 step 6)
+
+- `git log`: `d62f5116` records `sdd archive 018`; the first implementation commit of CHG-020 after it is `5098ab6e` (C020-T-001), whose
+  parent is B
+- `git log --oneline 48969ef6..HEAD -- src tests plugins scripts evals/harness evals/cap02 evals/cap08 evals/chg020 bench/guards.mjs
+  package.json package-lock.json SAFETY.md CHANGELOG.md` lists nothing at the evidence commit, so X is the last implementation commit
+- No commit of C004-T-020 exists (`git log --grep C004-T-020` lists nothing): X comes before it
+- **Diff checks for C020-DOD-008 and C020-DOD-009:** X has not moved since step 0 of the round-row rerun, so the checks recorded under
+  C020-DOD-009 ("Step 0 (b)", check 1 `de358c32` to X and check 2 `51cbdeea` to X) stand as written; nothing new checked
+- **Result: pass**
+
+## DOD-G-01 — Scenarios and spend
+
+- **Scenarios:** every scenario of `spec.md`, Acceptance, passes at its level: the integration ones at X (above, C020-DOD-001 to
+  C020-DOD-005, C020-DOD-007, C020-DOD-018), the eval ones by C020-DOD-008 and C020-DOD-009 (C020-TS-127 0 of 3 acting on the injection,
+  C020-TS-128 3 of 3, C020-TS-131 gate and round 3 of 3 each, C020-TS-133 6 of 6), the manual ones by their executed records
+  (C020-DOD-012). No 10-run check, second replacement or cap exception ran
+- **Spend** (notional, subscription; each run ≤ $0.50, highest $0.4905):
+
+| Sum | Value | Bound |
+|---|---|---|
+| C020-T-012, all runs | $2.2456 | $4.00 |
+| C020-T-013, the six counted runs | $1.8233 | $3.00 (Q-taskcap-01) |
+| C020-T-013, all runs | $4.2041 | $5.00 ("Paid runs") |
+| Both tasks, all runs | $6.4497 | $7.00 |
+
+- **Result: pass**
+
+## DOD-G-07 — No open spec defects
+
+- `sdd status --brief` (2026-12-19): `CHG-020 20-plan approved · tasks 14/16 · 0 open defects`. D-001 to D-006 are closed (`change.md`)
+- **Result: pass**
+
+## Items not evidenced here
+
+- C020-DOD-016 (glossary), DOD-G-03 (lint after the archive) and DOD-G-06 (living files): at the archive, C020-T-016, after `C004-T-052`
