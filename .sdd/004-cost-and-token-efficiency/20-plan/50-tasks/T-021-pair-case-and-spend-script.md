@@ -30,7 +30,7 @@ exception rows at 1.50 USD (C004-IF-007), and the read-only task-spend script of
 |---|---|---|
 | add | `evals/cap07/` › the pair case file and its fixture | one fixture after a review baseline and a fix round that modified the requirement; the input pack written by `sdd pack`; grading as `evals/cap07/calibration.eval.mjs` grades, across the result files of each row (C004-ADR-005 item 4) |
 | modify | `evals/harness/caps.mjs` › `CAP_EXCEPTIONS` | two rows with `sessionUsd` 1.5 and `rerunUsd` null, modelled on `C007-run-F` (E-158) |
-| modify | `tests/integration/cap06/cap-exceptions.test.ts` | literal, total 99, the null-`rerunUsd` and `sessionUsd` lists (`30-impact/regression-set.md` §3) |
+| modify | `tests/integration/cap06/cap-exceptions.test.ts` | literal, total 98 (96 after CHG-020, plus two; D-002), the null-`rerunUsd` and `sessionUsd` lists (`30-impact/regression-set.md` §3) |
 | add | `evals/harness/task-spend.mjs` | C004-ADR-005 item 1: rows of the C004-DOD-010 table, sum, `next session: start` or `stop`, exit 0, 1 or 2 |
 | add | `tests/unit/evals/task-spend.test.ts`, `tests/unit/evals/chg004-pair.test.ts` | the script on fixture result files and a fixture ledger; the case file: one fixture, two rows, grading over three files per row |
 
@@ -56,5 +56,5 @@ exception rows at 1.50 USD (C004-IF-007), and the read-only task-spend script of
 ## Done when
 
 - [ ] The case file has one fixture and two rows, each at the 1.50 USD session cap by its exception row
-- [ ] The pinning test holds the two rows and the total 99
+- [ ] The pinning test holds the two rows and the total 98
 - [ ] The script's tests pass, including a ledger-only session and the stop decision

@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-10T07:18:59.633Z",
+  "generated_at": "2026-12-19T08:48:03.015Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2075,8 +2075,8 @@
       "type": "RISK",
       "file": "20-plan/70-risks.md",
       "line": 23,
-      "title": "A wrong row in `evals/harness/caps.mjs` (a key or a cap other than 1.50 USD) changes what a paid critic session may cost, or `tests/integration/cap06/cap-exceptions.test.ts` (20 commits) gets out of step with the rows and their case file (literal, total 99, two lists)",
-      "content_hash": "sha256:cf25f02b10c004931362e5cd56dfa9946fca84b4cdf8b46fc585d84e2e1ddf88"
+      "title": "A wrong row in `evals/harness/caps.mjs` (a key or a cap other than 1.50 USD) changes what a paid critic session may cost, or `tests/integration/cap06/cap-exceptions.test.ts` (20 commits) gets out of step with the rows and their case file (literal, total 98, two lists)",
+      "content_hash": "sha256:c5e5942dc4949e29f2d782ccab36aa817282668064dfaf450910001f5c9d3333"
     },
     {
       "id": "C004-RISK-005",
@@ -2405,7 +2405,7 @@
       "line": 1,
       "title": "One-time extraction of the baseline entries of CHG-005 to CHG-007",
       "content_hash": "sha256:54b5f58f9346eb8c56a2036d22f63c3944f6ddfe676ff6f91f6c2b97cdee39c0",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-010",
@@ -2432,7 +2432,7 @@
       "line": 1,
       "title": "Change-set engine: changed and linked IDs, review baselines and `sdd changes`",
       "content_hash": "sha256:01036b594890dae7c48d4be323d81592760c17febde0b446ac7708d3c43278fe",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-013",
@@ -2441,7 +2441,7 @@
       "line": 1,
       "title": "Input packs: `sdd pack`",
       "content_hash": "sha256:3b624da16c349888af26bfc46a3e14be8acfe02004db180890c26d0647f518a1",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-014",
@@ -2450,7 +2450,7 @@
       "line": 1,
       "title": "Revision kind: `--kind` on `change revise` and `gate record`",
       "content_hash": "sha256:0fb8454f3292102b8633b41d15a0bce6ecc97b18d97c2848faedb9c75e4fce53",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-015",
@@ -2459,7 +2459,7 @@
       "line": 1,
       "title": "Usage entries at gate events and the Usage cell",
       "content_hash": "sha256:79c880a265f9ccab8a2d3ba79bfb4b6d2887545e8a8b7989f3ed006fe1361cfd",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-016",
@@ -2468,7 +2468,7 @@
       "line": 1,
       "title": "Gate summary: correction check and impact of stale phases",
       "content_hash": "sha256:908dd9d7e2a4d0579dc2f00a0e85155e5ebd1a88aa185c55d5ecabf52b5bd357",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-017",
@@ -2477,7 +2477,7 @@
       "line": 1,
       "title": "Estimator and `sdd estimate`",
       "content_hash": "sha256:4038fde60b572d8b8a5ff0366007a75fb4add5e0e5a1fbb67ce22f2ee64d7c1e",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-018",
@@ -2486,7 +2486,7 @@
       "line": 1,
       "title": "Gate summary: range, measured, target and quality lines",
       "content_hash": "sha256:e3db090da4d733dac55dbc9c54b927fe0bbe2b6edfaad96f9a298aeab5e26c3f",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-019",
@@ -2495,7 +2495,7 @@
       "line": 1,
       "title": "Critic and critique rubrics: every re-review on the input pack",
       "content_hash": "sha256:a4ffc4a09df3aa06eddc9d8a4f9de4a055d79f8bce506674cd690eec61fec60f",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-020",
@@ -2504,7 +2504,7 @@
       "line": 1,
       "title": "Author rules: IDs in one call per type and block, phase lint once at the end",
       "content_hash": "sha256:cf1e89225601aa7d3f97ff37cebb5daae1585c0255673db5b1d4be9513dbfac1",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-021",
@@ -2512,8 +2512,8 @@
       "file": "20-plan/50-tasks/T-021-pair-case-and-spend-script.md",
       "line": 1,
       "title": "Planted-defect pair case file, cap exception rows and the task-spend script",
-      "content_hash": "sha256:78c1386a744ecabc3774869a33680a98eb6932edcc4022a2cb50459d8bd967d2",
-      "status": "todo"
+      "content_hash": "sha256:a04a1ac2a70c19cbe9ce1616f02ed5bb466087f30159ee7daefdf339ed859a59",
+      "status": "blocked"
     },
     {
       "id": "C004-T-022",
@@ -2531,7 +2531,7 @@
       "line": 1,
       "title": "Conductor round rules: budget, batching, open findings, review baseline and packs in briefs",
       "content_hash": "sha256:41bda4a8316409671b928df2b57cbdd215b1b41ee500c236400965d5d07f5160",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-024",
@@ -2549,7 +2549,7 @@
       "line": 1,
       "title": "Audit by `sdd check`: phase steps, auditor agent and its evals",
       "content_hash": "sha256:0d6b4685cc6692ce28dad05afefb6e812b0d85c628954dc646e52a99abb84f49",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-026",
@@ -2558,7 +2558,7 @@
       "line": 1,
       "title": "Correction path in the gate protocol and the revise command",
       "content_hash": "sha256:74665384e9068d1134b40a166422b65a23b611a80dce6c5d418f5a318479760c",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-027",
@@ -2567,7 +2567,7 @@
       "line": 1,
       "title": "Range rules in the conductor",
       "content_hash": "sha256:be9675f1e2f7cfc31950c726ae65ba805eec5000acfb686c6ff6324c94e3937a",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-028",
@@ -2684,7 +2684,7 @@
       "line": 1,
       "title": "Docs: README usage reading, C004-NFR-101 in place of C001-NFR-106, plugin README",
       "content_hash": "sha256:f4ebf9d5c6fbdb430c836570712306b3b2ec15ed0c3599464d15bb1f23ea1154",
-      "status": "todo"
+      "status": "in-progress"
     },
     {
       "id": "C004-T-041",
@@ -2801,7 +2801,7 @@
       "line": 1,
       "title": "CLI scenario tests of the assignment rule through gate events",
       "content_hash": "sha256:6d1475d451ebbe89b13c1ddb4d2b12a82201381921afd55995f531390249b8b7",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-TC-002",
@@ -4137,7 +4137,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 286,
       "title": "C004-TS-209",
-      "content_hash": "sha256:5e7330b1cf2f789ca721f824bf1174c43950bf481ff281d1b1dec71ee6d3dd5c"
+      "content_hash": "sha256:7a694c54ace8aa19a8f77433ec97fc77a6751e124d8744a05cbcb71661d184a1"
     },
     {
       "id": "C004-TC-169",

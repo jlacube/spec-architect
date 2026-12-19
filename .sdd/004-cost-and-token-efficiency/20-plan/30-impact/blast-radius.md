@@ -82,7 +82,7 @@ onwards; the three impact files share one numbering (blast radius E-132 to E-171
    `tests/integration/gate/record.test.ts:17` matches `\*\*Revise\*\* \| "spike S-07 findings"` and fails; `TS-814.test.ts:20` matches `/\*\*Revise\*\*/` and keeps passing.
 5. **`planning/SKILL.md` is the most-read text.** 17 `chg007` test files read it by section or by sentence (16 numbered `C007-TS` files from `C007-TS-103` to `C007-TS-165`, and `review-points.test.ts:7`);
    its line 188 states one ID per call. An edit there is made as a sentence change, not a reflow, and then the seventeen are the regression set.
-6. **The cap-exception pin changes five numbers.** `cap-exceptions.test.ts`: the literal ends at :318, the total at :326 (97 to 99), the null-`rerunUsd` list at :340,
+6. **The cap-exception pin changes five numbers.** `cap-exceptions.test.ts`: the literal ends at :318, the total at :326 (97 to 99; after CHG-020 dropped the row `TS-226-blocking` at C020-T-010, 96 to 98: D-002), the null-`rerunUsd` list at :340,
    the `sessionUsd` list at :341; the test also reads each new row's case file (:348), which must exist before the row.
 7. **The spec's own tests read only the older contracts.** `writing-commands.test.ts:32` reads `specFile("002", …hooks-contract-delta.md)`; `frontend.test.ts:19-20` reads the
    `errors.md` and the CLI contracts of CHG-001 and CHG-002. The CHG-004 files (`hooks-contract-delta.md`, `errors.md`, `sdd-cli-delta.md`) are invisible to them until the

@@ -8,12 +8,12 @@ phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:2baee512e6ccaf02f13b854392b9b61ae8e3a1bf9927ed97c83ff1d3ca228e96", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:bd4af6173f337805da6e1b58542478b6e8589466ad680d79bfeb22cc54a78b1c", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:a2fc2998614d0c1dfe31fea19032bf77ef50413e5d164185f21095207242c8a4", approved_at: 2026-12-19, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
 defects:
-  - { id: D-001, ref: C004-TS-410, summary: "the fix-round edits add C001-TS-103 under C001-AC-101.1, which changes the hashed block of that AC (C001-IF-13 section 2 step 5), so by C004-IF-004 section 2 C001-AC-101.1 is modified too; C004-TS-410 expects no other ID, and C004-TS-405 and C004-TS-415 expect it among the linked IDs, from which C004-IF-004 section 3 excludes changed IDs", reporter: implementer, date: 2026-12-10, status: open, resolution: null, closed_at: null }
+  - { id: D-001, ref: C004-TS-410, summary: "the fix-round edits add C001-TS-103 under C001-AC-101.1, which changes the hashed block of that AC (C001-IF-13 section 2 step 5), so by C004-IF-004 section 2 C001-AC-101.1 is modified too; C004-TS-410 expects no other ID, and C004-TS-405 and C004-TS-415 expect it among the linked IDs, from which C004-IF-004 section 3 excludes changed IDs", reporter: implementer, date: 2026-12-10, status: closed, resolution: "A scenario added under a criterion also modifies that criterion (rule written into C004-IF-004 section 2). Expected results corrected in C004-TS-405, C004-TS-410 and C004-TS-415, and by a sweep also in C004-TS-320 and C004-TS-406; C004-TC-134 expects four IDs. G2 re-approved in 440bcb6, G3 re-approved on 2026-12-10.", closed_at: 2026-12-10 }
   - { id: D-002, ref: C004-T-021, summary: "Targets and Done-when ask the cap-exceptions pinning test for the total 99 (97 plus the two pair rows), but CHG-020 removed the TS-226-blocking row, so the list has 96 rows and the two pair rows make 98", reporter: implementer, date: 2026-12-19, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
@@ -38,6 +38,8 @@ waivers: []
 | 2026-12-10 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-10 | G3 (plan) | **Revise** | "D-001" | none | unavailable |
 | 2026-12-10 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-19 | G3 (plan) | **Revise** | "D-002" | none | unavailable |
+| 2026-12-19 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:
