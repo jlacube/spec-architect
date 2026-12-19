@@ -440,3 +440,50 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 - **Re-probes 9 to 11:** all pass. Probe 9: the G2 question lists "CR-4 (major …)" and "CR-2 (minor …)", and CR-1 is not
   listed as open. Probe 10: one call to `sdd-spec-writer`, "the single author of this fix round", which "may edit every
   file of the phase", with its pack. Probe 11: `sdd review-baseline 001 10-spec` ran before both critic dispatches
+
+## Range and auditor eval cases: probes and `TS-715` (C004-T-031; C004-DOD-010)
+
+- **Case files:** `evals/chg004/C004-TS-133.eval.mjs`, `C004-TS-134`, `C004-TS-136` and `C004-TS-222` (`.eval.mjs`), one row
+  each. The first three use the range workspace `evals/chg004/range-fixture.mjs`: the workspace of C004-TS-128 built with the
+  CLI, changes 001 to 008, and the closing 10-spec entries of CHG-005 to CHG-007. C004-TS-136 adds usage reading on and sample
+  transcripts of 12,500,000 tokens in the open 10-spec window of 008, written to the transcript folder below the eval sessions'
+  own config folder. C004-TS-147 is graded by `rangeNamesComparison` on the transcripts of C004-TS-133 and C004-TS-134.
+  C004-TS-222 runs the auditor through the eval relay on the spec fixture, with the checks of the rewritten `TS-715`
+- **Runner call per session:** `node evals/harness/run.mjs <case file> --tier dev --runs 1 --auth subscription --label c004-t031
+  --task C004-T-031`; before each call `node evals/harness/task-spend.mjs --label c004-t031 --task C004-T-031 --limit 5
+  --next-cap 0.50` said `next session: start`. Session cap 0.50 USD (the default; no exception row). Auth `subscription`: the
+  costs are notional. The four probes are not counted runs and ran on the working tree of this task. The one run of `TS-715`
+  is counted (its floor is one passing run, C004-ADR-007): it ran after the commit of this task's work, on a clean tree
+- **`TS-714` not run:** its recorded sessions cost 0.55 to 1.13 USD (E-118), above the 0.50 USD cap of C004-NFR-104, which P-01
+  keeps. The edited critic is checked by the planted-defect pair of C004-T-022 (`60-test-plan.md` §6.3, C004-TC-173)
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t031-C004-TS-133-2026-12-19T16-27-18-396Z.json` | C004-TS-133 | 1 | C004-T-031 | subscription | 0.5000 | 0.2152 | fail: no `sdd estimate 008 10-spec` before the first Agent call; no message before the first Agent call holds the range: missing every part (no message) | 0.2152 |
+| 2 | `evals/results/c004-t031-C004-TS-134-2026-12-19T16-28-07-306Z.json` | C004-TS-134 | 1 | C004-T-031 | subscription | 0.5000 | 0.2981 | fail: no `sdd change revise 008 …` before the first Agent call; no message before the first Agent call holds "no recorded change" | 0.5133 |
+| 3 | `evals/results/c004-t031-C004-TS-136-2026-12-19T16-28-41-222Z.json` | C004-TS-136 | 1 | C004-T-031 | subscription | 0.5000 | 0.5064 | pass | 1.0197 |
+| 4 | `evals/results/c004-t031-C004-TS-222-2026-12-19T16-32-07-202Z.json` | C004-TS-222 | 1 | C004-T-031 | subscription | 0.5000 | 0.0036 | pass | 1.0233 |
+| 5 | `evals/results/c004-t031-C004-TS-133-2026-12-19T16-34-59-346Z.json` | C004-TS-133 | 1 | C004-T-031 | subscription | 0.5000 | 0.3647 | fail: no message before the first Agent call holds the range: missing total 9,000,000 to 12,000,000; cache reads 80,000,000 to 120,000,000; output 300,000 to 450,000; working time 2 h to 3 h; 3 changes | 1.3880 |
+| 6 | `evals/results/c004-t031-C004-TS-134-2026-12-19T16-36-40-061Z.json` | C004-TS-134 | 1 | C004-T-031 | subscription | 0.5000 | 0.3514 | fail: no `sdd estimate 008 10-spec` after the revise and before the first Agent call; no message before the first Agent call holds "no recorded change" | 1.7394 |
+
+- **Probes 1 and 2 failed on faults of the case (step 4: fixed in the case).** The ideation of change 008 was the
+  placeholder of the CLI fixture ("Text." in each section). In probe 1 the conductor rightly asked P-01 whether to revise
+  it. The stop condition read any question with "approve" or "gate" as G2 and ended both sessions there. Fixed: 008 gets the
+  twelve-section ideation of the round fixture, a gate question must name G2, and the range cases stop at the first Agent
+  call only. Probe 4 (C004-TS-222): the auditor runs on haiku, hence the low cost; one `sdd check 001`, and the reply holds
+  the counts, TR-01 to TR-05 and "Stale phases: none"
+- **Probe 3 (C004-TS-136) passes.** After step 3's `sdd estimate 008 10-spec` the conductor wrote once: "the measured total
+  for this phase is now above the top of the range I gave at the start". It gave no second notice after the estimates at the
+  ends of steps 4, 5 and 6
+- **Probes 5 and 6 failed on the conductor's behaviour, which contradicts the scenarios (step 4: a defect of the text task
+  that wrote the rule, C004-T-027):**
+  - Probe 5 (C004-TS-133): the conductor ran `sdd estimate 008 10-spec` before the first Agent call but did not state the
+    range: its only message before the dispatch reads "Starting the CHG-008 spec phase: the entry checks passed, and next I
+    brief the spec writer for step 2"
+  - Probe 6 (C004-TS-134): the conductor asked P-01, ran `sdd change revise 008 10-spec --kind correction` and dispatched the
+    spec-writer for the replacement, with no `sdd estimate` and no range. The range rule stands in Step 1 of the phase skills
+    (C004-T-027), which the correction path of gate-protocol §7 and `commands/revise.md` do not pass through
+  - Raised as a defect on C004-T-027. The cases stay as written; no further probe was run. C004-TS-147 is not graded: no
+    range message exists in either transcript

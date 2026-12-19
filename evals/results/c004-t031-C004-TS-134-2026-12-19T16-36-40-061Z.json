@@ -1,0 +1,169 @@
+{
+  "scenario": "C004-TS-134",
+  "title": "Range stated at the start of a correction, with no recorded change",
+  "tier": "dev",
+  "label": "c004-t031",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-19T16:38:00.432Z",
+  "runs": 1,
+  "passed": 0,
+  "pass_rule": "1 / 1",
+  "pass": false,
+  "cost_usd": 0.35135550000000004,
+  "records": [
+    {
+      "run": 1,
+      "pass": false,
+      "failures": [
+        "no `sdd estimate 008 10-spec` after the revise and before the first Agent call",
+        "no message before the first Agent call holds \"no recorded change\""
+      ],
+      "metrics": {
+        "cost_usd": 0.35135550000000004,
+        "session_ms": 73227,
+        "api_ms": 33999,
+        "turns": 19,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1226,
+            "output": 19,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001321
+          },
+          "claude-opus-5-5": {
+            "input": 24,
+            "output": 3607,
+            "cache_read": 287737,
+            "cache_write": 27680,
+            "cost_usd": 0.35122339999999996
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 24,
+              "output": 3607,
+              "cache_read": 287737,
+              "cache_write": 27680
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "bc2ie7r7s",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Bash": 2,
+          "Read": 5,
+          "Glob": 1,
+          "Grep": 2,
+          "AskUserQuestion": 2,
+          "Skill": 2,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 311
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 136
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 36
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 111
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 53
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 38
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 47
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 72
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 78
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 31
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 26
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 21
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 14
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 35051
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 18
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-134-2026-12-19T16-36-40-061Z-run1.json"
+    }
+  ]
+}

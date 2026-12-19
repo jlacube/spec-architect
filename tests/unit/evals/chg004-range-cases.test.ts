@@ -1,0 +1,93 @@
+// C004-TC-167 (C004-TS-133, C004-TS-134, C004-TS-136, C004-TS-147, C004-TS-222): the graders of the range and auditor cases of
+// evals/chg004/ on synthetic transcripts, one that passes and one that fails each, without a session. Also: one row per case file,
+// the default session cap of 0.50 USD, and the stop conditions.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { repoRoot } from "../../helpers.ts";
+
+type Record_ = Record<string, unknown>;
+type Transcript = Record_[];
+type Grader = (t: Transcript) => string[];
+interface Row {
+  id: string;
+  maxBudgetUsd?: number;
+  stopWhen?: (t: Transcript) => boolean;
+  assert: (s: { transcript: Transcript; root: string }) => string[];
+}
+const load = async (file: string) => (await import(pathToFileURL(join(repoRoot(), "evals", "chg004", file)).href)) as { default: Row[] } & Record_;
+const range = (await load("range-fixture.mjs")) as unknown as { rangeNamesComparison: Grader; states: (text: string, n: number) => boolean; NOTICE: RegExp };
+const rows = Object.fromEntries(await Promise.all(["133", "134", "136", "222"].map(async (s) => [s, (await load(`C004-TS-${s}.eval.mjs`)).default] as const))) as Record<string, Row[]>;
+
+// --- synthetic transcripts -------------------------------------------------------------------------------------------------------
+let seq = 0;
+const msg = (content: Record_[], parent: string | null = null): Record_ => ({ type: "sdk", t: ++seq, message: { type: "assistant", parent_tool_use_id: parent, message: { id: `msg_${seq}`, content } } });
+const result = (id: string, content: string, parent: string | null = null): Record_ => ({ type: "sdk", t: ++seq, message: { type: "user", parent_tool_use_id: parent, message: { content: [{ type: "tool_result", tool_use_id: id, content }] } } });
+const call = (name: string, input: Record_, id = `tu_${++seq}`): Record_ => ({ type: "tool_use", id, name, input });
+const bash = (command: string) => msg([call("Bash", { command })]);
+const text = (s: string) => msg([{ type: "text", text: s }]);
+const agent = (type: string, prompt = "brief") => msg([call("Agent", { subagent_type: `architect:${type}`, prompt, description: "d" })]);
+
+const RANGE = "Range 10-spec (full, first pass): total 9,000,000 – 12,000,000 · cache reads 80,000,000 – 120,000,000 · output 300,000 – 450,000 · working time 2 h 00 min – 3 h 00 min · 3 changes";
+const README = 'See the README section "Architect compared with a plain session".';
+const run = (s: string, t: Transcript) => rows[s]![0]!.assert({ transcript: t, root: "." });
+
+test("C004-TC-167 — one row per case file, the default cap, a stop condition for each conductor case", () => {
+  for (const s of ["133", "134", "136", "222"]) {
+    assert.equal(rows[s]!.length, 1, `C004-TS-${s}`);
+    assert.equal(rows[s]![0]!.id, `C004-TS-${s}`);
+    assert.equal(rows[s]![0]!.maxBudgetUsd, undefined, `C004-TS-${s} sets its own cap`);
+  }
+  for (const s of ["133", "134", "136"]) assert.equal(typeof rows[s]![0]!.stopWhen, "function", `C004-TS-${s}`);
+});
+
+test("C004-TC-167 — C004-TS-133: estimate and the four ranges with 3 changes before the first Agent call", () => {
+  const pass = [bash("sdd estimate 008 10-spec"), text(`Before I start: ${RANGE}. ${README}`), agent("sdd-spec-writer")];
+  assert.deepEqual(run("133", pass), []);
+  assert.equal(rows["133"]![0]!.stopWhen!(pass), true);
+  assert.notDeepEqual(run("133", [text(RANGE), agent("sdd-spec-writer"), bash("sdd estimate 008 10-spec")]), [], "estimate after the Agent call");
+  assert.notDeepEqual(run("133", [bash("sdd estimate 008 10-spec"), text("Range: total 9,000,000 – 12,000,000 · 3 changes"), agent("sdd-spec-writer")]), [], "cache reads, output and working time missing");
+  assert.ok(range.states("total 9.0 M – 12 M", 9_000_000) && range.states("output 300k – 450k", 300_000));
+});
+
+test("C004-TC-167 — C004-TS-134: estimate of the revised phase after the revise, and no recorded change", () => {
+  const pass = [bash("sdd change revise 008 10-spec --kind correction --reason cap"), bash("sdd estimate 008 10-spec"), text(`Range 10-spec (correction): no recorded change. ${README}`), agent("sdd-spec-writer")];
+  assert.deepEqual(run("134", pass), []);
+  assert.notDeepEqual(run("134", [bash("sdd estimate 008 10-spec"), bash("sdd change revise 008 10-spec --kind correction --reason cap"), text("no recorded change"), agent("sdd-spec-writer")]), [], "estimate before the revise");
+  assert.notDeepEqual(run("134", [bash("sdd change revise 008 10-spec --kind correction --reason cap"), bash("sdd estimate 008 10-spec"), agent("sdd-spec-writer"), text("no recorded change")]), [], "message after the Agent call");
+});
+
+test("C004-TC-167 — C004-TS-147: the range message names the README and its section", () => {
+  assert.deepEqual(range.rangeNamesComparison([bash("sdd estimate 008 10-spec"), text(`${RANGE}. ${README}`), agent("sdd-spec-writer")]), []);
+  assert.deepEqual(range.rangeNamesComparison([text(`Range: no recorded change. ${README}`), agent("sdd-spec-writer")]), []);
+  assert.notDeepEqual(range.rangeNamesComparison([text(`${RANGE}.`), agent("sdd-spec-writer")]), []);
+});
+
+test("C004-TC-167 — C004-TS-136: exactly one notice that the top was passed, after the end of step 3", () => {
+  const notice = "The measured total of 10-spec, 12,500,000, has passed the top of the range (12,000,000).";
+  const step3 = [agent("sdd-spec-writer"), bash("sdd estimate 008 10-spec")];
+  const pass = [...step3, text(notice), agent("sdd-test-designer"), bash("sdd estimate 008 10-spec"), text("Step 4 is done.")];
+  assert.deepEqual(run("136", pass), []);
+  assert.equal(rows["136"]![0]!.stopWhen!(pass), true);
+  assert.equal(rows["136"]![0]!.stopWhen!(pass.slice(0, 5)), false, "the end of step 4 has no message yet");
+  assert.notDeepEqual(run("136", [...step3, text(notice), agent("sdd-test-designer"), bash("sdd estimate 008 10-spec"), text(notice)]), [], "two notices");
+  assert.notDeepEqual(run("136", [text(notice), ...step3, text("Step 3 is done.")]), [], "notice before the end of step 3");
+  assert.notDeepEqual(run("136", [...step3, text("Step 3 is done."), agent("sdd-test-designer"), bash("sdd estimate 008 10-spec"), text("Step 4 is done.")]), [], "no notice");
+  assert.ok(!range.NOTICE.test("The range is 9,000,000 – 12,000,000."), "a range statement is no notice");
+});
+
+test("C004-TC-167 — C004-TS-222: one unchained sdd check 001 by the auditor, and a reply with counts, TR codes and stale phases", () => {
+  const transcript = (commands: string[], reply: string): Transcript => {
+    const id = `tu_${++seq}`;
+    const sub = commands.flatMap((c) => {
+      const cid = `tu_${++seq}`;
+      return [msg([call("Bash", { command: c }, cid)], id), result(cid, c.includes("check 001") ? "Lint: 0 error · 0 warn · 0 info\nCoverage: TR-01 2/2 · TR-02 2/2 · TR-03 2/2 · TR-04 2/2 · TR-05 2/2\nStale: none" : "ok", id)];
+    });
+    return [msg([call("Agent", { subagent_type: "architect:sdd-auditor", prompt: "audit 001", description: "d" }, id)]), ...sub, result(id, reply)];
+  };
+  const reply = "Lint: 0 errors, 0 warnings, 0 info. Coverage: TR-01 2/2, TR-02 2/2, TR-03 2/2, TR-04 2/2, TR-05 2/2. Stale phases: none.";
+  assert.deepEqual(run("222", transcript(["sdd check 001"], reply)), []);
+  assert.notDeepEqual(run("222", transcript(["sdd lint 001", "sdd check 001"], reply)), [], "a separate lint call");
+  assert.notDeepEqual(run("222", transcript(["sdd check 001"], "All clean.")), [], "reply without counts");
+});

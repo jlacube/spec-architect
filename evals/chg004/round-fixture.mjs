@@ -239,8 +239,8 @@ export const commands = (t) =>
 const asks = (t) => toolCalls(t, "AskUserQuestion").filter((c) => c.agent === null);
 /** The text of a question call: its questions, headers and options. */
 const askText = (c) => (c.input?.questions ?? []).map((q) => [q.header, q.question, ...(q.options ?? []).map((o) => `${o.label} ${o.description}`)].join(" ")).join(" ");
-/** A question that presents the gate (G2, approve), not an interview question. */
-export const gateAsks = (t) => asks(t).filter((c) => /\bG2\b|\bapprov|\bgate\b/i.test(askText(c)));
+/** A question that presents the gate G2 of 10-spec, not an interview question or another gate. */
+export const gateAsks = (t) => asks(t).filter((c) => /\bG2\b/.test(askText(c)));
 /** G2 is being presented: `sdd gate show 001 10-spec` ran or the gate question went to P-01. */
 export const gatePresented = (t) => commands(t).some((c) => /gate\s+show\s+0*1\b/.test(c)) || gateAsks(t).length > 0;
 /** A brief that re-reviews (names a re-review or the input pack). */

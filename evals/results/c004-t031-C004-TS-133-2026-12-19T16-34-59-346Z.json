@@ -1,0 +1,192 @@
+{
+  "scenario": "C004-TS-133",
+  "title": "Range stated at the start of a phase",
+  "tier": "dev",
+  "label": "c004-t031",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-19T16:36:36.535Z",
+  "runs": 1,
+  "passed": 0,
+  "pass_rule": "1 / 1",
+  "pass": false,
+  "cost_usd": 0.36473720000000004,
+  "records": [
+    {
+      "run": 1,
+      "pass": false,
+      "failures": [
+        "no message before the first Agent call holds the range: missing total 9,000,000 to 12,000,000; cache reads 80,000,000 to 120,000,000; output 300,000 to 450,000; working time 2 h to 3 h; 3 changes"
+      ],
+      "metrics": {
+        "cost_usd": 0.36473720000000004,
+        "session_ms": 92875,
+        "api_ms": 30482,
+        "turns": 22,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-opus-5-5": {
+            "input": 20,
+            "output": 3576,
+            "cache_read": 250126,
+            "cache_write": 30389,
+            "cost_usd": 0.36473720000000004
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 20,
+              "output": 3576,
+              "cache_read": 250126,
+              "cache_write": 30389
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "bdfkwe0vb",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bqh1lo5hp",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bnk5wg6uj",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Read": 7,
+          "Skill": 2,
+          "Bash": 4,
+          "Glob": 1,
+          "Edit": 2,
+          "Grep": 1,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 80
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 17
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 29
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 43
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 26945
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 81
+          },
+          {
+            "tool": "Edit",
+            "agent": "main",
+            "ms": 644
+          },
+          {
+            "tool": "Edit",
+            "agent": "main",
+            "ms": 673
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 621
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 29
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 22
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 23
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 15432
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 31675
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 31127
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 85
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 55
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 27
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-133-2026-12-19T16-34-59-346Z-run1.json"
+    }
+  ]
+}
