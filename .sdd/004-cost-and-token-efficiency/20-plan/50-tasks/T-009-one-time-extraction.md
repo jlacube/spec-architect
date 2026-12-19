@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-04
-status: in-progress
+status: done
 depends_on: [C004-T-002, C004-T-053]
 implements: [C004-REQ-111, C004-NFR-101, C004-NFR-102, C004-NFR-103]
 satisfies_ac: [C004-AC-111.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-126, C004-TS-151]
 components: [C004-COMP-006]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "G0 v3 amendment approved 2026-12-19 (Read session usage yes); source: live transcript folder, every file of the backup archive still present" }
+report: { commit: 096c8475, completed_at: 2026-12-19, notes: "Baseline entries of CHG-006 (9) and CHG-007 (6) from the live transcript folder; CHG-005 warning WARN-CLI-004, no entries, reported; second runs appended nothing" }
 ---
 
 # C004-T-009 — One-time extraction of the baseline entries of CHG-005 to CHG-007
