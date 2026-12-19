@@ -186,3 +186,214 @@ its ID (C001-REQ-101: two outcomes under one SHALL; C001-NFR-101: 60 days agains
   (7 to 11 against 8 or 9), so the comparison of C004-TS-209 holds as specified; whether the whole-phase runs reviewed every
   ID of the phase is not graded by the scenario
 - **Outcome:** both pass; C004-T-029 is not held by this task (C004-REQ-209 rationale)
+
+## Replay of the critic reports and fix rounds of CHG-005 to CHG-007 (C004-T-024, C004-DOD-019, C004-TC-182)
+
+- **Rules replayed:** the round rules of step 7 of phase-ideation, phase-spec and phase-plan (round budget, one fix round per
+  critique, re-review scoped by the input pack) at `d3ed8431`, the commit that completes C004-T-023. Later commits to those
+  skills (C004-T-025 and C004-T-027) changed other lines, not the round rules
+- **Sources:** the critic reports of the three archived changes, as committed at each gate. Where a revision rewrote a report,
+  the earlier edition is read at its gate commit: the CHG-006 `10-spec` report at `0be48917`, the `20-plan` report at
+  `a6674d91`. The Gate logs and the edition notes give the order of the critiques. Date of the replay: 2026-12-19. No paid
+  session
+- **Budget (C004-REQ-201 to C004-REQ-204):** a re-review is kept when the fix round before it fixed at least one blocker or
+  major finding, and after two re-reviews only when it fixed a blocker. Once a re-review is dropped, the phase goes to its
+  gate, so a later re-review of the same pass is dropped too. The first critique of a revision is no re-review, because step 7
+  starts again in a revision; those critiques are listed apart below and are outside the rule. "Before" counts the
+  re-reviews of the same pass. Counted across the passes of a phase, it would be 1 in rows 2, 4, 6, 8 and 10; no row would
+  reach 2, so no budget result changes
+- **Scoped set (Q-replayscope-01; D-003):** the scoped set is the changed IDs plus the linked IDs:
+  - **Changed IDs:** the IDs that the Status lines (or Status tables) of the findings fixed by the fix round before the
+    re-review name, with the report line of each. An edition note that names new content adds its IDs
+  - **Linked IDs:** the IDs one edge away from a changed ID in the change's `trace.json` at the gate commit that closes the
+    pass. That trace format has no edge context, so every edge counts
+  - **Inside:** a finding lies inside its scoped set when at least one ID of its Refs is in the set
+  - **Ideation:** an ideation has no scheme IDs of its own (G-n and §n are labels). There the scoped set is the edited
+    sections that the Status lines and the edition note name, and the Evidence lines of the finding decide
+  - **Limits of the extraction:** the script takes every ID on a source line, so a changed list also holds IDs that a Status
+    line names only as context (over-inclusive). It misses an ID that a Status line names only by its file path or as "the
+    statement" or "the item" (under-inclusive). The review found both (see "Review"); no verdict depends on a context-only
+    ID, and the three findings that the script placed inside by linked IDs only are inside by changed IDs that it missed
+  - The full sets are in "Scoped sets" at the end of this section
+- **Scripts (not committed):** session scratch files `t024-parse.mjs` (finding list of a report), `t024-scope.mjs` (changed
+  IDs, linked IDs and the check of each finding) and `t024-rev.mjs` (revision critiques against their declared reviewed set)
+
+### Passes, critiques and fix rounds
+
+Severity counts are given as blocker/major/minor. "Fixed" names the blocker and major findings that the fix round resolved.
+
+| Change, phase | Pass | Critiques in order, with the fix round between them |
+|---|---|---|
+| CHG-005 `00-ideation` | first | critique (CR-1 to CR-9, 0/5/4) → fix round: CR-1 to CR-5 (`ideation.md:26`, v0.3.0 "critic CR-1…CR-9 addressed") → no re-review ran, though C004-REQ-201 would ask for one; the spec critique re-checked the majors (`10-spec/90-critic-report.md` § "Re-check of the ideation majors") → G1 |
+| CHG-005 `10-spec` | first | critique (CR-10 to CR-21, 1/5/6) → fix round: CR-10; CR-11, CR-12, CR-14, CR-15 (CR-13 partly) → re-review 1 (CR-22 to CR-26, 0/0/5; CR-13 major stays open) → G2 |
+| CHG-005 `10-spec` | revision D-001 | critique by two reviewers on the same text (CR-42 to CR-48, 0/1/6) → fix round: CR-42 → verification (CR-49, 0/0/1) → G2 |
+| CHG-005 `20-plan` | first | critique (CR-27 to CR-37, 1/4/6) → fix round: CR-27; CR-28 to CR-31 → re-review 1 (CR-38 to CR-41, 0/0/4) → G3 |
+| CHG-005 `20-plan` | revision C005-REQ-122 | no critique (re-approval, no plan text changed) |
+| CHG-005 `20-plan` | revision D-001 | critique (CR-60 to CR-63, 0/0/4) → fix round: no blocker or major → verification (CR-64, CR-65, 0/0/2) → G3 |
+| CHG-006 `00-ideation` | first | critique (CR-1 to CR-9, 0/2/7) → fix round: CR-1, CR-2 → re-review v0.3.0 (CR-10, CR-11, 0/0/2) → fix round: CR-10, CR-11 (minor; held at `b897028d`) → G1 |
+| CHG-006 `00-ideation` | revision D-001 | critique v0.4.0 (CR-12 to CR-18, 0/1/6) → fix round: CR-12 → check of the fixes (CR-19, CR-20, 0/0/2) → G1 |
+| CHG-006 `10-spec` | first | critique (CR-12 to CR-17, 0/2/4) → fix round: CR-12, CR-13 → re-review 1 (CR-18, 0/0/1) → fix round: CR-18 (minor; `spec.md:159` at `0be48917`) → G2 |
+| CHG-006 `10-spec` | revision G-6 | critique (CR-32 to CR-38, 0/2/5) → fix round: CR-32, CR-33 → check of the fixes (CR-39, CR-40, 0/0/2) → G2 |
+| CHG-006 `20-plan` | first | critique (CR-19 to CR-25, 0/1/6) → fix round: CR-19 → re-review 1 (CR-26 to CR-31, 1/0/5) → fix round: CR-26 by P-01's answer to Q-dod-01, and CR-27 to CR-31 (`questions-log.md:12-20`, `plan.md:371` at `a6674d91`) → no re-review ran, though C004-REQ-201 would ask for one → G3 |
+| CHG-006 `20-plan` | revision G-6 | critique (CR-41 to CR-46, 0/0/6) → fix round: no blocker or major → check of the fixes (CR-47, CR-48, 0/0/2) → G3 |
+| CHG-007 `00-ideation` | first | critique (CR-1 to CR-6, 0/2/4) → fix round: CR-1, CR-2 → re-review v0.2.0 (CR-7 to CR-9, 0/0/3) → G1 |
+| CHG-007 `10-spec` | first | critique (CR-1 to CR-19, 0/9/10) → fix round: CR-1 to CR-9 → re-review 1 (CR-20 to CR-29, 1/1/8) → fix round: CR-20; CR-21 → re-review 2 (CR-30 to CR-33, 0/1/3) → fix round: CR-30 → re-review 3, closing (CR-34 to CR-37, 0/0/4) → G2 |
+| CHG-007 `10-spec` | revision of the cap | critique (CR-38, 0/0/1), no fix round → G2 |
+| CHG-007 `20-plan` | first | critique (CR-1 to CR-12, 1/4/7) → fix round: CR-1; CR-2 to CR-5 → re-review 1 (CR-13 to CR-16, 0/0/4) → fix round: no blocker or major → closing check (no new finding) → G3 |
+| CHG-007 `20-plan` | re-approval after the cap revision of `10-spec` | no critique, no plan text changed (Gate log 2026-11-25) |
+
+### Re-reviews
+
+Sixteen re-reviews: twelve kept, four dropped. "Before" is the number of re-reviews of the pass before this one.
+
+| # | Re-review | Before | Fix round before it fixed | Budget | Its blocker and major findings | Scoped set (changed + linked; trace commit) | Findings outside the scoped set |
+|---|---|---|---|---|---|---|---|
+| 1 | CHG-005 `10-spec` re-review 1 (2026-11-17) | 0 | blocker CR-10, majors CR-11, CR-12, CR-14, CR-15 | kept | CR-13 (major, carried open, partly resolved); no new one | 40 + 65; `b51cc34f` | none: CR-13 and CR-22 to CR-26 inside |
+| 2 | CHG-005 `10-spec` verification of the D-001 fixes (2026-11-18) | 0 | major CR-42 | kept | none | 11 + 40; `93a04bf5` | none: CR-49 and CR-48 (carried) inside |
+| 3 | CHG-005 `20-plan` re-review 1 (2026-11-17) | 0 | blocker CR-27, majors CR-28 to CR-31 | kept | none | 17 + 146; `2de6fefb` | none: CR-38 to CR-41 inside |
+| 4 | CHG-005 `20-plan` verification of the D-001 fixes (2026-11-18) | 0 | minors CR-60 to CR-63 only | dropped (C004-REQ-203) | none (CR-64, CR-65 minor) | — | — |
+| 5 | CHG-006 `00-ideation` re-review v0.3.0 (2026-11-22) | 0 | majors CR-1, CR-2 | kept | none | edited sections (ideation) | none: CR-10 (G-3(c), edited for CR-4) and CR-11 (§8 Marker item, edited for CR-1) inside |
+| 6 | CHG-006 `00-ideation` check of the fixes, D-001 (2026-11-23) | 0 | major CR-12 | kept | none | edited sections (ideation) | none: CR-19 (§3, §7 and the log entry "Revision decision", edited for CR-12) and CR-20 (§9 row 7, edited for CR-13) inside |
+| 7 | CHG-006 `10-spec` re-review 1 (2026-11-23) | 0 | majors CR-12, CR-13 | kept | none | 14 + 25; `0be48917` | none: CR-18 inside by C006-REQ-101, whose statement the fix of CR-12 rewrote (Status table L158 at `0be48917`, "The statement now names the line", `spec.md:159`); the script read it as linked only |
+| 8 | CHG-006 `10-spec` check of the fixes, G-6 (2026-11-23) | 0 | majors CR-32, CR-33 | kept | none | 9 + 10; `9d9522e5` | none: CR-39, CR-40 inside |
+| 9 | CHG-006 `20-plan` re-review 1 (2026-11-23) | 0 | major CR-19 | kept | CR-26 (blocker) | 14 + 64; `a6674d91` | none: CR-26 to CR-31 inside |
+| 10 | CHG-006 `20-plan` check of the fixes, G-6 (2026-11-23) | 0 | minors CR-41 to CR-46 only | dropped (C004-REQ-203) | none (CR-47, CR-48 minor) | — | — |
+| 11 | CHG-007 `00-ideation` re-review v0.2.0 (2026-11-22) | 0 | majors CR-1, CR-2 | kept | none | edited sections (ideation) | none: CR-7 (G-2, edited for CR-1), CR-8 (§9 cost row, added for CR-6), CR-9 (G-4 check and OQ-5, added for CR-2) inside |
+| 12 | CHG-007 `10-spec` re-review 1 (2026-11-24) | 0 | majors CR-1 to CR-9 | kept | CR-20 (blocker), CR-21 (major) | 34 + 80; `6ae804b0` | none: CR-20 to CR-29 inside; CR-24 by C007-DOD-013, which the fix of CR-3 edited (Status L206 at `6ae804b0`, "the item lists the file under a condition", `70-dod.md:56`); the script read it as linked only |
+| 13 | CHG-007 `10-spec` re-review 2 (2026-11-24) | 1 | blocker CR-20, major CR-21 | kept | CR-30 (major) | 23 + 83; `6ae804b0` | none: CR-30 to CR-33 inside |
+| 14 | CHG-007 `10-spec` re-review 3, closing (2026-11-24) | 2 | major CR-30 only | dropped (C004-REQ-202) | none (CR-34 to CR-37 minor) | — | — |
+| 15 | CHG-007 `20-plan` re-review 1 (2026-11-24) | 0 | blocker CR-1, majors CR-2 to CR-5 | kept | none | 22 + 156; `52d68a97` | none: CR-13 to CR-16 inside; CR-14 by C007-ADR-006 and C007-T-017, which the fixes of CR-5 and CR-12 edited (Status L101 at `52d68a97`: `ADR-006-review-packets.md:43-61`, `T-017-blind-review.md:43-69`; L157: ADR-006 `:65-71`); the script read them as linked only |
+| 16 | CHG-007 `20-plan` closing check (2026-11-24) | 1 | minors CR-13 to CR-16 only | dropped (C004-REQ-203) | none (no new finding) | — | — |
+
+- **Dropped re-reviews:** none of the four holds a blocker or major finding. A dropped re-review also checked the fixes of its
+  round; under the budget those minors go to the gate as open findings (C004-REQ-205)
+- **Kept re-reviews:** every finding cites at least one ID of its scoped set. Each finding cites a changed ID, or concerns an
+  edit of the fix round before it (a leftover of that edit, or a carried finding). The reviewer marked no row doubtful, so
+  no critique state was rebuilt (step 4)
+- **Context-only IDs:** the changed lists of rows 1, 3, 7, 9, 12 and 15 hold IDs that a Status line names only as context.
+  Examples: C005-DOD-002 (row 1); C005-T-001, C005-T-017 and C005-T-018 (row 3); C006-US-101 (row 7); C006-TS-101,
+  C006-TS-117, C006-RISK-001 and C006-DOD-003 (row 9); C007-REQ-105, C007-NFR-101 and C007-REQ-117 (row 12); C007-NFR-101
+  and C007-DOD-011 (row 15). No verdict depends on one of them
+- **Observation, row 9:** the blocker CR-26 (an open blocking question, Q-dod-01) stands `open` in the report committed with the
+  first G3 approval `a6674d91`. In the same pass, before that approval, a fix round resolved it with P-01's answer and fixed
+  CR-27 to CR-31 (`questions-log.md:12-20`, `plan.md:371` at `a6674d91`). C004-REQ-201 would then ask for a re-review, and none
+  ran; the critique of the G-6 revision checked CR-26 later. The same holds for the CHG-005 `00-ideation` fix round of five
+  majors. Both deviations ask for more review than ran, so no finding is lost and the result does not change
+
+### Revision critiques (not re-reviews; checked for information)
+
+| Critique | Findings (blocker/major/minor) | Set checked against | Outside |
+|---|---|---|---|
+| CHG-005 `10-spec` D-001 (two reviewers) | CR-42 to CR-48 (0/1/6) | the reviewed set of the edition note (C005-REQ-127, C005-AC-127.1, C005-TS-176, C005-US-104, C005-DOD-002, C005-DOD-003, C005-COMP-007 and the IDs it names as linked) | none |
+| CHG-005 `20-plan` D-001 | CR-60 to CR-63 (0/0/4) | the reviewed set of the edition note (C005-T-025, C005-TC-077, C005-T-016 and the IDs it names) | none |
+| CHG-006 `00-ideation` D-001 | CR-12 to CR-18 (0/1/6) | frontmatter `reviewed_ids` (C006-REQ-106, C005-IF-003, C001-REQ-119), the ideation's changed statements | none |
+| CHG-006 `10-spec` G-6 | CR-32 to CR-38 (0/2/5) | frontmatter `reviewed_ids` at `9d9522e5` | none |
+| CHG-006 `20-plan` G-6 | CR-41 to CR-46 (0/0/6) | frontmatter `reviewed_ids` at `d14f82e3` | none |
+| CHG-007 `10-spec` revision of the cap | CR-38 (0/0/1) | frontmatter `reviewed_ids` at `585367e8` | none |
+
+### Result
+
+By the rule of C004-GOAL-01, no dropped re-review holds a blocker or major finding, and no finding of a kept re-review lies
+outside its scoped set: **passed**.
+
+### Review
+
+- **Reviewer:** an independent review agent (model Claude Opus 5.5), started by the implementer for this review only, as the
+  conductor named it (2026-12-19). It wrote neither the replayed rules nor this record. **Date:** 2026-12-19. **Read only:**
+  the record against C004-T-024, C004-DOD-019, C004-TC-182, Q-replayscope-01, C004-REQ-201 to C004-REQ-204 and step 7 of
+  the phase skills at `d3ed8431`. It checked the archived critic reports, their earlier editions at the gate commits, the
+  Gate logs and the questions logs, and re-ran the scripts: the outputs were byte-identical
+- **Rows 1 to 16:** OK. The budget results are right in every row (C004-REQ-203 for rows 4, 10 and 16, C004-REQ-202 for row
+  14). The inside verdicts hold. Three classes were wrong: CR-18 (row 7), CR-24 (row 12) and CR-14 (row 15) are inside by
+  changed IDs that the script missed, not by linked IDs only. Context-only IDs stand in six changed lists. **Doubtful
+  findings: none**, so no critique state is rebuilt
+- **Revision critiques:** listing them apart as no re-review is consistent with step 7, which dispatches the first critique
+  of a revision without condition. The counting across passes is stated under Budget
+- **Fixes asked and made before signing:**
+  1. The passes table gains four fix rounds: CHG-005 `00-ideation`; CHG-006 `00-ideation` after the re-review; CHG-006
+     `10-spec` after the re-review; and CHG-006 `20-plan` after the re-review. It also gains the CHG-007 `20-plan`
+     re-approval
+  2. The CR-26 observation says that the fix round ran in the first pass, and that C004-REQ-201 asked for a re-review there
+  3. Rows 7, 12 and 15 are reclassified
+  4. The context-only IDs are named
+  5. The counting of re-reviews across passes is stated
+  6. "C004-T-025 to C004-T-027" is corrected to "C004-T-025 and C004-T-027"
+  7. This signature is added
+  8. On the re-check of these fixes: the "Kept re-reviews" bullet no longer says that each finding lies in edited text
+     (CR-13 of row 15 is a leftover in unchanged text; CR-13 of row 1 is a carried finding)
+- **Result: passed** (reviewer, 2026-12-19, confirmed after the fixes)
+
+### Scoped sets
+
+Line numbers (Lnnn) are lines of the report named for the row. `[C]` marks a changed ID, `[L]` a linked one, as the script
+classed them. After the review, C006-REQ-101 (row 7), C007-DOD-013 (row 12), and C007-ADR-006 and C007-T-017 (row 15) are
+changed IDs (see the Re-reviews table). The context-only IDs named under Re-reviews stay in the lists.
+
+**Row 1, CHG-005 10-spec re-review 1 (2026-11-17).** Source: .sdd/_archive/005-0-1-1-fixes/10-spec/90-critic-report.md (Status table of CR-10 to CR-21). Trace: `b51cc34f:.sdd/005-0-1-1-fixes/trace.json`.
+
+- Changed (40): C005-CAP-01 (L205); C005-DOD-002 (L204); C005-DOD-008 (L211); C005-DOD-009 (L202); C005-IF-001 (L201); C005-IF-002 (L201); C005-IF-003 (L208, L209); C005-IF-004 (L204); C005-IF-005 (L201); C005-REQ-103 (L204, L212); C005-REQ-117 (L206); C005-REQ-121 (L201); C005-REQ-122 (L201); C005-REQ-123 (L203); C005-REQ-124 (L203); C005-REQ-125 (L201); C005-TS-106 (L203); C005-TS-108 (L212); C005-TS-109 (L212); C005-TS-110 (L212); C005-TS-111 (L204); C005-TS-112 (L212); C005-TS-113 (L212); C005-TS-149 (L207); C005-TS-150 (L207); C005-TS-151 (not in trace) (L206); C005-TS-155 (L202); C005-TS-156 (L202); C005-TS-157 (L202); C005-TS-160 (L203); C005-TS-161 (L203); C005-TS-163 (L203); C005-TS-164 (L202); C005-TS-165 (L202); C005-TS-166 (L207); C005-TS-167 (L201); C005-TS-168 (L201); C005-TS-170 (L201); C005-US-103 (L208); C005-US-105 (L206)
+- Linked (65): C005-AC-101.1, C005-AC-102.1, C005-AC-103.1, C005-AC-104.1, C005-AC-117.1, C005-AC-121.1, C005-AC-122.1, C005-AC-123.1, C005-AC-124.1, C005-AC-125.1, C005-AC-126.1, C005-COMP-001, C005-COMP-002, C005-COMP-004, C005-COMP-005, C005-COMP-006, C005-COMP-007, C005-COMP-008, C005-COMP-009, C005-COMP-010, C005-COMP-011, C005-COMP-012, C005-COMP-013, C005-CON-01, C005-CON-02, C005-CON-04, C005-CON-05, C005-CON-08, C005-DOD-001, C005-DOD-003, C005-DOD-004, C005-DOD-007, C005-NFR-001, C005-R-001, C005-REQ-101, C005-REQ-102, C005-REQ-104, C005-REQ-105, C005-REQ-106, C005-REQ-107, C005-REQ-108, C005-REQ-109, C005-REQ-110, C005-REQ-111, C005-REQ-112, C005-REQ-113, C005-REQ-114, C005-REQ-115, C005-REQ-116, C005-REQ-120, C005-REQ-126, C005-TS-101, C005-TS-114, C005-TS-119, C005-TS-122, C005-TS-129, C005-TS-130, C005-TS-140, C005-TS-144, C005-TS-171, C005-TS-175, C005-US-101, C005-US-102, C005-US-104, C005-US-106
+- Findings: CR-22 minor: inside | in: C005-REQ-102 [L], C005-REQ-124 [C], C005-COMP-001 [L] | out: C005-TS-162; CR-23 minor: inside | in: C005-COMP-013 [L], C005-REQ-125 [C], C005-REQ-122 [C] | out: C005-TS-172; CR-24 minor: inside | in: C005-REQ-116 [L], C005-REQ-121 [C], C005-CAP-01 [C] | out: -; CR-25 minor: inside | in: C005-REQ-122 [C], C005-REQ-125 [C], C005-IF-005 [C], C005-TS-171 [L] | out: -; CR-26 minor: inside | in: C005-TS-156 [C], C005-DOD-001 [L], C005-AC-101.1 [L] | out: -; CR-13 major: inside | in: C005-REQ-103 [C], C005-TS-111 [C], C005-IF-004 [C] | out: -
+
+**Row 2, CHG-005 10-spec verification of the D-001 fixes (2026-11-18).** Source: .sdd/_archive/005-0-1-1-fixes/10-spec/90-critic-report.md (table "Resolution of the earlier findings (D-001)"). Trace: `93a04bf5:.sdd/005-0-1-1-fixes/trace.json`.
+
+- Changed (11): C005-COMP-007 (L634); C005-DOD-007 (L635); C005-IF-005 (L631); C005-REQ-122 (L635); C005-REQ-125 (L635); C005-REQ-127 (L633, L634); C005-T-017 (L635); C005-TS-172 (L635); C005-TS-176 (L631); C005-TS-177 (L631); C005-US-104 (L635)
+- Linked (40): C005-AC-120.1, C005-AC-122.1, C005-AC-125.1, C005-AC-127.1, C005-CAP-01, C005-COMP-004, C005-COMP-005, C005-COMP-006, C005-COMP-009, C005-COMP-013, C005-CON-02, C005-CON-03, C005-DOD-002, C005-DOD-003, C005-IF-001, C005-IF-002, C005-IF-003, C005-REQ-112, C005-REQ-113, C005-REQ-114, C005-REQ-115, C005-REQ-120, C005-REQ-121, C005-RISK-005, C005-RISK-008, C005-T-001, C005-T-002, C005-T-008, C005-T-016, C005-T-019, C005-T-021, C005-T-022, C005-T-023, C005-T-025, C005-TC-053, C005-TC-070, C005-TC-077, C005-TC-078, C005-TS-154, C005-US-106
+- Findings: CR-49 minor: inside | in: C005-TS-176 [C], C005-AC-127.1 [L], C005-REQ-127 [C], C005-IF-005 [C] | out: -; CR-48 minor: inside | in: C005-REQ-127 [C] | out: -
+
+**Row 3, CHG-005 20-plan re-review 1 (2026-11-17).** Source: .sdd/_archive/005-0-1-1-fixes/20-plan/90-critic-report.md (Status table of CR-27 to CR-37; edition note). Trace: `2de6fefb:.sdd/005-0-1-1-fixes/trace.json`.
+
+- Changed (17): C005-ADR-002 (L194, L160-L162 (edition note: new content)); C005-RISK-001 (L189); C005-RISK-012 (L188); C005-T-001 (L190); C005-T-002 (L189, L190, L160-L162 (edition note: new content)); C005-T-010 (L190); C005-T-012 (L190); C005-T-014 (L191, L194); C005-T-015 (L194); C005-T-016 (L188, L193); C005-T-017 (L195); C005-T-018 (L188, L195); C005-T-021 (L189, L160-L162 (edition note: new content)); C005-T-024 (L188, L195, L160-L162 (edition note: new content)); C005-TC-020 (L192); C005-TC-021 (L192); C005-TC-076 (L188, L160-L162 (edition note: new content))
+- Linked (146): C005-AC-101.1, C005-AC-102.1, C005-AC-103.1, C005-AC-104.1, C005-AC-107.1, C005-AC-114.1, C005-AC-118.1, C005-AC-120.1, C005-AC-121.1, C005-AC-122.1, C005-AC-123.1, C005-AC-124.1, C005-AC-125.1, C005-ADR-001, C005-COMP-001, C005-COMP-002, C005-COMP-003, C005-COMP-009, C005-COMP-010, C005-COMP-011, C005-COMP-012, C005-COMP-013, C005-CON-06, C005-CON-07, C005-DOD-001, C005-DOD-003, C005-DOD-004, C005-DOD-009, C005-IF-003, C005-IF-004, C005-IF-005, C005-NFR-001, C005-REQ-101, C005-REQ-102, C005-REQ-103, C005-REQ-104, C005-REQ-107, C005-REQ-108, C005-REQ-112, C005-REQ-114, C005-REQ-115, C005-REQ-118, C005-REQ-120, C005-REQ-121, C005-REQ-122, C005-REQ-123, C005-REQ-124, C005-REQ-125, C005-REQ-126, C005-RISK-002, C005-RISK-003, C005-RISK-004, C005-RISK-006, C005-RISK-007, C005-RISK-008, C005-RISK-009, C005-T-003, C005-T-005, C005-T-007, C005-T-009, C005-T-011, C005-T-013, C005-T-019, C005-T-020, C005-T-022, C005-T-023, C005-TC-001, C005-TC-002, C005-TC-003, C005-TC-004, C005-TC-005, C005-TC-006, C005-TC-007, C005-TC-008, C005-TC-009, C005-TC-010, C005-TC-012, C005-TC-013, C005-TC-029, C005-TC-030, C005-TC-031, C005-TC-041, C005-TC-042, C005-TC-043, C005-TC-051, C005-TC-053, C005-TC-054, C005-TC-055, C005-TC-056, C005-TC-057, C005-TC-058, C005-TC-059, C005-TC-060, C005-TC-061, C005-TC-062, C005-TC-063, C005-TC-065, C005-TC-066, C005-TC-067, C005-TC-068, C005-TC-069, C005-TC-070, C005-TC-071, C005-TC-072, C005-TS-101, C005-TS-102, C005-TS-103, C005-TS-104, C005-TS-105, C005-TS-106, C005-TS-107, C005-TS-108, C005-TS-109, C005-TS-110, C005-TS-112, C005-TS-113, C005-TS-120, C005-TS-121, C005-TS-129, C005-TS-130, C005-TS-131, C005-TS-139, C005-TS-141, C005-TS-142, C005-TS-143, C005-TS-152, C005-TS-154, C005-TS-155, C005-TS-156, C005-TS-157, C005-TS-158, C005-TS-159, C005-TS-160, C005-TS-161, C005-TS-162, C005-TS-163, C005-TS-164, C005-TS-165, C005-TS-167, C005-TS-168, C005-TS-169, C005-TS-170, C005-TS-171, C005-TS-172, C005-TS-173, C005-TS-174
+- Findings: CR-38 minor: inside | in: C005-RISK-001 [C], C005-REQ-122 [L], C005-REQ-125 [L] | out: -; CR-39 minor: inside | in: C005-RISK-012 [C], C005-T-024 [C], C005-REQ-118 [L] | out: -; CR-40 minor: inside | in: C005-T-007 [L], C005-TC-020 [C], C005-TC-021 [C] | out: -; CR-41 minor: inside | in: C005-T-014 [C], C005-T-015 [C], C005-TS-108 [L], C005-T-016 [C] | out: -
+
+**Row 7, CHG-006 10-spec re-review 1 (2026-11-23).** Source: the CHG-006 `10-spec` report at `0be48917` (Status table of CR-12 to CR-17). Trace: `0be48917:.sdd/006-0-1-1-interface-follow-ups/trace.json`.
+
+- Changed (14): C006-AC-107.1 (L163); C006-DOD-001 (L163); C006-REQ-107 (L163); C006-TS-101 (L159, L163); C006-TS-103 (L159); C006-TS-105 (L162); C006-TS-106 (L162); C006-TS-107 (L162); C006-TS-112 (L161); C006-TS-113 (L161); C006-TS-117 (L163); C006-TS-118 (not in trace) (L163); C006-TS-119 (L162, L163); C006-US-101 (L159)
+- Linked (25): C006-AC-101.1, C006-AC-102.1, C006-AC-105.1, C006-CAP-01, C006-DOD-002, C006-DOD-003, C006-DOD-005, C006-REQ-101, C006-REQ-102, C006-REQ-103, C006-REQ-104, C006-REQ-105, C006-REQ-106, C006-T-001, C006-TC-001, C006-TS-102, C006-TS-104, C006-TS-108, C006-TS-109, C006-TS-110, C006-TS-111, C006-TS-114, C006-TS-115, C006-TS-116, C006-US-103
+- Findings: CR-18 minor: inside | in: C006-REQ-101 [L], C006-AC-101.1 [L] | out: C005-REQ-113
+
+**Row 8, CHG-006 10-spec check of the fixes, revision G-6 (2026-11-23).** Source: .sdd/_archive/006-0-1-1-interface-follow-ups/10-spec/90-critic-report.md (Status lines of CR-32 to CR-38). Trace: `9d9522e5:.sdd/006-0-1-1-interface-follow-ups/trace.json`.
+
+- Changed (9): C006-REQ-109 (L91); C006-TS-120 (L99); C006-TS-121 (L83); C006-TS-122 (L99); C006-TS-124 (L83); C006-TS-125 (L107); C006-TS-127 (L67, L83, L91); C006-TS-128 (L83, L91); C006-US-103 (L91)
+- Linked (10): C006-AC-108.1, C006-AC-109.1, C006-AC-110.1, C006-CAP-01, C006-DOD-001, C006-REQ-105, C006-REQ-106, C006-REQ-107, C006-REQ-108, C006-REQ-110
+- Findings: CR-39 minor: inside | in: C006-US-103 [C], C006-REQ-110 [L] | out: -; CR-40 minor: inside | in: C006-REQ-110 [L], C006-TS-127 [C] | out: -
+
+**Row 9, CHG-006 20-plan re-review 1 (2026-11-23).** Source: the CHG-006 `20-plan` report at `a6674d91` (Status lines of CR-19 to CR-25; edition note). Trace: `a6674d91:.sdd/006-0-1-1-interface-follow-ups/trace.json`.
+
+- Changed (14): C006-DOD-003 (L66); C006-RISK-001 (L90); C006-RISK-003 (L82, L9-L13 (edition note: everything the fixes touched)); C006-RISK-004 (L82, L9-L13 (edition note: everything the fixes touched)); C006-T-001 (L58, L9-L13 (edition note: everything the fixes touched)); C006-T-002 (L58, L9-L13 (edition note: everything the fixes touched)); C006-T-003 (L58, L9-L13 (edition note: everything the fixes touched)); C006-T-004 (L58, L9-L13 (edition note: everything the fixes touched)); C006-T-005 (L58, L9-L13 (edition note: everything the fixes touched)); C006-T-006 (L58, L9-L13 (edition note: everything the fixes touched)); C006-T-007 (L58, L9-L13 (edition note: everything the fixes touched)); C006-T-008 (L9-L13 (edition note: everything the fixes touched)); C006-TS-101 (L82); C006-TS-117 (L82)
+- Linked (64): C006-AC-101.1, C006-AC-102.1, C006-AC-103.1, C006-AC-104.1, C006-AC-105.1, C006-AC-106.1, C006-AC-107.1, C006-CAP-01, C006-DOD-001, C006-DOD-002, C006-DOD-004, C006-DOD-005, C006-NFR-001, C006-REQ-101, C006-REQ-102, C006-REQ-103, C006-REQ-104, C006-REQ-105, C006-REQ-106, C006-REQ-107, C006-RISK-002, C006-RISK-005, C006-RISK-006, C006-RISK-007, C006-RISK-008, C006-RISK-009, C006-RISK-010, C006-RISK-011, C006-RISK-012, C006-TC-001, C006-TC-002, C006-TC-003, C006-TC-004, C006-TC-005, C006-TC-006, C006-TC-007, C006-TC-008, C006-TC-009, C006-TC-010, C006-TC-011, C006-TC-012, C006-TC-013, C006-TC-014, C006-TC-015, C006-TC-016, C006-TC-017, C006-TC-018, C006-TC-019, C006-TS-102, C006-TS-103, C006-TS-104, C006-TS-105, C006-TS-106, C006-TS-107, C006-TS-108, C006-TS-109, C006-TS-110, C006-TS-111, C006-TS-112, C006-TS-113, C006-TS-114, C006-TS-115, C006-TS-116, C006-TS-119
+- Findings: CR-26 blocker: inside | in: C006-T-008 [C], C006-T-001 [C] | out: DOD-G-03; CR-27 minor: inside | in: C006-T-008 [C] | out: DOD-G-03; CR-28 minor: inside | in: C006-T-008 [C] | out: DOD-G-03, DOD-G-07; CR-29 minor: inside | in: C006-TS-117 [C], C006-T-006 [C] | out: -; CR-30 minor: inside | in: C006-T-007 [C], C006-NFR-001 [L] | out: DOD-G-02; CR-31 minor: inside | in: C006-T-008 [C] | out: -
+
+**Row 12, CHG-007 10-spec re-review 1 (2026-11-24).** Source: the CHG-007 `10-spec` report at `6ae804b0` (Status lines of CR-1 to CR-19). Trace: `6ae804b0:.sdd/007-earliest-testable-planning/trace.json`.
+
+- Changed (34): C007-COMP-03 (L254); C007-DOD-002 (L214); C007-DOD-008 (L214); C007-DOD-009 (L214, L286); C007-DOD-011 (L310); C007-GOAL-04 (L238); C007-IF-01 (L206, L222, L294, L302); C007-NFR-101 (L238); C007-REQ-102 (L294); C007-REQ-105 (L190); C007-REQ-108 (L334); C007-REQ-112 (L222); C007-REQ-113 (L222); C007-REQ-116 (L294); C007-REQ-117 (L254); C007-REQ-123 (L318); C007-REQ-125 (L254); C007-REQ-202 (L190); C007-REQ-205 (L334); C007-TS-124 (L238); C007-TS-132 (L238); C007-TS-149 (L198, L318); C007-TS-150 (L318); C007-TS-152 (L230); C007-TS-153 (L254); C007-TS-154 (L222); C007-TS-155 (L222); C007-TS-157 (L326); C007-TS-159 (L198); C007-TS-160 (L198); C007-TS-161 (L318); C007-TS-162 (L222); C007-TS-163 (L254); C007-TS-210 (L222)
+- Linked (80): C007-AC-102.1, C007-AC-104.1, C007-AC-105.1, C007-AC-108.1, C007-AC-112.1, C007-AC-113.1, C007-AC-115.1, C007-AC-116.1, C007-AC-117.1, C007-AC-122.1, C007-AC-123.1, C007-AC-124.1, C007-AC-125.1, C007-AC-202.1, C007-AC-205.1, C007-CAP-01, C007-COMP-01, C007-COMP-02, C007-COMP-04, C007-COMP-05, C007-COMP-06, C007-COMP-07, C007-COMP-08, C007-COMP-09, C007-CON-01, C007-CON-02, C007-CON-04, C007-CON-06, C007-CON-07, C007-DEC-001, C007-DEC-002, C007-DEC-004, C007-DEC-005, C007-DOD-001, C007-DOD-004, C007-DOD-006, C007-DOD-007, C007-DOD-010, C007-DOD-012, C007-DOD-013, C007-NFR-601, C007-NG-02, C007-NG-05, C007-R-001, C007-REQ-101, C007-REQ-103, C007-REQ-106, C007-REQ-107, C007-REQ-109, C007-REQ-110, C007-REQ-111, C007-REQ-114, C007-REQ-115, C007-REQ-118, C007-REQ-119, C007-REQ-120, C007-REQ-121, C007-REQ-122, C007-REQ-124, C007-REQ-126, C007-REQ-127, C007-REQ-201, C007-REQ-203, C007-REQ-204, C007-REQ-301, C007-REQ-302, C007-TS-107, C007-TS-108, C007-TS-113, C007-TS-114, C007-TS-146, C007-US-101, C007-US-102, C007-US-105, C007-US-106, C007-US-107, C007-US-109, C007-US-201, C007-US-202, C007-US-301
+- Findings: CR-20 blocker: inside | in: C007-IF-01 [C], C007-REQ-121 [L], C007-REQ-103 [L], C007-DOD-001 [L], C007-DOD-006 [L] | out: C007-TS-140, C007-TS-105, C007-TS-141, C007-TS-304, C007-TS-317; CR-21 major: inside | in: C007-REQ-102 [C], C007-REQ-203 [L], C007-REQ-122 [L], C007-US-202 [L] | out: C007-TS-104, C007-TS-145, C007-TS-206; CR-22 minor: inside | in: C007-REQ-102 [C], C007-IF-01 [C], C007-CON-07 [L] | out: -; CR-23 minor: inside | in: C007-REQ-112 [C], C007-REQ-113 [C], C007-REQ-205 [C], C007-IF-01 [C], C007-NG-05 [L], C007-TS-210 [C] | out: -; CR-24 minor: inside | in: C007-DOD-013 [L], C007-REQ-301 [L] | out: C007-TS-303, C007-TS-313, C007-TS-315; CR-25 minor: inside | in: C007-REQ-102 [C], C007-REQ-202 [C], C007-REQ-203 [L] | out: C007-TS-103, C007-TS-203, C007-TS-205; CR-26 minor: inside | in: C007-TS-113 [L], C007-REQ-108 [C] | out: C007-TS-102; CR-27 minor: inside | in: C007-TS-152 [C], C007-NFR-601 [L], C007-DOD-008 [C] | out: -; CR-28 minor: inside | in: C007-REQ-102 [C], C007-IF-01 [C] | out: C007-TS-206, C007-TS-104; CR-29 minor: inside | in: C007-NFR-601 [L], C007-IF-01 [C], C007-REQ-102 [C], C007-COMP-06 [L] | out: -
+
+**Row 13, CHG-007 10-spec re-review 2 (2026-11-24).** Source: the CHG-007 `10-spec` report at `6ae804b0` (Status lines of CR-20 to CR-29). Trace: `6ae804b0:.sdd/007-earliest-testable-planning/trace.json`.
+
+- Changed (23): C007-CON-01 (L134); C007-IF-01 (L118, L126, L134, L174); C007-NG-05 (L134); C007-REQ-111 (L150); C007-REQ-112 (L134); C007-REQ-122 (L118); C007-REQ-203 (L118, L150); C007-REQ-205 (L134); C007-TS-103 (L174); C007-TS-105 (L110); C007-TS-106 (L110); C007-TS-130 (L134); C007-TS-140 (L110); C007-TS-141 (L110); C007-TS-155 (L134); C007-TS-162 (L134); C007-TS-164 (L150); C007-TS-205 (L118, L150); C007-TS-206 (L118); C007-TS-209 (L134); C007-TS-210 (L134); C007-TS-304 (L110); C007-US-202 (L118)
+- Linked (83): C007-AC-102.1, C007-AC-103.1, C007-AC-111.1, C007-AC-112.1, C007-AC-113.1, C007-AC-115.1, C007-AC-121.1, C007-AC-122.1, C007-AC-126.1, C007-AC-203.1, C007-AC-205.1, C007-AC-301.1, C007-AS-02, C007-CAP-02, C007-COMP-01, C007-COMP-02, C007-COMP-03, C007-COMP-04, C007-COMP-05, C007-COMP-06, C007-COMP-07, C007-COMP-08, C007-COMP-09, C007-CON-02, C007-CON-03, C007-CON-06, C007-CON-07, C007-CON-11, C007-DEC-001, C007-DEC-002, C007-DEC-003, C007-DEC-004, C007-DOD-004, C007-DOD-006, C007-DOD-007, C007-DOD-010, C007-DOD-011, C007-DOD-012, C007-DOD-013, C007-GOAL-01, C007-GOAL-02, C007-GOAL-04, C007-NFR-101, C007-NFR-601, C007-OA-003, C007-REQ-101, C007-REQ-102, C007-REQ-103, C007-REQ-105, C007-REQ-107, C007-REQ-108, C007-REQ-109, C007-REQ-110, C007-REQ-113, C007-REQ-114, C007-REQ-115, C007-REQ-116, C007-REQ-117, C007-REQ-118, C007-REQ-119, C007-REQ-120, C007-REQ-121, C007-REQ-123, C007-REQ-124, C007-REQ-125, C007-REQ-126, C007-REQ-127, C007-REQ-201, C007-REQ-202, C007-REQ-204, C007-REQ-301, C007-REQ-302, C007-TS-146, C007-TS-315, C007-US-101, C007-US-103, C007-US-104, C007-US-105, C007-US-106, C007-US-107, C007-US-109, C007-US-201, C007-US-301
+- Findings: CR-30 major: inside | in: C007-REQ-203 [C], C007-REQ-201 [L], C007-REQ-204 [L], C007-REQ-205 [C], C007-COMP-04 [L], C007-COMP-03 [L], C007-TS-206 [C], C007-TS-209 [C], C007-TS-210 [C], C007-DOD-004 [L], C007-DOD-012 [L] | out: C007-TS-202, C007-TS-204, C007-TS-208; CR-31 minor: inside | in: C007-REQ-102 [L], C007-REQ-105 [L], C007-TS-206 [C] | out: C007-TS-110, C007-DOD-002; CR-32 minor: inside | in: C007-REQ-111 [C], C007-REQ-112 [C], C007-AC-112.1 [L], C007-TS-164 [C] | out: C007-TS-119, C007-TS-154; CR-33 minor: inside | in: C007-DOD-012 [L], C007-REQ-203 [C], C007-COMP-01 [L], C007-COMP-02 [L], C007-REQ-112 [C] | out: -
+
+**Row 15, CHG-007 20-plan re-review 1 (2026-11-24).** Source: the CHG-007 `20-plan` report at `52d68a97` (Status lines of CR-1 to CR-12). Trace: `52d68a97:.sdd/007-earliest-testable-planning/trace.json`.
+
+- Changed (22): C007-ADR-004 (L69); C007-DOD-011 (L125); C007-M-04 (L133); C007-M-05 (L133); C007-M-07 (L125); C007-NFR-101 (L133); C007-RB-008 (L69); C007-RISK-006 (L133); C007-RISK-020 (L117); C007-RISK-025 (L69); C007-RISK-026 (L101); C007-T-011 (L125); C007-T-016 (L101); C007-T-018 (L125, L157); C007-T-019 (L157); C007-T-021 (L69); C007-TC-128 (L85); C007-TC-130 (L133); C007-TC-133 (L125); C007-TC-135 (L125); C007-TC-140 (L101); C007-TC-141 (L101)
+- Linked (156): C007-AC-101.1, C007-AC-104.1, C007-AC-105.1, C007-AC-114.1, C007-AC-119.1, C007-AC-122.1, C007-AC-123.1, C007-AC-124.1, C007-AC-201.1, C007-AC-202.1, C007-AC-203.1, C007-AC-204.1, C007-AC-205.1, C007-ADR-002, C007-ADR-005, C007-ADR-006, C007-CAP-01, C007-CAP-02, C007-CAP-03, C007-COMP-04, C007-COMP-05, C007-COMP-06, C007-COMP-07, C007-COMP-08, C007-COMP-09, C007-CON-04, C007-CON-06, C007-DEC-005, C007-DOD-001, C007-DOD-005, C007-DOD-006, C007-DOD-008, C007-DOD-009, C007-DOD-012, C007-DOD-013, C007-IF-01, C007-M-01, C007-M-06, C007-NFR-601, C007-OA-005, C007-OA-007, C007-OA-008, C007-OA-009, C007-RB-002, C007-RB-003, C007-RB-005, C007-RB-006, C007-RB-007, C007-REQ-103, C007-REQ-111, C007-REQ-122, C007-REQ-123, C007-REQ-124, C007-REQ-201, C007-REQ-202, C007-REQ-203, C007-REQ-204, C007-REQ-205, C007-REQ-301, C007-REQ-302, C007-RISK-001, C007-RISK-002, C007-RISK-004, C007-RISK-007, C007-RISK-008, C007-RISK-009, C007-RISK-010, C007-RISK-012, C007-RISK-016, C007-RISK-018, C007-RISK-019, C007-RISK-021, C007-RISK-022, C007-T-001, C007-T-002, C007-T-007, C007-T-008, C007-T-009, C007-T-010, C007-T-012, C007-T-013, C007-T-014, C007-T-015, C007-T-017, C007-T-020, C007-TC-072, C007-TC-073, C007-TC-074, C007-TC-075, C007-TC-076, C007-TC-077, C007-TC-078, C007-TC-079, C007-TC-080, C007-TC-081, C007-TC-082, C007-TC-083, C007-TC-084, C007-TC-085, C007-TC-086, C007-TC-087, C007-TC-088, C007-TC-089, C007-TC-090, C007-TC-091, C007-TC-092, C007-TC-093, C007-TC-094, C007-TC-095, C007-TC-096, C007-TC-097, C007-TC-098, C007-TC-099, C007-TC-100, C007-TC-101, C007-TC-106, C007-TC-107, C007-TC-125, C007-TC-126, C007-TC-127, C007-TC-129, C007-TC-131, C007-TC-132, C007-TC-134, C007-TC-136, C007-TC-137, C007-TC-138, C007-TC-139, C007-TS-102, C007-TS-104, C007-TS-107, C007-TS-108, C007-TS-110, C007-TS-113, C007-TS-116, C007-TS-118, C007-TS-120, C007-TS-121, C007-TS-123, C007-TS-124, C007-TS-132, C007-TS-134, C007-TS-138, C007-TS-142, C007-TS-143, C007-TS-144, C007-TS-147, C007-TS-148, C007-TS-152, C007-TS-159, C007-TS-202, C007-TS-204, C007-TS-206, C007-TS-208, C007-TS-210, C007-TS-301
+- Findings: CR-13 minor: inside | in: C007-T-011 [C], C007-RISK-012 [L], C007-T-018 [C], C007-T-019 [C], C007-ADR-005 [L], C007-DOD-011 [C] | out: -; CR-14 minor: inside | in: C007-ADR-006 [L], C007-T-017 [L], C007-OA-009 [L], C007-CON-04 [L], C007-DOD-009 [L] | out: C007-DOD-004; CR-15 minor: inside | in: C007-TC-138 [L], C007-T-021 [C], C007-RISK-025 [C] | out: -; CR-16 minor: inside | in: C007-M-05 [C], C007-ADR-002 [L], C007-T-016 [C], C007-T-017 [L], C007-TC-141 [C], C007-T-019 [C], C007-T-021 [C], C007-RISK-025 [C] | out: -
+
+**Rows 5, 6 and 11 (ideation, sections).**
+
+- Row 5, CHG-006 v0.3.0: edited sections from the Status lines of CR-1 (L78: G-1 and §8), CR-2 (L86: G-2) and CR-4 (L102:
+  G-3(c)), and the reviewed set of the edition note (L18 to L22: §1 version rows; §2; the §3 row; G-1, G-2, G-3(c) and G-5;
+  the §5 in-scope list; the §8 items Marker, Hash contract and Tests; §10 rows 1 to 3; §11 OQ-2). CR-10 cites
+  `ideation.md:77-78` (G-3(c)); CR-11 cites `ideation.md:128-130` (§8 Marker) and `:63-64` (G-1)
+- Row 6, CHG-006 v0.4.0 corrected: the Status lines of CR-12 (L166: the log entry "Revision decision"; §3 and §7 rows) and CR-13
+  (L174: §9 row 7), and the edition note (L49 to L52: the §3 and §7 rows for D-001; the check of G-6; the §8 item; §9 rows 5
+  to 7; §10 row 4; §11 OQ-3; the section "Revision decision" of the log). CR-19 cites `ideation.md:63`, `:149` and
+  `questions-log.md:72-79`; CR-20 cites `ideation.md:183` (§9 row 7)
+- Row 11, CHG-007 v0.2.0: the Status lines of CR-1 (L54: G-2), CR-2 (L62: OQ-5 and §8) and CR-6 (L94: the new §9 row), and
+  the edition note (L23 to L27: §1; §2; G-1, G-2, G-4 and G-5; the §5 in-scope list; the §8 items; two §9 rows; §11 OQ-5 and
+  OQ-6). CR-7 cites `ideation.md:63-64` (G-2); CR-8 cites `:136` (§9 cost row); CR-9 cites `:72-73` (G-4 check) and
+  `:153` (OQ-5)
