@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-06
-status: in-progress
+status: done
 depends_on: [C004-T-022, C004-T-024, C004-T-027]
 implements: [C004-REQ-209]
 satisfies_ac: [C004-AC-209.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-214]
 components: [C004-COMP-010, C004-COMP-013]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: "conditions hold: C004-T-022 recorded TS-209 pass and TS-208 3 of 3 (ee248e05), C004-T-024 recorded passed (64f02329)" }
+report: { commit: 680cc961, completed_at: 2026-12-19, notes: "Conditions: C004-T-022 TS-209 pass and TS-208 3 of 3 (ee248e05), C004-T-024 passed (64f02329); TS-214 passes in source and both packages; pair texts untouched" }
 ---
 
 # C004-T-029 — One author for later fix rounds and alignments
