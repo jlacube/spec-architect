@@ -78,10 +78,11 @@ about that difference, each source with its limit:
   Limit: a research task measured on Anthropic's own evaluation in 2025, not a planning workflow.
 - Claude Code's cost page gives about $13 per developer per active day, and below $30 per active day
   for 90 % of users ([Manage costs effectively](https://code.claude.com/docs/en/costs)).
-  Limit: averages over all users of Claude Code, not a forecast for one change.
+  Limit: averages across enterprise deployments of Claude Code, as the page states them on 2026-12-19, not a
+  forecast for one change.
 - The same page states that agent teams use about 7 times the tokens of a standard session
-  ([Manage costs effectively](https://code.claude.com/docs/en/costs)). Limit: agent teams in plan
-  mode, an experimental feature that Architect does not use; subagents are not covered.
+  ([Manage costs effectively](https://code.claude.com/docs/en/costs)). Limit: agent teams, an
+  experimental feature that Architect does not use, with teammates in plan mode; subagents are not covered.
 - Kiro counts roughly one Spec request per task run from its task list
   ([Understanding Kiro pricing](https://kiro.dev/blog/understanding-kiro-pricing-specs-vibes-usage-tracking/)).
   Limit: a post of August 2025 that a newer pricing post replaces in part, in requests, not tokens.
