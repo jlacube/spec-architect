@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-08
-status: in-progress
+status: done
 depends_on: [C004-T-025]
 implements: [C004-REQ-103, C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-301]
 satisfies_ac: [C004-AC-103.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-105]
 components: [C004-COMP-016]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: fc456e1b, completed_at: 2026-12-19, notes: "README usage reading section, plugin README layout and verbs, C004-NFR-101 named in place of C001-NFR-106, four pending rows in docs/nfr-results.md; C004-TS-105 passes" }
 ---
 
 # C004-T-040 — Docs: README usage reading, C004-NFR-101 in place of C001-NFR-106, plugin README
