@@ -56,8 +56,9 @@ profile) or `plan.md` + `handoff.md` (lite).
 ## Step 7 — Trace, lint and critique
 
 - Before each dispatch of `sdd-critic`, run `sdd review-baseline <NNN> 20-plan`.
-- `sdd-auditor` (trace and lint), then `sdd-critic` (plan rubric). Route findings to their owners;
-  run the auditor again after the fixes, until lint has no error.
+- Run `sdd check <NNN>` in its own shell call for trace and lint.
+- Dispatch `sdd-critic` (plan rubric). Route findings to their owners; run `sdd check <NNN>` again
+  after the fixes, until lint has no error.
 - Fix the findings under these round rules:
   - The fixes of every finding of one critique sent for fixing are dispatched in one turn.
   - Questions returned by the specialists of one fix round are asked together, after every

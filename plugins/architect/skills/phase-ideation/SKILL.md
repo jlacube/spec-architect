@@ -141,8 +141,8 @@ Link, don't summarise: the indexes point to the notes; facts live in their own a
 ## Step 7 — Readiness review
 
 - Before each dispatch of `sdd-critic`, run `sdd review-baseline <NNN> 00-ideation`.
-- Dispatch `sdd-critic` for the ideation readiness review (`critic-report.md`) and `sdd-auditor`
-  for lint and trace (`sdd trace <NNN> --write`), in one turn.
+- Run `sdd check <NNN>` in its own shell call for lint, trace, stale phases and status.
+- Dispatch `sdd-critic` for the ideation readiness review (`critic-report.md`).
 - Readiness: problem statement, goals, non-goals, scope boundary and key decisions present;
   every open question answered or deferred with an owner; no `blocker` finding open.
 - Fix the findings, or ask P-01 about them, under these round rules:

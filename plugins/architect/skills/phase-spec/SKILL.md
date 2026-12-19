@@ -73,8 +73,8 @@ capability only.
 
 ## Step 6 — Trace and lint
 
-- Dispatch `sdd-auditor`: `sdd trace <NNN> --write` and `sdd lint <NNN> --phase 10-spec`;
-  report counts and the findings per file.
+- Run `sdd check <NNN>` in its own shell call: lint, trace, stale phases and status; take the
+  counts and the findings per file from its output.
 - Route each finding to the author who owns the file; re-run until lint reports 0 errors.
 - **Exit:** lint 0 errors; matrix and open items generated.
 

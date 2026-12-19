@@ -2,7 +2,7 @@
 // whose release rows run in C002-T-054): the conductor, started non-interactively as
 // `--agent architect:sdd-conductor` with `--no-ask-user`, routes an audit of change 001 to sdd-auditor.
 // Expected: the session completes, the agent start is reported as `architect:sdd-auditor`, that agent
-// runs `sdd lint` through the sdd MCP server's command tool, and no agent start is reported by a bare
+// runs `sdd check` (C004-REQ-213) through the sdd MCP server's command tool, and no agent start is reported by a bare
 // Architect agent name. Copilot CLI row (host field): the results read Copilot CLI's own tool names.
 import { checker } from "../../harness/assert.mjs";
 import { git, sdd } from "../../harness/workspaces.mjs";
@@ -35,7 +35,8 @@ export default {
     const auditorCalls = transcript
       .filter((r) => r.type === "sdk" && r.message.type === "assistant" && r.message.agent === "architect:sdd-auditor")
       .flatMap((r) => (r.message.message?.content ?? []).filter((b) => b.type === "tool_use"));
-    check(auditorCalls.some((b) => b.host_tool === "sdd-shell-run_command" && /\blint\b/.test(String(b.input?.command ?? ""))), `sdd-auditor ran no sdd lint through sdd-shell (calls: ${auditorCalls.map((b) => b.host_tool).join(", ") || "none"})`);
+    // C004-REQ-213 (C004-TC-180): the auditor runs the check command, which replaces lint, trace, stale check and status.
+    check(auditorCalls.some((b) => b.host_tool === "sdd-shell-run_command" && /\bcheck\b/.test(String(b.input?.command ?? "")) && !/\bstale\s+check\b/.test(String(b.input?.command ?? ""))), `sdd-auditor ran no sdd check through sdd-shell (calls: ${auditorCalls.map((b) => b.host_tool).join(", ") || "none"})`);
     return failures;
   },
 };

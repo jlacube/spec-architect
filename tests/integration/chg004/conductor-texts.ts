@@ -31,16 +31,25 @@ export const PACK_RULE = (phase: string) =>
 /** C004-REQ-502 (C004-TS-502): the review baseline before a dispatch of the critic, for `phase`. */
 export const BASELINE_RULE = (phase: string) => `Before each dispatch of \`sdd-critic\`, run \`sdd review-baseline <NNN> ${phase}\`.`;
 
+/** C004-REQ-211 (C004-TS-220): the audit by the check command, in its own shell call. */
+export const CHECK_RULE = "Run `sdd check <NNN>` in its own shell call";
+
 /** The phase skills and their phase. */
 export const PHASE_SKILLS = { "phase-ideation": "00-ideation", "phase-spec": "10-spec", "phase-plan": "20-plan" } as const;
 export type PhaseSkill = keyof typeof PHASE_SKILLS;
 
-type Name = PhaseSkill | "gate-protocol" | "interview-protocol" | "sdd-conductor";
-const NAMES: Name[] = ["phase-ideation", "phase-spec", "phase-plan", "gate-protocol", "interview-protocol", "sdd-conductor"];
+/** The phase commands (C004-TS-221). */
+export const PHASE_COMMANDS = ["cmd:ideate", "cmd:specify", "cmd:plan"] as const;
+type Name = PhaseSkill | "gate-protocol" | "interview-protocol" | "sdd-conductor" | "sdd-auditor" | (typeof PHASE_COMMANDS)[number];
+const NAMES: Name[] = ["phase-ideation", "phase-spec", "phase-plan", "gate-protocol", "interview-protocol", "sdd-conductor", "sdd-auditor", ...PHASE_COMMANDS];
 const SOURCE = join(repoRoot(), "plugins", "architect");
 
 function path(pkg: Package, name: Name): string {
-  const agent = name === "sdd-conductor";
+  if (name.startsWith("cmd:")) {
+    const c = name.slice(4);
+    return pkg === "Claude Code plugin" ? `commands/${c}.md` : pkg === "Copilot package" ? `prompts/${c}.prompt.md` : `.opencode/commands/architect-${c}.md`;
+  }
+  const agent = name === "sdd-conductor" || name === "sdd-auditor";
   if (pkg === "Claude Code plugin") return agent ? `agents/${name}.md` : `skills/${name}/SKILL.md`;
   if (pkg === "Copilot package") return agent ? `agents/${name}.agent.md` : `skills/${name}/SKILL.md`;
   return agent ? `.opencode/agents/${name}.md` : `.opencode/skills/${name}/SKILL.md`;

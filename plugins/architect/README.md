@@ -152,7 +152,7 @@ Commands run in the conductor session; started elsewhere they tell you to start
 | `sdd-architect` | opus | components, interfaces, diagrams, architecture decisions |
 | `sdd-planner` | opus | tasks, milestones, risks, rollout, hand-off |
 | `sdd-critic` | opus | rubric-based review: blocker, major and minor findings |
-| `sdd-auditor` | haiku | lint, trace, status |
+| `sdd-auditor` | haiku | runs `sdd check` (lint, trace, stale phases, status); the conductor runs it itself in each phase |
 
 Each agent has only the tools its job needs. The plugin's hooks enforce the rest: Architect agents
 can write only inside `.sdd/` (plus their own memory folder) and run only read-only commands (the

@@ -17,8 +17,8 @@ what P-01 decided. You never decide it.
 
 ## 2. Prepare
 
-1. Run `sdd trace <NNN> --write` and `sdd lint <NNN> --phase <phase>` (or have the auditor run
-   them). The critic report of the phase must exist with its blockers resolved or proposed for
+1. Run `sdd check <NNN>` in its own shell call (lint, trace, stale phases and status). The critic
+   report of the phase must exist with its blockers resolved or proposed for
    waiving; when it exists and no phase file changed after it, reuse it — do not run the critic
    again just for the gate.
 2. Run `sdd gate show <NNN> <phase>` and keep its output unchanged.
