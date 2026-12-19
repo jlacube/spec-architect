@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: in-progress
+status: done
 depends_on: [C004-T-020]
 implements: [C004-REQ-201, C004-REQ-202, C004-REQ-203, C004-REQ-204, C004-REQ-205, C004-REQ-207, C004-REQ-208, C004-REQ-501, C004-REQ-502]
 satisfies_ac: [C004-AC-201.1, C004-AC-202.1, C004-AC-203.1, C004-AC-204.1, C004-AC-205.1, C004-AC-207.1, C004-AC-208.1, C004-AC-501.1, C004-AC-502.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-202, C004-TS-207, C004-TS-211, C004-TS-212, C004-TS-501, C
 components: [C004-COMP-010, C004-COMP-011]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: d3ed8431, completed_at: 2026-12-19, notes: "Round rules in the three phase skills, open findings in gate-protocol, fix-round questions in interview-protocol, the pack in the brief; six text tests pass on the plugin and both packages" }
 ---
 
 # C004-T-023 — Conductor round rules: budget, batching, open findings, review baseline and packs in briefs
