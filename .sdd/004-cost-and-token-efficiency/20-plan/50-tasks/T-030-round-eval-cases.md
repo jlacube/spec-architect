@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: todo
+status: done
 depends_on: [C004-T-029]
 implements: [C004-REQ-201, C004-REQ-202, C004-REQ-203, C004-REQ-204, C004-REQ-205, C004-REQ-207, C004-REQ-209, C004-REQ-502]
 satisfies_ac: [C004-AC-201.1, C004-AC-202.1, C004-AC-203.1, C004-AC-204.1, C004-AC-205.1, C004-AC-207.1, C004-AC-209.1, C004-AC-502.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-201, C004-TS-203, C004-TS-204, C004-TS-205, C004-TS-206, C
 components: [C004-COMP-010]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 039d0dc7, completed_at: 2026-12-19, notes: "18 cases on the round fixture, graders unit-tested; 11 probes (8 plus 3 re-probes after case fixes) at 0.50 USD, 2.8353 of 5 USD, all scenarios pass" }
 ---
 
 # C004-T-030 — Round eval cases with their fixture and probes (cap 5 USD)
