@@ -3524,12 +3524,12 @@
         }
       },
       "implementation": {
-        "status": "blocked",
+        "status": "in-progress",
         "tasks": {
           "total": 53,
           "done": 30,
-          "blocked": 1,
-          "in_progress": 0
+          "blocked": 0,
+          "in_progress": 1
         },
         "last_report": "2026-12-19T00:00:00Z"
       },
@@ -3560,9 +3560,9 @@
           "summary": "Step 3 computes each kept re-review's scoped set with sdd changes against the commit of its critique, but the critiques of CHG-005 to CHG-007 ran on uncommitted working trees: each phase's critic report was committed only at its gates (2 or 3 commits, e.g. CHG-007 10-spec has 4 critiques between G1 96e36216 and G2 6ae804b0), so no commit holds the phase at a re-review",
           "reporter": "implementer",
           "date": "2026-12-19",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "Plan revised (Q-replayscope-01): C004-T-024 takes each kept re-review's scoped set from the fix round's changed IDs in the critic report plus their trace.json links at the gate commit, and rebuilds the critique state for sdd changes only for a finding outside that set or in doubt; C004-TC-182 aligned; G3 approved 2026-12-19 (f20fe7ee)",
+          "closed_at": "2026-12-19"
         }
       ],
       "waivers": []

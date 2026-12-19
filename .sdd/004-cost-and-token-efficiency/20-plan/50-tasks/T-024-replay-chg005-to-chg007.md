@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: blocked
+status: in-progress
 depends_on: [C004-T-022, C004-T-023]
 implements: [C004-REQ-201, C004-REQ-202, C004-REQ-203, C004-REQ-204, C004-REQ-206, C004-REQ-209]
 satisfies_ac: [C004-AC-201.1, C004-AC-202.1, C004-AC-203.1, C004-AC-204.1, C004-AC-206.1, C004-AC-209.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-182]
 components: [C004-COMP-003, C004-COMP-010, C004-COMP-012]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: "blocked: Defect D-003: step 3 needs a commit of each critique of CHG-005 to CHG-007 for sdd changes, but the critiques ran on uncommitted trees; to the conductor" }
+report: { commit: null, completed_at: null, notes: "unblocked: D-003 closed, plan revised in G3 f20fe7ee" }
 ---
 
 # C004-T-024 — Replay of the critic reports and fix rounds of CHG-005 to CHG-007
