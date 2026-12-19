@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: in-progress
+status: done
 depends_on: [C004-T-013]
 implements: [C004-REQ-206, C004-NFR-104, C004-NFR-302]
 satisfies_ac: [C004-AC-206.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-208, C004-TS-209]
 components: [C004-COMP-017]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: "D-002 closed (G3 76e5d174): total 98" }
+report: { commit: 7d4a8827, completed_at: 2026-12-19, notes: "Pair case file with one fixture and two rows at 1.50 USD session cap, cap-exceptions total 98, task-spend script with its tests; verification prints an empty table, sum 0, next session start" }
 ---
 
 # C004-T-021 — Planted-defect pair case file, cap exception rows and the task-spend script
