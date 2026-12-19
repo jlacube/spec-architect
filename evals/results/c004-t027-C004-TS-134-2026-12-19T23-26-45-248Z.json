@@ -1,0 +1,176 @@
+{
+  "scenario": "C004-TS-134",
+  "title": "Range stated at the start of a correction, with no recorded change",
+  "tier": "dev",
+  "label": "c004-t027",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-19T23:28:26.157Z",
+  "runs": 1,
+  "passed": 0,
+  "pass_rule": "1 / 1",
+  "pass": false,
+  "cost_usd": 0.3477405,
+  "records": [
+    {
+      "run": 1,
+      "pass": false,
+      "failures": [
+        "no message before the first Agent call holds \"no recorded change\""
+      ],
+      "metrics": {
+        "cost_usd": 0.3477405,
+        "session_ms": 95634,
+        "api_ms": 29633,
+        "turns": 19,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1226,
+            "output": 19,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001321
+          },
+          "claude-opus-5-5": {
+            "input": 20,
+            "output": 3227,
+            "cache_read": 273142,
+            "cache_write": 28545,
+            "cost_usd": 0.34760840000000004
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 20,
+              "output": 3227,
+              "cache_read": 273142,
+              "cache_write": 28545
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "botvnnt0q",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "b765r52wx",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Read": 6,
+          "Glob": 2,
+          "Grep": 1,
+          "Skill": 2,
+          "AskUserQuestion": 1,
+          "Bash": 2,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 66
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 22
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 93
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 47
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 89
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 19
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 23
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 20
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 41
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 49
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 19
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 34
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 42183
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 20209
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 14
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-134-2026-12-19T23-26-45-248Z-run1.json"
+    }
+  ]
+}

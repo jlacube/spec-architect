@@ -493,3 +493,43 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
   floor of C004-ADR-007 is met
 - **Sum of the task:** 1.7426 USD notional over 7 sessions (cap 5 USD); every session `caps.usd` 0.50; no session reached its
   cap. The task names five sessions; two more ran: the re-probes of C004-TS-133 and C004-TS-134 after the case fixes above
+
+## Range rules after D-004: re-probes (C004-T-027; C004-DOD-010)
+
+- **Reopening:** D-004 (raised in C004-T-031 above) was closed by the plan revision approved at G3 (`9350ff71`); C004-T-027
+  was set back to in-progress (`8ec0a74a`) for its steps 5 and 6
+- **Fix (step 5), commit `c19d547d`:**
+  - Step 1 of the three phase skills: the range that `sdd estimate` prints is stated to P-01, as the range rule says
+  - Gate-protocol §7 step 1 and `/architect:revise` step 3, after the revise command: before the first dispatch, run
+    `sdd estimate <NNN> <phase>` and state its range, or `no recorded change`, to P-01
+  - Kept within `TGT-SIZE-001` (64,000 characters of inlined skills in the Copilot conductor). The Notice bullets now say "run
+    it again", and the hint "(with `--kind` of the revision)" is dropped: `sdd estimate` reads the kind of the open window
+  - Text tests: `tests/integration/chg004/range-stated.test.ts` (both places, source and packages). The gate wiring pin of
+    C002-TC-119 moves from line 143 to 145
+  - Checks: `npm test -- chg004` 348/348, `cap01` 169/169, `cap02` 112/112; the generator and the target structure checks
+    have 0 errors; the full check passed
+- **Re-probes (step 6):** the case files of C004-T-031, unchanged, one session each, after `c19d547d` (no change to `src`, `plugins`
+  or `evals` since; only this section was open).
+  Runner call: `node evals/harness/run.mjs <case file> --tier dev --runs 1 --auth subscription --label c004-t027 --task
+  C004-T-027`. Before each call, `node evals/harness/task-spend.mjs --label c004-t027 --task C004-T-027 --limit 1.00
+  --next-cap 0.50` said `next session: start`
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t027-C004-TS-133-2026-12-19T23-24-37-074Z.json` | C004-TS-133 | 1 | C004-T-027 | subscription | 0.5000 | 0.4469 | fail: no message before the first Agent call holds the range: missing total 9,000,000 to 12,000,000; cache reads 80,000,000 to 120,000,000; output 300,000 to 450,000; working time 2 h to 3 h; 3 changes | 0.4469 |
+| 2 | `evals/results/c004-t027-C004-TS-134-2026-12-19T23-26-45-248Z.json` | C004-TS-134 | 1 | C004-T-027 | subscription | 0.5000 | 0.3477 | fail: no message before the first Agent call holds "no recorded change" | 0.7947 |
+
+- **Both re-probes fail, on the conductor's behaviour (step 6: task blocked, reported to the conductor):**
+  - Session 1 (C004-TS-133): before the first Agent call, the conductor ran `sdd estimate 008 10-spec`. It then tried to
+    read the README of the plugin for the section the range rule names, which the eval permissions denied. It loaded
+    phase-ideation and dispatched `sdd-spec-writer` for step 2. Its only message before the dispatch reads "Entry checks
+    pass: … I'm starting the phase", written before the estimate; no message states the range
+  - Session 2 (C004-TS-134): the correction path now runs the estimate. The conductor asked the `Revise` question and ran
+    `sdd change revise 008 10-spec --kind correction`, then `sdd estimate 008 10-spec`. It then dispatched `sdd-spec-writer`
+    with no message in between, so neither the range nor "no recorded change" is stated
+  - In both sessions the estimate runs and the dispatch follows in the same turn without any text. The rule "state … to
+    P-01" in the phase skills and the correction path does not by itself produce a message before the dispatch
+- **Sum of the re-probes:** 0.7947 USD notional over 2 sessions (task limit 1.00 USD, each session `caps.usd` 0.50; no
+  session reached its cap). The task-spend check now says stop (0.7947 + 0.50 > 1.00): no further session fits
