@@ -114,7 +114,9 @@ changes a behaviour, sets a value that P-01 did not give, or fails the correctio
 `sdd gate show` after the author's work. The critic is not dispatched while a correction is open.
 
 1. A correction runs `sdd change revise <NNN> <phase> --kind correction` on the earliest phase of
-   the change in which the old value stands (through `/architect:revise`).
+   the change in which the old value stands (through `/architect:revise`). Before the first
+   dispatch, run `sdd estimate <NNN> <phase>` and state its range, or `no recorded change`, to
+   P-01.
 2. One author replaces the old value in every artifact of the change that states it:
    `sdd-spec-writer` where an artifact of `10-spec` states it, else `sdd-planner` where an
    artifact of `20-plan` states it. The conductor is that author when only ideation artifacts

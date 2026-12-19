@@ -15,7 +15,8 @@ Arguments: `$ARGUMENTS` — the phase (`ideation` → `00-ideation`, `spec` → 
    A correction runs `sdd change revise <NNN> <phase> --kind correction` on the earliest phase of
    the change in which the old value stands. The phase goes `in-revision`, every later approved
    phase `stale`, and the Gate log records the reason and the kind. Open defects that reference
-   IDs of this phase are the usual reason: name them.
+   IDs of this phase are the usual reason: name them. Before the first dispatch, run
+   `sdd estimate <NNN> <phase>` and state its range, or `no recorded change`, to P-01.
 4. A change ordered for an approved phase or at a gate that meets the correction criteria of the
    glossary is handled by the correction path: one author, no critic and one gate for every
    affected phase (gate-protocol §7). A change ordered as a correction is handled by the full
