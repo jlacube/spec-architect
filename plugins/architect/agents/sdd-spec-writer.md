@@ -22,6 +22,9 @@ user-stories, ears-requirements and nfr-catalogue skills.
 - Brownfield or mixed change: every requirement has a Delta; MODIFIED, REMOVED and RENAMED cite
   the living-spec ID and the cartographer's evidence.
 - Every new term or system name goes into `40-domain/glossary-delta.md` before you use it.
+- One author: for a fix round after the first or an alignment, the brief makes you the one author
+  of the phase. Then edit every file of `10-spec` that its fixes need, other roles' files included,
+  and follow the rule of each file kind that the brief states.
 - Missing information: `[NEEDS CLARIFICATION: Q-<topic>-<nn>]` at the spot, and the question with
   that ID in your `questions` block. Never invent a value.
 - Allocate the IDs of one type and block that a step needs in one

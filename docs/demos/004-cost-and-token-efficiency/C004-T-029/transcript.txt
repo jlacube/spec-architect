@@ -1,0 +1,43 @@
+# Demo run of C004-T-029 (C004-M-06), 2026-12-19, REF-WIN, Node v22.22.3, run before the task commit
+# Row of 20-plan/10-strategy.md §4 whose After names C004-T-029. No paid session.
+
+## Step 1
+$ npm test -- chg004   (run as node scripts/test.mjs chg004)
+# pass 316
+# fail 0
+(every text test of the change, C004-TS-214 for the source plugin, the Copilot package and the OpenCode package among them)
+
+## Step 2
+$ npm run generate -- --target copilot --target opencode
+copilot: written dist/copilot/ (49 files, mode sdd-mcp-server)
+opencode: written dist/opencode/ (45 files, mode sdd-mcp-server)
+$ node scripts/check/targets/run.mjs
+target structure checks: copilot (mode sdd-mcp-server, 49 files): 13 checks, 0 errors
+target structure checks: opencode (mode sdd-mcp-server, 45 files): 13 checks, 0 errors
+
+## Step 3
+$ (open dist/opencode/.opencode/agents/sdd-conductor.md)
+87: - State the range that `sdd estimate` prints, marked as measured on Claude Code, with the README section "Architect compared with a plain session".
+591: ## 7. Correction path
+592:
+593: The correction criteria of the glossary: the change replaces a value or a wording with one that
+798:   - The first fix round keeps the file owners in parallel. Every fix round after the first and
+799:     every alignment goes to one author with leave to edit every file of the phase: the conductor
+800:     itself.
+960:   - The first fix round keeps the file owners in parallel. Every fix round after the first and
+961:     every alignment goes to one author with leave to edit every file of the phase:
+962:     `sdd-spec-writer`. The brief of that author names the input pack, carries the fix of each
+963:     finding and, with each fix in another role's file, states the rule of that file kind.
+1067:  - The first fix round keeps the file owners in parallel. Every fix round after the first and
+1068:    every alignment goes to one author with leave to edit every file of the phase:
+1069:    `sdd-planner`. The brief of that author names the input pack, carries the fix of each
+1070:    finding and, with each fix in another role's file, states the rule of that file kind.
+
+## Compared with the Expected result
+- Step 1 passes every text test of the change: as expected
+- Step 2 reports no finding: as expected (a first generation gave TGT-SIZE-001 for the Copilot conductor, 64,051 of 64,000
+  characters; two lines of step 7 of phase-spec and phase-plan that routed every finding to its file owner were shortened,
+  as they contradicted the one-author rule, and the generation then reported no finding)
+- Step 3 shows the range rule with "measured on Claude Code", the single-author rule (in the inlined phase-ideation,
+  phase-spec and phase-plan) and the correction path: as expected
+Result: the demo gave its Expected result.

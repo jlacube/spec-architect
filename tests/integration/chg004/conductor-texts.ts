@@ -34,6 +34,17 @@ export const BASELINE_RULE = (phase: string) => `Before each dispatch of \`sdd-c
 /** C004-REQ-211 (C004-TS-220): the audit by the check command, in its own shell call. */
 export const CHECK_RULE = "Run `sdd check <NNN>` in its own shell call";
 
+/** C004-REQ-209 (C004-TS-214): the one author of each phase. */
+export const ONE_AUTHOR_OF = { "00-ideation": "the conductor itself", "10-spec": "`sdd-spec-writer`", "20-plan": "`sdd-planner`" } as const;
+/** C004-REQ-209 (C004-TS-214): later fix rounds and alignments go to the one author of `phase`. */
+export const ONE_AUTHOR = (phase: keyof typeof ONE_AUTHOR_OF) =>
+  `Every fix round after the first and every alignment goes to one author with leave to edit every file of the phase: ${ONE_AUTHOR_OF[phase]}.`;
+/** C004-REQ-209 (C004-TS-214). */
+export const FIRST_ROUND = "The first fix round keeps the file owners in parallel.";
+/** C004-ADR-001, Consequences: the brief of the one author (spec and plan). */
+export const ONE_AUTHOR_BRIEF =
+  "The brief of that author names the input pack, carries the fix of each finding and, with each fix in another role's file, states the rule of that file kind.";
+
 /** The phase skills and their phase. */
 export const PHASE_SKILLS = { "phase-ideation": "00-ideation", "phase-spec": "10-spec", "phase-plan": "20-plan" } as const;
 export type PhaseSkill = keyof typeof PHASE_SKILLS;

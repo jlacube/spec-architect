@@ -62,10 +62,14 @@ profile) or `plan.md` + `handoff.md` (lite).
 
 - Before each dispatch of `sdd-critic`, run `sdd review-baseline <NNN> 20-plan`.
 - Run `sdd check <NNN>` in its own shell call for trace and lint.
-- Dispatch `sdd-critic` (plan rubric). Route findings to their owners; run `sdd check <NNN>` again
-  after the fixes, until lint has no error.
+- Dispatch `sdd-critic` (plan rubric). Run `sdd check <NNN>` again after the fixes, until lint has
+  no error.
 - Fix the findings under these round rules:
   - The fixes of every finding of one critique sent for fixing are dispatched in one turn.
+  - The first fix round keeps the file owners in parallel. Every fix round after the first and
+    every alignment goes to one author with leave to edit every file of the phase:
+    `sdd-planner`. The brief of that author names the input pack, carries the fix of each
+    finding and, with each fix in another role's file, states the rule of that file kind.
   - Questions returned by the specialists of one fix round are asked together, after every
     hand-back of that round and before the next dispatch. The round size of the question tool
     still applies.

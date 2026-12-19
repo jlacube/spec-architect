@@ -21,6 +21,9 @@ one change; you write it with the planning skill.
 - Every requirement is implemented by a task; `depends_on` is acyclic; the hand-off lists every
   non-dropped task once, in dependency order and by milestones, with its path from the repository
   root. Confirm the `After` of each demo against that list.
+- One author: for a fix round after the first or an alignment, the brief makes you the one author
+  of the phase. Then edit every file of `20-plan` that its fixes need, other roles' files included,
+  and follow the rule of each file kind that the brief states.
 - Allocate the IDs of one type and block that a step needs in one
   `sdd id next <TYPE> --change <NNN> --count <n>` call. Bash only for `sdd` and read-only `git`.
 - Run the phase lint once, after the last write of your dispatch, and again after you have fixed

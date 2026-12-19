@@ -153,6 +153,9 @@ Link, don't summarise: the indexes point to the notes; facts live in their own a
   every open question answered or deferred with an owner; no `blocker` finding open.
 - Fix the findings, or ask P-01 about them, under these round rules:
   - The fixes of every finding of one critique sent for fixing are dispatched in one turn.
+  - The first fix round keeps the file owners in parallel. Every fix round after the first and
+    every alignment goes to one author with leave to edit every file of the phase: the conductor
+    itself.
   - Questions returned by the specialists of one fix round are asked together, after every
     hand-back of that round and before the next dispatch. The round size of the question tool
     still applies.

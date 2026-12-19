@@ -86,11 +86,15 @@ capability only.
 ## Step 7 — Critique and clarify
 
 - Before each dispatch of `sdd-critic`, run `sdd review-baseline <NNN> 10-spec`.
-- Dispatch `sdd-critic` (`90-critic-report.md`). Resolve `blocker` findings with the owning
-  author; ask P-01 about each `[NEEDS CLARIFICATION: …]` marker (interview-protocol) and apply
-  the answers. Re-run step 6 after changes.
+- Dispatch `sdd-critic` (`90-critic-report.md`). Resolve `blocker` findings; ask P-01 about each
+  `[NEEDS CLARIFICATION: …]` marker (interview-protocol) and apply the answers. Re-run step 6
+  after changes.
 - Fix the findings under these round rules:
   - The fixes of every finding of one critique sent for fixing are dispatched in one turn.
+  - The first fix round keeps the file owners in parallel. Every fix round after the first and
+    every alignment goes to one author with leave to edit every file of the phase:
+    `sdd-spec-writer`. The brief of that author names the input pack, carries the fix of each
+    finding and, with each fix in another role's file, states the rule of that file kind.
   - Questions returned by the specialists of one fix round are asked together, after every
     hand-back of that round and before the next dispatch. The round size of the question tool
     still applies.
