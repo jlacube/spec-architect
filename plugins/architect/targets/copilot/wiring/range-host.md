@@ -1,0 +1,1 @@
+- State the range that `sdd estimate` prints, marked as measured on Claude Code, with the README section "Architect compared with a plain session".

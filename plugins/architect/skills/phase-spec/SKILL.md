@@ -27,6 +27,11 @@ capability only.
   `approved`, say so and propose the next action.
 - **Start.** When `not-started`, set `phases.10-spec.status: draft` and `phase: 10-spec` in
   `change.md`, then run `sdd status --write`.
+- **Range.** Before the first dispatch of the phase or of its revision, run `sdd estimate <NNN>
+  10-spec` (with `--kind` of the revision) and state the range it prints, as your range rule says.
+- **Notice.** At the end of each step, run `sdd estimate <NNN> 10-spec` again. While usage reading
+  is on, tell P-01 once in the phase window when the measured total first passes the top of the
+  range; while usage reading is off, give no notice.
 - **Exit:** predecessor approved and current; phase `draft` or `in-revision`.
 
 ## Step 2 — Capabilities and stories

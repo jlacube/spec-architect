@@ -13,7 +13,7 @@ import { flat, PACKAGES, type Package } from "./author-texts.ts";
 export { PACKAGES, type Package };
 
 /** The Examples of a scenario of CAP-02 or CAP-05 of CHG-004. */
-export function examples(cap: "CAP-02-quality" | "CAP-03-gates" | "CAP-05-conductor", ts: string): { header: string[]; rows: string[][] } {
+export function examples(cap: "CAP-01-cost-and-token-efficiency" | "CAP-02-quality" | "CAP-03-gates" | "CAP-05-conductor", ts: string): { header: string[]; rows: string[][] } {
   return examplesOf(readFileSync(specFile("004", `10-spec/20-capabilities/${cap}/acceptance.md`), "utf8"), ts);
 }
 
