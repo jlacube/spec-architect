@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-06
-status: todo
+status: in-progress
 depends_on: [C004-T-026]
 implements: [C004-REQ-301, C004-REQ-303, C004-REQ-304, C004-REQ-305, C004-REQ-306, C004-REQ-307, C004-REQ-308, C004-REQ-309]
 satisfies_ac: [C004-AC-301.1, C004-AC-303.1, C004-AC-304.1, C004-AC-305.1, C004-AC-306.1, C004-AC-307.1, C004-AC-308.1, C004-AC-309.1]
