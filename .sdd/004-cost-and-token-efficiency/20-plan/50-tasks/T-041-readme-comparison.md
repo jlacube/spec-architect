@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-08
-status: blocked
+status: done
 depends_on: [C004-T-027, C004-T-040]
 implements: [C004-REQ-119]
 satisfies_ac: [C004-AC-119.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-144, C004-TS-145]
 components: [C004-COMP-016]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: "blocked: README section committed (7e33e37a) and C004-TS-144 passes; the review record of C004-TS-145 needs a reviewer named by the conductor" }
+report: { commit: f9393f7a, completed_at: 2026-12-19, notes: "README section Architect compared with a plain session; C004-TS-144 passes; C004-TS-145 review passed at f9393f7a after one fix, record 9ca53e72" }
 ---
 
 # C004-T-041 — README comparison with a plain session, sourced, and its review record

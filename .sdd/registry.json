@@ -3527,8 +3527,8 @@
         "status": "in-progress",
         "tasks": {
           "total": 53,
-          "done": 28,
-          "blocked": 1,
+          "done": 29,
+          "blocked": 0,
           "in_progress": 1
         },
         "last_report": "2026-12-19T00:00:00Z"
