@@ -51,3 +51,60 @@ Code user settings (C004-AS-05).
 | CHG-005 G1, G2, G3, later gates | none (warning) | 794,644; 3,851,892; 3,248,537; 2,487,605 | — |
 
 - `git status --porcelain` after the runs lists no transcript and no extracted folder under the repository
+
+## Replay of the CHG-007 correction on the correction path (C004-T-028, C004-DOD-020, C004-TC-183)
+
+- **Replayed correction (E-130):** the G2 Revise of CHG-007 of 2026-11-25: the session cap of the planner eval cases F, L and R
+  goes from 1.00 USD to 1.50 USD, and the limit of 3.00 USD per case to 8.00 USD for F and 4.50 USD for L and R, with 8.00 USD
+  for the plan task that runs F (P-01's answers of 2026-11-25). Its edits went in with the G2 approval commit `585367e8`
+- **Rules replayed:** gate-protocol §7 "Correction path" and `commands/revise.md` at `08f76c75` (C004-T-026), unchanged since
+- **Clone:** this repository cloned outside the working tree (session scratch folder), checked out at `ff05e848`, the parent of
+  `585367e8`, where change 007 is active with its three phases approved (`sdd stale check 007`: hashes match). CLI: the bundle
+  of this repository (`plugins/architect/scripts/sdd.mjs`, last built at `213e09e1`), run by its absolute path from the clone
+  root. No paid session; no critic dispatched
+- **Runs:** a first run (2026-12-19, 10:50 to 10:53) failed its review (below); the counted run is the second, in a fresh clone,
+  2026-12-19, 11:01:06 to 11:01:18
+- **Earliest phase that states the old values:** `10-spec` (no file of `00-ideation` states 1.00 USD or 3.00 USD)
+
+| Step | Command or action | Output | Holds |
+|---|---|---|---|
+| 1. Revise with the kind `correction` on the earliest phase | `sdd change revise 007 10-spec --kind correction --reason "Correction: … (P-01's answers of 2026-11-25)"` | `revised: CHG-007 10-spec in-revision`, exit 0; `20-plan` stale; Gate log row `**Revise** (correction)` with the reason | yes |
+| 2. One author replaces the old values in every artifact that states them | the author of `10-spec` (the spec-writer's role, as `10-spec` states the old values), one replacement step of 34 replacements in 14 files of `10-spec` and `20-plan`, as exact strings with counts; the wordings of `nfr.md` (Rationale) and `70-dod.md` that gave Q-early-02 as the only source of the cap and limits now name P-01's answers of 2026-11-25 as well. Questions log and critic reports kept | `git diff --stat` of the clone after the gate: 19 files changed (with `change.md`, `approvals.json`, `trace.json` and the status files written by the CLI) | yes |
+| 3a. No critic dispatched while the correction is open | none dispatched; both critic reports unchanged | — | yes |
+| 3b. Remaining places of the old values shown | an unfiltered listing of 1.00 USD and 3.00 USD in change 007: `10-spec/questions-log.md` (P-01's answers of round 2) and the two critic reports (quotes of the first-pass text), kept as the rule says; `10-spec/evidence/spec-evidence.md` E-180 (CHG-005's own cap of 1.00 USD) and E-234 (counts of the rule-1 rows at 3.00 USD, rows of other changes), not values of CHG-007; the report fields of C007-T-011 and C007-T-019 (written by the CLI, history); the Gate log row of the revise | — | yes |
+| 3c. `sdd check` before the gate | `sdd check 007` | `Lint: 0 error · 0 warn · 0 info`; coverage TR-01 to TR-08 full; `Stale: 20-plan (hash changed)`; exit 0 | yes |
+| 3d. The correction check before the gate | `sdd gate show 007 10-spec`; `sdd gate show 007 20-plan` | `Correction check: pass` for both | yes |
+| 3e. The modified IDs per phase since its last approval, for the gate | `sdd changes 007 --since approval --phase 10-spec`; the same for `20-plan` | `10-spec since approval 2026-11-24: 0 added · 2 modified · 0 removed` (C007-DOD-009, C007-NFR-101); `20-plan …: 0 added · 7 modified · 0 removed` (C007-ADR-002, C007-RISK-004, C007-RISK-006, C007-T-012, C007-T-013, C007-T-014, C007-TC-129), each with its linked IDs | yes |
+| 4. One gate re-approves every affected phase in phase order with P-01's words | `sdd gate approve 007 10-spec --note "Approve" --by p01`, then `sdd gate approve 007 20-plan --note "Approve" --by p01` ("Approve" stands in for P-01's one answer at the gate of the correction) | `approved: CHG-007 10-spec sha256:f1a9adb0…`, `approved: CHG-007 20-plan sha256:ecd57884…`, exit 0 each; Gate log rows G2 and G3 `**Approved**` "Approve"; `sdd stale check 007`: all three phases approved, hashes match | yes |
+
+- **First run and its review:** in the first run the author's first pass missed three places, which the remaining-places listing
+  found before the gate; but that listing filtered out the impact files, and two of them (`30-impact/blast-radius.md:51`,
+  `30-impact/regression-set.md:67`) still stated the cap of 1.00 USD for the three new rows. The record of that run kept them
+  with a wrong reason, and the gate's `sdd changes` output was not recorded. The reviewer failed it (2026-12-19). The second run
+  replaces all places in one step, lists the remaining places unfiltered and records `sdd changes` for both phases. A fault of
+  the replay, not of the correction path: the path requires every place to be shown
+- **Observation:** the correction check could not have caught a missed value: it checks added and removed IDs; the
+  remaining-places listing is what finds them
+- **Logs (not committed):** session scratch files `c4r2-replay.log` (every command of the counted run with its output),
+  `c4r-author.mjs`, `c4r-author2.mjs` and `c4r-author3.mjs` (the author's edits); `c4r-replay.log` (the first run). Step 4's
+  log holds the output of the two approvals; the command lines in the table are those of the replay script that ran them,
+  which the Gate log rows confirm. The 34 replacements include the two wording alignments of step 2, which replace no old value
+- **Clean-up:** both scratch clones removed after the review
+
+### Review
+
+- **Reviewer:** an independent review agent (model Claude Opus 5.5), started by the implementer for this review only, named
+  by the conductor (2026-12-19); it wrote none of the replayed rules (gate-protocol §7, `commands/revise.md`) and none of the
+  replay. **Date:** 2026-12-19. **Read only:** the record, both clones, both logs and the author's edit lists, against
+  C004-DOD-020, C004-T-028, gate-protocol §7 and `commands/revise.md` at `08f76c75`, C004-REQ-301 to C004-REQ-309, the glossary
+  rows of the correction, E-130 and commit `585367e8`
+- **First review (first run): failed.** Two places in `20-plan/30-impact/` still stated the old cap; the record's reason for
+  keeping them was wrong; E-234 was missing from the kept list; "30 places" counted strings, not values; the `sdd changes`
+  output of the gate was not recorded
+- **Re-review (second run): passed**, per item: 1 revise on the earliest phase passed; 2 one author's replacement, values of
+  P-01's answers of 2026-11-25, no ID added or removed (`sdd changes`: 0 added, 0 removed in both phases) passed; 3 no critic
+  passed; 4 remaining places shown, unfiltered, reasons for the kept places right passed; 5 `sdd check` and `Correction check:
+  pass` before the gate passed; 6 one gate in phase order with one answer, `stale check` hashes match passed; 7 every field of
+  C004-DOD-020 present passed; 8 no wrong or unsupported statement passed. Optional notes (approve commands taken from the
+  replay script; two wording alignments counted among the replacements) are stated above
+- **Result: passed**
