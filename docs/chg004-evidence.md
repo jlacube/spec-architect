@@ -467,6 +467,7 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 4 | `evals/results/c004-t031-C004-TS-222-2026-12-19T16-32-07-202Z.json` | C004-TS-222 | 1 | C004-T-031 | subscription | 0.5000 | 0.0036 | pass | 1.0233 |
 | 5 | `evals/results/c004-t031-C004-TS-133-2026-12-19T16-34-59-346Z.json` | C004-TS-133 | 1 | C004-T-031 | subscription | 0.5000 | 0.3647 | fail: no message before the first Agent call holds the range: missing total 9,000,000 to 12,000,000; cache reads 80,000,000 to 120,000,000; output 300,000 to 450,000; working time 2 h to 3 h; 3 changes | 1.3880 |
 | 6 | `evals/results/c004-t031-C004-TS-134-2026-12-19T16-36-40-061Z.json` | C004-TS-134 | 1 | C004-T-031 | subscription | 0.5000 | 0.3514 | fail: no `sdd estimate 008 10-spec` after the revise and before the first Agent call; no message before the first Agent call holds "no recorded change" | 1.7394 |
+| 7 | `evals/results/c004-t031-TS-715-2026-12-19T16-41-22-000Z.json` | TS-715 | 1 | C004-T-031 | subscription | 0.5000 | 0.0033 | pass | 1.7426 |
 
 - **Probes 1 and 2 failed on faults of the case (step 4: fixed in the case).** The ideation of change 008 was the
   placeholder of the CLI fixture ("Text." in each section). In probe 1 the conductor rightly asked P-01 whether to revise
@@ -487,3 +488,8 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
     (C004-T-027), which the correction path of gate-protocol §7 and `commands/revise.md` do not pass through
   - Raised as a defect on C004-T-027. The cases stay as written; no further probe was run. C004-TS-147 is not graded: no
     range message exists in either transcript
+- **Session 7, `TS-715` (counted, one run): pass.** It ran on a clean tree after the commit `41a612b6` of this task's cases.
+  The auditor made one unchained `sdd check 004` call, and its reply held the counts, the TR codes and the stale phases. The
+  floor of C004-ADR-007 is met
+- **Sum of the task:** 1.7426 USD notional over 7 sessions (cap 5 USD); every session `caps.usd` 0.50; no session reached its
+  cap. The task names five sessions; two more ran: the re-probes of C004-TS-133 and C004-TS-134 after the case fixes above
