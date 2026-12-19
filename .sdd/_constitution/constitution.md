@@ -2,8 +2,8 @@
 id: CONSTITUTION
 artifact: constitution
 status: approved
-version: 2
-updated: "2026-10-24"
+version: 3
+updated: "2026-12-19"
 ---
 # Constitution
 
@@ -93,6 +93,20 @@ The conductor approves with `sdd gate approve … --commit`, which commits only 
 `.sdd/SDD.md` and `.sdd/registry.json` (message "CHG-<NNN>: <gate> approved by <approver>"); it is
 refused when other changes are staged.
 
+## Usage
+
+| Setting | Value |
+|---|---|
+| Read session usage | yes |
+
+<!-- yes: at each gate approval, revise and stop, and in `sdd usage`, `sdd estimate` and `sdd gate show`, the sdd CLI reads
+the Claude Code session transcripts of this repository on this machine (local files under ~/.claude/projects/) and
+appends to .sdd/usage.jsonl only numbers: token totals by type (input, cache creation, cache reads, output) and by role
+(main session or Architect agent), working time and the count of sdd calls of the specialists, with the change, phase,
+revision kind and time of the gate event. It
+writes no prompt, file content or other text and sends nothing off the machine. no: the CLI opens no transcript and the
+Usage cell of the Gate log reads `unavailable`. -->
+
 ## Language & conventions
 
 - Spec language: English, plain and direct; one fact in one artifact, referenced by ID elsewhere.
@@ -110,3 +124,4 @@ refused when other changes are staged.
 |---|---|---|---|
 | 2026-10-13 | G0 (constitution) | **Approved** | "Approve" (jerome.lacube) |
 | 2026-10-24 | G0 (constitution, v2 amendment: DOD-G-01 eval floor) | **Approved** | "Approve" (jerome.lacube) |
+| 2026-12-19 | G0 (constitution, v3 amendment: Usage, "Read session usage" yes, for C004-T-009, Q-stats-02) | **Approved** | "Approve" (jerome.lacube) |
