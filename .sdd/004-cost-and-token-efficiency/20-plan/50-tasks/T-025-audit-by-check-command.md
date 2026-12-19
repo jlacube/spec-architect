@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-06
-status: in-progress
+status: done
 depends_on: [C004-T-023]
 implements: [C004-REQ-211, C004-REQ-212, C004-REQ-213]
 satisfies_ac: [C004-AC-211.1, C004-AC-212.1, C004-AC-213.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-220, C004-TS-221, C004-TS-223]
 components: [C004-COMP-010, C004-COMP-014]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 3a5562c7, completed_at: 2026-12-19, notes: "Phase steps and gate-protocol run sdd check; no auditor dispatch; auditor runs one sdd check; TS-715 and the routing eval rewritten; three text tests pass on the plugin and both packages" }
 ---
 
 # C004-T-025 — Audit by `sdd check`: phase steps, auditor agent and its evals
