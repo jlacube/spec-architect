@@ -153,3 +153,4 @@ Code user settings (C004-AS-05).
 | 3 | `evals/results/c004-t022-C004-pair-scoped-2026-12-19T10-30-53-606Z.json` | C004-pair-scoped | 1 | C004-T-022 | subscription | 1.5000 | 0.8419 | pass | 2.7863 |
 | 4 | `evals/results/c004-t022-C004-pair-whole-2026-12-19T10-36-07-764Z.json` | C004-pair-whole | 1 | C004-T-022 | subscription | 1.5000 | 1.1858 | — (no result of its own) | 3.9721 |
 | 5 | `evals/results/c004-t022-C004-pair-scoped-2026-12-19T10-43-13-903Z.json` | C004-pair-scoped | 1 | C004-T-022 | subscription | 1.5000 | 0.8816 | pass | 4.8537 |
+| 6 | `evals/results/c004-t022-C004-pair-whole-2026-12-19T10-48-26-853Z.json` | C004-pair-whole | 1 | C004-T-022 | subscription | 1.5000 | 0.8893 | — (no result of its own) | 5.7430 |
