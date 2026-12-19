@@ -3553,6 +3553,16 @@
           "status": "closed",
           "resolution": "Plan revised: the cap-exceptions total is 98 (96 after C020-T-010 dropped TS-226-blocking, plus the two pair rows) in C004-T-021, C004-TC-168, C004-RISK-004 and the impact files; G3 approved 2026-12-19 (76e5d174)",
           "closed_at": "2026-12-19"
+        },
+        {
+          "id": "D-003",
+          "ref": "C004-T-024",
+          "summary": "Step 3 computes each kept re-review's scoped set with sdd changes against the commit of its critique, but the critiques of CHG-005 to CHG-007 ran on uncommitted working trees: each phase's critic report was committed only at its gates (2 or 3 commits, e.g. CHG-007 10-spec has 4 critiques between G1 96e36216 and G2 6ae804b0), so no commit holds the phase at a re-review",
+          "reporter": "implementer",
+          "date": "2026-12-19",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []
