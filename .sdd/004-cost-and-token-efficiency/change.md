@@ -14,6 +14,7 @@ stopped: null
 owners: []
 defects:
   - { id: D-001, ref: C004-TS-410, summary: "the fix-round edits add C001-TS-103 under C001-AC-101.1, which changes the hashed block of that AC (C001-IF-13 section 2 step 5), so by C004-IF-004 section 2 C001-AC-101.1 is modified too; C004-TS-410 expects no other ID, and C004-TS-405 and C004-TS-415 expect it among the linked IDs, from which C004-IF-004 section 3 excludes changed IDs", reporter: implementer, date: 2026-12-10, status: open, resolution: null, closed_at: null }
+  - { id: D-002, ref: C004-T-021, summary: "Targets and Done-when ask the cap-exceptions pinning test for the total 99 (97 plus the two pair rows), but CHG-020 removed the TS-226-blocking row, so the list has 96 rows and the two pair rows make 98", reporter: implementer, date: 2026-12-19, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-004 — Cost and token efficiency
