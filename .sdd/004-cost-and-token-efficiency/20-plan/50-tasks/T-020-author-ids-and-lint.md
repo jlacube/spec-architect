@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: in-progress
+status: done
 depends_on: [C004-T-019]
 implements: [C004-REQ-503, C004-REQ-504]
 satisfies_ac: [C004-AC-503.1, C004-AC-504.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-504, C004-TS-505, C004-TS-506]
 components: [C004-COMP-013]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: cb709910, completed_at: 2026-12-19, notes: "ID rule (one sdd id next call with --count per type and block) and phase-lint rule in sdd-conventions, the four author agents and seven skills; C004-TS-504 to 506 pass on the plugin and both packages" }
 ---
 
 # C004-T-020 — Author rules: IDs in one call per type and block, phase lint once at the end
