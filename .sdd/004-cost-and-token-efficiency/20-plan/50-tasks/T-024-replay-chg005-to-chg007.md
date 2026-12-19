@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-05
-status: in-progress
+status: done
 depends_on: [C004-T-022, C004-T-023]
 implements: [C004-REQ-201, C004-REQ-202, C004-REQ-203, C004-REQ-204, C004-REQ-206, C004-REQ-209]
 satisfies_ac: [C004-AC-201.1, C004-AC-202.1, C004-AC-203.1, C004-AC-204.1, C004-AC-206.1, C004-AC-209.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-182]
 components: [C004-COMP-003, C004-COMP-010, C004-COMP-012]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: "unblocked: D-003 closed, plan revised in G3 f20fe7ee" }
+report: { commit: 64f02329, completed_at: 2026-12-19, notes: "Replay passed: 16 re-reviews (12 kept, 4 dropped), no lost blocker or major, every kept finding inside its scoped set; reviewer confirmed; demo as expected" }
 ---
 
 # C004-T-024 — Replay of the critic reports and fix rounds of CHG-005 to CHG-007
