@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-19T12:22:41.899Z",
+  "generated_at": "2026-12-19T22:01:28.054Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2540,7 +2540,7 @@
       "line": 1,
       "title": "Replay of the critic reports and fix rounds of CHG-005 to CHG-007",
       "content_hash": "sha256:230db224406726ec0abf7c8a1e36635fca5a467992976d4d7b4d3e985ce6d571",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-025",
@@ -2566,7 +2566,7 @@
       "file": "20-plan/50-tasks/T-027-range-rules.md",
       "line": 1,
       "title": "Range rules in the conductor",
-      "content_hash": "sha256:be9675f1e2f7cfc31950c726ae65ba805eec5000acfb686c6ff6324c94e3937a",
+      "content_hash": "sha256:6e8ac30da966e7ce0302c0356d6d54cf431e4327c54456f5ad49155bb9ab9844",
       "status": "done"
     },
     {
@@ -2585,7 +2585,7 @@
       "line": 1,
       "title": "One author for later fix rounds and alignments",
       "content_hash": "sha256:b10ca41c184691f74625b24a71d5ec02e624963e0079dc7cd339dca586584b70",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-030",
@@ -2594,7 +2594,7 @@
       "line": 1,
       "title": "Round eval cases with their fixture and probes (cap 5 USD)",
       "content_hash": "sha256:fa6aae184ef3b417717fe7c57f9b3e334552c6240b891b9974e7b6ccd2223d6f",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-031",
@@ -2603,7 +2603,7 @@
       "line": 1,
       "title": "Range and auditor eval cases with probes, and `TS-715` once (cap 5 USD)",
       "content_hash": "sha256:b39f7fa34ab574c18d31a9e6f4520481b99689fa2c1852b4a11ff7fb5af201f4",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-032",
@@ -17280,6 +17280,11 @@
     },
     {
       "from": "C004-T-027",
+      "to": "C004-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
       "to": "C004-M-06",
       "relation": "references"
     },
@@ -17340,8 +17345,38 @@
     },
     {
       "from": "C004-T-027",
+      "to": "C004-T-031",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-T-032",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
       "to": "C004-T-041",
       "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-TS-133",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-TS-133",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-TS-134",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-TS-134",
+      "relation": "verified-by"
     },
     {
       "from": "C004-T-027",

@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-19T12:24:48Z",
+  "generated_at": "2026-12-19T22:05:43Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3518,7 +3518,7 @@
         },
         "20-plan": {
           "status": "approved",
-          "approved_hash": "sha256:734d16aa21e798abc7a774235e5b724aa259a890e286f79cfece6c4525b4f8f9",
+          "approved_hash": "sha256:9462b7c4fae5b9ee06c4e9468785572123b9be6aacfc65fc6831c088c58458cb",
           "approved_at": "2026-12-19",
           "approved_by": "Jerome LACUBE"
         }

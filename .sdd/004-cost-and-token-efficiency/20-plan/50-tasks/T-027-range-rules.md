@@ -9,7 +9,7 @@ status: done
 depends_on: [C004-T-026]
 implements: [C004-REQ-114, C004-REQ-115, C004-REQ-116, C004-REQ-121]
 satisfies_ac: [C004-AC-114.1, C004-AC-115.1, C004-AC-116.1, C004-AC-121.1]
-verified_by: [C004-TS-135, C004-TS-137]
+verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-137]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: M
@@ -33,6 +33,9 @@ per window when the measured total passes the top, only with usage reading on (C
 | modify | `plugins/architect/agents/sdd-conductor.md` | the host mark, through the host wording that the generated packages carry; pinned lines unchanged |
 | modify | `plugins/architect/targets/copilot.json`, `plugins/architect/targets/opencode.json` | the variant that adds `measured on Claude Code` in the generated conductor, if the rule needs a host variant |
 | add | `tests/integration/chg004/` | text tests of C004-TS-135 (on both generated packages) and C004-TS-137 |
+| modify | `plugins/architect/skills/phase-ideation/SKILL.md`, `phase-spec/SKILL.md`, `phase-plan/SKILL.md` (D-004) | Step 1: the range that `sdd estimate` printed is stated to P-01 in a message before the first dispatch (C004-TS-133) |
+| modify | `plugins/architect/skills/gate-protocol/SKILL.md` §7 Correction path, `plugins/architect/commands/revise.md`, and the wiring variants and pins they move (`targets/*/wiring/`, `wiring.test.ts`) (D-004) | after the revise command and before the first dispatch, run `sdd estimate` for the revised phase and state its range, or `no recorded change` (C004-TS-134) |
+| add | `docs/chg004-evidence.md` › section of C004-T-027 (D-004) | the reopening, the commit of the fix and the two re-probes of step 6 with their session rows |
 
 ## Preconditions
 
@@ -47,6 +50,14 @@ per window when the measured total passes the top, only with usage reading on (C
 3. Add the host mark for OpenCode and Copilot VS Code by the generator's variant mechanism, without a second text per host
    (C004-CON-03).
 4. Write the text tests; run the structure checks and the generator; commit.
+5. **After D-004** (the probes of C004-T-031 failed C004-TS-133 and C004-TS-134): reopen this task. Make the phase skills
+   state the range in a message before the first dispatch, and bring the correction path (gate-protocol §7,
+   `commands/revise.md`) through the same rule: `sdd estimate` for the revised phase after the revise command, the range or
+   `no recorded change` stated before the first dispatch. Extend the text tests to both places; run the checks and the
+   generator; one commit.
+6. Re-probe with the case files of C004-T-031: one session of C004-TS-133 and one of C004-TS-134 at `caps.usd` 0.50, a task
+   limit of 1.00 USD, each recorded in the session table of C004-DOD-010 under this task. A failed re-probe: set this task
+   `blocked` and report to the conductor; do not start C004-T-032.
 
 ## Verification
 
@@ -56,4 +67,6 @@ per window when the measured total passes the top, only with usage reading on (C
 ## Done when
 
 - [ ] C004-TS-135 (both rows) and C004-TS-137 pass
+- [ ] After D-004: the text tests cover the phase skills and the correction path, and the re-probes of C004-TS-133 and
+      C004-TS-134 pass within 1.00 USD, before C004-T-032 starts
 - [ ] The conductor stays within its size budget on every host (`TGT-SIZE-001`)
