@@ -185,7 +185,7 @@ task holds its demo-run entry).
 - Size: a task fits one focused session (S ≤ ½ day, M ≤ 1 day, L ≤ 2 days); split anything bigger.
 - Every REQ is implemented by at least one task (TR-06); every task links a REQ/AC and a TS/TC
   (TR-07).
-- `depends_on` forms an acyclic graph (TR-11); allocate IDs with `sdd id next T --change <NNN>`.
+- `depends_on` forms an acyclic graph (TR-11); allocate the tasks of a step in one `sdd id next T --change <NNN> --count <n>` call.
 - **Archive task.** The task whose steps run `sdd archive <NNN>` for this change, and only that task,
   carries the optional key `archive_task: true` (lite: the field `- **Archive task:** true`), so its own
   status does not block the archive. A task that builds an archive feature of the product is not it. At

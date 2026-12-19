@@ -38,9 +38,9 @@ choice (wording, ordering, a reversible default) does not need one.
 
 ## Output
 
-Write `00-ideation/options/OA-<seq>-<slug>.md` (allocate the number with
-`sdd id next OA --change <NNN>`; in a lite change, a section `### OA-<seq> — <title>` of the phase
-file) with these headings, in order:
+Write `00-ideation/options/OA-<seq>-<slug>.md` (allocate the numbers with
+`sdd id next OA --change <NNN> --count <n>`, one call for the analyses of a step; in a lite
+change, a section `### OA-<seq> — <title>` of the phase file) with these headings, in order:
 
 ```markdown
 # OA-003 — Persistence technology

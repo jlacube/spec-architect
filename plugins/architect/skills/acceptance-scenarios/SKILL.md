@@ -14,7 +14,8 @@ scenario (TS). The coverage table shows which kinds of situations are covered.
   number derives from the requirement; it is not allocated.
 - Directly after each AC: one or more fenced `gherkin` blocks; each `Scenario:` or `Scenario
   Outline:` title starts with a TS ID: `Scenario: C<NNN>-TS-<seq> — <title>`. Allocate TS
-  numbers with `sdd id next TS --change <NNN>` (or use the brief's).
+  numbers with `sdd id next TS --change <NNN> --count <n>`, one call for the scenarios of a step
+  (or use the brief's).
 - An AC without a gherkin block is an error (TR-03); a requirement without an AC too (TR-02).
 
 ## Scenario quality

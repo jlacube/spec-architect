@@ -22,7 +22,8 @@ deferred).
 - Your inputs are the brief's paths and the change's `change.md`; other changes, `registry.json`
   and the plugin's files are not inputs. Lint only your change, once after writing.
 - Allocate an ID only for an entry you write in this session (the brief's "IDs to use" names the
-  types you may allocate, not a quota); one `sdd id next` call per ID.
+  types you may allocate, not a quota); allocate the IDs of one type and block that a step needs in
+  one `sdd id next <TYPE> --change <NNN> --count <n>` call.
 
 ## architecture.md sections
 

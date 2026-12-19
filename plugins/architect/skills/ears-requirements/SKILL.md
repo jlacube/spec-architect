@@ -48,7 +48,8 @@ A requirement states one observable behaviour of one system, testably, without d
 ```
 
 - IDs: `C<NNN>-REQ-<cap><seq>` within the capability's block (CAP-01 → REQ-101…; allocate with
-  `sdd id next REQ --change <NNN> --block <nn>` or use the IDs the brief gives).
+  `sdd id next REQ --change <NNN> --block <nn> --count <n>`, one call for the REQs of a step in
+  that block, or use the IDs the brief gives).
 - Acceptance IDs derive from the requirement: `AC-<req-seq>.<n>`; the test-designer writes them.
 - **Delta (brownfield or mixed changes):** every requirement carries a Delta. Anything other
   than `ADDED` cites the full ID of the living-spec requirement it alters and the cartographer

@@ -18,7 +18,8 @@ every requirement and NFR, directly or through a global rule.
 | C004-DOD-003 | The README documents the coupon settings | review-record | global |
 ```
 
-- **ID:** `C<NNN>-DOD-<seq>` (`sdd id next DOD --change <NNN>`).
+- **ID:** `C<NNN>-DOD-<seq>` (`sdd id next DOD --change <NNN> --count <n>`, one call for the items
+  of a step).
 - **Statement:** checkable by someone who did not write it; no weak words.
 - **Evidence type** (exactly these words): `test-report`, `coverage-report`,
   `benchmark-report`, `command-output`, `screenshot`, `link`, `review-record`,

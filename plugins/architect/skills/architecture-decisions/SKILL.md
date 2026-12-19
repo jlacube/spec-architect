@@ -18,7 +18,8 @@ through the conductor as a question first; the ADR records the outcome.
    with four or five candidates, weighted criteria and the recommendation.
 2. **ADR** `20-plan/20-decisions/ADR-<seq>-<slug>.md` from the template that
    `sdd template show full/20-plan/20-decisions/ADR-{{SEQ}}-{{SLUG}}.md` prints (`full` whatever
-   the change's profile; ID from `sdd id next ADR --change <NNN>`), in MADR form:
+   the change's profile; IDs from `sdd id next ADR --change <NNN> --count <n>`, one call for the
+   ADRs of a step), in MADR form:
 
 ```markdown
 ---
