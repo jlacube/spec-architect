@@ -567,3 +567,33 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
     range as text before the dispatch
 - **Sum of steps 7 and 8:** 0.8318 USD notional over 2 sessions (limit 1.00 USD; no session reached its cap); the task-spend
   check says stop
+
+### After D-006: the shown output is the stated range, and the re-grade (steps 9 and 10)
+
+- **Reopening:** D-006 was closed by the spec revision approved at G2 (`17749b32`) and G3 (`bb65e584`), on Q-rangeshown-01.
+  The `sdd estimate` output shown before the first dispatch is the stated range, and C004-REQ-121 is met by that output.
+  C004-T-027 was unblocked (`040c74fb`) for its steps 9 and 10
+- **Step 9, commit `6e652baa`:**
+  - `sdd estimate` prints, after the range line and always, `Compare: README, section "Architect compared with a plain
+    session"` (`COMPARE_LINE` in `src/usage/estimate.ts`); `--json` is unchanged
+  - The gate summary prints the same lines, as C004-TS-326 and C004-TS-328 ask: "the text that `sdd estimate` prints"
+  - Graders of C004-TS-133, C004-TS-134 and C004-TS-147 (`evals/chg004/range-fixture.mjs`) now read the result of the
+    `sdd estimate 008 …` call before the first Agent call instead of a conductor message. The grader tests in
+    `tests/unit/evals/chg004-range-cases.test.ts` are rewritten, and a message alone, with no call result, fails
+  - The exact-output pins of C004-TS-128 to C004-TS-131, C004-TS-326, `estimate-measured` and C005-TS-146 take the new line.
+    The bundle is rebuilt, and no conductor text is reworded. Full check passed
+- **Step 10, re-grade at no cost:** the four transcripts of steps 6 and 8, graded by the row assertions of the case files at
+  `6e652baa`. No new session ran. C004-TS-147 is graded on the counted runs of C004-T-038 only, as those transcripts predate
+  the Compare line
+
+| Result file (transcript of the same name under `evals/results/transcripts/`) | Scenario | Re-grade |
+|---|---|---|
+| `evals/results/c004-t027-C004-TS-133-2026-12-19T23-24-37-074Z.json` | C004-TS-133 | pass |
+| `evals/results/c004-t027-C004-TS-134-2026-12-19T23-26-45-248Z.json` | C004-TS-134 | pass |
+| `evals/results/c004-t027b-C004-TS-133-2026-12-20T12-00-47-317Z.json` | C004-TS-133 | pass |
+| `evals/results/c004-t027b-C004-TS-134-2026-12-20T12-02-38-544Z.json` | C004-TS-134 | pass |
+
+- In each C004-TS-133 transcript, the result of `sdd estimate 008 10-spec` holds the four ranges and "3 changes". In each
+  C004-TS-134 transcript, `sdd estimate 008 10-spec` follows `sdd change revise 008 10-spec --kind correction` and its result
+  holds "no recorded change". Both come before the first Agent call
+- **Spend of the task after D-004:** 0.7947 + 0.8318 = 1.6265 USD notional over 4 sessions; steps 9 and 10 cost nothing
