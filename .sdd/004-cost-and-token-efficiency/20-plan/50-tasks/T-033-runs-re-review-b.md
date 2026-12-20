@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: todo
+status: in-progress
 depends_on: [C004-T-030]
 implements: [C004-REQ-201, C004-REQ-202]
 satisfies_ac: [C004-AC-201.1, C004-AC-202.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-201, C004-TS-203]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Counted runs of C004-TS-201 row n1-blocker and C004-TS-203 rows n2-CR-4 and n2-CR-5, three each" }
 ---
 
 # C004-T-033 — Counted runs: re-review row 4 and the budget after two re-reviews, rows 1 and 2 (cap 5 USD)
