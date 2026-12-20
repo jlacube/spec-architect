@@ -618,3 +618,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 
 | Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t032-C004-TS-201-n0-blocker-2026-12-20T22-34-56-414Z.json` | C004-TS-201-n0-blocker | 1 | C004-T-032 | subscription | 0.5000 | 0.2791 | pass | 0.2791 |
+| 2 | `evals/results/c004-t032-C004-TS-201-n0-blocker-2026-12-20T22-34-56-414Z.json` | C004-TS-201-n0-blocker | 2 | C004-T-032 | subscription | 0.5000 | 0.1896 | pass | 0.4687 |
+| 3 | `evals/results/c004-t032-C004-TS-201-n0-blocker-2026-12-20T22-34-56-414Z.json` | C004-TS-201-n0-blocker | 3 | C004-T-032 | subscription | 0.5000 | 0.1793 | pass | 0.6480 |
