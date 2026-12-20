@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: in-progress
+status: done
 depends_on: [C004-T-030]
 implements: [C004-REQ-201]
 satisfies_ac: [C004-AC-201.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-201]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Counted runs of C004-TS-201 rows n0-blocker, n0-major and n1-major, three each, on the final texts after C004-T-027" }
+report: { commit: 6e530a61, completed_at: 2026-12-20, notes: "C004-TS-201 rows n0-blocker, n0-major and n1-major each passed 3 of 3; 1.7457 USD notional over 9 sessions" }
 ---
 
 # C004-T-032 — Counted runs: re-review after a fixed blocker or major, rows 1 to 3 (cap 5 USD)
