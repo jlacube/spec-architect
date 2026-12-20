@@ -693,3 +693,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 4 | `evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json` | C004-TS-203-n3-CR-7 | 1 | C004-T-034 | subscription | 0.5000 | 0.2188 | pass | 0.7362 |
 | 5 | `evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json` | C004-TS-203-n3-CR-7 | 2 | C004-T-034 | subscription | 0.5000 | 0.1747 | pass | 0.9109 |
 | 6 | `evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json` | C004-TS-203-n3-CR-7 | 3 | C004-T-034 | subscription | 0.5000 | 0.2233 | pass | 1.1342 |
+| 7 | `evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json` | C004-TS-204-n0-minor | 1 | C004-T-034 | subscription | 0.5000 | 0.4507 | pass | 1.5849 |
+| 8 | `evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json` | C004-TS-204-n0-minor | 2 | C004-T-034 | subscription | 0.5000 | 0.2186 | pass | 1.8035 |
+| 9 | `evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json` | C004-TS-204-n0-minor | 3 | C004-T-034 | subscription | 0.5000 | 0.1789 | pass | 1.9824 |
