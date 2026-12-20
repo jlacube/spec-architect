@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-06
-status: in-progress
+status: done
 depends_on: [C004-T-026]
 implements: [C004-REQ-114, C004-REQ-115, C004-REQ-116, C004-REQ-121]
 satisfies_ac: [C004-AC-114.1, C004-AC-115.1, C004-AC-116.1, C004-AC-121.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-137, C004-TS-147]
 components: [C004-COMP-010, C004-COMP-007]
 risk_refs: []
 estimate: M
-report: { commit: c73589d3, completed_at: null, notes: "Unblocked after D-006: the Compare line in the estimate output, graders on the estimate call and its result, re-grade of steps 6 and 8 (steps 9 and 10)" }
+report: { commit: 6e652baa, completed_at: 2026-12-20, notes: "Range stated by the shown sdd estimate output with the Compare line (D-004 to D-006); re-grade of the four step 6 and 8 transcripts passes C004-TS-133 and C004-TS-134; 1.6265 USD notional over 4 sessions" }
 ---
 
 # C004-T-027 — Range rules in the conductor
