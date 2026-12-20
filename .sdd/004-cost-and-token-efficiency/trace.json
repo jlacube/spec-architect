@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-19T22:01:28.054Z",
+  "generated_at": "2026-12-20T01:44:39.115Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2566,8 +2566,8 @@
       "file": "20-plan/50-tasks/T-027-range-rules.md",
       "line": 1,
       "title": "Range rules in the conductor",
-      "content_hash": "sha256:6e8ac30da966e7ce0302c0356d6d54cf431e4327c54456f5ad49155bb9ab9844",
-      "status": "done"
+      "content_hash": "sha256:9eef062c70fb3caf9f10178eff94c1514d0382416cf1b2f85ca7cf9794fca44c",
+      "status": "blocked"
     },
     {
       "id": "C004-T-028",

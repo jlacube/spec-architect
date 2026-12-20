@@ -36,6 +36,7 @@ per window when the measured total passes the top, only with usage reading on (C
 | modify | `plugins/architect/skills/phase-ideation/SKILL.md`, `phase-spec/SKILL.md`, `phase-plan/SKILL.md` (D-004) | Step 1: the range that `sdd estimate` printed is stated to P-01 in a message before the first dispatch (C004-TS-133) |
 | modify | `plugins/architect/skills/gate-protocol/SKILL.md` §7 Correction path, `plugins/architect/commands/revise.md`, and the wiring variants and pins they move (`targets/*/wiring/`, `wiring.test.ts`) (D-004) | after the revise command and before the first dispatch, run `sdd estimate` for the revised phase and state its range, or `no recorded change` (C004-TS-134) |
 | add | `docs/chg004-evidence.md` › section of C004-T-027 (D-004) | the reopening, the commit of the fix and the two re-probes of step 6 with their session rows |
+| modify | `plugins/architect/agents/sdd-conductor.md` › the range line, the phase skills' Step 1, gate-protocol §7 and `commands/revise.md` (D-005) | the range, or `no recorded change`, is written to P-01 as a message of its own after the estimate and before any Agent call, never in the same step as the estimate (Q-rangemsg-01); pins and wiring variants that move |
 
 ## Preconditions
 
@@ -58,6 +59,15 @@ per window when the measured total passes the top, only with usage reading on (C
 6. Re-probe with the case files of C004-T-031: one session of C004-TS-133 and one of C004-TS-134 at `caps.usd` 0.50, a task
    limit of 1.00 USD, each recorded in the session table of C004-DOD-010 under this task. A failed re-probe: set this task
    `blocked` and report to the conductor; do not start C004-T-032.
+7. **After D-005** (both re-probes of step 6 failed: the estimate ran, then the Agent call came with no message;
+   Q-rangemsg-01, `questions-log.md` round 8): write into the conductor's range line, and into the texts of step 5,
+   that the range, or `no recorded change`, goes to P-01 as a message of its own after the estimate and before any Agent
+   call, never in the same step as the estimate. Keep TGT-SIZE-001; extend the text tests; run the checks and the
+   generator; one commit.
+8. Re-probe once more: one session each of C004-TS-133 and C004-TS-134 at `caps.usd` 0.50, a new limit of 1.00 USD for
+   steps 7 and 8, rows in the session table of C004-DOD-010 under this task. A failed re-probe: set this task `blocked` and
+   report to the conductor, who takes the choice between a spec revision and a waiver to P-01; no further fix round in this
+   task.
 
 ## Verification
 
@@ -67,6 +77,6 @@ per window when the measured total passes the top, only with usage reading on (C
 ## Done when
 
 - [ ] C004-TS-135 (both rows) and C004-TS-137 pass
-- [ ] After D-004: the text tests cover the phase skills and the correction path, and the re-probes of C004-TS-133 and
-      C004-TS-134 pass within 1.00 USD, before C004-T-032 starts
+- [ ] After D-004 and D-005: the text tests cover the conductor's range line, the phase skills and the correction path,
+      and the re-probes of step 8 of C004-TS-133 and C004-TS-134 pass within their 1.00 USD, before C004-T-032 starts
 - [ ] The conductor stays within its size budget on every host (`TGT-SIZE-001`)

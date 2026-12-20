@@ -130,3 +130,16 @@ status: draft
 - **Sources:** D-003 (implementer report of 2026-12-19, its options 1 to 3), C004-T-024, C004-TC-182, C004-DOD-019
 - **Answer:** Notes-based, check doubts (Recommended)
 - **Extracted instructions:** none
+
+## Round 8 — 2026-12-20
+
+### Q-rangemsg-01 — How does C004-T-027 proceed after both re-probes failed?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** D-005: after the D-004 fix the conductor runs `sdd estimate` on both paths but dispatches with no message, so C004-TS-133 and C004-TS-134 fail (0.7947 of 1.00 USD); C004-T-032 to C004-T-039 must run on the final texts.
+- **Options:**
+  1. Force a message (Recommended) — the rule in the conductor's own range line and the skills: the range goes to P-01 as text before any Agent call, never in the same step as the estimate; new re-probe limit 1.00 USD; on a further failure the conductor brings the spec or waiver choice to P-01, no third fix.
+  2. Waive and move on — waive C004-TS-133 and C004-TS-134 and start C004-T-032 on the current texts.
+  3. Revise the spec — accept the range anywhere in the turn; does not help C004-TS-134, where nothing is stated.
+- **Sources:** implementer report of 2026-12-20 00:45 (its options 1 to 3), evidence `07be4bc2`, C004-T-027
+- **Answer:** Force a message (Recommended)
+- **Extracted instructions:** none
