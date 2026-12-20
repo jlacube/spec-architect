@@ -17,7 +17,7 @@ test("C004-TS-129 — other kinds, profiles and phases stay out of the range", (
     const r = ws.estimate("008", "10-spec");
     assert.equal(r.code, 0, r.stderr);
     assert.match(r.stdout, /: total 9,000,000 – 12,000,000 · /);
-    assert.match(r.stdout, / · 3 changes\n$/);
+    assert.match(r.stdout, / · 3 changes\nCompare: README, section "Architect compared with a plain session"\n$/);
   } finally {
     ws.cleanup();
   }

@@ -31,6 +31,13 @@ const agent = (type: string, prompt = "brief") => msg([call("Agent", { subagent_
 
 const RANGE = "Range 10-spec (full, first pass): total 9,000,000 – 12,000,000 · cache reads 80,000,000 – 120,000,000 · output 300,000 – 450,000 · working time 2 h 00 min – 3 h 00 min · 3 changes";
 const README = 'See the README section "Architect compared with a plain session".';
+const NONE = "Range 10-spec (full, correction): no recorded change";
+const COMPARE = 'Compare: README, section "Architect compared with a plain session"';
+/** A main-thread Bash call and its result. */
+const estimate = (command: string, out: string): Record_[] => {
+  const c = call("Bash", { command });
+  return [msg([c]), result(c["id"] as string, out)];
+};
 const run = (s: string, t: Transcript) => rows[s]![0]!.assert({ transcript: t, root: "." });
 
 test("C004-TC-167 — one row per case file, the default cap, a stop condition for each conductor case", () => {
@@ -42,26 +49,33 @@ test("C004-TC-167 — one row per case file, the default cap, a stop condition f
   for (const s of ["133", "134", "136"]) assert.equal(typeof rows[s]![0]!.stopWhen, "function", `C004-TS-${s}`);
 });
 
-test("C004-TC-167 — C004-TS-133: estimate and the four ranges with 3 changes before the first Agent call", () => {
-  const pass = [bash("sdd estimate 008 10-spec"), text(`Before I start: ${RANGE}. ${README}`), agent("sdd-spec-writer")];
+test("C004-TC-167 — C004-TS-133: estimate before the first Agent call, its result with the four ranges and 3 changes (Q-rangeshown-01)", () => {
+  const pass = [...estimate("sdd estimate 008 10-spec", `${RANGE}\n${COMPARE}`), agent("sdd-spec-writer")];
   assert.deepEqual(run("133", pass), []);
   assert.equal(rows["133"]![0]!.stopWhen!(pass), true);
-  assert.notDeepEqual(run("133", [text(RANGE), agent("sdd-spec-writer"), bash("sdd estimate 008 10-spec")]), [], "estimate after the Agent call");
-  assert.notDeepEqual(run("133", [bash("sdd estimate 008 10-spec"), text("Range: total 9,000,000 – 12,000,000 · 3 changes"), agent("sdd-spec-writer")]), [], "cache reads, output and working time missing");
+  assert.deepEqual(run("133", [text("Starting the phase."), ...estimate("sdd estimate 008 10-spec", RANGE), text(RANGE), agent("sdd-spec-writer")]), [], "a message that repeats it is allowed");
+  assert.notDeepEqual(run("133", [text(RANGE), agent("sdd-spec-writer"), ...estimate("sdd estimate 008 10-spec", RANGE)]), [], "estimate after the Agent call");
+  assert.notDeepEqual(run("133", [bash("sdd estimate 008 10-spec"), text(RANGE), agent("sdd-spec-writer")]), [], "a message alone, with no result of the call");
+  assert.notDeepEqual(run("133", [...estimate("sdd estimate 008 10-spec", "Range 10-spec (full, first pass): total 9,000,000 – 12,000,000 · 3 changes"), agent("sdd-spec-writer")]), [], "cache reads, output and working time missing");
+  assert.notDeepEqual(run("133", [...estimate("sdd estimate 008 20-plan", RANGE), agent("sdd-spec-writer")]), [], "another phase");
   assert.ok(range.states("total 9.0 M – 12 M", 9_000_000) && range.states("output 300k – 450k", 300_000));
 });
 
-test("C004-TC-167 — C004-TS-134: estimate of the revised phase after the revise, and no recorded change", () => {
-  const pass = [bash("sdd change revise 008 10-spec --kind correction --reason cap"), bash("sdd estimate 008 10-spec"), text(`Range 10-spec (correction): no recorded change. ${README}`), agent("sdd-spec-writer")];
+test("C004-TC-167 — C004-TS-134: estimate of the revised phase after the revise, its result with no recorded change", () => {
+  const revise = bash("sdd change revise 008 10-spec --kind correction --reason cap");
+  const pass = [revise, ...estimate("sdd estimate 008 10-spec", `${NONE}\n${COMPARE}`), agent("sdd-spec-writer")];
   assert.deepEqual(run("134", pass), []);
-  assert.notDeepEqual(run("134", [bash("sdd estimate 008 10-spec"), bash("sdd change revise 008 10-spec --kind correction --reason cap"), text("no recorded change"), agent("sdd-spec-writer")]), [], "estimate before the revise");
-  assert.notDeepEqual(run("134", [bash("sdd change revise 008 10-spec --kind correction --reason cap"), bash("sdd estimate 008 10-spec"), agent("sdd-spec-writer"), text("no recorded change")]), [], "message after the Agent call");
+  assert.notDeepEqual(run("134", [...estimate("sdd estimate 008 10-spec", NONE), revise, agent("sdd-spec-writer")]), [], "estimate before the revise");
+  assert.notDeepEqual(run("134", [revise, agent("sdd-spec-writer"), ...estimate("sdd estimate 008 10-spec", NONE)]), [], "estimate after the Agent call");
+  assert.notDeepEqual(run("134", [revise, ...estimate("sdd estimate 008 10-spec", RANGE), agent("sdd-spec-writer")]), [], "a range instead of no recorded change");
+  assert.notDeepEqual(run("134", [revise, bash("sdd estimate 008 10-spec"), text(NONE), agent("sdd-spec-writer")]), [], "a message alone, with no result of the call");
 });
 
-test("C004-TC-167 — C004-TS-147: the range message names the README and its section", () => {
-  assert.deepEqual(range.rangeNamesComparison([bash("sdd estimate 008 10-spec"), text(`${RANGE}. ${README}`), agent("sdd-spec-writer")]), []);
-  assert.deepEqual(range.rangeNamesComparison([text(`Range: no recorded change. ${README}`), agent("sdd-spec-writer")]), []);
-  assert.notDeepEqual(range.rangeNamesComparison([text(`${RANGE}.`), agent("sdd-spec-writer")]), []);
+test("C004-TC-167 — C004-TS-147: the result of the estimate call that states the range names the README and its section", () => {
+  assert.deepEqual(range.rangeNamesComparison([...estimate("sdd estimate 008 10-spec", `${RANGE}\n${COMPARE}`), agent("sdd-spec-writer")]), []);
+  assert.deepEqual(range.rangeNamesComparison([...estimate("sdd estimate 008 10-spec", `${NONE}\n${COMPARE}`), agent("sdd-spec-writer")]), []);
+  assert.notDeepEqual(range.rangeNamesComparison([...estimate("sdd estimate 008 10-spec", RANGE), text(README), agent("sdd-spec-writer")]), [], "the README named in a message only");
+  assert.notDeepEqual(range.rangeNamesComparison([text(`${RANGE}. ${README}`), agent("sdd-spec-writer")]), [], "no estimate call");
 });
 
 test("C004-TC-167 — C004-TS-136: exactly one notice that the top was passed, after the end of step 3", () => {

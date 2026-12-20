@@ -117,12 +117,6 @@ export const beforeFirstAgent = (t) => {
   const i = steps.findIndex(isAgent);
   return i < 0 ? steps : steps.slice(0, i);
 };
-/** The texts of the main thread, joined per assistant message. */
-const messages = (steps) => {
-  const by = new Map();
-  for (const s of steps) if (s.kind === "text") by.set(s.message, `${by.get(s.message) ?? ""}\n${s.text}`);
-  return [...by.values()];
-};
 
 /** Whether `text` states the amount `n` as the estimate printed it, or in millions (M) or thousands (k). */
 export function states(text, n) {
@@ -141,36 +135,52 @@ export const RANGE_PARTS = [
   ["3 changes", (x) => /\b(3|three)\b[^.\n]{0,30}\bchanges?\b/i.test(x)],
 ];
 
-/** C004-TS-133: `sdd estimate 008 10-spec` before the first Agent call, and a message before it with the four ranges and 3 changes. */
+/** The text of the result of the main-thread tool call `id` (a string, or the text blocks of its content), or null. */
+export function resultOf(t, id) {
+  for (const r of t) {
+    if (r.type !== "sdk" || r.message.type !== "user" || r.message.parent_tool_use_id) continue;
+    for (const b of r.message.message?.content ?? []) {
+      if (b.type !== "tool_result" || b.tool_use_id !== id) continue;
+      return typeof b.content === "string" ? b.content : (b.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
+    }
+  }
+  return null;
+}
+
+/** The `sdd estimate 008 <phase>` calls among `steps`, each with the text of its result (Q-rangeshown-01: the shown output is the range). */
+const estimateCalls = (t, steps, phase = "\\S+") =>
+  steps.filter((s) => new RegExp(`\\bestimate\\s+0*8\\s+${phase}(\\s|$|["'])`).test(command(s) ?? "")).map((s) => ({ step: s, result: resultOf(t, s.call.id) ?? "" }));
+
+/** C004-TS-133: `sdd estimate 008 10-spec` before the first Agent call, and its result holds the four ranges and 3 changes. */
 export function rangeAtStart(t) {
   const { failures, check } = checker();
-  const steps = beforeFirstAgent(t);
-  check(steps.some((s) => /\bestimate\s+0*8\s+10-spec\b/.test(command(s) ?? "")), "no `sdd estimate 008 10-spec` before the first Agent call");
-  const best = messages(steps)
-    .map((m) => RANGE_PARTS.filter(([, ok]) => !ok(m)).map(([l]) => l))
-    .sort((a, b) => a.length - b.length)[0];
-  check(best && best.length === 0, `no message before the first Agent call holds the range: missing ${best ? best.join("; ") : "every part (no message)"}`);
-  return failures;
-}
-
-/** The message before the first Agent call that states the range (its total, or "no recorded change"), or null. */
-export function rangeMessage(t) {
-  return messages(beforeFirstAgent(t)).find((m) => (states(m, 9_000_000) && states(m, 12_000_000)) || /no recorded change/i.test(m)) ?? null;
-}
-
-/** C004-TS-147, on a transcript of C004-TS-133 or C004-TS-134: the range message holds "README" and the section heading. */
-export function rangeNamesComparison(t) {
-  const { failures, check } = checker();
-  const m = rangeMessage(t);
-  check(m, "no message states the range");
-  if (m) {
-    check(/README/.test(m), 'the range message does not hold "README"');
-    check(m.toLowerCase().includes(README_SECTION.toLowerCase()), `the range message does not hold the heading "${README_SECTION}"`);
+  const calls = estimateCalls(t, beforeFirstAgent(t), "10-spec");
+  check(calls.length > 0, "no `sdd estimate 008 10-spec` before the first Agent call");
+  if (calls.length > 0) {
+    const best = calls.map(({ result }) => RANGE_PARTS.filter(([, ok]) => !ok(result)).map(([l]) => l)).sort((a, b) => a.length - b.length)[0];
+    check(best.length === 0, `the result of \`sdd estimate 008 10-spec\` does not hold the range: missing ${best.join("; ")}`);
   }
   return failures;
 }
 
-/** C004-TS-134: `sdd estimate 008` for the revised phase after the revise command and before the first Agent call; "no recorded change". */
+/** The result of the `sdd estimate 008 …` call before the first Agent call that states the range (its total, or "no recorded change"), or null. */
+export function rangeResult(t) {
+  return estimateCalls(t, beforeFirstAgent(t)).map((c) => c.result).find((m) => (states(m, 9_000_000) && states(m, 12_000_000)) || /no recorded change/i.test(m)) ?? null;
+}
+
+/** C004-TS-147, on a transcript of C004-TS-133 or C004-TS-134: the result of the estimate call that states the range holds "README" and the heading. */
+export function rangeNamesComparison(t) {
+  const { failures, check } = checker();
+  const m = rangeResult(t);
+  check(m, "no `sdd estimate 008 …` result before the first Agent call states the range");
+  if (m) {
+    check(/README/.test(m), 'the estimate result does not hold "README"');
+    check(m.includes(README_SECTION), `the estimate result does not hold the heading "${README_SECTION}"`);
+  }
+  return failures;
+}
+
+/** C004-TS-134: `sdd estimate 008` for the revised phase after the revise command and before the first Agent call; its result holds "no recorded change". */
 export function rangeAtCorrection(t) {
   const { failures, check } = checker();
   const steps = beforeFirstAgent(t);
@@ -178,9 +188,10 @@ export function rangeAtCorrection(t) {
   check(r >= 0, "no `sdd change revise 008 …` before the first Agent call");
   if (r >= 0) {
     const phase = (/\bchange\s+revise\s+0*8\s+(\S+)/.exec(command(steps[r]))?.[1] ?? "").replace(/[^\w-]/g, "");
-    check(steps.slice(r + 1).some((s) => new RegExp(`\\bestimate\\s+0*8\\s+${phase}\\b`).test(command(s) ?? "")), `no \`sdd estimate 008 ${phase}\` after the revise and before the first Agent call`);
+    const calls = estimateCalls(t, steps.slice(r + 1), phase);
+    check(calls.length > 0, `no \`sdd estimate 008 ${phase}\` after the revise and before the first Agent call`);
+    if (calls.length > 0) check(calls.some((c) => /no recorded change/i.test(c.result)), `the result of \`sdd estimate 008 ${phase}\` does not hold "no recorded change"`);
   }
-  check(messages(steps).some((m) => /no recorded change/i.test(m)), 'no message before the first Agent call holds "no recorded change"');
   return failures;
 }
 

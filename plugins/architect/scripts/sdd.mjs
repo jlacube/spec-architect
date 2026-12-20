@@ -15513,12 +15513,15 @@ function estimate(root, changeDir, nnn, phase, kind, env) {
   return { estimate: e, warnings: open2?.warnings ?? [] };
 }
 var group2 = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+var README_COMPARISON = "Architect compared with a plain session";
+var COMPARE_LINE = `Compare: README, section "${README_COMPARISON}"`;
 function estimateLines(e) {
   const head = `Range ${e.phase} (${e.profile}, ${e.kind})`;
   const r = e.range;
   const lines2 = [
     r === null ? `${head}: no recorded change` : `${head}: total ${group2(r.total[0])} – ${group2(r.total[1])} · cache reads ${group2(r.cache_reads[0])} – ${group2(r.cache_reads[1])} · output ${group2(r.output[0])} – ${group2(r.output[1])} · working time ${formatDuration(r.working_time[0])} – ${formatDuration(r.working_time[1])} · ${e.changes} ${e.changes === 1 ? "change" : "changes"}${e.label === "few data" ? " · few data" : ""}`
   ];
+  lines2.push(COMPARE_LINE);
   const m = e.measured;
   if (m) {
     const since = `Measured (open window since ${formatTime(m.since)})`;

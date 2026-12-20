@@ -24,9 +24,10 @@ for (const [total, above] of [[1_000_000, true], [2_000_000, false]] as const) {
       assert.equal(r.code, 0, r.stdout + r.stderr);
       const lines = r.stdout.trimEnd().split("\n");
       assert.match(lines[0]!, /^Range 10-spec \(full, first pass\): total .* · 1 change · few data$/);
-      const since = /^Measured \(open window since (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\)/.exec(lines[1]!)?.[1];
-      assert.ok(since, lines[1]);
-      assert.equal(lines[1], `Measured (open window since ${since}): total 1,200,000 · cache reads 9,000,000 · output 80,000 · working time 2 h 10 min${above ? " · above the top of the range" : ""}`);
+      const since = /^Measured \(open window since (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\)/.exec(lines[2]!)?.[1];
+      assert.ok(since, lines[2]);
+      assert.equal(lines[1], 'Compare: README, section "Architect compared with a plain session"');
+      assert.equal(lines[2], `Measured (open window since ${since}): total 1,200,000 · cache reads 9,000,000 · output 80,000 · working time 2 h 10 min${above ? " · above the top of the range" : ""}`);
       const j = JSON.parse(ws.sdd("estimate", "001", "10-spec", "--json").stdout);
       assert.equal(j.above_top, above);
       assert.equal(j.measured.total, 1_200_000);
@@ -41,7 +42,7 @@ test("sdd estimate: with usage reading off, no measured line", () => {
   try {
     const r = ws.sdd("estimate", "001", "10-spec");
     assert.equal(r.code, 0, r.stdout + r.stderr);
-    assert.equal(r.stdout, "Range 10-spec (full, first pass): no recorded change\n");
+    assert.equal(r.stdout, "Range 10-spec (full, first pass): no recorded change\nCompare: README, section \"Architect compared with a plain session\"\n");
   } finally {
     ws.cleanup();
   }

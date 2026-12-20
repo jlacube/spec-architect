@@ -2,7 +2,7 @@
 // windows, the lowest and highest per measure, and the labels; and the revision kind of the open window.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { estimateLines, openKind, rangeOf } from "../../../src/usage/estimate.ts";
+import { COMPARE_LINE, estimateLines, openKind, rangeOf } from "../../../src/usage/estimate.ts";
 import type { RevisionKind, UsageEntry } from "../../../src/usage/record.ts";
 
 const entry = (change: string, phase: UsageEntry["phase"], kind: RevisionKind | null, total: number | null, extra: { cache_reads?: number; output?: number; working_time?: number; requests?: number } = {}): UsageEntry => ({
@@ -60,12 +60,27 @@ test("rangeOf: no entry, no range", () => {
 test("estimateLines: labels by the number of changes, and the measured line above the top", () => {
   const base = { phase: "10-spec", profile: "full", kind: "first pass" as const, measured: null, above_top: false };
   const range = { total: [1000, 2000] as [number, number], cache_reads: [0, 0] as [number, number], output: [0, 0] as [number, number], working_time: [3600, 7260] as [number, number] };
-  assert.deepEqual(estimateLines({ ...base, changes: 0, label: "no recorded change", range: null }), ["Range 10-spec (full, first pass): no recorded change"]);
+  assert.deepEqual(estimateLines({ ...base, changes: 0, label: "no recorded change", range: null })[0], "Range 10-spec (full, first pass): no recorded change");
   assert.match(estimateLines({ ...base, changes: 1, label: "few data", range })[0]!, / · working time 1 h 00 min – 2 h 01 min · 1 change · few data$/);
   assert.match(estimateLines({ ...base, changes: 3, label: null, range })[0]!, / · 3 changes$/);
   const measured = { total: 2500, cache_reads: 1, output: 2, working_time: 90, since: "2026-11-20T09:00:00+01:00" };
-  assert.match(estimateLines({ ...base, changes: 3, label: null, range, measured, above_top: true })[1]!, /^Measured \(open window since 2026-11-20 \d{2}:00\): total 2,500 · cache reads 1 · output 2 · working time 1 min · above the top of the range$/);
-  assert.match(estimateLines({ ...base, changes: 3, label: null, range, measured: { since: measured.since, total: null }, above_top: false })[1]!, /: not measured$/);
+  assert.match(estimateLines({ ...base, changes: 3, label: null, range, measured, above_top: true })[2]!, /^Measured \(open window since 2026-11-20 \d{2}:00\): total 2,500 · cache reads 1 · output 2 · working time 1 min · above the top of the range$/);
+  assert.match(estimateLines({ ...base, changes: 3, label: null, range, measured: { since: measured.since, total: null }, above_top: false })[2]!, /: not measured$/);
+});
+
+test("estimateLines: the Compare line always follows the range line, before the measured line (C004-REQ-121, D-006)", () => {
+  const base = { phase: "10-spec", profile: "full", kind: "first pass" as const, measured: null, above_top: false };
+  const range = { total: [1000, 2000] as [number, number], cache_reads: [0, 0] as [number, number], output: [0, 0] as [number, number], working_time: [3600, 7260] as [number, number] };
+  const compare = 'Compare: README, section "Architect compared with a plain session"';
+  assert.equal(COMPARE_LINE, compare);
+  assert.deepEqual(estimateLines({ ...base, changes: 0, label: "no recorded change", range: null }), ["Range 10-spec (full, first pass): no recorded change", compare]);
+  assert.deepEqual(estimateLines({ ...base, changes: 1, label: "few data", range })[1], compare);
+  assert.equal(estimateLines({ ...base, changes: 3, label: null, range }).length, 2);
+  const measured = { total: 2500, cache_reads: 1, output: 2, working_time: 90, since: "2026-11-20T09:00:00+01:00" };
+  const withMeasured = estimateLines({ ...base, changes: 3, label: null, range, measured, above_top: true });
+  assert.equal(withMeasured.length, 3);
+  assert.equal(withMeasured[1], compare);
+  assert.match(withMeasured[2]!, /^Measured /);
 });
 
 test("openKind: the kind of the last Revise row of a phase in revision, else first pass", () => {

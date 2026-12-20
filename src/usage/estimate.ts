@@ -108,7 +108,12 @@ export function estimate(root: string, changeDir: string, nnn: string, phase: Us
 
 const group = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-/** The human lines of `sdd estimate` (C004-IF-001, Output `estimate`). */
+/** The heading of the README section that compares Architect with a plain session (C004-TS-144, C004-REQ-121). */
+export const README_COMPARISON = "Architect compared with a plain session";
+/** The line of `sdd estimate` after the range line that names that section (C004-IF-001; Q-rangeshown-01, D-006). */
+export const COMPARE_LINE = `Compare: README, section "${README_COMPARISON}"`;
+
+/** The human lines of `sdd estimate` (C004-IF-001, Output `estimate`), which the gate summary also prints (C004-IF-005 §1). */
 export function estimateLines(e: Estimate): string[] {
   const head = `Range ${e.phase} (${e.profile}, ${e.kind})`;
   const r = e.range;
@@ -117,6 +122,7 @@ export function estimateLines(e: Estimate): string[] {
       ? `${head}: no recorded change`
       : `${head}: total ${group(r.total[0])} – ${group(r.total[1])} · cache reads ${group(r.cache_reads[0])} – ${group(r.cache_reads[1])} · output ${group(r.output[0])} – ${group(r.output[1])} · working time ${formatDuration(r.working_time[0])} – ${formatDuration(r.working_time[1])} · ${e.changes} ${e.changes === 1 ? "change" : "changes"}${e.label === "few data" ? " · few data" : ""}`,
   ];
+  lines.push(COMPARE_LINE);
   const m = e.measured;
   if (m) {
     const since = `Measured (open window since ${formatTime(m.since)})`;

@@ -104,7 +104,7 @@ test("sdd estimate 001 10-spec (C004-TC-170): the range of 10-spec for the archi
     const before = snapshot(ws.root);
     const r = runBundled(["estimate", "001", "10-spec"], { cwd: ws.root });
     assert.equal(r.code, 0, r.stderr);
-    assert.match(r.stdout, /^Range 10-spec \((full|lite), first pass\): no recorded change\n$/);
+    assert.match(r.stdout, /^Range 10-spec \((full|lite), first pass\): no recorded change\nCompare: README, section "Architect compared with a plain session"\n$/);
     assert.deepEqual(snapshot(ws.root), before);
   } finally {
     ws.cleanup();

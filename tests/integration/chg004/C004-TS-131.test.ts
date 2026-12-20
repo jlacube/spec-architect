@@ -11,8 +11,8 @@ for (const [count, label] of [[0, "no recorded change"], [1, "few data"], [2, "f
       const r = ws.estimate("008", "10-spec");
       assert.equal(r.code, 0, r.stderr);
       assert.ok(r.stdout.includes(label), r.stdout);
-      if (count === 0) assert.equal(r.stdout, "Range 10-spec (full, first pass): no recorded change\n");
-      else assert.match(r.stdout, new RegExp(` · ${count} ${count === 1 ? "change" : "changes"} · few data\\n$`));
+      if (count === 0) assert.equal(r.stdout, "Range 10-spec (full, first pass): no recorded change\nCompare: README, section \"Architect compared with a plain session\"\n");
+      else assert.match(r.stdout, new RegExp(` · ${count} ${count === 1 ? "change" : "changes"} · few data\\nCompare: README, section "Architect compared with a plain session"\\n$`));
     } finally {
       ws.cleanup();
     }

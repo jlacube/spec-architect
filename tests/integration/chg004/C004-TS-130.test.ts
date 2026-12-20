@@ -17,7 +17,7 @@ test("C004-TS-130 — two windows of one phase and kind count as their sum", () 
   try {
     const r = ws.estimate("008", "10-spec");
     assert.equal(r.code, 0, r.stderr);
-    assert.match(r.stdout, /^Range 10-spec \(full, revision\): total 941,174 – 1,000,000 · .* · 2 changes · few data\n$/);
+    assert.match(r.stdout, /^Range 10-spec \(full, revision\): total 941,174 – 1,000,000 · .* · 2 changes · few data\nCompare: README, section "Architect compared with a plain session"\n$/);
   } finally {
     ws.cleanup();
   }
