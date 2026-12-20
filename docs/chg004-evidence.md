@@ -674,3 +674,16 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 - No failed, repeated or ledger-only session; no session reached its cap
 - **Sum of the task:** 1.7856 USD notional over 9 sessions (limit 5 USD). The CHG-004 total is 15.4787 USD notional over 46
   sessions (rule 5: 75 USD)
+
+## Counted runs: budget after two re-reviews, rows 3 and 4, and the first minor-only row (C004-T-034; C004-DOD-004, C004-DOD-010)
+
+- **Rows:** `C004-TS-203-n3-CR-6`, `C004-TS-203-n3-CR-7` of `C004-TS-203.eval.mjs`; `C004-TS-204-n0-minor` of `C004-TS-204.eval.mjs`. Three counted runs each on the final texts, as in C004-T-032 (same texts, clean tree before each call,
+  commit after each call). Session cap 0.50 USD; task limit 5 USD
+- **Runner call:** `node evals/harness/run.mjs <case file> --tier dev --runs 3 --only <row> --auth subscription --label
+  c004-t034 --task C004-T-034`, one call per row. Before each call, `node evals/harness/task-spend.mjs --label c004-t034 --task
+  C004-T-034 --limit 5 --next-cap 0.50` said `next session: start`, and so did the same check with `--next-cap 1.50`
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
