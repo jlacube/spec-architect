@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-06
-status: blocked
+status: in-progress
 depends_on: [C004-T-026]
 implements: [C004-REQ-114, C004-REQ-115, C004-REQ-116, C004-REQ-121]
 satisfies_ac: [C004-AC-114.1, C004-AC-115.1, C004-AC-116.1, C004-AC-121.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-137]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: M
-report: { commit: c73589d3, completed_at: null, notes: "blocked: Re-probes after the fix both fail on the conductor: it runs sdd estimate and then dispatches in the same turn with no message stating the range (C004-TS-133) or no recorded change (C004-TS-134); 0.7947 of 1.00 USD spent" }
+report: { commit: c73589d3, completed_at: null, notes: "Unblocked after D-005: the range goes to P-01 as a message of its own before any Agent call (steps 7 and 8)" }
 ---
 
 # C004-T-027 — Range rules in the conductor

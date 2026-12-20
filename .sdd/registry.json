@@ -3524,12 +3524,12 @@
         }
       },
       "implementation": {
-        "status": "blocked",
+        "status": "in-progress",
         "tasks": {
           "total": 53,
           "done": 33,
-          "blocked": 1,
-          "in_progress": 0
+          "blocked": 0,
+          "in_progress": 1
         },
         "last_report": "2026-12-19T00:00:00Z"
       },
@@ -3580,9 +3580,9 @@
           "summary": "After the D-004 fix the conductor runs sdd estimate on both paths but dispatches without writing any message, so the re-probes of C004-TS-133 and C004-TS-134 fail (0.7947 of 1.00 USD; evidence 07be4bc2): the rule needs a message of its own before the Agent call, also in the conductor's range line",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-20",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "Plan revised (Q-rangemsg-01): C004-T-027 steps 7-8 put into the conductor's range line, the phase skills and the correction path that the range, or no recorded change, is a message of its own before any Agent call; one more re-probe of C004-TS-133 and C004-TS-134 within 1.00 USD, no third fix round; G3 approved 2026-12-20 (08f9d0b1)",
+          "closed_at": "2026-12-20"
         }
       ],
       "waivers": []
