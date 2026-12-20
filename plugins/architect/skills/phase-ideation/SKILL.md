@@ -64,8 +64,8 @@ is no create-change request: answer it and create nothing.
   `/architect:specify`).
 - **Start.** When the phase is `not-started`, set `phases.00-ideation.status: draft` in
   `change.md` (and `phase: 00-ideation`), then run `sdd status --write`.
-- **Range.** Before the first dispatch of the phase or of its revision, run `sdd estimate <NNN>
-  00-ideation` and state the range it prints to P-01, as your range rule says.
+- **Range.** Run `sdd estimate <NNN> 00-ideation`; then send its range to P-01 as a message of its
+  own before any dispatch, never in the same step as the estimate.
 - **Notice.** At the end of each step, run it again. While usage reading is on, tell P-01 once
   in the phase window when the measured total first passes the top of the range; while usage
   reading is off, give no notice.

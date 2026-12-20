@@ -280,7 +280,7 @@
       "file": "agents/sdd-conductor.md",
       "anchor": {
         "lines": [
-          "- State the range that `sdd estimate` prints with the README section \"Architect compared with a plain session\"."
+          "- State the range that `sdd estimate` prints, or `no recorded change`, with the README section \"Architect compared with a plain session\", to P-01 as a message of its own after the estimate and before any Agent call, never in the same step as the estimate."
         ]
       },
       "text_file": "range-host.md"

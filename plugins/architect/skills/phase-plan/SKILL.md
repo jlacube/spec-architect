@@ -16,8 +16,8 @@ profile) or `plan.md` + `handoff.md` (lite).
   re-approval through `/architect:gate <NNN>`; dispatch no specialist and stop.
 - When `20-plan` is `not-started`, set it `draft` and `phase: 20-plan` in `change.md`, then
   `sdd status --write`.
-- **Range.** Before the first dispatch of the phase or of its revision, run `sdd estimate <NNN>
-  20-plan` and state the range it prints to P-01, as your range rule says.
+- **Range.** Run `sdd estimate <NNN> 20-plan`; then send its range to P-01 as a message of its
+  own before any dispatch, never in the same step as the estimate.
 - **Notice.** At the end of each step, run it again. While usage reading is on, tell P-01 once
   in the phase window when the measured total first passes the top of the range; while usage
   reading is off, give no notice.

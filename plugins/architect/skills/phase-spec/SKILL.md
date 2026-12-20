@@ -27,8 +27,8 @@ capability only.
   `approved`, say so and propose the next action.
 - **Start.** When `not-started`, set `phases.10-spec.status: draft` and `phase: 10-spec` in
   `change.md`, then run `sdd status --write`.
-- **Range.** Before the first dispatch of the phase or of its revision, run `sdd estimate <NNN>
-  10-spec` and state the range it prints to P-01, as your range rule says.
+- **Range.** Run `sdd estimate <NNN> 10-spec`; then send its range to P-01 as a message of its
+  own before any dispatch, never in the same step as the estimate.
 - **Notice.** At the end of each step, run it again. While usage reading is on, tell P-01 once
   in the phase window when the measured total first passes the top of the range; while usage
   reading is off, give no notice.

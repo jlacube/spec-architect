@@ -1,1 +1,1 @@
-- State the range that `sdd estimate` prints, marked as measured on Claude Code, with the README section "Architect compared with a plain session".
+- State the range that `sdd estimate` prints, or `no recorded change`, marked as measured on Claude Code, with the README section "Architect compared with a plain session", to P-01 as a message of its own after the estimate and before any dispatch, never in the same step as the estimate.

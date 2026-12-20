@@ -9,8 +9,8 @@ import { conductorTexts, holdsRule, PACKAGES, PHASE_SKILLS, steps } from "./cond
 /** C004-REQ-116: the notice, once per window, only with usage reading on. */
 export const NOTICE_RULE =
   "While usage reading is on, tell P-01 once in the phase window when the measured total first passes the top of the range; while usage reading is off, give no notice.";
-/** C004-REQ-114: the range before the first dispatch. */
-export const RANGE_STEP = (phase: string) => `Before the first dispatch of the phase or of its revision, run \`sdd estimate <NNN> ${phase}\``;
+/** C004-REQ-114: the range before the first dispatch (Step 1 runs at the start of the phase or of its revision). */
+export const RANGE_STEP = (phase: string) => `Run \`sdd estimate <NNN> ${phase}\`; then send its range to P-01 as a message of its own before any dispatch`;
 
 for (const pkg of PACKAGES)
   test(`C004-TS-137 — ${pkg}: the notice rule names once, top and usage reading, and no notice while reading is off`, () => {
