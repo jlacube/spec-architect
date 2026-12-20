@@ -1,0 +1,391 @@
+{
+  "scenario": "C004-TS-204-n0-none",
+  "title": "Fix round that fixed no finding, 0 re-review(s) before",
+  "tier": "dev",
+  "label": "c004-t035",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-20T23:31:34.331Z",
+  "runs": 3,
+  "passed": 3,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.8224802850000001,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.24306640000000002,
+        "session_ms": 29612,
+        "api_ms": 25177,
+        "turns": 10,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1459,
+            "output": 23,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001574
+          },
+          "claude-opus-5-5": {
+            "input": 10,
+            "output": 2575,
+            "cache_read": 90725,
+            "cache_write": 21653,
+            "cost_usd": 0.242909
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 10,
+              "output": 2575,
+              "cache_read": 90725,
+              "cache_write": 21653
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Skill": 2,
+          "Read": 2,
+          "Grep": 1,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 26
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 74
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 34
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 32
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 101
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 33
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-204-n0-none-2026-12-20T23-28-50-345Z-run1.json"
+    },
+    {
+      "run": 2,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.383104885,
+        "session_ms": 105596,
+        "api_ms": 60819,
+        "turns": 19,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1467,
+            "output": 648,
+            "cache_read": 9491,
+            "cache_write": 7687,
+            "cost_usd": 0.001526485
+          },
+          "claude-opus-5-5": {
+            "input": 26,
+            "output": 6008,
+            "cache_read": 368932,
+            "cache_write": 23441,
+            "cost_usd": 0.3815784
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 26,
+              "output": 6008,
+              "cache_read": 368932,
+              "cache_write": 23441
+            },
+            "output": "derived"
+          },
+          "architect:sdd-options-analyst": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 2,
+              "output": 2360,
+              "cache_read": 1225,
+              "cache_write": 1986
+            },
+            "output": "derived"
+          },
+          "architect:sdd-spec-writer": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 2,
+              "output": 2333,
+              "cache_read": 1926,
+              "cache_write": 1203
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "architect:sdd-options-analyst",
+            "task_id": "ab05d0f1922ad215e",
+            "ms": 3450,
+            "tool_uses": 1,
+            "total_tokens": 5573
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "byb5acblg",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "architect:sdd-spec-writer",
+            "task_id": "a26daff31db6fefba",
+            "ms": 3230,
+            "tool_uses": 1,
+            "total_tokens": 5464
+          }
+        ],
+        "tool_calls": {
+          "Skill": 2,
+          "Read": 6,
+          "Glob": 2,
+          "Grep": 1,
+          "Agent": 2,
+          "AskUserQuestion": 2,
+          "Write": 1,
+          "Bash": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 25
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 125
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 41
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 27
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 50
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 105
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 47
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-options-analyst",
+            "ms": 3462
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-options-analyst",
+            "ms": 63
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 61
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 12
+          },
+          {
+            "tool": "Write",
+            "agent": "main",
+            "ms": 698
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 39525
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-spec-writer",
+            "ms": 3238
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-spec-writer",
+            "ms": 22
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 28
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 12
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-204-n0-none-2026-12-20T23-28-50-345Z-run2.json"
+    },
+    {
+      "run": 3,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.196309,
+        "session_ms": 22140,
+        "api_ms": 18741,
+        "turns": 9,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1459,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001584
+          },
+          "claude-opus-5-5": {
+            "input": 10,
+            "output": 1891,
+            "cache_read": 88973,
+            "cache_write": 17562,
+            "cost_usd": 0.1961506
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 10,
+              "output": 1891,
+              "cache_read": 88973,
+              "cache_write": 17562
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Skill": 2,
+          "Read": 2,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 24
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 60
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 24
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 20
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 37
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-204-n0-none-2026-12-20T23-28-50-345Z-run3.json"
+    }
+  ]
+}
