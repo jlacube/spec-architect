@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: todo
+status: in-progress
 depends_on: [C004-T-030]
 implements: [C004-REQ-205, C004-REQ-207, C004-REQ-502]
 satisfies_ac: [C004-AC-205.1, C004-AC-207.1, C004-AC-502.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-206, C004-TS-210, C004-TS-503]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Counted runs of C004-TS-206 C004-TS-210 C004-TS-503  three each, on the final texts" }
 ---
 
 # C004-T-036 — Counted runs: open findings at G2, one fix round per turn, review baseline before a critique (cap 5 USD)
