@@ -696,3 +696,15 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 7 | `evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json` | C004-TS-204-n0-minor | 1 | C004-T-034 | subscription | 0.5000 | 0.4507 | pass | 1.5849 |
 | 8 | `evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json` | C004-TS-204-n0-minor | 2 | C004-T-034 | subscription | 0.5000 | 0.2186 | pass | 1.8035 |
 | 9 | `evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json` | C004-TS-204-n0-minor | 3 | C004-T-034 | subscription | 0.5000 | 0.1789 | pass | 1.9824 |
+
+### Result per case (C004-DOD-004)
+
+| Case | Result file | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-203-n3-CR-6` | `evals/results/c004-t034-C004-TS-203-n3-CR-6-2026-12-20T23-10-31-574Z.json` | runs 1 to 3 (sessions 1 to 3) | 3 of 3 pass |
+| `C004-TS-203-n3-CR-7` | `evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json` | runs 1 to 3 (sessions 4 to 6) | 3 of 3 pass |
+| `C004-TS-204-n0-minor` | `evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json` | runs 1 to 3 (sessions 7 to 9) | 3 of 3 pass |
+
+- No failed, repeated or ledger-only session; no session reached its cap
+- **Sum of the task:** 1.9823 USD notional over 9 sessions (limit 5 USD). The CHG-004 total is 17.4611 USD notional over 55
+  sessions (rule 5: 75 USD)
