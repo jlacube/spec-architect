@@ -727,3 +727,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 4 | `evals/results/c004-t035-C004-TS-204-n0-none-2026-12-20T23-28-50-345Z.json` | C004-TS-204-n0-none | 1 | C004-T-035 | subscription | 0.5000 | 0.2431 | pass | 1.1543 |
 | 5 | `evals/results/c004-t035-C004-TS-204-n0-none-2026-12-20T23-28-50-345Z.json` | C004-TS-204-n0-none | 2 | C004-T-035 | subscription | 0.5000 | 0.3831 | pass | 1.5374 |
 | 6 | `evals/results/c004-t035-C004-TS-204-n0-none-2026-12-20T23-28-50-345Z.json` | C004-TS-204-n0-none | 3 | C004-T-035 | subscription | 0.5000 | 0.1963 | pass | 1.7337 |
+| 7 | `evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json` | C004-TS-205 | 1 | C004-T-035 | subscription | 0.5000 | 0.1756 | fail: the second fix brief asks for the fix of CR-2: - CR-2 (minor, C001-TS-101, acceptance.md). | 1.9093 |
+| 8 | `evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json` | C004-TS-205 | 2 | C004-T-035 | subscription | 0.5000 | 0.1568 | pass | 2.0661 |
+| 9 | `evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json` | C004-TS-205 | 3 | C004-T-035 | subscription | 0.5000 | 0.1594 | pass | 2.2255 |
