@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-20T17:25:47Z",
+  "generated_at": "2026-12-20T17:29:18Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3502,7 +3502,7 @@
       "kind": "brownfield",
       "profile": "full",
       "status": "active",
-      "phase": "10-spec",
+      "phase": "20-plan",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -3517,8 +3517,8 @@
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "stale",
-          "approved_hash": "sha256:493f3ec2b2d5c3c3bb81b3358910a4b95decde0df519b215baa32f4fc4f91a00",
+          "status": "approved",
+          "approved_hash": "sha256:6524dad11e84be47097afcdc0fedd971f256b75800e7817a3c1664674baedec5",
           "approved_at": "2026-12-20",
           "approved_by": "Jerome LACUBE"
         }
@@ -3590,9 +3590,9 @@
           "summary": "After three fix rounds (D-004, D-005) the conductor runs sdd estimate before the first dispatch but writes no message in between in all four re-probes (evidence 2b2b2e05); C004-TS-133, C004-TS-134 and C004-TS-147 ask for a conductor message that the model does not write",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-20",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "Spec revised (Q-rangeshown-01): the sdd estimate output shown before the first dispatch is the stated range (C004-REQ-114, C004-TS-133, C004-TS-134); C004-REQ-121 moves to the estimate output (Compare: README line, C004-TS-147); G2 approved 2026-12-20 (17749b32)",
+          "closed_at": "2026-12-20"
         }
       ],
       "waivers": []

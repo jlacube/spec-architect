@@ -9,8 +9,8 @@ status: blocked
 depends_on: [C004-T-026]
 implements: [C004-REQ-114, C004-REQ-115, C004-REQ-116, C004-REQ-121]
 satisfies_ac: [C004-AC-114.1, C004-AC-115.1, C004-AC-116.1, C004-AC-121.1]
-verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-137]
-components: [C004-COMP-010]
+verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-137, C004-TS-147]
+components: [C004-COMP-010, C004-COMP-007]
 risk_refs: []
 estimate: M
 report: { commit: c73589d3, completed_at: null, notes: "blocked: Step 8 re-probes both fail: the conductor runs sdd estimate and then the Agent call with no text in between, so no message states the range or no recorded change; 0.8318 of 1.00 USD; spec revision or waiver is P-01's choice" }
@@ -36,6 +36,8 @@ per window when the measured total passes the top, only with usage reading on (C
 | modify | `plugins/architect/skills/phase-ideation/SKILL.md`, `phase-spec/SKILL.md`, `phase-plan/SKILL.md` (D-004) | Step 1: the range that `sdd estimate` printed is stated to P-01 in a message before the first dispatch (C004-TS-133) |
 | modify | `plugins/architect/skills/gate-protocol/SKILL.md` §7 Correction path, `plugins/architect/commands/revise.md`, and the wiring variants and pins they move (`targets/*/wiring/`, `wiring.test.ts`) (D-004) | after the revise command and before the first dispatch, run `sdd estimate` for the revised phase and state its range, or `no recorded change` (C004-TS-134) |
 | add | `docs/chg004-evidence.md` › section of C004-T-027 (D-004) | the reopening, the commit of the fix and the two re-probes of step 6 with their session rows |
+| modify | `src/usage/estimate.ts` or the `estimate` printer in `src/cli/commands.ts`, its unit tests, the bundle `plugins/architect/scripts/sdd.mjs` (D-006) | after the range line, always `Compare: README, section "<heading>"` with the heading of C004-TS-144 (`50-interfaces/sdd-cli-delta.md`, C004-REQ-121); `--json` unchanged |
+| modify | `evals/chg004/` › the graders of C004-TS-133, C004-TS-134 and C004-TS-147, and `tests/unit/evals/chg004-range-cases.test.ts` (D-006) | grade the `sdd estimate` call and its result instead of a conductor message (C004-AC-114.1, C004-AC-121.1 as revised) |
 | modify | `plugins/architect/agents/sdd-conductor.md` › the range line, the phase skills' Step 1, gate-protocol §7 and `commands/revise.md` (D-005) | the range, or `no recorded change`, is written to P-01 as a message of its own after the estimate and before any Agent call, never in the same step as the estimate (Q-rangemsg-01); pins and wiring variants that move |
 
 ## Preconditions
@@ -68,6 +70,14 @@ per window when the measured total passes the top, only with usage reading on (C
    steps 7 and 8, rows in the session table of C004-DOD-010 under this task. A failed re-probe: set this task `blocked` and
    report to the conductor, who takes the choice between a spec revision and a waiver to P-01; no further fix round in this
    task.
+9. **After D-006** (the step 8 re-probes failed; P-01 chose a spec revision, Q-rangeshown-01 in `../10-spec/questions-log.md`
+   round 8: the `sdd estimate` output shown before the first dispatch is the stated range, and C004-REQ-121 is met by that
+   output): add the `Compare: README, section "<heading>"` line to the `estimate` output with its unit test, rebuild the
+   bundle, and change the graders of C004-TS-133, C004-TS-134 and C004-TS-147 and their grader tests to the revised
+   scenarios. The conductor texts of steps 5 and 7 stay; no text is reworded. Run the full check; one commit.
+10. Re-grade the four transcripts of steps 6 and 8 with the new graders of C004-TS-133 and C004-TS-134, at no cost, and
+    record the result. C004-TS-147 needs the new line, so it is graded on the counted runs of C004-T-038 only. No new
+    session in this task. A re-grade that fails: set this task `blocked` and report to the conductor.
 
 ## Verification
 
@@ -77,6 +87,7 @@ per window when the measured total passes the top, only with usage reading on (C
 ## Done when
 
 - [ ] C004-TS-135 (both rows) and C004-TS-137 pass
-- [ ] After D-004 and D-005: the text tests cover the conductor's range line, the phase skills and the correction path,
-      and the re-probes of step 8 of C004-TS-133 and C004-TS-134 pass within their 1.00 USD, before C004-T-032 starts
+- [ ] After D-004 and D-005: the text tests cover the conductor's range line, the phase skills and the correction path
+- [ ] After D-006: the `estimate` output holds the `Compare: README` line, the graders follow the revised C004-TS-133,
+      C004-TS-134 and C004-TS-147, and the re-grade of step 10 passes, before C004-T-032 starts
 - [ ] The conductor stays within its size budget on every host (`TGT-SIZE-001`)

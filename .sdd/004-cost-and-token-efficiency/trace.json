@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-20T17:24:01.417Z",
+  "generated_at": "2026-12-20T17:27:35.586Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2566,7 +2566,7 @@
       "file": "20-plan/50-tasks/T-027-range-rules.md",
       "line": 1,
       "title": "Range rules in the conductor",
-      "content_hash": "sha256:9eef062c70fb3caf9f10178eff94c1514d0382416cf1b2f85ca7cf9794fca44c",
+      "content_hash": "sha256:a4c21529810ae0451582968dd5cd40bad81186fe5876f183f2ce07c5c51f414d",
       "status": "blocked"
     },
     {
@@ -3201,7 +3201,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 139,
       "title": "C004-TS-133",
-      "content_hash": "sha256:8a583cbf33d9359c824281c261cf139d8f174504445a9e6de1e1e7d3e24e5b88"
+      "content_hash": "sha256:54f59d31258f64ef6000a1a2c6c89e4ed74a66cbbe4555e3fc8ec14c75431c18"
     },
     {
       "id": "C004-TC-052",
@@ -3209,7 +3209,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 140,
       "title": "C004-TS-134",
-      "content_hash": "sha256:82b2176882bf48d7a5afca4e766400b45e4e2071160aa9cb37c19ceac535e1ac"
+      "content_hash": "sha256:101ba40a9b21f6f7178f543a405a8c8a4010dcd33449188a280c74165f101af3"
     },
     {
       "id": "C004-TC-053",
@@ -3321,7 +3321,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 154,
       "title": "C004-TS-147",
-      "content_hash": "sha256:f8a0563f7a60e76983e1a9bb5981a430ed1e601ab97dab775861b382907183df"
+      "content_hash": "sha256:2366922dd4ab6c1406c81366a50143ff32399998e2a41a22dd240c1ed39f9df1"
     },
     {
       "id": "C004-TC-067",
@@ -17256,6 +17256,11 @@
     {
       "from": "C004-T-027",
       "to": "C004-AC-114.1",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-AC-114.1",
       "relation": "satisfies"
     },
     {
@@ -17271,7 +17276,17 @@
     {
       "from": "C004-T-027",
       "to": "C004-AC-121.1",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-AC-121.1",
       "relation": "satisfies"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-COMP-007",
+      "relation": "references"
     },
     {
       "from": "C004-T-027",
@@ -17360,6 +17375,11 @@
     },
     {
       "from": "C004-T-027",
+      "to": "C004-T-038",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
       "to": "C004-T-041",
       "relation": "references"
     },
@@ -17407,6 +17427,16 @@
       "from": "C004-T-027",
       "to": "C004-TS-144",
       "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-TS-147",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-TS-147",
+      "relation": "verified-by"
     },
     {
       "from": "C004-T-028",
@@ -20711,6 +20741,11 @@
     {
       "from": "C004-TC-065",
       "to": "C004-TS-146",
+      "relation": "references"
+    },
+    {
+      "from": "C004-TC-066",
+      "to": "C004-T-027",
       "relation": "references"
     },
     {
