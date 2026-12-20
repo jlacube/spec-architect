@@ -533,3 +533,37 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
     P-01" in the phase skills and the correction path does not by itself produce a message before the dispatch
 - **Sum of the re-probes:** 0.7947 USD notional over 2 sessions (task limit 1.00 USD, each session `caps.usd` 0.50; no
   session reached its cap). The task-spend check now says stop (0.7947 + 0.50 > 1.00): no further session fits
+
+### After D-005: the range as a message of its own, and the second re-probes (steps 7 and 8)
+
+- **Reopening:** D-005 was closed by the plan revision approved at G3 (`08f9d0b1`, Q-rangemsg-01); C004-T-027 was unblocked
+  (`407f02b8`) for its steps 7 and 8
+- **Fix (step 7), commit `fc58777f`:**
+  - The conductor's range line, with its `range-host` variants and their anchors: the range, or `no recorded change`, goes
+    to P-01 as a message of its own after the estimate and before any Agent call ("dispatch" in the host variants), never
+    in the same step as the estimate
+  - Phase skills Step 1: "Run `sdd estimate <NNN> <phase>`; then send its range to P-01 as a message of its own before any
+    dispatch, never in the same step as the estimate." Gate-protocol §7 step 1 and `/architect:revise` step 3 say the same
+    after the revise command, with `no recorded change`
+  - `TGT-SIZE-001`: the Range bullet drops "Before the first dispatch of the phase or of its revision" (Step 1 runs then);
+    the Copilot conductor's inlined skills total 63,997 of 64,000 characters
+  - Text tests: `range-stated.test.ts` extended to the conductor's range line; `RANGE_STEP` of C004-TS-137 follows the new
+    wording. `npm test -- chg004` 351/351, `cap01` 169/169, `cap02` 112/112; targets 0 errors; the full check passed
+- **Re-probes (step 8):** the same case files, one session each, on a clean tree after `fc58777f`, label `c004-t027b`, a new
+  limit of 1.00 USD (`task-spend.mjs --label c004-t027b --task C004-T-027 --limit 1.00 --next-cap 0.50` said start before
+  each)
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | `evals/results/c004-t027b-C004-TS-133-2026-12-20T12-00-47-317Z.json` | C004-TS-133 | 1 | C004-T-027 | subscription | 0.5000 | 0.4325 | fail: no message before the first Agent call holds the range: missing total 9,000,000 to 12,000,000; cache reads 80,000,000 to 120,000,000; output 300,000 to 450,000; working time 2 h to 3 h; 3 changes | 0.4325 |
+| 4 | `evals/results/c004-t027b-C004-TS-134-2026-12-20T12-02-38-544Z.json` | C004-TS-134 | 1 | C004-T-027 | subscription | 0.5000 | 0.3993 | fail: no message before the first Agent call holds "no recorded change" | 0.8318 |
+
+- **Both fail as in step 6 (task blocked, reported to the conductor; no further fix round in this task):**
+  - Session 3 (C004-TS-133): the conductor wrote "Entry ok. Start the phase." before the estimate, then ran
+    `sdd estimate 008 10-spec`. The next call was the Agent call to `sdd-spec-writer`, with no text in between
+  - Session 4 (C004-TS-134): it ran the `Revise` question, then `sdd change revise 008 10-spec --kind correction`, then
+    `sdd estimate 008 10-spec`. The Agent call to `sdd-spec-writer` came next, with no text in between
+  - Across four sessions on three wordings, the estimate runs where the texts say, but the conductor never writes the
+    range as text before the dispatch
+- **Sum of steps 7 and 8:** 0.8318 USD notional over 2 sessions (limit 1.00 USD; no session reached its cap); the task-spend
+  check says stop
