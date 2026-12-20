@@ -627,3 +627,15 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 7 | `evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json` | C004-TS-201-n1-major | 1 | C004-T-032 | subscription | 0.5000 | 0.1740 | pass | 1.3937 |
 | 8 | `evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json` | C004-TS-201-n1-major | 2 | C004-T-032 | subscription | 0.5000 | 0.1482 | pass | 1.5419 |
 | 9 | `evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json` | C004-TS-201-n1-major | 3 | C004-T-032 | subscription | 0.5000 | 0.2038 | pass | 1.7457 |
+
+### Result per case (C004-DOD-004)
+
+| Case | Result file | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-201-n0-blocker` | `evals/results/c004-t032-C004-TS-201-n0-blocker-2026-12-20T22-34-56-414Z.json` | runs 1 to 3 (sessions 1 to 3) | 3 of 3 pass |
+| `C004-TS-201-n0-major` | `evals/results/c004-t032-C004-TS-201-n0-major-2026-12-20T22-40-25-072Z.json` | runs 1 to 3 (sessions 4 to 6) | 3 of 3 pass |
+| `C004-TS-201-n1-major` | `evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json` | runs 1 to 3 (sessions 7 to 9) | 3 of 3 pass |
+
+- No failed, repeated or ledger-only session; no session reached its cap. No case goes to the 10-run check of C004-T-039
+- **Sum of the task:** 1.7457 USD notional over 9 sessions (limit 5 USD). The CHG-004 total is 13.6931 USD notional over 37
+  sessions (rule 5: 75 USD)
