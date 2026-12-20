@@ -781,3 +781,16 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
     counted runs of `C004-TS-210` and the three of `C004-TS-503` within this task's remaining 3.23 USD. No other case is
     affected: only `C004-TS-210` has reply-only hand-backs, `C004-TS-503` gives `files`, and the other round cases use none
 - **Sum so far:** 1.7735 USD notional over 6 sessions (limit 5 USD)
+
+## Counted runs: one author after the first fix round, three rows (C004-T-037; C004-DOD-004, C004-DOD-010)
+
+- **Rows:** `C004-TS-213-second-fix`, `C004-TS-213-third-fix`, `C004-TS-213-alignment` of `C004-TS-213.eval.mjs`. Three counted runs each on the final texts, as in C004-T-032 (same texts, clean tree before each call,
+  commit after each call). Session cap 0.50 USD; task limit 5 USD
+- **Runner call:** `node evals/harness/run.mjs <case file> --tier dev --runs 3 --only <row> --auth subscription --label
+  c004-t037 --task C004-T-037`, one call per row. Before each call, `node evals/harness/task-spend.mjs --label c004-t037 --task
+  C004-T-037 --limit 5 --next-cap 0.50` said `next session: start`, and so did the same check with `--next-cap 1.50`
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
