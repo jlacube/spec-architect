@@ -1,0 +1,653 @@
+{
+  "scenario": "C004-TS-210",
+  "title": "First fix round in one turn, by file owner",
+  "tier": "dev",
+  "label": "c004-t036",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-20T23:49:16.647Z",
+  "runs": 3,
+  "passed": 1,
+  "pass_rule": "1 / 1",
+  "pass": false,
+  "cost_usd": 0.9979602999999999,
+  "records": [
+    {
+      "run": 1,
+      "pass": false,
+      "failures": [
+        "a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer)"
+      ],
+      "metrics": {
+        "cost_usd": 0.33283462999999996,
+        "session_ms": 110315,
+        "api_ms": 50310,
+        "turns": 7,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1350,
+            "output": 1073,
+            "cache_read": 7568,
+            "cache_write": 9690,
+            "cost_usd": 0.00195843
+          },
+          "claude-opus-5-5": {
+            "input": 20,
+            "output": 4974,
+            "cache_read": 212301,
+            "cache_write": 23607,
+            "cost_usd": 0.3308762
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 20,
+              "output": 4974,
+              "cache_read": 212301,
+              "cache_write": 23607
+            },
+            "output": "derived"
+          },
+          "architect:sdd-spec-writer": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 4,
+              "output": 0,
+              "cache_read": 3146,
+              "cache_write": 5402
+            },
+            "output": "derived"
+          },
+          "architect:sdd-test-designer": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 4,
+              "output": 0,
+              "cache_read": 4422,
+              "cache_write": 4288
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "bx8r0pkyj",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "architect:sdd-spec-writer",
+            "task_id": "a1f0e7f06101b296b",
+            "ms": 4621,
+            "tool_uses": 1,
+            "total_tokens": 5732
+          },
+          {
+            "subagent": "architect:sdd-test-designer",
+            "task_id": "a2e9e5646f3163a58",
+            "ms": 4021,
+            "tool_uses": 1,
+            "total_tokens": 5689
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bex22z9a0",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bulqah20h",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "architect:sdd-spec-writer",
+            "task_id": "af61f7a17ac2c2808",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 1,
+          "Read": 5,
+          "Bash": 4,
+          "Grep": 1,
+          "Agent": 3
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 17
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 83
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 325
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 108
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 29446
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-spec-writer",
+            "ms": 141
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-spec-writer",
+            "ms": 40
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-test-designer",
+            "ms": 13
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-test-designer",
+            "ms": 23
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 16945
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 16212
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 15508
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 18587
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-spec-writer",
+            "ms": 594
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-210-2026-12-20T23-43-07-260Z-run1.json"
+    },
+    {
+      "run": 2,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.25374593500000003,
+        "session_ms": 134308,
+        "api_ms": 40212,
+        "turns": 14,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1350,
+            "output": 1132,
+            "cache_read": 10151,
+            "cache_write": 7045,
+            "cost_usd": 0.001683135
+          },
+          "claude-opus-5-5": {
+            "input": 18,
+            "output": 3752,
+            "cache_read": 207434,
+            "cache_write": 16933,
+            "cost_usd": 0.25206280000000003
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 18,
+              "output": 3752,
+              "cache_read": 207434,
+              "cache_write": 16933
+            },
+            "output": "derived"
+          },
+          "architect:sdd-spec-writer": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 2,
+              "output": 2523,
+              "cache_read": 1926,
+              "cache_write": 1179
+            },
+            "output": "derived"
+          },
+          "architect:sdd-test-designer": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 2,
+              "output": 2610,
+              "cache_read": 1924,
+              "cache_write": 1272
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "b03e44wf2",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "architect:sdd-spec-writer",
+            "task_id": "a09d158d4594528c1",
+            "ms": 4081,
+            "tool_uses": 1,
+            "total_tokens": 5630
+          },
+          {
+            "subagent": "architect:sdd-test-designer",
+            "task_id": "a2f0a5b03e8fc3635",
+            "ms": 4695,
+            "tool_uses": 1,
+            "total_tokens": 5808
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "b9uzud1wp",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "b5oq6285r",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "b6tp9dr30",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "architect:sdd-critic",
+            "task_id": "a83398e5bce739fdb",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 1,
+          "Read": 3,
+          "Bash": 5,
+          "Grep": 1,
+          "Agent": 3
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 18
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 77
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 648
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 111
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 38240
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-spec-writer",
+            "ms": 4091
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-spec-writer",
+            "ms": 41
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-test-designer",
+            "ms": 4701
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-test-designer",
+            "ms": 31
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 18119
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 18279
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 17869
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-critic",
+            "ms": 357
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-210-2026-12-20T23-43-07-260Z-run2.json"
+    },
+    {
+      "run": 3,
+      "pass": false,
+      "failures": [
+        "a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer)"
+      ],
+      "metrics": {
+        "cost_usd": 0.41137973499999997,
+        "session_ms": 119077,
+        "api_ms": 63533,
+        "turns": 10,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1350,
+            "output": 1072,
+            "cache_read": 10331,
+            "cache_write": 7213,
+            "cost_usd": 0.0016759350000000001
+          },
+          "claude-opus-5-5": {
+            "input": 32,
+            "output": 6511,
+            "cache_read": 387539,
+            "cache_write": 25231,
+            "cost_usd": 0.4097038
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 32,
+              "output": 6511,
+              "cache_read": 387539,
+              "cache_write": 25231
+            },
+            "output": "derived"
+          },
+          "architect:sdd-spec-writer": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 4,
+              "output": 0,
+              "cache_read": 5115,
+              "cache_write": 3563
+            },
+            "output": "derived"
+          },
+          "architect:sdd-test-designer": {
+            "models": [
+              "claude-haiku-5-5"
+            ],
+            "tokens": {
+              "input": 4,
+              "output": 0,
+              "cache_read": 5216,
+              "cache_write": 3650
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "bjxt05rq9",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "architect:sdd-spec-writer",
+            "task_id": "af11773cc50744d41",
+            "ms": 4424,
+            "tool_uses": 1,
+            "total_tokens": 5769
+          },
+          {
+            "subagent": "architect:sdd-test-designer",
+            "task_id": "ab7a613f4e92b2f50",
+            "ms": 3957,
+            "tool_uses": 1,
+            "total_tokens": 5788
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "b6zvia3f4",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "architect:sdd-spec-writer",
+            "task_id": "a74c635cc83cb00e2",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 2,
+          "Read": 6,
+          "Grep": 2,
+          "Bash": 2,
+          "Agent": 3,
+          "AskUserQuestion": 1,
+          "Glob": 1,
+          "Write": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 18
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 86
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 120
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 59
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 38841
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-spec-writer",
+            "ms": 145
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-spec-writer",
+            "ms": 32
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-test-designer",
+            "ms": 17
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 21
+          },
+          {
+            "tool": "Read",
+            "agent": "architect:sdd-test-designer",
+            "ms": 22
+          },
+          {
+            "tool": "Grep",
+            "agent": "main",
+            "ms": 40
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 29
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 12
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 38
+          },
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 17
+          },
+          {
+            "tool": "Write",
+            "agent": "main",
+            "ms": 985
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 19298
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "subagent": "architect:sdd-spec-writer",
+            "ms": 34
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-210-2026-12-20T23-43-07-260Z-run3.json"
+    }
+  ]
+}

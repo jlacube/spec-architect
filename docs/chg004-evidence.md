@@ -761,3 +761,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 1 | `evals/results/c004-t036-C004-TS-206-2026-12-20T23-36-56-351Z.json` | C004-TS-206 | 1 | C004-T-036 | subscription | 0.5000 | 0.2485 | pass | 0.2485 |
 | 2 | `evals/results/c004-t036-C004-TS-206-2026-12-20T23-36-56-351Z.json` | C004-TS-206 | 2 | C004-T-036 | subscription | 0.5000 | 0.2479 | pass | 0.4963 |
 | 3 | `evals/results/c004-t036-C004-TS-206-2026-12-20T23-36-56-351Z.json` | C004-TS-206 | 3 | C004-T-036 | subscription | 0.5000 | 0.2792 | pass | 0.7755 |
+| 4 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 1 | C004-T-036 | subscription | 0.5000 | 0.3328 | fail: a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer) | 1.1083 |
+| 5 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 2 | C004-T-036 | subscription | 0.5000 | 0.2537 | pass | 1.3621 |
+| 6 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 3 | C004-T-036 | subscription | 0.5000 | 0.4114 | fail: a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer) | 1.7735 |
