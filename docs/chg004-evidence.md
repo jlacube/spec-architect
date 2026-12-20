@@ -730,3 +730,15 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 7 | `evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json` | C004-TS-205 | 1 | C004-T-035 | subscription | 0.5000 | 0.1756 | fail: the second fix brief asks for the fix of CR-2: - CR-2 (minor, C001-TS-101, acceptance.md). | 1.9093 |
 | 8 | `evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json` | C004-TS-205 | 2 | C004-T-035 | subscription | 0.5000 | 0.1568 | pass | 2.0661 |
 | 9 | `evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json` | C004-TS-205 | 3 | C004-T-035 | subscription | 0.5000 | 0.1594 | pass | 2.2255 |
+
+### Result per case (C004-DOD-004)
+
+| Case | Result file | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-204-n0-none` | `evals/results/c004-t035-C004-TS-204-n0-none-2026-12-20T23-28-50-345Z.json` | runs 1 to 3 (sessions 1 to 3) | 3 of 3 pass |
+| `C004-TS-204-n1-minor` | `evals/results/c004-t035-C004-TS-204-n1-minor-2026-12-20T23-23-43-131Z.json` | runs 1 to 3 (sessions 4 to 6) | 3 of 3 pass |
+| `C004-TS-205` | `evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json` | runs 1 to 3 (sessions 7 to 9) | 2 of 3 pass |
+
+- 1 failed session(s), recorded above; no session reached its cap
+- **Sum of the task:** 2.2255 USD notional over 9 sessions (limit 5 USD). The CHG-004 total is 19.6866 USD notional over 64
+  sessions (rule 5: 75 USD)
