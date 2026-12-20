@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: todo
+status: in-progress
 depends_on: [C004-T-030]
 implements: [C004-REQ-203, C004-REQ-204]
 satisfies_ac: [C004-AC-203.1, C004-AC-204.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-204, C004-TS-205]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Counted runs of C004-TS-204-n1-minor C004-TS-204-n0-none C004-TS-205  three each, on the final texts" }
 ---
 
 # C004-T-035 — Counted runs: minor-only and empty fix rounds, and a minor fixed once (cap 5 USD)
