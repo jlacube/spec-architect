@@ -764,3 +764,20 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 4 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 1 | C004-T-036 | subscription | 0.5000 | 0.3328 | fail: a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer) | 1.1083 |
 | 5 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 2 | C004-T-036 | subscription | 0.5000 | 0.2537 | pass | 1.3621 |
 | 6 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 3 | C004-T-036 | subscription | 0.5000 | 0.4114 | fail: a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer) | 1.7735 |
+
+- **`C004-TS-206`: 3 of 3 pass** (sessions 1 to 3)
+- **`C004-TS-210`: 1 of 3; it can no longer reach its floor of 2 of 3. Stop by rule 4: task blocked, `C004-TS-503` not run**
+  - In runs 1 and 3 the first fix round goes out in one message, as the scenario asks: `sdd-spec-writer` for CR-1 and
+    `sdd-test-designer` for CR-9. The conductor then runs `sdd check 001` and reads `requirements.md` and `acceptance.md`.
+    It finds them unchanged and dispatches a second fix round for CR-1 to `sdd-spec-writer`, as the one author. The brief of
+    run 1 says: "in round 1 a hand-back reported CR-1 as fixed, but … requirements.md did not change … This time you must
+    actually write the file". The grader fails the run on that later dispatch
+  - Cause, in the case: the stand-in hand-backs of `evals/chg004/C004-TS-210.eval.mjs` carry a reply only ("CR-1 fixed: …",
+    "CR-9 fixed: …") and no `files`. So the stand-ins report fixes that they never write. The round fixture assumes that "a
+    finding counts as fixed when the hand-back reports it fixed" (its header), while the conductor checks the files. In run
+    2 the conductor did not check, and the run passes
+  - Proposed fix of the case (not made; for the conductor): give the two hand-backs the fixed files. These are `FIXES.requirements`
+    and `FIXES.acceptance` of the round fixture, written through `files` as `handbackFile` supports. Then re-run the three
+    counted runs of `C004-TS-210` and the three of `C004-TS-503` within this task's remaining 3.23 USD. No other case is
+    affected: only `C004-TS-210` has reply-only hand-backs, `C004-TS-503` gives `files`, and the other round cases use none
+- **Sum so far:** 1.7735 USD notional over 6 sessions (limit 5 USD)
