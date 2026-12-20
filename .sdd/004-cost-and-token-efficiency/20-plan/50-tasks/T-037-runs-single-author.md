@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: todo
+status: in-progress
 depends_on: [C004-T-030]
 implements: [C004-REQ-209]
 satisfies_ac: [C004-AC-209.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-213]
 components: [C004-COMP-010, C004-COMP-013]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Counted runs of C004-TS-213-second-fix C004-TS-213-third-fix C004-TS-213-alignment  three each, on the final texts" }
 ---
 
 # C004-T-037 — Counted runs: one author after the first fix round, three rows (cap 5 USD)
