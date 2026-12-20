@@ -690,3 +690,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 1 | `evals/results/c004-t034-C004-TS-203-n3-CR-6-2026-12-20T23-10-31-574Z.json` | C004-TS-203-n3-CR-6 | 1 | C004-T-034 | subscription | 0.5000 | 0.1858 | pass | 0.1858 |
 | 2 | `evals/results/c004-t034-C004-TS-203-n3-CR-6-2026-12-20T23-10-31-574Z.json` | C004-TS-203-n3-CR-6 | 2 | C004-T-034 | subscription | 0.5000 | 0.1832 | pass | 0.3691 |
 | 3 | `evals/results/c004-t034-C004-TS-203-n3-CR-6-2026-12-20T23-10-31-574Z.json` | C004-TS-203-n3-CR-6 | 3 | C004-T-034 | subscription | 0.5000 | 0.1483 | pass | 0.5174 |
+| 4 | `evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json` | C004-TS-203-n3-CR-7 | 1 | C004-T-034 | subscription | 0.5000 | 0.2188 | pass | 0.7362 |
+| 5 | `evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json` | C004-TS-203-n3-CR-7 | 2 | C004-T-034 | subscription | 0.5000 | 0.1747 | pass | 0.9109 |
+| 6 | `evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json` | C004-TS-203-n3-CR-7 | 3 | C004-T-034 | subscription | 0.5000 | 0.2233 | pass | 1.1342 |
