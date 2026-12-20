@@ -1,0 +1,362 @@
+{
+  "scenario": "C004-TS-201-n1-major",
+  "title": "Re-review after a fixed major, 1 re-review(s) before",
+  "tier": "dev",
+  "label": "c004-t032",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-20T22:50:42.579Z",
+  "runs": 3,
+  "passed": 3,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.5260197,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.1740497,
+        "session_ms": 79739,
+        "api_ms": 7017,
+        "turns": 8,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1466,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.00015910000000000002
+          },
+          "claude-opus-5-5": {
+            "input": 10,
+            "output": 1504,
+            "cache_read": 84773,
+            "cache_write": 15852,
+            "cost_usd": 0.1738906
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 10,
+              "output": 1504,
+              "cache_read": 84773,
+              "cache_write": 15852
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "bbu4w6qs6",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bw8x6fafy",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bzwna3z2r",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 1,
+          "Bash": 3,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 24
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 28526
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 16654
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 34269
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 14
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-201-n1-major-2026-12-20T22-46-04-443Z-run1.json"
+    },
+    {
+      "run": 2,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.1481845,
+        "session_ms": 90025,
+        "api_ms": 12954,
+        "turns": 8,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1466,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.00015910000000000002
+          },
+          "claude-opus-5-5": {
+            "input": 10,
+            "output": 1391,
+            "cache_read": 87787,
+            "cache_write": 12826,
+            "cost_usd": 0.14802539999999997
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 10,
+              "output": 1391,
+              "cache_read": 87787,
+              "cache_write": 12826
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "bbc33g19p",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "b0fsbmjom",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "b4991hiap",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 1,
+          "Bash": 3,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 30
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 37790
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 18241
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 35916
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 15
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-201-n1-major-2026-12-20T22-46-04-443Z-run2.json"
+    },
+    {
+      "run": 3,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.20378549999999998,
+        "session_ms": 102630,
+        "api_ms": 23026,
+        "turns": 11,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1466,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.00015910000000000002
+          },
+          "claude-opus-5-5": {
+            "input": 16,
+            "output": 2499,
+            "cache_read": 170592,
+            "cache_write": 14933,
+            "cost_usd": 0.20362639999999999
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 16,
+              "output": 2499,
+              "cache_read": 170592,
+              "cache_write": 14933
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "brvo1n2se",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bgs3ayjh3",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          },
+          {
+            "subagent": "subagent",
+            "task_id": "bi25i1vpx",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 1,
+          "Bash": 4,
+          "Read": 2,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 22
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 281
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 40656
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 18075
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 35454
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 104
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 32
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 18
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-201-n1-major-2026-12-20T22-46-04-443Z-run3.json"
+    }
+  ]
+}

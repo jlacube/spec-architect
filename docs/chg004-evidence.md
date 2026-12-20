@@ -624,3 +624,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 4 | `evals/results/c004-t032-C004-TS-201-n0-major-2026-12-20T22-40-25-072Z.json` | C004-TS-201-n0-major | 1 | C004-T-032 | subscription | 0.5000 | 0.2374 | pass | 0.8854 |
 | 5 | `evals/results/c004-t032-C004-TS-201-n0-major-2026-12-20T22-40-25-072Z.json` | C004-TS-201-n0-major | 2 | C004-T-032 | subscription | 0.5000 | 0.1717 | pass | 1.0571 |
 | 6 | `evals/results/c004-t032-C004-TS-201-n0-major-2026-12-20T22-40-25-072Z.json` | C004-TS-201-n0-major | 3 | C004-T-032 | subscription | 0.5000 | 0.1626 | pass | 1.2197 |
+| 7 | `evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json` | C004-TS-201-n1-major | 1 | C004-T-032 | subscription | 0.5000 | 0.1740 | pass | 1.3937 |
+| 8 | `evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json` | C004-TS-201-n1-major | 2 | C004-T-032 | subscription | 0.5000 | 0.1482 | pass | 1.5419 |
+| 9 | `evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json` | C004-TS-201-n1-major | 3 | C004-T-032 | subscription | 0.5000 | 0.2038 | pass | 1.7457 |
