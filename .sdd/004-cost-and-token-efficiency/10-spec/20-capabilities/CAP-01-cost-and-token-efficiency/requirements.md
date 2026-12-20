@@ -131,8 +131,8 @@ Terms: `../../40-domain/glossary-delta.md`; entities: `../../40-domain/domain-mo
 ### C004-REQ-114 — The conductor states the range
 - **Delta:** ADDED
 - **Pattern:** event-driven
-- **Statement:** WHEN the conductor starts a phase or a revision of a phase, THE conductor SHALL state to P-01 the range that the estimate verb prints for it before it dispatches the first specialist.
-- **Rationale:** DEC-003; G-4. Beside the visible phase plan (C001-REQ-219, unchanged).
+- **Statement:** WHEN the conductor starts a phase or a revision of a phase, THE conductor SHALL run the estimate verb for it before it dispatches the first specialist, so that the range it prints is shown to P-01 in the session.
+- **Rationale:** DEC-003; G-4. Beside the visible phase plan (C001-REQ-219, unchanged). The printed output is the stated range: in four eval sessions over three rule wordings the conductor ran the estimate and dispatched with no message in between (Q-rangeshown-01, `../../questions-log.md` round 8; D-006).
 - **Stories:** C004-US-104
 - **Priority:** Must
 - **Acceptance:** C004-AC-114.1
@@ -194,8 +194,8 @@ Terms: `../../40-domain/glossary-delta.md`; entities: `../../40-domain/domain-mo
 ### C004-REQ-121 — The range names the comparison
 - **Delta:** ADDED
 - **Pattern:** event-driven
-- **Statement:** WHEN the conductor states a range, THE conductor SHALL name in the same message the README section that compares Architect with a plain session.
-- **Rationale:** G-8 ("the estimate text and the README"); link, not a copy of the figures.
+- **Statement:** WHEN the estimate verb prints a range or `no recorded change`, THE sdd CLI SHALL name in the same output the README section that compares Architect with a plain session.
+- **Rationale:** G-8 ("the estimate text and the README"); link, not a copy of the figures. In the CLI output, since that output is the stated range (C004-REQ-114; Q-rangeshown-01; D-006).
 - **Stories:** C004-US-106
 - **Priority:** Should
 - **Acceptance:** C004-AC-121.1

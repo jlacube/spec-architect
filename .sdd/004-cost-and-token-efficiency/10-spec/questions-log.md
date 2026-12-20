@@ -262,3 +262,17 @@ Clarifying P-01's correction (conductor, inline analyses, unscored).
 - **Sources:** Q-stats-01, Q-optin-01, C004-REQ-102, C004-AS-05, CR-4; merged: Q-optin-02 of the architect (same intent: when the G0 amendment takes place; its recommended option, "Amend G0 before the extraction task", is the same choice)
 - **Answer:** Opt in at the extraction (Recommended)
 - **Extracted instructions:** none (amends Q-optin-01: the G0 amendment comes when the extraction task runs, before the release; it remains a gate of its own)
+
+## Round 8 — 2026-12-20
+
+### Q-rangeshown-01 — How is C004-REQ-114 met after the third failed fix of the range message?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4
+- **Why it matters:** D-006: in four eval sessions over three rule wordings (D-004, D-005; evidence 2b2b2e05) the conductor ran `sdd estimate` before the first dispatch and wrote no message in between; C004-TS-133, C004-TS-134 and C004-TS-147 grade that message; the plan allowed no further fix round.
+- **Options:**
+  1. Count the shown output (Recommended) — the range is stated when the `sdd estimate` output appears in the session before the first dispatch; C004-TS-133, C004-TS-134 and the C004-TS-147 grader change to match; the range sits in a folded command result.
+  2. Waive TS-133/134 — no spec change; C004-REQ-114 ships unproven.
+  3. State it in the reply — the range may come in the conductor's reply after the dispatch; new paid re-runs, could fail again.
+- **Rejected:** a further fix round of the wording — excluded by C004-T-027 step 8.
+- **Sources:** implementer report of 2026-12-20 13:20; D-004, D-005, D-006; C004-REQ-114, C004-REQ-121
+- **Answer:** Count the shown output (Recommended)
+- **Extracted instructions:** none. Consequence applied: C004-REQ-121 moves to the CLI output (`Compare: README, section "<heading>"`, `50-interfaces/sdd-cli-delta.md`), since that output is the stated range; C004-REQ-115 stays on the conductor texts (C004-TS-135).

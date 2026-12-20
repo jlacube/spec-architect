@@ -4,11 +4,11 @@ title: "Cost and token efficiency"
 kind: "brownfield"
 profile: full
 status: active
-phase: 20-plan
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:2baee512e6ccaf02f13b854392b9b61ae8e3a1bf9927ed97c83ff1d3ca228e96", approved_at: 2026-12-10, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:493f3ec2b2d5c3c3bb81b3358910a4b95decde0df519b215baa32f4fc4f91a00", approved_at: 2026-12-20, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:0c9ba294f6a5dc0d44e3f44b1c4fad7d2d69c74fa7dbeb7eb10ed07fdcd3efae", approved_at: 2026-12-20, approved_by: "Jerome LACUBE" }
+  20-plan: { status: stale, approved_hash: "sha256:493f3ec2b2d5c3c3bb81b3358910a4b95decde0df519b215baa32f4fc4f91a00", approved_at: 2026-12-20, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -18,6 +18,7 @@ defects:
   - { id: D-003, ref: C004-T-024, summary: "Step 3 computes each kept re-review's scoped set with sdd changes against the commit of its critique, but the critiques of CHG-005 to CHG-007 ran on uncommitted working trees: each phase's critic report was committed only at its gates (2 or 3 commits, e.g. CHG-007 10-spec has 4 critiques between G1 96e36216 and G2 6ae804b0), so no commit holds the phase at a re-review", reporter: implementer, date: 2026-12-19, status: closed, resolution: "Plan revised (Q-replayscope-01): C004-T-024 takes each kept re-review's scoped set from the fix round's changed IDs in the critic report plus their trace.json links at the gate commit, and rebuilds the critique state for sdd changes only for a finding outside that set or in doubt; C004-TC-182 aligned; G3 approved 2026-12-19 (f20fe7ee)", closed_at: 2026-12-19 }
   - { id: D-004, ref: C004-T-027, summary: "The range rules do not hold in the C004-T-031 probes: in C004-TS-133 the conductor runs sdd estimate 008 10-spec but states no range before its first dispatch; in C004-TS-134 the correction path (gate-protocol section 7, commands/revise.md) runs change revise and dispatches the author with no sdd estimate, because the Range rule stands only in Step 1 of the phase skills", reporter: implementer, date: 2026-12-19, status: closed, resolution: "Plan revised: C004-T-027 reopens with targets for the phase skills (range stated before the first dispatch) and the correction path (gate-protocol section 7, commands/revise.md: sdd estimate after the revise command), steps 5-6 and one re-probe each of C004-TS-133 and C004-TS-134 within 1.00 USD before C004-T-032; G3 approved 2026-12-19 (9350ff71)", closed_at: 2026-12-19 }
   - { id: D-005, ref: C004-T-027, summary: "After the D-004 fix the conductor runs sdd estimate on both paths but dispatches without writing any message, so the re-probes of C004-TS-133 and C004-TS-134 fail (0.7947 of 1.00 USD; evidence 07be4bc2): the rule needs a message of its own before the Agent call, also in the conductor's range line", reporter: "Jerome LACUBE", date: 2026-12-20, status: closed, resolution: "Plan revised (Q-rangemsg-01): C004-T-027 steps 7-8 put into the conductor's range line, the phase skills and the correction path that the range, or no recorded change, is a message of its own before any Agent call; one more re-probe of C004-TS-133 and C004-TS-134 within 1.00 USD, no third fix round; G3 approved 2026-12-20 (08f9d0b1)", closed_at: 2026-12-20 }
+  - { id: D-006, ref: C004-REQ-114, summary: "After three fix rounds (D-004, D-005) the conductor runs sdd estimate before the first dispatch but writes no message in between in all four re-probes (evidence 2b2b2e05); C004-TS-133, C004-TS-134 and C004-TS-147 ask for a conductor message that the model does not write", reporter: "Jerome LACUBE", date: 2026-12-20, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-004 — Cost and token efficiency
@@ -49,6 +50,8 @@ waivers: []
 | 2026-12-19 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-20 | G3 (plan) | **Revise** | "D-005" | none | unavailable |
 | 2026-12-20 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-20 | G2 (spec) | **Revise** | "D-006" | none | unavailable |
+| 2026-12-20 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

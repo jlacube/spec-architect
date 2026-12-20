@@ -98,7 +98,8 @@ reading off, steps 2 and 4 are skipped and no transcript path is resolved (C004-
   "appended": n, "entries": [<C004-IF-002 entry>], "open_window": {…} | null, "unassigned": {…} | null }`.
 - `estimate`: `Range <phase> (<profile>, <kind>): total <lo> – <hi> · cache reads <lo> – <hi> · output <lo> – <hi> ·
   working time <lo> – <hi> · <n> changes` (`1 change` for one), with ` · few data` appended for one or two changes, or `Range <phase>
-  (<profile>, <kind>): no recorded change`; then, under its condition, `Measured (open window since <time>): total <v> ·
+  (<profile>, <kind>): no recorded change`; then always `Compare: README, section "<heading>"`, the heading of the README
+  section of C004-TS-144 (C004-REQ-121; Q-rangeshown-01, D-006); then, under its condition, `Measured (open window since <time>): total <v> ·
   cache reads <v> · output <v> · working time <v>`, with ` · above the top of the range` appended when the measured total
   is above the top total. `--json`: `{ "phase", "profile", "kind", "changes": n, "label": null|"few data"|"no recorded
   change", "range": { "total": [lo, hi], "cache_reads": [lo, hi], "output": [lo, hi], "working_time": [lo, hi] } | null,

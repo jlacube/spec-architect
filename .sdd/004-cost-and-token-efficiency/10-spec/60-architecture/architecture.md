@@ -121,8 +121,8 @@ transcripts again, and ranges, profile baselines, thresholds and pass lines are 
   thresholds of C004-NFR-101 to C004-NFR-103; the post-gate error count against the pass line (C004-IF-005 §1). Holds the
   baseline changes per profile (full `CHG-007`; lite `CHG-005`, `CHG-006`) as constants beside the thresholds; baseline
   entries of other changes count in ranges only. Reads no transcript for a range, a profile baseline, a threshold or a
-  pass line: only the record and the `change.md` files
-- **Realizes:** C004-REQ-112, C004-REQ-113, C004-REQ-116, C004-REQ-117, C004-REQ-118, C004-REQ-313, C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-301
+  pass line: only the record and the `change.md` files. Its output names the README comparison section (C004-REQ-121)
+- **Realizes:** C004-REQ-112, C004-REQ-113, C004-REQ-116, C004-REQ-121, C004-REQ-117, C004-REQ-118, C004-REQ-313, C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-301
 - **Interfaces:** C004-IF-001, C004-IF-005
 - **Depends on:** C004-COMP-006, C004-COMP-008
 - **Owned data:** none (reads the record and the `change.md` of each change)
@@ -154,15 +154,16 @@ transcripts again, and ranges, profile baselines, thresholds and pass lines are 
 - **Name:** `plugins/architect/agents/sdd-conductor.md`; skills `phase-ideation`, `phase-spec`, `phase-plan`, `interview-protocol`
 - **Status:** modified
 - **Responsibility:** as before, plus, inside the existing Step 1 to Step 8 and the preload list (C004-CON-03): state the
-  range before the first dispatch of a phase or revision, marked as measured on Claude Code on other hosts, with the README
-  comparison section; run `sdd estimate` at the end of each step and tell P-01 once per window when the top is passed;
+  run `sdd estimate` before the first dispatch of a phase or revision, so that its printed range, which names the README
+  comparison section, is in the session (Q-rangeshown-01), and mark a range it states as measured on Claude Code on other
+  hosts; run `sdd estimate` at the end of each step and tell P-01 once per window when the top is passed;
   record the review baseline before each critique; dispatch a fix round in one turn with an input pack per dispatch; ask a
   round's questions together after its last hand-back; apply the round budget; run `sdd check` instead of dispatching the
   auditor; dispatch later fix rounds and alignments to one author with leave to edit every file of the phase: the conductor
   itself in `00-ideation`, `sdd-spec-writer` in `10-spec`, `sdd-planner` in `20-plan`, each with its own preloaded skills,
   the brief carrying the pack and the findings' fixes; no agent, skill or tool is added (C001-REQ-217 unchanged); an ADR of
   `20-plan` records this choice
-- **Realizes:** C004-REQ-114, C004-REQ-115, C004-REQ-116, C004-REQ-121, C004-REQ-201, C004-REQ-202, C004-REQ-203, C004-REQ-204, C004-REQ-207, C004-REQ-208, C004-REQ-209, C004-REQ-211, C004-REQ-212, C004-REQ-501, C004-REQ-502
+- **Realizes:** C004-REQ-114, C004-REQ-115, C004-REQ-116, C004-REQ-201, C004-REQ-202, C004-REQ-203, C004-REQ-204, C004-REQ-207, C004-REQ-208, C004-REQ-209, C004-REQ-211, C004-REQ-212, C004-REQ-501, C004-REQ-502
 - **Interfaces:** C004-IF-001, C004-IF-004, C004-IF-005
 - **Depends on:** C004-COMP-001, C004-COMP-011, C004-COMP-012, C004-COMP-013
 - **Owned data:** none (ideation files, as before)

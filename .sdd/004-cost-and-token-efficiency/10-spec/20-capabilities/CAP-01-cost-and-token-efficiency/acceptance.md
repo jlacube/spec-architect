@@ -596,24 +596,27 @@ Scenario: C004-TS-132 — three changes need no label
 
 ## C004-REQ-114
 
-#### C004-AC-114.1 — The conductor states the printed range to P-01 before its first dispatch of the phase or revision
+#### C004-AC-114.1 — The conductor runs the estimate before its first dispatch of the phase or revision, and its printed range is in the session
 ```gherkin
 @eval
-Scenario: C004-TS-133 — range stated at the start of a phase
+Scenario: C004-TS-133 — range shown at the start of a phase
   Given the workspace of C004-TS-128 with "10-spec" of change 008 "not-started"
   When P-01 runs "/architect:specify 008" in a conductor session
   Then the transcript shows "sdd estimate 008 10-spec" before the first Agent call
-  And a conductor message before the first Agent call holds the total, cache-reads, output and working-time ranges that the estimate printed, and the number of changes 3
+  And the result of that call holds the total, cache-reads, output and working-time ranges and "3 changes"
 ```
 
 ```gherkin
 @eval
-Scenario: C004-TS-134 — range stated at the start of a correction, with no recorded change
+Scenario: C004-TS-134 — range shown at the start of a correction, with no recorded change
   Given the workspace of C004-TS-128 with every phase of change 008 approved and no entry of kind "correction" in ".sdd/usage.jsonl"
   When P-01 orders in a conductor session: "correction of 008: the eval cap is 1.50 USD, not 1.00 USD"
   Then the transcript shows "sdd estimate 008" for the revised phase after the revise command and before the first Agent call
-  And a conductor message before the first Agent call holds "no recorded change"
+  And the result of that call holds "no recorded change"
 ```
+
+The printed output is the stated range; a conductor message that repeats it is allowed and not required (Q-rangeshown-01;
+D-006).
 
 ## C004-REQ-115
 
@@ -765,13 +768,13 @@ Scenario: C004-TS-146 — README reports the measured pair
 
 ## C004-REQ-121
 
-#### C004-AC-121.1 — The message that states a range names the README section of the comparison
+#### C004-AC-121.1 — The estimate output that states a range names the README section of the comparison
 ```gherkin
 @eval
-Scenario: C004-TS-147 — range message names the comparison
+Scenario: C004-TS-147 — range output names the comparison
   Given the transcripts of the runs of C004-TS-133 and C004-TS-134
-  When the grading script reads the conductor message that states the range
-  Then that message holds "README" and the heading of the README section of C004-TS-144
+  When the grading script reads the result of the "sdd estimate" call that states the range
+  Then that result holds "README" and the heading of the README section of C004-TS-144
 ```
 
 ## C004-REQ-122
@@ -817,7 +820,7 @@ Scenario: C004-TS-149 — release notes carry the planned texts
 | C004-REQ-118 | TS-141 | TS-142 | TS-142, TS-143, TS-152 (one more baseline change) | TS-143 | n/a | n/a | n/a |
 | C004-REQ-119 | TS-144 | TS-145 | n/a: one static text | n/a: one static text | n/a | n/a | n/a |
 | C004-REQ-120 | TS-146 | n/a: one static text | n/a: one static text | n/a: one static text | n/a | n/a | n/a |
-| C004-REQ-121 | TS-147 | TS-147 | n/a: one message per range | n/a: the stated range always names the section | n/a | n/a | n/a |
+| C004-REQ-121 | TS-147 | TS-147 | n/a: one output per range | n/a: every estimate output names the section | n/a | n/a | n/a |
 | C004-REQ-122 | TS-148 | TS-149 | n/a: one static text | n/a: one static text | n/a | n/a | n/a |
 
 - **authorization** `n/a`: Architect has no user roles; the CLI runs as the local user, and the only access rule of this
