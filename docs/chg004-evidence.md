@@ -597,3 +597,24 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
   C004-TS-134 transcript, `sdd estimate 008 10-spec` follows `sdd change revise 008 10-spec --kind correction` and its result
   holds "no recorded change". Both come before the first Agent call
 - **Spend of the task after D-004:** 0.7947 + 0.8318 = 1.6265 USD notional over 4 sessions; steps 9 and 10 cost nothing
+
+## Counted runs: re-review after a fixed blocker or major, rows 1 to 3 (C004-T-032; C004-DOD-004, C004-DOD-010)
+
+- **Rows:** `C004-TS-201-n0-blocker`, `C004-TS-201-n0-major` and `C004-TS-201-n1-major` of `evals/chg004/C004-TS-201.eval.mjs`,
+  three counted runs each (strategy §1 rule 7), on the final texts. Session cap 0.50 USD (the default; no exception row);
+  task limit 5 USD
+- **Final texts:** the counted runs start after the last text change of C004-T-027 (`fc58777f`, conductor texts; `6e652baa`,
+  bundle). Each call runs on a clean tree (`git status --porcelain -- src tests plugins scripts evals bench docs package.json
+  .sdd/004-cost-and-token-efficiency` empty). So the result files and this table are committed after each call, before the
+  next one
+- **Runner call:** `node evals/harness/run.mjs evals/chg004/C004-TS-201.eval.mjs --tier dev --runs 3 --only <row> --auth
+  subscription --label c004-t032 --task C004-T-032`, one call per row. Before each call, `node evals/harness/task-spend.mjs
+  --label c004-t032 --task C004-T-032 --limit 5 --next-cap 0.50` said `next session: start`, and the same check with
+  `--next-cap 1.50` (three sessions of 0.50 USD) did too. Auth `subscription`: the costs are notional
+- **Change total (rule 5):** before the first call, the eval sessions of CHG-004 sum to 11.9474 USD notional over 28 sessions,
+  under the 75 USD of C004-OA-004
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
