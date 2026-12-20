@@ -794,3 +794,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 
 | Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json` | C004-TS-213-second-fix | 1 | C004-T-037 | subscription | 0.5000 | 0.1799 | pass | 0.1799 |
+| 2 | `evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json` | C004-TS-213-second-fix | 2 | C004-T-037 | subscription | 0.5000 | 0.1572 | pass | 0.3371 |
+| 3 | `evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json` | C004-TS-213-second-fix | 3 | C004-T-037 | subscription | 0.5000 | 0.1756 | pass | 0.5127 |
