@@ -185,3 +185,18 @@ change would start new counted runs of every conductor case (`10-strategy.md` ru
 - **Sources:** implementer report of 2026-12-21 12:35; `evals/chg004/C004-TS-503.eval.mjs`; C004-TS-503
 - **Answer:** Fix case, 3 new runs (Recommended)
 - **Extracted instructions:** none
+
+## Round 12 — 2026-12-21
+
+Asked in one round with Q-ts219cap-01 (`../10-spec/questions-log.md` round 10; G2 `d2bad463`), applied here to rule 2 and
+C004-T-044.
+
+### Q-capgrade-01 — How does a session that ends at its cap count?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** C004-T-044 is blocked: all ten regression sessions passed their assertions, but the regression evals `TS-622` (0.5624 USD) and `TS-815` (0.5065 USD) ended at their cap, a failed run by the old wording of rule 2. The plan applied the rule unevenly: C004-T-038 counted two capped C004-TS-136 sessions as passed (the graded estimate came before the cap), C004-TS-503 counted as failed (the cap cut off the graded re-review), and 0.1.1 counted the two regression cases as passed. The answer also sets the grading of C004-T-045 to C004-T-047.
+- **Options:**
+  1. Pass if graded first (Recommended) — a capped session passes when every graded event came before the cap and its assertions hold; it fails when the cap cut off a graded event; rule 2 reworded; C004-T-044 done.
+  2. Capped is failed — rule 2 as written: `TS-622` and `TS-815` fail with no rerun and go to P-01 as waivers; C004-TS-136 of C004-T-038 falls to 1 of 3.
+- **Sources:** implementer report of 2026-12-21 20:00; C004-T-044 evidence `c918f8f3`, report `bb566cca`
+- **Answer:** Pass if graded first (Recommended)
+- **Extracted instructions:** none

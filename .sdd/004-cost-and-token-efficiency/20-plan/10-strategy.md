@@ -80,8 +80,10 @@ the final implementation commit, the release 0.2.0 (Q-release-02, C004-OA-004) a
    C004-T-022 (limit 8 USD, cap 1.50 USD, one session per call). A call of N sessions starts only while the sum plus
    N × 0.50 USD stays at or under 5 USD (C004-ADR-005 item 3; C004-NFR-104; C004-DOD-010). No session above 0.50 USD starts
    outside the pair: no call passes `--cap-exception`, no row runs whose session cap in `evals/harness/caps.mjs` is above
-   0.50 USD, and a session that ends at its cap is a failed run under rule 4, never replaced by a rerun at a higher cap
-   (C004-NFR-104, which P-01 keeps).
+   0.50 USD, and no session is rerun at a higher cap (C004-NFR-104, which P-01 keeps). A session that ends at its cap
+   passes when every event its grader reads came before the cap and its assertions hold; it is a failed run under rule 4
+   when the cap cut off an event that its grader reads (Q-capgrade-01, `questions-log.md` round 12). A lower session cap
+   set by a case file stands (Q-ts219cap-01).
 3. After each call the script's table goes into `docs/chg004-evidence.md`, failed, repeated and ledger-only sessions included,
    before the next call (C004-DOD-010).
 4. **Stop.** A counted run that fails is recorded in the table, and the case's remaining counted runs go on. The task is set

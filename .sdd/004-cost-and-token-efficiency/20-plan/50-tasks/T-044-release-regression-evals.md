@@ -42,8 +42,8 @@ bind it.
    `TS-206`, `TS-208`, `TS-211`, `TS-212`, `TS-622`, `TS-815`, `TS-817-stop`, `TS-817-specify`). The first session of `toy-g3`
    of that pattern is not run: its cap exception gives 6.00 USD and C004-NFR-104 allows no cap above 0.50 USD in CHG-004 outside
    the planted-defect pair (Q-toyg3-01). Record it in `docs/release-0.2.0-evidence.md` as left out, with that reason. Run any other
-   row only when its session cap is 0.50 USD, and pass no `--cap-exception`: a session that ends at its cap is a failed run,
-   not replaced by a rerun at a higher cap (`10-strategy.md` §1 rule 2).
+   row only when its session cap is at most 0.50 USD, and pass no `--cap-exception`. A session that ends at its cap is
+   graded as `10-strategy.md` §1 rule 2 says (Q-capgrade-01) and is never rerun at a higher cap.
 2. Before each call run `node evals/harness/task-spend.mjs --label c004-t044 --task C004-T-044 --limit 5 --next-cap 0.50`;
    copy the table after each call.
 3. A failed regression eval is not rerun here: the task is set `blocked` with its result file and the conductor takes it to P-01.
@@ -56,5 +56,6 @@ bind it.
 
 ## Done when
 
-- [ ] Each of the ten sessions ran once at `caps.usd` 0.50; `toy-g3` is recorded as left out with the reason of Q-toyg3-01
+- [ ] Each of the ten sessions ran once at `caps.usd` of at most 0.50 (TS-219-claude-code at the 0.35 of its case file,
+      Q-ts219cap-01), and the evidence names for each capped session whether its graded events came before the cap; `toy-g3` is recorded as left out with the reason of Q-toyg3-01
 - [ ] Every session stands in the table and the task sum is at most 5 USD
