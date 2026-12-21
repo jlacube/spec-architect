@@ -1508,3 +1508,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 2 | `evals/results/c004-t044-TS-219-claude-code-2026-12-21T18-59-05-343Z.json` | TS-219-claude-code | 1 | C004-T-044 | subscription | 0.3500 | 0.2223 | pass | 0.5510 |
 | 3 | `evals/results/c004-t044-TS-206-2026-12-21T19-00-53-982Z.json` | TS-206 | 1 | C004-T-044 | subscription | 0.5000 | 0.3637 | pass | 0.9148 |
 | 4 | `evals/results/c004-t044-TS-208-2026-12-21T19-01-54-974Z.json` | TS-208 | 1 | C004-T-044 | subscription | 0.5000 | 0.2981 | pass | 1.2128 |
+| 5 | `evals/results/c004-t044-TS-211-2026-12-21T19-02-52-812Z.json` | TS-211 | 1 | C004-T-044 | subscription | 0.5000 | 0.2784 | pass | 1.4912 |
