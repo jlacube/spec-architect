@@ -1591,3 +1591,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 5 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-01-55-119Z.json` | notroute-critic-01 | 1 | C004-T-045 | subscription | 0.50 | 0.0777 | pass | pass | — | 1.0856 |
 | 6 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-02-33-495Z.json` | notroute-options-analyst-01 | 1 | C004-T-045 | subscription | 0.50 | 0.1495 | pass | pass | — | 1.2351 |
 | 7 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-04-38-355Z.json` | route-architect-01 | 1 | C004-T-045 | subscription | 0.50 | 0.0959 | fail: timed out after 120s | pass (re-graded, timed out) | — | 1.3310 |
+| 8 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-06-44-167Z.json` | route-architect-02 | 1 | C004-T-045 | subscription | 0.50 | 0.3871 | pass | pass | — | 1.7180 |
