@@ -172,3 +172,16 @@ change would start new counted runs of every conductor case (`10-strategy.md` ru
 - **Sources:** implementer report of 2026-12-21 10:10 (its options 1 to 3); C004-T-039 report `8a14c906`
 - **Answer:** Both in T-039 (Recommended)
 - **Extracted instructions:** none
+
+## Round 11 — 2026-12-21
+
+### Q-ts503-01 — What happens to C004-TS-503 after its 10-run check stopped at 8 of 10 at most?
+- **Blocking:** yes · **Material:** no · **Candidates considered:** 4
+- **Why it matters:** C004-T-039 is blocked (rule 4; evidence `2fc3b584`). Both failures of C004-TS-503 (C004-T-036 run 1, C004-T-039 session 14) reached the 0.50 USD cap on a path with an interview of P-01 on CR-1 and an alignment, after the second `sdd review-baseline` and before the re-review critic; passing runs cost 0.33–0.46 USD. C004-TS-205 reached 9 of 10. 1.866 USD left in the task.
+- **Options:**
+  1. Fix case, 3 new runs (Recommended) — CR-1 in the case's critic report states the exact fix, so nothing calls for asking P-01; 3 new counted runs, at most 1.50 USD, in C004-T-039; fewer than 3 of 3 goes to P-01 as a waiver.
+  2. Waive at the DoD — record 8 of 10 with the cause as P-01's answer; no further spend.
+- **Rejected:** a higher session cap — C004-NFR-104, which P-01 keeps, and rule 2 forbid it; a second 10-run check of the same case — 7 of 7 again for about 3.5 USD with the same risk.
+- **Sources:** implementer report of 2026-12-21 12:35; `evals/chg004/C004-TS-503.eval.mjs`; C004-TS-503
+- **Answer:** Fix case, 3 new runs (Recommended)
+- **Extracted instructions:** none

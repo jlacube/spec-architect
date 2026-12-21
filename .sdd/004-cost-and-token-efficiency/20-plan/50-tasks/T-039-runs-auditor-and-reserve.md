@@ -30,6 +30,7 @@ session.** The rules of `10-strategy.md` §1, "Paid runs", bind it. More than on
 |---|---|---|
 | add | `evals/results/` | the result files labelled `c004-t039` |
 | modify | `docs/chg004-evidence.md` | session table of C004-DOD-010; runs of C004-TS-222; the 10-run check, if any, with its nine-of-ten result |
+| modify | `evals/chg004/C004-TS-503.eval.mjs`, and its rows in `tests/unit/evals/chg004-round-cases.test.ts` if they move (Q-ts503-01) | the critic stand-in's CR-1 states the exact change it requires (the sentence that the spec-writer stand-in writes), so that nothing in the finding calls for a decision of P-01; the round fixture and the other cases stay unchanged |
 
 ## Preconditions
 
@@ -48,6 +49,12 @@ session.** The rules of `10-strategy.md` §1, "Paid runs", bind it. More than on
    C004-TS-503, both in this task, under steps 1 and 3. When the script no longer says `start` before C004-TS-503 has its
    seven sessions, stop, record the sessions run, set this task `blocked` and report to the conductor, who takes the result
    to P-01. A check that can no longer reach 9 of 10 stops early (rule 4) and its result also goes to P-01.
+   **After Q-ts503-01** (`questions-log.md` round 11: C004-TS-503 stopped at 8 of 10 at most; both failures were sessions
+   that reached the cap on a path with an interview of P-01 on CR-1 and an alignment, before the re-review): fix the case as
+   the Targets row of Q-ts503-01 says, run its grader tests and the full check, and commit. The 14 sessions run so far stay
+   in the table; the failed check is recorded as such. Then run C004-TS-503 three times on the fixed case, one session per
+   call, under steps 1 and 3 (3 × 0.50 USD fits the 1.866 USD left). 3 of 3: the case meets its floor. Fewer: stop by
+   rule 4, set this task `blocked` and report to the conductor, who takes the result to P-01 as a proposed waiver.
 4. Commit the result files and the evidence.
 5. Make the demo run of C004-M-07 and record it.
 
