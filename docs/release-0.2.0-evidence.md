@@ -67,3 +67,11 @@ in `docs/chg004-evidence.md`, section C004-T-045.
 
 The 21 routing cases that C004-T-045 did not run, one run each, in the same way, label `c004-t046`. The per-session table
 is in `docs/chg004-evidence.md`, section C004-T-046.
+
+- **Result:** 21 of 21 runs pass after re-grade.
+  - 10 runs pass raw.
+  - 11 runs timed out at 120 s and re-grade as a pass.
+- No run reached its 0.50 USD ceiling.
+- **Sum:** 3.0922 USD notional over 21 sessions (limit 5 USD).
+- **Routing suite over 42 runs:** 42 of 42 pass after re-grade (100 %), against the floor of at least 90 % of DOD-G-01.
+  Raw, before re-grade: 27 of 42. Every raw failure was the 120 s timeout alone.

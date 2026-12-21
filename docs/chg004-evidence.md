@@ -1658,3 +1658,25 @@ The session tables of each task above, extended after each call; sums from `eval
 | 19 | `evals/results/c004-t046-plugin-eval-architect-2026-12-21T22-51-38-326Z.json` | route-test-designer-01 | 1 | C004-T-046 | subscription | 0.50 | 0.0848 | fail: timed out after 120s | pass (re-graded, timed out) | — | 2.6225 |
 | 20 | `evals/results/c004-t046-plugin-eval-architect-2026-12-21T22-53-33-911Z.json` | route-test-designer-02 | 1 | C004-T-046 | subscription | 0.50 | 0.3894 | pass | pass | — | 3.0119 |
 | 21 | `evals/results/c004-t046-plugin-eval-architect-2026-12-21T22-55-39-958Z.json` | route-test-designer-03 | 1 | C004-T-046 | subscription | 0.50 | 0.0803 | fail: timed out after 120s | pass (re-graded, timed out) | — | 3.0923 |
+
+### Result: 21 of 21 after re-grade; ratio over 42 runs 100 %
+
+- **Verdicts:**
+  - 10 runs pass raw.
+  - 11 runs fail raw only on the 120 s timeout, and each re-grades as a pass from its kept trace: `notroute-planner-01`,
+    `notroute-spec-writer-01`, `route-options-analyst-01`, `-02`, `route-planner-01`, `-02`, `route-spec-writer-01`,
+    `-02`, `-03`, `route-test-designer-01` and `-03`.
+  - No run failed for another reason.
+- **Ceiling:** `partial_reason` is null in all 21 result files, so no run reached its 0.50 USD ceiling. The most costly run
+  was `route-test-designer-02`, at 0.3894 USD.
+- **Ratio over the 42 runs (step 2):**
+  - 42 of 42 pass after re-grade (100 %), against the floor of at least 90 % of DOD-G-01.
+  - Raw, before re-grade: 27 of 42.
+  - All 15 runs that failed raw failed on the timeout alone. The same pattern is recorded for 0.1.0 in
+    `docs/release-0.1.0-evidence.md` §4.1: the session waits for its routed subagent when the 120 s timeout ends it.
+- **Sum of the task:** 3.0922 USD notional over 21 sessions (limit 5 USD), as `task-spend.mjs` prints it after the last
+  call. The "Sum after it" column reads 3.0923 because each row added the call's cost to the rounded sum printed before the
+  call.
+- **CHG-004 total:** 42.8477 USD notional over 163 sessions (rule 5: 75 USD).
+- **Check:** `npm run check` passed (run c4t044) on the same code. Since then only `docs/`, `.sdd/` status files and the new
+  result files changed.
