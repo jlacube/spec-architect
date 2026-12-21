@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-20T17:27:35.586Z",
+  "generated_at": "2026-12-21T05:51:12.419Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -127,14 +127,14 @@
       "type": "AC",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
       "line": 638,
-      "title": "With usage reading on, the conductor tells P-01 once per window that the measured total passed the stated top",
-      "content_hash": "sha256:b8889330b4422e89b37a9b7c6765f3a312f7507d9007915df4efaee1c7a5de99"
+      "title": "With usage reading on, the estimate output at the end of a step tells P-01 that the measured total passed the stated top",
+      "content_hash": "sha256:181ab305f60fb4b6326f86fb32fb31a926027d48763164e96c262c71c9fa756b"
     },
     {
       "id": "C004-AC-117.1",
       "type": "AC",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 659,
+      "line": 661,
       "title": "With usage reading on and baseline entries of the profile, the G3 summary shows total, working time and `sdd` calls against their thresholds",
       "content_hash": "sha256:c7ee8dfc2dae27bc8725bb25917c5a2a570d5fa5834fe3300a1f68c5471c1565"
     },
@@ -142,7 +142,7 @@
       "id": "C004-AC-118.1",
       "type": "AC",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 706,
+      "line": 708,
       "title": "With baseline entries of the profile, the G3 summary shows the post-gate error count beside the pass line",
       "content_hash": "sha256:767a2330544c058481ea348ee9657005a6798b78e9cbf0e6748ff23e04f324ad"
     },
@@ -150,7 +150,7 @@
       "id": "C004-AC-119.1",
       "type": "AC",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 738,
+      "line": 740,
       "title": "The README compares the tokens of planning with Architect and of a plain session, with sources and their limits",
       "content_hash": "sha256:b35dd8dff73b635f4b34e60fef6451e150233c49c1c3ce15496b559e2aa368ac"
     },
@@ -158,7 +158,7 @@
       "id": "C004-AC-120.1",
       "type": "AC",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 759,
+      "line": 761,
       "title": "The README reports the measured pair with both totals, both working times and the differences, as one example",
       "content_hash": "sha256:416765d3f2de139e1b99329f9665e3fa06a036fe8cc43df593262b122e9a233d"
     },
@@ -166,7 +166,7 @@
       "id": "C004-AC-121.1",
       "type": "AC",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 771,
+      "line": 773,
       "title": "The estimate output that states a range names the README section of the comparison",
       "content_hash": "sha256:b4197dbefae7fdb454857749bf002914f18e1fb33d29c703b72836fe8d100666"
     },
@@ -174,7 +174,7 @@
       "id": "C004-AC-122.1",
       "type": "AC",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 782,
+      "line": 784,
       "title": "The next release notes contain the notes of CHG-004, CHG-006 and CHG-007",
       "content_hash": "sha256:1724ec915485fb997264b91ee34ff5cfdeaa789e28b7825eec86ad6ca424aeca"
     },
@@ -692,13 +692,13 @@
       "file": "10-spec/60-architecture/architecture.md",
       "line": 153,
       "title": "Conductor and phase skills",
-      "content_hash": "sha256:b248214c281e3bd7d9263d1ea37af87a0fd2f0c4440d0ca4dfe2546ee332258f"
+      "content_hash": "sha256:1f46f0943a3de80d3992faab957453ba9f224063758218f0f999afb768aa26da"
     },
     {
       "id": "C004-COMP-011",
       "type": "COMP",
       "file": "10-spec/60-architecture/architecture.md",
-      "line": 172,
+      "line": 173,
       "title": "Gate protocol and revise command",
       "content_hash": "sha256:4b4cf41838fd4b2f4c21978d3a75c842e0bbe067733d202f0bf10b6762100845"
     },
@@ -706,7 +706,7 @@
       "id": "C004-COMP-012",
       "type": "COMP",
       "file": "10-spec/60-architecture/architecture.md",
-      "line": 189,
+      "line": 190,
       "title": "Critic and critique rubrics",
       "content_hash": "sha256:2bd8c04f533af67738976ba69e216033b7d017e281c09d3142968d82979ae0cb"
     },
@@ -714,7 +714,7 @@
       "id": "C004-COMP-013",
       "type": "COMP",
       "file": "10-spec/60-architecture/architecture.md",
-      "line": 201,
+      "line": 202,
       "title": "Author agents and sdd-conventions",
       "content_hash": "sha256:6b04de20902a047803e11bda73ef4d88c9c632109c1b441448145e01ccd1bcd6"
     },
@@ -722,7 +722,7 @@
       "id": "C004-COMP-014",
       "type": "COMP",
       "file": "10-spec/60-architecture/architecture.md",
-      "line": 214,
+      "line": 215,
       "title": "Auditor agent",
       "content_hash": "sha256:b32b70dbe9a916a7142bad462d698fd76e04a65b1c6d55e1eb9a96a8ee4afaba"
     },
@@ -730,7 +730,7 @@
       "id": "C004-COMP-015",
       "type": "COMP",
       "file": "10-spec/60-architecture/architecture.md",
-      "line": 225,
+      "line": 226,
       "title": "Constitution template",
       "content_hash": "sha256:35e4e8b66a282f3faf057dfec5fa7da0a24faa1141e9cf46c5e8c452ecfc2323"
     },
@@ -738,7 +738,7 @@
       "id": "C004-COMP-016",
       "type": "COMP",
       "file": "10-spec/60-architecture/architecture.md",
-      "line": 236,
+      "line": 237,
       "title": "User documentation and release notes",
       "content_hash": "sha256:3b5e0ab52103f56f1e8290e0a981c59ce56781a5cc29d381b0880762160f9356"
     },
@@ -746,7 +746,7 @@
       "id": "C004-COMP-017",
       "type": "COMP",
       "file": "10-spec/60-architecture/architecture.md",
-      "line": 248,
+      "line": 249,
       "title": "Critic evals and cap exceptions",
       "content_hash": "sha256:7788b0d9b26f0f107d840fea9aa4e5df422feef09b2474bd0a86e10cd98f7797"
     },
@@ -1707,8 +1707,8 @@
       "type": "REQ",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/requirements.md",
       "line": 149,
-      "title": "One notice when the top is passed",
-      "content_hash": "sha256:14e193a5a60ba524ca7fe80f8f813fd123036805cc58b02ccd5cc5879b54922c"
+      "title": "Notice when the top is passed",
+      "content_hash": "sha256:2010658eb5e191cff33e7eaa2d838daa019d7e8c2dd35883d2f60e6a1027e1c7"
     },
     {
       "id": "C004-REQ-117",
@@ -2567,7 +2567,7 @@
       "line": 1,
       "title": "Range rules in the conductor",
       "content_hash": "sha256:a4c21529810ae0451582968dd5cd40bad81186fe5876f183f2ce07c5c51f414d",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-028",
@@ -2612,7 +2612,7 @@
       "line": 1,
       "title": "Counted runs: re-review after a fixed blocker or major, rows 1 to 3 (cap 5 USD)",
       "content_hash": "sha256:19ddfdbc782f4c3bcc10ad28653ee450a15cb7c8bdd6400353a5c95cd4969ae9",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-033",
@@ -2621,7 +2621,7 @@
       "line": 1,
       "title": "Counted runs: re-review row 4 and the budget after two re-reviews, rows 1 and 2 (cap 5 USD)",
       "content_hash": "sha256:f013b65705e7312163c74befbac3641d987a0d8919977a9aee8c98b1009aa7c9",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-034",
@@ -2630,7 +2630,7 @@
       "line": 1,
       "title": "Counted runs: budget after two re-reviews, rows 3 and 4, and the first minor-only row (cap 5 USD)",
       "content_hash": "sha256:c8452f0095c792cd424745c33018c494860feb5708e65f1328b00df7b7771e75",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-035",
@@ -2639,7 +2639,7 @@
       "line": 1,
       "title": "Counted runs: minor-only and empty fix rounds, and a minor fixed once (cap 5 USD)",
       "content_hash": "sha256:2130d81bee8d92159b377ed87ed4e8d079f46899110131197d11ceeb2c5f54f3",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-036",
@@ -2648,7 +2648,7 @@
       "line": 1,
       "title": "Counted runs: open findings at G2, one fix round per turn, review baseline before a critique (cap 5 USD)",
       "content_hash": "sha256:a39b4df71baba1af3725fbd284fbed2d3c7f712f07133ad72de3038efc73ca4a",
-      "status": "todo"
+      "status": "blocked"
     },
     {
       "id": "C004-T-037",
@@ -2657,7 +2657,7 @@
       "line": 1,
       "title": "Counted runs: one author after the first fix round, three rows (cap 5 USD)",
       "content_hash": "sha256:02815c97440ba003aa599ed92a2f0be4dcdf299e4eb70fb8b6b0aa4805e6d5bb",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-038",
@@ -4656,8 +4656,8 @@
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
       "line": 641,
-      "title": "one notice when the top is passed",
-      "content_hash": "sha256:0986841bbea1701f875a9ef714c9b83b8b382031f87a519df90472a9c52590a6"
+      "title": "notice when the top is passed",
+      "content_hash": "sha256:40988e9c00346d012d4f0c0ce533609bd9303d066d7f6dfbb1a9af317289252b"
     },
     {
       "id": "C004-TS-137",
@@ -4665,13 +4665,13 @@
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
       "line": 650,
       "title": "the notice rule depends on usage reading",
-      "content_hash": "sha256:c333dd78cbdecb6f78ee036dc96421252ed0970b28ce911ac75b0ab599820be6"
+      "content_hash": "sha256:a9418668c09245158ba24532d294a70bfcfec8d0c0d2d1b5195b8f93a1b622a8"
     },
     {
       "id": "C004-TS-138",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 661,
+      "line": 663,
       "title": "target line of a full change",
       "content_hash": "sha256:c025c2b8296e8335afa541c2a15f27f472a46a15ffc6c442bb2131a4dbb4eedc"
     },
@@ -4679,7 +4679,7 @@
       "id": "C004-TS-139",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 671,
+      "line": 673,
       "title": "target line of a lite change uses the mean of its baseline changes",
       "content_hash": "sha256:82f1dc0f0676b1d8a08be99967af622fac8b906a664910ed381f72ef7c18b199"
     },
@@ -4687,7 +4687,7 @@
       "id": "C004-TS-140",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 692,
+      "line": 694,
       "title": "no target line outside its conditions",
       "content_hash": "sha256:35c585f5a35b4a5374fbf7175bcdfda284736775d7178c4c0fcbaf931f6aa18d"
     },
@@ -4695,7 +4695,7 @@
       "id": "C004-TS-141",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 708,
+      "line": 710,
       "title": "quality line of a lite change",
       "content_hash": "sha256:0e0cbae94c5abbccf045cd1ddf7ca5dc06acc72a6076870f40b4cb1ccb223e56"
     },
@@ -4703,7 +4703,7 @@
       "id": "C004-TS-142",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 716,
+      "line": 718,
       "title": "what counts as a post-gate error",
       "content_hash": "sha256:9b159fac95a1b51125a0a507ae387b8d2fd117ee7f39f67f1a58c81f7ccb1714"
     },
@@ -4711,7 +4711,7 @@
       "id": "C004-TS-143",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 730,
+      "line": 732,
       "title": "no quality line without baseline entries of the profile",
       "content_hash": "sha256:41b606537a18839516347754a341b439587233f88f5c1a3b26a67ec1a2ebaca7"
     },
@@ -4719,7 +4719,7 @@
       "id": "C004-TS-144",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 740,
+      "line": 742,
       "title": "README comparison cites its sources",
       "content_hash": "sha256:96c2b549cdff61b9dd5297bf551aeb161810f8073906556d6998db0882cba375"
     },
@@ -4727,7 +4727,7 @@
       "id": "C004-TS-145",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 749,
+      "line": 751,
       "title": "the comparison says what its sources say",
       "content_hash": "sha256:21aec4d7bcdd7d6febb32571bcb97aa914a6a12e61c0a6d123b9661bb633bde4"
     },
@@ -4735,7 +4735,7 @@
       "id": "C004-TS-146",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 761,
+      "line": 763,
       "title": "README reports the measured pair",
       "content_hash": "sha256:b98ec831d3e905371eb04ae881e1dd2646ada852880e0a90fbd41ab3d38701b0"
     },
@@ -4743,7 +4743,7 @@
       "id": "C004-TS-147",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 774,
+      "line": 776,
       "title": "range output names the comparison",
       "content_hash": "sha256:db2e26fe8b9fa7bee90abd3d293e167f0320fef9e35e6a153cd8af9e1865abed"
     },
@@ -4751,7 +4751,7 @@
       "id": "C004-TS-148",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 784,
+      "line": 786,
       "title": "release notes name the three changes",
       "content_hash": "sha256:0f496f731a0f3e642754804169b3fb69f324cc1005330673cc218e316b9af49c"
     },
@@ -4759,7 +4759,7 @@
       "id": "C004-TS-149",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 792,
+      "line": 794,
       "title": "release notes carry the planned texts",
       "content_hash": "sha256:a623d32dec3170b260d5793fd1d34737f2a098d20d621887bd6eaa4da23a9191"
     },
@@ -4783,7 +4783,7 @@
       "id": "C004-TS-152",
       "type": "TS",
       "file": "10-spec/20-capabilities/CAP-01-cost-and-token-efficiency/acceptance.md",
-      "line": 679,
+      "line": 681,
       "title": "one more baseline change leaves the target and quality lines unchanged",
       "content_hash": "sha256:fb036564381e20550e06d1504c1cb0e2bad4d6b3fa6e762a6ea60847f9ae1709"
     },
@@ -11616,6 +11616,11 @@
     {
       "from": "C004-REQ-116",
       "to": "C004-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C004-REQ-116",
+      "to": "C004-IF-001",
       "relation": "references"
     },
     {

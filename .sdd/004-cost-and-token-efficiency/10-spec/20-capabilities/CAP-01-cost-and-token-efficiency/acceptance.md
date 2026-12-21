@@ -635,24 +635,26 @@ Scenario Outline: C004-TS-135 — host packages mark the range
 
 ## C004-REQ-116
 
-#### C004-AC-116.1 — With usage reading on, the conductor tells P-01 once per window that the measured total passed the stated top
+#### C004-AC-116.1 — With usage reading on, the estimate output at the end of a step tells P-01 that the measured total passed the stated top
 ```gherkin
 @eval
-Scenario: C004-TS-136 — one notice when the top is passed
+Scenario: C004-TS-136 — notice when the top is passed
   Given the workspace of C004-TS-128 with usage reading on and "10-spec" of change 008 at step 3 of its phase, the range with the top 12,000,000 stated in the session
   And sample transcripts that put 12,500,000 tokens into the open 10-spec window of 008
   When the conductor completes steps 3 and 4 of the phase
-  Then exactly one conductor message tells P-01 that the measured total passed the top of 12,000,000
-  And that message comes after the end of step 3
+  Then the transcript shows "sdd estimate 008 10-spec" after the end of step 3
+  And the result of that call holds "above the top of the range"
 ```
 
 ```gherkin
 Scenario: C004-TS-137 — the notice rule depends on usage reading
   Given the conductor's shipped texts that state the range rules (the conductor agent and the skills it preloads)
   When the text test reads the rule on passing the top of the range
-  Then the rule states "once", "top" and "usage reading"
+  Then the rule states "end of each step", "top" and "usage reading"
   And it states that no notice is given while usage reading is off
 ```
+
+The printed output is the notice; a conductor message that repeats it is allowed and not required (Q-notice-01).
 
 ## C004-REQ-117
 
@@ -830,6 +832,6 @@ Scenario: C004-TS-149 — release notes carry the planned texts
   parallel dispatches (TS-119), a window opened by another main session during a turn (TS-162), an entry written by
   another main session between two prompts of a session (TS-165), overlapping windows of one change (TS-160), the single
   count of a request (TS-125), the
-  second baseline run (TS-151) and the single notice (TS-136).
+  second baseline run (TS-151) and the estimate repeated at each step end (TS-136).
 - **abuse** `n/a`: the inputs are P-01's own local transcripts, workspace files and shipped texts; no other party supplies
   them. Planted content (TS-113), a misplaced `yes` (TS-103) and a change named in passing (TS-156) are the abuse cases.

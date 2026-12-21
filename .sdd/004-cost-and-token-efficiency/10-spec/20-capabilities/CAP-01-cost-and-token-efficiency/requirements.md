@@ -146,11 +146,11 @@ Terms: `../../40-domain/glossary-delta.md`; entities: `../../40-domain/domain-mo
 - **Priority:** Should
 - **Acceptance:** C004-AC-115.1
 
-### C004-REQ-116 — One notice when the top is passed
+### C004-REQ-116 — Notice when the top is passed
 - **Delta:** ADDED
-- **Pattern:** complex
-- **Statement:** WHILE usage reading is on and a phase window is open, WHEN the measured total of that window first passes the top of the range stated for it, THE conductor SHALL tell P-01 so, once in that window.
-- **Rationale:** DEC-003; G-4. The conductor reads the total of the open window at the end of each phase step. Without usage reading there is no measured total, so no notice.
+- **Pattern:** state-driven
+- **Statement:** WHILE usage reading is on and a phase window is open, THE conductor SHALL run the estimate verb for that phase at the end of each phase step, so that its output, shown to P-01 in the session, tells P-01 when the measured total of the window is above the top of the range.
+- **Rationale:** DEC-003; G-4. The words `above the top of the range` in the estimate output are the notice (C004-IF-001, Output); they recur at each later step while the total stays above the top, in command output, not in a conductor message (Q-notice-01, `../../questions-log.md` round 9; same class as D-005 and D-006). Without usage reading the output holds no measured total, so no notice.
 - **Stories:** C004-US-104
 - **Priority:** Should
 - **Acceptance:** C004-AC-116.1

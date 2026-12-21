@@ -153,10 +153,11 @@ transcripts again, and ranges, profile baselines, thresholds and pass lines are 
 ### C004-COMP-010 — Conductor and phase skills
 - **Name:** `plugins/architect/agents/sdd-conductor.md`; skills `phase-ideation`, `phase-spec`, `phase-plan`, `interview-protocol`
 - **Status:** modified
-- **Responsibility:** as before, plus, inside the existing Step 1 to Step 8 and the preload list (C004-CON-03): state the
+- **Responsibility:** as before, plus, inside the existing Step 1 to Step 8 and the preload list (C004-CON-03):
   run `sdd estimate` before the first dispatch of a phase or revision, so that its printed range, which names the README
   comparison section, is in the session (Q-rangeshown-01), and mark a range it states as measured on Claude Code on other
-  hosts; run `sdd estimate` at the end of each step and tell P-01 once per window when the top is passed;
+  hosts; with usage reading on, run `sdd estimate` at the end of each step, whose printed output tells P-01 when the
+  top is passed (Q-notice-01);
   record the review baseline before each critique; dispatch a fix round in one turn with an input pack per dispatch; ask a
   round's questions together after its last hand-back; apply the round budget; run `sdd check` instead of dispatching the
   auditor; dispatch later fix rounds and alignments to one author with leave to edit every file of the phase: the conductor

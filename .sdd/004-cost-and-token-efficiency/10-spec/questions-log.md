@@ -276,3 +276,17 @@ Clarifying P-01's correction (conductor, inline analyses, unscored).
 - **Sources:** implementer report of 2026-12-20 13:20; D-004, D-005, D-006; C004-REQ-114, C004-REQ-121
 - **Answer:** Count the shown output (Recommended)
 - **Extracted instructions:** none. Consequence applied: C004-REQ-121 moves to the CLI output (`Compare: README, section "<heading>"`, `50-interfaces/sdd-cli-delta.md`), since that output is the stated range; C004-REQ-115 stays on the conductor texts (C004-TS-135).
+
+## Round 9 — 2026-12-21
+
+### Q-notice-01 — How does the notice of C004-REQ-116 work?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 5
+- **Why it matters:** C004-TS-136 graded a conductor message written between tool calls, the class that failed in D-005 and D-006; its single probe passed (C004-T-031). P-01 asked to raise the odds of the counted runs (2026-12-20: "ok for raising the odds, plan this when it makes sense versus what the implementer is doing at the moment"). `sdd estimate` already prints `above the top of the range` when the measured total is above the top (C004-IF-001, Output).
+- **Options:**
+  1. Output is the notice (Recommended) — the `above the top` line printed after a step counts as the notice; "once" is dropped (it repeats in tool output at each later step); no CLI change, only the spec, the conductor rule wording, its text test and the grader.
+  2. CLI prints it once — keeps "once": the CLI remembers that it already printed the notice in this window, so the read-only estimate verb has to write state; more code and tests.
+  3. Keep the message rule — undo this revision and run C004-T-038 as planned.
+- **Rejected:** a lenient grader that accepts either the message or the output — the requirement then means two things; the notice in the gate summary — the gate comes too late.
+- **Sources:** implementer report of 2026-12-21 01:10 (C004-T-027 done); C004-REQ-116, C004-TS-136, C004-TS-137; evidence of C004-T-031
+- **Answer:** Output is the notice (Recommended)
+- **Extracted instructions:** none.
