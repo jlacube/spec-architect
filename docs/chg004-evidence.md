@@ -810,7 +810,7 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
     and `FIXES.acceptance` of the round fixture, written through `files` as `handbackFile` supports. Then re-run the three
     counted runs of `C004-TS-210` and the three of `C004-TS-503` within this task's remaining 3.23 USD. No other case is
     affected: only `C004-TS-210` has reply-only hand-backs, `C004-TS-503` gives `files`, and the other round cases use none
-- **Sum so far:** 1.7735 USD notional over 6 sessions (limit 5 USD)
+- **Sum before step 4:** 1.7735 USD notional over 6 sessions (limit 5 USD)
 
 ### After Q-ts210-01: the case fixed, and the re-runs (step 4)
 
@@ -822,6 +822,25 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
   `tests/unit/evals/chg004-round-cases.test.ts` checks the two hand-back files; the grader is unchanged. Full check passed
 - The three earlier rows of `C004-TS-210` (sessions 4 to 6: one pass, two fails) stay in the table. Next come three counted runs of `C004-TS-210` on
   the fixed case and three of `C004-TS-503`, as sessions 7 to 12, under the same checks before each call
+
+### Result per case (C004-DOD-004)
+
+| Case | Result file | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-206` | `evals/results/c004-t036-C004-TS-206-2026-12-20T23-36-56-351Z.json` | runs 1 to 3 (sessions 1 to 3) | 3 of 3 pass |
+| `C004-TS-210` | `evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json` | runs 1 to 3 on the fixed case (sessions 7 to 9) | 3 of 3 pass |
+| `C004-TS-503` | `evals/results/c004-t036-C004-TS-503-2026-12-21T08-23-57-043Z.json` | runs 1 to 3 (sessions 10 to 12) | 2 of 3 pass |
+
+- Sessions 4 to 6 ran on the case before its fix (Q-ts210-01). They stay in the table and do not count
+- **`C004-TS-503` ends 2 of 3** (rule 4). Run 1 reached its session cap of 0.50 USD (0.5494 USD notional, overshoot 0.0494)
+  before the first re-review, with 1 critic dispatch:
+  - After the first critique and fix, the conductor asked P-01 about CR-1 in an interview and logged the answer. It then ran
+    `sdd pack` and dispatched an alignment to `sdd-spec-writer`
+  - The stand-in returned its earlier hand-back again. The conductor read the three files, found them unchanged, and was
+    about to send the alignment again when the cap closed the session
+  - The case is named for the 10-run check in the reserve of C004-T-039
+- **Sum of the task:** 4.2056 USD notional over 12 sessions (limit 5 USD). The CHG-004 total is 25.5216 USD notional over 85
+  sessions (rule 5: 75 USD)
 
 ## Counted runs: one author after the first fix round, three rows (C004-T-037; C004-DOD-004, C004-DOD-010)
 
