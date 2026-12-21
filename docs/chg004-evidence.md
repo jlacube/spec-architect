@@ -944,3 +944,25 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
 | 1 | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | C004-TS-222 | 1 | C004-T-039 | subscription | 0.5000 | 0.0037 | pass | 0.0037 |
 | 2 | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | C004-TS-222 | 2 | C004-T-039 | subscription | 0.5000 | 0.0026 | pass | 0.0063 |
 | 3 | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | C004-TS-222 | 3 | C004-T-039 | subscription | 0.5000 | 0.0028 | pass | 0.0091 |
+
+### Result per case (C004-DOD-004)
+
+| Case | Result file | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-222` | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | runs 1 to 3 (sessions 1 to 3) | 3 of 3 pass |
+
+- No failed, repeated or ledger-only session; no session reached its cap
+- **Sum of the task:** 0.0091 USD notional over 3 sessions (limit 5 USD). The CHG-004 total is 28.9664 USD notional over 97
+  sessions (rule 5: 75 USD)
+
+### The reserve for one 10-run check (step 3): held for P-01
+
+- **Two** standard cases of C004-T-032 to C004-T-038 ended 2 of 3:
+  - `C004-TS-205` (C004-T-035, its run 1 failed)
+  - `C004-TS-503` (C004-T-036, its run 1 reached its cap before the first re-review)
+- Step 3 says that with two or more such cases, the conductor takes them to P-01 with their cost, so no 10-run check has run
+- One check is seven further sessions, at most 3.50 USD at 0.50 USD each. The 4.9909 USD left in the task covers one check
+  but not both at their caps (7.00 USD). C004-TS-205 runs cost 0.16 to 0.18 USD notional and C004-TS-503 runs 0.34 to 0.55 USD.
+  At those costs both checks would take about 4.3 USD notional. The task-spend check, which counts each next session at its
+  cap, would stop the second check part way
+- The demo run of C004-M-07 (step 5) waits for that answer
