@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: blocked
+status: in-progress
 depends_on: [C004-T-030]
 implements: [C004-REQ-205, C004-REQ-207, C004-REQ-502]
 satisfies_ac: [C004-AC-205.1, C004-AC-207.1, C004-AC-502.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-206, C004-TS-210, C004-TS-503]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "blocked: C004-TS-210 passed 1 of 3 (rule 4): its stand-in hand-backs report CR-1 and CR-9 fixed without writing the files, so the conductor checks and sends a second fix round; case fix proposed, C004-TS-503 not run; 1.7735 of 5 USD" }
+report: { commit: null, completed_at: null, notes: "Step 4 after Q-ts210-01: the stand-ins of the case write their fixed files, then the re-runs" }
 ---
 
 # C004-T-036 — Counted runs: open findings at G2, one fix round per turn, review baseline before a critique (cap 5 USD)
