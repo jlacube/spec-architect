@@ -1505,3 +1505,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `evals/results/c004-t044-TS-122-2026-12-21T18-57-10-557Z.json` | TS-122 | 1 | C004-T-044 | subscription | 0.5000 | 0.3287 | pass | 0.3287 |
+| 2 | `evals/results/c004-t044-TS-219-claude-code-2026-12-21T18-59-05-343Z.json` | TS-219-claude-code | 1 | C004-T-044 | subscription | 0.3500 | 0.2223 | pass | 0.5510 |
