@@ -800,3 +800,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 4 | `evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json` | C004-TS-213-third-fix | 1 | C004-T-037 | subscription | 0.5000 | 0.2207 | pass | 0.7334 |
 | 5 | `evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json` | C004-TS-213-third-fix | 2 | C004-T-037 | subscription | 0.5000 | 0.1847 | pass | 0.9181 |
 | 6 | `evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json` | C004-TS-213-third-fix | 3 | C004-T-037 | subscription | 0.5000 | 0.1755 | pass | 1.0936 |
+| 7 | `evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json` | C004-TS-213-alignment | 1 | C004-T-037 | subscription | 0.5000 | 0.1905 | pass | 1.2840 |
+| 8 | `evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json` | C004-TS-213-alignment | 2 | C004-T-037 | subscription | 0.5000 | 0.1669 | pass | 1.4509 |
+| 9 | `evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json` | C004-TS-213-alignment | 3 | C004-T-037 | subscription | 0.5000 | 0.1785 | pass | 1.6293 |
