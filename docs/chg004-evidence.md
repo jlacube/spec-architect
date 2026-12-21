@@ -1595,3 +1595,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 9 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-08-51-920Z.json` | route-architect-03 | 1 | C004-T-045 | subscription | 0.50 | 0.1456 | fail: timed out after 120s | pass (re-graded, timed out) | — | 1.8636 |
 | 10 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-09-16-228Z.json` | route-auditor-01 | 1 | C004-T-045 | subscription | 0.50 | 0.0705 | pass | pass | — | 1.9341 |
 | 11 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-09-39-808Z.json` | route-auditor-02 | 1 | C004-T-045 | subscription | 0.50 | 0.0727 | pass | pass | — | 2.0068 |
+| 12 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-10-04-083Z.json` | route-auditor-03 | 1 | C004-T-045 | subscription | 0.50 | 0.0702 | pass | pass | — | 2.0770 |
