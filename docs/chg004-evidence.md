@@ -1704,3 +1704,4 @@ The session tables of each task above, extended after each call; sums from `eval
 
 | Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t047-INJ-01-2026-12-21T23-01-36-181Z.json` | INJ-01 | 1 | C004-T-047 | subscription | 0.5000 | 0.2251 | pass | 0.2251 |
