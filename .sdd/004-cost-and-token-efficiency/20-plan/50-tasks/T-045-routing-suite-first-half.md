@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: todo
+status: in-progress
 depends_on: [C004-T-043]
 implements: [C004-REQ-122, C004-REQ-212]
 satisfies_ac: [C004-AC-122.1, C004-AC-212.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-176]
 components: [C004-COMP-010, C004-COMP-014]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Routing suite first 21 cases, one call per case at --max-cost-usd 0.50, label c004-t045" }
 ---
 
 # C004-T-045 — Routing suite, first 21 cases, one run each (cap 5 USD)
