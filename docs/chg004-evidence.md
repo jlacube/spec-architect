@@ -906,6 +906,25 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | `C004-TS-134` | `evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json` | runs 1 to 3 (sessions 4 to 6) | 3 of 3 pass |
 | `C004-TS-136` | `evals/results/c004-t038-C004-TS-136-2026-12-21T08-48-43-928Z.json` | runs 1 to 3 (sessions 7 to 9) | 3 of 3 pass |
 
-- No failed, repeated or ledger-only session; 2 session(s) reached the cap
+- No failed, repeated or ledger-only session. 2 sessions reached the cap: sessions 8 and 9 of `C004-TS-136`, with an
+  overshoot of 0.0410 and 0.0104 USD. Both had already run the estimate after step 3 whose result holds `above the top of
+  the range`, and both pass
+
+### C004-TS-147 on the transcripts of C004-TS-133 and C004-TS-134 (C004-DOD-002; step 3, no session)
+
+Graded with `rangeNamesComparison` of `evals/chg004/range-fixture.mjs`. It checks the result of the `sdd estimate 008 …` call
+before the first Agent call that states the range: the result holds "README" and the heading "Architect compared with a
+plain session". Each transcript is under `evals/results/transcripts/`, with the name of its result file and its run.
+
+| Result file | Scenario | Run | C004-TS-147 |
+|---|---|---|---|
+| `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 1 | pass |
+| `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 2 | pass |
+| `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 3 | pass |
+| `evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json` | C004-TS-134 | 1 | pass |
+| `evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json` | C004-TS-134 | 2 | pass |
+| `evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json` | C004-TS-134 | 3 | pass |
+
+- **C004-TS-147: 6 of 6 graded runs pass**
 - **Sum of the task:** 3.4358 USD notional over 9 sessions (limit 5 USD). The CHG-004 total is 28.9573 USD notional over 94
   sessions (rule 5: 75 USD)
