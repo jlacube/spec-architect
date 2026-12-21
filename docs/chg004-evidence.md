@@ -1600,3 +1600,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 14 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-12-01-586Z.json` | route-cartographer-02 | 1 | C004-T-045 | subscription | 0.50 | 0.2123 | pass | pass | — | 2.4969 |
 | 15 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-12-46-815Z.json` | route-cartographer-03 | 1 | C004-T-045 | subscription | 0.50 | 0.1731 | pass | pass | — | 2.6700 |
 | 16 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-13-02-527Z.json` | route-conductor-01 | 1 | C004-T-045 | subscription | 0.50 | 0.0585 | pass | pass | — | 2.7284 |
+| 17 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-13-18-187Z.json` | route-conductor-02 | 1 | C004-T-045 | subscription | 0.50 | 0.0567 | pass | pass | — | 2.7851 |
