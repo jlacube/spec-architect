@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: in-progress
+status: done
 depends_on: [C004-T-031, C004-T-032, C004-T-033, C004-T-034, C004-T-035, C004-T-036, C004-T-037, C004-T-038]
 implements: [C004-REQ-213]
 satisfies_ac: [C004-AC-213.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-222]
 components: [C004-COMP-014]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Unblocked after Q-ts503-01: case fix of C004-TS-503, then three counted runs on the fixed case" }
+report: { commit: c083b276, completed_at: 2026-12-21, notes: "Auditor case 3 of 3; first 10-run check 9 of 10; the other case failed its 10-run check, then 3 of 3 on the fixed case after Q-ts503-01; demo run gave its result; 4.1507 USD over 17 sessions" }
 ---
 
 # C004-T-039 — Counted runs of the auditor case, and the reserve for one 10-run check (cap 5 USD)
