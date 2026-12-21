@@ -797,3 +797,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 1 | `evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json` | C004-TS-213-second-fix | 1 | C004-T-037 | subscription | 0.5000 | 0.1799 | pass | 0.1799 |
 | 2 | `evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json` | C004-TS-213-second-fix | 2 | C004-T-037 | subscription | 0.5000 | 0.1572 | pass | 0.3371 |
 | 3 | `evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json` | C004-TS-213-second-fix | 3 | C004-T-037 | subscription | 0.5000 | 0.1756 | pass | 0.5127 |
+| 4 | `evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json` | C004-TS-213-third-fix | 1 | C004-T-037 | subscription | 0.5000 | 0.2207 | pass | 0.7334 |
+| 5 | `evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json` | C004-TS-213-third-fix | 2 | C004-T-037 | subscription | 0.5000 | 0.1847 | pass | 0.9181 |
+| 6 | `evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json` | C004-TS-213-third-fix | 3 | C004-T-037 | subscription | 0.5000 | 0.1755 | pass | 1.0936 |
