@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: in-progress
+status: done
 depends_on: [C004-T-043]
 implements: [C004-REQ-122]
 satisfies_ac: [C004-AC-122.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-175]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Unblocked after Q-capgrade-01 and Q-ts219cap-01; grading the two capped sessions under the revised rule 2" }
+report: { commit: 92916057b67035d27ff44a287eb7bfb146fe1e33, completed_at: 2026-12-21, notes: "Ten of ten regression sessions pass, 3.2630 USD of 5; TS-622 and TS-815 graded events came before their cap (Q-capgrade-01); TS-219 at its 0.35 USD case cap (Q-ts219cap-01)" }
 ---
 
 # C004-T-044 — Release regression evals, one run each (cap 5 USD)
