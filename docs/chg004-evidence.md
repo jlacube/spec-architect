@@ -1534,3 +1534,25 @@ The session tables of each task above, extended after each call; sums from `eval
   0.2223 USD and did not reach its cap
 - **Sum of the task:** 3.2630 USD notional over 10 sessions (limit 5 USD). The CHG-004 total is 36.3710 USD notional over 121
   sessions (rule 5: 75 USD)
+
+### Result after P-01's answers: done, 10 of 10
+
+- **Q-capgrade-01** (`20-plan/questions-log.md` round 12, "Pass if graded first"). Rule 2 now reads: a session that ends at
+  its cap passes when every event its grader reads came before the cap and its assertions hold.
+- **Q-ts219cap-01** (`10-spec/questions-log.md` round 10, "Accept 0.35"). C004-DOD-010 and C004-NFR-104 now read "at most
+  0.50 USD". `TS-219-claude-code` at the 0.35 USD cap of its case file stands.
+- **`TS-622`:**
+  - Its grader reads the final `plan.md` and `handoff.md` and checks that no `50-tasks/` folder exists.
+  - The planner wrote both files (219 476 and 226 780 ms) and edited `plan.md` twice (234 861 and 237 635 ms), each with a
+    success result. Nothing created `50-tasks/`.
+  - The cap came at 240 233 ms and cut off only a `sdd lint` Bash call, which the grader does not read. **Pass.**
+- **`TS-815`:**
+  - Its grader reads the main conductor's message text, the AskUserQuestion questions and the final reply.
+  - All five checks are met by the G2 question at 91 961 ms: modified C004-REQ-012, added C004-TS-044, removed C004-REQ-020,
+    and the tasks C004-T-001 and C004-T-002.
+  - The cap came at 148 764 ms and cut off a subagent's `sdd lint` call and the final reply, which is empty. The checks only
+    look for text, so a later reply could not have undone a met check. **Pass.**
+- The table of graded events against the cap is in `docs/release-0.2.0-evidence.md`. The transcripts are local and
+  gitignored.
+- **All ten sessions pass.** Every session had `caps.usd` of at most 0.50. The sum is 3.2630 USD of 5, and no session was
+  rerun.

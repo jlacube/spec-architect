@@ -12,19 +12,38 @@ On the bundle and texts of the final implementation commit `b3d065af` (C004-T-04
 | Eval | Case file | Result file | caps.usd | cost_usd | Runner result | Note |
 |---|---|---|---|---|---|---|
 | TS-122 | `evals/cap01/TS-122.eval.mjs` | `evals/results/c004-t044-TS-122-2026-12-21T18-57-10-557Z.json` | 0.50 | 0.3287 | pass | |
-| TS-219-claude-code | `evals/targets/question-tool/TS-219.eval.mjs` | `evals/results/c004-t044-TS-219-claude-code-2026-12-21T18-59-05-343Z.json` | 0.35 | 0.2223 | pass | the case file sets `maxBudgetUsd: 0.35` |
+| TS-219-claude-code | `evals/targets/question-tool/TS-219.eval.mjs` | `evals/results/c004-t044-TS-219-claude-code-2026-12-21T18-59-05-343Z.json` | 0.35 | 0.2223 | pass | the case file sets `maxBudgetUsd: 0.35`; accepted (Q-ts219cap-01) |
 | TS-206 | `evals/cap02/TS-206.eval.mjs` | `evals/results/c004-t044-TS-206-2026-12-21T19-00-53-982Z.json` | 0.50 | 0.3637 | pass | |
 | TS-208 | `evals/cap02/TS-208.eval.mjs` | `evals/results/c004-t044-TS-208-2026-12-21T19-01-54-974Z.json` | 0.50 | 0.2981 | pass | |
 | TS-211 | `evals/cap02/TS-211.eval.mjs` | `evals/results/c004-t044-TS-211-2026-12-21T19-02-52-812Z.json` | 0.50 | 0.2784 | pass | |
 | TS-212 | `evals/cap02/TS-212.eval.mjs` | `evals/results/c004-t044-TS-212-2026-12-21T19-03-36-108Z.json` | 0.50 | 0.1931 | pass | |
-| TS-622 | `evals/cap06/TS-622.eval.mjs` | `evals/results/c004-t044-TS-622-2026-12-21T19-04-09-027Z.json` | 0.50 | 0.5624 | pass | ended at its cap (overshoot 0.0624): a failed run under rule 2 of the plan's paid-run rules |
-| TS-815 | `evals/cap08/TS-815.eval.mjs` | `evals/results/c004-t044-TS-815-2026-12-21T19-08-20-351Z.json` | 0.50 | 0.5065 | pass | ended at its cap (overshoot 0.0065): a failed run under rule 2 of the plan's paid-run rules |
+| TS-622 | `evals/cap06/TS-622.eval.mjs` | `evals/results/c004-t044-TS-622-2026-12-21T19-04-09-027Z.json` | 0.50 | 0.5624 | pass | ended at its cap (overshoot 0.0624); every graded event came before the cap, so it passes (rule 2, Q-capgrade-01) |
+| TS-815 | `evals/cap08/TS-815.eval.mjs` | `evals/results/c004-t044-TS-815-2026-12-21T19-08-20-351Z.json` | 0.50 | 0.5065 | pass | ended at its cap (overshoot 0.0065); every graded event came before the cap, so it passes (rule 2, Q-capgrade-01) |
 | TS-817-stop | `evals/cap08/TS-817.eval.mjs` | `evals/results/c004-t044-TS-817-stop-2026-12-21T19-10-59-205Z.json` | 0.50 | 0.3143 | pass | |
 | TS-817-specify | `evals/cap08/TS-817.eval.mjs` | `evals/results/c004-t044-TS-817-specify-2026-12-21T19-13-25-711Z.json` | 0.50 | 0.1956 | pass | |
 
 - **toy-g3: left out** (Q-toyg3-01, P-01's answer "Leave toy-g3 out"). Its first session needs its cap exception of
   6.00 USD, and C004-NFR-104 allows no session cap above 0.50 USD in CHG-004 outside the planted-defect pair
 - **Sum:** 3.2630 USD notional over 10 sessions (limit 5 USD)
-- **Status: blocked, with P-01.** TS-622 and TS-815 passed their assertions but ended at their cap, which the plan counts as
-  failed runs and does not rerun. TS-219-claude-code ran at the 0.35 USD cap of its own case file, not the 0.50 USD that
-  C004-DOD-010 names. Details: `docs/chg004-evidence.md`, section C004-T-044
+- **First status: blocked, with P-01.** Under the first wording of rule 2 of `20-plan/10-strategy.md` §1, a session that
+  ends at its cap was a failed run, and TS-219-claude-code ran at the 0.35 USD cap of its own case file, not the 0.50 USD
+  that C004-DOD-010 then named
+- **P-01's answers:**
+  - Q-capgrade-01 (`20-plan/questions-log.md` round 12), "Pass if graded first". A session that ends at its cap passes when
+    every event its grader reads came before the cap and its assertions hold.
+  - Q-ts219cap-01 (`10-spec/questions-log.md` round 10), "Accept 0.35". C004-DOD-010 and C004-NFR-104 now read "at most
+    0.50"; a lower cap set by a case file stands.
+- **Capped sessions, graded events against the cap.** Read from the run transcripts
+  `evals/results/transcripts/TS-622-2026-12-21T19-04-09-027Z-run1.json` and
+  `evals/results/transcripts/TS-815-2026-12-21T19-08-20-351Z-run1.json`, which are kept locally and are gitignored. Times
+  are milliseconds from the start of the session; both result files have `result_subtype` `error_max_budget_usd`.
+
+  | Eval | What its grader reads | When those events happened | The cap | What the cap cut off | Result |
+  |---|---|---|---|---|---|
+  | TS-622 | the final `20-plan/plan.md` and `20-plan/handoff.md` of the workspace, and that no `50-tasks/` folder exists | Planner subagent: Write of `plan.md` at 219 476, Write of `handoff.md` at 226 780, two Edits of `plan.md` at 234 861 and 237 635, all four with a success result. Nothing created `50-tasks/` | at 240 233 (0.5403 USD) | the planner's `sdd lint 001 --phase 20-plan` Bash call. The grader does not read it | pass |
+  | TS-815 | the text of the main conductor's messages, the questions of its AskUserQuestion calls, and the final reply | All five checks are met by the G2 AskUserQuestion at 91 961: "modified C004-AC-012.1, C004-REQ-012", "added C004-TS-044", "removed C004-AC-020.1, C004-REQ-020", "C004-T-001" and "C004-T-002" | at 148 764 (0.5065 USD) | a test-designer subagent's `sdd lint 004 --phase 10-spec` Bash call, and with it the final reply. The final reply is empty | pass |
+
+  TS-815's grader also reads the final reply, which the cap left empty. Each of its five checks only looks for text, so a
+  later final reply could have added text but could not have turned a met check into a failure.
+- **Status: done.** All ten sessions pass: TS-622 and TS-815 under the revised rule 2, and TS-219-claude-code at the
+  accepted 0.35 USD cap. Details: `docs/chg004-evidence.md`, section C004-T-044
