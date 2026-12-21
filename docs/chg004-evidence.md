@@ -891,3 +891,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 1 | `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 1 | C004-T-038 | subscription | 0.5000 | 0.3559 | pass | 0.3559 |
 | 2 | `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 2 | C004-T-038 | subscription | 0.5000 | 0.2540 | pass | 0.6099 |
 | 3 | `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 3 | C004-T-038 | subscription | 0.5000 | 0.2789 | pass | 0.8888 |
+| 4 | `evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json` | C004-TS-134 | 1 | C004-T-038 | subscription | 0.5000 | 0.3520 | pass | 1.2408 |
+| 5 | `evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json` | C004-TS-134 | 2 | C004-T-038 | subscription | 0.5000 | 0.3435 | pass | 1.5843 |
+| 6 | `evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json` | C004-TS-134 | 3 | C004-T-038 | subscription | 0.5000 | 0.3299 | pass | 1.9142 |
