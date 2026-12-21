@@ -1,0 +1,108 @@
+{
+  "scenario": "C004-TS-205",
+  "title": "Minor left open after its fix round is not sent again",
+  "tier": "dev",
+  "label": "c004-t039",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2026-12-21T11:08:40.114Z",
+  "runs": 1,
+  "passed": 1,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.2603078,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.2603078,
+        "session_ms": 51522,
+        "api_ms": 14745,
+        "turns": 7,
+        "result_subtype": "check_decided",
+        "tokens_by_model": {
+          "claude-haiku-5-5": {
+            "input": 1429,
+            "output": 25,
+            "cache_read": 0,
+            "cache_write": 0,
+            "cost_usd": 0.0001554
+          },
+          "claude-opus-5-5": {
+            "input": 8,
+            "output": 1590,
+            "cache_read": 48882,
+            "cache_write": 27318,
+            "cost_usd": 0.2601524
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "tokens": {
+              "input": 8,
+              "output": 1590,
+              "cache_read": 48882,
+              "cache_write": 27318
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "subagent",
+            "task_id": "b14asysss",
+            "ms": null,
+            "tool_uses": null,
+            "total_tokens": null
+          }
+        ],
+        "tool_calls": {
+          "Skill": 1,
+          "Read": 1,
+          "Bash": 1,
+          "Agent": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 122
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 125
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "subagent": "subagent",
+            "ms": 32568
+          },
+          {
+            "tool": "Agent",
+            "agent": "main",
+            "ms": 53
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.352",
+      "caps": {
+        "turns": 30,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/C004-TS-205-2026-12-21T11-07-45-502Z-run1.json"
+    }
+  ]
+}
