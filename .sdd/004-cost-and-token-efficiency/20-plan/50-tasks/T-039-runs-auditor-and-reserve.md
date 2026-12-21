@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: in-progress
+status: blocked
 depends_on: [C004-T-031, C004-T-032, C004-T-033, C004-T-034, C004-T-035, C004-T-036, C004-T-037, C004-T-038]
 implements: [C004-REQ-213]
 satisfies_ac: [C004-AC-213.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-222]
 components: [C004-COMP-014]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Step 3 after Q-tenrun-01: the 10-run checks of C004-TS-205, then C004-TS-503" }
+report: { commit: null, completed_at: null, notes: "blocked: C004-TS-205 reached 9 of 10; C004-TS-503 failed its fourth further session at the cap and can no longer reach 9 of 10 (rule 4), result to P-01" }
 ---
 
 # C004-T-039 — Counted runs of the auditor case, and the reserve for one 10-run check (cap 5 USD)
