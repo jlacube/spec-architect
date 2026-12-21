@@ -1584,3 +1584,4 @@ The session tables of each task above, extended after each call; sums from `eval
 
 | Session | Result file | Case | Run | Plan task | Auth | --max-cost-usd | cost_usd | Raw result | After re-grade | partial_reason | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T21-57-36-628Z.json` | notroute-architect-01 | 1 | C004-T-045 | subscription | 0.50 | 0.3629 | pass | pass | — | 0.3629 |
