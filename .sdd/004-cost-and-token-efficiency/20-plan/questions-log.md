@@ -143,3 +143,19 @@ status: draft
 - **Sources:** implementer report of 2026-12-20 00:45 (its options 1 to 3), evidence `07be4bc2`, C004-T-027
 - **Answer:** Force a message (Recommended)
 - **Extracted instructions:** none
+
+## Round 9 — 2026-12-21
+
+Asked in one round with Q-notice-01 (`../10-spec/questions-log.md` round 9), whose plan consequence is C004-T-027 step 11.
+The conductor texts stay unchanged there: their "Notice" line already runs `sdd estimate` at the end of each step, and a text
+change would start new counted runs of every conductor case (`10-strategy.md` rule 6).
+
+### Q-ts210-01 — What happens to C004-TS-210 after it passed 1 of 3 in C004-T-036?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** C004-T-036 is blocked by rule 4. The case's stand-ins reply "CR-1 fixed" and "CR-9 fixed" without writing a file (the C004-TS-503 case writes its files); in runs 1 and 3 the conductor ran `sdd check`, found the files unchanged and sent a second fix round, which the grader fails.
+- **Options:**
+  1. Fix case, re-run (Recommended) — the two stand-ins write their fixed files as C004-TS-503's do; C004-TS-210 ×3 and C004-TS-503 ×3 within the 3.23 USD left in C004-T-036; the failed rows stay in the evidence.
+  2. 10-run check as is — keep the case and give C004-TS-210 a 10-run check in the C004-T-039 reserve; likely to fail again.
+- **Sources:** implementer report of 2026-12-21 01:10; evidence `88ac3f59`; `evals/chg004/C004-TS-210.eval.mjs` lines 22–23
+- **Answer:** Fix case, re-run (Recommended)
+- **Extracted instructions:** none

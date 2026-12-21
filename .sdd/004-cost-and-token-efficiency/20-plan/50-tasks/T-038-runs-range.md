@@ -6,7 +6,7 @@ phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
 status: todo
-depends_on: [C004-T-031]
+depends_on: [C004-T-031, C004-T-027]
 implements: [C004-REQ-114, C004-REQ-116, C004-REQ-121]
 satisfies_ac: [C004-AC-114.1, C004-AC-116.1, C004-AC-121.1]
 verified_by: [C004-TS-133, C004-TS-134, C004-TS-136, C004-TS-147]
@@ -33,7 +33,8 @@ transcripts of the runs of the first two (C004-DOD-002). **Cap: 5 USD for the ta
 
 ## Preconditions
 
-- C004-T-031 done; clean tree, bundle committed, texts unchanged since C004-T-029, `npm test` passing.
+- C004-T-031 done; C004-T-027 done after its step 11 (Q-notice-01); clean tree, bundle committed, texts unchanged since
+  C004-T-029, `npm test` passing.
 
 ## Step outline (no production code)
 

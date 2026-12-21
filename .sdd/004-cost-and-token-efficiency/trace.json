@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-21T05:51:12.419Z",
+  "generated_at": "2026-12-21T05:57:31.242Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2566,7 +2566,7 @@
       "file": "20-plan/50-tasks/T-027-range-rules.md",
       "line": 1,
       "title": "Range rules in the conductor",
-      "content_hash": "sha256:a4c21529810ae0451582968dd5cd40bad81186fe5876f183f2ce07c5c51f414d",
+      "content_hash": "sha256:54005438bd948e9c42598dcb2fbac94df55e39430faefa968f7cd0f46b910fc4",
       "status": "done"
     },
     {
@@ -2647,7 +2647,7 @@
       "file": "20-plan/50-tasks/T-036-runs-gate-turn-baseline.md",
       "line": 1,
       "title": "Counted runs: open findings at G2, one fix round per turn, review baseline before a critique (cap 5 USD)",
-      "content_hash": "sha256:a39b4df71baba1af3725fbd284fbed2d3c7f712f07133ad72de3038efc73ca4a",
+      "content_hash": "sha256:922f715ab92271334ec86ad6ed8b7d31e07bb1c84707a36db8b1c46bd5cc1bde",
       "status": "blocked"
     },
     {
@@ -2665,7 +2665,7 @@
       "file": "20-plan/50-tasks/T-038-runs-range.md",
       "line": 1,
       "title": "Counted runs: range at the start of a phase and a correction, and the notice (cap 5 USD)",
-      "content_hash": "sha256:f614b5fbdcdd329355e0a3d4b111ae2dca993d0c1bae15c436ea6a00e730e968",
+      "content_hash": "sha256:6a09d4f45e3da519a5fffbc7e3f49d607d669679ce2cbcfa53b624ba1c406179",
       "status": "todo"
     },
     {
@@ -3225,7 +3225,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 142,
       "title": "C004-TS-136",
-      "content_hash": "sha256:b19b00097c07aab9324bd4cd4e782966742b02404d754669dcbbadbfd123a4fd"
+      "content_hash": "sha256:72e5b86009d48a37e3e6d697840eff1a8b9468a9192e01d5e13ab0aa00071eeb"
     },
     {
       "id": "C004-TC-055",
@@ -3233,7 +3233,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 143,
       "title": "C004-TS-137",
-      "content_hash": "sha256:a592453ac4738b82c63270094ed7597353122d90f6bff92fbe0757b5d372390c"
+      "content_hash": "sha256:3b0207ee75013df51a435e06be8058c44814431827323959b531b821bd3f7833"
     },
     {
       "id": "C004-TC-056",
@@ -3417,7 +3417,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 171,
       "title": "C004-TS-210",
-      "content_hash": "sha256:0bd0cca84c4dc9cd9eec5bc0fdbe46e2e9e87aadc89befe555647ae0aed4f271"
+      "content_hash": "sha256:364492a4456c99272de7f0835d37ad6a182c27e26445bdd86bdc74f3a4ae7535"
     },
     {
       "id": "C004-TC-079",
@@ -17420,6 +17420,16 @@
     },
     {
       "from": "C004-T-027",
+      "to": "C004-TS-136",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-027",
+      "to": "C004-TS-136",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C004-T-027",
       "to": "C004-TS-137",
       "relation": "references"
     },
@@ -18507,6 +18517,16 @@
       "from": "C004-T-038",
       "to": "C004-REQ-121",
       "relation": "implements"
+    },
+    {
+      "from": "C004-T-038",
+      "to": "C004-T-027",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C004-T-038",
+      "to": "C004-T-027",
+      "relation": "references"
     },
     {
       "from": "C004-T-038",
@@ -20576,6 +20596,11 @@
     {
       "from": "C004-TC-053",
       "to": "C004-TS-135",
+      "relation": "references"
+    },
+    {
+      "from": "C004-TC-054",
+      "to": "C004-T-027",
       "relation": "references"
     },
     {

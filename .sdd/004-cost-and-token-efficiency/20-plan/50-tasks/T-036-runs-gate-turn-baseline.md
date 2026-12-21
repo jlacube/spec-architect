@@ -30,6 +30,7 @@ standard, and only a later revision that classes it high-risk puts its seven fur
 |---|---|---|
 | add | `evals/results/` | nine result files labelled `c004-t036` |
 | modify | `docs/chg004-evidence.md` | session table of C004-DOD-010; per case its runs, result files and which count (C004-DOD-004, C004-DOD-007) |
+| modify | `evals/chg004/C004-TS-210.eval.mjs`, and its rows in `tests/unit/evals/chg004-round-cases.test.ts` if they move (Q-ts210-01) | the stand-ins of `sdd-spec-writer` and `sdd-test-designer` write their fixed `requirements.md` and `acceptance.md` (`files`, as in `C004-TS-503.eval.mjs`) besides their replies |
 
 ## Preconditions
 
@@ -42,6 +43,11 @@ standard, and only a later revision that classes it high-risk puts its seven fur
    by rule 4 when a case can no longer reach 2 of 3. Pass no `--cap-exception` and run no row whose session cap in
    `evals/harness/caps.mjs` is above 0.50 USD (rule 2).
 3. Commit the result files and the evidence.
+4. **After Q-ts210-01** (`questions-log.md` round 9: C004-TS-210 passed 1 of 3 because its stand-ins reported fixes without
+   writing files, and the conductor rightly checked and sent a second round): fix the case as the Targets row of Q-ts210-01
+   says, run its grader tests and the full check, and commit. The three failed rows stay in the table. Then run C004-TS-210
+   three times on the fixed case and C004-TS-503 three times, under steps 1 and 2 (6 × 0.50 USD fits the 3.2265 USD left).
+   Commit the result files and the evidence.
 
 ## Verification
 
@@ -50,6 +56,6 @@ standard, and only a later revision that classes it high-risk puts its seven fur
 
 ## Done when
 
-- [ ] Each of the three cases passed 3 of 3, or ended 2 of 3 and is named for the 10-run check of C004-T-039, or its result
+- [ ] Each of the three cases passed 3 of 3 (C004-TS-210 on the fixed case of step 4), or ended 2 of 3 and is named for the 10-run check of C004-T-039, or its result
       went to P-01 by rule 4
 - [ ] Every session stands in the table with `caps.usd` 0.50 and the task sum is at most 5 USD

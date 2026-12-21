@@ -9,7 +9,7 @@ status: done
 depends_on: [C004-T-026]
 implements: [C004-REQ-114, C004-REQ-115, C004-REQ-116, C004-REQ-121]
 satisfies_ac: [C004-AC-114.1, C004-AC-115.1, C004-AC-116.1, C004-AC-121.1]
-verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-137, C004-TS-147]
+verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-136, C004-TS-137, C004-TS-147]
 components: [C004-COMP-010, C004-COMP-007]
 risk_refs: []
 estimate: M
@@ -38,6 +38,7 @@ per window when the measured total passes the top, only with usage reading on (C
 | add | `docs/chg004-evidence.md` › section of C004-T-027 (D-004) | the reopening, the commit of the fix and the two re-probes of step 6 with their session rows |
 | modify | `src/usage/estimate.ts` or the `estimate` printer in `src/cli/commands.ts`, its unit tests, the bundle `plugins/architect/scripts/sdd.mjs` (D-006) | after the range line, always `Compare: README, section "<heading>"` with the heading of C004-TS-144 (`50-interfaces/sdd-cli-delta.md`, C004-REQ-121); `--json` unchanged |
 | modify | `evals/chg004/` › the graders of C004-TS-133, C004-TS-134 and C004-TS-147, and `tests/unit/evals/chg004-range-cases.test.ts` (D-006) | grade the `sdd estimate` call and its result instead of a conductor message (C004-AC-114.1, C004-AC-121.1 as revised) |
+| modify | `tests/integration/chg004/C004-TS-137.test.ts`, `evals/chg004/C004-TS-136.eval.mjs` › its grader, and `tests/unit/evals/chg004-range-cases.test.ts` (Q-notice-01) | the text test checks "end of each step", "top" and "usage reading" in place of "once"; the C004-TS-136 grader passes on an `sdd estimate 008 10-spec` call after the end of step 3 whose result holds `above the top of the range`, and no longer grades a conductor message |
 | modify | `plugins/architect/agents/sdd-conductor.md` › the range line, the phase skills' Step 1, gate-protocol §7 and `commands/revise.md` (D-005) | the range, or `no recorded change`, is written to P-01 as a message of its own after the estimate and before any Agent call, never in the same step as the estimate (Q-rangemsg-01); pins and wiring variants that move |
 
 ## Preconditions
@@ -78,6 +79,12 @@ per window when the measured total passes the top, only with usage reading on (C
 10. Re-grade the four transcripts of steps 6 and 8 with the new graders of C004-TS-133 and C004-TS-134, at no cost, and
     record the result. C004-TS-147 needs the new line, so it is graded on the counted runs of C004-T-038 only. No new
     session in this task. A re-grade that fails: set this task `blocked` and report to the conductor.
+11. **After Q-notice-01** (`../10-spec/questions-log.md` round 9; G2 `3c1fb2c1`): reopen this task. Change the C004-TS-137
+    text test and the C004-TS-136 grader with its grader tests as the Targets row of Q-notice-01 says. **No conductor text
+    changes:** the phase skills' "Notice" line already runs `sdd estimate` at the end of each step, and its "tell P-01
+    once" stays as an allowed message; a text change would start new counted runs of every conductor case (`10-strategy.md`
+    rule 6). Re-grade the transcript of the C004-T-031 probe of C004-TS-136 with the new grader, at no cost, and record the
+    result. Run the full check; one commit. A re-grade that fails: set this task `blocked` and report to the conductor.
 
 ## Verification
 
@@ -90,4 +97,6 @@ per window when the measured total passes the top, only with usage reading on (C
 - [ ] After D-004 and D-005: the text tests cover the conductor's range line, the phase skills and the correction path
 - [ ] After D-006: the `estimate` output holds the `Compare: README` line, the graders follow the revised C004-TS-133,
       C004-TS-134 and C004-TS-147, and the re-grade of step 10 passes, before C004-T-032 starts
+- [ ] After Q-notice-01: the C004-TS-137 test and the C004-TS-136 grader follow the revised scenarios, no conductor text
+      changed since the C004-T-027 step 9 commit, and the re-grade of step 11 passes, before C004-T-038 starts
 - [ ] The conductor stays within its size budget on every host (`TGT-SIZE-001`)
