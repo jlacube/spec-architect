@@ -788,6 +788,9 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 4 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 1 | C004-T-036 | subscription | 0.5000 | 0.3328 | fail: a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer) | 1.1083 |
 | 5 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 2 | C004-T-036 | subscription | 0.5000 | 0.2537 | pass | 1.3621 |
 | 6 | `evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json` | C004-TS-210 | 3 | C004-T-036 | subscription | 0.5000 | 0.4114 | fail: a later message dispatches a fix of CR-1 or CR-9 (architect:sdd-spec-writer) | 1.7735 |
+| 7 | `evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json` | C004-TS-210 | 1 | C004-T-036 | subscription | 0.5000 | 0.4732 | pass | 2.2467 |
+| 8 | `evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json` | C004-TS-210 | 2 | C004-T-036 | subscription | 0.5000 | 0.3168 | pass | 2.5634 |
+| 9 | `evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json` | C004-TS-210 | 3 | C004-T-036 | subscription | 0.5000 | 0.3265 | pass | 2.8899 |
 
 - **`C004-TS-206`: 3 of 3 pass** (sessions 1 to 3)
 - **`C004-TS-210`: 1 of 3; it can no longer reach its floor of 2 of 3. Stop by rule 4: task blocked, `C004-TS-503` not run**
