@@ -1556,3 +1556,31 @@ The session tables of each task above, extended after each call; sums from `eval
   gitignored.
 - **All ten sessions pass.** Every session had `caps.usd` of at most 0.50. The sum is 3.2630 USD of 5, and no session was
   rerun.
+
+## Routing suite, first 21 cases, one run each (C004-T-045; C004-DOD-010, C004-DOD-018)
+
+- **Split (step 1):** the 42 cases of `plugins/architect/evals/`, which `evals/delegation/suite.mjs` reads, split as batch 1
+  of `docs/release-0.1.0-evidence.md` §4.1 did. These 21 cases run here; the other 21 run in C004-T-046:
+  - `notroute-architect-01`, `notroute-auditor-01`, `notroute-cartographer-01`, `notroute-conductor-01`,
+    `notroute-critic-01`, `notroute-options-analyst-01`
+  - `route-architect-01` to `-03`, `route-auditor-01` to `-03`, `route-cartographer-01` to `-03`,
+    `route-conductor-01` to `-03`, `route-critic-01` to `-03`
+- **Pre-call sum (step 2), settled before the first call:**
+  - `node evals/harness/task-spend.mjs --label release-routing --limit 100 --next-cap 0.50` (read-only) lists the routing
+    records of 0.1.0 one row each, with their `cost_usd` (350 rows, 47.1185 USD).
+  - So `node evals/harness/task-spend.mjs --label c004-t045 --task C004-T-045 --limit 5 --next-cap 0.50` is this task's
+    pre-call check of rule 2, run before each call. Its `caps.usd` column shows "—", because a suite record has no
+    `caps`. The session ceiling is the `--max-cost-usd 0.50` of each call.
+- **Call:** `node evals/delegation/suite.mjs --auth subscription --runs 1 --case <case> --max-cost-usd 0.50 --label
+  c004-t045`, one call per case. The suite takes no `--task`; the label names the task. Bundle and texts of X
+  (`b3d065af`); the tree differs from X only under `.sdd/` and `docs/`.
+- **Grading (step 4, rule 2):**
+  - The raw verdict of `claude plugin eval` stays in each record. `suite.mjs` re-grades a run that timed out from its kept
+    trace with the case's own graders.
+  - A run cut by its ceiling (`partial_reason` set) is checked as rule 2 says (Q-capgrade-01). A failed run is recorded
+    and not repeated; the ratio over 42 runs is taken in C004-T-046.
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Case | Run | Plan task | Auth | --max-cost-usd | cost_usd | Raw result | After re-grade | partial_reason | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|---|---|

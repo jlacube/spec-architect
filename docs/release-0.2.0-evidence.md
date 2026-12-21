@@ -47,3 +47,10 @@ On the bundle and texts of the final implementation commit `b3d065af` (C004-T-04
   later final reply could have added text but could not have turned a met check into a failure.
 - **Status: done.** All ten sessions pass: TS-622 and TS-815 under the revised rule 2, and TS-219-claude-code at the
   accepted 0.35 USD cap. Details: `docs/chg004-evidence.md`, section C004-T-044
+
+## Routing suite, first 21 cases (C004-T-045)
+
+The first 21 of the 42 routing cases, split as batch 1 of `docs/release-0.1.0-evidence.md` §4.1. One run each, on the
+bundle and texts of `b3d065af`, through `node evals/delegation/suite.mjs --auth subscription --runs 1 --case <case>
+--max-cost-usd 0.50 --label c004-t045`, label `c004-t045`. The per-session table, the pre-call sum and each result file are
+in `docs/chg004-evidence.md`, section C004-T-045.
