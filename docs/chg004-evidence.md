@@ -1158,3 +1158,330 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
 
 - Each run exits 0, one after another, with the bundle of C004-DOD-013. `bench/results/` is in `.gitignore`, so the three
   files are added with `git add -f`, as earlier evidence did
+
+## DoD evidence on the final implementation commit (C004-T-043; DOD-G-02, C004-DOD-001 to C004-DOD-016, C004-DOD-019, C004-DOD-020)
+
+- **Final implementation commit X:** `b3d065af1950b2424e2b2ced3ce06fa25f2768b9` (C004-T-042). The last commit of a CHG-004 task
+  that changes a file outside `.sdd/` and `docs/`; no uncommitted file of CHG-004 under `src tests plugins scripts evals bench`
+- **Clean checkout:** a new clone of this repository at `C:\Sandbox\runs\c4`, checked out at X; REF-WIN, Node.js v22.22.3,
+  2026-12-21. `npm ci` exit 0 and `npm ci --prefix evals --omit=optional` exit 0
+
+### DOD-G-02 — `npm run check` on REF-WIN
+
+- **Run 1 (17:26 to 18:12): failed.** The step `unit and integration tests` failed on two tests that are not of CHG-004:
+  - `tests/integration/mcp/shell.test.ts`, "output caps and timeout": `EBUSY: resource busy or locked, rmdir` of its temporary
+    folder at its clean-up
+  - `tests/integration/cap07/TS-705.test.ts`, "lint --quick --file on fx-large … within 800 ms": `quick lint took 568, 854,
+    964, 993, 1058 ms`
+  - Both passed in the coverage step of the same run, which runs the whole suite a second time. Every other step was `PASS`.
+    During run 1 the implementer ran light read-only commands beside it. No Defender detection in the 3 hours before.
+    The two failures were a locked temporary folder and a time limit, not a fault of X
+- **Run 2 (18:14 to 18:58), same clone, nothing else of the implementer running: exit 0, every step `PASS`:**
+
+```text
+=== npm run check ===
+PASS  typecheck (tsc)
+PASS  claude plugin validate
+PASS  build (bundle, license allowlist, notices)
+PASS  unit and integration tests
+PASS  lint fixtures
+PASS  artifact encoding scan (C001-NFR-404)
+PASS  plugin structure checks
+PASS  target structure checks (opencode, copilot)
+PASS  architect-sdd tarball check (TGT-NPM-001, SPDX)
+PASS  coverage (C001-NFR-502)
+```
+
+- Tests step: 651 test files, 4,225 passing test cases, 0 failing. 5 skipped by their platform or a missing local recording
+  (symbolic links on Windows, POSIX only, three recorded transcripts not in the repository); none of them is of CHG-004
+- `network calls during the tests: 0 (C001-NFR-202)` in the tests step and in the coverage step
+- Coverage over `src/`: lines 96.80 % (threshold 85 %), branches 84.84 % (threshold 75 %)
+
+### C004-DOD-001, C004-DOD-004 to C004-DOD-007 — the untagged scenarios
+
+Mapped by `t043-map.mjs` (implementer's script, not in the repository). It reads every `acceptance.md` of the five
+capabilities at X and takes each Scenario's TS ID, tag and Examples rows. It counts the `ok` and `not ok` lines of the tests
+step of run 2 whose title names the ID. The test files are those whose name or a test title holds the ID. 133 untagged
+scenarios; each with Examples has at least one passing case per Examples row; no line of the run is `not ok`.
+
+#### C004-CAP-01 — untagged scenarios (C004-DOD-001)
+
+| Scenario | Examples rows | Passing test cases in the run | Test files |
+|---|---|---|---|
+| C004-TS-101 | — | 1 | `tests/integration/chg004/C004-TS-101.test.ts` |
+| C004-TS-102 | 4 | 4 | `tests/integration/chg004/C004-TS-102.test.ts` |
+| C004-TS-103 | 2 | 2 | `tests/integration/chg004/C004-TS-103.test.ts` |
+| C004-TS-104 | — | 1 | `tests/integration/chg004/C004-TS-104.test.ts` |
+| C004-TS-105 | — | 1 | `tests/integration/chg004/C004-TS-105.test.ts` |
+| C004-TS-106 | 3 | 3 | `tests/integration/chg004/C004-TS-106.test.ts` |
+| C004-TS-107 | — | 1 | `tests/integration/chg004/C004-TS-107.test.ts` |
+| C004-TS-108 | — | 1 | `tests/integration/chg004/C004-TS-108.test.ts` |
+| C004-TS-157 | — | 1 | `tests/integration/chg004/C004-TS-157.test.ts` |
+| C004-TS-158 | — | 1 | `tests/integration/chg004/C004-TS-158.test.ts` |
+| C004-TS-109 | — | 2 | `tests/integration/chg004/C004-TS-109.test.ts`, `tests/unit/usage/entry.test.ts` |
+| C004-TS-110 | — | 2 | `tests/integration/chg004/C004-TS-110.test.ts`, `tests/unit/usage/entry.test.ts` |
+| C004-TS-111 | — | 2 | `tests/integration/chg004/C004-TS-111.test.ts`, `tests/unit/usage/measures.test.ts` |
+| C004-TS-112 | — | 2 | `tests/integration/chg004/C004-TS-112.test.ts`, `tests/unit/usage/entry.test.ts` |
+| C004-TS-150 | — | 2 | `tests/integration/chg004/C004-TS-150.test.ts`, `tests/unit/usage/entry.test.ts` |
+| C004-TS-113 | 3 | 4 | `tests/integration/chg004/C004-TS-113.test.ts`, `tests/unit/usage/reader.test.ts` |
+| C004-TS-114 | 2 | 4 | `tests/integration/chg004/C004-TS-114.test.ts`, `tests/unit/usage/reader.test.ts` |
+| C004-TS-115 | — | 2 | `tests/integration/chg004/C004-TS-115.test.ts`, `tests/unit/usage/reader.test.ts` |
+| C004-TS-116 | — | 2 | `tests/integration/chg004/C004-TS-116.test.ts`, `tests/unit/usage/reader.test.ts` |
+| C004-TS-117 | 5 | 11 | `tests/integration/chg004/C004-TS-117.test.ts`, `tests/unit/usage/naming.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-156 | — | 2 | `tests/integration/chg004/C004-TS-156.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-161 | — | 2 | `tests/integration/chg004/C004-TS-161.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-162 | — | 2 | `tests/integration/chg004/C004-TS-162.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-163 | — | 2 | `tests/integration/chg004/C004-TS-163.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-165 | — | 2 | `tests/integration/chg004/C004-TS-165.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-166 | 3 | 9 | `tests/integration/chg004/C004-TS-166.test.ts`, `tests/unit/usage/naming.test.ts`, `tests/unit/usage/state-at.test.ts` |
+| C004-TS-167 | — | 2 | `tests/integration/chg004/C004-TS-167.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-118 | — | 3 | `tests/integration/chg004/C004-TS-118.test.ts`, `tests/unit/usage/assign.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-119 | — | 2 | `tests/integration/chg004/C004-TS-119.test.ts`, `tests/unit/usage/turns.test.ts` |
+| C004-TS-120 | — | 3 | `tests/integration/chg004/C004-TS-120.test.ts`, `tests/unit/usage/entry.test.ts`, `tests/unit/usage/windows.test.ts` |
+| C004-TS-121 | — | 4 | `tests/integration/chg004/C004-TS-121.test.ts`, `tests/unit/usage/assign.test.ts`, `tests/unit/usage/entry.test.ts`, `tests/unit/usage/windows.test.ts` |
+| C004-TS-122 | 2 | 4 | `tests/integration/chg004/C004-TS-122.test.ts`, `tests/unit/usage/windows.test.ts` |
+| C004-TS-160 | — | 3 | `tests/integration/chg004/C004-TS-160.test.ts`, `tests/unit/usage/entry.test.ts`, `tests/unit/usage/windows.test.ts` |
+| C004-TS-123 | — | 3 | `tests/integration/chg004/C004-TS-123.test.ts`, `tests/unit/usage/assign.test.ts`, `tests/unit/usage/entry.test.ts` |
+| C004-TS-124 | — | 3 | `tests/integration/chg004/C004-TS-124.test.ts`, `tests/unit/usage/assign.test.ts`, `tests/unit/usage/entry.test.ts` |
+| C004-TS-125 | — | 2 | `tests/integration/chg004/C004-TS-125.test.ts`, `tests/unit/usage/entry.test.ts` |
+| C004-TS-126 | — | 2 | `tests/integration/chg004/C004-TS-126.test.ts`, `tests/unit/usage/history.test.ts` |
+| C004-TS-127 | — | 2 | `tests/integration/chg004/C004-TS-127.test.ts`, `tests/unit/usage/history.test.ts` |
+| C004-TS-153 | — | 2 | `tests/integration/chg004/C004-TS-153.test.ts`, `tests/unit/usage/history.test.ts` |
+| C004-TS-155 | — | 1 | `tests/integration/chg004/C004-TS-155.test.ts` |
+| C004-TS-159 | 2 | 2 | `tests/integration/chg004/C004-TS-159.test.ts` |
+| C004-TS-164 | — | 2 | `tests/integration/chg004/C004-TS-164.test.ts`, `tests/unit/usage/history.test.ts` |
+| C004-TS-151 | — | 1 | `tests/integration/chg004/C004-TS-151.test.ts` |
+| C004-TS-128 | — | 1 | `tests/integration/chg004/C004-TS-128.test.ts` |
+| C004-TS-129 | — | 1 | `tests/integration/chg004/C004-TS-129.test.ts` |
+| C004-TS-130 | — | 1 | `tests/integration/chg004/C004-TS-130.test.ts` |
+| C004-TS-154 | 2 | 2 | `tests/integration/chg004/C004-TS-154.test.ts` |
+| C004-TS-131 | 3 | 3 | `tests/integration/chg004/C004-TS-131.test.ts` |
+| C004-TS-132 | — | 1 | `tests/integration/chg004/C004-TS-132.test.ts` |
+| C004-TS-135 | 2 | 3 | `tests/integration/chg004/C004-TS-135.test.ts` |
+| C004-TS-137 | — | 3 | `tests/integration/chg004/C004-TS-137.test.ts` |
+| C004-TS-138 | — | 1 | `tests/integration/chg004/C004-TS-138.test.ts` |
+| C004-TS-139 | — | 1 | `tests/integration/chg004/C004-TS-139.test.ts` |
+| C004-TS-152 | 2 | 2 | `tests/integration/chg004/C004-TS-152.test.ts` |
+| C004-TS-140 | 3 | 3 | `tests/integration/chg004/C004-TS-140.test.ts` |
+| C004-TS-141 | — | 1 | `tests/integration/chg004/C004-TS-141.test.ts` |
+| C004-TS-142 | 4 | 4 | `tests/integration/chg004/C004-TS-142.test.ts` |
+| C004-TS-143 | — | 1 | `tests/integration/chg004/C004-TS-143.test.ts` |
+| C004-TS-144 | — | 1 | `tests/integration/chg004/C004-TS-144.test.ts` |
+| C004-TS-146 | — | **none** (see below) | — |
+| C004-TS-148 | — | **none** (see below) | — |
+
+#### C004-CAP-02 — untagged scenarios (C004-DOD-004)
+
+| Scenario | Examples rows | Passing test cases in the run | Test files |
+|---|---|---|---|
+| C004-TS-202 | 4 | 15 | `tests/integration/chg004/C004-TS-202.test.ts` |
+| C004-TS-207 | — | 3 | `tests/integration/chg004/C004-TS-207.test.ts` |
+| C004-TS-211 | — | 3 | `tests/integration/chg004/C004-TS-211.test.ts` |
+| C004-TS-212 | — | 3 | `tests/integration/chg004/C004-TS-212.test.ts` |
+| C004-TS-214 | — | 3 | `tests/integration/chg004/C004-TS-214.test.ts` |
+| C004-TS-215 | — | 1 | `tests/integration/chg004/C004-TS-215.test.ts` |
+| C004-TS-216 | — | 1 | `tests/integration/chg004/C004-TS-216.test.ts` |
+| C004-TS-217 | — | 1 | `tests/integration/chg004/C004-TS-217.test.ts` |
+| C004-TS-218 | — | 1 | `tests/integration/chg004/C004-TS-218.test.ts` |
+| C004-TS-219 | — | 1 | `tests/integration/chg004/C004-TS-219.test.ts` |
+| C004-TS-220 | — | 4 | `tests/integration/chg004/C004-TS-220.test.ts` |
+| C004-TS-221 | — | 4 | `tests/integration/chg004/C004-TS-221.test.ts` |
+| C004-TS-223 | — | 3 | `tests/integration/chg004/C004-TS-223.test.ts` |
+
+#### C004-CAP-03 — untagged scenarios (C004-DOD-005)
+
+| Scenario | Examples rows | Passing test cases in the run | Test files |
+|---|---|---|---|
+| C004-TS-301 | 2 | 6 | `tests/integration/chg004/C004-TS-301.test.ts` |
+| C004-TS-302 | 5 | 15 | `tests/integration/chg004/C004-TS-302.test.ts` |
+| C004-TS-303 | 3 | 3 | `tests/integration/chg004/C004-TS-303.test.ts` |
+| C004-TS-304 | 3 | 3 | `tests/integration/chg004/C004-TS-304.test.ts` |
+| C004-TS-305 | — | 1 | `tests/integration/chg004/C004-TS-305.test.ts` |
+| C004-TS-306 | 3 | 3 | `tests/integration/chg004/C004-TS-306.test.ts` |
+| C004-TS-330 | — | 1 | `tests/integration/chg004/C004-TS-330.test.ts` |
+| C004-TS-307 | — | 3 | `tests/integration/chg004/C004-TS-307.test.ts` |
+| C004-TS-308 | — | 3 | `tests/integration/chg004/C004-TS-308.test.ts` |
+| C004-TS-309 | — | 3 | `tests/integration/chg004/C004-TS-309.test.ts` |
+| C004-TS-333 | — | 3 | `tests/integration/chg004/C004-TS-333.test.ts` |
+| C004-TS-310 | — | 3 | `tests/integration/chg004/C004-TS-310.test.ts` |
+| C004-TS-311 | — | 3 | `tests/integration/chg004/C004-TS-311.test.ts` |
+| C004-TS-312 | — | 3 | `tests/integration/chg004/C004-TS-312.test.ts` |
+| C004-TS-313 | — | 1 | `tests/integration/chg004/C004-TS-313.test.ts` |
+| C004-TS-314 | — | 1 | `tests/integration/chg004/C004-TS-314.test.ts` |
+| C004-TS-331 | — | 1 | `tests/integration/chg004/C004-TS-331.test.ts` |
+| C004-TS-315 | 2 | 2 | `tests/integration/chg004/C004-TS-315.test.ts` |
+| C004-TS-316 | — | 3 | `tests/integration/chg004/C004-TS-316.test.ts` |
+| C004-TS-317 | 2 | 2 | `tests/integration/chg004/C004-TS-317.test.ts` |
+| C004-TS-318 | 2 | 2 | `tests/integration/chg004/C004-TS-318.test.ts` |
+| C004-TS-319 | — | 1 | `tests/integration/chg004/C004-TS-319.test.ts` |
+| C004-TS-332 | — | 1 | `tests/integration/chg004/C004-TS-332.test.ts` |
+| C004-TS-320 | 2 | 2 | `tests/integration/chg004/C004-TS-320.test.ts` |
+| C004-TS-321 | — | 3 | `tests/integration/chg004/C004-TS-321.test.ts` |
+| C004-TS-322 | 5 | 5 | `tests/integration/chg004/C004-TS-322.test.ts` |
+| C004-TS-323 | 2 | 2 | `tests/integration/chg004/C004-TS-323.test.ts` |
+| C004-TS-324 | — | 1 | `tests/integration/chg004/C004-TS-324.test.ts` |
+| C004-TS-325 | — | 1 | `tests/integration/chg004/C004-TS-325.test.ts` |
+| C004-TS-326 | — | 1 | `tests/integration/chg004/C004-TS-326.test.ts` |
+| C004-TS-327 | 2 | 2 | `tests/integration/chg004/C004-TS-327.test.ts` |
+| C004-TS-328 | 2 | 2 | `tests/integration/chg004/C004-TS-328.test.ts` |
+| C004-TS-329 | — | 1 | `tests/integration/chg004/C004-TS-329.test.ts` |
+
+#### C004-CAP-04 — untagged scenarios (C004-DOD-006)
+
+| Scenario | Examples rows | Passing test cases in the run | Test files |
+|---|---|---|---|
+| C004-TS-401 | — | 1 | `tests/integration/chg004/C004-TS-401.test.ts` |
+| C004-TS-402 | 2 | 2 | `tests/integration/chg004/C004-TS-402.test.ts` |
+| C004-TS-403 | — | 1 | `tests/integration/chg004/C004-TS-403.test.ts` |
+| C004-TS-404 | 3 | 6 | `tests/integration/chg004/C004-TS-404.test.ts` |
+| C004-TS-405 | — | 1 | `tests/integration/chg004/C004-TS-405.test.ts` |
+| C004-TS-406 | 2 | 2 | `tests/integration/chg004/C004-TS-406.test.ts` |
+| C004-TS-407 | — | 1 | `tests/integration/chg004/C004-TS-407.test.ts` |
+| C004-TS-408 | — | 1 | `tests/integration/chg004/C004-TS-408.test.ts` |
+| C004-TS-409 | — | 1 | `tests/integration/chg004/C004-TS-409.test.ts` |
+| C004-TS-410 | — | 1 | `tests/integration/chg004/C004-TS-410.test.ts` |
+| C004-TS-411 | — | 1 | `tests/integration/chg004/C004-TS-411.test.ts` |
+| C004-TS-412 | — | 1 | `tests/integration/chg004/C004-TS-412.test.ts` |
+| C004-TS-413 | 6 | 6 | `tests/integration/chg004/C004-TS-413.test.ts` |
+| C004-TS-414 | — | 2 | `tests/integration/chg004/C004-TS-414.test.ts` |
+| C004-TS-415 | — | 1 | `tests/integration/chg004/C004-TS-415.test.ts` |
+| C004-TS-416 | — | 1 | `tests/integration/chg004/C004-TS-416.test.ts` |
+| C004-TS-417 | 2 | 2 | `tests/integration/chg004/C004-TS-417.test.ts` |
+| C004-TS-418 | — | 1 | `tests/integration/chg004/C004-TS-418.test.ts` |
+| C004-TS-419 | — | 1 | `tests/integration/chg004/C004-TS-419.test.ts` |
+| C004-TS-420 | — | 1 | `tests/integration/chg004/C004-TS-420.test.ts` |
+| C004-TS-421 | — | 1 | `tests/integration/chg004/C004-TS-421.test.ts` |
+
+#### C004-CAP-05 — untagged scenarios (C004-DOD-007)
+
+| Scenario | Examples rows | Passing test cases in the run | Test files |
+|---|---|---|---|
+| C004-TS-501 | 3 | 12 | `tests/integration/chg004/C004-TS-501.test.ts` |
+| C004-TS-502 | — | 3 | `tests/integration/chg004/C004-TS-502.test.ts` |
+| C004-TS-504 | — | 9 | `tests/integration/chg004/C004-TS-504.test.ts` |
+| C004-TS-505 | — | 6 | `tests/integration/chg004/C004-TS-505.test.ts` |
+| C004-TS-506 | — | 1 | `tests/integration/chg004/C004-TS-506.test.ts` |
+
+- **C004-TS-146 and C004-TS-148 are not in the run at X.** Their tests are `tests/integration/chg004/C004-TS-146.test.ts`
+  and `C004-TS-148.test.ts`, task C004-T-049 (C004-TC-065, C004-TC-067 of `20-plan/60-test-plan.md`). They read the README
+  section of the measured pair (record by C004-T-048) and the CHANGELOG entry of 0.2.0, which the release tasks write. Their
+  evidence for C004-DOD-001 is taken in C004-T-049, on the release commit
+- Every other untagged scenario of C004-CAP-01 to C004-CAP-05 passes in run 2
+
+### C004-DOD-002, C004-DOD-004, C004-DOD-007 — the `@eval` scenarios
+
+All on Claude Code through the eval runner with `--auth subscription`. Runs and result files are in the sections of each task
+above; the floor of DOD-G-01 is 3 of 3, or 9 of 10 after a 10-run check.
+
+| Scenario | Capability | Runs that count | Result |
+|---|---|---|---|
+| C004-TS-133 | CAP-01 | C004-T-038, sessions 1 to 3 | 3 of 3 |
+| C004-TS-134 | CAP-01 | C004-T-038, sessions 4 to 6 | 3 of 3 |
+| C004-TS-136 | CAP-01 | C004-T-038, sessions 7 to 9 (after Q-notice-01) | 3 of 3 |
+| C004-TS-147 | CAP-01 | C004-T-038, graded on the six transcripts of C004-TS-133 and C004-TS-134, no session of its own | 6 of 6 |
+| C004-TS-201 (4 rows) | CAP-02 | C004-T-032 rows n0-blocker, n0-major, n1-major; C004-T-033 row n1-blocker | 3 of 3 each |
+| C004-TS-203 (4 rows) | CAP-02 | C004-T-033 rows CR-4, CR-5; C004-T-034 rows CR-6, CR-7 | 3 of 3 each |
+| C004-TS-204 (3 rows) | CAP-02 | C004-T-034 row n0-minor; C004-T-035 rows n1-minor, n0-none | 3 of 3 each |
+| C004-TS-205 | CAP-02 | C004-T-035 sessions 7 to 9 (2 of 3), then C004-T-039 sessions 4 to 10 (7 of 7) | **9 of 10** |
+| C004-TS-206 | CAP-02 | C004-T-036 sessions 1 to 3 | 3 of 3 |
+| C004-TS-208 | CAP-02 | C004-T-022, scoped sessions 1, 3, 5 (C004-DOD-012) | 3 of 3 |
+| C004-TS-209 | CAP-02 | C004-T-022, sessions 1 to 6: planted defects found, scoped 6, whole phase 6 | pass |
+| C004-TS-210 | CAP-02 | C004-T-036 sessions 7 to 9, on the fixed case (Q-ts210-01) | 3 of 3 |
+| C004-TS-213 (3 rows) | CAP-02 | C004-T-037 rows second-fix, third-fix, alignment | 3 of 3 each |
+| C004-TS-222 | CAP-02 | C004-T-039 sessions 1 to 3 | 3 of 3 |
+| C004-TS-503 | CAP-05 | C004-T-039 sessions 15 to 17, on the fixed case (Q-ts503-01) | 3 of 3 |
+
+- C004-TS-503 before the fix: 2 of 3 in C004-T-036, and its 10-run check in C004-T-039 failed (at most 8 of 10). P-01 chose
+  the case fix and three new runs (Q-ts503-01); those three count. The failed runs stay in their session tables
+- C004-CAP-03 and C004-CAP-04 have no `@eval` scenario
+
+### C004-DOD-003 — the `@review` scenarios
+
+| Scenario | Record | Result |
+|---|---|---|
+| C004-TS-145 | "Review of the README comparison with a plain session" above (C004-T-041): independent reviewer, 2026-12-19, README commit `f9393f7a`, result per source | **passed** |
+| C004-TS-149 | the CHANGELOG entry of 0.2.0; its record is made by C004-T-049 (C004-TC-068), with a reviewer named by the conductor | not yet: owned by the release task |
+
+### C004-DOD-008 — the measuring path
+
+Each scenario that the item names passes in run 2:
+
+| Part | Scenarios | Passing test cases |
+|---|---|---|
+| Baseline entries, assignment rule, once per change, Revise events, the cases with no entry | C004-TS-121, C004-TS-126, C004-TS-127, C004-TS-151, C004-TS-153, C004-TS-155, C004-TS-159, C004-TS-164 | 4, 2, 2, 1, 2, 1, 2, 2 |
+| Target line at G3, both profiles | C004-TS-138, C004-TS-139, C004-TS-140, C004-TS-152 | 1, 1, 3, 2 |
+| Ranges and thresholds from the usage record alone | C004-TS-154 | 2 |
+| Quality line and its counting rule | C004-TS-141, C004-TS-142, C004-TS-143 | 1, 4, 1 |
+
+### C004-DOD-009 — the NFR rows, citations, the 0.1.0 entry and the archive of CHG-001
+
+- `docs/nfr-results.md` §9 has a row for each of C004-NFR-101, C004-NFR-102, C004-NFR-103 and C004-NFR-301 with its metric,
+  threshold, method and the result **pending**. The text above the table says they are measured from the usage record at
+  the last G3 approval (C004-NFR-301: at the archive) of the next full and the next lite change after CHG-004 is archived.
+  It also says that usage reading is on since the G0 amendment made when the one-time extraction ran (Q-optin-01 as amended
+  by Q-stats-02)
+- **Citations of C001-NFR-106 as in force:** `docs/nfr-results.md` row 28 and the summary lines 52 and 360 name C004-NFR-101
+  as the target in force. `docs/dogfood.md` lines 104 to 107 say that C004-NFR-101 replaces C001-NFR-106, and that the
+  C001-NFR-106 figures stay as the record of their date. Its later mentions (lines 142, 147, 185) are those dated records
+- **From the G3 approval commit to X:** the first G3 approval of CHG-004 is `54292af7` (2026-11-27); the latest is
+  `82cd718a` (2026-12-21):
+  - `git diff --stat 54292af7 b3d065af -- .sdd/_archive/001-architect-agent-suite/` lists no file. The same holds from
+    `82cd718a`
+  - The 0.1.0 entry of `CHANGELOG.md` (63 lines, "## 0.1.0 — release candidate `b6f1509` …") is byte for byte the same at
+    `54292af7` and at X. The file's only change since then is the 0.2.0 entry that CHG-018 and CHG-020 added above it
+
+### C004-DOD-010 — the session table and the sums per task
+
+The session tables of each task above, extended after each call; sums from `evals/harness/task-spend.mjs`:
+
+| Plan task | Label | Sessions | `caps.usd` | Sum (USD notional) | Limit |
+|---|---|---|---|---|---|
+| C004-T-022 (pair) | `c004-t022` | 6 | 1.5000 each (cap exception rows `C004-pair-scoped`, `C004-pair-whole` of `evals/harness/caps.mjs`) | 5.7430 | 8 |
+| C004-T-027 | `c004-t027`, `c004-t027b` | 2 + 2 | 0.5000 each | 0.7947 + 0.8318 = 1.6265 | 5 |
+| C004-T-030 | `c004-t030` | 11 | 0.5000 each | 2.8353 | 5 |
+| C004-T-031 | `c004-t031` | 7 | 0.5000 each | 1.7426 | 5 |
+| C004-T-032 | `c004-t032` | 9 | 0.5000 each | 1.7457 | 5 |
+| C004-T-033 | `c004-t033` | 9 | 0.5000 each | 1.7856 | 5 |
+| C004-T-034 | `c004-t034` | 9 | 0.5000 each | 1.9823 | 5 |
+| C004-T-035 | `c004-t035` | 9 | 0.5000 each | 2.2255 | 5 |
+| C004-T-036 | `c004-t036` | 12 | 0.5000 each | 4.2056 | 5 |
+| C004-T-037 | `c004-t037` | 9 | 0.5000 each | 1.6294 | 5 |
+| C004-T-038 | `c004-t038` | 9 | 0.5000 each | 3.4358 | 5 |
+| C004-T-039 | `c004-t039` | 17 | 0.5000 each | 4.1507 | 5 |
+| **CHG-004** | | **111** | | **33.1081** | rule 5: 75 |
+
+- Failed and repeated sessions are in the tables. The pair's cap exception is held by its pinning test, which passes in
+  run 2; every other session has `caps.usd` 0.50
+
+### C004-DOD-011 — no transcript text, no network
+
+- C004-TS-113 passes in run 2, 3 of 3 cases (`sdd gate approve`, `sdd usage`, `sdd gate show`, usage reading on): no file
+  that the run creates or changes holds the marker, and every appended entry holds only numbers, IDs, kinds, dates and
+  times
+- The network check of C001-NFR-202 covers every Node process of the tests step, the bundled CLI that the tests spawn
+  included (`scripts/test.mjs` loads `tests/no-network.mjs` in each). The commands with usage reading on are `sdd usage` and
+  `sdd gate show` in C004-TS-113 and `sdd estimate` in `tests/integration/chg004/estimate-measured.test.ts` (2 cases, the
+  measured open window above and within the top of the range). The run reports `network calls during the tests: 0`
+
+### C004-DOD-012 to C004-DOD-016, C004-DOD-019, C004-DOD-020
+
+| Item | Evidence | Result |
+|---|---|---|
+| C004-DOD-012 | "Pair record" above (C004-T-022) | C004-TS-208 3 of 3, C004-TS-209 pass (6 ≥ 6) |
+| C004-DOD-013 | "C004-DOD-013 — the bundle" above (C004-T-042), on X | met |
+| C004-DOD-014 | "C004-DOD-014 — the host packages" above (C004-T-042), on X | met |
+| C004-DOD-015 | "C004-DOD-015 — size and duplicate findings" above; run 2 again: `plugin structure checks` and `target structure checks` `PASS`, and the test "PLG-DUP-001: no command shares more than 10 consecutive lines with an agent body" passes | met |
+| C004-DOD-016 | "C004-DOD-016 — the benches" above (C004-T-042), with the bundle of X | met |
+| C004-DOD-019 | "Replay of the critic reports and fix rounds of CHG-005 to CHG-007" above (C004-T-024): independent reviewer, 2026-12-19 | **passed** |
+| C004-DOD-020 | "Replay of the CHG-007 correction on the correction path" above (C004-T-028): independent reviewer, 2026-12-19; the first review failed, the re-review passed | **passed** |
+
+- C004-DOD-017 and C004-DOD-018 belong to the release (C004-T-044 to C004-T-051)
+
+### Demo run of C004-M-08 (step 6)
+
+- **Steps** (`20-plan/10-strategy.md` §4, row After C004-T-043): `git show --stat` of X; `npm run build`, then
+  `git status --porcelain plugins/architect/scripts`; `sdd check --help`, `sdd usage --help`, `sdd estimate --help`
+- **Output:** `docs/demos/004-cost-and-token-efficiency/C004-T-043/transcript.txt`. Step 1 uses a `--format` without the
+  author line
+- **Compared with the Expected result:** step 1 shows X; step 2 prints nothing after the build; step 3 prints the help of each
+  verb with exit code 0. The demo gave its Expected result

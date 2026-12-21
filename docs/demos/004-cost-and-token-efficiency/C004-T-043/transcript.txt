@@ -1,0 +1,47 @@
+# C004-T-043 demo run of C004-M-08 (2026-12-21T19:02:52+01:00), REF-WIN, Node v22.22.3
+# Steps (20-plan/10-strategy.md §4, row After C004-T-043); step 1 prints the commit without the author line
+
+$ git show --stat --format="commit %H%nDate:   %ad%n%n    %s" b3d065af
+commit b3d065af1950b2424e2b2ced3ce06fa25f2768b9
+Date:   Mon Dec 21 17:24:00 2026 +0100
+
+    C004-T-042: final implementation commit (bundle equals build, packages regenerated, structure checks and benches)
+
+ bench/results/guards-2026-12-21T15-37-45-336Z.json | 191 +++++++++++++++++++++
+ bench/results/lint-2026-12-21T15-37-09-721Z.json   |  29 ++++
+ .../lint-quick-2026-12-21T15-37-16-468Z.json       |  39 +++++
+ docs/chg004-evidence.md                            |  73 ++++++++
+ 4 files changed, 332 insertions(+)
+[exit 0]
+
+$ npm run build
+
+> architect-plugin@0.1.1 build
+> node scripts/build.mjs
+
+built plugins/architect/scripts/sdd.mjs (architect-plugin@0.1.1)
+built build/npm/sdd-mcp.mjs (architect-plugin@0.1.1)
+[exit 0]
+
+$ git status --porcelain plugins/architect/scripts
+[exit 0]
+
+$ sdd check --help
+Usage: sdd check <NNN> [--json]
+
+Lint, trace --write, stale check and status --write in one run.
+[exit 0]
+
+$ sdd usage --help
+Usage: sdd usage <NNN> [--json]
+
+Print the usage entries of a change (baseline entries when usage reading is on).
+[exit 0]
+
+$ sdd estimate --help
+Usage: sdd estimate <NNN> <phase> [--kind first-pass|correction|revision] [--json]
+
+Range of a phase from the usage record, and the measured open window.
+
+Options: --kind <value>
+[exit 0]
