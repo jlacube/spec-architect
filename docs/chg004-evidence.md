@@ -957,6 +957,7 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
 | 14 | `evals/results/c004-t039-C004-TS-503-2026-12-21T11-23-02-621Z.json` | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.5332 | fail: 1 critic dispatch(es); the first critique and the first re-review are needed | 3.1340 |
 | 15 | `evals/results/c004-t039-C004-TS-503-2026-12-21T14-37-51-486Z.json` | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.3949 | pass | 3.5289 |
 | 16 | `evals/results/c004-t039-C004-TS-503-2026-12-21T14-40-35-024Z.json` | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.3110 | pass | 3.8399 |
+| 17 | `evals/results/c004-t039-C004-TS-503-2026-12-21T14-43-22-296Z.json` | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.3109 | pass | 4.1508 |
 
 ### Result per case (C004-DOD-004)
 
