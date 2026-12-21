@@ -1588,3 +1588,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 2 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-00-26-512Z.json` | notroute-auditor-01 | 1 | C004-T-045 | subscription | 0.50 | 0.4110 | pass | pass | — | 0.7739 |
 | 3 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-01-09-023Z.json` | notroute-cartographer-01 | 1 | C004-T-045 | subscription | 0.50 | 0.1621 | pass | pass | — | 0.9359 |
 | 4 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-01-31-917Z.json` | notroute-conductor-01 | 1 | C004-T-045 | subscription | 0.50 | 0.0719 | pass | pass | — | 1.0079 |
+| 5 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-01-55-119Z.json` | notroute-critic-01 | 1 | C004-T-045 | subscription | 0.50 | 0.0777 | pass | pass | — | 1.0856 |
