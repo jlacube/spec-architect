@@ -1485,3 +1485,22 @@ The session tables of each task above, extended after each call; sums from `eval
   author line
 - **Compared with the Expected result:** step 1 shows X; step 2 prints nothing after the build; step 3 prints the help of each
   verb with exit code 0. The demo gave its Expected result
+
+## Release regression evals, one run each (C004-T-044; C004-DOD-010, C004-DOD-018)
+
+- **Rows:** the ten Claude Code regression sessions of C005-ADR-002: `TS-122` (`evals/cap01/TS-122.eval.mjs`),
+  `TS-219-claude-code` (`evals/targets/question-tool/TS-219.eval.mjs`), `TS-206`, `TS-208`, `TS-211`, `TS-212`
+  (`evals/cap02/`), `TS-622` (`evals/cap06/TS-622.eval.mjs`), `TS-815`, `TS-817-stop` and `TS-817-specify`
+  (`evals/cap08/`). One run each on the bundle and texts of X (`b3d065af`); the tree differs from X only under `.sdd/` and
+  `docs/`
+- **toy-g3: left out** (Q-toyg3-01, P-01's answer "Leave toy-g3 out"). Its first session needs its cap exception of
+  6.00 USD, and C004-NFR-104 allows no session cap above 0.50 USD in CHG-004 outside the planted-defect pair
+- **Runner call:** `node evals/harness/run.mjs <case file> --tier dev --runs 1 --only <row> --auth subscription --label
+  c004-t044 --task C004-T-044`, one call per row, no `--cap-exception`. Before each call, `node evals/harness/task-spend.mjs
+  --label c004-t044 --task C004-T-044 --limit 5 --next-cap 0.50` said `next session: start`. The tree was clean before each
+  call; the result file and its row were committed after it. A failed eval is not rerun (step 3)
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|
