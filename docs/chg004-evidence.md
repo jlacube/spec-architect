@@ -1513,3 +1513,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 7 | `evals/results/c004-t044-TS-622-2026-12-21T19-04-09-027Z.json` | TS-622 | 1 | C004-T-044 | subscription | 0.5000 | 0.5624 | pass | 2.2466 |
 | 8 | `evals/results/c004-t044-TS-815-2026-12-21T19-08-20-351Z.json` | TS-815 | 1 | C004-T-044 | subscription | 0.5000 | 0.5065 | pass | 2.7531 |
 | 9 | `evals/results/c004-t044-TS-817-stop-2026-12-21T19-10-59-205Z.json` | TS-817-stop | 1 | C004-T-044 | subscription | 0.5000 | 0.3143 | pass | 3.0674 |
+| 10 | `evals/results/c004-t044-TS-817-specify-2026-12-21T19-13-25-711Z.json` | TS-817-specify | 1 | C004-T-044 | subscription | 0.5000 | 0.1956 | pass | 3.2630 |
