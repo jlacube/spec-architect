@@ -13,7 +13,7 @@ verified_by: [C004-TS-133, C004-TS-134, C004-TS-135, C004-TS-136, C004-TS-137, C
 components: [C004-COMP-010, C004-COMP-007]
 risk_refs: []
 estimate: M
-report: { commit: 6e652baa, completed_at: 2026-12-20, notes: "Range stated by the shown sdd estimate output with the Compare line (D-004 to D-006); re-grade of the four step 6 and 8 transcripts passes C004-TS-133 and C004-TS-134; 1.6265 USD notional over 4 sessions" }
+report: { commit: 00de0dce, completed_at: 2026-12-21, notes: "Step 11: notice test and grader on the estimate output; re-grade of the probe of C004-TS-136 passes; full check passed" }
 ---
 
 # C004-T-027 — Range rules in the conductor
