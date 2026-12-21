@@ -1085,3 +1085,76 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
 - 1 failed session(s), recorded above; 1 session(s) reached the cap
 - **Sum of the task:** 4.1507 USD notional over 17 sessions (limit 5 USD). The CHG-004 total is 33.1081 USD notional over 111
   sessions (rule 5: 75 USD)
+
+## Final implementation commit: bundle, host packages, structure checks and benches (C004-T-042; C004-DOD-013 to C004-DOD-016)
+
+- **Final implementation commit X:** the commit of C004-T-042 that adds this section (subject `C004-T-042: final
+  implementation commit …`). A commit cannot hold its own hash: the hash is in the done report of C004-T-042, and C004-T-043
+  records it with the DoD evidence on X. Every other task that changes a file outside `.sdd/` and `docs/` was done before it
+  (C004-T-001 to C004-T-041; the release tasks C004-T-044 to C004-T-051 do not move X, Q-finalcommit-01)
+- **Run:** REF-WIN, Node.js v22.22.3, 2026-12-21, on the tree of X with nothing else of the implementer running
+
+### C004-DOD-013 — the bundle
+
+- `npm run build` exit 0 (`built plugins/architect/scripts/sdd.mjs (architect-plugin@0.1.1)`); then
+  `git status --porcelain plugins/architect/scripts` printed nothing: the tracked bundle equals the build
+- The help of the six new verbs from that bundle, each exit 0:
+
+| Command | First line of its output |
+|---|---|
+| `sdd check --help` | `Usage: sdd check <NNN> [--json]` |
+| `sdd changes --help` | `Usage: sdd changes <NNN> --since approval\|review\|<commit> [--phase <phase>] [--json]` |
+| `sdd pack --help` | `Usage: sdd pack <NNN> --phase <phase> --since approval\|review\|<commit> [--ids <ID>[,<ID>…]] [--name <label>]` |
+| `sdd review-baseline --help` | `Usage: sdd review-baseline <NNN> <phase>` |
+| `sdd usage --help` | `Usage: sdd usage <NNN> [--json]` |
+| `sdd estimate --help` | `Usage: sdd estimate <NNN> <phase> [--kind first-pass\|correction\|revision] [--json]` |
+
+- The three flags, run with the bundle in a throwaway git repository outside this one (`sdd init`, then
+  `sdd change new "Demo flags" --profile full`), each exit 0:
+
+| Command | Output |
+|---|---|
+| `sdd id next REQ --change 001 --count 3` | `C001-REQ-001`, `C001-REQ-002`, `C001-REQ-003` |
+| `sdd gate record 001 00-ideation --decision revise --note "demo of the kind flag" --kind correction` | `recorded: CHG-001 00-ideation revise` |
+| `sdd change revise 001 00-ideation --reason "demo of the kind flag" --kind revision` | `revised: CHG-001 00-ideation in-revision` |
+
+- A wrong value is refused: `sdd change revise 001 00-ideation --reason x --kind bogus` exits 2 with `ERR-CLI-003: Usage
+  error: --kind must be correction or revision: bogus`
+
+### C004-DOD-014 — the host packages
+
+- `npm run generate -- --target copilot --target opencode` exit 0, no finding: `copilot: written dist/copilot/ (49 files, mode
+  sdd-mcp-server)`, `opencode: written dist/opencode/ (45 files, mode sdd-mcp-server)`
+- `node scripts/check/targets/run.mjs` exit 0: copilot 13 checks, 0 errors; opencode 13 checks, 0 errors. No `ERR-GEN-001`,
+  `ERR-GEN-002`, `ERR-GEN-007` or `TGT-SIZE-001`
+- **Range rules with the mark** (C004-REQ-114 to C004-REQ-116, C004-REQ-115): the generated conductors
+  `dist/copilot/agents/sdd-conductor.agent.md` and `dist/opencode/.opencode/agents/sdd-conductor.md` hold the same range
+  lines. The rule "State the range that `sdd estimate` prints, or `no recorded change`, marked as measured on Claude Code,
+  with the README section "Architect compared with a plain session" …" appears once in each. The start-of-phase **Range**
+  step and the **Notice** step ("At the end of each step, run it again. While usage reading is on, tell P-01 once in the
+  phase window when the measured total first passes the top of the range; while usage reading is off, give no notice.")
+  appear in each of 00-ideation, 10-spec and 20-plan. The correction path is there too
+- **Auditor** (C004-CON-06): `dist/copilot/agents/sdd-auditor.agent.md` and `dist/opencode/.opencode/agents/sdd-auditor.md`
+- **C004-TS-135 and C004-TS-221** on the generated packages: `node scripts/test.mjs C004-TS-135 C004-TS-221`, 7 of 7 pass
+  (the range mark in both packages and its absence in the plugin; no phase skill, phase command or conductor file dispatches
+  the auditor in the plugin or either package; the allowlist names the nine specialists)
+
+### C004-DOD-015 — size and duplicate findings
+
+- `node scripts/check/run.mjs` exit 0: `structure checks: 17 checks, 0 errors, 0 pending`
+- `node scripts/check/targets/run.mjs` exit 0, as above
+- Neither output holds `PLG-SIZE-001` or `PLG-DUP-001`
+- `node scripts/check/encoding.mjs` exit 0: `encoding scan (C001-NFR-404): pass — 0 violation(s) in files written by the CLI`.
+  It reports one archived file of CHG-002 with CR line ends in scope (b), not written by the CLI; that one is reported only
+  and not counted
+
+### C004-DOD-016 — the benches
+
+| Bench | Requirement | Result | Result file |
+|---|---|---|---|
+| `node bench/lint.mjs` | C001-NFR-101 | p95 1026 ms / 5000 ms → pass | `bench/results/lint-2026-12-21T15-37-09-721Z.json` |
+| `node bench/lint-quick.mjs` | C001-NFR-102 | p95 278 ms / 800 ms → pass | `bench/results/lint-quick-2026-12-21T15-37-16-468Z.json` |
+| `node bench/guards.mjs` (guard bench) | C001-NFR-103 | p95 178 ms / 300 ms → pass (guard-schedule p95 182 ms over 110 runs) | `bench/results/guards-2026-12-21T15-37-45-336Z.json` |
+
+- Each run exits 0, one after another, with the bundle of C004-DOD-013. `bench/results/` is in `.gitignore`, so the three
+  files are added with `git add -f`, as earlier evidence did
