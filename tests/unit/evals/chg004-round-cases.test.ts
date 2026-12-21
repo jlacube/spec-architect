@@ -119,6 +119,21 @@ test("C004-TC-166 — C004-TS-210: the two fix stand-ins write their fixed files
   }
 });
 
+test("C004-TC-166 — C004-TS-503: CR-1 states the exact sentence the spec-writer stand-in writes (Q-ts503-01)", async () => {
+  const ws = mkdtempSync(join(tmpdir(), "chg004-ts503-"));
+  try {
+    await (files["503"].default[0] as unknown as { fixture: (root: string) => Promise<void> | void }).fixture(ws);
+    const sentence = "THE exporter SHALL keep an export file 30 days after it is written and then delete it.";
+    const critic = readFileSync(join(ws, ".eval", "handbacks", "sdd-critic.md"), "utf8");
+    assert.ok(critic.includes(`- **Suggested fix:** Replace the sentence with "${sentence}"`), "CR-1 does not state the exact fix");
+    assert.ok(!critic.includes("State whether the file is deleted on day 31."), "CR-1 still asks for a decision");
+    const spec = readFileSync(join(ws, ".eval", "handbacks", "sdd-spec-writer.md"), "utf8");
+    assert.ok(spec.includes(sentence), "the spec-writer stand-in does not write the sentence of CR-1");
+  } finally {
+    rmSync(ws, { recursive: true, force: true });
+  }
+});
+
 test("C004-TC-166 — C004-TS-213 fails a brief with a contiguous pack excerpt over 40 lines (C001-REQ-215)", async () => {
   const pack = Array.from({ length: 50 }, (_, i) => `line ${i + 1} of the pack`).join("\n");
   assert.equal(fx.longestExcerpt(`intro\n${pack.split("\n").slice(0, 41).join("\n")}\nend`, pack), 41);

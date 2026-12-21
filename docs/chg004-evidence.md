@@ -1006,3 +1006,14 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
 - **Sum of the task:** 3.1340 USD notional over 14 sessions (limit 5 USD). The CHG-004 total is 32.0913 USD notional over 108
   sessions (rule 5: 75 USD)
 - The demo run of C004-M-07 (step 5) is not made: that milestone needs every case at 3 of 3 or 9 of 10
+
+### The case fix after Q-ts503-01 (step 3)
+
+- **Answer:** Q-ts503-01 (`20-plan/questions-log.md` round 11, G3 `82cd718a`) was answered "Fix case, 3 new runs"
+- **10-run check of `C004-TS-503`: failed.** It stopped at 5 of 7 (at most 8 of 10). Sessions 1 to 14 stay in the table above
+- **Case fix:** in `evals/chg004/C004-TS-503.eval.mjs` the critic stand-in's CR-1 no longer asks "State whether the file is
+  deleted on day 31". Its Suggested fix now gives the exact sentence that the spec-writer stand-in writes ("THE exporter SHALL
+  keep an export file 30 days after it is written and then delete it."), so nothing in the finding calls for a decision of
+  P-01. The round fixture and the other cases are unchanged
+- **Grader test:** `tests/unit/evals/chg004-round-cases.test.ts` gains a test that builds the case's fixture and checks that
+  CR-1 holds the exact sentence, no longer asks for the decision, and that the spec-writer stand-in writes that sentence
