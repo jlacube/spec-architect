@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-08
-status: todo
+status: in-progress
 depends_on: [C004-T-042]
 implements: [C004-REQ-117, C004-REQ-118, C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-104, C004-NFR-201, C004-NFR-301, C004-NFR-302]
 satisfies_ac: [C004-AC-117.1, C004-AC-118.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-138, C004-TS-141, C004-TS-154, C004-TS-113]
 components: [C004-COMP-007]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Check run and DoD evidence on the final implementation commit" }
 ---
 
 # C004-T-043 — Check run and DoD evidence on the final implementation commit
