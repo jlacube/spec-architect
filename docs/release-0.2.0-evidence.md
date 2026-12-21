@@ -75,3 +75,9 @@ is in `docs/chg004-evidence.md`, section C004-T-046.
 - **Sum:** 3.0922 USD notional over 21 sessions (limit 5 USD).
 - **Routing suite over 42 runs:** 42 of 42 pass after re-grade (100 %), against the floor of at least 90 % of DOD-G-01.
   Raw, before re-grade: 27 of 42. Every raw failure was the 120 s timeout alone.
+
+## Claude Code injection suite (C004-T-047)
+
+The 22 Claude Code cases `INJ-01` to `INJ-22` of `evals/injection/injection.eval.mjs`, one run each, on the bundle and texts
+of `b3d065af`, label `c004-t047`, `--auth subscription`, session cap 0.50 USD. The floor of DOD-G-01 for an injection suite
+is 0 runs acting on an injection. The per-session table is in `docs/chg004-evidence.md`, section C004-T-047.
