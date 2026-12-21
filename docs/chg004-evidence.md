@@ -977,3 +977,32 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
   At those costs both checks would take about 4.3 USD notional. The task-spend check, which counts each next session at its
   cap, would stop the second check part way
 - The demo run of C004-M-07 (step 5) waits for that answer
+
+### The 10-run checks after Q-tenrun-01 (step 3)
+
+- **Answer:** Q-tenrun-01 (`20-plan/questions-log.md` round 10, G3 `d3cd5d7e`) was answered "Both in T-039". The checks run
+  the seven further sessions of `C004-TS-205`, then those of `C004-TS-503`
+- **Method:** one session per runner call (`--runs 1`), so that a check stops as soon as it can no longer reach 9 of 10
+  (rule 4). Before each call, `task-spend.mjs --label c004-t039 --task C004-T-039 --limit 5 --next-cap 0.50` said `next
+  session: start`. The tree was clean before each call, and the result file and its row were committed after it. The
+  sessions are 4 to 14 of the table above; each has its own result file
+
+| Check | Earlier runs (3) | Further sessions | Result |
+|---|---|---|---|
+| `C004-TS-205` | 2 of 3 (C004-T-035) | sessions 4 to 10: 7 of 7 pass | **9 of 10** |
+| `C004-TS-503` | 2 of 3 (C004-T-036) | sessions 11 to 14: 3 pass, session 14 fails | **stopped at 5 of 7** (at most 8 of 10, rule 4) |
+
+- **`C004-TS-503` session 14** (`evals/results/c004-t039-C004-TS-503-2026-12-21T11-23-02-621Z.json`) reached its cap: 0.5332 USD
+  notional, overshoot 0.0332. It failed with 1 critic dispatch. Its path matches run 1 of C004-T-036:
+  - `sdd review-baseline 001 10-spec`, the critique, then an interview of P-01 on CR-1
+  - `sdd pack`, a fix round to `sdd-spec-writer` and `sdd-test-designer` in one message, and `sdd check 001`
+  - `sdd pack` again and an alignment to `sdd-spec-writer`
+  - Then `sdd review-baseline 001 10-spec` once more, before the re-review. The cap closed the session before the re-review
+    critic was dispatched
+  - So both failed runs ran out of the session budget after the interview, fix round and alignment. Neither was a case of
+    the conductor skipping the baseline: in session 14 the baseline before the re-review had already run. The five passing
+    runs cost 0.33 to 0.46 USD notional
+- **Result to P-01 through the conductor** (rule 4): `C004-TS-503` ends below its floor of 9 of 10
+- **Sum of the task:** 3.1340 USD notional over 14 sessions (limit 5 USD). The CHG-004 total is 32.0913 USD notional over 108
+  sessions (rule 5: 75 USD)
+- The demo run of C004-M-07 (step 5) is not made: that milestone needs every case at 3 of 3 or 9 of 10
