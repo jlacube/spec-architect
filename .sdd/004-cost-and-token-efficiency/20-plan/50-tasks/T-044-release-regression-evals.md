@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: todo
+status: in-progress
 depends_on: [C004-T-043]
 implements: [C004-REQ-122]
 satisfies_ac: [C004-AC-122.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-175]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Release regression evals, one run each of the ten Claude Code sessions, toy-g3 left out" }
 ---
 
 # C004-T-044 — Release regression evals, one run each (cap 5 USD)
