@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: in-progress
+status: done
 depends_on: [C004-T-031, C004-T-027]
 implements: [C004-REQ-114, C004-REQ-116, C004-REQ-121]
 satisfies_ac: [C004-AC-114.1, C004-AC-116.1, C004-AC-121.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-133, C004-TS-134, C004-TS-136, C004-TS-147]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Counted runs of C004-TS-133 C004-TS-134 C004-TS-136  three each, on the final texts" }
+report: { commit: 11dc5414, completed_at: 2026-12-21, notes: "Counted runs: C004-TS-133, C004-TS-134 and C004-TS-136 3 of 3 each; C004-TS-147 6 of 6 graded runs; 3.4358 USD notional over 9 sessions" }
 ---
 
 # C004-T-038 — Counted runs: range at the start of a phase and a correction, and the notice (cap 5 USD)

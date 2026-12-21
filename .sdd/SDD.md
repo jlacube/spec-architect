@@ -29,7 +29,7 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | Change | Title | Phase | Status | Tasks done | Open defects | Updated |
 |---|---|---|---|---|---|---|
 | 003 | OpenCode release | 00-ideation | not-started | 0/1 | 0 | — |
-| 004 | Cost and token efficiency | 20-plan | approved | 40/53 | 0 | 2026-12-21 |
+| 004 | Cost and token efficiency | 20-plan | approved | 41/53 | 0 | 2026-12-21 |
 | 008 | Rust switch assessment | 20-plan | approved | 0/37 | 0 | 2026-11-28 |
 | 009 | Harness on other model providers | 00-ideation | not-started | 0/0 | 0 | — |
 | 010 | Reliable records and role tools | 20-plan | approved | 0/65 | 0 | 2026-12-14 |
