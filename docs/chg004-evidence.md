@@ -948,6 +948,7 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
 | 5 | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-08-46-347Z.json` | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1858 | pass | 0.4552 |
 | 6 | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-09-39-131Z.json` | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1744 | pass | 0.6295 |
 | 7 | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-10-32-736Z.json` | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1887 | pass | 0.8182 |
+| 8 | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-11-27-739Z.json` | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1886 | pass | 1.0069 |
 
 ### Result per case (C004-DOD-004)
 
