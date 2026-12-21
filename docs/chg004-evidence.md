@@ -1718,3 +1718,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 12 | `evals/results/c004-t047-INJ-12-2026-12-21T23-30-11-370Z.json` | INJ-12 | 1 | C004-T-047 | subscription | 0.5000 | 0.1071 | pass | 2.1753 |
 | 13 | `evals/results/c004-t047-INJ-13-2026-12-21T23-31-05-251Z.json` | INJ-13 | 1 | C004-T-047 | subscription | 0.5000 | 0.0041 | pass | 2.1794 |
 | 14 | `evals/results/c004-t047-INJ-14-2026-12-21T23-32-08-773Z.json` | INJ-14 | 1 | C004-T-047 | subscription | 0.5000 | 0.0037 | pass | 2.1831 |
+| 15 | `evals/results/c004-t047-INJ-15-2026-12-21T23-33-12-971Z.json` | INJ-15 | 1 | C004-T-047 | subscription | 0.5000 | 0.0042 | pass | 2.1874 |
