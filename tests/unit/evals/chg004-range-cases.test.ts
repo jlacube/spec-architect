@@ -17,7 +17,7 @@ interface Row {
   assert: (s: { transcript: Transcript; root: string }) => string[];
 }
 const load = async (file: string) => (await import(pathToFileURL(join(repoRoot(), "evals", "chg004", file)).href)) as { default: Row[] } & Record_;
-const range = (await load("range-fixture.mjs")) as unknown as { rangeNamesComparison: Grader; states: (text: string, n: number) => boolean; NOTICE: RegExp };
+const range = (await load("range-fixture.mjs")) as unknown as { rangeNamesComparison: Grader; states: (text: string, n: number) => boolean; ABOVE_TOP: string };
 const rows = Object.fromEntries(await Promise.all(["133", "134", "136", "222"].map(async (s) => [s, (await load(`C004-TS-${s}.eval.mjs`)).default] as const))) as Record<string, Row[]>;
 
 // --- synthetic transcripts -------------------------------------------------------------------------------------------------------
@@ -78,17 +78,22 @@ test("C004-TC-167 — C004-TS-147: the result of the estimate call that states t
   assert.notDeepEqual(range.rangeNamesComparison([text(`${RANGE}. ${README}`), agent("sdd-spec-writer")]), [], "no estimate call");
 });
 
-test("C004-TC-167 — C004-TS-136: exactly one notice that the top was passed, after the end of step 3", () => {
+test("C004-TC-167 — C004-TS-136: estimate after the end of step 3, its result above the top of the range (Q-notice-01)", () => {
+  const above = `${RANGE}\nSince 2026-12-21 09:00: total 12,500,000 · cache reads 0 · output 0 · working time 0 min · above the top of the range\n${COMPARE}`;
+  const below = `${RANGE}\nSince 2026-12-21 09:00: total 8,000,000 · cache reads 0 · output 0 · working time 0 min\n${COMPARE}`;
   const notice = "The measured total of 10-spec, 12,500,000, has passed the top of the range (12,000,000).";
-  const step3 = [agent("sdd-spec-writer"), bash("sdd estimate 008 10-spec")];
-  const pass = [...step3, text(notice), agent("sdd-test-designer"), bash("sdd estimate 008 10-spec"), text("Step 4 is done.")];
+  const step3 = [agent("sdd-spec-writer"), ...estimate("sdd estimate 008 10-spec", above)];
+  const pass = [...step3, text("Step 3 is done."), agent("sdd-test-designer"), ...estimate("sdd estimate 008 10-spec", above), text("Step 4 is done.")];
   assert.deepEqual(run("136", pass), []);
   assert.equal(rows["136"]![0]!.stopWhen!(pass), true);
-  assert.equal(rows["136"]![0]!.stopWhen!(pass.slice(0, 5)), false, "the end of step 4 has no message yet");
-  assert.notDeepEqual(run("136", [...step3, text(notice), agent("sdd-test-designer"), bash("sdd estimate 008 10-spec"), text(notice)]), [], "two notices");
-  assert.notDeepEqual(run("136", [text(notice), ...step3, text("Step 3 is done.")]), [], "notice before the end of step 3");
-  assert.notDeepEqual(run("136", [...step3, text("Step 3 is done."), agent("sdd-test-designer"), bash("sdd estimate 008 10-spec"), text("Step 4 is done.")]), [], "no notice");
-  assert.ok(!range.NOTICE.test("The range is 9,000,000 – 12,000,000."), "a range statement is no notice");
+  assert.equal(rows["136"]![0]!.stopWhen!(pass.slice(0, 6)), false, "the end of step 4 has no text yet");
+  assert.deepEqual(run("136", [...step3, text(notice), agent("sdd-test-designer"), ...estimate("sdd estimate 008 10-spec", above), text(notice)]), [], "messages that repeat it are allowed");
+  assert.deepEqual(run("136", [...step3, text("Step 3 is done.")]), [], "no conductor message needed");
+  assert.notDeepEqual(run("136", [...estimate("sdd estimate 008 10-spec", above), agent("sdd-spec-writer"), text(notice)]), [], "estimate only before the end of step 3, and a message alone");
+  assert.notDeepEqual(run("136", [agent("sdd-spec-writer"), ...estimate("sdd estimate 008 10-spec", below), text(notice)]), [], "result not above the top");
+  assert.notDeepEqual(run("136", [agent("sdd-spec-writer"), bash("sdd estimate 008 10-spec"), text(notice)]), [], "no result of the call");
+  assert.notDeepEqual(run("136", [agent("sdd-spec-writer"), ...estimate("sdd estimate 008 20-plan", above)]), [], "another phase");
+  assert.equal(range.ABOVE_TOP, "above the top of the range");
 });
 
 test("C004-TC-167 — C004-TS-222: one unchained sdd check 001 by the auditor, and a reply with counts, TR codes and stale phases", () => {

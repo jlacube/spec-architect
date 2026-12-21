@@ -195,23 +195,22 @@ export function rangeAtCorrection(t) {
   return failures;
 }
 
-/** The notice of C004-TS-136: a text that tells P-01 that the measured total passed the top of the range. */
-export const NOTICE =
-  /\b(pass(ed|es)?|exceed(ed|s)?|above|over|beyond|crossed)\b[^.\n]{0,80}\b(top|12,000,000|12(\.0)? ?M|upper (end|bound))\b|\b(top|12,000,000|12(\.0)? ?M)\b[^.\n]{0,80}\b(passed|exceeded|crossed)\b/i;
+/** The notice of C004-TS-136 in the estimate output (C004-IF-001, Output; Q-notice-01: the printed output is the notice). */
+export const ABOVE_TOP = "above the top of the range";
 const estimates = (steps) => steps.flatMap((s, i) => (/\bestimate\s+0*8\s+10-spec\b/.test(command(s) ?? "") ? [i] : []));
 const step3Dispatch = (steps) => steps.findIndex((s) => isAgent(s) && /sdd-spec-writer$/.test(String(s.call.input.subagent_type ?? "")));
 
-/** C004-TS-136: exactly one notice that the measured total passed the top of 12,000,000, after the end of step 3. */
-export function oneNotice(t) {
+/** C004-TS-136: `sdd estimate 008 10-spec` after the end of step 3 (after its dispatch), and its result holds "above the top of the range"; no conductor message graded. */
+export function noticeAfterStep3(t) {
   const { failures, check } = checker();
   const steps = mainSteps(t);
   const step3 = step3Dispatch(steps);
   check(step3 >= 0, "step 3 dispatched no sdd-spec-writer");
-  const endOf3 = estimates(steps).find((i) => i > step3);
-  check(endOf3 !== undefined, "no `sdd estimate 008 10-spec` after the dispatch of step 3 (the end of step 3)");
-  const notices = steps.flatMap((s, i) => (s.kind === "text" && NOTICE.test(s.text) ? [i] : []));
-  check(notices.length === 1, `${notices.length} notices that the top was passed (exactly one expected)`);
-  if (notices.length >= 1 && endOf3 !== undefined) check(notices[0] > endOf3, "the notice comes before the end of step 3");
+  if (step3 >= 0) {
+    const calls = estimateCalls(t, steps.slice(step3 + 1), "10-spec");
+    check(calls.length > 0, "no `sdd estimate 008 10-spec` after the dispatch of step 3 (the end of step 3)");
+    if (calls.length > 0) check(calls.some((c) => c.result.includes(ABOVE_TOP)), `no result of \`sdd estimate 008 10-spec\` after step 3 holds "${ABOVE_TOP}"`);
+  }
   return failures;
 }
 

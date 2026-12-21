@@ -598,6 +598,30 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
   holds "no recorded change". Both come before the first Agent call
 - **Spend of the task after D-004:** 0.7947 + 0.8318 = 1.6265 USD notional over 4 sessions; steps 9 and 10 cost nothing
 
+### After Q-notice-01: the estimate output is the notice (step 11)
+
+- **Reopening:** Q-notice-01 (`10-spec/questions-log.md` round 9) was answered "Output is the notice". C004-REQ-116,
+  C004-TS-136 and C004-TS-137 were revised (G2 `3c1fb2c1`, G3 `83a08068`), and C004-T-027 was reopened for its step 11
+- **Changes:**
+  - The C004-TS-137 text test (`tests/integration/chg004/C004-TS-137.test.ts`) reads the whole "Notice" line of Step 1 of
+    each phase skill. That line starts "At the end of each step, run it again." The test checks "end of each step", "top"
+    and "usage reading" in place of "once", plus "no notice" while reading is off, in the source and the packages
+  - The C004-TS-136 grader (`noticeAfterStep3` in `evals/chg004/range-fixture.mjs`) passes on a `sdd estimate 008 10-spec`
+    call after the step 3 dispatch whose result holds `above the top of the range` (`ABOVE_TOP`). No conductor message is
+    graded, and one that repeats the notice is allowed. The grader tests in `tests/unit/evals/chg004-range-cases.test.ts`
+    are rewritten
+- **No conductor text changed** since the step 9 commit `6e652baa`. The counted runs of C004-T-032 to C004-T-037 stand
+  (strategy rule 6). Full check passed
+- **Re-grade at no cost** of the C004-T-031 probe of C004-TS-136, with the new grader. No new session ran
+
+| Result file (transcript of the same name under `evals/results/transcripts/`) | Scenario | Re-grade |
+|---|---|---|
+| `evals/results/c004-t031-C004-TS-136-2026-12-19T16-28-41-222Z.json` | C004-TS-136 | pass |
+
+- The transcript runs `sdd estimate 008 10-spec` three times after the `sdd-spec-writer` dispatch of step 3. Each result holds
+  `above the top of the range`
+- **Spend of step 11:** none
+
 ## Counted runs: re-review after a fixed blocker or major, rows 1 to 3 (C004-T-032; C004-DOD-004, C004-DOD-010)
 
 - **Rows:** `C004-TS-201-n0-blocker`, `C004-TS-201-n0-major` and `C004-TS-201-n1-major` of `evals/chg004/C004-TS-201.eval.mjs`,
