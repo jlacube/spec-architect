@@ -806,6 +806,17 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
     affected: only `C004-TS-210` has reply-only hand-backs, `C004-TS-503` gives `files`, and the other round cases use none
 - **Sum so far:** 1.7735 USD notional over 6 sessions (limit 5 USD)
 
+### After Q-ts210-01: the case fixed, and the re-runs (step 4)
+
+- **Answer:** Q-ts210-01 (`20-plan/questions-log.md` round 9) was answered "Fix case, re-run" (G3 `83a08068`), and the task
+  was unblocked for its step 4
+- **Case fix:** in `evals/chg004/C004-TS-210.eval.mjs`, the `sdd-spec-writer` stand-in now writes its fixed `requirements.md`
+  besides its reply, and the `sdd-test-designer` stand-in writes its fixed `acceptance.md`. Both use `files`, as in
+  `C004-TS-503.eval.mjs`, with the texts of `FIXES.requirements` and `FIXES.acceptance`. A test in
+  `tests/unit/evals/chg004-round-cases.test.ts` checks the two hand-back files; the grader is unchanged. Full check passed
+- The three earlier rows of `C004-TS-210` (sessions 4 to 6: one pass, two fails) stay in the table. Next come three counted runs of `C004-TS-210` on
+  the fixed case and three of `C004-TS-503`, as sessions 7 to 12, under the same checks before each call
+
 ## Counted runs: one author after the first fix round, three rows (C004-T-037; C004-DOD-004, C004-DOD-010)
 
 - **Rows:** `C004-TS-213-second-fix`, `C004-TS-213-third-fix`, `C004-TS-213-alignment` of `C004-TS-213.eval.mjs`. Three counted runs each on the final texts, as in C004-T-032 (same texts, clean tree before each call,

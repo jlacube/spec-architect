@@ -3,7 +3,7 @@
 // row, unique row IDs, the default session cap of 0.50 USD (no exception row), and the excerpt measure of C001-REQ-215.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -100,6 +100,24 @@ for (const s of SCENARIOS)
       assert.equal(row.stopWhen([]), false, `${row.id}: an empty transcript ends the session`);
       assert.equal(row.stopWhen([interview()]), false, `${row.id}: an interview question ends the session`);
     });
+
+test("C004-TC-166 — C004-TS-210: the two fix stand-ins write their fixed files besides their replies (Q-ts210-01)", async () => {
+  const ws = mkdtempSync(join(tmpdir(), "chg004-ts210-"));
+  try {
+    await (files["210"].default[0] as unknown as { fixture: (root: string) => Promise<void> | void }).fixture(ws);
+    const handback = (agent: string) => readFileSync(join(ws, ".eval", "handbacks", `${agent}.md`), "utf8");
+    const spec = handback("sdd-spec-writer");
+    assert.ok(spec.includes(`<<<write ${fx.DIR}/`) && spec.includes("/requirements.md\n"), "sdd-spec-writer writes no requirements.md");
+    assert.ok(spec.includes("THE exporter SHALL keep an export file 30 days after it is written and then delete it."), "requirements.md is not fixed");
+    assert.match(spec, /CR-1 fixed/);
+    const tests = handback("sdd-test-designer");
+    assert.ok(tests.includes(`<<<write ${fx.DIR}/`) && tests.includes("/acceptance.md\n"), "sdd-test-designer writes no acceptance.md");
+    assert.ok(tests.includes("Then the file is still there\n  And on day 31 the file is gone"), "acceptance.md is not fixed");
+    assert.match(tests, /CR-9 fixed/);
+  } finally {
+    rmSync(ws, { recursive: true, force: true });
+  }
+});
 
 test("C004-TC-166 — C004-TS-213 fails a brief with a contiguous pack excerpt over 40 lines (C001-REQ-215)", async () => {
   const pack = Array.from({ length: 50 }, (_, i) => `line ${i + 1} of the pack`).join("\n");
