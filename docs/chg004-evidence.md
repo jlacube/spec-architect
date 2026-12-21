@@ -1020,3 +1020,68 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
   P-01. The round fixture and the other cases are unchanged
 - **Grader test:** `tests/unit/evals/chg004-round-cases.test.ts` gains a test that builds the case's fixture and checks that
   CR-1 holds the exact sentence, no longer asks for the decision, and that the spec-writer stand-in writes that sentence
+- **Checks:** the grader tests pass 22 of 22 and the full check (`npm run check`) passes. Case fix commit `21b30d9d`
+
+### The three runs on the fixed case (step 3)
+
+- **Method:** as for the 10-run checks: one session per runner call, `task-spend.mjs` said `next session: start` before
+  each, no `--cap-exception`, clean tree before and a commit after each call. They are sessions 15 to 17 of the table above
+
+| Case | Result files | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-503` (fixed case) | `evals/results/c004-t039-C004-TS-503-2026-12-21T14-37-51-486Z.json`, `…T14-40-35-024Z.json`, `…T14-43-22-296Z.json` | sessions 15 to 17 | **3 of 3 pass**: the case meets its floor |
+
+- The three sessions cost 0.3949, 0.3110 and 0.3109 USD notional; none reached its cap. None of their transcripts holds an
+  `AskUserQuestion` call: the conductor fixed CR-1 without an interview of P-01
+- **Result of C004-M-07 in this task:** `C004-TS-222` 3 of 3; `C004-TS-205` 9 of 10; `C004-TS-503` 3 of 3 on the fixed case
+  (its 10-run check on the earlier case failed, as recorded above)
+- **Sum of the task:** 4.1507 USD notional over 17 sessions (limit 5 USD). The CHG-004 total is 33.1081 USD notional over 111
+  sessions (rule 5: 75 USD)
+
+### Demo run of C004-M-07 (step 5)
+
+- **Steps** (`20-plan/10-strategy.md` §4, row After C004-T-039): `node evals/harness/task-spend.mjs --label c004-t<nnn> --task
+  C004-T-<nnn> --limit 5 --next-cap 0.50` for each eval task of C004-M-07, C004-T-030 to C004-T-039
+- **Output:** `docs/demos/004-cost-and-token-efficiency/C004-T-039/transcript.txt`
+
+| Task | Sessions | Sum (USD notional) |
+|---|---|---|
+| C004-T-030 | 11 | 2.8353 |
+| C004-T-031 | 7 | 1.7426 |
+| C004-T-032 | 9 | 1.7457 |
+| C004-T-033 | 9 | 1.7856 |
+| C004-T-034 | 9 | 1.9823 |
+| C004-T-035 | 9 | 2.2255 |
+| C004-T-036 | 12 | 4.2056 |
+| C004-T-037 | 9 | 1.6294 |
+| C004-T-038 | 9 | 3.4358 |
+| C004-T-039 | 17 | 4.1507 |
+
+- **Compared with the Expected result:** all 101 session rows show `caps.usd` 0.5000, every sum is at most 5 USD, and each
+  call exits 0. The record above and the sections of C004-T-032 to C004-T-038 show every case of C004-M-07 at 3 of 3, or at
+  9 of 10 after its check (`C004-TS-205`); for `C004-TS-503`, the 3 of 3 on the fixed case is the outcome P-01 chose in Q-ts503-01.
+  The demo gave its Expected result
+
+### Result per case (C004-DOD-004)
+
+| Case | Result file | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-222` | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | runs 1 to 3 (sessions 1 to 3) | 3 of 3 pass |
+| `C004-TS-205` | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-07-45-502Z.json` | runs 1 to 1 (sessions 4 to 4) | 1 of 1 pass |
+| `C004-TS-205` | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-08-46-347Z.json` | runs 1 to 1 (sessions 5 to 5) | 1 of 1 pass |
+| `C004-TS-205` | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-09-39-131Z.json` | runs 1 to 1 (sessions 6 to 6) | 1 of 1 pass |
+| `C004-TS-205` | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-10-32-736Z.json` | runs 1 to 1 (sessions 7 to 7) | 1 of 1 pass |
+| `C004-TS-205` | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-11-27-739Z.json` | runs 1 to 1 (sessions 8 to 8) | 1 of 1 pass |
+| `C004-TS-205` | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-12-24-996Z.json` | runs 1 to 1 (sessions 9 to 9) | 1 of 1 pass |
+| `C004-TS-205` | `evals/results/c004-t039-C004-TS-205-2026-12-21T11-13-23-777Z.json` | runs 1 to 1 (sessions 10 to 10) | 1 of 1 pass |
+| `C004-TS-503` | `evals/results/c004-t039-C004-TS-503-2026-12-21T11-14-20-716Z.json` | runs 1 to 1 (sessions 11 to 11) | 1 of 1 pass |
+| `C004-TS-503` | `evals/results/c004-t039-C004-TS-503-2026-12-21T11-17-16-889Z.json` | runs 1 to 1 (sessions 12 to 12) | 1 of 1 pass |
+| `C004-TS-503` | `evals/results/c004-t039-C004-TS-503-2026-12-21T11-20-35-246Z.json` | runs 1 to 1 (sessions 13 to 13) | 1 of 1 pass |
+| `C004-TS-503` | `evals/results/c004-t039-C004-TS-503-2026-12-21T11-23-02-621Z.json` | runs 1 to 1 (sessions 14 to 14) | 0 of 1 pass |
+| `C004-TS-503` | `evals/results/c004-t039-C004-TS-503-2026-12-21T14-37-51-486Z.json` | runs 1 to 1 (sessions 15 to 15) | 1 of 1 pass |
+| `C004-TS-503` | `evals/results/c004-t039-C004-TS-503-2026-12-21T14-40-35-024Z.json` | runs 1 to 1 (sessions 16 to 16) | 1 of 1 pass |
+| `C004-TS-503` | `evals/results/c004-t039-C004-TS-503-2026-12-21T14-43-22-296Z.json` | runs 1 to 1 (sessions 17 to 17) | 1 of 1 pass |
+
+- 1 failed session(s), recorded above; 1 session(s) reached the cap
+- **Sum of the task:** 4.1507 USD notional over 17 sessions (limit 5 USD). The CHG-004 total is 33.1081 USD notional over 111
+  sessions (rule 5: 75 USD)

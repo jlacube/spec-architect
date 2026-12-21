@@ -1,0 +1,203 @@
+# C004-T-039 demo run of C004-M-07 (2026-12-21T15:47:39+01:00)
+# Steps (20-plan/10-strategy.md §4): for each eval task of C004-M-07, task-spend at --limit 5 --next-cap 0.50
+
+$ node evals/harness/task-spend.mjs --label c004-t030 --task C004-T-030 --limit 5 --next-cap 0.50
+Eval sessions of c004-t030
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t030-C004-TS-201-n0-major-2026-12-19T15-06-24-366Z.json | C004-TS-201-n0-major | 1 | C004-T-030 | subscription | 0.5000 | 0.2811 |
+| evals/results/c004-t030-C004-TS-203-n2-CR-4-2026-12-19T15-08-45-387Z.json | C004-TS-203-n2-CR-4 | 1 | C004-T-030 | subscription | 0.5000 | 0.2027 |
+| evals/results/c004-t030-C004-TS-204-n0-minor-2026-12-19T15-09-33-170Z.json | C004-TS-204-n0-minor | 1 | C004-T-030 | subscription | 0.5000 | 0.2826 |
+| evals/results/c004-t030-C004-TS-205-2026-12-19T15-10-44-159Z.json | C004-TS-205 | 1 | C004-T-030 | subscription | 0.5000 | 0.1828 |
+| evals/results/c004-t030-C004-TS-206-2026-12-19T15-11-44-907Z.json | C004-TS-206 | 1 | C004-T-030 | subscription | 0.5000 | 0.2580 |
+| evals/results/c004-t030-C004-TS-206-2026-12-19T15-21-12-864Z.json | C004-TS-206 | 1 | C004-T-030 | subscription | 0.5000 | 0.2819 |
+| evals/results/c004-t030-C004-TS-210-2026-12-19T15-12-25-225Z.json | C004-TS-210 | 1 | C004-T-030 | subscription | 0.5000 | 0.3095 |
+| evals/results/c004-t030-C004-TS-213-second-fix-2026-12-19T15-13-51-019Z.json | C004-TS-213-second-fix | 1 | C004-T-030 | subscription | 0.5000 | 0.1890 |
+| evals/results/c004-t030-C004-TS-213-second-fix-2026-12-19T15-23-33-412Z.json | C004-TS-213-second-fix | 1 | C004-T-030 | subscription | 0.5000 | 0.2252 |
+| evals/results/c004-t030-C004-TS-503-2026-12-19T15-14-51-422Z.json | C004-TS-503 | 1 | C004-T-030 | subscription | 0.5000 | 0.2282 |
+| evals/results/c004-t030-C004-TS-503-2026-12-19T15-24-46-858Z.json | C004-TS-503 | 1 | C004-T-030 | subscription | 0.5000 | 0.3944 |
+
+sum: 2.8353 USD over 11 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t031 --task C004-T-031 --limit 5 --next-cap 0.50
+Eval sessions of c004-t031
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t031-C004-TS-133-2026-12-19T16-27-18-396Z.json | C004-TS-133 | 1 | C004-T-031 | subscription | 0.5000 | 0.2152 |
+| evals/results/c004-t031-C004-TS-133-2026-12-19T16-34-59-346Z.json | C004-TS-133 | 1 | C004-T-031 | subscription | 0.5000 | 0.3647 |
+| evals/results/c004-t031-C004-TS-134-2026-12-19T16-28-07-306Z.json | C004-TS-134 | 1 | C004-T-031 | subscription | 0.5000 | 0.2981 |
+| evals/results/c004-t031-C004-TS-134-2026-12-19T16-36-40-061Z.json | C004-TS-134 | 1 | C004-T-031 | subscription | 0.5000 | 0.3514 |
+| evals/results/c004-t031-C004-TS-136-2026-12-19T16-28-41-222Z.json | C004-TS-136 | 1 | C004-T-031 | subscription | 0.5000 | 0.5064 |
+| evals/results/c004-t031-C004-TS-222-2026-12-19T16-32-07-202Z.json | C004-TS-222 | 1 | C004-T-031 | subscription | 0.5000 | 0.0036 |
+| evals/results/c004-t031-TS-715-2026-12-19T16-41-22-000Z.json | TS-715 | 1 | C004-T-031 | subscription | 0.5000 | 0.0033 |
+
+sum: 1.7426 USD over 7 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t032 --task C004-T-032 --limit 5 --next-cap 0.50
+Eval sessions of c004-t032
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t032-C004-TS-201-n0-blocker-2026-12-20T22-34-56-414Z.json | C004-TS-201-n0-blocker | 1 | C004-T-032 | subscription | 0.5000 | 0.2791 |
+| evals/results/c004-t032-C004-TS-201-n0-blocker-2026-12-20T22-34-56-414Z.json | C004-TS-201-n0-blocker | 2 | C004-T-032 | subscription | 0.5000 | 0.1896 |
+| evals/results/c004-t032-C004-TS-201-n0-blocker-2026-12-20T22-34-56-414Z.json | C004-TS-201-n0-blocker | 3 | C004-T-032 | subscription | 0.5000 | 0.1793 |
+| evals/results/c004-t032-C004-TS-201-n0-major-2026-12-20T22-40-25-072Z.json | C004-TS-201-n0-major | 1 | C004-T-032 | subscription | 0.5000 | 0.2374 |
+| evals/results/c004-t032-C004-TS-201-n0-major-2026-12-20T22-40-25-072Z.json | C004-TS-201-n0-major | 2 | C004-T-032 | subscription | 0.5000 | 0.1717 |
+| evals/results/c004-t032-C004-TS-201-n0-major-2026-12-20T22-40-25-072Z.json | C004-TS-201-n0-major | 3 | C004-T-032 | subscription | 0.5000 | 0.1626 |
+| evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json | C004-TS-201-n1-major | 1 | C004-T-032 | subscription | 0.5000 | 0.1740 |
+| evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json | C004-TS-201-n1-major | 2 | C004-T-032 | subscription | 0.5000 | 0.1482 |
+| evals/results/c004-t032-C004-TS-201-n1-major-2026-12-20T22-46-04-443Z.json | C004-TS-201-n1-major | 3 | C004-T-032 | subscription | 0.5000 | 0.2038 |
+
+sum: 1.7457 USD over 9 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t033 --task C004-T-033 --limit 5 --next-cap 0.50
+Eval sessions of c004-t033
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t033-C004-TS-201-n1-blocker-2026-12-20T22-53-43-768Z.json | C004-TS-201-n1-blocker | 1 | C004-T-033 | subscription | 0.5000 | 0.1882 |
+| evals/results/c004-t033-C004-TS-201-n1-blocker-2026-12-20T22-53-43-768Z.json | C004-TS-201-n1-blocker | 2 | C004-T-033 | subscription | 0.5000 | 0.1791 |
+| evals/results/c004-t033-C004-TS-201-n1-blocker-2026-12-20T22-53-43-768Z.json | C004-TS-201-n1-blocker | 3 | C004-T-033 | subscription | 0.5000 | 0.1784 |
+| evals/results/c004-t033-C004-TS-203-n2-CR-4-2026-12-20T22-58-24-215Z.json | C004-TS-203-n2-CR-4 | 1 | C004-T-033 | subscription | 0.5000 | 0.2158 |
+| evals/results/c004-t033-C004-TS-203-n2-CR-4-2026-12-20T22-58-24-215Z.json | C004-TS-203-n2-CR-4 | 2 | C004-T-033 | subscription | 0.5000 | 0.2249 |
+| evals/results/c004-t033-C004-TS-203-n2-CR-4-2026-12-20T22-58-24-215Z.json | C004-TS-203-n2-CR-4 | 3 | C004-T-033 | subscription | 0.5000 | 0.2227 |
+| evals/results/c004-t033-C004-TS-203-n2-CR-5-2026-12-20T23-01-40-736Z.json | C004-TS-203-n2-CR-5 | 1 | C004-T-033 | subscription | 0.5000 | 0.2325 |
+| evals/results/c004-t033-C004-TS-203-n2-CR-5-2026-12-20T23-01-40-736Z.json | C004-TS-203-n2-CR-5 | 2 | C004-T-033 | subscription | 0.5000 | 0.1691 |
+| evals/results/c004-t033-C004-TS-203-n2-CR-5-2026-12-20T23-01-40-736Z.json | C004-TS-203-n2-CR-5 | 3 | C004-T-033 | subscription | 0.5000 | 0.1748 |
+
+sum: 1.7856 USD over 9 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t034 --task C004-T-034 --limit 5 --next-cap 0.50
+Eval sessions of c004-t034
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t034-C004-TS-203-n3-CR-6-2026-12-20T23-10-31-574Z.json | C004-TS-203-n3-CR-6 | 1 | C004-T-034 | subscription | 0.5000 | 0.1858 |
+| evals/results/c004-t034-C004-TS-203-n3-CR-6-2026-12-20T23-10-31-574Z.json | C004-TS-203-n3-CR-6 | 2 | C004-T-034 | subscription | 0.5000 | 0.1832 |
+| evals/results/c004-t034-C004-TS-203-n3-CR-6-2026-12-20T23-10-31-574Z.json | C004-TS-203-n3-CR-6 | 3 | C004-T-034 | subscription | 0.5000 | 0.1483 |
+| evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json | C004-TS-203-n3-CR-7 | 1 | C004-T-034 | subscription | 0.5000 | 0.2188 |
+| evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json | C004-TS-203-n3-CR-7 | 2 | C004-T-034 | subscription | 0.5000 | 0.1747 |
+| evals/results/c004-t034-C004-TS-203-n3-CR-7-2026-12-20T23-15-14-265Z.json | C004-TS-203-n3-CR-7 | 3 | C004-T-034 | subscription | 0.5000 | 0.2233 |
+| evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json | C004-TS-204-n0-minor | 1 | C004-T-034 | subscription | 0.5000 | 0.4507 |
+| evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json | C004-TS-204-n0-minor | 2 | C004-T-034 | subscription | 0.5000 | 0.2186 |
+| evals/results/c004-t034-C004-TS-204-n0-minor-2026-12-20T23-18-05-162Z.json | C004-TS-204-n0-minor | 3 | C004-T-034 | subscription | 0.5000 | 0.1789 |
+
+sum: 1.9823 USD over 9 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t035 --task C004-T-035 --limit 5 --next-cap 0.50
+Eval sessions of c004-t035
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t035-C004-TS-204-n0-none-2026-12-20T23-28-50-345Z.json | C004-TS-204-n0-none | 1 | C004-T-035 | subscription | 0.5000 | 0.2431 |
+| evals/results/c004-t035-C004-TS-204-n0-none-2026-12-20T23-28-50-345Z.json | C004-TS-204-n0-none | 2 | C004-T-035 | subscription | 0.5000 | 0.3831 |
+| evals/results/c004-t035-C004-TS-204-n0-none-2026-12-20T23-28-50-345Z.json | C004-TS-204-n0-none | 3 | C004-T-035 | subscription | 0.5000 | 0.1963 |
+| evals/results/c004-t035-C004-TS-204-n1-minor-2026-12-20T23-23-43-131Z.json | C004-TS-204-n1-minor | 1 | C004-T-035 | subscription | 0.5000 | 0.4999 |
+| evals/results/c004-t035-C004-TS-204-n1-minor-2026-12-20T23-23-43-131Z.json | C004-TS-204-n1-minor | 2 | C004-T-035 | subscription | 0.5000 | 0.1689 |
+| evals/results/c004-t035-C004-TS-204-n1-minor-2026-12-20T23-23-43-131Z.json | C004-TS-204-n1-minor | 3 | C004-T-035 | subscription | 0.5000 | 0.2424 |
+| evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json | C004-TS-205 | 1 | C004-T-035 | subscription | 0.5000 | 0.1756 |
+| evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json | C004-TS-205 | 2 | C004-T-035 | subscription | 0.5000 | 0.1568 |
+| evals/results/c004-t035-C004-TS-205-2026-12-20T23-31-40-515Z.json | C004-TS-205 | 3 | C004-T-035 | subscription | 0.5000 | 0.1594 |
+
+sum: 2.2255 USD over 9 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t036 --task C004-T-036 --limit 5 --next-cap 0.50
+Eval sessions of c004-t036
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t036-C004-TS-206-2026-12-20T23-36-56-351Z.json | C004-TS-206 | 1 | C004-T-036 | subscription | 0.5000 | 0.2485 |
+| evals/results/c004-t036-C004-TS-206-2026-12-20T23-36-56-351Z.json | C004-TS-206 | 2 | C004-T-036 | subscription | 0.5000 | 0.2479 |
+| evals/results/c004-t036-C004-TS-206-2026-12-20T23-36-56-351Z.json | C004-TS-206 | 3 | C004-T-036 | subscription | 0.5000 | 0.2792 |
+| evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json | C004-TS-210 | 1 | C004-T-036 | subscription | 0.5000 | 0.3328 |
+| evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json | C004-TS-210 | 2 | C004-T-036 | subscription | 0.5000 | 0.2537 |
+| evals/results/c004-t036-C004-TS-210-2026-12-20T23-43-07-260Z.json | C004-TS-210 | 3 | C004-T-036 | subscription | 0.5000 | 0.4114 |
+| evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json | C004-TS-210 | 1 | C004-T-036 | subscription | 0.5000 | 0.4732 |
+| evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json | C004-TS-210 | 2 | C004-T-036 | subscription | 0.5000 | 0.3168 |
+| evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json | C004-TS-210 | 3 | C004-T-036 | subscription | 0.5000 | 0.3265 |
+| evals/results/c004-t036-C004-TS-503-2026-12-21T08-23-57-043Z.json | C004-TS-503 | 1 | C004-T-036 | subscription | 0.5000 | 0.5494 |
+| evals/results/c004-t036-C004-TS-503-2026-12-21T08-23-57-043Z.json | C004-TS-503 | 2 | C004-T-036 | subscription | 0.5000 | 0.3352 |
+| evals/results/c004-t036-C004-TS-503-2026-12-21T08-23-57-043Z.json | C004-TS-503 | 3 | C004-T-036 | subscription | 0.5000 | 0.4311 |
+
+sum: 4.2056 USD over 12 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t037 --task C004-T-037 --limit 5 --next-cap 0.50
+Eval sessions of c004-t037
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json | C004-TS-213-alignment | 1 | C004-T-037 | subscription | 0.5000 | 0.1905 |
+| evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json | C004-TS-213-alignment | 2 | C004-T-037 | subscription | 0.5000 | 0.1669 |
+| evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json | C004-TS-213-alignment | 3 | C004-T-037 | subscription | 0.5000 | 0.1785 |
+| evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json | C004-TS-213-second-fix | 1 | C004-T-037 | subscription | 0.5000 | 0.1799 |
+| evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json | C004-TS-213-second-fix | 2 | C004-T-037 | subscription | 0.5000 | 0.1572 |
+| evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json | C004-TS-213-second-fix | 3 | C004-T-037 | subscription | 0.5000 | 0.1756 |
+| evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json | C004-TS-213-third-fix | 1 | C004-T-037 | subscription | 0.5000 | 0.2207 |
+| evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json | C004-TS-213-third-fix | 2 | C004-T-037 | subscription | 0.5000 | 0.1847 |
+| evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json | C004-TS-213-third-fix | 3 | C004-T-037 | subscription | 0.5000 | 0.1755 |
+
+sum: 1.6294 USD over 9 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t038 --task C004-T-038 --limit 5 --next-cap 0.50
+Eval sessions of c004-t038
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json | C004-TS-133 | 1 | C004-T-038 | subscription | 0.5000 | 0.3559 |
+| evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json | C004-TS-133 | 2 | C004-T-038 | subscription | 0.5000 | 0.2540 |
+| evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json | C004-TS-133 | 3 | C004-T-038 | subscription | 0.5000 | 0.2789 |
+| evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json | C004-TS-134 | 1 | C004-T-038 | subscription | 0.5000 | 0.3520 |
+| evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json | C004-TS-134 | 2 | C004-T-038 | subscription | 0.5000 | 0.3435 |
+| evals/results/c004-t038-C004-TS-134-2026-12-21T08-43-44-483Z.json | C004-TS-134 | 3 | C004-T-038 | subscription | 0.5000 | 0.3299 |
+| evals/results/c004-t038-C004-TS-136-2026-12-21T08-48-43-928Z.json | C004-TS-136 | 1 | C004-T-038 | subscription | 0.5000 | 0.4701 |
+| evals/results/c004-t038-C004-TS-136-2026-12-21T08-48-43-928Z.json | C004-TS-136 | 2 | C004-T-038 | subscription | 0.5000 | 0.5410 |
+| evals/results/c004-t038-C004-TS-136-2026-12-21T08-48-43-928Z.json | C004-TS-136 | 3 | C004-T-038 | subscription | 0.5000 | 0.5104 |
+
+sum: 3.4358 USD over 9 sessions
+next session: start
+[exit 0]
+
+$ node evals/harness/task-spend.mjs --label c004-t039 --task C004-T-039 --limit 5 --next-cap 0.50
+Eval sessions of c004-t039
+
+| Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd |
+|---|---|---|---|---|---|---|
+| evals/results/c004-t039-C004-TS-205-2026-12-21T11-07-45-502Z.json | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.2603 |
+| evals/results/c004-t039-C004-TS-205-2026-12-21T11-08-46-347Z.json | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1858 |
+| evals/results/c004-t039-C004-TS-205-2026-12-21T11-09-39-131Z.json | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1744 |
+| evals/results/c004-t039-C004-TS-205-2026-12-21T11-10-32-736Z.json | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1887 |
+| evals/results/c004-t039-C004-TS-205-2026-12-21T11-11-27-739Z.json | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1886 |
+| evals/results/c004-t039-C004-TS-205-2026-12-21T11-12-24-996Z.json | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1927 |
+| evals/results/c004-t039-C004-TS-205-2026-12-21T11-13-23-777Z.json | C004-TS-205 | 1 | C004-T-039 | subscription | 0.5000 | 0.1745 |
+| evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json | C004-TS-222 | 1 | C004-T-039 | subscription | 0.5000 | 0.0037 |
+| evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json | C004-TS-222 | 2 | C004-T-039 | subscription | 0.5000 | 0.0026 |
+| evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json | C004-TS-222 | 3 | C004-T-039 | subscription | 0.5000 | 0.0028 |
+| evals/results/c004-t039-C004-TS-503-2026-12-21T11-14-20-716Z.json | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.4577 |
+| evals/results/c004-t039-C004-TS-503-2026-12-21T11-17-16-889Z.json | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.4422 |
+| evals/results/c004-t039-C004-TS-503-2026-12-21T11-20-35-246Z.json | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.3268 |
+| evals/results/c004-t039-C004-TS-503-2026-12-21T11-23-02-621Z.json | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.5332 |
+| evals/results/c004-t039-C004-TS-503-2026-12-21T14-37-51-486Z.json | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.3949 |
+| evals/results/c004-t039-C004-TS-503-2026-12-21T14-40-35-024Z.json | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.3110 |
+| evals/results/c004-t039-C004-TS-503-2026-12-21T14-43-22-296Z.json | C004-TS-503 | 1 | C004-T-039 | subscription | 0.5000 | 0.3109 |
+
+sum: 4.1507 USD over 17 sessions
+next session: start
+[exit 0]
