@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-08
-status: in-progress
+status: done
 depends_on: [C004-T-028, C004-T-039, C004-T-041]
 implements: [C004-REQ-115, C004-REQ-212, C004-REQ-213]
 satisfies_ac: [C004-AC-115.1, C004-AC-212.1, C004-AC-213.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-135, C004-TS-221]
 components: [C004-COMP-001, C004-COMP-010, C004-COMP-014]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Final implementation commit: bundle, host packages, structure checks and benches" }
+report: { commit: b3d065af, completed_at: 2026-12-21, notes: "Final implementation commit b3d065af1950b2424e2b2ced3ce06fa25f2768b9: bundle equals build, both packages regenerated with no finding, structure checks clean, three benches pass" }
 ---
 
 # C004-T-042 — Final implementation commit: bundle, host packages, structure checks and benches
