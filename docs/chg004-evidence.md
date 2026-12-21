@@ -803,3 +803,15 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 7 | `evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json` | C004-TS-213-alignment | 1 | C004-T-037 | subscription | 0.5000 | 0.1905 | pass | 1.2840 |
 | 8 | `evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json` | C004-TS-213-alignment | 2 | C004-T-037 | subscription | 0.5000 | 0.1669 | pass | 1.4509 |
 | 9 | `evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json` | C004-TS-213-alignment | 3 | C004-T-037 | subscription | 0.5000 | 0.1785 | pass | 1.6293 |
+
+### Result per case (C004-DOD-004)
+
+| Case | Result file | Runs that count | Result |
+|---|---|---|---|
+| `C004-TS-213-second-fix` | `evals/results/c004-t037-C004-TS-213-second-fix-2026-12-20T23-54-38-058Z.json` | runs 1 to 3 (sessions 1 to 3) | 3 of 3 pass |
+| `C004-TS-213-third-fix` | `evals/results/c004-t037-C004-TS-213-third-fix-2026-12-20T23-57-33-920Z.json` | runs 1 to 3 (sessions 4 to 6) | 3 of 3 pass |
+| `C004-TS-213-alignment` | `evals/results/c004-t037-C004-TS-213-alignment-2026-12-21T00-00-36-606Z.json` | runs 1 to 3 (sessions 7 to 9) | 3 of 3 pass |
+
+- No failed, repeated or ledger-only session; no session reached its cap
+- **Sum of the task:** 1.6294 USD notional over 9 sessions (limit 5 USD). The CHG-004 total is 23.0895 USD notional over 79
+  sessions (rule 5: 75 USD)
