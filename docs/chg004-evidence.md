@@ -1514,3 +1514,23 @@ The session tables of each task above, extended after each call; sums from `eval
 | 8 | `evals/results/c004-t044-TS-815-2026-12-21T19-08-20-351Z.json` | TS-815 | 1 | C004-T-044 | subscription | 0.5000 | 0.5065 | pass | 2.7531 |
 | 9 | `evals/results/c004-t044-TS-817-stop-2026-12-21T19-10-59-205Z.json` | TS-817-stop | 1 | C004-T-044 | subscription | 0.5000 | 0.3143 | pass | 3.0674 |
 | 10 | `evals/results/c004-t044-TS-817-specify-2026-12-21T19-13-25-711Z.json` | TS-817-specify | 1 | C004-T-044 | subscription | 0.5000 | 0.1956 | pass | 3.2630 |
+
+### Result (step 3): blocked, three sessions to P-01
+
+- **The runner graded all ten sessions `pass`:** their assertions held
+- **Two sessions ended at their cap:**
+  - `TS-622`: 0.5624 USD notional, overshoot 0.0624
+  - `TS-815`: 0.5065 USD notional, overshoot 0.0065
+  - Both still passed their assertions. Rule 2 of `20-plan/10-strategy.md` §1, repeated in step 1 of this task, says "a
+    session that ends at its cap is a failed run under rule 4". Step 3 says a failed regression eval is not rerun here: the
+    task is set `blocked` with its result file and the conductor takes it to P-01
+  - The same two evals also ended at their cap in the 0.1.1 release (0.5518 and 0.5244 USD,
+    `docs/release-0.1.1-evidence.md`), where they counted as passes. C004-T-038 recorded its two capped sessions of
+    `C004-TS-136` as passes, because the check had already been met before the cap. These two are recorded as rule-2
+    failures until P-01 decides
+- **`TS-219-claude-code` ran at `caps.usd` 0.35:** its case file sets `maxBudgetUsd: 0.35`
+  (`evals/targets/question-tool/TS-219.eval.mjs:46`), and no option was passed. That is below the 0.50 USD limit, but
+  C004-DOD-010 and the Done-when of this task say every session outside the pair has `caps.usd` 0.50. The session cost
+  0.2223 USD and did not reach its cap
+- **Sum of the task:** 3.2630 USD notional over 10 sessions (limit 5 USD). The CHG-004 total is 36.3710 USD notional over 121
+  sessions (rule 5: 75 USD)
