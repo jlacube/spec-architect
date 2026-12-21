@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: in-progress
+status: done
 depends_on: [C004-T-045]
 implements: [C004-REQ-122, C004-REQ-212]
 satisfies_ac: [C004-AC-122.1, C004-AC-212.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-177]
 components: [C004-COMP-010, C004-COMP-014]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Routing suite other 21 cases, one call per case at --max-cost-usd 0.50, label c004-t046" }
+report: { commit: 5131b8f1cd28762fcf352a26f42ebfa1608878a5, completed_at: 2026-12-21, notes: "Routing suite other 21 cases: 21 of 21 after re-grade (11 timed out, re-graded pass); 42 of 42 over the suite, floor 90 percent; 3.0922 USD of 5" }
 ---
 
 # C004-T-046 — Routing suite, other 21 cases, one run each (cap 5 USD)
