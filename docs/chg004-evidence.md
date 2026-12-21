@@ -1639,3 +1639,4 @@ The session tables of each task above, extended after each call; sums from `eval
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `evals/results/c004-t046-plugin-eval-architect-2026-12-21T22-25-29-330Z.json` | notroute-planner-01 | 1 | C004-T-046 | subscription | 0.50 | 0.1264 | fail: timed out after 120s | pass (re-graded, timed out) | — | 0.1264 |
 | 2 | `evals/results/c004-t046-plugin-eval-architect-2026-12-21T22-26-12-807Z.json` | notroute-researcher-01 | 1 | C004-T-046 | subscription | 0.50 | 0.1753 | pass | pass | — | 0.3017 |
+| 3 | `evals/results/c004-t046-plugin-eval-architect-2026-12-21T22-28-18-210Z.json` | notroute-spec-writer-01 | 1 | C004-T-046 | subscription | 0.50 | 0.0809 | fail: timed out after 120s | pass (re-graded, timed out) | — | 0.3825 |
