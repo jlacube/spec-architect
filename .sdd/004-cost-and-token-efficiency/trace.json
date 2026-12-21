@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-21T13:33:09.268Z",
+  "generated_at": "2026-12-21T20:36:42.175Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -960,8 +960,8 @@
       "type": "DOD",
       "file": "10-spec/70-dod.md",
       "line": 30,
-      "title": "A table of all eval sessions of CHG-004, failed and repeated ones included, extended after each call of the runner and checked in the done-check of each plan task that runs evals, gives per session its result file, scenario, plan task, auth mode, `caps.usd` and `cost_usd`, and the sum per plan task; every session of the planted-defect pair case file (C004-TS-208, C004-TS-209) has `caps.usd` 1.50, given by a cap exception row in `evals/harness/caps.mjs` that its pinning test holds; every other session has `caps.usd` 0.50; the plan task of the pair sums to at most 8 USD and every other plan task to at most 5 USD",
-      "content_hash": "sha256:7db4caad5073c246e7c2f22b4d2ccd00628ca15be488ccf14a117b33f5cf9d09"
+      "title": "A table of all eval sessions of CHG-004, failed and repeated ones included, extended after each call of the runner and checked in the done-check of each plan task that runs evals, gives per session its result file, scenario, plan task, auth mode, `caps.usd` and `cost_usd`, and the sum per plan task; every session of the planted-defect pair case file (C004-TS-208, C004-TS-209) has `caps.usd` 1.50, given by a cap exception row in `evals/harness/caps.mjs` that its pinning test holds; every other session has `caps.usd` at most 0.50 (a lower cap set by its case file stands, Q-ts219cap-01); the plan task of the pair sums to at most 8 USD and every other plan task to at most 5 USD",
+      "content_hash": "sha256:68ab89ca1ebe8c85a74a4a1442a7cd119e5f2a1dcba541d119bde22ab20c6988"
     },
     {
       "id": "C004-DOD-011",
@@ -1321,7 +1321,7 @@
       "file": "10-spec/30-nfr/nfr.md",
       "line": 53,
       "title": "Spend of the planted-defect eval pair",
-      "content_hash": "sha256:e16a3407dd065620e5889150d4ba7e2d5f45eed912816404696c7cac88d06307"
+      "content_hash": "sha256:ca875e44bf74170e79a2110135b05dd146e7752281011f80224d7833c5b70b8b"
     },
     {
       "id": "C004-NFR-201",
@@ -2675,7 +2675,7 @@
       "line": 1,
       "title": "Counted runs of the auditor case, and the reserve for one 10-run check (cap 5 USD)",
       "content_hash": "sha256:15bfc8fa49bb9c9c2f6a56642e57501d35a0faeeb66fe8c1ecf253d78ba216ad",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-040",
@@ -2702,7 +2702,7 @@
       "line": 1,
       "title": "Final implementation commit: bundle, host packages, structure checks and benches",
       "content_hash": "sha256:85f18f1b205221f110fa00e87a5702b0ae5bbdccc390debeca36bf55548f1347",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-043",
@@ -2711,7 +2711,7 @@
       "line": 1,
       "title": "Check run and DoD evidence on the final implementation commit",
       "content_hash": "sha256:7b61003eb42089d06e69834e8c046e60b55edb5db452ce3b06436cf91d74bd99",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-044",
@@ -2720,7 +2720,7 @@
       "line": 1,
       "title": "Release regression evals, one run each (cap 5 USD)",
       "content_hash": "sha256:f0c748947c575a377bd9a5eec0130c1fa25d2e35f7ec15d91f93df90d985fca8",
-      "status": "todo"
+      "status": "blocked"
     },
     {
       "id": "C004-T-045",

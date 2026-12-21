@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-21T13:39:54Z",
+  "generated_at": "2026-12-21T20:38:35Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3502,7 +3502,7 @@
       "kind": "brownfield",
       "profile": "full",
       "status": "active",
-      "phase": "20-plan",
+      "phase": "10-spec",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -3512,12 +3512,12 @@
         },
         "10-spec": {
           "status": "approved",
-          "approved_hash": "sha256:21d61943f28c12cda69239df06a7085a79957c71676cdf09a1c51931c404660b",
+          "approved_hash": "sha256:a87a0cbe3b5ed4a3c4f0b39183887a006a24da98a2ee9e205342ba75d8bdd344",
           "approved_at": "2026-12-21",
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "approved",
+          "status": "in-revision",
           "approved_hash": "sha256:e522176d3bbc7a6270ab063c3c74b48c0f81d61ea476fef24c24f91a006bba60",
           "approved_at": "2026-12-21",
           "approved_by": "Jerome LACUBE"

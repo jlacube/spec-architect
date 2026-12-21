@@ -290,3 +290,17 @@ Clarifying P-01's correction (conductor, inline analyses, unscored).
 - **Sources:** implementer report of 2026-12-21 01:10 (C004-T-027 done); C004-REQ-116, C004-TS-136, C004-TS-137; evidence of C004-T-031
 - **Answer:** Output is the notice (Recommended)
 - **Extracted instructions:** none.
+
+## Round 10 — 2026-12-21
+
+Asked in one round with Q-capgrade-01 (`../20-plan/questions-log.md` round 12).
+
+### Q-ts219cap-01 — Is the 0.35 USD cap of the TS-219-claude-code case acceptable?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** C004-T-044 ran TS-219-claude-code at the 0.35 USD session cap of its own case file (`TS-219.eval.mjs:46`); C004-DOD-010 and C004-NFR-104 named 0.50 USD for every session outside the pair. A lower cap only makes the pass harder; the session passed.
+- **Options:**
+  1. Accept 0.35 (Recommended) — within the 0.50 USD limit of C004-NFR-104, and the pass is the stronger result; the texts read "at most 0.50".
+  2. Re-run at 0.50 — one more session, about 0.35 USD, so that every session matches the stated cap exactly.
+- **Sources:** implementer report of 2026-12-21 20:00; C004-T-044 report `bb566cca`
+- **Answer:** Accept 0.35 (Recommended)
+- **Extracted instructions:** none. Applied: C004-DOD-010 and the threshold of C004-NFR-104 read "at most 0.50 USD", a lower cap of the case file standing.
