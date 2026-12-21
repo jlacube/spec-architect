@@ -1604,3 +1604,4 @@ The session tables of each task above, extended after each call; sums from `eval
 | 18 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-13-30-990Z.json` | route-conductor-03 | 1 | C004-T-045 | subscription | 0.50 | 0.0510 | pass | pass | — | 2.8362 |
 | 19 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-15-36-166Z.json` | route-critic-01 | 1 | C004-T-045 | subscription | 0.50 | 0.1231 | fail: timed out after 120s | pass (re-graded, timed out) | — | 2.9593 |
 | 20 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-17-07-831Z.json` | route-critic-02 | 1 | C004-T-045 | subscription | 0.50 | 0.3157 | pass | pass | — | 3.2749 |
+| 21 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-19-13-302Z.json` | route-critic-03 | 1 | C004-T-045 | subscription | 0.50 | 0.1096 | fail: timed out after 120s | pass (re-graded, timed out) | — | 3.3845 |
