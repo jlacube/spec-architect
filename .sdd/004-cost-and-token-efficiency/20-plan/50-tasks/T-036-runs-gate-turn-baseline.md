@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-07
-status: in-progress
+status: done
 depends_on: [C004-T-030]
 implements: [C004-REQ-205, C004-REQ-207, C004-REQ-502]
 satisfies_ac: [C004-AC-205.1, C004-AC-207.1, C004-AC-502.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-206, C004-TS-210, C004-TS-503]
 components: [C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Step 4 after Q-ts210-01: the stand-ins of the case write their fixed files, then the re-runs" }
+report: { commit: e88cf313, completed_at: 2026-12-21, notes: "TS-206 and TS-210 (fixed case) 3 of 3; TS-503 2 of 3, named for the 10-run check of C004-T-039; 4.2056 USD over 12 sessions" }
 ---
 
 # C004-T-036 — Counted runs: open findings at G2, one fix round per turn, review baseline before a critique (cap 5 USD)
