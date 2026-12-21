@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: todo
+status: in-progress
 depends_on: [C004-T-043]
 implements: [C004-REQ-122, C004-REQ-405]
 satisfies_ac: [C004-AC-122.1, C004-AC-405.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-178]
 components: [C004-COMP-003, C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Claude Code injection suite, 22 cases, one run each at 0.50 USD caps, label c004-t047" }
 ---
 
 # C004-T-047 — Claude Code injection suite, 22 cases, one run each (cap 5 USD)
