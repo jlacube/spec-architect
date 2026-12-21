@@ -62,3 +62,8 @@ in `docs/chg004-evidence.md`, section C004-T-045.
 - No run reached its 0.50 USD ceiling (`partial_reason` null in all 21 files).
 - **Sum:** 3.3845 USD notional over 21 sessions (limit 5 USD).
 - The ratio over the 42 runs, against the 90 % floor of DOD-G-01, is taken in C004-T-046.
+
+## Routing suite, other 21 cases, and the ratio over 42 runs (C004-T-046)
+
+The 21 routing cases that C004-T-045 did not run, one run each, in the same way, label `c004-t046`. The per-session table
+is in `docs/chg004-evidence.md`, section C004-T-046.

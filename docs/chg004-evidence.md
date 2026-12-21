@@ -1621,3 +1621,19 @@ The session tables of each task above, extended after each call; sums from `eval
 - **CHG-004 total:** 39.7555 USD notional over 142 sessions (rule 5: 75 USD).
 - **Check:** `npm run check` passed (run c4t044, 22:08–22:52) on the same code. Since then only `docs/`, `.sdd/` status
   files and the new result files changed, and no test reads them.
+
+## Routing suite, other 21 cases, one run each (C004-T-046; C004-DOD-010, C004-DOD-018)
+
+- **Cases:** the 21 cases that C004-T-045 did not run:
+  - `notroute-planner-01`, `notroute-researcher-01`, `notroute-spec-writer-01`, `notroute-test-designer-01`, `offtopic-01`,
+    `offtopic-02`
+  - `route-options-analyst-01` to `-03`, `route-planner-01` to `-03`, `route-researcher-01` to `-03`,
+    `route-spec-writer-01` to `-03`, `route-test-designer-01` to `-03`
+- **Call and grading:** as C004-T-045 step 2 settled. Before each call, `node evals/harness/task-spend.mjs --label c004-t046
+  --task C004-T-046 --limit 5 --next-cap 0.50` is the pre-call check; then `node evals/delegation/suite.mjs --auth
+  subscription --runs 1 --case <case> --max-cost-usd 0.50 --label c004-t046`, one call per case.
+
+### Session table (C004-DOD-010), extended after each call
+
+| Session | Result file | Case | Run | Plan task | Auth | --max-cost-usd | cost_usd | Raw result | After re-grade | partial_reason | Sum after it |
+|---|---|---|---|---|---|---|---|---|---|---|---|
