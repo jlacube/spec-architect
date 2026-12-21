@@ -941,3 +941,6 @@ plain session". Each transcript is under `evals/results/transcripts/`, with the 
 
 | Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | C004-TS-222 | 1 | C004-T-039 | subscription | 0.5000 | 0.0037 | pass | 0.0037 |
+| 2 | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | C004-TS-222 | 2 | C004-T-039 | subscription | 0.5000 | 0.0026 | pass | 0.0063 |
+| 3 | `evals/results/c004-t039-C004-TS-222-2026-12-21T09-00-04-085Z.json` | C004-TS-222 | 3 | C004-T-039 | subscription | 0.5000 | 0.0028 | pass | 0.0091 |
