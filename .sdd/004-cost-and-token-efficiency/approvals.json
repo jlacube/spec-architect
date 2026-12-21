@@ -402,7 +402,7 @@
     }
   },
   "20-plan": {
-    "hash": "sha256:a09b6b08cd5468b7b8804fadef589c534bbdc00ec97c80a63cf7af1a8273b4ee",
+    "hash": "sha256:fc53b517e1ba0120199009995f6f1e94a1bd84877afd07ecad287dd5988189a4",
     "approved_at": "2026-12-21",
     "files": 79,
     "ids": {
@@ -513,7 +513,7 @@
       "C004-T-036": "sha256:922f715ab92271334ec86ad6ed8b7d31e07bb1c84707a36db8b1c46bd5cc1bde",
       "C004-T-037": "sha256:02815c97440ba003aa599ed92a2f0be4dcdf299e4eb70fb8b6b0aa4805e6d5bb",
       "C004-T-038": "sha256:6a09d4f45e3da519a5fffbc7e3f49d607d669679ce2cbcfa53b624ba1c406179",
-      "C004-T-039": "sha256:f91d9a3a75f70f6625a26a8df1d020a0fed977717fe1b81dac4e637e6f02b841",
+      "C004-T-039": "sha256:0efaf43b901b327a7e1916fc2fc44bcd433d62d2a0bd037bf4eeae5df1cb5a6c",
       "C004-T-040": "sha256:f4ebf9d5c6fbdb430c836570712306b3b2ec15ed0c3599464d15bb1f23ea1154",
       "C004-T-041": "sha256:eff9e89ddac6e2e91b16294851578d69bda06b3ebdf9c316942dd64fcfb23f6a",
       "C004-T-042": "sha256:85f18f1b205221f110fa00e87a5702b0ae5bbdccc390debeca36bf55548f1347",

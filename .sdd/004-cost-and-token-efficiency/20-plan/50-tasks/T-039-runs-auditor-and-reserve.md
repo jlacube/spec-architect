@@ -44,6 +44,10 @@ session.** The rules of `10-strategy.md` §1, "Paid runs", bind it. More than on
 2. Run C004-TS-222 three times; copy the table after each call.
 3. If one case ended 2 of 3 elsewhere, run its seven further sessions here while the script says `start`; record 9 of 10 or
    fewer. If two or more did, the conductor takes them to P-01 with their cost.
+   **After Q-tenrun-01** (`questions-log.md` round 10): run the seven further sessions of C004-TS-205 first, then those of
+   C004-TS-503, both in this task, under steps 1 and 3. When the script no longer says `start` before C004-TS-503 has its
+   seven sessions, stop, record the sessions run, set this task `blocked` and report to the conductor, who takes the result
+   to P-01. A check that can no longer reach 9 of 10 stops early (rule 4) and its result also goes to P-01.
 4. Commit the result files and the evidence.
 5. Make the demo run of C004-M-07 and record it.
 

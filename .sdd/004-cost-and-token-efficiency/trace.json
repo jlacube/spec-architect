@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-21T05:57:31.242Z",
+  "generated_at": "2026-12-21T10:48:43.459Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -2648,7 +2648,7 @@
       "line": 1,
       "title": "Counted runs: open findings at G2, one fix round per turn, review baseline before a critique (cap 5 USD)",
       "content_hash": "sha256:922f715ab92271334ec86ad6ed8b7d31e07bb1c84707a36db8b1c46bd5cc1bde",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-037",
@@ -2666,7 +2666,7 @@
       "line": 1,
       "title": "Counted runs: range at the start of a phase and a correction, and the notice (cap 5 USD)",
       "content_hash": "sha256:6a09d4f45e3da519a5fffbc7e3f49d607d669679ce2cbcfa53b624ba1c406179",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-039",
@@ -2674,8 +2674,8 @@
       "file": "20-plan/50-tasks/T-039-runs-auditor-and-reserve.md",
       "line": 1,
       "title": "Counted runs of the auditor case, and the reserve for one 10-run check (cap 5 USD)",
-      "content_hash": "sha256:f91d9a3a75f70f6625a26a8df1d020a0fed977717fe1b81dac4e637e6f02b841",
-      "status": "todo"
+      "content_hash": "sha256:0efaf43b901b327a7e1916fc2fc44bcd433d62d2a0bd037bf4eeae5df1cb5a6c",
+      "status": "blocked"
     },
     {
       "id": "C004-T-040",
@@ -18670,6 +18670,11 @@
     },
     {
       "from": "C004-T-039",
+      "to": "C004-TS-205",
+      "relation": "references"
+    },
+    {
+      "from": "C004-T-039",
       "to": "C004-TS-222",
       "relation": "references"
     },
@@ -18677,6 +18682,11 @@
       "from": "C004-T-039",
       "to": "C004-TS-222",
       "relation": "verified-by"
+    },
+    {
+      "from": "C004-T-039",
+      "to": "C004-TS-503",
+      "relation": "references"
     },
     {
       "from": "C004-T-040",

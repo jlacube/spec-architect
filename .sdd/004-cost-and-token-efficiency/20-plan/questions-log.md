@@ -159,3 +159,16 @@ change would start new counted runs of every conductor case (`10-strategy.md` ru
 - **Sources:** implementer report of 2026-12-21 01:10; evidence `88ac3f59`; `evals/chg004/C004-TS-210.eval.mjs` lines 22–23
 - **Answer:** Fix case, re-run (Recommended)
 - **Extracted instructions:** none
+
+## Round 10 — 2026-12-21
+
+### Q-tenrun-01 — Which 10-run checks run after two cases ended 2 of 3?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** C004-T-039 step 3: C004-TS-205 (C004-T-035) and C004-TS-503 (C004-T-036) ended 2 of 3; the task holds one 10-run check and 4.9909 USD. Notional cost per run: C004-TS-205 about 0.17 USD, C004-TS-503 about 0.44 USD; both checks about 4.3 USD. CHG-004 eval total 28.9664 of 75 USD.
+- **Options:**
+  1. Both in T-039 (Recommended) — C004-TS-205 first, then C004-TS-503 with what is left; no new task; if the spend script stops C004-TS-503 part-way, its result comes to P-01.
+  2. Both, TS-503 in new task — an added task with its own 5 USD limit for C004-TS-503.
+  3. TS-205 only — C004-TS-503 goes to P-01 as a proposed waiver at the DoD.
+- **Sources:** implementer report of 2026-12-21 10:10 (its options 1 to 3); C004-T-039 report `8a14c906`
+- **Answer:** Both in T-039 (Recommended)
+- **Extracted instructions:** none

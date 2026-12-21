@@ -8,7 +8,7 @@ phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:21d61943f28c12cda69239df06a7085a79957c71676cdf09a1c51931c404660b", approved_at: 2026-12-21, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:a09b6b08cd5468b7b8804fadef589c534bbdc00ec97c80a63cf7af1a8273b4ee", approved_at: 2026-12-21, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:fc53b517e1ba0120199009995f6f1e94a1bd84877afd07ecad287dd5988189a4", approved_at: 2026-12-21, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -57,6 +57,8 @@ waivers: []
 | 2026-12-21 | G2 (spec) | **Revise** | "Raise the odds of C004-TS-136: the notice of C004-REQ-116 no longer depends on a conductor message between tool calls (P-01, 2026-12-20: ok for raising the odds)" | none | unavailable |
 | 2026-12-21 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-21 | G3 (plan) | **Revise** | "Follow the G2 revision of C004-REQ-116 (Q-notice-01, 3c1fb2c1); fix the C004-TS-210 case and re-run it (Q-ts210-01)" | none | unavailable |
+| 2026-12-21 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-21 | G3 (plan) | **Revise** | "C004-T-039: two cases at 2 of 3 (C004-TS-205, C004-TS-503); P-01 chose both 10-run checks in C004-T-039 (Q-tenrun-01)" | none | unavailable |
 | 2026-12-21 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
