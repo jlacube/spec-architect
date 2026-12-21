@@ -888,3 +888,6 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 
 | Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 1 | C004-T-038 | subscription | 0.5000 | 0.3559 | pass | 0.3559 |
+| 2 | `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 2 | C004-T-038 | subscription | 0.5000 | 0.2540 | pass | 0.6099 |
+| 3 | `evals/results/c004-t038-C004-TS-133-2026-12-21T08-37-59-570Z.json` | C004-TS-133 | 3 | C004-T-038 | subscription | 0.5000 | 0.2789 | pass | 0.8888 |
