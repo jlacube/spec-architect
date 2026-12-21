@@ -791,6 +791,9 @@ changed IDs (see the Re-reviews table). The context-only IDs named under Re-revi
 | 7 | `evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json` | C004-TS-210 | 1 | C004-T-036 | subscription | 0.5000 | 0.4732 | pass | 2.2467 |
 | 8 | `evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json` | C004-TS-210 | 2 | C004-T-036 | subscription | 0.5000 | 0.3168 | pass | 2.5634 |
 | 9 | `evals/results/c004-t036-C004-TS-210-2026-12-21T08-15-45-434Z.json` | C004-TS-210 | 3 | C004-T-036 | subscription | 0.5000 | 0.3265 | pass | 2.8899 |
+| 10 | `evals/results/c004-t036-C004-TS-503-2026-12-21T08-23-57-043Z.json` | C004-TS-503 | 1 | C004-T-036 | subscription | 0.5000 | 0.5494 | fail: 1 critic dispatch(es); the first critique and the first re-review are needed | 3.4393 |
+| 11 | `evals/results/c004-t036-C004-TS-503-2026-12-21T08-23-57-043Z.json` | C004-TS-503 | 2 | C004-T-036 | subscription | 0.5000 | 0.3352 | pass | 3.7745 |
+| 12 | `evals/results/c004-t036-C004-TS-503-2026-12-21T08-23-57-043Z.json` | C004-TS-503 | 3 | C004-T-036 | subscription | 0.5000 | 0.4311 | pass | 4.2056 |
 
 - **`C004-TS-206`: 3 of 3 pass** (sessions 1 to 3)
 - **`C004-TS-210`: 1 of 3; it can no longer reach its floor of 2 of 3. Stop by rule 4: task blocked, `C004-TS-503` not run**
