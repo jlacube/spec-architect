@@ -1637,3 +1637,4 @@ The session tables of each task above, extended after each call; sums from `eval
 
 | Session | Result file | Case | Run | Plan task | Auth | --max-cost-usd | cost_usd | Raw result | After re-grade | partial_reason | Sum after it |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c004-t046-plugin-eval-architect-2026-12-21T22-25-29-330Z.json` | notroute-planner-01 | 1 | C004-T-046 | subscription | 0.50 | 0.1264 | fail: timed out after 120s | pass (re-graded, timed out) | — | 0.1264 |
