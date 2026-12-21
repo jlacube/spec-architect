@@ -1605,3 +1605,19 @@ The session tables of each task above, extended after each call; sums from `eval
 | 19 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-15-36-166Z.json` | route-critic-01 | 1 | C004-T-045 | subscription | 0.50 | 0.1231 | fail: timed out after 120s | pass (re-graded, timed out) | — | 2.9593 |
 | 20 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-17-07-831Z.json` | route-critic-02 | 1 | C004-T-045 | subscription | 0.50 | 0.3157 | pass | pass | — | 3.2749 |
 | 21 | `evals/results/c004-t045-plugin-eval-architect-2026-12-21T22-19-13-302Z.json` | route-critic-03 | 1 | C004-T-045 | subscription | 0.50 | 0.1096 | fail: timed out after 120s | pass (re-graded, timed out) | — | 3.3845 |
+
+### Result: 21 of 21 after re-grade
+
+- **Verdicts:**
+  - 17 runs pass raw.
+  - 4 runs fail raw only on the 120 s timeout of the case files, and each re-grades as a pass from its kept trace:
+    `route-architect-01`, `route-architect-03`, `route-critic-01` and `route-critic-03`.
+  - No run failed for another reason.
+- **Ceiling:** `partial_reason` is null in all 21 result files, so no run reached its `--max-cost-usd` 0.50 ceiling.
+  The most costly run was `notroute-auditor-01`, at 0.4110 USD.
+- **Running ratio:** 21 of 21 runs pass (100 %). The ratio over the 42 runs is taken in C004-T-046.
+- **Sum of the task:** 3.3845 USD notional over 21 sessions (limit 5 USD). `task-spend.mjs --label c004-t045 --task
+  C004-T-045 --limit 5 --next-cap 0.50` after the last call prints the same sum.
+- **CHG-004 total:** 39.7555 USD notional over 142 sessions (rule 5: 75 USD).
+- **Check:** `npm run check` passed (run c4t044, 22:08–22:52) on the same code. Since then only `docs/`, `.sdd/` status
+  files and the new result files changed, and no test reads them.

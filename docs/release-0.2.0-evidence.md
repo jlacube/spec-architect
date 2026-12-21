@@ -54,3 +54,11 @@ The first 21 of the 42 routing cases, split as batch 1 of `docs/release-0.1.0-ev
 bundle and texts of `b3d065af`, through `node evals/delegation/suite.mjs --auth subscription --runs 1 --case <case>
 --max-cost-usd 0.50 --label c004-t045`, label `c004-t045`. The per-session table, the pre-call sum and each result file are
 in `docs/chg004-evidence.md`, section C004-T-045.
+
+- **Result:** 21 of 21 runs pass after re-grade.
+  - 17 runs pass raw.
+  - 4 runs timed out at 120 s and re-grade as a pass from their kept trace: `route-architect-01`, `route-architect-03`,
+    `route-critic-01` and `route-critic-03`.
+- No run reached its 0.50 USD ceiling (`partial_reason` null in all 21 files).
+- **Sum:** 3.3845 USD notional over 21 sessions (limit 5 USD).
+- The ratio over the 42 runs, against the 90 % floor of DOD-G-01, is taken in C004-T-046.
