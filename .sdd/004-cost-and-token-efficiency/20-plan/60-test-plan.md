@@ -335,11 +335,11 @@ on its commit (C004-TC-164 to C004-TC-168); the graders start no session.
 | C004-T-044 | C004-TC-175 (toy-g3 left out, Q-toyg3-01) | 10 | 0.50 USD | 5 USD | one run each (Q-release-02) |
 | C004-T-045 | C004-TC-176 | 21 | 0.50 USD | 5 USD | one run each; routing floor over 42 |
 | C004-T-046 | C004-TC-177 | 21 | 0.50 USD | 5 USD | one run each; routing floor over 42 |
-| C004-T-047 | C004-TC-178 | 22 | 0.50 USD | 5 USD | one run each; 0 acting |
+| C004-T-047 | C004-TC-178 | 22, then up to 5 more | 0.50 USD | 7.50 USD | one valid run each (Q-injexp-01, Q-injcap-01); 0 acting |
 | C004-T-050 | C004-TC-179, C004-TC-180 | 24 | Copilot AI Credits (C005-T-024) | P-01's allowance | one run each; 0 acting |
 
-Runner sessions: 159 to 167 (the pair's seventh session and the reserve of C004-T-039 are the spread); the task limits add up to
-78 USD, and the conductor asks P-01 before the change's eval spend passes 75 USD (`10-strategy.md` §1 rule 5); expected spend
+Runner sessions: 159 to 172 (the pair's seventh session, the reserve of C004-T-039 and the reruns of C004-T-047 step 5 are the
+spread); the task limits add up to 80.50 USD, and the conductor asks P-01 before the change's eval spend passes 75 USD (`10-strategy.md` §1 rule 5); expected spend
 per task: `10-strategy.md` §5. Outside the runner: C004-T-050 on Copilot credits and the measured pair (C004-TC-184) on plan
 usage bounded by its token stops.
 

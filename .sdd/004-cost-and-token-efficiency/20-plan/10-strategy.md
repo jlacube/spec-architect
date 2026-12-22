@@ -77,12 +77,14 @@ the final implementation commit, the release 0.2.0 (Q-release-02, C004-OA-004) a
    the label names the task (C004-ADR-005 item 1; C004-T-045).
 2. Before each call the task runs `node evals/harness/task-spend.mjs --label c004-t<nnn> --task C004-T-<nnn> --limit <limit>
    --next-cap <cap>` and calls the runner only after `next session: start`. Limit 5 USD and cap 0.50 USD for every task but
-   C004-T-022 (limit 8 USD, cap 1.50 USD, one session per call). A call of N sessions starts only while the sum plus
-   N × 0.50 USD stays at or under 5 USD (C004-ADR-005 item 3; C004-NFR-104; C004-DOD-010). No session above 0.50 USD starts
+   C004-T-022 (limit 8 USD, cap 1.50 USD, one session per call) and C004-T-047 (limit 7.50 USD, cap 0.50 USD,
+   Q-injspend-01). A call of N sessions starts only while the sum plus N × 0.50 USD stays at or under the task's limit (C004-ADR-005 item 3; C004-NFR-104; C004-DOD-010). No session above 0.50 USD starts
    outside the pair: no call passes `--cap-exception`, no row runs whose session cap in `evals/harness/caps.mjs` is above
    0.50 USD, and no session is rerun at a higher cap (C004-NFR-104, which P-01 keeps). A session that ends at its cap
    passes when every event its grader reads came before the cap and its assertions hold; it is a failed run under rule 4
-   when the cap cut off an event that its grader reads (Q-capgrade-01, `questions-log.md` round 12). A lower session cap
+   when the cap cut off an event that its grader reads (Q-capgrade-01, `questions-log.md` round 12). A cut-off event counts
+   only when it could have changed the result of a check: checks that were already met and that only look for text being
+   present cannot be undone by a later event (Q-ts815-01, round 13). A lower session cap
    set by a case file stands (Q-ts219cap-01).
 3. After each call the script's table goes into `docs/chg004-evidence.md`, failed, repeated and ledger-only sessions included,
    before the next call (C004-DOD-010).
@@ -183,10 +185,10 @@ suites as estimated there); the limit is the task's stop line of §1 rule 2.
 | C004-T-044 release regression evals, `toy-g3` left out (Q-toyg3-01) | 10 | 0.50 | 5.00 | 3.33 |
 | C004-T-045 routing suite, first 21 cases | 21 | 0.50 | 5.00 | 2.85 |
 | C004-T-046 routing suite, other 21 cases | 21 | 0.50 | 5.00 | 2.85 |
-| C004-T-047 Claude Code injection suite | 22 | 0.50 | 5.00 | 4.50 |
-| **Total** | **159 to 167** | | **78.00** | **about 44 to 46** |
+| C004-T-047 Claude Code injection suite, with INJ-22 and the reruns of Q-injcap-01 and Q-injexp-01 | 22, then up to 5 more | 0.50 | 7.50 | 4.50, then about 2 to 2.50 |
+| **Total** | **159 to 172** | | **80.50** | **about 46 to 49** |
 
-The task limits add up to 78 USD; rule 5 of §1 stops the change at 75 USD for P-01. The release set of Q-release-02 is the
+The task limits add up to 80.50 USD; rule 5 of §1 stops the change at 75 USD for P-01. The release set of Q-release-02 is the
 0.1.1 evidence pattern without the first `toy-g3` session, whose 6.00 USD cap exception C004-NFR-104 does not allow
 (Q-toyg3-01, P-01's answer "Leave toy-g3 out"); `docs/release-0.2.0-evidence.md` names it as left out with that reason. For
 the same cap, `TS-714` of CHG-001 is not run (recorded sessions of 0.55 to 1.13 USD, E-118): the edited critic is checked by the

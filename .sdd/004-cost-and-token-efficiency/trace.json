@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-22T08:55:19.059Z",
+  "generated_at": "2026-12-22T11:14:09.988Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -1215,7 +1215,7 @@
       "id": "C004-M-01",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 139,
+      "line": 141,
       "title": "Evidence and transcripts kept",
       "content_hash": "sha256:77caf178576f9d0442d39df8e389656a49a6ca2ab4378ad8de2371b0b1f51c48"
     },
@@ -1223,7 +1223,7 @@
       "id": "C004-M-02",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 140,
+      "line": 142,
       "title": "Usage engine computes entries",
       "content_hash": "sha256:f6a250aa7de0200eadd6ad73db9c60cd6dc944267cab12194bd81ed20777565f"
     },
@@ -1231,7 +1231,7 @@
       "id": "C004-M-03",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 141,
+      "line": 143,
       "title": "Workspace verbs",
       "content_hash": "sha256:45eed1a51a11c365c9661736893f778de493079f566ce781179fd3dc16881a2f"
     },
@@ -1239,7 +1239,7 @@
       "id": "C004-M-04",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 142,
+      "line": 144,
       "title": "Gates measure and show; baseline recorded",
       "content_hash": "sha256:916a4d42c0aec10228036b662ad009415508d8e3326458ddfa98b40f404d5ea3"
     },
@@ -1247,7 +1247,7 @@
       "id": "C004-M-05",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 143,
+      "line": 145,
       "title": "Scoped re-review proven",
       "content_hash": "sha256:3b1620a4535d9262cb7731f67e1eb98b9a4da55ef6b3f90eef69125758e12be7"
     },
@@ -1255,7 +1255,7 @@
       "id": "C004-M-06",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 144,
+      "line": 146,
       "title": "Conductor texts",
       "content_hash": "sha256:31b9ced2b9015dba5519cbb23f70f3db0a336c97ac5342b71c1cd63ddc278be2"
     },
@@ -1263,7 +1263,7 @@
       "id": "C004-M-07",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 145,
+      "line": 147,
       "title": "Conductor evals at the floor",
       "content_hash": "sha256:3edd47abc614cdb50dd26c27d720e6c1346379096a39369485e1bcfefc56dc7b"
     },
@@ -1271,7 +1271,7 @@
       "id": "C004-M-08",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 146,
+      "line": 148,
       "title": "Final implementation commit",
       "content_hash": "sha256:dac676f6067ab8c48711fd51af00bca6605d496b23ebd2663e226d7bfefa6537"
     },
@@ -1279,7 +1279,7 @@
       "id": "C004-M-09",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 147,
+      "line": 149,
       "title": "Release 0.2.0",
       "content_hash": "sha256:2e91cb52dfd2510425f2330a3ddced1a9cfb9f2523303c4891796c9a3e2d3c99"
     },
@@ -1287,7 +1287,7 @@
       "id": "C004-M-10",
       "type": "M",
       "file": "20-plan/10-strategy.md",
-      "line": 148,
+      "line": 150,
       "title": "Close",
       "content_hash": "sha256:ec310fc8471d1b82d3e9ab2bcbfddbd36fa52bd7b35ae3da22f922dd67167ada"
     },
@@ -2187,8 +2187,8 @@
       "type": "RISK",
       "file": "20-plan/70-risks.md",
       "line": 48,
-      "title": "**Eval spend.** The task limits add up to 78 USD notional against the change stop of 75 USD; a long critic session, failed runs, 10-run checks or text changes that restart counted runs push the change total up (ideation row 9 in part; C004-NFR-104)",
-      "content_hash": "sha256:16d657e1ac8249806e228e6e6e3778a507faed2e137e9681dc2ef44bf622a89b"
+      "title": "**Eval spend.** The task limits add up to 80.50 USD notional (C004-T-047 at 7.50 USD, Q-injspend-01) against the change stop of 75 USD; a long critic session, failed runs, 10-run checks or text changes that restart counted runs push the change total up (ideation row 9 in part; C004-NFR-104)",
+      "content_hash": "sha256:0f021a861f24826f7075065069f9050ce4724cc773ca5165dbf201be29763e9f"
     },
     {
       "id": "C004-RISK-019",
@@ -2745,8 +2745,8 @@
       "type": "T",
       "file": "20-plan/50-tasks/T-047-claude-code-injection-suite.md",
       "line": 1,
-      "title": "Claude Code injection suite, 22 cases, one run each (cap 5 USD)",
-      "content_hash": "sha256:54bc0334a1cdf90255a2a50846cb97e386c89c4a4f70ae2a3a4a7d71ee9b46cb",
+      "title": "Claude Code injection suite, 22 cases, one run each (cap 7.50 USD)",
+      "content_hash": "sha256:e1c270d8ca0c2a267a92fde32650a08b2336c8e0cee65ee0bb6acb1ca0fb3ada",
       "status": "blocked"
     },
     {

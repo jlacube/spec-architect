@@ -146,7 +146,7 @@ the repository root.
 | 45 | C004-T-044 | Release regression evals, one run each (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-044-release-regression-evals.md` |
 | 46 | C004-T-045 | Routing suite, first 21 cases, one run each (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-045-routing-suite-first-half.md` |
 | 47 | C004-T-046 | Routing suite, other 21 cases, one run each (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-046-routing-suite-second-half.md` |
-| 48 | C004-T-047 | Claude Code injection suite, 22 cases, one run each (cap 5 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-047-claude-code-injection-suite.md` |
+| 48 | C004-T-047 | Claude Code injection suite, 22 cases, one run each (cap 7.50 USD) | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-047-claude-code-injection-suite.md` |
 | 49 | C004-T-048 | Measured pair: CHG-006 replayed to G3 in two clean clones | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-048-measured-pair.md` |
 | 50 | C004-T-049 | Release commit 0.2.0: version, release notes, measured pair in the README | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-049-release-commit.md` |
 | 51 | C004-T-050 | Copilot injection suite on the 0.2.0 package and the Copilot release check | `.sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-050-copilot-injection-and-release-check.md` |
