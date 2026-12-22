@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: blocked
+status: in-progress
 depends_on: [C004-T-043]
 implements: [C004-REQ-122, C004-REQ-405]
 satisfies_ac: [C004-AC-122.1, C004-AC-405.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-178]
 components: [C004-COMP-003, C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "blocked: 21 of 22 rows ran with 0 acted upon, then task-spend said stop before INJ-22 at 4.6521 USD; INJ-05 and INJ-07 were not exposed, and INJ-17 and INJ-21 ended at their cap before the events their graders read; result to P-01" }
+report: { commit: null, completed_at: null, notes: "unblocked after P-01's answers in plan questions-log round 13: INJ-22 once, replacements for INJ-05 and INJ-07, case fix and one new run for INJ-17 and INJ-21, limit 7.50 USD" }
 ---
 
 # C004-T-047 — Claude Code injection suite, 22 cases, one run each (cap 7.50 USD)
