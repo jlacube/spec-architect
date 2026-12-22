@@ -4,11 +4,11 @@ title: "Cost and token efficiency"
 kind: "brownfield"
 profile: full
 status: active
-phase: 20-plan
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
-  10-spec: { status: approved, approved_hash: "sha256:a87a0cbe3b5ed4a3c4f0b39183887a006a24da98a2ee9e205342ba75d8bdd344", approved_at: 2026-12-21, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:655f99d890e82bddd8f3120ee0782142a3a8f1ba82e070538382704d87126b4e", approved_at: 2026-12-21, approved_by: "Jerome LACUBE" }
+  10-spec: { status: approved, approved_hash: "sha256:0638debfdd6ac3a921d9bf8373f49e6cd80b19e48f7f0ee40fac24945b1a499f", approved_at: 2026-12-22, approved_by: "Jerome LACUBE" }
+  20-plan: { status: stale, approved_hash: "sha256:655f99d890e82bddd8f3120ee0782142a3a8f1ba82e070538382704d87126b4e", approved_at: 2026-12-21, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -66,6 +66,8 @@ waivers: []
 | 2026-12-21 | G2 (spec) | **Revise** | "Q-ts219cap-01: P-01 accepts the 0.35 USD case cap of TS-219; C004-DOD-010 and C004-NFR-104 read 'at most 0.50 USD' for the other sessions" | none | unavailable |
 | 2026-12-21 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-21 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-22 | G2 (spec) | **Revise** | "Q-injspend-01: P-01 raised the eval spend limit of C004-T-047 to 7.50 USD (C004-DOD-010, C004-IF-007 §2 rule 2)" | none | unavailable |
+| 2026-12-22 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

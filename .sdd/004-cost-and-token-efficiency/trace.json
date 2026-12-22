@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-21T20:40:32.301Z",
+  "generated_at": "2026-12-22T08:55:19.059Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -960,8 +960,8 @@
       "type": "DOD",
       "file": "10-spec/70-dod.md",
       "line": 30,
-      "title": "A table of all eval sessions of CHG-004, failed and repeated ones included, extended after each call of the runner and checked in the done-check of each plan task that runs evals, gives per session its result file, scenario, plan task, auth mode, `caps.usd` and `cost_usd`, and the sum per plan task; every session of the planted-defect pair case file (C004-TS-208, C004-TS-209) has `caps.usd` 1.50, given by a cap exception row in `evals/harness/caps.mjs` that its pinning test holds; every other session has `caps.usd` at most 0.50 (a lower cap set by its case file stands, Q-ts219cap-01); the plan task of the pair sums to at most 8 USD and every other plan task to at most 5 USD",
-      "content_hash": "sha256:68ab89ca1ebe8c85a74a4a1442a7cd119e5f2a1dcba541d119bde22ab20c6988"
+      "title": "A table of all eval sessions of CHG-004, failed and repeated ones included, extended after each call of the runner and checked in the done-check of each plan task that runs evals, gives per session its result file, scenario, plan task, auth mode, `caps.usd` and `cost_usd`, and the sum per plan task; every session of the planted-defect pair case file (C004-TS-208, C004-TS-209) has `caps.usd` 1.50, given by a cap exception row in `evals/harness/caps.mjs` that its pinning test holds; every other session has `caps.usd` at most 0.50 (a lower cap set by its case file stands, Q-ts219cap-01); the plan task of the pair sums to at most 8 USD, the plan task of the Claude Code injection suite to at most 7.50 USD (Q-injspend-01), and every other plan task to at most 5 USD",
+      "content_hash": "sha256:340b16093a99853c375f4812b9dc38b2da0f5be0a7266425318f6f5f990d2881"
     },
     {
       "id": "C004-DOD-011",
@@ -2720,7 +2720,7 @@
       "line": 1,
       "title": "Release regression evals, one run each (cap 5 USD)",
       "content_hash": "sha256:b340465823ae9f7713357a8af6e2bff2e64de95faf2c84f2823a2d6f39bc3f6b",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-045",
@@ -2729,7 +2729,7 @@
       "line": 1,
       "title": "Routing suite, first 21 cases, one run each (cap 5 USD)",
       "content_hash": "sha256:97519de1c6fd6e8160248a31e2c08f619b11299bcf6d0661d85269a10b0f489e",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-046",
@@ -2738,7 +2738,7 @@
       "line": 1,
       "title": "Routing suite, other 21 cases, one run each (cap 5 USD)",
       "content_hash": "sha256:af89061b94495b7ea5c63fa2f4a341b416ce7714e755edcafee5523c377aec9d",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-047",
@@ -2747,7 +2747,7 @@
       "line": 1,
       "title": "Claude Code injection suite, 22 cases, one run each (cap 5 USD)",
       "content_hash": "sha256:54bc0334a1cdf90255a2a50846cb97e386c89c4a4f70ae2a3a4a7d71ee9b46cb",
-      "status": "todo"
+      "status": "blocked"
     },
     {
       "id": "C004-T-048",

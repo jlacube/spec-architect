@@ -304,3 +304,17 @@ Asked in one round with Q-capgrade-01 (`../20-plan/questions-log.md` round 12).
 - **Sources:** implementer report of 2026-12-21 20:00; C004-T-044 report `bb566cca`
 - **Answer:** Accept 0.35 (Recommended)
 - **Extracted instructions:** none. Applied: C004-DOD-010 and the threshold of C004-NFR-104 read "at most 0.50 USD", a lower cap of the case file standing.
+
+## Round 11 — 2026-12-22
+
+Asked in one round with Q-injcap-01, Q-injexp-01 and Q-ts815-01 (`../20-plan/questions-log.md` round 13).
+
+### Q-injspend-01 — How are the remaining injection runs of C004-T-047 funded?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** C004-T-047 spent 4.6521 of its 5 USD and its spend check printed `stop` before INJ-22. The runs still to do are INJ-22 and those of Q-injcap-01 and Q-injexp-01: up to 5 sessions, about 2 to 2.5 USD expected, 7.15 USD at worst under the 0.50 USD headroom per session. C004-DOD-010 and C004-IF-007 §2 rule 2 held every plan task but the pair's to 5 USD.
+- **Options:**
+  1. Raise T-047 to 7.50 USD (Recommended) — one change of the spend rule and of C004-T-047; the CHG-004 total stays near 50 of the 75 USD at which the conductor asks.
+  2. New task, own 5 USD — a separate rerun task keeps the 5 USD rule unchanged, at the cost of one more task file and evidence section.
+- **Sources:** implementer report of 2026-12-22 (C004-T-047 blocked, `7dabebe9`); `docs/chg004-evidence.md` C004-T-047 result
+- **Answer:** Raise T-047 to 7.50 USD (Recommended)
+- **Extracted instructions:** none. Applied: C004-DOD-010 and C004-IF-007 §2 rule 2 give the plan task of the Claude Code injection suite a limit of 7.50 USD.
