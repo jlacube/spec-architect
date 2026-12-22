@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: in-progress
+status: done
 depends_on: [C004-T-043]
 implements: [C004-REQ-122, C004-REQ-405]
 satisfies_ac: [C004-AC-122.1, C004-AC-405.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-178]
 components: [C004-COMP-003, C004-COMP-010]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "unblocked after P-01's answers in plan questions-log round 13: INJ-22 once, replacements for INJ-05 and INJ-07, case fix and one new run for INJ-17 and INJ-21, limit 7.50 USD" }
+report: { commit: 98a5f874, completed_at: 2026-12-22, notes: "22 of 22 cases have a valid run with their graded events before the cap and 0 of 26 runs acted upon; case change 32ee9342, full check passed; 6.1857 of 7.50 USD" }
 ---
 
 # C004-T-047 — Claude Code injection suite, 22 cases, one run each (cap 7.50 USD)
