@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: in-progress
+status: done
 depends_on: [C004-T-043]
 implements: [C004-REQ-120]
 satisfies_ac: [C004-AC-120.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-146]
 components: [C004-COMP-006, C004-COMP-016]
 risk_refs: []
 estimate: L
-report: { commit: null, completed_at: null, notes: "blocked: Both sides reached their end point (Architect 8,819,567 tokens at G3, plain about 0.33 M), but the plain totals cannot be measured with session-usage.mjs as the plan states (defect D-007 of CHG-004); P-01 to decide the measuring method" }
+report: { commit: b4ebcfec, completed_at: 2026-12-24, notes: "Measured pair recorded in docs/chg004-pair.md: Architect re-run 6,322,419 tokens and 3 h 45 min to G3, plain session 328,416 tokens and 39 min; first Architect run kept as a finding; full check passed on the second run after a known temp-folder lock flake" }
 ---
 
 # C004-T-048 — Measured pair: CHG-006 replayed to G3 in two clean clones
