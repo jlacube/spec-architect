@@ -13,4 +13,4 @@ Total: 1
 
 | Type | File | Line | Reference |
 |---|---|---|---|
-| ASSUMPTION | `20-plan/20-decisions/OA-005-measured-pair.md` | 103 | plain session 0.5 to 2 M tokens, not measured |
+| ASSUMPTION | `20-plan/20-decisions/OA-005-measured-pair.md` | 104 | plain session 0.5 to 2 M tokens, not measured |

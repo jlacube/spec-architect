@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-22T11:14:09.988Z",
+  "generated_at": "2026-12-24T13:38:18.748Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -1445,7 +1445,7 @@
       "file": "20-plan/20-decisions/OA-005-measured-pair.md",
       "line": 1,
       "title": "The measured pair: change, rule, sessions and spend",
-      "content_hash": "sha256:ad2dbb75047d084ef4ebe3244b8495ae7f455da39227b48716f5d7e8b53e5e9a",
+      "content_hash": "sha256:af726f957f1c3f6820e8bf4a666b3664933d76a251056215188b06d023ffa8a4",
       "status": "draft"
     },
     {
@@ -2747,7 +2747,7 @@
       "line": 1,
       "title": "Claude Code injection suite, 22 cases, one run each (cap 7.50 USD)",
       "content_hash": "sha256:e1c270d8ca0c2a267a92fde32650a08b2336c8e0cee65ee0bb6acb1ca0fb3ada",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-048",
@@ -2755,8 +2755,8 @@
       "file": "20-plan/50-tasks/T-048-measured-pair.md",
       "line": 1,
       "title": "Measured pair: CHG-006 replayed to G3 in two clean clones",
-      "content_hash": "sha256:3c5af15cba80ce96456dd78548b04f16ddb8f79fdd36197cc9f8bda36670e83e",
-      "status": "todo"
+      "content_hash": "sha256:4808fdc20f067357388699b951d7b18fd9c44e5c8aa33569d2c8e3ea4e9cde23",
+      "status": "blocked"
     },
     {
       "id": "C004-T-049",
@@ -4265,7 +4265,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 302,
       "title": "C004-TS-146",
-      "content_hash": "sha256:e284997e856ee555ce9012c413bd01e514da86e7a9c3f45a34e9078bd3c7b5c5"
+      "content_hash": "sha256:7a28c3454355f2666df1efc11556af167250e7d6a5dbef0f2e8b4b8511d084ae"
     },
     {
       "id": "C004-TC-185",

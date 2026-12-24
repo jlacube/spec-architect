@@ -30,7 +30,8 @@ What binds the choice:
   plain session has no change and no gate, so its totals come from the measuring script `scripts/measure/session-usage.mjs`, the
   method the usage verb takes over (E-109 to E-112). A clone at a commit before CHG-006 holds neither the usage verb nor the
   script, so both run from this repository: the bundle of the plugin folder from the clone's root, the script over the plain
-  transcript.
+  transcript. The script measures only this repository's baseline windows (D-007), so the plain side is counted under the
+  usage-verb rules instead (Q-plainmeasure-01, C004-T-048 step 4).
 - **Sizes for spend.** CHG-006 (lite) took 0.86 M, 2.76 M and 2.03 M tokens to its first G3, 5.65 M; working time per lite phase:
   ideation 27 to 38 min, spec 1.4 to 2.4 h, plan 1.3 to 1.9 h (C004-OA-003, Problem). The lite target is 8.9 M per change
   (C004-NFR-101, indicative). No plain-session figure exists.
@@ -136,7 +137,8 @@ produces most directly.
 
 - **Sessions:** two main sessions on REF-WIN, one per clone, after the final implementation commit, before the release commit;
   the Architect side loads the plugin folder of that commit with `--plugin-dir` (marketplace install disabled) and is measured by
-  that folder's usage verb run from its clone's root, the plain side by the measuring script of this repository. This source
+  that folder's usage verb run from its clone's root, the plain side from its transcript under the usage-verb rules
+  (Q-plainmeasure-01; D-007). This source
   changes no score: it uses existing Claude Code options and no new tooling, and the version measured is still the one the
   release ships.
 - **Spend proposed:** subscription plan usage, no eval runner, so no USD cap applies; the conductor stops and asks P-01 when the

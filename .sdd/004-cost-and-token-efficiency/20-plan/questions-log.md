@@ -235,3 +235,27 @@ blocked, evidence `dee9260f`, report `7dabebe9`; C004-T-044 report `7c207a61`).
   2. `Strict: TS-815 fails` — C004-T-044 reopens for a new `TS-815` run, about 0.40 USD.
 - **Answer:** Pass, clarify rule 2 (Recommended)
 - **Extracted instructions:** none
+
+## Round 14 — 2026-12-24
+
+Source: the implementer report of 2026-12-24 (C004-T-048 blocked on D-007; Architect side re-run in clone
+`pair-006-architect-2`, G3 `63182d49`, 6,322,419 tokens, 3 h 45 min). Applied to C004-T-048 steps 3 and 4 and its
+verification, C004-TC-184 and C004-OA-005.
+
+### Q-plainmeasure-01 — How does C004-T-048 measure the plain side now that the measuring script measures only this repository's baseline windows?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** step 4 and the verification of C004-T-048 name `scripts/measure/session-usage.mjs`, which stops with "no start found for the window CHG-005 G1" on a folder holding one plain session (D-007), so the plain totals cannot be produced as planned.
+- **Options:**
+  1. Usage-verb rules (Recommended) — the transcript counted under the usage verb's rules: each request once by message ID with the record of most output; total = input + cache creation + output; working time per turn less silences over 15 minutes; no code change, so the diff check stays empty.
+  2. Extend session-usage.mjs — a plain-session mode; a change under `scripts/measure` that breaks the empty-diff precondition and needs the Architect side measured again.
+- **Answer:** Usage-verb rules (Recommended)
+- **Extracted instructions:** none
+
+### Q-pairrerun-01 — Does this revision note in C004-T-048 the Architect re-run and the accepted effort difference?
+- **Blocking:** no · **Material:** no
+- **Why it matters:** the Architect side was re-run (the first run, 8,819,567 tokens, had a different scope), and its conductor's main thread ran at medium with specialists at their own levels while the plain side ran at xhigh, against "same model and effort" in step 4.
+- **Options:**
+  1. Note it in T-048 (Recommended) — one line each in steps 3 and 4, so the plan and the record agree.
+  2. Record only in the doc — `docs/chg004-pair.md` alone states both; step 4 keeps a wording the run did not follow.
+- **Answer:** Note it in T-048 (Recommended)
+- **Extracted instructions:** none

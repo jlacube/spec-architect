@@ -56,9 +56,16 @@ tokens or the plain side passes 3 M tokens.**
    `/architect:new` with CHG-006's request and go to its first G3 approval; P-01 answers from CHG-006's questions logs and
    answers fresh, noted as such, where no logged answer fits. Measure from the clone's root with
    `node <repository>/plugins/architect/scripts/sdd.mjs usage <NNN>`, `<NNN>` being the number that `/architect:new` gave.
-4. Plain side: the rule of C004-OA-005 (plugin disabled, same model and effort, auto-memory off, one Markdown file with
-   requirements, acceptance criteria and a task plan, ended when P-01 judges it enough to start); measure with
-   `node <repository>/scripts/measure/session-usage.mjs` over its transcript, waiting for P-01 left out.
+   The measured run is the re-run in clone `pair-006-architect-2` (G3 `63182d49`); the record keeps the first run, with its
+   different scope, as a finding (Q-pairrerun-01).
+4. Plain side: the rule of C004-OA-005 (plugin disabled, same model, auto-memory off, one Markdown file with
+   requirements, acceptance criteria and a task plan, ended when P-01 judges it enough to start). Effort differs by design,
+   as P-01 accepted (Q-pairrerun-01): the Architect conductor's main thread at medium and its specialists at their own
+   levels, the plain side at xhigh; the record states it. Measure from its transcript under the rules of the usage verb
+   (Q-plainmeasure-01, D-007): each request counted once by message ID, keeping the record with the most output; total =
+   input + cache creation + output, with cache reads and output beside it; working time summed per turn, less every
+   silence over 15 minutes. `scripts/measure/session-usage.mjs` is not used: it measures only this repository's baseline
+   windows.
 5. Check the token totals at each step end; at 8.9 M (Architect) or 3 M (plain) stop and set the task `blocked` for P-01.
 6. Compare both results with the archived CHG-006 spec and plan and with D-001; list the differences.
 7. Write the record; commit it. The clones stay outside the repository.
@@ -68,7 +75,8 @@ tokens or the plain side passes 3 M tokens.**
 - `git diff --stat <final implementation commit> -- plugins/architect scripts/measure` in `<repository>` prints nothing before
   the first prompt and after the last one
 - `node <repository>/plugins/architect/scripts/sdd.mjs usage <NNN>`, run from the root of the Architect clone
-- `node <repository>/scripts/measure/session-usage.mjs --projects <plain session folder>` for the plain side
+- the plain side's transcript counted under the usage-verb rules of step 4, with the transcript path, the method and the
+  figures in the record
 - `docs/chg004-pair.md` holds the plugin path and commit, both totals, both working times and the list of differences
 
 ## Done when

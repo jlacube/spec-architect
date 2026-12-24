@@ -8,7 +8,7 @@ phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:0638debfdd6ac3a921d9bf8373f49e6cd80b19e48f7f0ee40fac24945b1a499f", approved_at: 2026-12-22, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:7e6acef158988025acbe21b8722fbcede632de6133df12f5065ceb618b22c7e4", approved_at: 2026-12-22, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:521d90fe10db88f0208fc8d1f379e38fb276381a127343f52831499334c4cbdc", approved_at: 2026-12-24, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -71,6 +71,8 @@ waivers: []
 | 2026-12-22 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-22 | G3 (plan) | **Revise** | "Q-injcap-01, Q-injexp-01, Q-injspend-01, Q-ts815-01: C004-T-047 limit 7.50 USD, INJ-17 and INJ-21 case fixes and one new run each, one replacement run each for INJ-05 and INJ-07, INJ-22; rule 2 clarified" | none | unavailable |
 | 2026-12-22 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-24 | G3 (plan) | **Revise** | "D-007: C004-T-048 measures the plain side with session-usage.mjs, which only measures this repository's baseline windows; P-01 chose the usage-verb rules on the transcript (Q-plainmeasure-01) and a note of the Architect re-run and effort difference (Q-pairrerun-01)" | none | unavailable |
+| 2026-12-24 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:
