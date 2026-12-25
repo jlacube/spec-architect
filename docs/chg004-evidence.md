@@ -1839,7 +1839,8 @@ The Result column is the runner's verdict. The grading of rule 2 and of the not-
   communication section of `.sdd/_archive/007-earliest-testable-planning/20-plan/75-rollout.md`; the "Communication" section
   of `20-plan/75-rollout.md` of CHG-004 and step 2 of C004-T-049 (LINT-DEMO-001, ERR-CLI-016). The CLI help only to check
   names: every verb and option the entry names matches `--help`
-- **CHANGELOG commit:** the release commit of C004-T-049; its hash is added by the report commit of C004-T-049
+- **CHANGELOG commit:** `5cc22db9154b7ea2a0870a43890d5faf711283c6`, the release commit of C004-T-049;
+  `git rev-parse 5cc22db9:CHANGELOG.md` is the reviewed blob `ba9b62634103170cc0b75b2b7590ed7cd575e2f8`
 
 ### Source 1: CHG-006 plan, rollout and rollback
 

@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: in-progress
+status: done
 depends_on: [C004-T-044, C004-T-046, C004-T-047, C004-T-048]
 implements: [C004-REQ-120, C004-REQ-122]
 satisfies_ac: [C004-AC-120.1, C004-AC-122.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TS-146, C004-TS-148, C004-TS-149]
 components: [C004-COMP-016]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 5cc22db9, completed_at: 2026-12-25, notes: "Release commit 0.2.0: version in four carriers and bundle, CHANGELOG entry passed independent review C004-TS-149 on the committed blob, README measured pair, C004-TS-146 and C004-TS-148 pass, full check passed" }
 ---
 
 # C004-T-049 — Release commit 0.2.0: version, release notes, measured pair in the README
