@@ -1827,3 +1827,87 @@ The Result column is the runner's verdict. The grading of rule 2 and of the not-
 - **CHG-004 total:** 49.0334 USD notional over 189 sessions (rule 5: 75 USD).
 - **Full check** at the case-change commit: see the task report.
 - **Status:** `done`. Both Done-when items hold.
+
+## Review of the release notes of 0.2.0 (C004-T-049, C004-TS-149, C004-DOD-003)
+
+- **Reviewer:** an independent review agent (model Claude Opus 5.5), started by the implementer for this review only, named by
+  the conductor (2026-12-25). It wrote no part of the 0.2.0 entry and got none of the implementer's notes about it.
+  **Date:** 2026-12-25.
+- **Reviewed:** the 0.2.0 entry of `CHANGELOG.md` (lines 7 to 89) in the working tree, blob
+  `ba9b62634103170cc0b75b2b7590ed7cd575e2f8` (`git hash-object CHANGELOG.md`, confirmed by the reviewer)
+- **Read only:** the rollout and rollback section of `.sdd/_archive/006-0-1-1-interface-follow-ups/20-plan/plan.md`; the
+  communication section of `.sdd/_archive/007-earliest-testable-planning/20-plan/75-rollout.md`; the "Communication" section
+  of `20-plan/75-rollout.md` of CHG-004 and step 2 of C004-T-049 (LINT-DEMO-001, ERR-CLI-016). The CLI help only to check
+  names: every verb and option the entry names matches `--help`
+- **CHANGELOG commit:** the release commit of C004-T-049; its hash is added by the report commit of C004-T-049
+
+### Source 1: CHG-006 plan, rollout and rollback
+
+| # | Item | In the entry | CHANGELOG line(s) |
+|---|---|---|---|
+| 1 | A repo that overrides a full template the upgrade reads gets its own frontmatter and title line at `sdd change profile <NNN> full` | yes | 45–46 |
+| 2 | 0.1.1 wrote the shipped ones without a message | yes | 46 |
+| 3 | An override that changes the change's IDs or requirement texts is refused with ERR-CLI-016 | yes | 47 |
+| 4 | A change that is already full is not written again | yes | 48 |
+| 5 | The archive-task marker rule | yes | 49–50 |
+| 6 | The interview-protocol sentence: rounds numbered per log file | yes | 51 |
+| 7 | No stored approval hash changes | yes | 11 |
+
+The section's procedure (no feature flag, no migration, rollback steps) holds no user-visible change and is not counted.
+
+### Source 2: CHG-007 rollout, communication
+
+| # | Item | In the entry | CHANGELOG line(s) |
+|---|---|---|---|
+| 1 | `sdd lint` and G3 ask each milestone of an open full plan for a demo or a demo exception | yes | 57 |
+| 2 | An open lite plan needs one complete checkpoint row | yes | 57–58 |
+| 3 | `LINT-DEMO-001` is an error that can be waived at G3 | yes | 58 |
+| 4 | Approved and archived plans are not reported; a reopened or stale plan is | yes | 59 |
+| 5 | Planner and critic plan rubric carry the new rules on all three hosts | yes | 60 |
+| 6 | Plan templates: section Demos, checkpoint table, optional `Try it` line | yes | 61–62 |
+| 7 | An override of a plan template need not change | yes | 62 |
+| 8 | Demo evidence under `docs/demos/<NNN>-<slug>/<T-ID>/`, without secrets, or in the folder the plan names | yes | 63–64 |
+
+The bullets "during the implementation" and "at the archive" are process, not release items.
+
+### Source 3: CHG-004 rollout, communication, and C004-T-049 step 2
+
+| # | Item | In the entry | CHANGELOG line(s) |
+|---|---|---|---|
+| 1 | Usage reading is opt-in per workspace and off by default | yes | 16 |
+| 2 | With `Read session usage` set to `yes`, the CLI reads local Claude Code transcripts and writes only totals to `.sdd/usage.jsonl`; nothing leaves the machine | yes | 16–18 |
+| 3 | New verbs `check`, `changes`, `review-baseline`, `pack`, `usage`, `estimate` | yes | 20 |
+| 4 | `sdd id next … --count` | yes | 22 |
+| 5 | `--kind` on `change revise` and `gate record` | yes | 23 |
+| 6 | `--block` of `id next` keeps to its block | yes | 24 |
+| 7 | The gate summary shows the correction check and the impact of stale phases | yes | 26 |
+| 8 | With usage reading on: range, measured, target and quality lines | yes | 27 |
+| 9 | A Revise row names its kind | yes | 28 |
+| 10 | The conductor keeps a round budget and re-reviews on an input pack | yes | 30 |
+| 11 | The conductor takes a correction through one gate for all affected phases | yes | 31 |
+| 12 | The conductor runs `sdd check` in place of the auditor dispatch | yes | 32 |
+| 13 | One author does the later fix rounds | yes | 33 |
+| 14 | The auditor agent stays in every package | yes | 35 |
+| 15 | C001-NFR-106 is replaced by C004-NFR-101, measured on the next full and lite change | yes | 36–37 |
+| 16 | The README gives the measured pair as one example, not a general ratio | yes | 38–39 |
+| 17 | The CHG-006 part | yes | 41–51 |
+| 18 | The CHG-007 part | yes | 53–64 |
+| 19 | Release evidence: the 0.1.1 pattern without the first `toy-g3` session; routing and Claude Code injection suites once each; the Copilot injection suite; the measured pair | yes | 68–72 |
+| 20 | Adopter text: what usage reading reads and writes, local only, off until `yes` | yes | 16–19 |
+| 21 | Step 2: the entry names `LINT-DEMO-001` | yes | 58 |
+| 22 | Step 2: the entry names ERR-CLI-016 | yes | 47 |
+
+### Statements beyond the sources (informational; none misstates an item)
+
+- Lines 11–12, "an existing workspace keeps 0.1.1 behaviour at every gate until it opts in to usage reading": no source says
+  this for the whole release
+- Lines 16–19, the `## Usage` section of the constitution, a new constitution with `no`, a workspace without the section
+  read as off: more detail than "off by default", and no contradiction
+- Lines 49–51, the exact marker rule (`_true_` counts) and "numbered from 1 per log file": the CHG-006 section names them
+  only as "the rule" and "the sentence"
+- Lines 74–89, CHG-018 and CHG-020 under "Changed": outside the three sources, not checked
+
+### Result
+
+- **Passed:** all 37 items of the three sources stand in the entry, and none is named or described wrongly. No fix, so no
+  re-review

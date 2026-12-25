@@ -90,8 +90,39 @@ about that difference, each source with its limit:
 Our own baseline, before the cost work of CHG-004: the planning of three changes of this repository
 took 43,210,284 tokens (input, cache creation and output), 89.8 % of it in subagents
 ([docs/chg004-usage/baseline.md](docs/chg004-usage/baseline.md)). Limit: measured on this
-repository's own transcripts, without a plain session to compare with. The measured pair, the same
-change planned with Architect and with a plain session, joins this section with the 0.2.0 release.
+repository's own transcripts, without a plain session to compare with.
+
+**The measured pair** ([docs/chg004-pair.md](docs/chg004-pair.md)): CHG-006 of this repository, a small lite change,
+planned again from the same request on Claude Code with claude-opus-5-5.
+- **Architect 0.2.0** ran from the idea to its first G3 approval.
+- **A plain session** delivered one Markdown file with requirements, acceptance criteria and a task plan, judged by the
+  owner as enough to start.
+- Total is input, cache creation and output tokens. Working time leaves out waiting for the owner.
+
+| | Total | Cache reads | Output | Working time |
+|---|---|---|---|---|
+| Architect | 6,322,419 | 112,628,474 | 1,427,299 | 3 h 45 min |
+| Plain session | 328,416 | 7,419,112 | 92,909 | 39 min |
+
+Differences between the two results:
+
+- **Size.** Architect took 19 times the tokens and 5.8 times the working time.
+- **Architect only:**
+  - three gates approved, with generated traceability and approval hashes;
+  - three critic rounds;
+  - 25 test scenarios against 15;
+  - a mutation check over 13 code sites and two more NFRs.
+- **Plain session only:** it foresaw the defect that CHG-006 found only in implementation (`sdd change profile <NNN> full`
+  ignored template overrides). Architect planned the test that exposes it, but not the fix.
+- **The rule for the archive-task marker** came out differently on each side. Architect is stricter than the original
+  CHG-006, and the plain session accepts stray emphasis characters.
+- **Neither** decided the lint baseline question that the original CHG-006 settled.
+- **Effort.** Architect's conductor ran at medium effort, its specialists at their own levels. The plain session ran at
+  xhigh.
+
+This is one example, not a general ratio: one small change, one run on each side. A first Architect run from the same
+title planned a different scope after its survey missed the review that listed the items. It used 8,819,567 tokens; it
+was discarded and is reported in the record.
 
 ## Troubleshooting
 

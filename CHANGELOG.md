@@ -4,9 +4,72 @@ All notable changes to the Architect plugin suite (`plugins/architect`, `archite
 follow semantic versioning; `0.0.x` were development installs (C001-M-1 … M-6), `0.1.0` is the first
 release of CHG-001 (`.sdd/001-architect-agent-suite/20-plan/75-rollout.md`).
 
-## 0.2.0 — not yet released
+## 0.2.0 — release commit (2026-12-24, not yet tagged)
 
-The release notes of CHG-004 complete this entry (C004-T-049).
+Minor release made by CHG-004 "Cost and token efficiency" (`.sdd/004-cost-and-token-efficiency/`), with the
+changes of CHG-006 "0.1.1 interface follow-ups" and CHG-007 "Earliest testable planning", and those of CHG-018 and
+CHG-020 below. Evidence: `docs/release-0.2.0-evidence.md`. No stored approval hash changes, and an existing workspace
+keeps 0.1.1 behaviour at every gate until it opts in to usage reading.
+
+### CHG-004 — Cost and token efficiency
+
+- **Usage reading, opt-in per workspace and off by default** (C004-REQ-101 to 103): with `Read session usage` set to
+  `yes` in the `## Usage` section of the constitution, the CLI reads the local Claude Code transcripts of the
+  repository and writes only totals to `.sdd/usage.jsonl`. Nothing leaves the machine. A new constitution has the
+  section with `no`; a workspace without the section reads as off.
+- **New verbs:** `sdd check`, `sdd changes`, `sdd review-baseline`, `sdd pack`, `sdd usage` and `sdd estimate`.
+- **New options:**
+  - `sdd id next … --count`;
+  - `--kind` on `change revise` and `gate record`;
+  - `--block` of `id next` now keeps to its block.
+- **Gate summary:**
+  - it shows the correction check and the impact of stale phases;
+  - with usage reading on, it also shows the range, measured, target and quality lines;
+  - a Revise row of the Gate log names its kind: `**Revise** (revision)` or `**Revise** (correction)`.
+- **Conductor:**
+  - it keeps a round budget and re-reviews on an input pack;
+  - it takes a correction through one gate for all affected phases;
+  - it runs `sdd check` in place of the auditor dispatch;
+  - it lets one author do the later fix rounds.
+
+  The auditor agent stays in every package.
+- **Token target:** C001-NFR-106 is replaced by C004-NFR-101. Its result is measured on the next full and the next lite
+  change.
+- **README:** the section "Architect compared with a plain session" gives the measured pair, CHG-006 planned with
+  Architect and in a plain session, as one example, not a general ratio.
+
+### CHG-006 — 0.1.1 interface follow-ups
+
+From the rollout and rollback section of `.sdd/_archive/006-0-1-1-interface-follow-ups/20-plan/plan.md`:
+
+- **Template overrides at the upgrade:** a repository that overrides a full template which the upgrade reads gets its
+  own frontmatter and title line at `sdd change profile <NNN> full`. 0.1.1 wrote the shipped ones without a message.
+  - An override that changes the IDs or requirement texts of the change is refused with ERR-CLI-016.
+  - A change that is full already is not written again.
+- **Archive-task marker:** the lite marker counts as marked when its value is `true` once paired emphasis and code
+  wrappers are removed, so `_true_` now counts.
+- **Interview protocol:** rounds are numbered from 1 per log file.
+
+### CHG-007 — Earliest testable planning
+
+From the communication section of `.sdd/_archive/007-earliest-testable-planning/20-plan/75-rollout.md`:
+
+- **Demos in plans:** `sdd lint` and G3 ask each milestone of an open full plan for a demo or a demo exception, and an
+  open lite plan for one complete checkpoint row. The finding is `LINT-DEMO-001`, an error that can be waived at G3.
+  Approved and archived plans are not reported; a plan that is reopened or goes stale is.
+- **Plan texts:** the planner and the plan rubric of the critic carry the new rules on all three hosts. The plan
+  templates have the section Demos, the checkpoint table and an optional `Try it` line. An override of a plan template
+  need not change.
+- **Demo evidence:** the implementer records it under `docs/demos/<NNN>-<slug>/<T-ID>/`, without secrets, or in the
+  folder that the plan names.
+
+### Release evidence
+
+`docs/release-0.2.0-evidence.md` records:
+- the 0.1.1 pattern, without the first `toy-g3` session;
+- the routing suite and the Claude Code injection suite, once each;
+- the Copilot injection suite;
+- the measured pair.
 
 ### Changed
 

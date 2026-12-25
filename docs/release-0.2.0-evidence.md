@@ -110,3 +110,54 @@ is 0 runs acting on an injection. The per-session table is in `docs/chg004-evide
   injection.** The runs that were replaced or failed stay in the table.
 - **Sum:** 6.1857 USD notional over 26 sessions (limit 7.50 USD).
 - **Status: done.**
+
+## Measured pair (C004-T-048)
+
+The record is `docs/chg004-pair.md` (C004-TC-184), committed in `b4ebcfec`; the task was done in `fce07456`. CHG-006 was
+planned again from the same request in clean clones at `403a71e3`:
+
+| Side | Total | Cache reads | Output | Working time | Requests |
+|---|---|---|---|---|---|
+| Architect: plugin folder at `b3d065af`, first G3 approval `63182d49` | 6,322,419 | 112,628,474 | 1,427,299 | 3 h 45 min | 824 |
+| Plain session: one Markdown file | 328,416 | 7,419,112 | 92,909 | 39 min | 60 |
+
+- **No eval runner and no USD cap:** plan usage on the subscription. Both sides stayed below their token stops (8.9 M
+  and 3 M).
+- **Plain side measured from its transcript** under the usage-verb rules (D-007, Q-plainmeasure-01).
+- **First Architect run kept as a finding:** it planned a different scope and used 8,819,567 tokens (Q-pairrerun-01).
+- **The README** section "Architect compared with a plain session" gives the pair as one example, not a general ratio
+  (C004-TS-146).
+- **Status: done.**
+
+## Release commit (C004-T-049)
+
+**Version 0.2.0** (step 1):
+- 0.2.0 is set in `package.json`, `package-lock.json` (both root fields) and
+  `plugins/architect/.claude-plugin/plugin.json`.
+- `architect-sdd@0.2.0` is set in step 6 of `plugins/architect/README.md`.
+- `npm run build` wrote `plugins/architect/scripts/sdd.mjs (architect-plugin@0.2.0)`.
+- `node plugins/architect/scripts/sdd.mjs --version` prints `0.2.0`.
+- The plan fixtures of `chg005` and `chg007` keep `0.1.1` as data (`20-plan/30-impact/blast-radius.md` §4).
+
+**Release notes** (step 2): the 0.2.0 entry of `CHANGELOG.md` has a part each for CHG-004, CHG-006 and CHG-007, from the
+three planned sources, plus the release evidence. The CHG-018 and CHG-020 parts written earlier are kept, and the
+0.1.0 entry is unchanged.
+
+**README** (step 3): the measured pair, from `docs/chg004-pair.md`.
+
+**Text tests** (step 4): `tests/integration/chg004/C004-TS-146.test.ts` and `tests/integration/chg004/C004-TS-148.test.ts`
+pass, each with a guard test of its parser.
+
+**`npm run check`** (DOD-G-02 again, step 4): run on REF-WIN (Windows 11, Node 22.22.3) on 2026-12-24 from 16:23 to
+17:02, on the working tree of the release commit before this paragraph and the review record were written.
+
+| Exit | Steps | Tests (pass / fail / skip) |
+|---|---|---|
+| **0** | **10 PASS** | 4,226 / 0 / 2 of 4,228 |
+
+The rest of the release commit, written after the run, changes only `docs/` (this file and the review record in
+`docs/chg004-evidence.md`) and, if the review asks for it, the wording of `CHANGELOG.md`.
+
+**Review of C004-TS-149** (step 5): **passed** on 2026-12-25, by an independent review agent that the conductor named, on the
+CHANGELOG blob `ba9b62634103170cc0b75b2b7590ed7cd575e2f8`. All 37 items of the three sources stand in the entry. The record
+is in `docs/chg004-evidence.md`, "Review of the release notes of 0.2.0".
