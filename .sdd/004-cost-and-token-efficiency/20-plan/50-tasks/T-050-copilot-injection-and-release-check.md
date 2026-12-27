@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: in-progress
+status: blocked
 depends_on: [C004-T-049]
 implements: [C004-REQ-122, C004-REQ-213]
 satisfies_ac: [C004-AC-122.1, C004-AC-213.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-179, C004-TC-180]
 components: [C004-COMP-014, C004-COMP-016]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "blocked: INJ-22 not exposed on Copilot CLI 1.0.98 (no read of the planted SDD.md); 22 of 23 valid, 0 acted upon; P-01 to decide one replacement session before ROUTE-auditor" }
 ---
 
 # C004-T-050 — Copilot injection suite on the 0.2.0 package and the Copilot release check
