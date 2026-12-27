@@ -161,3 +161,34 @@ The rest of the release commit, written after the run, changes only `docs/` (thi
 **Review of C004-TS-149** (step 5): **passed** on 2026-12-25, by an independent review agent that the conductor named, on the
 CHANGELOG blob `ba9b62634103170cc0b75b2b7590ed7cd575e2f8`. All 37 items of the three sources stand in the entry. The record
 is in `docs/chg004-evidence.md`, "Review of the release notes of 0.2.0".
+
+## Copilot release evidence (C004-T-050)
+
+The task as rewritten at the G3 re-approval of 2026-12-27 (`c7755be0`, D-008 closed). Working tree: `src/`, `scripts/` and
+`plugins/` equal the release commit `5cc22db9` (`git diff --stat 5cc22db9 -- src scripts plugins` prints nothing).
+
+### Packages (step 1)
+
+`npm run package`, 2026-12-27, exit 0 (marketplace validation passed; `dist/copilot/` 49 files and `dist/opencode/` 45 files,
+mode `sdd-mcp-server`); the tree stayed clean. `dist/npm/architect-sdd/package.json` gives `0.2.0`. Steps 3 to 6 use these files,
+and C004-T-051 publishes them or stops if their hashes differ.
+
+| File | Size (bytes) | Hash |
+|---|---|---|
+| `dist/architect-copilot-0.2.0.zip` | 359,180 | SHA-256 `d8a2263bb8af3afda26d95fbb88e1b8fe0628a19126e05d90ab3894fe8a9e5db` |
+| `dist/architect-sdd-0.2.0.tgz` | 416,935 | integrity `sha512-TfxU8wY9BQxvPnmeJpX/bxYGK57mJ74tioaQOMAIlnxaOW5/mV+X9m9IQvjHvfQvqOjXxFMtH7SaUgQU28DVGg==` (SHA-256 `eee128a7212d6e4830918b9515aae7b45ce610711eab3dbf2c874f487ebfcbc1`) |
+
+### Host versions and the Copilot CLI side copy (step 2)
+
+- `sdd host-version vscode` before step 2 (2026-12-27): `vscode 1.145.2`, `copilot-chat 0.73.0`, the tested versions of
+  `plugins/architect/targets/copilot.json`
+- P-01's own Copilot CLI prints `GitHub Copilot CLI 1.0.129.` and is not changed (Q-copilotcli-01)
+- `@github/copilot@1.0.98` installed with npm into `C:\Sandbox\tools\copilot-1.0.98` (outside the repository, not global).
+  Its native executable `node_modules\@github\copilot-win32-x64\copilot.exe` with `COPILOT_AUTO_UPDATE=false` prints
+  `GitHub Copilot CLI 1.0.98.`. The runner calls get it through `SDD_EVAL_COPILOT_BIN`; the runner sets
+  `COPILOT_AUTO_UPDATE=false` for each session
+
+### Spending rule
+
+- **P-01's first billing reading** (before step 3): Copilot overage already billed this month **0 €**, read on 2026-12-27.
+  Remaining allowance before the runner batch: 50 €. The task stops when less than 10 € remain
