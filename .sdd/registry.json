@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-24T13:40:32Z",
+  "generated_at": "2026-12-27T00:47:24Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3518,8 +3518,8 @@
         },
         "20-plan": {
           "status": "approved",
-          "approved_hash": "sha256:521d90fe10db88f0208fc8d1f379e38fb276381a127343f52831499334c4cbdc",
-          "approved_at": "2026-12-24",
+          "approved_hash": "sha256:3ed006e05d106d907326a95153e90fe9c8db4be4a23d5b6e7e3f79f53840faaf",
+          "approved_at": "2026-12-27",
           "approved_by": "Jerome LACUBE"
         }
       },
@@ -3603,6 +3603,16 @@
           "status": "closed",
           "resolution": "Plan revision G3 2026-12-24 (d3527115): C004-T-048 step 4, its verification, C004-TC-184 and C004-OA-005 measure the plain side from its transcript under the usage-verb rules (Q-plainmeasure-01); step 3 names the Architect re-run and step 4 the accepted effort difference (Q-pairrerun-01)",
           "closed_at": "2026-12-24"
+        },
+        {
+          "id": "D-008",
+          "ref": "C004-T-050",
+          "summary": "C004-T-050 cannot get the Copilot release check of 0.2.0 to released: no CHG-004 task produces the replay reports and the VS Code checklist record that the check needs for version 0.2.0 (ERR-REL-009, ERR-REL-003; C005-T-018 made them for 0.1.1), and the task does not pin Copilot CLI 1.0.98, the copilot-cli value of the S-08 record that the check compares the injection summary with (ERR-REL-006), while the installed CLI updated itself to 1.0.129",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-27",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": []

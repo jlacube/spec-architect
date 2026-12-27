@@ -2,7 +2,7 @@
 artifact: critic-report
 change: CHG-004
 phase: 20-plan
-reviewed_ids: [C004-T-001, C004-T-002, C004-T-005, C004-T-006, C004-T-008, C004-T-009, C004-T-012, C004-T-014, C004-T-015, C004-T-017, C004-T-018, C004-T-019, C004-T-024, C004-T-028, C004-T-030, C004-T-031, C004-T-032, C004-T-033, C004-T-034, C004-T-035, C004-T-036, C004-T-037, C004-T-038, C004-T-039, C004-T-041, C004-T-044, C004-T-045, C004-T-046, C004-T-047, C004-T-048, C004-T-050, C004-T-051, C004-T-052, C004-ADR-003, C004-ADR-007, C004-OA-004, C004-OA-005, C004-RISK-001, C004-RISK-012, C004-RISK-013, C004-RISK-017, C004-RISK-019, C004-RISK-022, C004-RISK-035, C004-RB-002, C004-M-02, C004-M-04, C004-TC-048, C004-TC-114, C004-TC-137, C004-TC-173, C004-TC-174, C004-TC-175, C004-TC-176, C004-TC-177, C004-TC-184, C004-TC-186, C004-TC-197, C004-T-013, C004-T-021, C004-T-022, C004-T-027, C004-T-053, C004-ADR-005, C004-ADR-006, C004-RB-003, C004-RB-005, C004-REQ-107, C004-REQ-111, C004-REQ-120, C004-IF-003, C004-TS-126, C004-TS-151, C004-TS-154, C004-TS-166, C004-TS-208, C004-TS-332, C004-TS-413, C004-NFR-104, C004-DOD-010, C004-DOD-012, C004-DOD-014, C004-DOD-018, C004-TC-163, C004-TC-178, C004-TC-179, C004-TC-180, C004-TC-182, C004-TC-183, C004-TC-187, C004-TC-192, C004-TC-195, C004-TC-196]
+reviewed_ids: [C004-T-050, C004-TC-179, C004-M-09, C004-T-049, C004-T-051, C004-TC-180, C004-TC-195, C004-REQ-122, C004-REQ-213, C004-AC-122.1, C004-AC-213.1, C004-TS-148, C004-TS-222, C004-COMP-014, C004-COMP-016, C004-DOD-017, C004-DOD-018, C004-RISK-010, C004-RISK-025, C004-RISK-026, C004-RB-010, C004-OA-004]
 ---
 # Critic report — CHG-004 20-plan
 
@@ -22,7 +22,7 @@ CR-9; their severity is this report's own.
 **Re-review 1 of 2, 2026-11-27** (P-01's round cap, Q-cap-01), after two fix rounds (owners, then the planner as single
 author). Scope: the text changed since the first review, read as `git diff HEAD` of `20-plan/` (it matches the conductor's list
 of changed files and IDs), the new `20-decisions/ADR-007-eval-risk-classes.md` and round 5 of the questions log, and the IDs
-linked to them (frontmatter `reviewed_ids`). Read outside the changed text, for a status or a finding only: `10-spec/` C004-TS-126,
+linked to them (frontmatter `reviewed_ids` of this file at `54292af7`). Read outside the changed text, for a status or a finding only: `10-spec/` C004-TS-126,
 C004-TS-151 and C004-TS-166 (`CAP-01…/acceptance.md`), C004-TS-205, C004-TS-206, C004-TS-210 and C004-TS-213 (`CAP-02-quality/
 acceptance.md`), C004-IF-003 §1 (`50-interfaces/usage-reading.md`); in `20-plan/`, C004-ADR-005 item 1, C004-ADR-006 item 4,
 the frontmatter and done-checks of C004-T-013, C004-T-053, the target rows of C004-T-002 and C004-T-015, and the `verified_by`
@@ -33,15 +33,36 @@ warnings, 0 infos. `sdd trace 004`: TR-01 to TR-08 at 100 % (58 requirements, 53
 items (one of them in `20-plan/`: the plain-session assumption of C004-OA-005, unchanged). No test and no paid process was run.
 Result: CR-1 to CR-14 resolved; one new minor finding, CR-15, which groups three items; no new blocker or major.
 
+**Focused re-review of the D-008 revision, 2026-12-27** (working tree on `016a877e`). Scope: the text changed by the revision, read
+as `git diff` of `20-plan/` (C004-T-050, C004-TC-179, the C004-M-09 row, the totals of `40-work-breakdown.md`, migration step 6 of
+`75-rollout.md`, round 15 of the questions log), and the IDs linked to it (frontmatter `reviewed_ids`). Earlier findings, CR-15
+included, were not reviewed again and keep their status. Read outside the plan: `scripts/release/check.ts`, `evidence.ts` and
+`replay.ts`, `scripts/package.mjs`, `tests/replay/main.ts` and `tests/replay/adapters/sdd-mcp-server.ts`,
+`evals/harness/runners/copilot-cli.mjs`, `evals/harness/run.mjs`, C005-T-016 to C005-T-024 of the archived plan, the 0.1.1 run
+sheet and checklist record, `docs/checklists/vscode-copilot.md`, C002-IF-009 §4, and the present content of `dist/`. The answers of
+Q-copilotcli-01 and Q-vscheck-01 are P-01's decisions and are no findings. `sdd lint 004 --phase 20-plan --json`: 0 errors, 0
+warnings, 0 infos. `sdd trace 004`: TR-01 to TR-08 at 100 %, TR-11 acyclic. Nothing was run but these two commands and git.
+
+- **Does C004-T-050, run as written, reach `released`?** The evidence set is now complete: every input that the check reads for
+  0.2.0 has a target in the task. The steps do not get there as written, because no step builds the tarball and the zip that steps
+  4 and 5 need (CR-16).
+- **Can C004-T-051 then start?** Yes. Its only dependency and precondition is C004-T-050 done and P-01's go-ahead. It then builds
+  the release files again (CR-21).
+- **Do the plan files agree?** The totals, the milestone, the rollout step and the test case agree with the task. The places that
+  state the Copilot spend and the test environment still describe the injection suite only (CR-17, CR-20).
+
+**Verification of the fixes of CR-16 and CR-17, 2026-12-27** (no new review of the phase; the three answers above are the state before the fixes): both are resolved, the changed lines contradict nothing around them, and no new finding results; lint of the phase 0 / 0 / 0.
+
 ## Summary
 
-Open findings after re-review 1:
+Open findings after the verification of CR-16 and CR-17:
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 1 |
+| 0 | 0 | 5 |
 
 First review: 0 blocker, 5 major (CR-1 to CR-5), 9 minor (CR-6 to CR-14), all resolved. New in re-review 1: CR-15 (minor, open).
+New in the re-review of the D-008 revision: 2 major (CR-16, CR-17), both resolved, and 4 minor (CR-18 to CR-21), open.
 
 ## Findings
 
@@ -165,9 +186,69 @@ First review: 0 blocker, 5 major (CR-1 to CR-5), 9 minor (CR-6 to CR-14), all re
 - **Suggested fix:** Item 1: word RB-002 like RB-005 ("the faulty task and the later tasks that build on it, C004-T-010 to C004-T-018 and C004-T-053 among them, the last first"), or name the fix-forward of C004-T-053 step 3 for a fault found after C004-T-008. Item 2: give C004-TC-173 a check in its stated environment (for example a `tests/unit/evals/` case that imports `TS-714.eval.mjs` and asserts that `BRIEF` names a pack written by `sdd pack`), count it under its real level and add a done-check to C004-T-019; or take C004-TC-173 out of `verified_by` of C004-T-019 and out of the eval count, as a row that records "not run". Item 3: in C004-ADR-007 write "`TS-715` in C004-T-031 (`TS-714` not run, `60-test-plan.md` §6.3)" and drop `TS-715` from what Q-release-02 sets; in §5 "Floors" state `TS-715`'s one run as the regression check of C004-T-031, and give it the same reaction to a failure as C004-T-031 step 3, or change step 3 to rule 4.
 - **Status:** open
 
+### CR-16 — No step of C004-T-050 builds the 0.2.0 tarball and zip that its replay and checklist steps need
+- **Severity:** major
+- **Refs:** C004-T-050, C004-T-049, C004-T-051, C004-TC-179
+- **Evidence:** "- C004-T-049 done; the Copilot package and its zip generated at 0.2.0 from the release commit." — `20-plan/50-tasks/T-050-copilot-injection-and-release-check.md:44`; the only build step: "1. Generate the Copilot package at the release commit." — `:53`; "4. Produce the two replay reports for 0.2.0 as C005-T-018 did" — `:58`; "with the 0.2.0 package and the packed 0.2.0 CLI" — `:59`. The `sdd-mcp-server` replay installs the tarball: "if (!existsSync(tgz)) throw new Error(`${tgz} not found: run \`npm run package\` first (or set SDD_REPLAY_TGZ)`);" — `tests/replay/adapters/sdd-mcp-server.ts:208`. The Copilot CLI runner takes the servers from the npm staging folder, "run `npm run package` (stages dist/npm/architect-sdd)" — `evals/harness/runners/copilot-cli.mjs:269`, and checks only that the files exist. The first `npm run package` of the plan comes one task later: "1. Run `npm run package` and `npm run smoke:npm` and the tarball check" — `20-plan/50-tasks/T-051-publish-release.md:42`. In 0.1.1 it came before both tasks: "4. Run `npm run package`; `dist/` holds `architect-sdd-0.1.1.tgz`, `architect-copilot-0.1.1.zip`" — `.sdd/_archive/005-0-1-1-fixes/20-plan/plan.md:838`
+- **Why it matters:** C004-T-049 is done and its steps pack nothing. On 2026-12-27 `dist/` holds no 0.2.0 zip and no 0.2.0 tarball; `dist/copilot/architect-target.json:3` gives 0.2.0, but `dist/npm/architect-sdd/package.json:3` gives 0.1.1. An implementer who generates only the package (`npm run generate`) stops at step 4 after the paid sessions of step 3, and has no zip and no CLI to install for step 5. By `handoff.md:33-35` a step that cannot be done as written is a new defect and a blocked task, which is how D-008 arose. The sessions of step 3 would also run their `sdd` and `sdd-mcp` servers from the staging folder that calls itself 0.1.1, and the release check does not see it. That second effect is small today: against the present 0.2.0 build, the staged server differs only in its version string and the staged CLI also lacks the `Compare:` line of `sdd estimate` (compared with `git diff --no-index`).
+- **Suggested fix:** Make step 1 "Run `npm run package` on a tree whose `src/`, `scripts/` and `plugins/` equal the release commit; check that `dist/` holds `architect-copilot-0.2.0.zip` and `architect-sdd-0.2.0.tgz` and that `dist/npm/architect-sdd/package.json` gives 0.2.0; record the zip's SHA-256 and the tarball's integrity in `docs/release-0.2.0-evidence.md`". Drop "and its zip generated" from the precondition, since the task makes it. The tree qualifies now: `git diff --stat 5cc22db9 HEAD` lists only `.sdd/` files and `docs/chg004-evidence.md`.
+- **Status:** resolved — step 1 reads "Run `npm run package`. Check that `dist/` holds `architect-copilot-0.2.0.zip` and `architect-sdd-0.2.0.tgz`", checks that the staging folder gives 0.2.0, records both hashes and ends "Steps 3 to 6 use these files." (`T-050-copilot-injection-and-release-check.md:61-63`), so the build comes before the paid sessions; the precondition asks only that `src/`, `scripts/` and `plugins/` equal the release commit (`:52`), which holds today (`git diff --stat 5cc22db9`, these folders, `docs/` and the package manifests: only `docs/chg004-evidence.md`). Checked by reading, not run: `scripts/package.mjs:213-228`, `:294-305` writes the zip, the staging folder and the tarball at the version of `plugin.json` (0.2.0), under the name that `tests/replay/adapters/sdd-mcp-server.ts:261` installs. The second build in C004-T-051 stays CR-21.
+
+### CR-17 — The checklist's Copilot credits have no expected figure, no stop that can work and no record, and are likely the larger part of the spend
+- **Severity:** major
+- **Refs:** C004-T-050, C004-M-09, C004-TC-179
+- **Evidence:** "C005-T-024 (about 2.20 USD expected; before a batch would take the overage past P-01's 50 € monthly allowance, the task stops and" — `20-plan/50-tasks/T-050-copilot-injection-and-release-check.md:27`; "The VS Code chat turns of the checklist bill P-01's Copilot credits" / "under the same allowance." — `:28-29`; "- [ ] The credit use is recorded and stayed within the spending rule" — `:75`. The rule counts only runner sessions: "the remaining allowance R is 50 minus the overage that P-01 read minus the USD estimates of this task's ledger entries so far" — `.sdd/_archive/005-0-1-1-fixes/20-plan/plan.md:905`. The 0.1.1 checklist run: "Reply footers named between 18" / "and 247 credits per turn." and "VS Code showed \"Quota reached\" for the monthly allowance during the run" — `docs/checklists/records/vscode-2026-11-22-0.1.1.md:238-240`. Other files still give the injection suite alone: "(C004-T-050, about 2.20 USD of Copilot AI Credits)" — `20-plan/10-strategy.md:196`; "| C004-T-050 | C004-TC-179, C004-TC-180 | 24 | Copilot AI Credits (C005-T-024) | P-01's allowance | one run each; 0 acting |" — `20-plan/60-test-plan.md:339`; "| Copilot AI Credits of the injection suite (spending rule of C005-T-024) | credits noted after each batch" — `20-plan/78-observability.md:37`
+- **Why it matters:** By my count 23 of the 27 `sdd-mcp-server` steps send a chat prompt: all but VSC-01, VSC-02, VSC-07 and VSC-10 (VS Code may refuse the one of VSC-04). One turn each at the lowest recorded footer is already 414 credits, about 4.14 USD at the rate of the 0.1.1 evidence (220.05 credits, 2.2005 USD; `docs/release-0.1.1-evidence.md:326`), before any step with several turns; the 24 runner sessions are about 2.20 USD. Part of it falls under the monthly included credits, but how much is left of them is not asked either. Chat turns write no ledger entry, so R does not fall during the checklist, the stop "before a batch" never applies to it, and the done-check on credit use cannot be decided. G3 would be decided on a figure that probably leaves out most of the cost.
+- **Suggested fix:** Give the checklist an expected range from the 0.1.1 record, stated as an estimate. Record the footer credits per step in the evidence, and add their sum to the amount that the rule subtracts. Name the points at which P-01 reads the billing view (before step 3, before step 5, before P-01's batch) and the value at which the task stops. Name the checklist credits in `10-strategy.md` §1 and §5, the C004-T-050 row of `60-test-plan.md` §5 and `78-observability.md`.
+- **Status:** resolved — figure: "at least about 4 USD", with the 18 to 247 credits per turn of the 0.1.1 record and "the upper end is not known" (`T-050-copilot-injection-and-release-check.md:30-32`); stop: the remaining allowance now also falls by the reply footers of the checklist, P-01 reads the billing view at three named points, and the task stops when less than 10 € remain (`:34-37`; the margin is P-01's to confirm at the gate); record: footer credits per step and their sum (`:71`) and a done-check that can be decided (`:85-86`). `10-strategy.md:113-114` and `:196`, `60-test-plan.md:339` and `78-observability.md:37` name the checklist and agree with the task. For the runner sessions the batch rule of C005-T-024 still applies (`:26-27`) and does not conflict with the added stop; the `copilot-cli` environment row, which names that rule alone (`60-test-plan.md:71`), belongs to CR-20.
+
+### CR-18 — The VS Code versions are checked only before step 5, after the paid sessions, and no risk covers a host that updates itself
+- **Severity:** minor
+- **Refs:** C004-T-050, C004-RISK-025, C004-RISK-026
+- **Evidence:** "- For step 5: `sdd host-version vscode` prints `vscode 1.145.2` and `copilot-chat 0.73.0`, the tested versions of" — `20-plan/50-tasks/T-050-copilot-injection-and-release-check.md:48`; "risk_refs: []" — `:14`; against the 0.1.1 order: "1. Host versions first." and "changing a tested version changes `plugins/` or the spike record, so it must land before the release commit. P-01 keeps VS Code, GitHub Copilot Chat and Copilot CLI at these versions, updates off, until C005-T-018 and C005-T-024 are done." — `.sdd/_archive/005-0-1-1-fixes/20-plan/plan.md:835`
+- **Why it matters:** The release check compares the checklist record with the tested versions (`scripts/release/check.ts:258`). If VS Code has moved on, a new tested version changes `plugins/architect/targets/copilot.json`, and with it the package and the release commit, so the injection sessions already paid for describe a package that is not released. The versions match today (1.145.2 and 0.73.0 in the installed `package.json` files), but "P-01's CLI updated itself to 1.0.129" (`questions-log.md:271`) shows that a host can move unasked, and the 0.1.1 checklist ran over three days. The task does not ask P-01 to keep updates off, and no row of `70-risks.md` names a host that updates itself.
+- **Suggested fix:** Check both VS Code versions before step 2 and again before step 5. Add to the preconditions that P-01 keeps VS Code and Copilot Chat updates off until the task is done. Add a risk for host version drift with ERR-REL-006 as its trigger, or extend C004-RISK-025, and name it in `risk_refs`.
+- **Status:** open
+
+### CR-19 — Steps 3 and 4 name no command; the 0.1.1 tasks they point to carry another task's label or no command at all
+- **Severity:** minor
+- **Refs:** C004-T-050, C004-TC-179, C004-TC-180
+- **Evidence:** "3. Run the injection cases once each and `ROUTE-auditor` once, as C005-T-024 ran them; note credits after each batch." — `20-plan/50-tasks/T-050-copilot-injection-and-release-check.md:56`; "4. Produce the two replay reports for 0.2.0 as C005-T-018 did; a differing decision sets the task `blocked`." — `:58`; what they point to: "`node evals/harness/run.mjs --host copilot-cli --tier dev --label t024 --copilot-model claude-opus-5.5=claude-sonnet-5.5 --task C005-T-024 --step 2" — `.sdd/_archive/005-0-1-1-fixes/20-plan/plan.md:910`, and "1. The conductor produces the replay reports for 0.1.1 and prepares the run sheet." — `:937`, with "as for 0.1.0" — `:934`
+- **Why it matters:** Copied as it stands, the runner call books 24 ledger entries on C005-T-024, and "this task's ledger entries" of the spending rule then mixes two releases, against `10-strategy.md` §1 rule 1. C005-T-024 did not run `ROUTE-auditor`, so nothing says whether that run takes the model substitution; it starts `architect:sdd-conductor`, an opus-tier agent, and P-01's Copilot plan has no Opus (`docs/runsheets/README.md:54-55`). For the replay, the implementer has to find the command in `tests/replay/main.ts`.
+- **Suggested fix:** Put both commands in Verification: the runner call with `--label c004-t050 --task C004-T-050`, the same `--copilot-model`, and the three case files; and `npm run replay -- --mechanism sdd-mcp-server,copilot-hooks --target copilot`.
+- **Status:** open
+
+### CR-20 — The checklist run follows neither the executor and sign-off rule of C002-IF-009 §4 nor any environment of the test plan
+- **Severity:** minor
+- **Refs:** C004-T-050, C004-TC-179, C004-M-09
+- **Evidence:** "The implementer runs the steps that the run sheet lets it run; P-01 runs those that need typing, as one batch. Write the record." — `20-plan/50-tasks/T-050-copilot-injection-and-release-check.md:60`; against "The steps may be executed by the conductor for P-01", "`executed_by` then names P-01 and the conductor and lists P-01's steps." and "the sign-off of the record stays P-01's (the conductor may record it under P-01's standing waiver of 2026-10-19)" — `.sdd/_archive/002-multi-platform-targets/10-spec/50-interfaces/verification-records.md:377`. The test case holds the whole check in one eval row, "reading this summary, the replay reports and the VS Code checklist record of C004-T-050 (Q-vscheck-01) | copilot-cli | C004-T-050 | implementer |" — `20-plan/60-test-plan.md:297`, whose environment is "| copilot-cli | REF-WIN, Copilot CLI host with P-01's login, the generated 0.2.0 Copilot package;" — `20-plan/60-test-plan.md:71`
+- **Why it matters:** The release check does not check the run order or the notes, "which P-01's sign-off of the record covers" (`verification-records.md:438`). Without a review and sign-off step the implementer runs the steps, writes the record and is the only one to read it. The environment row names neither the 1.0.98 side copy nor VS Code with its tested versions, the default profile and the toy workspace, so the test plan does not say where the manual part runs or that P-01 takes part.
+- **Suggested fix:** Add to step 5 who reviews the record and that P-01, or the conductor under the standing waiver, signs it off. Give the steps to the conductor as in 0.1.1, or state in the task how `executed_by` names the implementer, which the interface does not foresee. In `60-test-plan.md` §3 add Copilot CLI 1.0.98 in a side copy to `copilot-cli`, add a VS Code environment, and name P-01 in the last cell of C004-TC-179.
+- **Status:** open
+
+### CR-21 — C004-T-051 builds the release files again after C004-T-050 has checked them, and both tasks claim `release.json`
+- **Severity:** minor
+- **Refs:** C004-T-050, C004-T-051, C004-RISK-026, C004-DOD-017
+- **Evidence:** "2. Build the Copilot target package and the plugin zip with `zip.sha256`; complete the Copilot release check to `released`." — `20-plan/50-tasks/T-051-publish-release.md:43`, after "1. Run `npm run package`" — `:42`; "| add | `docs/releases/copilot/0.2.0/release.json` | the release check record, outcome `released` after C004-T-051 |" — `20-plan/50-tasks/T-050-copilot-injection-and-release-check.md:39`, whose only check run is "6. Run `node scripts/release-check.mjs --target copilot --dry-run`; it prints `released`." — `:62`; against 0.1.1: "the `sha512-` integrity of `dist/architect-sdd-0.1.1.tgz`, computed again by P-01, equals the one in section \"Check\"" — `.sdd/_archive/005-0-1-1-fixes/20-plan/plan.md:964`
+- **Why it matters:** With the checklist now in C004-T-050, the zip and the tarball that were installed and tested are not the files that go out: C004-T-051 packs again. The release check regenerates and compares the package folder, not the zip or the tarball, and nothing ties the published hashes to the tested ones, as 0.1.1 did. A rebuilt zip will probably have another SHA-256, since `zipDir` archives freshly written files (`scripts/package.mjs:180-192`; inferred, not run). A dry run writes no file (`scripts/release/check.ts:329`), so C004-T-050 cannot deliver its `release.json` target.
+- **Suggested fix:** Build once in C004-T-050 (CR-16) and let C004-T-051 publish those files after it has compared the recorded SHA-256 and integrity, with a rebuild only as a stop that sends the task back to C004-T-050. Move the `release.json` target row to C004-T-051, whose step 2 writes it.
+- **Status:** open
+
 ## Rubric
 
-Re-review 1, applied to the reviewed set only (frontmatter `reviewed_ids`):
+Re-review of the D-008 revision, applied to the reviewed set only (frontmatter `reviewed_ids`):
+
+| Rubric | Item | Result |
+|---|---|---|
+| plan | P1 Every requirement covered by a task | pass |
+| plan | P2 Each task has targets, verification and done-checks | CR-16, CR-17, CR-19 |
+| plan | P3 The dependency graph is acyclic and milestones are coherent | pass |
+| plan | P4 Every scenario maps to a planned test | CR-20 |
+| plan | P5 Risks cover the hotspots touched | CR-18 |
+| plan | P6 Rollout and rollback stated | CR-21 |
+| plan | P7 ADRs for every remaining technical decision | pass |
+
+Re-review 1, applied to its reviewed set only (frontmatter `reviewed_ids` of this file at `54292af7`):
 
 | Rubric | Item | Result |
 |---|---|---|
@@ -189,7 +270,37 @@ the 75 USD stop of Q-release-02. The release tasks matched P-01's answers to Q-r
 measured pair's token stops matched Q-pair-01, and C004-T-010 carried Q-idblock-01. CR-4 was the one place where a planned
 session conflicted with C004-NFR-104.
 
+## What holds in the D-008 revision
+
+**Inputs of the release check.** For `sdd-mcp-server` enforcement the check reads the regenerated package, the S-08 record, the
+two corpora, the `sdd-mcp-server` replay report, the checklist and its record for 0.2.0, and the injection summary
+(`scripts/release/check.ts:153-299`). Each one exists or is a target of C004-T-050; the `copilot-hooks` report is not read in this
+mode and is made as for 0.1.1. The record's file name matches the search of `scripts/release/evidence.ts:130-137`.
+
+**Copilot CLI pin.** The summary is compared with the S-08 value 1.0.98 (`check.ts:288-297`). `SDD_EVAL_COPILOT_BIN` replaces the
+search on PATH (`copilot-cli.mjs:367-372`), and the runner turns auto-update off, passes `--no-auto-update` and uses a temporary
+`COPILOT_HOME` and `LOCALAPPDATA` (`:461-469`, `:544`), so a session cannot move the side copy to another version. The version in
+the summary is read under that same environment. Not checked: that npm still offers 1.0.98, and the path of the native executable
+in a folder install.
+
+**Spend stop of the runner.** The harness pool `copilot` stood at 15.34 USD of 30 after 0.1.1, and the ledger has no later Copilot
+entry, so 24 sessions fit under it.
+
+**Totals.** 21 S, 23 M and 9 L make 53 tasks and 51.5 days; the critical path has 7 S, 17 M and 8 L, 32 tasks and 36.5 days. The
+table, the path list and the task's frontmatter all give M. No other plan file outside this report states the old totals. In 0.1.1
+the same work was planned as an S and an M (C005-T-024, C005-T-018), so M for both is tight.
+
+**Milestone, rollout, questions log.** The exit criterion of C004-M-09 and migration step 6 name the replay reports and the
+checklist as C004-T-050 does. Round 15 gives both questions with their options, answers and correct code references.
+
+**Not checked.** I did not compare the 27 checklist steps with the 0.2.0 texts one by one. One difference to put into the run
+sheet: since 0.1.1 the conductor asks for a confirmation (`Revise` or `Keep approved`) before it reopens a phase
+(`plugins/architect/targets/copilot/wiring/gate-protocol.md:40-47`, new in `git diff 2fec7a8 5cc22db9`), and VSC-31 of the
+checklist does not mention that answer (`docs/checklists/vscode-copilot.md:739-741`).
+
 ## Why no further findings
+
+This section is that of re-review 1 (2026-11-27).
 
 **P1.** C004-REQ-107 (C004-IF-003 §4 items 2 and 3) is now implemented by C004-T-005 (`implements`, the `stateAt()` and
 creation-time targets) and C004-T-006; TR-06 stays 58 / 58. The steps of C004-T-005 match the three rows of C004-TS-166 (change

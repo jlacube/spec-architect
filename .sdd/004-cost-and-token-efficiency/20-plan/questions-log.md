@@ -259,3 +259,27 @@ verification, C004-TC-184 and C004-OA-005.
   2. Record only in the doc — `docs/chg004-pair.md` alone states both; step 4 keeps a wording the run did not follow.
 - **Answer:** Note it in T-048 (Recommended)
 - **Extracted instructions:** none
+
+## Round 15 — 2026-12-27
+
+Source: the implementer report of 2026-12-27 (C004-T-050 stopped before its first session: Copilot CLI 1.0.129 installed) and the
+conductor's reading of the release check (D-008). Applied to C004-T-050, C004-TC-179, C004-M-09, `40-work-breakdown.md` and
+`75-rollout.md`.
+
+### Q-copilotcli-01 — Which Copilot CLI version do the 24 paid sessions of C004-T-050 run on?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** P-01's CLI updated itself to 1.0.129, but the release check compares the injection summary with the `copilot-cli` value of the S-08 record, 1.0.98 (`scripts/release/check.ts:288-297`), and refuses another version (ERR-REL-006).
+- **Options:**
+  1. 1.0.98, side copy (Recommended) — installed in a separate folder outside the repository, named to the harness by `SDD_EVAL_COPILOT_BIN`; P-01's own CLI stays on 1.0.129.
+  2. Move to 1.0.129 — the version people use today, but a new spike and a plan revision come first.
+- **Answer:** 1.0.98, side copy (Recommended)
+- **Extracted instructions:** none
+
+### Q-vscheck-01 — How is the Copilot package of 0.2.0 handled, when no task produces the checklist record and the replay reports that the release check needs?
+- **Blocking:** yes · **Material:** no
+- **Why it matters:** without them the check refuses 0.2.0 (ERR-REL-003, ERR-REL-009), so C004-T-051 cannot complete the Copilot release.
+- **Options:**
+  1. Add both to the plan (Recommended) — all hosts release together, as in 0.1.1; a VS Code checklist session, partly with P-01.
+  2. Release Copilot later — npm and the Claude Code plugin first, the Copilot package in a later change.
+- **Answer:** Add both to the plan (Recommended)
+- **Extracted instructions:** none

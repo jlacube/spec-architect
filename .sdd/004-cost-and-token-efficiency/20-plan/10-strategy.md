@@ -110,8 +110,8 @@ the final implementation commit, the release 0.2.0 (Q-release-02, C004-OA-004) a
 the runner, so no USD cap applies. Its Architect side loads the plugin folder `plugins/architect/` of this repository at the
 final implementation commit, and its figures come from that folder's bundle and from `scripts/measure/` of this repository,
 neither of which the clones hold. The task stops and the conductor asks P-01 when the Architect side passes 8.9 M tokens or
-the plain side passes 3 M tokens (Q-pair-01, C004-OA-005). The Copilot injection suite (C004-T-050) bills Copilot AI Credits
-under the spending rule of C005-T-024.
+the plain side passes 3 M tokens (Q-pair-01, C004-OA-005). The Copilot injection suite and the VS Code checklist (C004-T-050)
+bill Copilot AI Credits under the spending rule that the task states.
 
 ## 2. Sequencing rationale
 
@@ -146,7 +146,7 @@ under the spending rule of C005-T-024.
 | C004-M-06 | Conductor texts | The conductor, its skills, the gate protocol, the revise command and the auditor carry every rule of C004-CAP-02, C004-CAP-03 and C004-CAP-05 and the range rules | the `@text` scenarios of C004-CAP-02, C004-CAP-03 and C004-CAP-05, C004-TS-135 and C004-TS-137 pass; host packages generate with no finding; the replay record of C004-DOD-020 states `passed` | C004-T-025, C004-T-026, C004-T-027, C004-T-028, C004-T-029 |
 | C004-M-07 | Conductor evals at the floor | Every `@eval` scenario of the conductor and the auditor passes at its floor | each case of C004-TS-133, C004-TS-134, C004-TS-136, C004-TS-147, C004-TS-201, C004-TS-203 to C004-TS-206, C004-TS-210, C004-TS-213, C004-TS-222 and C004-TS-503 passes 3 of 3, or 9 of 10 after a 10-run check; every task sum is at most 5 USD | C004-T-030, C004-T-031, C004-T-032, C004-T-033, C004-T-034, C004-T-035, C004-T-036, C004-T-037, C004-T-038, C004-T-039 |
 | C004-M-08 | Final implementation commit | The docs are updated, the bundle and the packages are rebuilt and every DoD item has its evidence | C004-TS-105, C004-TS-144 pass; the review record of C004-TS-145 is `passed`; `docs/chg004-evidence.md` covers C004-DOD-001 to C004-DOD-016, C004-DOD-019 and C004-DOD-020 on the final implementation commit | C004-T-040, C004-T-041, C004-T-042, C004-T-043 |
-| C004-M-09 | Release 0.2.0 | The release evidence of Q-release-02 is met, the measured pair is in the README, and 0.2.0 is published | `docs/release-0.2.0-evidence.md` records the four release eval tasks, the Copilot injection summary and the measured pair; C004-TS-146 and C004-TS-148 pass and the review record of C004-TS-149 is `passed`; `npm view architect-sdd@0.2.0 version` prints `0.2.0` and the tag `v0.2.0` exists | C004-T-044, C004-T-045, C004-T-046, C004-T-047, C004-T-048, C004-T-049, C004-T-050, C004-T-051 |
+| C004-M-09 | Release 0.2.0 | The release evidence of Q-release-02 is met, the measured pair is in the README, and 0.2.0 is published | `docs/release-0.2.0-evidence.md` records the four release eval tasks, the Copilot injection summary, the Copilot release check with its replay reports and VS Code checklist record, and the measured pair; C004-TS-146 and C004-TS-148 pass and the review record of C004-TS-149 is `passed`; `npm view architect-sdd@0.2.0 version` prints `0.2.0` and the tag `v0.2.0` exists | C004-T-044, C004-T-045, C004-T-046, C004-T-047, C004-T-048, C004-T-049, C004-T-050, C004-T-051 |
 | C004-M-10 | Close | CHG-004 is archived into the living specs | `.sdd/_archive/004-cost-and-token-efficiency/` exists and DOD-G-06 has its evidence | C004-T-052 |
 
 ## 4. Demos
@@ -193,5 +193,5 @@ The task limits add up to 80.50 USD; rule 5 of §1 stops the change at 75 USD fo
 (Q-toyg3-01, P-01's answer "Leave toy-g3 out"); `docs/release-0.2.0-evidence.md` names it as left out with that reason. For
 the same cap, `TS-714` of CHG-001 is not run (recorded sessions of 0.55 to 1.13 USD, E-118): the edited critic is checked by the
 pair of C004-T-022, and the gap stands with the other critic evals in `60-test-plan.md` §6.3. Outside the runner: the Copilot injection
-suite (C004-T-050, about 2.20 USD of Copilot AI Credits) and the measured pair (C004-T-048, plan usage bounded by its token
+suite (C004-T-050, about 2.20 USD of Copilot AI Credits), the VS Code checklist (C004-T-050, at least about 4 USD of them) and the measured pair (C004-T-048, plan usage bounded by its token
 stops).

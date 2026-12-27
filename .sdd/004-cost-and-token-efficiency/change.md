@@ -8,7 +8,7 @@ phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:0638debfdd6ac3a921d9bf8373f49e6cd80b19e48f7f0ee40fac24945b1a499f", approved_at: 2026-12-22, approved_by: "Jerome LACUBE" }
-  20-plan: { status: approved, approved_hash: "sha256:521d90fe10db88f0208fc8d1f379e38fb276381a127343f52831499334c4cbdc", approved_at: 2026-12-24, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:3ed006e05d106d907326a95153e90fe9c8db4be4a23d5b6e7e3f79f53840faaf", approved_at: 2026-12-27, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -20,6 +20,7 @@ defects:
   - { id: D-005, ref: C004-T-027, summary: "After the D-004 fix the conductor runs sdd estimate on both paths but dispatches without writing any message, so the re-probes of C004-TS-133 and C004-TS-134 fail (0.7947 of 1.00 USD; evidence 07be4bc2): the rule needs a message of its own before the Agent call, also in the conductor's range line", reporter: "Jerome LACUBE", date: 2026-12-20, status: closed, resolution: "Plan revised (Q-rangemsg-01): C004-T-027 steps 7-8 put into the conductor's range line, the phase skills and the correction path that the range, or no recorded change, is a message of its own before any Agent call; one more re-probe of C004-TS-133 and C004-TS-134 within 1.00 USD, no third fix round; G3 approved 2026-12-20 (08f9d0b1)", closed_at: 2026-12-20 }
   - { id: D-006, ref: C004-REQ-114, summary: "After three fix rounds (D-004, D-005) the conductor runs sdd estimate before the first dispatch but writes no message in between in all four re-probes (evidence 2b2b2e05); C004-TS-133, C004-TS-134 and C004-TS-147 ask for a conductor message that the model does not write", reporter: "Jerome LACUBE", date: 2026-12-20, status: closed, resolution: "Spec revised (Q-rangeshown-01): the sdd estimate output shown before the first dispatch is the stated range (C004-REQ-114, C004-TS-133, C004-TS-134); C004-REQ-121 moves to the estimate output (Compare: README line, C004-TS-147); G2 approved 2026-12-20 (17749b32)", closed_at: 2026-12-20 }
   - { id: D-007, ref: C004-T-048, summary: "C004-T-048 step 4 and its verification measure the plain side with scripts/measure/session-usage.mjs --projects <plain session folder>, but the script only measures this repository's baseline windows and stops with 'no start found for the window CHG-005 G1' on a folder holding one plain session, so the plain totals cannot be produced as the plan states", reporter: "Jerome LACUBE", date: 2026-12-23, status: closed, resolution: "Plan revision G3 2026-12-24 (d3527115): C004-T-048 step 4, its verification, C004-TC-184 and C004-OA-005 measure the plain side from its transcript under the usage-verb rules (Q-plainmeasure-01); step 3 names the Architect re-run and step 4 the accepted effort difference (Q-pairrerun-01)", closed_at: 2026-12-24 }
+  - { id: D-008, ref: C004-T-050, summary: "C004-T-050 cannot get the Copilot release check of 0.2.0 to released: no CHG-004 task produces the replay reports and the VS Code checklist record that the check needs for version 0.2.0 (ERR-REL-009, ERR-REL-003; C005-T-018 made them for 0.1.1), and the task does not pin Copilot CLI 1.0.98, the copilot-cli value of the S-08 record that the check compares the injection summary with (ERR-REL-006), while the installed CLI updated itself to 1.0.129", reporter: "Jerome LACUBE", date: 2026-12-27, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-004 — Cost and token efficiency
@@ -73,6 +74,8 @@ waivers: []
 | 2026-12-22 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-24 | G3 (plan) | **Revise** | "D-007: C004-T-048 measures the plain side with session-usage.mjs, which only measures this repository's baseline windows; P-01 chose the usage-verb rules on the transcript (Q-plainmeasure-01) and a note of the Architect re-run and effort difference (Q-pairrerun-01)" | none | unavailable |
 | 2026-12-24 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-27 | G3 (plan) | **Revise** | "D-008: C004-T-050 pins Copilot CLI 1.0.98 in a side copy (Q-copilotcli-01) and adds the replay reports and the VS Code checklist record that the Copilot release check of 0.2.0 needs (Q-vscheck-01)" | none | unavailable |
+| 2026-12-27 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

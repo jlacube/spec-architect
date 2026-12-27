@@ -25,7 +25,7 @@ nothing keeps 0.1.1 behaviour at every gate (C004-REQ-102).
 | 3 | New workspaces of adopters: `sdd init` writes the constitution template with the `## Usage` section and the value `no` (C004-REQ-101); the tarball staging copies the template | C004-T-003, C004-T-051 |
 | 4 | Existing workspaces of adopters: no section, no row or any value but `yes` reads as off (C004-IF-003 §1 item 2). To opt in, the adopter adds the section of C004-IF-003 §1 item 4 with `yes`, by a G0 amendment of that workspace; nothing else is needed. `.sdd/usage.jsonl` appears at the first gate event after that, outside every change folder, so no gate commit holds it (C004-IF-003 §9) | C004-T-040 (README text) |
 | 5 | Gate log readers: a Revise row now reads `**Revise** (revision)` or `**Revise** (correction)`; old rows stay as they are | C004-T-014 |
-| 6 | Release 0.2.0: version carriers, CHANGELOG entry, README pair section and release evidence in the release commit; DOD-G-02 again on it; the Copilot injection suite on the 0.2.0 package; then npm, the host packages, the marketplace entry, the tag `v0.2.0` and the GitHub release, each with P-01's go-ahead | C004-T-049, C004-T-050, C004-T-051 |
+| 6 | Release 0.2.0: version carriers, CHANGELOG entry, README pair section and release evidence in the release commit; DOD-G-02 again on it; the Copilot injection suite on the 0.2.0 package, its replay reports and the VS Code checklist; then npm, the host packages, the marketplace entry, the tag `v0.2.0` and the GitHub release, each with P-01's go-ahead | C004-T-049, C004-T-050, C004-T-051 |
 | 7 | Archive after the publish: `sdd archive 004` merges the requirements and the glossary into the living specs (DOD-G-06) | C004-T-052 |
 
 ## Feature flags

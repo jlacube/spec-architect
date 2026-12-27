@@ -34,5 +34,5 @@ C004-DOD-009).
 | No network from the CLI (C001-NFR-202) | the no-network preload of `npm test` over the new verbs | C004-T-015, C004-T-043 |
 | Usage cell of the Gate log (C001-NFR-701) | the Usage cell written at gate events, tested by the scenarios of C004-T-015 | C004-T-015 |
 | Session cap of every other eval (C002-NFR-105) | `caps.usd` 0.50 in every result file of CHG-004 outside the pair, in the session table | C004-T-021, C004-T-043 |
-| Copilot AI Credits of the injection suite (spending rule of C005-T-024) | credits noted after each batch in `docs/release-0.2.0-evidence.md` | C004-T-050 |
+| Copilot AI Credits of the injection suite and the VS Code checklist (spending rule of C004-T-050) | credits after each batch, footer credits per checklist step and P-01's billing readings, in `docs/release-0.2.0-evidence.md` | C004-T-050 |
 | Plan usage of the measured pair (Q-pair-01) | token totals of each side at each step end against 8.9 M and 3 M tokens, in `docs/chg004-pair.md` | C004-T-048 |

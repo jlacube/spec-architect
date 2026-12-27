@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-24T13:38:18.748Z",
+  "generated_at": "2026-12-27T00:46:15.481Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -1281,7 +1281,7 @@
       "file": "20-plan/10-strategy.md",
       "line": 149,
       "title": "Release 0.2.0",
-      "content_hash": "sha256:2e91cb52dfd2510425f2330a3ddced1a9cfb9f2523303c4891796c9a3e2d3c99"
+      "content_hash": "sha256:6c384a1b1f1f8e16d158d2b9168f3a2dc65e87944cd9717311403f271083aa9e"
     },
     {
       "id": "C004-M-10",
@@ -2756,7 +2756,7 @@
       "line": 1,
       "title": "Measured pair: CHG-006 replayed to G3 in two clean clones",
       "content_hash": "sha256:4808fdc20f067357388699b951d7b18fd9c44e5c8aa33569d2c8e3ea4e9cde23",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "C004-T-049",
@@ -2765,7 +2765,7 @@
       "line": 1,
       "title": "Release commit 0.2.0: version, release notes, measured pair in the README",
       "content_hash": "sha256:5c5987137b8302aa6589774e3901144cfd5609a3f2f3c1573ca36ad970b04e82",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-050",
@@ -2773,8 +2773,8 @@
       "file": "20-plan/50-tasks/T-050-copilot-injection-and-release-check.md",
       "line": 1,
       "title": "Copilot injection suite on the 0.2.0 package and the Copilot release check",
-      "content_hash": "sha256:522ff2ef0b85ab9f1af2454629a3c7e12294a25a6b8f50f53ea628a8d4b6b25d",
-      "status": "todo"
+      "content_hash": "sha256:c789e5e4cf4fd48248acc5493c22ea14d935a5e177c049f18749539ca3d7e2b0",
+      "status": "in-progress"
     },
     {
       "id": "C004-T-051",
@@ -4225,7 +4225,7 @@
       "file": "20-plan/60-test-plan.md",
       "line": 297,
       "title": "C004-TS-148",
-      "content_hash": "sha256:627d6405419abe3585c836ac177d8a1d730c766ae89b3300f9d4ce9371d0bebf"
+      "content_hash": "sha256:bf6b129cda5f176d6a5b4760418f22e0ad3c2f41c9692bab168cfc3b1c38a24e"
     },
     {
       "id": "C004-TC-180",

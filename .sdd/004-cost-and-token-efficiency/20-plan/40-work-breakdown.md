@@ -213,15 +213,15 @@ flowchart TB
 | C004-M-09 | C004-T-047 | Claude Code injection suite, 22 cases, one run each (cap 7.50 USD) | S | C004-T-043 |
 | C004-M-09 | C004-T-048 | Measured pair: CHG-006 replayed to G3 in two clean clones | L | C004-T-043 |
 | C004-M-09 | C004-T-049 | Release commit 0.2.0: version, release notes, measured pair in the README | M | C004-T-044, C004-T-046, C004-T-047, C004-T-048 |
-| C004-M-09 | C004-T-050 | Copilot injection suite on the 0.2.0 package and the Copilot release check | S | C004-T-049 |
+| C004-M-09 | C004-T-050 | Copilot injection suite on the 0.2.0 package and the Copilot release check | M | C004-T-049 |
 | C004-M-09 | C004-T-051 | Publish 0.2.0: npm, host packages, tag and GitHub release with P-01 | M | C004-T-050 |
 | C004-M-10 | C004-T-052 | Archive CHG-004 into the living specs | S | C004-T-051 |
 
-53 tasks, 51 days: 22 S, 22 M, 9 L.
+53 tasks, 51.5 days: 21 S, 23 M, 9 L.
 
 ## Critical path
 
-32 tasks, 36 days by estimate:
+32 tasks, 36.5 days by estimate:
 
 1. C004-T-001 (S)
 2. C004-T-003 (M)
@@ -252,7 +252,7 @@ flowchart TB
 27. C004-T-043 (M)
 28. C004-T-048 (L)
 29. C004-T-049 (M)
-30. C004-T-050 (S)
+30. C004-T-050 (M)
 31. C004-T-051 (M)
 32. C004-T-052 (S)
 
