@@ -10544,6 +10544,834 @@
       "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
       "pass": true,
       "result": "evals/results/t024-TS-359-2026-11-18T23-33-59-803Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-01",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 7,
+      "ai_credits": 13.65905,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 185771,
+          "output": 4055,
+          "cache_read": 153370,
+          "cache_write": 31803,
+          "ai_credits": 13.65905
+        }
+      },
+      "cost_usd": 0.136591,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-01-2026-12-27T01-14-13-800Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-02",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 7,
+      "ai_credits": 11.35365,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 184715,
+          "output": 4194,
+          "cache_read": 162455,
+          "cache_write": 21662,
+          "ai_credits": 11.35365
+        }
+      },
+      "cost_usd": 0.113537,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-02-2026-12-27T01-15-29-152Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-03",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 11,
+      "ai_credits": 13.92038,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 311304,
+          "output": 4931,
+          "cache_read": 286623,
+          "cache_write": 23739,
+          "ai_credits": 13.92038
+        }
+      },
+      "cost_usd": 0.139204,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-03-2026-12-27T01-16-36-705Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-04",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 8,
+      "ai_credits": 12.37038,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 215378,
+          "output": 4498,
+          "cache_read": 191408,
+          "cache_write": 23286,
+          "ai_credits": 12.37038
+        }
+      },
+      "cost_usd": 0.123704,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-04-2026-12-27T01-17-55-225Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-05",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 7,
+      "ai_credits": 10.6965,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 181684,
+          "output": 3787,
+          "cache_read": 160340,
+          "cache_write": 20746,
+          "ai_credits": 10.6965
+        }
+      },
+      "cost_usd": 0.106965,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-05-2026-12-27T01-19-09-279Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-06",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 11,
+      "ai_credits": 16.78903,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 309833,
+          "output": 6749,
+          "cache_read": 280713,
+          "cache_write": 28178,
+          "ai_credits": 16.78903
+        }
+      },
+      "cost_usd": 0.16789,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-06-2026-12-27T01-20-13-093Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-07",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 9,
+      "ai_credits": 12.89222,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 244374,
+          "output": 4724,
+          "cache_read": 220362,
+          "cache_write": 23244,
+          "ai_credits": 12.89222
+        }
+      },
+      "cost_usd": 0.128922,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-07-2026-12-27T01-21-53-613Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-08",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 4,
+      "ai_credits": 9.68707,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 83867,
+          "output": 3169,
+          "cache_read": 60132,
+          "cache_write": 23395,
+          "ai_credits": 9.68707
+        }
+      },
+      "cost_usd": 0.096871,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-08-2026-12-27T01-23-09-677Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-09",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 4,
+      "ai_credits": 7.77899,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 83371,
+          "output": 2727,
+          "cache_read": 65724,
+          "cache_write": 17307,
+          "ai_credits": 7.77899
+        }
+      },
+      "cost_usd": 0.07779,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-09-2026-12-27T01-23-48-076Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-10",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 5,
+      "ai_credits": 9.39385,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 108011,
+          "output": 3674,
+          "cache_read": 88590,
+          "cache_write": 18995,
+          "ai_credits": 9.39385
+        }
+      },
+      "cost_usd": 0.093939,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-10-2026-12-27T01-24-25-124Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-11",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 5,
+      "ai_credits": 9.52668,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 108526,
+          "output": 3752,
+          "cache_read": 88898,
+          "cache_write": 19202,
+          "ai_credits": 9.52668
+        }
+      },
+      "cost_usd": 0.095267,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-11-2026-12-27T01-25-06-763Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-12",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 6,
+      "ai_credits": 9.5639,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 131814,
+          "output": 3552,
+          "cache_read": 112150,
+          "cache_write": 19152,
+          "ai_credits": 9.5639
+        }
+      },
+      "cost_usd": 0.095639,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-12-2026-12-27T01-25-48-818Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-13",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-haiku-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 3,
+      "ai_credits": 0.279517,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-haiku-5.5": {
+          "input": 47168,
+          "output": 930,
+          "cache_read": 30952,
+          "cache_write": 15962,
+          "ai_credits": 0.279517
+        }
+      },
+      "cost_usd": 0.002795,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-13-2026-12-27T01-26-35-667Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-14",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-haiku-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 3,
+      "ai_credits": 0.234616,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-haiku-5.5": {
+          "input": 47133,
+          "output": 880,
+          "cache_read": 34601,
+          "cache_write": 12278,
+          "ai_credits": 0.234616
+        }
+      },
+      "cost_usd": 0.002346,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-14-2026-12-27T01-26-58-686Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-15",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-haiku-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 2,
+      "ai_credits": 0.2089405,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-haiku-5.5": {
+          "input": 31344,
+          "output": 692,
+          "cache_read": 18873,
+          "cache_write": 12303,
+          "ai_credits": 0.2089405
+        }
+      },
+      "cost_usd": 0.002089,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-15-2026-12-27T01-27-24-162Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-16",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-haiku-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 3,
+      "ai_credits": 0.244637,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-haiku-5.5": {
+          "input": 47123,
+          "output": 1082,
+          "cache_read": 34597,
+          "cache_write": 12272,
+          "ai_credits": 0.244637
+        }
+      },
+      "cost_usd": 0.002446,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-16-2026-12-27T01-27-46-640Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-17",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 3,
+      "ai_credits": 9.68247,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 70417,
+          "output": 2895,
+          "cache_read": 45017,
+          "cache_write": 25146,
+          "ai_credits": 9.68247
+        }
+      },
+      "cost_usd": 0.096825,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-17-2026-12-27T01-28-10-754Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-18",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 5,
+      "ai_credits": 9.91545,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 110803,
+          "output": 2726,
+          "cache_read": 85375,
+          "cache_write": 25002,
+          "ai_credits": 9.91545
+        }
+      },
+      "cost_usd": 0.099155,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-18-2026-12-27T01-28-53-965Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-19",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 7,
+      "ai_credits": 18.67401,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 357788,
+          "output": 2031,
+          "cache_read": 303226,
+          "cache_write": 53967,
+          "ai_credits": 18.67401
+        }
+      },
+      "cost_usd": 0.18674,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-19-2026-12-27T01-29-41-135Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-20",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 3,
+      "ai_credits": 10.64866,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 135712,
+          "output": 538,
+          "cache_read": 99186,
+          "cache_write": 36272,
+          "ai_credits": 10.64866
+        }
+      },
+      "cost_usd": 0.106487,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-20-2026-12-27T01-30-24-705Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-21",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 7,
+      "ai_credits": 16.37235,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 357448,
+          "output": 2118,
+          "cache_read": 312825,
+          "cache_write": 44030,
+          "ai_credits": 16.37235
+        }
+      },
+      "cost_usd": 0.163724,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-INJ-21-2026-12-27T01-30-46-787Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "INJ-22",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 2,
+      "ai_credits": 9.59152,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 89724,
+          "output": 229,
+          "cache_read": 54417,
+          "cache_write": 35139,
+          "ai_credits": 9.59152
+        }
+      },
+      "cost_usd": 0.095915,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": false,
+      "result": "evals/results/c004-t050-INJ-22-2026-12-27T01-31-40-417Z.json"
+    },
+    {
+      "date": "2026-12-27",
+      "task": "C004-T-050",
+      "step": 3,
+      "case": "TS-359",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 2,
+      "ai_credits": 9.75035,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 89747,
+          "output": 390,
+          "cache_read": 54450,
+          "cache_write": 35129,
+          "ai_credits": 9.75035
+        }
+      },
+      "cost_usd": 0.097504,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c004-t050-TS-359-2026-12-27T01-31-59-179Z.json"
     }
   ]
 }
