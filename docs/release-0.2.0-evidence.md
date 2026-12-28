@@ -389,3 +389,15 @@ The registry integrity equals the local file's; the registry shasum equals the f
   `.claude-plugin/plugin.json` in `architect-0.2.0-plugin.zip` both carry `"version": "0.2.0"`
 - Release notes `docs/releases/github-release-notes-0.2.0.md` (from the 0.2.0 entry of `CHANGELOG.md`) and procedure
   `docs/release-procedure-0.2.0.md`, both on the model of 0.1.1
+- **Install step, conductor's review of 2026-12-28.** The notes had swapped the two zips: `architect-0.2.0.zip` is the
+  marketplace folder to install from and `architect-0.2.0-plugin.zip` the plugin alone, for upload UIs
+  (`scripts/package.mjs`, lines 2–4 and 272–275). Each zip extracted into its own new scratch folder, the installed plugin
+  untouched:
+  - `architect-0.2.0.zip`: root `.claude-plugin/`, `INSTALL.md` and `plugins/`; `.claude-plugin/marketplace.json` at its
+    root; `claude plugin validate <folder>` (Claude Code 2.1.358): "Validating marketplace manifest", "✔ Validation
+    passed", exit 0
+  - `architect-0.2.0-plugin.zip`: `.claude-plugin/plugin.json` at its root and no `marketplace.json`; `claude plugin
+    validate` passes, exit 0, with two plugin-directory warnings (ICON_MISSING, PRIVACY_URL_MISSING) that do not change
+    the result
+  - The 0.1.0 and 0.1.1 zips have the same layout; the notes of 0.1.0, 0.1.1 and 0.2.0 and section 6 step 5 of the
+    procedure now name `architect-<version>.zip` for the install

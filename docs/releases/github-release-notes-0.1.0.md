@@ -4,15 +4,15 @@ Architect 0.1.0 is the first release of the spec-driven-development suite. Archi
 
 | File | For |
 |---|---|
-| `architect-0.1.0-plugin.zip` | Claude Code (the plugin with its local marketplace) |
-| `architect-0.1.0.zip` | Claude Code (the full release folder) |
+| `architect-0.1.0.zip` | Claude Code: the marketplace folder to install from |
+| `architect-0.1.0-plugin.zip` | Claude Code: the plugin alone, for upload UIs |
 | `architect-copilot-0.1.0.zip` | VS Code with GitHub Copilot Chat |
 | `zip.sha256` | SHA-256 of the Copilot package |
 | npm: [`architect-sdd@0.1.0`](https://www.npmjs.com/package/architect-sdd) | the `sdd` CLI and the `sdd-mcp` server, required by the Copilot package |
 
 ## Install
 
-**Claude Code** (2.1.295 or later, Node.js 20 or later, Git): unpack `architect-0.1.0-plugin.zip`, then in Claude Code:
+**Claude Code** (2.1.295 or later, Node.js 20 or later, Git): unpack `architect-0.1.0.zip`, then in Claude Code:
 
 ```text
 /plugin marketplace add <unpacked folder>

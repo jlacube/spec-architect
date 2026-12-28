@@ -166,8 +166,10 @@ git ls-remote --tags origin v0.2.0
 4. Publish the GitHub release from the tag, titled "Architect 0.2.0", with the text of
    `docs/releases/github-release-notes-0.2.0.md`, attaching `dist/architect-0.2.0-plugin.zip`, `dist/architect-0.2.0.zip`,
    `dist/architect-copilot-0.2.0.zip` and `docs/releases/copilot/0.2.0/zip.sha256`.
-5. Update your installed Architect plugin to 0.2.0 (`dist/architect-0.2.0-plugin.zip` through the local marketplace)
-   and start a new conductor session.
+5. Update your installed Architect plugin to 0.2.0: unpack `dist/architect-0.2.0.zip`, the marketplace folder with
+   `.claude-plugin/marketplace.json` at its root, add that folder as the local marketplace and update the plugin, then
+   start a new conductor session. `dist/architect-0.2.0-plugin.zip` holds the plugin alone, for upload UIs; it has no
+   `marketplace.json`.
 
 ## 7. After the release (implementer)
 

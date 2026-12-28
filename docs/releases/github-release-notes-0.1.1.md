@@ -4,8 +4,8 @@ Architect 0.1.1 fixes the known gaps of 0.1.0 and a few problems found while dog
 
 | File | For |
 |---|---|
-| `architect-0.1.1-plugin.zip` | Claude Code (the plugin with its local marketplace) |
-| `architect-0.1.1.zip` | Claude Code (the full release folder) |
+| `architect-0.1.1.zip` | Claude Code: the marketplace folder to install from |
+| `architect-0.1.1-plugin.zip` | Claude Code: the plugin alone, for upload UIs |
 | `architect-copilot-0.1.1.zip` | VS Code with GitHub Copilot Chat |
 | `zip.sha256` | SHA-256 of the Copilot package |
 | npm: [`architect-sdd@0.1.1`](https://www.npmjs.com/package/architect-sdd) | the `sdd` CLI and the `sdd-mcp` server, required by the Copilot package |
@@ -45,7 +45,7 @@ This affects only a lite change whose `20-plan` phase (gate G3) was approved wit
 
 ## Install
 
-**Claude Code** (2.1.295 or later, Node.js 20 or later, Git): unpack `architect-0.1.1-plugin.zip`, then in Claude Code:
+**Claude Code** (2.1.295 or later, Node.js 20 or later, Git): unpack `architect-0.1.1.zip`, then in Claude Code:
 
 ```text
 /plugin marketplace add <unpacked folder>

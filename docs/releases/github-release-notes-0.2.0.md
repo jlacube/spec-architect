@@ -1,11 +1,11 @@
-Architect 0.2.0 makes the workflow cheaper to run and easier to measure. It's a minor release: nothing is removed, no stored approval hash changes, and an existing workspace keeps the 0.1.1 behaviour at every gate until it opts in to usage reading.
+Architect 0.2.0 makes the workflow cheaper to run and easier to measure. It's a minor release: nothing is removed and no stored approval hash changes. Usage reading is off until you opt in. The new checks apply at once: the demo check on open plans at G3 (`LINT-DEMO-001`, which can be waived) and the new refusals listed under Changed.
 
 ## What's in this release
 
 | File | For |
 |---|---|
-| `architect-0.2.0-plugin.zip` | Claude Code (the plugin with its local marketplace) |
-| `architect-0.2.0.zip` | Claude Code (the full release folder) |
+| `architect-0.2.0.zip` | Claude Code: the marketplace folder to install from |
+| `architect-0.2.0-plugin.zip` | Claude Code: the plugin alone, for upload UIs |
 | `architect-copilot-0.2.0.zip` | VS Code with GitHub Copilot Chat |
 | `zip.sha256` | SHA-256 of the Copilot package |
 | npm: [`architect-sdd@0.2.0`](https://www.npmjs.com/package/architect-sdd) | the `sdd` CLI and the `sdd-mcp` server, required by the Copilot package |
@@ -61,7 +61,7 @@ Architect 0.2.0 makes the workflow cheaper to run and easier to measure. It's a 
 
 ## Install
 
-**Claude Code** (2.1.295 or later, Node.js 20 or later, Git): unpack `architect-0.2.0-plugin.zip`, then in Claude Code:
+**Claude Code** (2.1.295 or later, Node.js 20 or later, Git): unpack `architect-0.2.0.zip`, then in Claude Code:
 
 ```text
 /plugin marketplace add <unpacked folder>
