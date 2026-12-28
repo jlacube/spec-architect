@@ -375,3 +375,17 @@ The registry integrity equals the local file's; the registry shasum equals the f
 - **`zip.sha256`:** `docs/releases/copilot/0.2.0/zip.sha256` (94 bytes, LF ending):
   `d8a2263bb8af3afda26d95fbb88e1b8fe0628a19126e05d90ab3894fe8a9e5db  architect-copilot-0.2.0.zip`. Run in `dist/`,
   `sha256sum -c` prints `architect-copilot-0.2.0.zip: OK`
+
+### Plugin zips (step 3), 2026-12-28
+
+| File | Size (bytes) | SHA-256 |
+|---|---|---|
+| `dist/architect-0.2.0.zip` | 316,845 | `cf5fe0f0e31bd53f78596b3ea0ede908a051e449e2e3f5f443f05473c6cd49bf` |
+| `dist/architect-0.2.0-plugin.zip` | 309,660 | `b19d52655ebb50ff5570f108a064e55eae04dadca91508bca2992b493c7516f9` |
+
+- Both hashes computed again on 2026-12-28 equal the values of "Preparation (step 1)"
+- `.claude-plugin/marketplace.json` inside `architect-0.2.0.zip` is byte-identical to the repository's (`cmp`; SHA-256
+  `9216a82a…6e40` for both). `plugins/architect/.claude-plugin/plugin.json` in `architect-0.2.0.zip` and
+  `.claude-plugin/plugin.json` in `architect-0.2.0-plugin.zip` both carry `"version": "0.2.0"`
+- Release notes `docs/releases/github-release-notes-0.2.0.md` (from the 0.2.0 entry of `CHANGELOG.md`) and procedure
+  `docs/release-procedure-0.2.0.md`, both on the model of 0.1.1
