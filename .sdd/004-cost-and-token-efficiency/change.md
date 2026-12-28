@@ -21,7 +21,11 @@ defects:
   - { id: D-006, ref: C004-REQ-114, summary: "After three fix rounds (D-004, D-005) the conductor runs sdd estimate before the first dispatch but writes no message in between in all four re-probes (evidence 2b2b2e05); C004-TS-133, C004-TS-134 and C004-TS-147 ask for a conductor message that the model does not write", reporter: "Jerome LACUBE", date: 2026-12-20, status: closed, resolution: "Spec revised (Q-rangeshown-01): the sdd estimate output shown before the first dispatch is the stated range (C004-REQ-114, C004-TS-133, C004-TS-134); C004-REQ-121 moves to the estimate output (Compare: README line, C004-TS-147); G2 approved 2026-12-20 (17749b32)", closed_at: 2026-12-20 }
   - { id: D-007, ref: C004-T-048, summary: "C004-T-048 step 4 and its verification measure the plain side with scripts/measure/session-usage.mjs --projects <plain session folder>, but the script only measures this repository's baseline windows and stops with 'no start found for the window CHG-005 G1' on a folder holding one plain session, so the plain totals cannot be produced as the plan states", reporter: "Jerome LACUBE", date: 2026-12-23, status: closed, resolution: "Plan revision G3 2026-12-24 (d3527115): C004-T-048 step 4, its verification, C004-TC-184 and C004-OA-005 measure the plain side from its transcript under the usage-verb rules (Q-plainmeasure-01); step 3 names the Architect re-run and step 4 the accepted effort difference (Q-pairrerun-01)", closed_at: 2026-12-24 }
   - { id: D-008, ref: C004-T-050, summary: "C004-T-050 cannot get the Copilot release check of 0.2.0 to released: no CHG-004 task produces the replay reports and the VS Code checklist record that the check needs for version 0.2.0 (ERR-REL-009, ERR-REL-003; C005-T-018 made them for 0.1.1), and the task does not pin Copilot CLI 1.0.98, the copilot-cli value of the S-08 record that the check compares the injection summary with (ERR-REL-006), while the installed CLI updated itself to 1.0.129", reporter: "Jerome LACUBE", date: 2026-12-27, status: closed, resolution: "Plan revision G3 2026-12-27 (c7755be0): C004-T-050 builds the 0.2.0 files first, runs the Copilot sessions on a side copy of Copilot CLI 1.0.98 (Q-copilotcli-01), and produces the replay reports and the VS Code checklist record of 0.2.0 (Q-vscheck-01) with a stop when less than 10 EUR of the allowance remain", closed_at: 2026-12-27 }
-waivers: []
+waivers:
+  - { item: C004-NFR-101, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers" }
+  - { item: C004-NFR-102, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers" }
+  - { item: C004-NFR-103, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers" }
+  - { item: C004-NFR-301, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers" }
 ---
 # CHG-004 — Cost and token efficiency
 
@@ -77,6 +81,7 @@ waivers: []
 | 2026-12-27 | G3 (plan) | **Revise** | "D-008: C004-T-050 pins Copilot CLI 1.0.98 in a side copy (Q-copilotcli-01) and adds the replay reports and the VS Code checklist record that the Copilot release check of 0.2.0 needs (Q-vscheck-01)" | none | unavailable |
 | 2026-12-27 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-29 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-29 | G2 (spec) | **Approved with waivers** | "Approve with waivers" | C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-301 | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:

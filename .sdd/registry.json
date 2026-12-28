@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-28T23:50:24Z",
+  "generated_at": "2026-12-28T23:51:43Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3615,7 +3615,32 @@
           "closed_at": "2026-12-27"
         }
       ],
-      "waivers": []
+      "waivers": [
+        {
+          "item": "C004-NFR-101",
+          "gate": "10-spec",
+          "date": "2026-12-29",
+          "note": "Approve with waivers"
+        },
+        {
+          "item": "C004-NFR-102",
+          "gate": "10-spec",
+          "date": "2026-12-29",
+          "note": "Approve with waivers"
+        },
+        {
+          "item": "C004-NFR-103",
+          "gate": "10-spec",
+          "date": "2026-12-29",
+          "note": "Approve with waivers"
+        },
+        {
+          "item": "C004-NFR-301",
+          "gate": "10-spec",
+          "date": "2026-12-29",
+          "note": "Approve with waivers"
+        }
+      ]
     },
     {
       "id": "CHG-005",
