@@ -38,7 +38,7 @@ for the injection suite. The release check refuses a drifted version (ERR-REL-00
 ## The release commit
 
 The release commit is `5cc22db9` (C004-T-049), where `npm run check` passed. Later commits change only `docs/`,
-`bench/`, `evals/results/`, `CHANGELOG.md` and `.sdd/`, so `src/`, `scripts/` and `plugins/` stay equal to the release
+`evals/results/` and `.sdd/`, so `src/`, `scripts/` and `plugins/` stay equal to the release
 commit. The `v0.2.0` tag goes on a commit for which this holds.
 
 ## 1. Prepare
