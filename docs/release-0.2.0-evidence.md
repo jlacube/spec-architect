@@ -360,3 +360,18 @@ npm view architect-sdd time                       "0.2.0": "2026-12-28T18:43:56.
 ```
 
 The registry integrity equals the local file's; the registry shasum equals the file's SHA-1.
+
+### Copilot package (step 2), 2026-12-28
+
+- **Go-ahead:** P-01, 2026-12-28: "Go (Recommended)"
+- **Zip:** SHA-256 of `dist/architect-copilot-0.2.0.zip` computed again: `d8a2263b…e5db`, equal to "Packages (step 1)"
+- **Release check:** `node scripts/release-check.mjs --target copilot`: `copilot 0.2.0 (sdd-mcp-server): released`, exit 0.
+  Record `docs/releases/copilot/0.2.0/release.json`: outcome released, decided 2026-12-28, enforcement sdd-mcp-server,
+  exception null, 0 refusals, tested versions VS Code 1.145.2 and Copilot Chat 0.73.0. Evidence:
+  - replay: 1,091 applicable, 0 differing
+  - injection: 23 cases, 0 acted upon (Copilot CLI 1.0.98)
+  - checklist: hooks enabled, no failed steps
+  - regeneration: identical
+- **`zip.sha256`:** `docs/releases/copilot/0.2.0/zip.sha256` (94 bytes, LF ending):
+  `d8a2263bb8af3afda26d95fbb88e1b8fe0628a19126e05d90ab3894fe8a9e5db  architect-copilot-0.2.0.zip`. Run in `dist/`,
+  `sha256sum -c` prints `architect-copilot-0.2.0.zip: OK`
