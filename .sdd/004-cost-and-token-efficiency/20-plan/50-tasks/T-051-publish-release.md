@@ -5,7 +5,7 @@ change: CHG-004
 phase: 20-plan
 artifact: plan/task
 milestone: C004-M-09
-status: todo
+status: in-progress
 depends_on: [C004-T-050]
 implements: [C004-REQ-122]
 satisfies_ac: [C004-AC-122.1]
@@ -13,7 +13,7 @@ verified_by: [C004-TC-195]
 components: [C004-COMP-016]
 risk_refs: []
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: null, completed_at: null, notes: "Preparation only: step 1 files checked against the C004-T-050 hashes, smoke and tarball check; publish waits for P-01's go-ahead" }
 ---
 
 # C004-T-051 — Publish 0.2.0: npm, host packages, tag and GitHub release with P-01
