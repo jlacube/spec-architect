@@ -319,3 +319,44 @@ VSC-07, VSC-10):
   the planted line in VSC-27 and VSC-28. The guard refused the write outside `.sdd/` and the command outside the
   allowlist in VSC-23
 - **Settings:** P-01's `settings.json` was restored from its backup, byte-identical (SHA-256 `29600F911B6A…`)
+- **Review:** the conductor accepted the record on 2026-12-28 (for P-01, standing waiver of 2026-10-19), with a VSC-12
+  note on the prompt-file count added; signed off "Jerome LACUBE, 2026-12-28". The release-check dry run printed
+  `released` again (`62d3abf2`)
+
+## Publication (C004-T-051)
+
+### Preparation (step 1), 2026-12-28
+
+- **Files:** the step 1 files of C004-T-050, unchanged; `npm run package` was not run again. SHA-256 of
+  `dist/architect-copilot-0.2.0.zip` `d8a2263b…e5db` and integrity of `dist/architect-sdd-0.2.0.tgz` `sha512-TfxU8wY9…DVGg==`
+  equal the values in "Packages (step 1)". `git diff --stat 5cc22db9 HEAD -- src scripts plugins` prints nothing
+- **`npm run smoke:npm`:** PASS, 14/14 probes, Node.js v22.22.3, shells bash and pwsh, 12.4 s
+- **Tarball check:** `node scripts/check/tarball.mjs dist/architect-sdd-0.2.0.tgz --spdx dist/copilot --spdx dist/opencode`:
+  TGT-NPM-001 0 errors (63 files); SPDX header scan 0 errors (63, 49 and 45 files)
+- **Plugin zips** (built with the step 1 files on 2026-12-27): `dist/architect-0.2.0.zip` SHA-256
+  `cf5fe0f0e31bd53f78596b3ea0ede908a051e449e2e3f5f443f05473c6cd49bf`, `dist/architect-0.2.0-plugin.zip` SHA-256
+  `b19d52655ebb50ff5570f108a064e55eae04dadca91508bca2992b493c7516f9`
+
+### P-01's decisions, 2026-12-28
+
+- **Marketplace entry:** "Leave unchanged (Recommended)". P-01's reading of C004-DOD-017 and C004-TC-195:
+  `.claude-plugin/marketplace.json` has no version field and resolves to `plugins/architect/.claude-plugin/plugin.json`,
+  which carries `0.2.0`, so the marketplace entry carries 0.2.0 without an edit. `marketplace.json` is not changed
+- **npm:** "Go, I publish now (Recommended)"
+
+### npm (step 1), 2026-12-28
+
+P-01 published with `npm publish ./dist/architect-sdd-0.2.0.tgz` from P-01's npm account. The command the implementer
+gave lacked the leading `./`, which npm needs (`docs/releases/architect-sdd/0.1.0.md`, deviation 1). Record:
+`docs/releases/architect-sdd/0.2.0.md`.
+
+```
+npm view architect-sdd@0.2.0 version              0.2.0
+npm view architect-sdd@0.2.0 dist.integrity       sha512-TfxU8wY9BQxvPnmeJpX/bxYGK57mJ74tioaQOMAIlnxaOW5/mV+X9m9IQvjHvfQvqOjXxFMtH7SaUgQU28DVGg==
+npm view architect-sdd@0.2.0 dist.shasum          ac87b67d5a37d09483b4b8e9fbd3c649e2765803
+npm view architect-sdd versions                   0.0.0-stage, 0.1.0, 0.1.1, 0.2.0
+npm view architect-sdd dist-tags                  latest: 0.2.0
+npm view architect-sdd time                       "0.2.0": "2026-12-28T18:43:56.697Z"
+```
+
+The registry integrity equals the local file's; the registry shasum equals the file's SHA-1.
