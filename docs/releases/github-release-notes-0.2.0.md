@@ -1,4 +1,4 @@
-Architect 0.2.0 makes the workflow cheaper to run and easier to measure. It's a minor release: nothing is removed and no stored approval hash changes. Usage reading is off until you opt in. The new checks apply at once: the demo check on open plans at G3 (`LINT-DEMO-001`, which can be waived) and the new refusals listed under Changed.
+Architect 0.2.0 is designed to use fewer tokens and lets you measure what each phase uses. It's a minor release: nothing is removed and no stored approval hash changes. Usage reading is off until you opt in. The new checks apply at once: the demo check on open plans at G3 (`LINT-DEMO-001`, which can be waived) and the new refusals listed under Changed.
 
 ## What's in this release
 

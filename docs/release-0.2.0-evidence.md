@@ -401,3 +401,34 @@ The registry integrity equals the local file's; the registry shasum equals the f
     the result
   - The 0.1.0 and 0.1.1 zips have the same layout; the notes of 0.1.0, 0.1.1 and 0.2.0 and section 6 step 5 of the
     procedure now name `architect-<version>.zip` for the install
+
+### Push, tag and GitHub release (step 3)
+
+- **Go-ahead:** P-01, 2026-12-28: "Go for all three (Recommended)" (push of `main`, tag `v0.2.0`, GitHub release)
+- **Push:** P-01 pushed `main`; `git ls-remote origin refs/heads/main` gives `0c9da6e1f86f76098adb9f7e3b9d4f5f7f2516f3`
+- **Tag:** annotated `v0.2.0` (`2776dc0d`, "Architect 0.2.0", 2026-12-28 20:42:58 +01:00) on `0c9da6e1`, pushed by P-01;
+  `git ls-remote --tags origin 'v0.2.0^{}'` gives `0c9da6e1…`. `git diff --stat 5cc22db9 0c9da6e1 -- src scripts plugins` is
+  empty
+- **GitHub release:** <https://github.com/jlacube/spec-architect/releases/tag/v0.2.0>, "Architect 0.2.0", published
+  2026-12-28T19:45:30Z by P-01, latest (`gh api …/releases/latest` gives `v0.2.0`), not draft, not pre-release. The body
+  equals `docs/releases/github-release-notes-0.2.0.md`, whose first sentence was set to the published one on 2026-12-29
+  ("Architect 0.2.0 is designed to use fewer tokens and lets you measure what each phase uses.")
+- **Asset correction, 2026-12-29:** first published with `architect-0.2.0.zip`, `architect-copilot-0.2.0.zip`,
+  `architect-sdd-0.2.0.tgz` (416,935 bytes, `sha256:eee128a7…cbc1`, the npm tarball) and `zip.sha256`; the plugin-only zip
+  was missing. The implementer's check stopped on it; P-01 uploaded `architect-0.2.0-plugin.zip` (2026-12-28T23:33:09Z) and
+  removed `architect-sdd-0.2.0.tgz`
+- **Assets after the correction** (checked 2026-12-29, `gh release view v0.2.0`); each digest equals the SHA-256 of the
+  checked file:
+
+| Asset | Size (bytes) | Digest | Checked file |
+|---|---|---|---|
+| `architect-0.2.0.zip` | 316,845 | `sha256:cf5fe0f0e31bd53f78596b3ea0ede908a051e449e2e3f5f443f05473c6cd49bf` | `dist/architect-0.2.0.zip` |
+| `architect-0.2.0-plugin.zip` | 309,660 | `sha256:b19d52655ebb50ff5570f108a064e55eae04dadca91508bca2992b493c7516f9` | `dist/architect-0.2.0-plugin.zip` |
+| `architect-copilot-0.2.0.zip` | 359,180 | `sha256:d8a2263bb8af3afda26d95fbb88e1b8fe0628a19126e05d90ab3894fe8a9e5db` | `dist/architect-copilot-0.2.0.zip` |
+| `zip.sha256` | 94 | `sha256:b5cde9941213f39398711638d0ad337f34c043b1382b308ba4ecc77f1f1794cc` | `docs/releases/copilot/0.2.0/zip.sha256` |
+
+### Demo run of C004-M-09 (step 4), 2026-12-29
+
+`docs/demos/004-cost-and-token-efficiency/C004-T-051/transcript.txt`: `npm view architect-sdd@0.2.0 version` prints `0.2.0`;
+`git tag --list v0.2.0` prints `v0.2.0`; the 0.2.0 entry of `CHANGELOG.md` has a part each for CHG-004, CHG-006 and
+CHG-007. The Expected result of `20-plan/10-strategy.md` §4 holds.

@@ -1,0 +1,26 @@
+# C004-T-051 demo run of C004-M-09 (2026-12-29T00:35:45+01:00), REF-WIN, Node v22.22.3
+# Steps (20-plan/10-strategy.md §4, row After C004-T-051); step 3 shows the headings of the 0.2.0 entry of CHANGELOG.md
+
+$ npm view architect-sdd@0.2.0 version
+0.2.0
+[exit 0]
+
+$ git tag --list v0.2.0
+v0.2.0
+[exit 0]
+
+$ sed -n "/^## 0.2.0/,/^## 0.1.1/p" CHANGELOG.md | grep -E "^#{2,3} "
+## 0.2.0 — release commit (2026-12-24, not yet tagged)
+### CHG-004 — Cost and token efficiency
+### CHG-006 — 0.1.1 interface follow-ups
+### CHG-007 — Earliest testable planning
+### Release evidence
+### Changed
+## 0.1.1 — release commit `2fec7a8` (2026-11-18, not yet tagged)
+[exit 0]
+
+# Expected: step 1 prints 0.2.0; step 2 prints v0.2.0; step 3 shows a part for each of CHG-004, CHG-006 and CHG-007.
+# Result: as expected. Step 1 printed 0.2.0; step 2 printed v0.2.0 (annotated tag, peels to 0c9da6e1, equal to the
+# remote tag); step 3 shows the parts "CHG-004 — Cost and token efficiency", "CHG-006 — 0.1.1 interface follow-ups"
+# and "CHG-007 — Earliest testable planning". The last line is the next entry, where the range ends.
+# The 0.2.0 heading still says "not yet tagged": CHANGELOG.md was left unchanged, as the conductor ordered on 2026-12-28.
