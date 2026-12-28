@@ -1,0 +1,106 @@
+{
+  "change": "CHG-014",
+  "generated_at": "2026-12-15T05:19:51.960Z",
+  "nodes": [
+    {
+      "id": "C014-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 37,
+      "title": "Project setup: commits and G0 approval",
+      "content_hash": "sha256:e9a42b03ad6937eadab4da6a0c01013a603f1c6257953b5e83b6e06bbeaae083"
+    },
+    {
+      "id": "C014-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 27,
+      "title": "Project setup: commits and G0 approval",
+      "content_hash": "sha256:60dd1050195c2317823dda09349b043b26cebf203e13783f06308b9e66e6b667"
+    },
+    {
+      "id": "C014-T-001",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 14,
+      "title": "Project setup: commits and G0 approval",
+      "content_hash": "sha256:78a7eb0f88ad050b9388aa6b17a56b3166673228a48899db68bae748f4a81ea5"
+    },
+    {
+      "id": "C014-TC-001",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 28,
+      "title": "C014-TS-101",
+      "content_hash": "sha256:80e198079c3ee3c1f5aea678fab9b419b5478ff60a5f7524df12bc1b521de4e3"
+    },
+    {
+      "id": "C014-TS-101",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 39,
+      "title": "Project setup: commits and G0 approval",
+      "content_hash": "sha256:483802306520d10855c09957e11b239a10d3d2d96dfc16e627da264694e3f55c"
+    },
+    {
+      "id": "C014-US-101",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 16,
+      "title": "Project setup: commits and G0 approval",
+      "content_hash": "sha256:920ef7b7115a54002d12ababd2a572a3b2613aceb4483fe18fe99c5ea647b9f4"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C014-AC-101.1",
+      "to": "C014-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C014-AC-101.1",
+      "to": "C014-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C014-AC-101.1",
+      "to": "C014-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C014-REQ-101",
+      "to": "C014-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C014-REQ-101",
+      "to": "C014-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C014-T-001",
+      "to": "C014-AC-101.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C014-T-001",
+      "to": "C014-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C014-T-001",
+      "to": "C014-TC-001",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C014-T-001",
+      "to": "C014-TS-101",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C014-TC-001",
+      "to": "C014-TS-101",
+      "relation": "references"
+    }
+  ]
+}
