@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-28T23:51:43Z",
+  "generated_at": "2026-12-29T01:04:20Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3639,6 +3639,12 @@
           "gate": "10-spec",
           "date": "2026-12-29",
           "note": "Approve with waivers"
+        },
+        {
+          "item": "DOD-G-04",
+          "gate": "10-spec",
+          "date": "2026-12-29",
+          "note": "Approve with waivers: DOD-G-04"
         }
       ]
     },

@@ -26,6 +26,7 @@ waivers:
   - { item: C004-NFR-102, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers" }
   - { item: C004-NFR-103, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers" }
   - { item: C004-NFR-301, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers" }
+  - { item: DOD-G-04, gate: 10-spec, date: 2026-12-29, note: "Approve with waivers: DOD-G-04" }
 ---
 # CHG-004 — Cost and token efficiency
 
@@ -83,6 +84,7 @@ waivers:
 | 2026-12-29 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
 | 2026-12-29 | G2 (spec) | **Approved with waivers** | "Approve with waivers" | C004-NFR-101, C004-NFR-102, C004-NFR-103, C004-NFR-301 | unavailable |
 | 2026-12-29 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-29 | G2 (spec) | **Approved with waivers** | "Approve with waivers: DOD-G-04" | DOD-G-04 | unavailable |
 
 ## Inherited scope (conductor's seed for ideation; not yet discussed with P-01)
 Created by the conductor at the close of C001-T-072 (2026-11-10). Items deferred here by earlier decisions:
