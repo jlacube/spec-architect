@@ -955,3 +955,72 @@ Applied to the reviewed set of this section.
   0 errors. `sdd gate approve` refuses a phase with a lint error that is not waived (`src/gate/gate.ts:222-223`, ERR-CLI-010). The error
   lies outside the reviewed set, so it is no finding here. Before G3, either the plan gets a checkpoint row with a demo or a demo
   exception, or P-01 waives LINT-DEMO-001 at the gate.
+
+## Re-review 2026-12-29 (Q-archive-01)
+
+**Filed by the conductor.** The critic had no append tool and returned this section in its hand-back; the conductor filed it and wrote the
+Status lines. The findings are the critic's.
+
+**Scope.** Focused re-review (step 7) of the 20-plan revision that follows the 10-spec revision of Q-archive-01. Reviewed set, the changed IDs
+and the IDs linked to them: C020-T-016, C020-T-015, C020-T-011 (last Done-when box), C020-T-007, C020-TC-015, C020-TC-039, C020-TC-054 to
+C020-TC-059, C020-TS-139 to C020-TS-145, C020-DOD-002, C020-DOD-014, C020-DOD-019, C020-RISK-011, M4, M5; "Archive last", "Scenarios
+replaced"; `handoff.md`. The frontmatter and the earlier findings are unchanged.
+
+**Read.** `git diff HEAD` of `20-plan/`; the parts of `plan.md` that hold the reviewed set; `handoff.md`; `docs/chg020-evidence.md:335-424`;
+`src/archive/plan.ts`; the tests of C020-TC-054 to C020-TC-059. `sdd lint 020`: 0 findings. `sdd trace 020`: TR-06 13 / 13, TR-07 16 / 16,
+TR-08 45 / 45, TR-11 acyclic. Workspace lint: 26 errors, all in CHG-003 and CHG-014, as in the baseline of C020-T-001. No test was run.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 0 | 1 | 3 |
+
+### Findings of this re-review
+
+#### CR-26 — The evidence of C020-DOD-002 and C020-DOD-014 names the wrong corpus IDs, and no step corrects it
+- **Severity:** major
+- **Refs:** C020-T-016, C020-DOD-002, C020-DOD-014, C020-T-007
+- **Evidence:** "holds BG-794 to BG-799 (six cases of C020-TS-115), each with a note naming C020-REQ-104" — `docs/chg020-evidence.md:359`; "BG-794 to BG-799 included" — `docs/chg020-evidence.md:375`; "modify `docs/chg020-evidence.md`: C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06" — `20-plan/plan.md:1005`; "(d) C020-TS-115 and C020-DOD-002 without "from `BG-794`"" — `20-plan/plan.md:1006`; "six shell corpus cases of the clock verb, BG-842 to BG-847" — commit `411f7ff3`
+- **Why it matters:** Once CR-27 of the 10-spec report is fixed, the recorded evidence contradicts the DoD item that it marks "pass". Precondition (d) does not catch the error either: "BG-794 to BG-799" meets its wording.
+- **Suggested fix:** Add to the Targets and step 8 of C020-T-016: correct the entries C020-DOD-002 and C020-DOD-014 to BG-842 to BG-847. In precondition (d), and in (d) of "Archive last", name these IDs.
+- **Status:** resolved — Targets, precondition (d) and step 8 of C020-T-016, (d) of "Archive last" and `handoff.md`; written by the conductor, not re-reviewed by the critic
+
+#### CR-27 — C020-T-016 runs the tests before the commit that C020-DOD-019 names, and no step runs `npm run check`
+- **Severity:** minor
+- **Refs:** C020-T-016, C020-DOD-019
+- **Evidence:** "Run the tests of C020-TC-039 and C020-TC-054 to C020-TC-059 (C020-DOD-019). Commit the state of the change folder" — `20-plan/plan.md:1009`; "on the commit that `sdd archive 020` starts from" — `10-spec/dod.md:41`; "after the commit, `npm run check` exits 0 with the change folder in `.sdd/_archive/`" — `20-plan/plan.md:1020`
+- **Why it matters:** The two commits differ only under `.sdd/`, so the result is the same, but the evidence names another commit than the DoD. The check after the archive commit has no step and no stated consequence beyond RB4.
+- **Suggested fix:** Commit first in step 2, then run the tests. Add a step 9: run `npm run check`; on a failure caused by the archive, revert its commit (RB4) and tell the conductor.
+- **Status:** open — logged, not fixed in this cycle (Q-process-01)
+
+#### CR-28 — "Archive last" says that test headers move, the Test mapping says that no test file changes, and "Scenarios replaced" lacks the C004 rows
+- **Severity:** minor
+- **Refs:** C020-T-016, C020-TC-039, C020-TC-054
+- **Evidence:** "since their headers or rows move with it." — `20-plan/plan.md:56`; "no test file changes" — `20-plan/plan.md:1033`; the last row of "Scenarios replaced" is "`C001-TS-814`" — `20-plan/plan.md:1240`; "C020-REQ-113, which replaces C001-REQ-812" — `tests/integration/cap08/TS-814.test.ts:1`
+- **Why it matters:** An implementer cannot tell whether the headers are to be edited. The spec says they are not (note under C020-AC-113.1).
+- **Suggested fix:** End "Archive last" with "their files stay unchanged"; add one row for C004-TS-315 to C004-TS-319 and C004-TS-332 with C020-TC-054 to C020-TC-059.
+- **Status:** open — logged, not fixed in this cycle (Q-process-01)
+
+#### CR-29 — The last Done-when box of C020-T-011 still says that C020-T-016 finds nothing
+- **Severity:** minor
+- **Refs:** C020-T-011, C020-T-016
+- **Evidence:** "lists nothing, checked by C020-T-015 and C020-T-016" — `20-plan/plan.md:815`; "it lists no commit of CHG-020 (the commits of CHG-004 made since X are expected)" — `20-plan/plan.md:1008`
+- **Why it matters:** The two texts give different pass conditions. Today the command lists 18 commits, all of CHG-004, so step 1 passes and the box does not.
+- **Suggested fix:** In the box: "lists nothing at C020-T-015, and no commit of CHG-020 at C020-T-016".
+- **Status:** open — logged, not fixed in this cycle (Q-process-01)
+
+### Rubric of this re-review
+| Rubric | Item | Result |
+|---|---|---|
+| plan | P1 Every requirement covered by a task | pass |
+| plan | P2 Targets, verification and done-checks | CR-26, CR-27, CR-29 |
+| plan | P3 Acyclic graph, coherent milestones | pass |
+| plan | P4 Every scenario maps to a planned test | pass: C020-TC-054 to C020-TC-059 name existing tests that run the carried scenarios; CR-28 for the table |
+| plan | P5 Risks cover the hotspots touched | pass: C020-RISK-011 |
+| plan | P6 Rollout and rollback stated | pass: RB4; CR-27 for the check after the commit |
+| plan | P7 ADRs for remaining decisions | pass: none open |
+
+### Checked, not findings
+- **No second D-009.** No other active change has a Delta on C001-REQ-222, C001-REQ-223 or C004-REQ-310; CHG-010 only refers to the last one.
+- **Readers of the spec.** `rows.ts`, `agents-if09.test.ts`, `TS-219.test.ts` and `frontend.test.ts` find it through `specFile("020", …)`, which also finds an archived change (`rows.ts:2`).
+- **Baseline.** The LINT-DELTA-001 error on C020-REQ-113 is gone, so step 6 starts from the 26 errors of the baseline.

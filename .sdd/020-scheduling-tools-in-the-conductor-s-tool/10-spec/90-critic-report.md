@@ -781,7 +781,7 @@ for CR-23 and the resume row of C020-TS-135 for CR-24, and their Status lines ab
 
   Q-detour-01 arose from the wording of a reply (`questions-log.md:202`). A value that the spec requires as given is not the wording of a reply, so the narrow reading carries out the answer.
 - **Suggested fix:** In the last sentence write "every other clause on the wording of a reply or question in a manual scenario", and add: "A value that a manual scenario quotes and the spec requires as given stays literal: the prefix of a job prompt (C020-TS-135), and the reason in the question and in the `--reason` of C020-TS-138 (C020-IF-006 §4 points 2 and 3)." This keeps the literal reading that these clauses had before this revision. So neither X nor a record that passed under that reading changes.
-- **Status:** open
+- **Status:** resolved — the note under C020-AC-111.1 reads as suggested since the G2 approval of 2026-12-18 (`spec.md:845-848`); Status line corrected by the conductor on 2026-12-29
 
 #### CR-26 — C020-CON-06 still reads as if every host-neutral section holds the never-an-answer rule
 - **Severity:** minor
@@ -860,3 +860,99 @@ Applied to the reviewed set of this section.
 - **DoD.** C020-DOD-005 automates C020-TS-130 for each package, and C020-DOD-006 holds each pinned sentence against C020-IF-006
   (`dod.md:27-28`). No DoD item names interview-protocol §4 for the injected-prompt sentence, so the corrected rule needs no DoD change.
   The plan's C020-TC-030 already pins the sentence in the conductor, gate-protocol and `commands/gate.md` (`20-plan/plan.md:1083`).
+
+## Re-review 2026-12-29 (Q-archive-01)
+
+**Filed by the conductor.** The critic had no append tool and returned this section in its hand-back; the conductor filed it and wrote the
+Status lines. The findings are the critic's.
+
+**Scope.** Focused re-review (step 7) of the 10-spec revision after the archive of CHG-004 (`1d875898`). Reviewed set, the changed IDs and
+the IDs linked to them: C020-REQ-113, C020-AC-113.1, C020-TS-139 to C020-TS-145, C020-REQ-108, C020-IF-006 (§4), C020-TS-115, C020-AC-104.2,
+C020-REQ-104, C020-COMP-012, C020-TS-129, C020-TS-137, C020-TS-138, C020-US-102, C020-DOD-002, C020-DOD-006, C020-DOD-018, C020-DOD-019,
+DOD-G-01, DOD-G-06. The frontmatter and the earlier findings are unchanged.
+
+**Read.** `git diff HEAD` of `10-spec/`; `.sdd/_living/CAP-gates.md:342-412`, `:522-570`; the acceptance files of C004-CAP-02 and C004-CAP-03;
+`src/archive/plan.ts`; `src/lint/rules/delta-001.ts`; `src/gate/gate.ts:265-291`; the tests of C004-TS-315 to C004-TS-319 and C004-TS-332;
+`TS-814.test.ts`; `C020-TS-115.test.ts`; `rows.ts`; `rules.ts`; `frontend.test.ts`; `tests/guards/bash-corpus.json`;
+`plugins/architect/commands/revise.md`; gate-protocol with its Copilot wiring. `sdd lint 020`: 0 findings. `sdd trace 020`: TR-01 to TR-08 at
+100 % (45 TS). No test was run.
+
+### Summary of this re-review
+| blocker | major | minor |
+|---|---|---|
+| 1 | 1 | 4 |
+
+### Findings of this re-review
+
+#### CR-27 — BG-794 to BG-799 are cases of CHG-018; the six cases of `sdd now` are BG-842 to BG-847
+- **Severity:** blocker
+- **Refs:** C020-TS-115, C020-DOD-002, C020-REQ-104, C020-COMP-012
+- **Evidence:** "whose note names C020-REQ-104, under one of the IDs "BG-794" to "BG-799"" — `10-spec/spec.md:509`; "holds the six cases of C020-TS-115 under the IDs `BG-794` to `BG-799`, each with a note that names C020-REQ-104" — `10-spec/dod.md:24`; ""note": "C018-REQ-102: a bare sdd in a session folder in a change folder (row 5)"" (BG-794) — `tests/guards/bash-corpus.json:7730`; ""id": "BG-842"" … ""note": "C020-REQ-104: the clock verb for the conductor (C020-TS-115)"" — `tests/guards/bash-corpus.json:8284-8290`; "six shell corpus cases of the clock verb, BG-842 to BG-847" — commit `411f7ff3` (C020-T-007); "never `BG-794`" — `20-plan/plan.md:1161`; "allowed cases of `sdd now` from `BG-794`" — `10-spec/spec.md:1654`; "cases from `BG-794`" — `10-spec/spec.md:1796`
+- **Why it matters:** The Given of C020-TS-115 is false for every row, and C020-DOD-002 is not met as written. The archive would copy the false scenario into the living specs. No test shows it, because `C020-TS-115.test.ts` finds the cases by their note. The likely source is `docs/chg020-evidence.md:359`, which has the same error.
+- **Suggested fix:** Write "BG-842" to "BG-847" in C020-TS-115 and C020-DOD-002, and correct the two rows of C020-COMP-012 (`spec.md:1654`, `:1796`).
+- **Status:** resolved — the four places name `BG-842` to `BG-847`, checked by the conductor against the corpus; not re-reviewed by the critic
+
+#### CR-28 — On a scheduling host, C020-REQ-113 requires a confirmation that C020-IF-006 §4 does not ask for when the phase is already in revision
+- **Severity:** major
+- **Refs:** C020-REQ-113, C020-IF-006, C020-TS-145, C020-REQ-108
+- **Evidence:** "and, on a scheduling host, P-01 has chosen `Revise` through the question tool in the confirmation of C020-IF-006 §4, THE sdd CLI SHALL set that phase to `in-revision`, or keep it there when it already is" — `10-spec/spec.md:291`; "**When.** A request to reopen an approved or stale phase reaches the conductor while no gate of that phase is open" — `10-spec/spec.md:1448`; "A request to reopen an approved or stale phase while no gate of that phase is open" — `plugins/architect/skills/gate-protocol/SKILL.md:165`; "A correction that fails the correction criteria is switched by" — `plugins/architect/skills/gate-protocol/SKILL.md:137`; "The CLI side of the switch is C004-REQ-310." — `.sdd/_living/CAP-gates.md:550`
+- **Why it matters:** For a phase in revision, §4 and the built wiring ask for no confirmation. The trigger is then never met on Claude Code or in the Copilot package. C004-REQ-310 had no such condition. After the archive, no requirement covers the switch of an open correction there (status kept, row and kind logged), while C020-TS-145 in the same entry expects it.
+- **Suggested fix:** "WHEN `/architect:revise <phase> --reason "<text>"` runs and, for an approved or stale phase on a scheduling host, P-01 has chosen `Revise` …", and "the reason, where that confirmation was asked as C020-IF-006 §4 point 3 sets it". Add to the rationale that a phase already in revision needs no confirmation (§4 point 1). No built text changes.
+- **Status:** resolved — the suggested wording stands in the statement and the rationale of C020-REQ-113; written by the conductor, not re-reviewed by the critic
+
+#### CR-29 — The reason that C020-DOD-019 gives is wrong for five of its six tests
+- **Severity:** minor
+- **Refs:** C020-DOD-019, C020-TS-141
+- **Evidence:** "not at the final commit, which is older than the revision kind of CHG-004" — `10-spec/dod.md:41`; "export function record(ctx: GateContext, decision: "revise" | "stop", note: string, today?: string, kind: ReviseKind = "revision"" — `src/gate/gate.ts:274` at `48969ef6`
+- **Why it matters:** The kind was built on 2026-12-12 (`04feeff2`), before X. Only the revise command's `--kind` step, which C020-TS-141 reads, is newer (`08f76c75`, C004-T-026). Taking the evidence at the archive is still right.
+- **Suggested fix:** "… which is older than the `--kind` step of the revise command (C004-T-026; C020-TS-141)".
+- **Status:** open — logged, not fixed in this cycle (Q-process-01)
+
+#### CR-30 — C020-TS-139 describes the revise command's call without `--kind`, against C020-TS-141
+- **Severity:** minor
+- **Refs:** C020-TS-139, C020-TS-141, C020-AC-113.1
+- **Evidence:** "the command that "/architect:revise spec 004 --reason \"defect D-001\"" runs" — `10-spec/spec.md:900`; "Then its revise step runs "sdd change revise" with "--kind correction" or "--kind revision"" — `10-spec/spec.md:926`; "Run `sdd change revise <NNN> <phase> --kind <kind> --reason "<reason, verbatim>"`" — `plugins/architect/commands/revise.md:13`
+- **Why it matters:** Two scenarios of one living entry would disagree on what the revise command runs. The tested behaviour is unaffected.
+- **Suggested fix:** "… runs, the command of "/architect:revise spec 004 …" without its "--kind" …".
+- **Status:** open — logged, not fixed in this cycle (Q-process-01)
+
+#### CR-31 — C020-IF-006 §4 point 3 now names `--kind`, but the wiring sections that must state points 1 to 4 do not
+- **Severity:** minor
+- **Refs:** C020-IF-006, C020-TS-129, C020-DOD-006
+- **Evidence:** "with the `--kind` that the correction criteria give (C020-REQ-113)" — `10-spec/spec.md:1456`; "each state points 1 to 4 for their host" — `10-spec/spec.md:1468`; "injected, runs `sdd change revise` only after P-01 chooses `Revise` through AskUserQuestion" — `plugins/architect/skills/gate-protocol/SKILL.md:166`
+- **Why it matters:** Read strictly, C020-TS-129 and C020-DOD-006 now ask the wiring for the kind. It stands in `revise.md:13-14` and gate-protocol §7 instead.
+- **Suggested fix:** Add to point 3: "the kind comes from the revise command's step (C020-TS-141); the wiring sections need not state it".
+- **Status:** open — logged, not fixed in this cycle (Q-process-01)
+
+#### CR-32 — Small inaccuracies left by the archive of CHG-004
+- **Severity:** minor
+- **Refs:** C020-TS-141, C020-AC-113.1, C020-REQ-108
+- **Evidence:** "word for word but for their IDs" — `10-spec/spec.md:969`, while C004-TS-316 carries the tag "@text" (`.sdd/_living/CAP-gates.md:367`) and C020-TS-141 does not; ".sdd/004-cost-and-token-efficiency/20-plan/50-tasks/T-026-correction-path.md:34`; status todo, so it runs after" — `10-spec/spec.md:99` (also a `.sdd/004-…` path at `:1874`)
+- **Why it matters:** The folder is now under `.sdd/_archive/` and C004-T-026 is built. The meaning of C020-TS-141 is kept, since "Fixtures" defines the conductor text.
+- **Suggested fix:** "word for word but for their IDs and the tag `@text`"; correct the two paths and the status.
+- **Status:** open — logged, not fixed in this cycle (Q-process-01)
+
+### Rubric of this re-review
+| Rubric | Item | Result |
+|---|---|---|
+| stories | S1 to S6 | pass: C020-US-102 unchanged, still lists C020-REQ-113 |
+| requirements | R1, R2, R4, R5, R8, R9, R10, R12 | pass |
+| requirements | R3 Unambiguous | CR-31 |
+| requirements | R6 Complete | CR-28 |
+| requirements | R7 Consistent | CR-27, CR-28 |
+| requirements | R11 Delta and evidence | pass: the Delta cites the living C004-REQ-310, with evidence at `CAP-gates.md:342`, `:352` |
+| NFRs | N1 to N5 | n/a: no NFR in the reviewed set |
+| acceptance | A1, A3, A4, A5 | pass |
+| acceptance | A2 Observable and concrete | CR-27, CR-30 |
+| domain, interfaces, architecture | D1, D2 | n/a: no entity or lifecycle in the reviewed set |
+| domain, interfaces, architecture | D3, D5 | pass |
+| domain, interfaces, architecture | D4 Components | CR-27 (C020-COMP-012) |
+| DoD and index | O1, O3 | pass |
+| DoD and index | O2 Evidence fits the statements | CR-27, CR-29 |
+| DoD and index | X1 | n/a: a lite change has no index file |
+
+### Checked, not findings
+- **Content of C004-REQ-310.** Apart from CR-28, the statement keeps every clause: status set or kept, later approved phases stale, reason, kind and default. The six scenarios keep their steps and Examples.
+- **Archive.** `acceptanceBlocks()` stops at the next heading or at a table row outside a fence. C020-AC-113.1 has no such row before `### Coverage`, so all seven scenarios and both notes reach the living entry (`src/archive/plan.ts:53-70`, `:329-335`).
+- **Fixtures.** The five named fixtures are defined in the two acceptance files that `spec.md:317-320` names.
+- **Mirror test.** No new line of `spec.md` matches the row patterns at `tests/integration/cli/frontend.test.ts:38` and `:71`.

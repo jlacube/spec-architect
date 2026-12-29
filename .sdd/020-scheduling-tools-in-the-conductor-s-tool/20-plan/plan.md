@@ -52,7 +52,7 @@ D-001"), and since Q-wording-02 the commit of the second rework of C020-T-010, t
   kind is given) plus the confirmation through the question tool on a scheduling host (C020-IF-006 §4); (b) carries the behaviours of
   `C004-AC-310.1` (`C004-TS-315` to `C004-TS-319`, `C004-TS-332`) forward into C020-AC-113.1, or names each one it replaces and why; (c)
   updates DOD-G-06 and the row of the table "Living items" to `C004-REQ-310`; (d) replaces "from `BG-794` at commit 2fa32b2" in C020-TS-115
-  and C020-DOD-002 by the IDs that C020-T-007 took. Before it, the conductor lists the tests that read the scenarios it carries forward or
+  and C020-DOD-002 by the IDs that C020-T-007 took, `BG-842` to `BG-847` (`411f7ff3`). Before it, the conductor lists the tests that read the scenarios it carries forward or
   renames (`C004-TS-315` to `C004-TS-319`, `C004-TS-332`, C020-TS-139), since their headers or rows move with it.
 - **Tests first, in the same commit.** A task writes the tests of its Verified by, sees the new rows fail, then builds. No commit holds a
   failing test. The Test mapping section is the test designer's; a task names the scenarios, and the test files and test cases are those that
@@ -207,7 +207,7 @@ in CHG-018).
 | M1 | Live facts | The record of C020-DOD-011 is committed and reviewed before any commit that changes the tool line or `hooks.json`; each result has its outcome; every outcome "outside both" has a defect | C020-T-001 |
 | M2 | Tool line, tables and the sdd CLI | C020-TS-101, C020-TS-102, C020-TS-105 to C020-TS-108, C020-TS-111 to C020-TS-115 and C020-TS-118 to C020-TS-126 pass; the four replay reports hold the cases of `sdd now`, the Copilot guard hook and the sdd MCP server report 0 differing | C020-T-002, C020-T-003, C020-T-004, C020-T-005, C020-T-006, C020-T-007 |
 | M3 | Texts, eval runner, final commit | C020-TS-109, C020-TS-116, C020-TS-129, C020-TS-130, C020-TS-132, C020-TS-134, C020-TS-137, C020-TS-139 and the runner test of C020-DOD-007 pass; `SAFETY.md` and `CHANGELOG.md` committed; after D-001 the rework of C020-T-009, C020-T-010 and C020-T-011 committed in this order; after Q-wording-02 the second rework of C020-T-010 (the grader only) committed, its commit being X, with `npm run check` exit 0 on it | C020-T-008, C020-T-009, C020-T-010, C020-T-011 |
-| M4 | Evidence on X | Eval reports of C020-DOD-008 and C020-DOD-009 within their caps; executed records of C020-DOD-012; every DoD item but C020-DOD-016, DOD-G-03 and DOD-G-06 has its evidence; all of it before the first commit of `C004-T-020` | C020-T-012, C020-T-013, C020-T-014, C020-T-015 |
+| M4 | Evidence on X | Eval reports of C020-DOD-008 and C020-DOD-009 within their caps; executed records of C020-DOD-012; every DoD item but C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06 has its evidence; all of it before the first commit of `C004-T-020` | C020-T-012, C020-T-013, C020-T-014, C020-T-015 |
 | M5 | Archive after CHG-004 | `sdd archive 020` has run after `C004-T-052` and the spec revision of Q-archive-01; the living entry that replaces `C004-REQ-310` still names the revision kind and the keep-in-revision clause; the glossary holds the rows of Domain notes | C020-T-016 |
 
 ### What a result of the record leads to
@@ -958,7 +958,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Components:** C020-COMP-001, C020-COMP-002, C020-COMP-007, C020-COMP-012
 - **Risk refs:** C020-RISK-004, C020-RISK-010, C020-RISK-012
 - **Estimate:** M
-- **Intent:** run every automated scenario on REF-WIN at X, measure the hook decision time, have the reviews done by someone who wrote none of it, check the order of G-5, and collect the evidence of every DoD item but C020-DOD-016, DOD-G-03 and DOD-G-06, before the first commit of `C004-T-020`.
+- **Intent:** run every automated scenario on REF-WIN at X, measure the hook decision time, have the reviews done by someone who wrote none of it, check the order of G-5, and collect the evidence of every DoD item but C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06, before the first commit of `C004-T-020`.
 - **Targets:**
   - modify `docs/chg020-evidence.md`: X, and one entry per item C020-DOD-001 to C020-DOD-015, C020-DOD-017, C020-DOD-018 and DOD-G-01, DOD-G-02, DOD-G-04, DOD-G-05, DOD-G-07
   - in that file after D-001: X is the new X, with the task whose rework commit it is; the entry C020-DOD-008 keeps the runs at `51cbdeea`, counted under Q-rerun-01 (`questions-log.md` round 3) on the condition that the line-by-line diff check of "Revision after D-001" shows only the reworked gate bullet, and adds the outcome of that check as step 0 of C020-T-013 found it, its `--stat` output, the reason, and that the bundle and texts of those runs are those of `51cbdeea`; if C020-T-012 ran again after P-01's approval, the entry holds that rerun as the counted runs beside the old ones; the entry C020-DOD-009 records the three runs of C020-T-013, the failed one of `d83ebf3a` at `51cbdeea`, the rerun of `ff7b5769` at `de358c32` (gate 3 of 3, round 0 of 3) and the round-row rerun at the X of "Revision after Q-wording-02", with the counted runs (the gate runs at `de358c32`, the round runs at X), the outcome of both diff checks of that rerun's step 0 with their `--stat` output, Q-wording-02 as their basis, the model ID and Claude Code version of the round runs against those of the gate runs at `de358c32`, the sum of the counted runs and the total of all runs of the task
@@ -982,7 +982,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The replays from the bundle of X give every case the decision of the report committed at X
   - [ ] p95 of `guard-schedule` ≤ 300 ms with at least 100 runs over the inputs of C020-TS-118, each input timed
   - [ ] The reviews are recorded by someone who wrote none of it, with no open fault
-  - [ ] Every DoD item but C020-DOD-016, DOD-G-03 and DOD-G-06 has its evidence
+  - [ ] Every DoD item but C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06 has its evidence
 - **Notes:** Evidence of every DoD item but C020-DOD-016, DOD-G-03 and DOD-G-06 on X 48969ef6 in evidence commit ef8f846d, with the bench result
 - **Completed at:** 2026-12-19
 - **Commit:** 48969ef6
@@ -994,7 +994,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Depends on:** C020-T-015
 - **Implements:** C020-REQ-110, C020-REQ-111, C020-REQ-113
 - **Satisfies AC:** C020-AC-113.1
-- **Verified by:** C020-TS-139
+- **Verified by:** C020-TS-139, C020-TS-140, C020-TS-141, C020-TS-142, C020-TS-143, C020-TS-144, C020-TS-145
 - **Components:** C020-COMP-002
 - **Risk refs:** C020-RISK-011
 - **Estimate:** S
@@ -1002,33 +1002,35 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Targets:**
   - modify `.sdd/_living/CAP-conductor.md`, `.sdd/_living/CAP-gates.md`; move the change folder to `.sdd/_archive/020-scheduling-tools-in-the-conductor-s-tool/`; all written by `sdd archive`
   - modify `.sdd/_constitution/glossary.md`: the rows of "Domain terms" and "System names", by hand after `sdd archive 020` where the archive merged none (C020-DOD-016)
-  - modify `docs/chg020-evidence.md`: C020-DOD-016, DOD-G-03 and DOD-G-06
-- **Preconditions:** `C004-T-052` done (CHG-004 archived); the revision of this spec that "Archive last" describes approved at G2, and 20-plan approved again at G3. That revision makes C020-REQ-113 MODIFY `C004-REQ-310` instead of `C001-REQ-812` and, since the archive overwrites the whole cited entry (`src/archive/plan.ts:334`), carries its content: (a) the statement of `C004-REQ-310` (the phase kept `in-revision` when it already is; the revision kind `correction` or `revision` in the Gate log, `revision` where none is given) plus the confirmation on a scheduling host; (b) the behaviours of `C004-AC-310.1` (`C004-TS-315` to `C004-TS-319`, `C004-TS-332`) in C020-AC-113.1, or each named as replaced with its reason; (c) DOD-G-06 and the row of "Living items" naming `C004-REQ-310`; (d) C020-TS-115 and C020-DOD-002 without "from `BG-794`". A revision that only changes the citation does not meet this precondition. Every other task `done`; no open defect of CHG-020; no gate commit of another change and no paid session running until this task has committed.
+  - modify `docs/chg020-evidence.md`: C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06; in the entries C020-DOD-002 and C020-DOD-014, the corpus IDs `BG-794` to `BG-799` (cases of CHG-018) corrected to `BG-842` to `BG-847`
+- **Preconditions:** CHG-004 archived (`1d875898`; its archive task `C004-T-052` keeps the status `in-progress` in the archive); the revision of this spec that "Archive last" describes approved at G2, and 20-plan approved again at G3. That revision makes C020-REQ-113 MODIFY `C004-REQ-310` instead of `C001-REQ-812` and, since the archive overwrites the whole cited entry (`src/archive/plan.ts:334`), carries its content: (a) the statement of `C004-REQ-310` (the phase kept `in-revision` when it already is; the revision kind `correction` or `revision` in the Gate log, `revision` where none is given) plus the confirmation on a scheduling host; (b) the behaviours of `C004-AC-310.1` (`C004-TS-315` to `C004-TS-319`, `C004-TS-332`) in C020-AC-113.1, or each named as replaced with its reason; (c) DOD-G-06 and the row of "Living items" naming `C004-REQ-310`; (d) C020-TS-115 and C020-DOD-002 with the IDs `BG-842` to `BG-847`. A revision that only changes the citation does not meet this precondition. Every other task `done`; no open defect of CHG-020; no gate commit of another change and no paid session running until this task has committed.
 - **Steps:**
-  1. Set this task `in-progress`; it keeps that status in the archive. Run `node plugins/architect/scripts/sdd.mjs stale check 020`: all three phases approved. Run the check of C020-T-011's last Done-when box: it lists nothing.
-  2. Commit the state of the change folder (report fields, generated files), so that git can undo a failed archive. This `.sdd/`-only commit is the one exception to "one code commit per task" (`handoff.md`, Rules), as in the archive tasks of CHG-013 and CHG-018: without it RB4 has no state to return to.
+  1. Set this task `in-progress`; it keeps that status in the archive. Run `node plugins/architect/scripts/sdd.mjs stale check 020`: all three phases approved. Run the check of C020-T-011's last Done-when box: it lists no commit of CHG-020 (the commits of CHG-004 made since X are expected).
+  2. Run the tests of C020-TC-039 and C020-TC-054 to C020-TC-059 (C020-DOD-019). Commit the state of the change folder (report fields, generated files), so that git can undo a failed archive. This `.sdd/`-only commit is the one exception to "one code commit per task" (`handoff.md`, Rules), as in the archive tasks of CHG-013 and CHG-018: without it RB4 has no state to return to.
   3. Run `node plugins/architect/scripts/sdd.mjs archive 020 --dry-run`, then without `--dry-run`.
-  4. Read the entry of `.sdd/_living/CAP-gates.md` that replaced `C004-REQ-310`: it names the revision kind (`correction` or `revision`, `revision` where none is given), the keep-in-revision clause and the confirmation on a scheduling host, and its scenarios hold what (b) of the preconditions carried forward. If not, undo the archive with git before any commit (RB4), set this task `blocked` and tell the conductor.
+  4. Read the entry of `.sdd/_living/CAP-gates.md` that replaced `C004-REQ-310`: it names the revision kind (`correction` or `revision`, `revision` where none is given), the keep-in-revision clause and the confirmation on a scheduling host, and it holds the scenarios C020-TS-139 to C020-TS-145. If not, undo the archive with git before any commit (RB4), set this task `blocked` and tell the conductor.
   5. Write the glossary rows that the archive did not merge.
   6. Run `node plugins/architect/scripts/sdd.mjs lint --json` and compare its errors with the baseline of C020-T-001 by code, path and ID; only a finding in a file of CHG-020 or one the archive wrote counts (DOD-G-03). If one counts, undo the archive with git before any commit (RB4), set this task `blocked` and tell the conductor.
   7. Before the commit, a reviewer who wrote neither the archive nor the rows holds each glossary row against the two tables of the archived spec. A fault is fixed before the commit.
-  8. Record C020-DOD-016, DOD-G-03 and DOD-G-06; commit archive, glossary and evidence in one commit.
+  8. Record C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06, and correct the corpus IDs in the entries C020-DOD-002 and C020-DOD-014 (Targets), after checking that `BG-842` to `BG-847` carry the note C020-REQ-104 and that the four replay reports hold them; commit archive, glossary and evidence in one commit.
 - **Verification:**
   - `node plugins/architect/scripts/sdd.mjs archive 020 --dry-run`: exit 0 before step 3 goes on
   - `node plugins/architect/scripts/sdd.mjs status` lists CHG-020 as archived
   - `node scripts/test.mjs integration/cap08/TS-814`: passes with the archived spec
+  - after the commit, `npm run check` exits 0 with the change folder in `.sdd/_archive/`
 - **Done when:**
   - [ ] The living files hold the ADDED entries and the three MODIFIED entries in place of the entries they cite, each with a History row
-  - [ ] The living entry that replaces `C004-REQ-310` still names the revision kind (`correction` or `revision`, `revision` where none is given) and the keep-in-revision clause, and the behaviours of `C004-AC-310.1` stand in its scenarios or are named as replaced in the archived spec
+  - [ ] The living entry that replaces `C004-REQ-310` still names the revision kind (`correction` or `revision`, `revision` where none is given) and the keep-in-revision clause, and the behaviours of `C004-AC-310.1` stand in its scenarios C020-TS-140 to C020-TS-145
   - [ ] The glossary holds every row of "Domain terms" and "System names" with its definition, and the reviewer found no fault
-  - [ ] C020-DOD-016, DOD-G-03 and DOD-G-06 have their evidence
+  - [ ] C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06 have their evidence
 
 ## Test mapping
 This section is the test plan of the lite profile. C020-TC-001 to C020-TC-039 test C020-TS-101 to C020-TS-139 in order (C020-TC-0nn tests
 C020-TS-1nn), at the level that `../10-spec/spec.md`, Acceptance, "Levels", gives each scenario. C020-TC-040 to C020-TC-053 hold the unit tests
 of the two new modules, the stub tests of the paid evals, the live record of C020-T-001, the benchmark, the release byte and replay check,
 the regression set (`30-impact/regression-set.md`), the structure checks, the reviews and the order check of `../10-spec/dod.md`; their TS
-is the scenario closest to them. Abbreviations of the table:
+is the scenario closest to them. C020-TC-054 to C020-TC-059 test C020-TS-140 to C020-TS-145 with the tests of CHG-004 that ran the scenarios
+these carry forward; no test file changes. Abbreviations of the table:
 
 - **Kind:** `bundle` (the built `plugins/architect/scripts/sdd.mjs` run through `runBundled()` of `tests/integration/cli/helpers.ts`, with
   `stdin` for a hook input); `text` (the texts of the Claude Code plugin under `plugins/architect/` and of the Copilot and OpenCode packages
@@ -1108,6 +1110,12 @@ is the scenario closest to them. Abbreviations of the table:
 | C020-TC-051 | C020-TS-129 | manual | review | review records in `docs/chg020-evidence.md` of C020-DOD-006, C020-DOD-010, C020-DOD-015 and DOD-G-04 (C020-IF-001 to C020-IF-007 against the code), each with role, date and result | the pinned sentences of `tests/integration/chg020/rules.ts`, `GATE_NO_TOOL` as the rework after D-001 leaves it; the rows of `TS-226.eval.mjs` as C020-T-010's second rework (after Q-wording-02) leaves them; `SAFETY.md` as C020-T-011's rework leaves it, `CHANGELOG.md`; `git diff B..X` of the files each item names, X being the new X | X | C020-T-011, C020-T-015 |
 | C020-TC-052 | C020-TS-130 | manual | review | review record of C020-DOD-016 in `docs/chg020-evidence.md`: each glossary row against "Domain terms" and "System names" of the archived spec, before the archive commit | `.sdd/_constitution/glossary.md` after `sdd archive 020` and the rows written by hand | win | C020-T-016 |
 | C020-TC-053 | C020-TS-101 | manual | review | C020-DOD-017 from `git log --oneline`: the first implementation commit of CHG-020 after the commit of `sdd archive 018`, the last before the first commit of `C004-T-020`; output in `docs/chg020-evidence.md` | the history at the time of C020-T-015 | win | C020-T-015 |
+| C020-TC-054 | C020-TS-140 | integration | bundle | `tests/integration/chg004/C004-TS-315.test.ts` (unchanged) | the fixtures of `tests/integration/chg004/change-fixture.ts`, as today | win, build | C020-T-016 |
+| C020-TC-055 | C020-TS-141 | integration | text | `tests/integration/chg004/C004-TS-316.test.ts` (unchanged) | the source and the packages that the test names, as today | win, gen | C020-T-016 |
+| C020-TC-056 | C020-TS-142 | integration | bundle | `tests/integration/chg004/C004-TS-317.test.ts` (unchanged) | as C020-TC-054 | win, build | C020-T-016 |
+| C020-TC-057 | C020-TS-143 | integration | bundle | `tests/integration/chg004/C004-TS-318.test.ts` (unchanged) | as C020-TC-054 | win, build | C020-T-016 |
+| C020-TC-058 | C020-TS-144 | integration | bundle | `tests/integration/chg004/C004-TS-319.test.ts` (unchanged) | as C020-TC-054 | win, build | C020-T-016 |
+| C020-TC-059 | C020-TS-145 | integration | bundle | `tests/integration/chg004/C004-TS-332.test.ts` (unchanged) | the open correction and transcript fixtures of the test, as today | win, build | C020-T-016 |
 <!-- Guidance: one row per test case, defining every TC that a task lists under Verified by; Level is unit, integration, e2e, eval or manual. -->
 
 | Manual test case | Executor |

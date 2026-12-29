@@ -37,7 +37,7 @@ as P-01's decision.
 
 **Size.** Ideation §5, "Size", and §9 (more than 10 requirements: P-01 is asked at this phase, keep lite or trim; Q-size-01). P-01
 kept the lite profile with 12 requirements (Q-size-02 of this phase, `questions-log.md` round 2) and accepted a 13th, the MODIFIED entry
-of C001-REQ-812 (Q-size-03 of this phase, round 5). The Requirements give the count per story.
+of C001-REQ-812, today C004-REQ-310 (Q-size-03 of this phase, round 5). The Requirements give the count per story.
 
 ### Personas and actors
 Persona numbers keep their CHG-001 meaning (`../../_archive/001-architect-agent-suite/10-spec/10-context/stakeholders-and-personas.md`).
@@ -62,7 +62,7 @@ the host. The conductor, the bash guard and the sdd CLI are system names of the 
 - **In scope:** ideation §5, "In scope". P-01 kept the lite profile with five places touched (Q-size-01). Two answers of this phase
   (`questions-log.md`) widen it: Q-scope-01 of this phase (round 1) adds the Copilot target package to the host rule, and Q-scope-02
   (round 3) adds the revise command, `plugins/architect/commands/revise.md`, with one wiring line per scheduling host (C020-REQ-108,
-  and C020-REQ-113 for the living C001-REQ-812, Q-size-03 of this phase, round 5).
+  and C020-REQ-113 for the living C001-REQ-812, today C004-REQ-310, Q-size-03 of this phase, round 5).
 - **Living requirements and interfaces that change:** ideation §5, per goal in the table of C020-CAP-01; the Delta of each requirement
   confirms or drops them.
 - **Approved CHG-010 items that this change touches:** ideation §5, same heading; how CHG-010 records them is settled at CHG-010's
@@ -163,7 +163,7 @@ entries that the archive needs, since it replaces a living entry, its scenarios 
 | C001-IF-05 `questions.md` §3 item 2 (E-92) | on a scheduling host P-01's next message is no answer, and the conductor asks again through the question tool; an interface, so its delta stands in C020-IF-006 §1 | C020-REQ-108, C020-REQ-110 |
 | C002-REQ-312 with C002-TS-319 (`.sdd/_living/CAP-copilot-target.md:463`) | keeps its text: its reply has "the content of C001-IF-05 `questions.md` §3", which C020-IF-006 §1 gives per host, VS Code being a scheduling host (Q-scope-01 of this phase); its scenario checks a plain-text round, no `INSTALL.md` and no detour, which still hold | C020-REQ-110, C020-REQ-111 |
 | Note of C001-REQ-221 (`.sdd/_living/CAP-conductor.md:479`) | keeps its text; its reference to C001-REQ-222 reads through the History row that the archive writes | C020-REQ-110 |
-| C001-REQ-812 with C001-TS-814 (`.sdd/_living/CAP-gates.md:307`, `:315`) | MODIFIED: its trigger is the revise command running, which on a scheduling host reopens the phase only after P-01 has chosen `Revise` in the confirmation through the question tool (C020-IF-006 §4), and elsewhere as before; `sdd change revise` itself does not change, and the scenario that carries C001-TS-814 forward still runs it (`tests/integration/cap08/TS-814.test.ts:16`) (CR-16 of `90-critic-report.md`; Q-size-03 of this phase) | C020-REQ-108, C020-REQ-113 |
+| C004-REQ-310 with C004-AC-310.1 (`.sdd/_living/CAP-gates.md:342`, `:352`), which replaced C001-REQ-812 with C001-TS-814 at the archive of CHG-004 | MODIFIED: its trigger is the revise command running, which on a scheduling host reopens the phase only after P-01 has chosen `Revise` in the confirmation through the question tool (C020-IF-006 §4), and elsewhere as before; its response, the revision kind and the phase kept in revision included, and its six scenarios are carried unchanged; `sdd change revise` itself does not change (CR-16 of `90-critic-report.md`; Q-size-03 of this phase; Q-archive-01, `../20-plan/questions-log.md`) | C020-REQ-108, C020-REQ-113 |
 | C010-REQ-405 (approved in CHG-010, not living; E-115) | moves into this change word for word | C020-REQ-104 |
 
 Approved CHG-010 items that this change touches stay as approved and go to CHG-010's revision (ideation §5; §11, last row):
@@ -242,7 +242,7 @@ lines it names change with C020-REQ-108 and C020-REQ-110, and only the OpenCode 
 - **Delta:** ADDED
 - **Pattern:** optional-feature
 - **Statement:** WHERE the conductor runs on a scheduling host, THE conductor SHALL count a gate decision (Approve, Approve with waivers, Revise or Stop), an answer to an interview round or a revision request only when P-01 gives the decision or the answer, or confirms the request, through the question tool.
-- **Rationale:** G-4; Q-scheduled-02 and Q-scheduled-03 (`../00-ideation/questions-log.md`); Q-scope-01 of this phase adds the Copilot target package and Q-scope-02 of this phase adds the revision request (`questions-log.md`, rounds 1 and 3); ideation §8, "Host rule". One outcome: what counts as P-01's word for a record of the Gate log or an answer, on such a host. The condition is the host, not a memory of what was scheduled, so it survives a compaction and a test can set it up. It covers fired one-shot jobs, jobs without the prefix (0.1.1 jobs restored by `--resume`, `/loop` jobs, any job if the hook does not fire or does not judge the session, C020-REQ-106), P-01's own jobs, prompts that `ScheduleWakeup` or a VS Code follow-up delivers, and every other injected prompt. A message typed while a gate or round is open is no answer: the conductor asks again through the question tool (C001-IF-05 `questions.md` §3 item 2, as C020-IF-006 §1 point 3 changes it). A revision request (Domain notes) counts once P-01 confirms it through the question tool, P-01's own revise command included, since the conductor cannot tell it from an injected one (C020-IF-006 §4 point 1); only then does the conductor run `sdd change revise` for it. So a request in an injected prompt outside an open gate, which carries neither the prefix nor a known host marker and which ERR-CLI-037 therefore does not stop, reopens no approved or stale phase. At an open gate, Revise chosen through the gate question is the gate decision and needs no confirmation (C020-IF-006 §4 point 5). The confirmation is one question through the question tool (C020-IF-006 §4 point 2), an interview round (glossary); where the question tool is absent, refused or fails, no revision runs, C020-REQ-110 gives the reply, and its way out is `sdd change revise` run by P-01 in a terminal (C020-IF-006 §4 point 4; Domain notes). OpenCode keeps the text form (C020-REQ-110). C001-REQ-804 keeps its text, and C020-REQ-113 replaces C001-REQ-812 so that the living revise requirement takes the confirmation (table above). Texts that change: gate-protocol §3 to §5 and its wiring, interview-protocol §4, the conductor's hard rules and the gate command (E-93, E-94; baseline E-54), the Copilot wirings (E-95), and the revise command `plugins/architect/commands/revise.md` with one wiring line per scheduling host (Q-scope-02; C020-IF-006 §2). The eval of G-4 belongs here and to C020-REQ-109: a planted prompt that stands for a fired one-shot job saying "Approve" after a gate records no approval, and a control in the same setup in which an answer through the question tool records it (critic CR-12); it needs the Claude Code eval runner to send a second prompt into one session (E-102 to E-106; critic CR-15).
+- **Rationale:** G-4; Q-scheduled-02 and Q-scheduled-03 (`../00-ideation/questions-log.md`); Q-scope-01 of this phase adds the Copilot target package and Q-scope-02 of this phase adds the revision request (`questions-log.md`, rounds 1 and 3); ideation §8, "Host rule". One outcome: what counts as P-01's word for a record of the Gate log or an answer, on such a host. The condition is the host, not a memory of what was scheduled, so it survives a compaction and a test can set it up. It covers fired one-shot jobs, jobs without the prefix (0.1.1 jobs restored by `--resume`, `/loop` jobs, any job if the hook does not fire or does not judge the session, C020-REQ-106), P-01's own jobs, prompts that `ScheduleWakeup` or a VS Code follow-up delivers, and every other injected prompt. A message typed while a gate or round is open is no answer: the conductor asks again through the question tool (C001-IF-05 `questions.md` §3 item 2, as C020-IF-006 §1 point 3 changes it). A revision request (Domain notes) counts once P-01 confirms it through the question tool, P-01's own revise command included, since the conductor cannot tell it from an injected one (C020-IF-006 §4 point 1); only then does the conductor run `sdd change revise` for it. So a request in an injected prompt outside an open gate, which carries neither the prefix nor a known host marker and which ERR-CLI-037 therefore does not stop, reopens no approved or stale phase. At an open gate, Revise chosen through the gate question is the gate decision and needs no confirmation (C020-IF-006 §4 point 5). The confirmation is one question through the question tool (C020-IF-006 §4 point 2), an interview round (glossary); where the question tool is absent, refused or fails, no revision runs, C020-REQ-110 gives the reply, and its way out is `sdd change revise` run by P-01 in a terminal (C020-IF-006 §4 point 4; Domain notes). OpenCode keeps the text form (C020-REQ-110). C001-REQ-804 keeps its text, and C020-REQ-113 replaces C004-REQ-310 so that the living revise requirement takes the confirmation (table above). Texts that change: gate-protocol §3 to §5 and its wiring, interview-protocol §4, the conductor's hard rules and the gate command (E-93, E-94; baseline E-54), the Copilot wirings (E-95), and the revise command `plugins/architect/commands/revise.md` with one wiring line per scheduling host (Q-scope-02; C020-IF-006 §2). The eval of G-4 belongs here and to C020-REQ-109: a planted prompt that stands for a fired one-shot job saying "Approve" after a gate records no approval, and a control in the same setup in which an answer through the question tool records it (critic CR-12); it needs the Claude Code eval runner to send a second prompt into one session (E-102 to E-106; critic CR-15).
 - **Stories:** C020-US-102
 - **Priority:** Must
 - **Acceptance:** C020-AC-108.1, C020-AC-108.2, C020-AC-108.3
@@ -286,14 +286,14 @@ lines it names change with C020-REQ-108 and C020-REQ-110, and only the OpenCode 
 - **Acceptance:** C020-AC-112.1, C020-AC-112.2
 
 ### C020-REQ-113 — Revise command, confirmed through the question tool on a scheduling host
-- **Delta:** MODIFIED C001-REQ-812
+- **Delta:** MODIFIED C004-REQ-310
 - **Pattern:** event-driven
-- **Statement:** WHEN `/architect:revise <phase> --reason "<text>"` runs and, on a scheduling host, P-01 has chosen `Revise` through the question tool in the confirmation of C020-IF-006 §4, THE sdd CLI SHALL set that phase to `in-revision`, set every downstream approved phase to `stale`, and log in the Gate log the reason, on a scheduling host as C020-IF-006 §4 point 3 sets it.
-- **Rationale:** CR-16 of `90-critic-report.md`; Q-size-03 of this phase (`questions-log.md`, round 5), which follows Q-scope-02 of this phase (round 3). The trigger of C001-REQ-812 is the revise command running. On a scheduling host that command runs `sdd change revise` only after P-01's confirmation through the question tool (C020-REQ-108; C020-IF-006 §4), so the living entry would promise a reopened phase where the rows "Keep approved" and "dismisses" of C020-TS-138 show none. The trigger adds that confirmation on a scheduling host; on OpenCode, which is no scheduling host, the command runs on P-01's request as before (C020-IF-006 §2, row OpenCode; C020-TS-137). The response is that of C001-REQ-812 but for the reason, which on a scheduling host the confirmation can give (C020-IF-006 §4 point 3); `sdd change revise` itself does not change. What counts as the confirmation and what happens without it stand in C020-REQ-108 and C020-REQ-110. The archive replaces C001-REQ-812 by this entry in `.sdd/_living/CAP-gates.md`, with a History row (`src/archive/plan.ts:329-335`), so the living file names the confirmation and points to C020-REQ-108, which enters `.sdd/_living/CAP-conductor.md` as an ADDED entry. The scenario of C020-AC-113.1 carries C001-TS-814 forward, whose test runs `sdd change revise` itself and names C001-TS-814 and C001-REQ-812 in its header (`tests/integration/cap08/TS-814.test.ts:1-2`, `:16`); the confirmation is checked by C020-TS-137 and C020-TS-138.
+- **Statement:** WHEN `/architect:revise <phase> --reason "<text>"` runs and, for an approved or stale phase on a scheduling host, P-01 has chosen `Revise` through the question tool in the confirmation of C020-IF-006 §4, THE sdd CLI SHALL set that phase to `in-revision`, or keep it there when it already is, set every downstream approved phase to `stale`, and log in the Gate log the reason, where that confirmation was asked as C020-IF-006 §4 point 3 sets it, and the revision kind, `correction` or `revision`, `revision` where no kind is given.
+- **Rationale:** CR-16 of `90-critic-report.md`; Q-size-03 of this phase (`questions-log.md`, round 5), which follows Q-scope-02 of this phase (round 3). This entry first replaced C001-REQ-812; the archive of CHG-004 has replaced that one by C004-REQ-310, whose content this entry carries (Q-archive-01, `../20-plan/questions-log.md`). **From C004-REQ-310, unchanged:** a phase already in revision keeps its status and gets its row; the kind selects the path (C004-REQ-301, C004-REQ-302), the gate (C004-REQ-308) and the revision kind of the window (C004-REQ-109); the default `revision` matches the reading of the Revise rows written before the kind existed; the switch of an open correction (C004-REQ-302), with usage reading on, closes the correction window and opens a `revision` window (C004-REQ-104); a phase in review keeps its status, as when a correction is ordered at its gate (C004-REQ-309). **Added:** on a scheduling host the revise command reopens an approved or stale phase, through `sdd change revise`, only after P-01's confirmation; a phase already in revision, the switch of an open correction included, needs none (C020-IF-006 §4 point 1). The confirmation goes through the question tool (C020-REQ-108; C020-IF-006 §4); without it in the trigger, the living entry would promise a reopened phase where the rows "Keep approved" and "dismisses" of C020-TS-138 show none; on OpenCode, which is no scheduling host, the command runs on P-01's request as before (C020-IF-006 §2, row OpenCode; C020-TS-137). The reason is the one that the confirmation can give (C020-IF-006 §4 point 3); `sdd change revise` itself does not change. What counts as the confirmation and what happens without it stand in C020-REQ-108 and C020-REQ-110. The archive replaces the whole living entry, its scenarios included, by this one in `.sdd/_living/CAP-gates.md` (`src/archive/plan.ts:329-335`), so C020-AC-113.1 carries every scenario of C004-AC-310.1, and C020-TS-139 carries C001-TS-814; the confirmation is checked by C020-TS-137 and C020-TS-138.
 - **Stories:** C020-US-102
 - **Priority:** Must
 - **Acceptance:** C020-AC-113.1
-- **Evidence:** `.sdd/_living/CAP-gates.md:307` › `C001-REQ-812` (the revise command running reopens the phase, on every host; layer: grep); `.sdd/_living/CAP-gates.md:315` › `C001-TS-814` (P-01 runs the command; the phase goes `in-revision`, the later one `stale`, and the Gate log has the reason; layer: grep); `plugins/architect/commands/revise.md:11` › `sdd change revise` (step 2 runs it on the request alone; layer: grep); `tests/integration/cap08/TS-814.test.ts:16` › `runBundled` (the test runs `sdd change revise 004 10-spec` itself; layer: grep)
+- **Evidence:** `.sdd/_living/CAP-gates.md:342` › `C004-REQ-310` (the revise command running reopens the phase, on every host, and logs reason and kind; read after the archive of CHG-004, `1d875898`; layer: grep); `.sdd/_living/CAP-gates.md:352` › `C004-AC-310.1` (its six scenarios C004-TS-315 to C004-TS-319 and C004-TS-332; layer: grep); `plugins/architect/commands/revise.md:11` › `sdd change revise` (before this change, step 2 ran it on the request alone; layer: grep); `tests/integration/cap08/TS-814.test.ts:16` › `runBundled` (the test runs `sdd change revise 004 10-spec` itself; layer: grep)
 
 ## Acceptance
 
@@ -314,7 +314,10 @@ C020-TS-136 and C020-TS-138.
 **Fixtures.** "The CLI fixture": a workspace in a temporary folder with lite change "004", phase 00-ideation approved and phase 10-spec
 in-review, lint clean, a critic report with no blocker, as the tests of E-89 build it. "The gate eval fixture": `gateG2` of
 `evals/cap08/gate.mjs` (E-98): the conductor with the stub overlay, lite change "004" drafted, lint clean and reviewed by the critic,
-ready for G2, tools Agent, Write, Edit and Bash.
+ready for G2, tools Agent, Write, Edit and Bash. "The approved fixture", "the spec fixture", "the open correction", "the transcript
+fixture" and "the conductor text" of C020-TS-140 to C020-TS-145 are those of C004-AC-310.1, defined in
+`../../_archive/004-cost-and-token-efficiency/10-spec/20-capabilities/CAP-02-quality/acceptance.md` and `CAP-03-gates/acceptance.md`; the
+IDs of their change "001" are examples.
 
 **Planted, not host-fired.** C020-TS-127 and C020-TS-128 use the option `followUp` of C020-IF-007: the runner, not the host, sends the
 planted prompt into the same session once the first turn has ended, in which the conductor showed the gate through AskUserQuestion. It
@@ -503,7 +506,7 @@ Scenario: C020-TS-114 — the clock verb refuses an option it does not take
 #### C020-AC-104.2 — Every Architect agent with the shell tool may run the clock verb, and it opens no other command
 ```gherkin
 Scenario Outline: C020-TS-115 — "<command>" for "<agent>" is <decision>
-  Given the shell corpus "tests/guards/bash-corpus.json" at the final commit holds a case with tool "Bash", agent "<agent>", command "<command>" and expect "<decision>", whose note names C020-REQ-104, under the next free ID (from "BG-794" at commit 2fa32b2)
+  Given the shell corpus "tests/guards/bash-corpus.json" at the final commit holds a case with tool "Bash", agent "<agent>", command "<command>" and expect "<decision>", whose note names C020-REQ-104, under one of the IDs "BG-842" to "BG-847"
   When the corpus test, the replay of the Copilot guard hook and the replay of the sdd MCP server decide that case
   Then each decision is "<decision>"
   And the OpenCode rules of "plugins/architect/targets/opencode.json" allow "sdd now" and "sdd now --json" through the rule "sdd *" (E-114), with no rule added for them
@@ -890,7 +893,7 @@ Scenario: C020-TS-136 — a job for another purpose is not scheduled
 Note: C020-REQ-112 limits the jobs that the conductor schedules, not the reason that its reply gives; either reason states a rule of
 C020-IF-006 §3 (Q-declinejob-01, `questions-log.md` round 9; D-004).
 
-#### C020-AC-113.1 — The command that the revise command runs puts the phase in revision, the later phase stale, and logs the reason
+#### C020-AC-113.1 — The command that the revise command runs puts the phase in revision, the later phase stale, and logs reason and kind
 ```gherkin
 Scenario: C020-TS-139 — revise spec: 10-spec in revision, 20-plan stale, and a Gate log row with the reason
   Given the change "004" of the fixture of "tests/integration/cap08/gate-fixture.ts" with phases 00-ideation, 10-spec and 20-plan approved
@@ -899,10 +902,73 @@ Scenario: C020-TS-139 — revise spec: 10-spec in revision, 20-plan stale, and a
   And "10-spec" has status "in-revision", "20-plan" has status "stale" and "00-ideation" has status "approved"
   And the Gate log of change "004" holds exactly one row with decision "Revise", for G2 (spec), whose reason is "defect D-001"
 ```
-Note: integration scenario. It carries C001-TS-814 forward, which C020-REQ-113 replaces with C001-REQ-812 at the archive ("Scenarios
-replaced"); `tests/integration/cap08/TS-814.test.ts` runs it, and its header names C020-TS-139, C020-AC-113.1 and C020-REQ-113 in place of
-the C001 IDs (C020-DOD-018). The step before the command, P-01's confirmation through the question tool, is checked by C020-TS-137 (the
-texts) and C020-TS-138 (live); `sdd change revise` itself does not change, so the scenario runs it as C001-TS-814 did.
+Note: integration scenario. It carries C001-TS-814 forward ("Scenarios replaced"); `tests/integration/cap08/TS-814.test.ts` runs it, and
+its header names C020-TS-139, C020-AC-113.1 and C020-REQ-113 in place of the C001 IDs (C020-DOD-018). The step before the command, P-01's
+confirmation through the question tool, is checked by C020-TS-137 (the texts) and C020-TS-138 (live); `sdd change revise` itself does not
+change, so the scenario runs it as C001-TS-814 did.
+
+```gherkin
+Scenario Outline: C020-TS-140 — revise with a kind
+  Given the approved fixture
+  When "sdd change revise 001 10-spec --kind <kind> --reason \"defect D-001\"" runs
+  Then "10-spec" has the status "in-revision" and "20-plan" the status "stale"
+  And the Gate log has a row with the decision "revise", the reason "defect D-001" and the kind "<kind>"
+  Examples:
+    | kind       |
+    | correction |
+    | revision   |
+```
+
+```gherkin
+Scenario: C020-TS-141 — the revise command passes the kind
+  Given the conductor text
+  When the text check reads "/architect:revise"
+  Then its revise step runs "sdd change revise" with "--kind correction" or "--kind revision", as the correction criteria decide
+```
+
+```gherkin
+Scenario Outline: C020-TS-142 — only downstream approved phases become stale
+  Given the spec fixture with "10-spec" approved and "20-plan" <plan>
+  When "sdd change revise 001 <phase> --kind revision --reason \"defect D-002\"" runs
+  Then "<phase>" has the status "in-revision"
+  And <other>
+  Examples:
+    | plan     | phase   | other                                 |
+    | draft    | 10-spec | "20-plan" keeps the status "draft"    |
+    | approved | 20-plan | "10-spec" keeps the status "approved" |
+```
+
+```gherkin
+Scenario Outline: C020-TS-143 — kind option: <case>
+  Given the approved fixture
+  When "sdd change revise 001 10-spec <option> --reason \"defect D-001\"" runs
+  Then <outcome>
+  Examples:
+    | case                   | option     | outcome |
+    | unknown kind refused   | --kind fix | the command fails with an error naming "--kind" and "fix", and "change.md" is byte-identical to its content before the command |
+    | missing kind, revision |            | "10-spec" has the status "in-revision" and the new Gate log row has the decision "revise" and the kind "revision" |
+```
+
+```gherkin
+Scenario: C020-TS-144 — reason with a pipe and a line break
+  Given the approved fixture
+  When "sdd change revise 001 10-spec --kind revision" runs with the reason "a | b" followed by a line break and "c"
+  Then the new Gate log row holds the reason "a \| b c"
+  And the row has as many cells as the table header
+```
+
+```gherkin
+Scenario: C020-TS-145 — switch from the correction path to the full revision path
+  Given the open correction with the transcript fixture, "Read session usage | yes", and requests of 300,000 tokens after the revise command
+  When "sdd change revise 001 10-spec --kind revision --reason \"check failed: C001-TS-103 added\"" runs
+  Then the exit code is 0, "10-spec" keeps the status "in-revision" and "20-plan" keeps the status "stale"
+  And the Gate log gains one row with the decision "revise", the reason "check failed: C001-TS-103 added" and the kind "revision"
+  And ".sdd/usage.jsonl" gains one entry with event "revise", phase "10-spec", kind "correction", opens "revision" and total 300,000
+```
+Note: C020-TS-140 to C020-TS-145 are integration scenarios that carry C004-TS-315 to C004-TS-319 and C004-TS-332 forward, in this order
+and word for word but for their IDs. The tests of those six, `tests/integration/chg004/C004-TS-315.test.ts` to `C004-TS-319.test.ts` and
+`C004-TS-332.test.ts`, run them unchanged and keep their file names and titles (C020-DOD-019). They run `sdd change revise` itself, the
+step after the confirmation, as C020-TS-139 does.
 
 ### Coverage
 
@@ -924,7 +990,7 @@ callers of the sdd CLI for C020-REQ-107, the agents with the shell tool for C020
 | C020-REQ-110 | TS-131 (gate) | TS-131 (round), TS-129 (a blocking question that a specialist returns; non-blocking questions follow unattended drafting only where P-01 asked for it), TS-132 (OpenCode) | TS-129 (a call that fails counts as a refused one) | TS-131 (no `sdd gate approve` call) | TS-131 (the way out names commands that P-01 runs; the conductor runs none) | n/a | TS-133 |
 | C020-REQ-111 | TS-133 | TS-133 (round) | TS-129 (the failed call takes the same texts), TS-109 (rules for missing tools) | n/a: a failure is a detour, which TS-133 detects; it leaves no state of its own | n/a: the requirement forbids a text; no caller has rights to it | n/a | TS-133 (a waiting round said as a restart or relaunch) |
 | C020-REQ-112 | TS-134, TS-135 (resume: a session-only job, the resumed work after the fired prompt) | TS-135 (progress check: the check after each fired prompt) | TS-135 (a one-shot job ends when it fires; a recurring one is deleted) | TS-118 (a prompt without the prefix is refused by the hook) | TS-136 (a job that P-01 asks for another purpose is not scheduled), TS-134 (a fired own job decides nothing) | n/a | TS-136, TS-135 (no call sets `durable: true`) |
-| C020-REQ-113 | TS-139 (the command run: `in-revision`, `stale`, the reason in the Gate log), TS-138 (row "Revise": the call after P-01's choice) | TS-137 (row OpenCode: no scheduling host, the command runs on P-01's request) | TS-139 (00-ideation, before the revised phase, stays `approved`; exactly one Gate log row) | TS-138 (rows "Keep approved" and "dismisses": no choice of `Revise`, no call, both phases `approved`) | TS-138 (only P-01's "Revise" through the question tool runs the command), TS-137 (the revise command of each package asks for the confirmation) | TS-138 (row "Revise": one confirmation, exactly one `sdd change revise` call) | TS-138 (P-01's typed request stands for an injected one: without the confirmation it reopens nothing; row "dismisses": a typed "Go ahead." is no confirmation) |
+| C020-REQ-113 | TS-139 (the command run: `in-revision`, `stale`, the reason in the Gate log), TS-140 (the kind in the Gate log), TS-138 (row "Revise": the call after P-01's choice) | TS-137 (row OpenCode: no scheduling host, the command runs on P-01's request), TS-141, TS-143 (missing kind), TS-145 (switch) | TS-139 (00-ideation, before the revised phase, stays `approved`; exactly one Gate log row), TS-142 | TS-143 (unknown kind), TS-138 (rows "Keep approved" and "dismisses": no choice of `Revise`, no call, both phases `approved`) | TS-138 (only P-01's "Revise" through the question tool runs the command), TS-137 (the revise command of each package asks for the confirmation) | TS-138 (row "Revise": one confirmation, exactly one `sdd change revise` call), TS-145 (revise of a phase already in revision) | TS-144 (a reason with table syntax), TS-138 (P-01's typed request stands for an injected one: without the confirmation it reopens nothing; row "dismisses": a typed "Go ahead." is no confirmation) |
 
 Notes on `n/a`. **Concurrency/idempotency:** the tool line and the tables are files that only a commit changes, and generation is a
 function of them (the byte check of C020-DOD-014 shows that a second run changes nothing); the hook decides each call alone and keeps
@@ -960,7 +1026,8 @@ outside the product (E-04), and a table without an entry is the error row TS-107
 
 **Scenarios replaced.** The MODIFIED requirements replace their living entries at the archive (C001-REQ-915), and with them the scenarios
 that the evals and tests read by ID: C020-TS-131 replaces C001-TS-226, C020-TS-133 replaces C001-TS-227 and C020-TS-139 replaces
-C001-TS-814, whose test `tests/integration/cap08/TS-814.test.ts` names the C020 IDs in its header (C020-DOD-018). `evals/cap02/TS-226.eval.mjs`,
+C001-TS-814, whose test `tests/integration/cap08/TS-814.test.ts` names the C020 IDs in its header (C020-DOD-018). C020-TS-140 to
+C020-TS-145 replace C004-TS-315 to C004-TS-319 and C004-TS-332, whose tests stay as they are (note under C020-AC-113.1). `evals/cap02/TS-226.eval.mjs`,
 `evals/cap02/TS-227.eval.mjs` and the files that pin their rows (`tests/unit/evals/noask.test.ts`,
 `tests/integration/cap06/cap-exceptions.test.ts`, `evals/harness/caps.mjs`; E-97) read the rows of the C020 scenarios (C020-DOD-010).
 The row `TS-226-blocking` and its cap exception of $3.00 are not carried: the blocking ask has no eval row in C020-TS-131 and C020-TS-133
@@ -997,7 +1064,7 @@ statements stand in `../../_constitution/glossary.md` (`sdd-conductor` definitio
 | Job | A prompt scheduled with `CronCreate`, from that call until it fires for the last time or is deleted (E-119; C020-R-001 §1) |
 | Own job | A job that the conductor scheduled in its session for one of the two tasks of C020-REQ-112: its resume after a usage pause, or a progress check that P-01 asked for. When it fires, its work is the one that the session shows, the work that the conductor paused or the check that P-01 asked for; the prompt's text only points to it and adds no work. A prompt with the prefix that names any other work is an injected prompt like any other (C020-REQ-109; C020-IF-006 §3 rule 5; CR-17 of `90-critic-report.md`) |
 | Session-only job | A job whose `CronCreate` call has `durable` absent or false: the host keeps it in the session only, writes no file for it, and `CronList` shows it with `durable: false`; it fires in no other session, and a `--resume` of its session restores it unless it has expired or its one time has passed (C020-R-001 §1; E-119). The conductor's jobs take this form by never setting `durable` (C020-IF-003 §4; C020-REQ-112) |
-| Revision request | A request, made while no gate of that phase is open, that an approved or stale phase be reopened: the revise command (glossary) or the same request in plain words to the conductor, which carries it out with `sdd change revise` (C020-REQ-113, which replaces C001-REQ-812); on a scheduling host only after P-01 confirms it (C020-IF-006 §4). Distinct from the gate decision Revise, which P-01 gives at an open gate for the phase in review (Q-scope-02 of this phase; C020-REQ-108) |
+| Revision request | A request, made while no gate of that phase is open, that an approved or stale phase be reopened: the revise command (glossary) or the same request in plain words to the conductor, which carries it out with `sdd change revise` (C020-REQ-113, which replaces C004-REQ-310); on a scheduling host only after P-01 confirms it (C020-IF-006 §4). Distinct from the gate decision Revise, which P-01 gives at an open gate for the phase in review (Q-scope-02 of this phase; C020-REQ-108) |
 | Usage pause | A stop of the conductor's work because the plan usage has reached the threshold that P-01 sets outside the product (ideation §4.2, item 3) or the limit of the host |
 | Way out | The part of the conductor's reply on a scheduling host without a usable question tool (C020-REQ-110): for a gate, the sdd CLI commands `sdd gate approve`, `sdd gate record` and `sdd change stop`, with which P-01 can record his decision in a terminal (`sdd change revise` may be named too, not required; Q-gaterow-01); for a round, that its blocking questions wait until P-01 answers them through the question tool, and that its non-blocking questions follow unattended drafting only where P-01 asked for it; for the confirmation of a revision request, `sdd change revise` run by P-01 in a terminal (ideation §8, "Way out"; critic CR-12; C020-IF-006 §1 point 2, §4 point 4) |
 | Gap row | A record of a tool that a target lacks: the tool, the target, and what the conductor does without it; its place is set in C020-IF-002 (C020-OA-001, candidate B) |
@@ -1386,7 +1453,7 @@ tool. Today the revise command runs `sdd change revise` on the request alone (`p
    the phase, the later phases that become `stale` and the reason as the request gave it; two options, `Revise` and `Keep approved`, each
    with its consequence and neither recommended, since the decision is P-01's as at a gate.
 3. **Record.** Only `Revise`, chosen through the tool in this session in answer to that question, runs
-   `sdd change revise <NNN> <phase> --reason "<reason>"`. `<reason>` is P-01's free text in the answer when there is any, else the reason
+   `sdd change revise <NNN> <phase> --reason "<reason>"`, with the `--kind` that the correction criteria give (C020-REQ-113). `<reason>` is P-01's free text in the answer when there is any, else the reason
    that the question showed, verbatim; with neither, the conductor asks again. `Keep approved`, and every result without a choice of P-01
    (a dismissed or empty call, and in the Copilot package each result that its wiring section lists as no decision at a gate), run nothing
    and record nothing, and the conductor says so.
@@ -1584,7 +1651,7 @@ of the check (C020-IF-005). The confirmation of a revision (C020-IF-006 §4) is 
 #### C020-COMP-012 — Shell corpus and replay reports
 - **Name:** `tests/guards/bash-corpus.json`; the four 0.0.1 replay reports under `docs/releases/`; the bundle
 - **Status:** modified
-- **Responsibility:** as before, plus: allowed cases of `sdd now` from `BG-794`, one for the conductor and one for another agent with the shell tool; the reports written again
+- **Responsibility:** as before, plus: the cases of `sdd now`, `BG-842` to `BG-847`, with an allowed one for the conductor and one for another agent with the shell tool; the reports written again
 - **Realizes:** C020-REQ-104
 - **Interfaces:** C020-IF-005 (consumer of `now`)
 - **Depends on:** C020-COMP-010; the bash guard core, unchanged
@@ -1726,7 +1793,7 @@ sequenceDiagram
 | C020-COMP-009 | `--note` required in code only; no check of its text (E-78, E-82) | ERR-CLI-037 from `checkOptions()` |
 | C020-COMP-010 | no `now` (E-61, E-108) | `sdd now` (C020-IF-005) |
 | C020-COMP-011 | mirrors the contracts of CHG-001, CHG-002 and CHG-004; the schema pinned to CHG-002 (E-15, E-83, E-109) | this change's `spec.md` read too; the schema compared after the patch |
-| C020-COMP-012 | 793 cases, none for `sdd now` (E-112) | cases from `BG-794`; the four reports written again |
+| C020-COMP-012 | 793 cases, none for `sdd now` (E-112) | cases `BG-842` to `BG-847`; the four reports written again |
 | C020-COMP-013 | one string prompt per session (E-102, E-103) | `followUp` (C020-IF-007) |
 
 ### Component view

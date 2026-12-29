@@ -133,8 +133,8 @@ three after the Done when list of the task.
 
 ## Definition of change done
 - Every task other than C020-T-016 is `done` before C020-T-016 runs `sdd archive 020`.
-- `docs/chg020-evidence.md` holds the evidence of C020-DOD-001 to C020-DOD-018 and of DOD-G-01 to DOD-G-07, the measurements and reviews taken
-  on X.
+- `docs/chg020-evidence.md` holds the evidence of C020-DOD-001 to C020-DOD-019 and of DOD-G-01 to DOD-G-07, the measurements and reviews taken
+  on X; C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06 are taken at the archive (C020-T-016).
 - No open defect of CHG-020 (DOD-G-07), every defect that the live record opened included.
 - `git log` shows the order of C020-DOD-017: the first commit of CHG-020 after the commit of `sdd archive 018`, the last implementation commit
   before the first commit of `C004-T-020`.
@@ -147,13 +147,12 @@ archived CHG-004, and after a revision of this spec, run by the conductor, has b
 That revision is more than a change of citation: `sdd archive` overwrites the whole cited living entry, so C020-REQ-113 must MODIFY
 `C004-REQ-310` and carry its content: its statement with the revision kind and the keep-in-revision clause, plus the confirmation on a
 scheduling host; the behaviours of `C004-AC-310.1` in C020-AC-113.1 or named as replaced; DOD-G-06 and the "Living items" row updated; and
-"from `BG-794`" removed from C020-TS-115 and C020-DOD-002 ("Archive last" in `plan.md`; preconditions of C020-T-016). Until then C020-T-016
+"from `BG-794`" replaced by `BG-842` to `BG-847` in C020-TS-115 and C020-DOD-002 ("Archive last" in `plan.md`; preconditions of C020-T-016). Until then C020-T-016
 stays `todo`; CHG-004 resumes at `C004-T-020` as soon as C020-T-015 is done.
 
 ## Ordered task list
-Status after D-002 to D-004 (2026-12-18): C020-T-001 to C020-T-013 done, X `48969ef6` (second rework of C020-T-010; C020-T-013 round row
-3 of 3 at X, `9d7f6ffd`); C020-T-014 blocked until its step 5, the re-judgment of the existing live records; C020-T-015 and C020-T-016 to
-do. Next: C020-T-014 step 5, then C020-T-015. The order below is unchanged.
+Status on 2026-12-29: C020-T-001 to C020-T-015 done, X `48969ef6`; CHG-004 is archived (`1d875898`), and the revision of Q-archive-01 is
+written in this spec and plan. Next, once both are approved: C020-T-016. The order below is unchanged.
 
 | # | Task | Title | File |
 |---|---|---|---|
