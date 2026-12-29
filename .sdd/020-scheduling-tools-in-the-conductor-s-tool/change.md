@@ -4,11 +4,11 @@ title: "Scheduling tools in the conductor's tool list"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:a5b781df644578d2729f0dace993aa55b38f309821c2acda46fdfb5ba249df93", approved_at: 2026-12-29, approved_by: "Jerome LACUBE" }
-  20-plan: { status: in-revision, approved_hash: "sha256:2f08fa9ce24f04aaa5ef749fe7c50a37a4b7858009a054312402d54384e34763", approved_at: 2026-12-19, approved_by: "Jerome LACUBE" }
+  20-plan: { status: approved, approved_hash: "sha256:9b13c68d4f50a8d80508a1e2194c928fda130f23d9b738a357d38f97eecabca2", approved_at: 2026-12-29, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -56,3 +56,4 @@ waivers: []
 | 2026-12-29 | G2 (spec) | **Revise** | "Q-archive-01: CHG-004 is archived (1d875898); C020-REQ-113 replaces C004-REQ-310 instead of C001-REQ-812 and carries its statement and the behaviours of C004-AC-310.1; C020-TS-115 and C020-DOD-002 name the corpus IDs that C020-T-007 took" | none | unavailable |
 | 2026-12-29 | G3 (plan) | **Revise** | "Follow-up of the 10-spec revision after Q-archive-01: test cases for C020-TS-140 to C020-TS-145, C020-DOD-019, and C020-T-016 with its preconditions met by the revision" | none | unavailable |
 | 2026-12-29 | G2 (spec) | **Approved** | "Approve" | none | unavailable |
+| 2026-12-29 | G3 (plan) | **Approved** | "Approve" | none | unavailable |
