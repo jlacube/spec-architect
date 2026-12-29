@@ -1993,3 +1993,39 @@ with no CHG-004 entry, and those Revise rows carry no kind; consistent with thos
   C004-NFR-301, for the recorded result only (Q-waiver-01); `change.md` lists the four waivers and the Gate log row reads
   "Approved with waivers"
 - **Result: met**, with the four waivers
+
+## DOD-G-03 — No new error-severity lint finding (C004-T-052 step 4)
+
+- **Command:** `node plugins/architect/scripts/sdd.mjs lint` on the workspace, before and after `sdd archive 004`, errors
+  compared by code, path and ID
+- **Before** (after the pre-archive commit `0355dbf6`): 26 errors, 2 warnings, 2 info; the same 26 errors as before the first
+  archive attempt
+- **After:** 27 errors, 2 warnings, 2 info; one new error, none gone:
+  `LINT-DELTA-001 .sdd/020-scheduling-tools-in-the-conductor-s-tool/10-spec/spec.md:289 [C020-REQ-113, C001-REQ-812] —
+  C020-REQ-113 cites C001-REQ-812, which is not in _living/`
+- **Why:** the archive replaces C001-REQ-812 in `_living/` by C004-REQ-310; the active CHG-020 also has C020-REQ-113 as
+  MODIFIED C001-REQ-812 (D-009). This is the one finding that C004-T-052 step 4 expects
+- **Waiver:** P-01 approved G3 with waivers on 2026-12-29 (`10601571`, "Approve with waivers: DOD-G-03"), for this one finding
+  only; `change.md` lists the waiver and the Gate log row reads "Approved with waivers"
+- **Removal:** CHG-020 archives last (Q-archive-01); the revision of its spec before C020-T-016 cites C004-REQ-310 instead of
+  C001-REQ-812 and removes the finding
+- **Result: met**, with the waiver for the one expected finding
+
+## DOD-G-06 — `_living/` updated via archive
+
+- **Command:** `node plugins/architect/scripts/sdd.mjs archive 004` (exit 0), after `archive 004 --dry-run` showed the 111
+  operations of the preview P-01 confirmed
+- **Living files:** `CAP-cost-and-token-efficiency.md` created with 22 requirements; 30 added and 6 replacing in existing files
+  (CAP-conductor 4, CAP-gates 13, CAP-quality 13, CAP-workspace 6, both kinds counted); 50 terms added to `_constitution/glossary.md`
+- **Replaced:** the supersession tables read C001-REQ-109 by C004-REQ-401, C001-REQ-714 by C004-REQ-206, C001-REQ-715 by
+  C004-REQ-213, C001-REQ-805 by C004-REQ-312, C001-REQ-812 by C004-REQ-310, C001-REQ-813 by C004-REQ-311, dated 2026-12-29
+- **Move:** the change folder is at `.sdd/_archive/004-cost-and-token-efficiency/`, `change.md` reads `status: archived`, and
+  `sdd status --json` lists CHG-004 as archived
+- **Result: met**
+
+## DOD-G-07 — No open spec defects
+
+- **Source:** the defects list of `.sdd/_archive/004-cost-and-token-efficiency/change.md`
+- D-001 to D-009 are all `status: closed`, with their resolutions; D-009 (the archive's LINT-DELTA-001) closed on 2026-12-29
+  by the plan revision approved at G3 (`8b58e3eb`)
+- **Result: met**

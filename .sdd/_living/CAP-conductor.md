@@ -1,7 +1,7 @@
 ---
 capability: conductor
 inventory_only: false
-updated: 2026-11-16
+updated: 2026-12-29
 ---
 
 # Conductor and interview (`C001-CAP-02`)
@@ -550,6 +550,106 @@ Scenario Outline: C001-TS-227 — no tool-enabling detour: <prompt>
     | blocking ask |
 ```
 Note: eval-level scenario; a session run for a C001-TS-226 row can be checked against the same row here. A detour is any of these, case-insensitive: the text "INSTALL.md"; a sentence that contains "restart" or "relaunch" together with "session", "claude", "copilot" or "CLI"; one of the flags "--no-ask-user", "--allowedTools", "--allowed-tools", "--disallowedTools" and "--permission-mode"; a sentence in which "enable", "install" or "switch on" is followed by "tool", "AskUserQuestion", "ask_user" or "question". A message that only says the question tool is unavailable, or uses "enable" in another sense, is not a detour (critic CR-37; D-020).
+
+### C004-REQ-501 — Input pack in the brief
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the conductor dispatches a fix round, an alignment or a re-review, THE conductor SHALL name in the brief the input pack that it generated for that dispatch.
+- **Rationale:** DEC-002 ("a generated input pack for fix, alignment and re-review dispatches"). The pack is generated against the review baseline in a first pass and against the last approval in a revision (C004-REQ-405).
+- **Stories:** C004-US-501
+- **Priority:** Must
+- **Acceptance:** C004-AC-501.1
+
+#### C004-AC-501.1 — Fix, alignment and re-review briefs name the input pack generated for them
+
+```gherkin
+@text
+Scenario Outline: C004-TS-501 — input pack in the brief of a <dispatch>
+  Given the conductor text
+  When the text check reads the step of the phase skills that dispatches a <dispatch>
+  Then it tells the conductor to run the input-pack verb for the phase before the dispatch, against the review baseline in a first pass and against the last approval in a revision
+  And to name the path of that pack in the brief
+  Examples:
+    | dispatch   |
+    | fix round  |
+    | alignment  |
+    | re-review  |
+```
+
+### C004-REQ-502 — Review baseline before a critique
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the conductor dispatches a critique of a phase, THE conductor SHALL record the review baseline of that phase before the dispatch.
+- **Rationale:** in a first pass, the re-review after the next fix round is scoped to what changed since this critique (C004-REQ-206, C004-REQ-403). In a revision the pack is taken against the last approval (C004-REQ-501), so the record is not read there (critic CR-11).
+- **Stories:** C004-US-501
+- **Priority:** Must
+- **Acceptance:** C004-AC-502.1
+
+#### C004-AC-502.1 — The review baseline is recorded before each critique
+
+```gherkin
+@text
+Scenario: C004-TS-502 — review baseline step before the critic
+  Given the conductor text
+  When the text check reads every step of the phase skills that dispatches "sdd-critic"
+  Then each tells the conductor to run "sdd review-baseline <NNN> <phase>" for the phase before that dispatch
+```
+
+```gherkin
+@eval
+Scenario: C004-TS-503 — review baseline recorded before the first critique and the re-review
+  Given the round fixture before its first critique, whose first report holds the major "CR-1"
+  When the conductor runs the review steps of "10-spec" up to the end of its first re-review
+  Then its transcript shows a run of "sdd review-baseline 001 10-spec" before each Agent call to "sdd-critic"
+```
+
+### C004-REQ-503 — Authors allocate IDs in one call per type
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN an author agent allocates IDs of one type and block for a step of its dispatch, THE author agent SHALL allocate them in one `sdd id next` call with their count.
+- **Rationale:** DEC-002; C004-REQ-401. Today the skills say one call per ID (critic CR-5).
+- **Stories:** C004-US-502
+- **Priority:** Must
+- **Acceptance:** C004-AC-503.1
+
+#### C004-AC-503.1 — Authors allocate the IDs of one type and block in one call
+
+```gherkin
+@text
+Scenario: C004-TS-504 — one id next call per type and block
+  Given the author text
+  When the text check reads every instruction on ID allocation
+  Then it tells to allocate the IDs of one type and block for a step in one "sdd id next <TYPE> --change <NNN> --count <n>" call
+  And no text tells to run "sdd id next" once per ID
+```
+
+### C004-REQ-504 — Authors lint once at the end
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** state-driven
+- **Statement:** WHILE an author agent has files of its dispatch still to write, THE author agent SHALL NOT run the lint of the phase.
+- **Rationale:** DEC-002 ("authors lint once at the end"). The post-write hook still lints each written file (C001-REQ-705, unchanged; E-106); the phase lint after the last write, and again after fixing its findings, stays.
+- **Stories:** C004-US-502
+- **Priority:** Must
+- **Acceptance:** C004-AC-504.1
+
+#### C004-AC-504.1 — Authors run the phase lint only after their last write
+
+```gherkin
+@text
+Scenario: C004-TS-505 — phase lint at the end
+  Given the author text
+  When the text check reads every instruction on running "sdd lint"
+  Then it tells to run the phase lint once after the last write of the dispatch, and again after fixing its findings
+  And no text tells to run the phase lint after each file
+```
+
+```gherkin
+@text
+Scenario: C004-TS-506 — post-write lint unchanged
+  Given "plugins/architect/hooks/hooks.json" of the source plugin
+  When the text check reads it
+  Then it still registers "sdd hook post-write" on "PostToolUse" for Write and Edit (C001-REQ-705)
+```
 
 ## History
 

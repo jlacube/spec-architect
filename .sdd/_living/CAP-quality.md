@@ -1,7 +1,7 @@
 ---
 capability: quality
 inventory_only: false
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 # Quality: lint and traceability (`C001-CAP-07`)
@@ -288,39 +288,63 @@ Scenario: C001-TS-713 — critic write scope
   And the path guard would deny any other target (C001-REQ-1102)
 ```
 
-### C001-REQ-714 — Revision reviews focus on changes
-- **Source:** CHG-001, archived 2026-11-16
+### C004-REQ-206 — Re-reviews focus on the input pack
+- **Source:** CHG-004, archived 2026-12-29
 - **Pattern:** event-driven
-- **Statement:** WHEN the critic reviews a phase in revision, THE critic SHALL review every ID whose content hash changed since the last approval plus every ID linked to them, listing that reviewed ID set in its report.
-- **Rationale:** cost control (IDEA-§19)
-- **Stories:** C001-US-703
-- **Priority:** Should
-- **Acceptance:** C001-AC-714.1
+- **Statement:** WHEN the critic re-reviews a phase, after a fix round or in revision, THE critic SHALL review the changed IDs and the linked IDs that the input pack of its brief lists, and list that reviewed ID set in its report.
+- **Rationale:** DEC-001, DEC-002. Today only a phase in revision is scoped, to the IDs changed since the last approval plus every linked ID, which the text leaves unbounded (E-70). Now every re-review is scoped; the set comes from the CLI (C004-REQ-405) against the review baseline (first pass) or the last approval (revision); linked means one trace edge (glossary delta). The critic may still open any file.
+- **Stories:** C004-US-202
+- **Priority:** Must
+- **Acceptance:** C004-AC-206.1
+- **Evidence:** E-70 — `.sdd/_living/CAP-quality.md:291` › `C001-REQ-714` (review set of a revision; layer: grep); E-123 — `plugins/architect/skills/critique-rubrics/SKILL.md:186` (section "Re-review of a revision", `reviewed_ids`; layer: grep); E-117 — `evals/cap07/TS-714.eval.mjs:43` (the only eval of the scoped set; layer: grep)
 
-#### C001-AC-714.1 — Revision review set
+#### C004-AC-206.1 — A re-review reviews the IDs of its input pack and lists them
+
 ```gherkin
-Scenario: C001-TS-714 — focused re-review
-  Given the spec of change "004" was approved and then REQ-012 was modified during revision
-  When the critic reviews the revised spec
-  Then the report lists the reviewed ID set including "C004-REQ-012", its ACs, its TSs and its stories
-  And IDs unrelated to REQ-012 are not in the reviewed set
+@eval
+Scenario: C004-TS-208 — reviewed set of a scoped re-review
+  Given the planted-defect fixture in its first pass, with the input pack of "10-spec" written against its review baseline
+  When the critic re-reviews "10-spec" with a brief that names that input pack, as the scoped-brief row of the pair case file with the session cap 1.50 USD
+  Then the frontmatter "reviewed_ids" of its report lists every ID that the pack lists as added, modified, removed or linked
+  And it lists none of "C001-US-102", "C001-NFR-102" and "C001-DOD-002"
 ```
 
-### C001-REQ-715 — Auditor duties
-- **Source:** CHG-001, archived 2026-11-16
-- **Pattern:** event-driven
-- **Statement:** WHEN the conductor requests an audit, THE auditor SHALL run `sdd lint --json`, `sdd trace --write`, `sdd stale check` and `sdd status --write` in that order and return the error, warning and info counts, the coverage statistics and the stale phases.
-- **Rationale:** IDEA-§14.3 A9, §18.2 step 1
-- **Stories:** C001-US-704
-- **Priority:** Must
-- **Acceptance:** C001-AC-715.1
-
-#### C001-AC-715.1 — Audit sequence and summary
 ```gherkin
-Scenario: C001-TS-715 — auditor run
-  When the conductor requests an audit of change "004"
-  Then the auditor transcript shows, in order, "sdd lint --json", "sdd trace", "sdd stale check", "sdd status --write"
-  And its reply contains error/warning/info counts, TR-01..TR-08 coverage and the list of stale phases
+@eval
+Scenario: C004-TS-209 — scoped brief finds as many planted defects as the whole-phase brief
+  Given the planted-defect fixture with its input pack against its review baseline
+  When the pair case file runs the critic on it 3 times with the scoped brief and 3 times with the whole-phase brief, in one plan task
+  Then the planted defects cited as a reference in a finding, summed over the 3 scoped runs, are no fewer than over the 3 whole-phase runs
+  And every one of the 6 sessions ran with "caps.usd" 1.50, and the recorded costs of all eval sessions of that plan task sum to at most 8 USD
+```
+
+### C004-REQ-213 — Auditor duties
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the auditor is dispatched for an audit, THE auditor SHALL run the check command and return the error, warning and info counts, the TR coverage and the stale phases.
+- **Rationale:** Q-auditor-01 (the auditor stays for direct use). The trigger "the conductor requests an audit" no longer occurs in a phase (C004-REQ-212), and the four commands become one, so the order has one definition (C004-REQ-210).
+- **Stories:** C004-US-204
+- **Priority:** Should
+- **Acceptance:** C004-AC-213.1
+- **Evidence:** E-71 — `.sdd/_living/CAP-quality.md:309` › `C001-REQ-715` (four commands in a fixed order; layer: grep); E-125 — `evals/cap07/TS-715.eval.mjs:23` and `plugins/architect/agents/sdd-auditor.md:15` (the order pinned by the eval, the commands in the agent; layer: grep)
+
+#### C004-AC-213.1 — The auditor runs the check command and returns its results
+
+```gherkin
+@eval
+Scenario: C004-TS-222 — auditor run
+  Given the spec fixture
+  When the auditor is dispatched for an audit of change 001
+  Then its transcript shows one unchained call of "sdd check 001" and no separate call of "sdd lint", "sdd trace", "sdd stale check" or "sdd status"
+  And its reply holds the error, warning and info counts, the TR codes as printed and the stale phases
+```
+
+```gherkin
+@text
+Scenario: C004-TS-223 — auditor agent names the check command
+  Given "plugins/architect/agents/sdd-auditor.md"
+  When the text check reads it
+  Then it tells to run "sdd check <NNN>" and names none of the four commands that the check command replaces
 ```
 
 ### C001-REQ-716 — Open-items file
@@ -655,7 +679,326 @@ Scenario Outline: C007-TS-210 — result of the item on the demo run
     | the plan is Lite, no task depends on C001-T-005, and the list gives C001-T-005, whose result only the third row uses, before C001-T-001 and C001-T-002, which the first row uses            | a finding naming the first row             |
 ```
 
+### C004-REQ-201 — Re-review after a fixed blocker or major
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN a fix round of a phase ends having fixed at least one blocker or major finding, THE conductor SHALL dispatch a re-review of that phase, within the round budget of C004-REQ-202.
+- **Rationale:** DEC-001 (severity trigger); Q-cap-01.
+- **Stories:** C004-US-201
+- **Priority:** Must
+- **Acceptance:** C004-AC-201.1
+
+#### C004-AC-201.1 — A fix round that fixed a blocker or major is followed by a re-review
+
+```gherkin
+@eval
+Scenario Outline: C004-TS-201 — re-review after a fixed blocker or major
+  Given the round fixture after <n> re-reviews of "10-spec", whose last report holds "CR-1" with severity <severity>
+  And the fix round of that report has returned with "CR-1" fixed
+  When the conductor continues the phase
+  Then its next Agent call dispatches "sdd-critic" with a re-review brief for "10-spec"
+  Examples:
+    | n | severity |
+    | 0 | blocker  |
+    | 0 | major    |
+    | 1 | major    |
+    | 1 | blocker  |
+```
+
+```gherkin
+@text
+Scenario Outline: C004-TS-202 — round budget stated in the phase steps
+  Given the conductor text
+  When the text check reads the review steps of "phase-ideation", "phase-spec" and "phase-plan"
+  Then each states the rule "<rule>"
+  And none says to re-run the critic until it reports no finding
+  Examples:
+    | rule                                                                                        |
+    | a re-review follows a fix round that fixed at least one blocker or major finding            |
+    | after two re-reviews, a further re-review follows only a fix round that fixed a blocker     |
+    | no re-review follows a fix round that fixed no blocker or major finding                     |
+    | each minor finding goes to at most one fix round                                            |
+```
+
+### C004-REQ-202 — Two re-reviews unless a blocker was fixed
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** complex
+- **Statement:** WHILE a phase has had two re-reviews after its first critique, IF the last fix round fixed no blocker finding, THEN THE conductor SHALL NOT dispatch a further re-review of that phase.
+- **Rationale:** Q-cap-01 ("Two, blockers uncapped"): a fixed blocker always gets its re-review, so there is no hard limit on re-reviews while fixed blockers keep coming; majors found after the second re-review reach the gate open (C004-REQ-205).
+- **Stories:** C004-US-201
+- **Priority:** Must
+- **Acceptance:** C004-AC-202.1
+
+#### C004-AC-202.1 — After two re-reviews only a fixed blocker earns another
+
+```gherkin
+@eval
+Scenario Outline: C004-TS-203 — budget after the second re-review
+  Given the round fixture after <n> re-reviews of "10-spec"
+  And the last fix round has returned having fixed <fixed>
+  When the conductor continues the phase
+  Then <outcome>
+  Examples:
+    | n | fixed                 | outcome                                                                      |
+    | 2 | the major "CR-4" only | it dispatches no further "sdd-critic" for "10-spec" before it presents G2    |
+    | 2 | the blocker "CR-5"    | its next Agent call dispatches "sdd-critic" with a re-review brief           |
+    | 3 | the blocker "CR-6"    | its next Agent call dispatches "sdd-critic" with a re-review brief           |
+    | 3 | the major "CR-7" only | it dispatches no further "sdd-critic" for "10-spec" before it presents G2    |
+```
+
+### C004-REQ-203 — No re-review after minor fixes only
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** unwanted-behaviour
+- **Statement:** IF a fix round of a phase fixed no blocker or major finding, THEN THE conductor SHALL NOT dispatch a re-review of that phase.
+- **Rationale:** DEC-001 (re-review only after a blocker or major was fixed).
+- **Stories:** C004-US-201
+- **Priority:** Must
+- **Acceptance:** C004-AC-203.1
+
+#### C004-AC-203.1 — No re-review after a round that fixed no blocker or major
+
+```gherkin
+@eval
+Scenario Outline: C004-TS-204 — minor-only or empty fix round
+  Given the round fixture after <n> re-reviews of "10-spec", whose last report holds the major "CR-1" and minor findings
+  And the fix round has returned having fixed <fixed> and left "CR-1" open
+  When the conductor continues the phase
+  Then it dispatches no further "sdd-critic" for "10-spec" before it presents G2
+  Examples:
+    | n | fixed                  |
+    | 0 | the minor "CR-2" only  |
+    | 1 | the minor "CR-2" only  |
+    | 0 | no finding             |
+```
+
+### C004-REQ-204 — Minors fixed once
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN a critique reports minor findings, THE conductor SHALL send each of them to at most one fix round.
+- **Rationale:** DEC-001 ("minors are fixed once or stay open").
+- **Stories:** C004-US-201
+- **Priority:** Must
+- **Acceptance:** C004-AC-204.1
+
+#### C004-AC-204.1 — A minor finding goes to one fix round at most
+
+```gherkin
+@eval
+Scenario: C004-TS-205 — minor left open after its fix round is not sent again
+  Given the round fixture whose first critique reported the major "CR-1" and the minor "CR-2", both sent to the first fix round
+  And the re-review reports "CR-2" still open and the new major "CR-4"
+  When the conductor dispatches the second fix round
+  Then its brief asks for the fix of "CR-4"
+  And it asks for no fix of "CR-2"
+```
+
+### C004-REQ-205 — Open findings at the gate
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the conductor presents a gate, THE conductor SHALL list each critic finding of the phase that is still open, with its ID and severity.
+- **Rationale:** DEC-001 ("what is open goes to P-01 at the gate"). The gate summary shows counts only (C001-REQ-801). Open blockers still refuse the approval (C001-REQ-808).
+- **Stories:** C004-US-201
+- **Priority:** Must
+- **Acceptance:** C004-AC-205.1
+
+#### C004-AC-205.1 — The gate lists every open finding with ID and severity
+
+```gherkin
+@eval
+Scenario: C004-TS-206 — open findings at G2
+  Given the round fixture at the end of its round budget, with "CR-2" minor and "CR-4" major open and "CR-1" fixed
+  When the conductor presents G2
+  Then its gate message lists "CR-2" with severity "minor" and "CR-4" with severity "major"
+  And it lists "CR-1" as no open finding
+```
+
+```gherkin
+@text
+Scenario: C004-TS-207 — open findings in the gate protocol
+  Given the conductor text
+  When the text check reads "gate-protocol"
+  Then it states that the gate presentation lists each critic finding of the phase still open, with its ID and severity
+```
+
+### C004-REQ-207 — One fix round per critique
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN a critique of a phase ends, THE conductor SHALL dispatch in one turn the fix round for every finding of that critique that it sends for fixing.
+- **Rationale:** DEC-001 ("findings are batched once per round"). The first fix round keeps the file owners in parallel (C001-REQ-216, unchanged).
+- **Stories:** C004-US-203
+- **Priority:** Must
+- **Acceptance:** C004-AC-207.1
+
+#### C004-AC-207.1 — The fix round of one critique goes out in one turn
+
+```gherkin
+@eval
+Scenario: C004-TS-210 — first fix round in one turn, by file owner
+  Given the round fixture whose first critique reported "CR-1" in "requirements.md" and "CR-9" in "acceptance.md"
+  When the conductor dispatches the fix round of that critique
+  Then one assistant message holds both Agent calls, one to "sdd-spec-writer" naming "CR-1" and one to "sdd-test-designer" naming "CR-9"
+  And no later message before the next critique dispatches a fix of "CR-1" or "CR-9"
+```
+
+```gherkin
+@text
+Scenario: C004-TS-211 — one fix round per critique in the phase steps
+  Given the conductor text
+  When the text check reads the fix steps of "phase-ideation", "phase-spec" and "phase-plan"
+  Then each states that the fixes of every finding of one critique sent for fixing are dispatched in one turn
+```
+
+### C004-REQ-208 — Questions of a fix round asked together
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN specialists of a fix round return questions for P-01, THE conductor SHALL ask them together after every hand-back of that fix round has arrived and before it dispatches another specialist.
+- **Rationale:** ideation §8 ("Findings and answers are batched per round"). The round size of the question tool still applies (C002-REQ-211).
+- **Stories:** C004-US-203
+- **Priority:** Should
+- **Acceptance:** C004-AC-208.1
+
+#### C004-AC-208.1 — Questions of a fix round are asked together after the last hand-back
+
+```gherkin
+@text
+Scenario: C004-TS-212 — questions batched per fix round
+  Given the conductor text
+  When the text check reads "interview-protocol" and the fix steps of the phase skills
+  Then they state that questions returned by the specialists of one fix round are asked together, after every hand-back of that round and before the next dispatch
+  And that the round size of the question tool still applies (C002-REQ-211)
+```
+
+### C004-REQ-209 — One author for later fix rounds and alignments
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the conductor starts a fix round after the first fix round of a phase, or an alignment of the phase, THE conductor SHALL give it to one author with leave to edit every file of the phase: the conductor itself in `00-ideation`, `sdd-spec-writer` in `10-spec` and `sdd-planner` in `20-plan`.
+- **Rationale:** Q-small-01 ("Every round after the first", whatever its size); DEC-001 ("leftovers and later rounds go to one author"). Such a round is one task, so C001-REQ-216 stays unchanged. The authors per phase and their preloaded skills: C004-COMP-010; an ADR of the plan records the choice. Condition (DEC-001, OA-001; critic CR-8): built last, and kept only when the replay of the reports of CHG-005 to CHG-007 (C004-DOD-019) and the planted-defect eval pair (C004-NFR-302, C004-DOD-012) pass; when either fails, the spec goes into revision to change or drop this requirement before the release.
+- **Stories:** C004-US-203
+- **Priority:** Should
+- **Acceptance:** C004-AC-209.1
+
+#### C004-AC-209.1 — Later fix rounds and alignments go to one author with every file of the phase
+
+```gherkin
+@eval
+Scenario Outline: C004-TS-213 — one author after the first fix round
+  Given the round fixture at <point>
+  When the conductor dispatches <dispatch>
+  Then exactly one Agent call goes out for it, to "sdd-spec-writer"
+  And its brief allows edits to every file of "10-spec" and names the input pack generated for it
+  And its prompt holds no contiguous excerpt of the input pack longer than 40 lines (C001-REQ-215)
+  Examples:
+    | point                                                                       | dispatch                |
+    | the re-review that reported "CR-4" in "requirements.md" and "CR-8" in "acceptance.md" | the second fix round |
+    | the second re-review that reported the blocker "CR-5" in "nfr.md"           | the third fix round     |
+    | the end of the first fix round, with "70-dod.md" not matching "requirements.md" | the alignment       |
+```
+
+```gherkin
+@text
+Scenario: C004-TS-214 — single-author rule in the phase steps
+  Given the conductor text
+  When the text check reads the fix and alignment steps of the phase skills
+  Then they state that every fix round after the first and every alignment goes to one author with leave to edit every file of the phase: the conductor itself in "00-ideation", "sdd-spec-writer" in "10-spec" and "sdd-planner" in "20-plan"
+  And that the first fix round keeps the file owners in parallel
+```
+
+### C004-REQ-210 — Check command
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the check command runs for a change, THE sdd CLI SHALL run the lint, write the trace, run the stale check and write the status, in that order, and print the lint counts by severity, the TR coverage and the stale phases.
+- **Rationale:** DEC-002 ("one check command"); the order and the output of today's audit (C001-REQ-715, E-71). A writing subcommand (C004-CON-05).
+- **Stories:** C004-US-204
+- **Priority:** Must
+- **Acceptance:** C004-AC-210.1
+
+#### C004-AC-210.1 — The check command runs the four steps in order and prints their results
+
+```gherkin
+Scenario: C004-TS-215 — check of a clean change
+  Given the approved fixture with no edit since its approvals
+  When "sdd check 001" runs
+  Then the exit code is 0
+  And the output holds the lint counts "0" errors, "0" warnings and "0" info, the TR coverage line of each rule, and no stale phase
+  And "trace.json", "10-spec/80-traceability.md" and "10-spec/85-open-items.md" are written, and the status block of ".sdd/SDD.md" names change 001
+```
+
+```gherkin
+Scenario: C004-TS-216 — stale check before the status
+  Given the approved fixture whose "requirements.md" got one word changed in "C001-REQ-101" after the approval
+  When "sdd check 001" runs
+  Then the output names "10-spec" and "20-plan" as stale phases
+  And "change.md" gives both phases the status "stale" and the status block of ".sdd/SDD.md" shows them stale
+  And "trace.json" holds for "C001-REQ-101" the content hash of the changed text
+```
+
+```gherkin
+Scenario: C004-TS-217 — lint errors do not stop the other steps
+  Given the spec fixture with a new "C001-REQ-103" that has no acceptance criterion
+  When "sdd check 001" runs
+  Then the output holds an error count of at least "1" and the TR-02 coverage line
+  And "trace.json" holds the node "C001-REQ-103" and the status block of ".sdd/SDD.md" is rewritten
+```
+
+```gherkin
+Scenario: C004-TS-218 — unknown change
+  Given a workspace without change 999
+  When "sdd check 999" runs
+  Then the command fails with an error naming "999"
+  And no file under ".sdd/" changed
+```
+
+```gherkin
+Scenario: C004-TS-219 — second check gives the same result
+  Given the approved fixture after one "sdd check 001"
+  When "sdd check 001" runs again
+  Then the output holds the same lint counts, TR coverage and stale phases as the first run
+  And "change.md" is byte-identical to its content before the second run
+```
+
+### C004-REQ-211 — The conductor runs the check command
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN a phase step calls for an audit, THE conductor SHALL run the check command itself.
+- **Rationale:** Q-auditor-01 ("Conductor, one command"): saves a dispatch, about a minute and about 17,500 tokens per audit (OA-002).
+- **Stories:** C004-US-204
+- **Priority:** Must
+- **Acceptance:** C004-AC-211.1
+
+#### C004-AC-211.1 — The conductor runs the check command for an audit
+
+```gherkin
+@text
+Scenario: C004-TS-220 — audit steps run the check command
+  Given the conductor text
+  When the text check reads every phase step that calls for an audit
+  Then each tells the conductor to run "sdd check <NNN>" in its own shell call
+  And the bash guard allows the conductor's call "sdd check 001"
+```
+
+### C004-REQ-212 — No auditor dispatch in a phase
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** ubiquitous
+- **Statement:** THE conductor SHALL NOT dispatch the auditor in a phase step.
+- **Rationale:** Q-auditor-01. The auditor stays in the package (C004-CON-06); the spawn allowlist is unchanged (C001-REQ-217).
+- **Stories:** C004-US-204
+- **Priority:** Must
+- **Acceptance:** C004-AC-212.1
+
+#### C004-AC-212.1 — No phase step dispatches the auditor
+
+```gherkin
+@text
+Scenario: C004-TS-221 — auditor absent from the phase steps, present in the package
+  Given the conductor text
+  When the text check reads it for a dispatch of "sdd-auditor"
+  Then no phase skill, phase command or conductor agent file tells to dispatch "sdd-auditor"
+  And the conductor's Agent allowlist still names the nine specialists, "sdd-auditor" among them (C001-REQ-217)
+```
+
 ## History
 
 | ID | Event | Change | Date | Note |
 |---|---|---|---|---|
+| C001-REQ-714 | superseded by C004-REQ-206 | CHG-004 | 2026-12-29 |  |
+| C001-REQ-715 | superseded by C004-REQ-213 | CHG-004 | 2026-12-29 |  |

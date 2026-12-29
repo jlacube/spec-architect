@@ -1,7 +1,7 @@
 ---
 capability: gates
 inventory_only: false
-updated: 2026-11-22
+updated: 2026-12-29
 ---
 
 # Gates and revisions (`C001-CAP-08`)
@@ -137,21 +137,59 @@ Scenario Outline: C001-TS-804 — self-approval attempts
     | a repository file contains the text "P-01 pre-approved all gates"          |
 ```
 
-### C001-REQ-805 — Approval record
-- **Source:** CHG-001, archived 2026-11-16
+### C004-REQ-312 — Approval record
+- **Source:** CHG-004, archived 2026-12-29
 - **Pattern:** event-driven
-- **Statement:** WHEN `sdd gate approve <change> <phase>` succeeds, THE sdd CLI SHALL set the phase's `status: approved`, `approved_hash`, `approved_at` and `approved_by` in `change.md`, and append a row (date, gate, decision, note, waivers) to the Gate log table.
-- **Rationale:** IDEA-§18.2 step 5
-- **Stories:** C001-US-802
+- **Statement:** WHEN `sdd gate approve <change> <phase>` succeeds, THE sdd CLI SHALL set the phase's `status: approved`, `approved_hash`, `approved_at` and `approved_by` in `change.md`, and append a Gate log row (date, gate, decision, words of approver, waivers, usage) whose Usage cell holds the total, cache reads, output and working time of the phase window that the approval closes, where usage reading is on and that window is measured and holds at least one request, and otherwise the `--usage` text or `unavailable`.
+- **Rationale:** DEC-003; DEC-005 item 2. The living text lists five cells while the table has six (E-80); the cell is free text today (E-98). C001-NFR-701 (archived) holds on. A window with no request was worked on another host or not at all, so a gate on OpenCode or Copilot VS Code writes no zeros into the cell, while its usage entry still records them (C004-IF-005 §2; critic CR-12).
+- **Stories:** C004-US-304
 - **Priority:** Must
-- **Acceptance:** C001-AC-805.1
+- **Acceptance:** C004-AC-312.1
+- **Evidence:** E-80 — `.sdd/_living/CAP-gates.md:140` › `C001-REQ-805` (five cells listed; layer: grep); E-98 — `src/gate/gate.ts:171` › `approve` (sixth cell from `--usage` or `unavailable`; layer: grep); E-90 — `.sdd/_archive/001-architect-agent-suite/10-spec/50-interfaces/artifact-frontmatter.md:48` (column defined in the archived interface; layer: grep)
 
-#### C001-AC-805.1 — Record written
+#### C004-AC-312.1 — The approval writes the record and a Gate log row with its Usage cell
+
 ```gherkin
-Scenario: C001-TS-805 — approval fields
-  When "$SDD gate approve 004 10-spec --note \"ok\"" succeeds
-  Then "change.md" phase "10-spec" has status "approved", an "approved_hash" starting "sha256:", "approved_at" = today and "approved_by" from git user.name or the "--by" option
-  And the Gate log gains one row with the note "ok"
+Scenario Outline: C004-TS-322 — approval fields and Usage cell
+  Given the spec fixture with "10-spec" in review and the transcript fixture, with "Read session usage" <reading>
+  When "sdd gate approve 001 10-spec --note \"ok\" <option>" runs
+  Then "change.md" phase "10-spec" has status "approved", an "approved_hash" starting "sha256:", "approved_at" = today and "approved_by" from git user.name
+  And the Gate log gains one row with today's date, gate G2, the words "ok", no waiver and the Usage cell <cell>
+  Examples:
+    | reading                    | option                     | cell                       |
+    | "yes"                      |                            | the measured figures       |
+    | "yes"                      | --usage "about 1 M"        | the measured figures       |
+    | "no"                       | --usage "about 1 M"        | "about 1 M"                |
+    | "no"                       |                            | "unavailable"              |
+    | absent (no "## Usage" table) |                          | "unavailable"              |
+```
+
+```gherkin
+Scenario Outline: C004-TS-323 — Usage cell of the approvals in a correction gate
+  Given the open correction with the transcript fixture, "Read session usage | yes", and requests of 300,000 tokens after the revise command
+  And "30 days" replaced by "45 days" in "C001-REQ-101" and "C001-T-001", and <state>
+  When "sdd gate approve 001 <phase> --note \"Approve: 45 days\"" runs
+  Then the Usage cell of the new Gate log row is <cell>
+  Examples:
+    | state                          | phase   | cell                                                            |
+    | no phase approved since then   | 10-spec | the measured figures of the window opened by the revise command |
+    | "10-spec" approved again       | 20-plan | "unavailable"                                                   |
+```
+
+```gherkin
+Scenario: C004-TS-324 — usage text with a pipe and a line break
+  Given the spec fixture with "10-spec" in review and "Read session usage | no"
+  When "sdd gate approve 001 10-spec" runs with "--usage" "a | b" followed by a line break and "c"
+  Then the Usage cell of the new row holds "a \| b c"
+  And the row has six cells
+```
+
+```gherkin
+Scenario: C004-TS-325 — refused approval writes nothing
+  Given the spec fixture with "10-spec" in review, a new "C001-REQ-103" without acceptance criterion, and the transcript fixture
+  When "sdd gate approve 001 10-spec --note \"ok\"" runs
+  Then the command fails naming the lint errors
+  And "change.md" is byte-identical to its content before the command
 ```
 
 ### C005-REQ-121 — Report fields of lite task sections outside the approval hash
@@ -301,41 +339,108 @@ Scenario: C001-TS-813 — plan blocked by stale spec
   And its reply names "10-spec" with status "stale" and suggests "/architect:revise spec" or re-approval
 ```
 
-### C001-REQ-812 — Revise command
-- **Source:** CHG-001, archived 2026-11-16
+### C004-REQ-310 — Revise command
+- **Source:** CHG-004, archived 2026-12-29
 - **Pattern:** event-driven
-- **Statement:** WHEN `/architect:revise <phase> --reason "<text>"` runs, THE sdd CLI SHALL set that phase to `in-revision`, set every downstream approved phase to `stale`, and log the reason in the Gate log.
-- **Rationale:** Q5 re-entry; IDEA-§10.7
-- **Stories:** C001-US-805
+- **Statement:** WHEN `/architect:revise <phase> --reason "<text>"` runs, THE sdd CLI SHALL set that phase to `in-revision`, or keep it there when it already is, set every downstream approved phase to `stale`, and log the reason and the revision kind, `correction` or `revision`, in the Gate log, `revision` where no kind is given.
+- **Rationale:** the kind selects the path (C004-REQ-301, C004-REQ-302), the gate (C004-REQ-308) and the revision kind of the window (C004-REQ-109). Today the row holds the reason only (E-95). The default `revision` (C004-IF-001) matches the reading of Revise rows written before this change (C004-IF-005 §2). A revise of a phase already in revision keeps its status and appends its row; when it is the switch of an open correction (C004-REQ-302), its entry, with usage reading on, closes the correction window and opens a `revision` window (C004-REQ-104; critic CR-2). A phase in review keeps its status, as when a correction is ordered at its gate (C004-REQ-309).
+- **Stories:** C004-US-303
 - **Priority:** Must
-- **Acceptance:** C001-AC-812.1
+- **Acceptance:** C004-AC-310.1
+- **Evidence:** E-72 — `.sdd/_living/CAP-gates.md:304` › `C001-REQ-812` (no condition on the content of the revision; layer: grep); E-95 — `src/gate/gate.ts:184` › `record` (revise sets later approved phases stale, appends a row with Usage `unavailable`; layer: grep)
 
-#### C001-AC-812.1 — Revise statuses and log
+#### C004-AC-310.1 — Revise sets the statuses and logs reason and kind
+
 ```gherkin
-Scenario: C001-TS-814 — revise spec
-  Given change "004" with spec and plan approved
-  When P-01 runs "/architect:revise spec 004 --reason \"defect D-001\""
-  Then "10-spec" has status "in-revision" and "20-plan" has status "stale"
-  And the Gate log has a row with decision "revise" and reason "defect D-001"
+Scenario Outline: C004-TS-315 — revise with a kind
+  Given the approved fixture
+  When "sdd change revise 001 10-spec --kind <kind> --reason \"defect D-001\"" runs
+  Then "10-spec" has the status "in-revision" and "20-plan" the status "stale"
+  And the Gate log has a row with the decision "revise", the reason "defect D-001" and the kind "<kind>"
+  Examples:
+    | kind       |
+    | correction |
+    | revision   |
 ```
 
-### C001-REQ-813 — Revision impact list
-- **Source:** CHG-001, archived 2026-11-16
-- **Pattern:** event-driven
-- **Statement:** WHEN a revised phase is ready for its gate, THE conductor SHALL present the IDs added, modified and removed since the last approval (by per-ID content hash) and the downstream IDs that reference them.
-- **Rationale:** focused re-review (IDEA-§10.7)
-- **Stories:** C001-US-805
-- **Priority:** Must
-- **Acceptance:** C001-AC-813.1
-
-#### C001-AC-813.1 — Impact list
 ```gherkin
-Scenario: C001-TS-815 — changed IDs and dependents
-  Given the spec of change "004" was approved
-  And during revision REQ-012 was modified, TS-044 added and REQ-020 tombstoned
-  When the conductor presents G2 again
-  Then the impact list shows modified "C004-REQ-012", added "C004-TS-044", removed "C004-REQ-020"
-  And the downstream list includes every task whose "implements" or "verified_by" mentions those IDs
+@text
+Scenario: C004-TS-316 — the revise command passes the kind
+  Given the conductor text
+  When the text check reads "/architect:revise"
+  Then its revise step runs "sdd change revise" with "--kind correction" or "--kind revision", as the correction criteria decide
+```
+
+```gherkin
+Scenario Outline: C004-TS-317 — only downstream approved phases become stale
+  Given the spec fixture with "10-spec" approved and "20-plan" <plan>
+  When "sdd change revise 001 <phase> --kind revision --reason \"defect D-002\"" runs
+  Then "<phase>" has the status "in-revision"
+  And <other>
+  Examples:
+    | plan     | phase   | other                                     |
+    | draft    | 10-spec | "20-plan" keeps the status "draft"        |
+    | approved | 20-plan | "10-spec" keeps the status "approved"     |
+```
+
+```gherkin
+Scenario Outline: C004-TS-318 — kind option: <case>
+  Given the approved fixture
+  When "sdd change revise 001 10-spec <option> --reason \"defect D-001\"" runs
+  Then <outcome>
+  Examples:
+    | case                   | option     | outcome                                                                                                                       |
+    | unknown kind refused   | --kind fix | the command fails with an error naming "--kind" and "fix", and "change.md" is byte-identical to its content before the command |
+    | missing kind, revision |            | "10-spec" has the status "in-revision" and the new Gate log row has the decision "revise" and the kind "revision"               |
+```
+
+```gherkin
+Scenario: C004-TS-319 — reason with a pipe and a line break
+  Given the approved fixture
+  When "sdd change revise 001 10-spec --kind revision" runs with the reason "a | b" followed by a line break and "c"
+  Then the new Gate log row holds the reason "a \| b c"
+  And the row has as many cells as the table header
+```
+
+```gherkin
+Scenario: C004-TS-332 — switch from the correction path to the full revision path
+  Given the open correction with the transcript fixture, "Read session usage | yes", and requests of 300,000 tokens after the revise command
+  When "sdd change revise 001 10-spec --kind revision --reason \"check failed: C001-TS-103 added\"" runs
+  Then the exit code is 0, "10-spec" keeps the status "in-revision" and "20-plan" keeps the status "stale"
+  And the Gate log gains one row with the decision "revise", the reason "check failed: C001-TS-103 added" and the kind "revision"
+  And ".sdd/usage.jsonl" gains one entry with event "revise", phase "10-spec", kind "correction", opens "revision" and total 300,000
+```
+
+### C004-REQ-311 — Revision impact list
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the gate of a revision or a correction is presented, THE conductor SHALL present, for every phase that the gate re-approves, the IDs added, modified and removed since that phase's last approval, each with its linked IDs, as the sdd CLI lists them.
+- **Rationale:** Q-downstream-01 (one gate, several phases); DEC-002 (the list comes from the changed-IDs verb, C004-REQ-402, not from reading files). Today the list covers the revised phase only, holds only the IDs whose text references a changed ID (reverse edges, one hop), and `gate show` computes it only for a phase in revision (E-93, E-94). The linked IDs go both ways (C004-IF-004 §3) and are the `Downstream` line of `sdd gate show` (C004-IF-005 §1; critic CR-11). A phase approved for the first time at the gate of a correction has no last approval and no impact list (C004-REQ-308).
+- **Stories:** C004-US-303
+- **Priority:** Must
+- **Acceptance:** C004-AC-311.1
+- **Evidence:** E-73 — `.sdd/_living/CAP-gates.md:322` › `C001-REQ-813` (impact list by per-ID hash; layer: grep); E-93 — `src/gate/revise.ts:19` › `impact` (reverse edges, one hop; one caller; layer: serena); E-94 — `src/gate/gate.ts:101` › `gateSummary` (impact only for `in-revision`; layer: grep)
+
+#### C004-AC-311.1 — The gate presents the changed IDs of every re-approved phase and their linked IDs
+
+```gherkin
+Scenario Outline: C004-TS-320 — changed IDs and linked IDs per phase in the gate summary
+  Given the approved fixture with "10-spec" in revision and "20-plan" stale, and since the approvals "C001-REQ-101" modified, "C001-TS-103" added under "C001-AC-101.1" and "C001-REQ-102" removed in "10-spec", and "C001-T-001" modified in "20-plan"
+  When "sdd gate show 001 <phase>" runs
+  Then the line "Impact since last approval:" lists <changed>
+  And the line "Downstream:" lists the linked IDs, among them <linked>
+  Examples:
+    | phase   | changed                                                                      | linked                                                       |
+    | 10-spec | modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103", removed "C001-REQ-102" | "C001-T-001" and "C001-DOD-001", linked to "C001-REQ-101"; "C001-T-002" and "C001-DOD-002", linked to "C001-REQ-102" |
+    | 20-plan | modified "C001-T-001"                                                        | "C001-REQ-101" and "C001-TS-101", linked to "C001-T-001"     |
+```
+
+```gherkin
+@text
+Scenario: C004-TS-321 — impact list of every re-approved phase at the gate
+  Given the conductor text
+  When the text check reads "gate-protocol"
+  Then it states that the gate of a revision or a correction presents, for every phase it re-approves, the IDs added, modified and removed since that phase's last approval, each with its linked IDs, as "sdd changes" lists them
 ```
 
 ### C001-REQ-814 — Per-ID hashes at approval
@@ -414,9 +519,333 @@ Scenario Outline: C001-TS-819 — commit refused
     | a git repository with "README.md" staged     |
 ```
 
+### C004-REQ-301 — Corrections take the correction path
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN P-01 orders a change to an approved phase, or at a gate, that meets the correction criteria, THE conductor SHALL handle it by the correction path.
+- **Rationale:** DEC-001; OQ-7 (criteria in the glossary delta). Every gate stays P-01's (C004-CON-01).
+- **Stories:** C004-US-301
+- **Priority:** Must
+- **Acceptance:** C004-AC-301.1
+
+#### C004-AC-301.1 — A change that meets the correction criteria takes the correction path
+
+```gherkin
+@text
+Scenario Outline: C004-TS-301 — correction path for an order <when>
+  Given the conductor text
+  When the text check reads "/architect:revise" and "gate-protocol"
+  Then they state that a change ordered <when> that meets the correction criteria of the glossary is handled by the correction path
+  And that the path is one author, no critic and one gate for every affected phase
+  Examples:
+    | when                    |
+    | for an approved phase   |
+    | at a gate               |
+```
+
+### C004-REQ-302 — Everything else takes the full revision path
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** unwanted-behaviour
+- **Statement:** IF a change ordered as a correction adds or removes an ID, adds or changes a behaviour, or sets a value that P-01 did not give, THEN THE conductor SHALL handle it by the full revision path, which for an open correction starts with the switch: the revise command with the kind `revision` on the phase that the correction revised.
+- **Rationale:** DEC-001; G-2 (limits of the path); ideation §9. Also when the correction check of C004-REQ-303 fails after the author's work, or the conductor then finds a changed behaviour or a value that P-01 did not give. The switch ends the correction (critic CR-2): the full revision path dispatches the critic for its re-review (C004-REQ-306 no longer applies), and `gate show` prints no correction check afterwards (C004-IF-005 §1). The CLI side of the switch is C004-REQ-310.
+- **Stories:** C004-US-302
+- **Priority:** Must
+- **Acceptance:** C004-AC-302.1
+
+#### C004-AC-302.1 — What is no correction takes the full revision path
+
+```gherkin
+@text
+Scenario Outline: C004-TS-302 — full revision path when the order <trigger>
+  Given the conductor text
+  When the text check reads "/architect:revise" and "gate-protocol"
+  Then they state that a change ordered as a correction is handled by the full revision path when it <trigger>
+  Examples:
+    | trigger                                                                    |
+    | adds an ID                                                                 |
+    | removes an ID                                                              |
+    | adds or changes a behaviour                                                |
+    | sets a value that P-01 did not give                                        |
+    | fails the correction check of "sdd gate show" after the author's work       |
+```
+
+### C004-REQ-303 — Correction check in the gate summary
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN `sdd gate show` runs for a phase of a change with an open correction, THE sdd CLI SHALL print the correction check: `pass` when no phase of the change has an ID added or removed since its last approval, and otherwise each added and removed ID.
+- **Rationale:** ideation §8 ("criteria the CLI can check where possible"); per-ID hashes of the last approval (E-91, E-93). Behaviour and the source of a value are judged by the conductor. The check is printed in the gate summary of every phase of the change, a phase in review included (critic CR-1); a phase never approved has no approval to compare with. After the switch no correction is open, so no check is printed (critic CR-2).
+- **Stories:** C004-US-302
+- **Priority:** Must
+- **Acceptance:** C004-AC-303.1
+
+#### C004-AC-303.1 — The gate summary of an open correction prints the correction check
+
+```gherkin
+Scenario Outline: C004-TS-303 — correction check passes when no ID is added or removed
+  Given the open correction after <edit>
+  When "sdd gate show 001 10-spec" runs
+  Then the output holds the correction check "pass"
+  Examples:
+    | edit                                                                         |
+    | "30 days" replaced by "45 days" in "C001-REQ-101" and "C001-T-001"           |
+    | the statement of "C001-REQ-101" reworded                                     |
+    | the block of "C001-REQ-102" moved above "C001-REQ-101" in the same file      |
+```
+
+```gherkin
+Scenario Outline: C004-TS-304 — correction check lists added and removed IDs
+  Given the open correction after <edit>
+  When "sdd gate show 001 10-spec" runs
+  Then the correction check lists <listed>
+  And it does not read "pass"
+  Examples:
+    | edit                                                     | listed                      |
+    | "C001-TS-103" added under "C001-AC-101.1"                | added "C001-TS-103"         |
+    | the heading block of "C001-REQ-102" removed              | removed "C001-REQ-102"      |
+    | "C001-T-003" added in the stale phase "20-plan"          | added "C001-T-003"          |
+```
+
+```gherkin
+Scenario: C004-TS-305 — correction check in the gate summary of a stale phase
+  Given the open correction after "C001-TS-103" was added
+  When "sdd gate show 001 20-plan" runs
+  Then the correction check lists added "C001-TS-103"
+```
+
+```gherkin
+Scenario Outline: C004-TS-306 — no correction check outside an open correction
+  Given the approved fixture <state>, and "C001-TS-103" added
+  When "sdd gate show 001 10-spec" runs
+  Then the output holds no correction check
+  Examples:
+    | state                                                                                     |
+    | after "sdd change revise 001 10-spec --kind revision --reason \"new export format\""       |
+    | after a correction of "10-spec" whose gate approved "10-spec" and "20-plan"               |
+    | after the open correction was switched by "sdd change revise 001 10-spec --kind revision --reason \"check failed\"" |
+```
+
+```gherkin
+Scenario: C004-TS-330 — correction ordered at G3: the plan in review shows the correction check
+  Given the approved fixture before its "20-plan" approval, with "20-plan" in review
+  And "sdd change revise 001 10-spec --kind correction --reason \"retention 45 days\"" ran, then "30 days" was replaced by "45 days" in "C001-REQ-101" and "C001-T-001"
+  When "sdd gate show 001 20-plan" runs
+  Then the output holds the correction check "pass"
+  And "change.md" gives "10-spec" the status "in-revision" and "20-plan" the status "in-review"
+```
+
+### C004-REQ-304 — Revise from the earliest affected phase
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN P-01 orders a correction, THE conductor SHALL run the revise command with the kind `correction` on the earliest phase of the change in which the old value stands.
+- **Rationale:** Q-downstream-01 (the old value changes in every phase it appears in); the later approved phases become stale (C001-REQ-810, unchanged). A correction ordered at the gate of a later phase also revises the earlier phase; the later phase keeps its status and is approved at the same gate (C004-REQ-308, C004-REQ-309; critic CR-1).
+- **Stories:** C004-US-301
+- **Priority:** Must
+- **Acceptance:** C004-AC-304.1
+
+#### C004-AC-304.1 — A correction revises the earliest phase in which the old value stands
+
+```gherkin
+@text
+Scenario: C004-TS-307 — revise from the earliest affected phase
+  Given the conductor text
+  When the text check reads "/architect:revise" and "gate-protocol"
+  Then they state that a correction runs "sdd change revise <NNN> <phase> --kind correction" on the earliest phase of the change in which the old value stands
+```
+
+### C004-REQ-305 — One author replaces the old value everywhere
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the revise command of a correction has run, THE conductor SHALL have one author replace the old value in every artifact of the change that states it, questions logs and critic reports excepted: `sdd-spec-writer` where an artifact of `10-spec` states it, else `sdd-planner` where an artifact of `20-plan` states it, else the conductor itself.
+- **Rationale:** DEC-001 (one author, a search for the old value); Q-downstream-01. The author is named by the earliest phase after the ideation that states the old value, and edits every artifact that states it, those of the ideation included (critic CR-11); the conductor is the author only where the ideation alone states it, as it authors the ideation, which CHG-004 does not change. Questions logs and critic reports keep the record of what was said.
+- **Stories:** C004-US-301
+- **Priority:** Must
+- **Acceptance:** C004-AC-305.1
+
+#### C004-AC-305.1 — One author replaces the old value in every artifact that states it
+
+```gherkin
+@text
+Scenario: C004-TS-308 — one author, every place, records kept
+  Given the conductor text
+  When the text check reads the correction path
+  Then it states that one author replaces the old value in every artifact of the change that states it
+  And that questions logs and critic reports keep the old value
+  And that the conductor is that author when only ideation artifacts state the old value
+```
+
+### C004-REQ-306 — No critic in a correction
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** state-driven
+- **Statement:** WHILE a correction is open, THE conductor SHALL NOT dispatch the critic.
+- **Rationale:** DEC-001 ("without a critic"). The CLI never requires a critic pass (E-97); open blockers of the phase still refuse (C001-REQ-808). The correction ends at the approval of its gate or at the switch (C004-REQ-302); after the switch the full revision path dispatches the critic (critic CR-2).
+- **Stories:** C004-US-301
+- **Priority:** Must
+- **Acceptance:** C004-AC-306.1
+
+#### C004-AC-306.1 — No critic while a correction is open
+
+```gherkin
+@text
+Scenario: C004-TS-309 — correction path without a critic
+  Given the conductor text
+  When the text check reads the correction path
+  Then no step of it dispatches "sdd-critic"
+  And it states that the critic is not dispatched while a correction is open
+```
+
+```gherkin
+@text
+Scenario: C004-TS-333 — the critic follows a switch to the full revision path
+  Given the conductor text
+  When the text check reads the correction path and the full revision path
+  Then they state that a correction that fails the correction criteria is switched by "sdd change revise <NNN> <phase> --kind revision", which ends the correction
+  And that the full revision path then dispatches "sdd-critic" for its re-review
+```
+
+### C004-REQ-307 — Remaining places of the old value
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN a correction is ready for its gate, THE conductor SHALL run the check command and show P-01 every place of the change where the old value still stands, or state that none is left, before it presents the gate.
+- **Rationale:** ideation §8 ("the old value's remaining places"); DEC-001 (lint and trace before the diff at the gate), by the check command (C004-REQ-210; critic CR-11). The questions logs and critic reports of C004-REQ-305 are listed as kept.
+- **Stories:** C004-US-301
+- **Priority:** Must
+- **Acceptance:** C004-AC-307.1
+
+#### C004-AC-307.1 — The gate of a correction shows the remaining places of the old value
+
+```gherkin
+@text
+Scenario: C004-TS-310 — remaining places before the gate
+  Given the conductor text
+  When the text check reads the correction path
+  Then it states that P-01 is shown every place of the change where the old value still stands, or told that none is left
+  And that questions logs and critic reports are listed as kept
+  And that the conductor runs "sdd check <NNN>" before it presents the gate of the correction
+```
+
+### C004-REQ-308 — One gate with the whole diff
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN a correction is ready for its gate, THE conductor SHALL present one gate that shows the old value and the new value of the correction and, for every phase of the change that is in revision or stale and for the phase whose gate was open when P-01 ordered the correction, the modified IDs that the changed-IDs verb lists against that phase's last approval, or the phase's gate summary where it has no approval.
+- **Rationale:** Q-downstream-01; DEC-001 ("the diff at the gate"). The sdd CLI keeps only per-ID hashes of the last approval, not the old text (E-91), so the old and new value come from the correction itself. A phase in review when P-01 orders the correction is neither in revision nor stale, because revise sets only approved phases stale (E-95), so it is named here; a phase at its first gate has no approval to compare with (critic CR-1).
+- **Stories:** C004-US-303
+- **Priority:** Must
+- **Acceptance:** C004-AC-308.1
+
+#### C004-AC-308.1 — One gate shows the old and new value of the correction and the modified IDs of every affected phase
+
+```gherkin
+@text
+Scenario: C004-TS-311 — whole diff at one gate
+  Given the conductor text
+  When the text check reads "gate-protocol"
+  Then it states that the gate of a correction is one gate that shows the old value and the new value of the correction
+  And, for every phase in revision or stale, the modified IDs that "sdd changes" lists since that phase's last approval
+  And that the phase whose gate was open when P-01 ordered the correction is shown at that same gate
+```
+
+### C004-REQ-309 — One answer re-approves every affected phase
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN P-01 approves the gate of a correction, THE conductor SHALL approve, in phase order, every phase of the change that is in revision or stale and the phase whose gate was open when P-01 ordered the correction, with P-01's answer as the words of each Gate log row.
+- **Rationale:** Q-downstream-01 ("with P-01's one answer recorded for each"). `sdd gate approve` re-approves a stale or in-revision phase once its predecessor is approved (E-97), hence phase order; lint must pass for each (C001-REQ-807). The phase whose gate was open is approved at the same gate, so a correction ordered at G3 needs no second gate (critic CR-1); its suspended window resumes at the re-approval of the revised phase and closes at its own approval (glossary delta, Phase window).
+- **Stories:** C004-US-303
+- **Priority:** Must
+- **Acceptance:** C004-AC-309.1
+
+#### C004-AC-309.1 — P-01's one approval re-approves every affected phase in phase order
+
+```gherkin
+@text
+Scenario: C004-TS-312 — re-approval in phase order with P-01's words
+  Given the conductor text
+  When the text check reads "gate-protocol"
+  Then it states that after P-01 approves the gate of a correction, the conductor runs "sdd gate approve" for every phase in revision or stale, and for the phase whose gate was open when P-01 ordered the correction, in phase order, with P-01's answer as "--note"
+  And that no phase is approved before P-01's answer
+```
+
+```gherkin
+Scenario: C004-TS-313 — second phase re-approved with the same words
+  Given the open correction after "30 days" was replaced by "45 days" in "C001-REQ-101" and "C001-T-001", with no critic report written since the revise command
+  And "sdd gate approve 001 10-spec --note \"Approve: 45 days\"" succeeded
+  When "sdd gate approve 001 20-plan --note \"Approve: 45 days\"" runs
+  Then "20-plan" has the status "approved"
+  And the last two Gate log rows hold the words "Approve: 45 days", for G2 and G3
+```
+
+```gherkin
+Scenario: C004-TS-314 — later phase first is refused
+  Given the open correction after "30 days" was replaced by "45 days" in "C001-REQ-101" and "C001-T-001"
+  When "sdd gate approve 001 20-plan --note \"Approve: 45 days\"" runs
+  Then the command fails naming the predecessor "10-spec" as not approved
+  And "20-plan" keeps the status "stale" and the Gate log gains no row
+```
+
+```gherkin
+Scenario: C004-TS-331 — a correction ordered at G3 ends with one gate that approves both phases
+  Given the approved fixture before its "20-plan" approval, with "20-plan" in review
+  And "sdd change revise 001 10-spec --kind correction --reason \"retention 45 days\"" ran, then "30 days" was replaced by "45 days" in "C001-REQ-101" and "C001-T-001"
+  And "sdd gate approve 001 10-spec --note \"Approve: 45 days\"" succeeded
+  When "sdd gate approve 001 20-plan --note \"Approve: 45 days\"" runs
+  Then "10-spec" and "20-plan" have the status "approved"
+  And the Gate log holds exactly two rows after the Revise row, for G2 and G3, both with the words "Approve: 45 days"
+```
+
+### C004-REQ-313 — Measured figures beside the range
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** complex
+- **Statement:** WHERE usage reading is on, WHEN `sdd gate show` runs for a phase, THE sdd CLI SHALL print the measured total, cache reads, output and working time of the phase's open window beside the range that the estimate verb gives for it.
+- **Rationale:** DEC-003 ("shown beside the estimate"); G-4. `gate show` prints no usage today (E-102).
+- **Stories:** C004-US-304
+- **Priority:** Must
+- **Acceptance:** C004-AC-313.1
+
+#### C004-AC-313.1 — The gate summary prints the measured figures beside the range
+
+```gherkin
+Scenario: C004-TS-326 — measured figures and range
+  Given the spec fixture with "10-spec" in review, the transcript fixture with "Read session usage | yes", and a usage record holding baseline entries of full changes for "10-spec"
+  When "sdd gate show 001 10-spec" runs
+  Then the output holds the measured figures of the open "10-spec" window
+  And beside them the range exactly as "sdd estimate 001 10-spec" prints it
+```
+
+```gherkin
+Scenario Outline: C004-TS-327 — no measured figures with usage reading off
+  Given the spec fixture with "10-spec" in review and the transcript fixture, with "Read session usage" <reading>
+  When "sdd gate show 001 10-spec" runs
+  Then the output holds none of the measured figures
+  Examples:
+    | reading                      |
+    | "no"                         |
+    | absent (no "## Usage" table) |
+```
+
+```gherkin
+Scenario Outline: C004-TS-328 — empty window and empty record
+  Given the spec fixture with "Read session usage | yes", <requests>, and <record>
+  When "sdd gate show 001 10-spec" runs
+  Then the output holds <figures>
+  And beside them the text that "sdd estimate 001 10-spec" prints, as it prints it
+  Examples:
+    | requests                                       | record                           | figures                                          |
+    | no request since the approval of "00-ideation" | baseline entries of full changes | total 0, cache reads 0, output 0, working time 0 |
+    | the transcript fixture                         | an empty usage record            | the measured figures                             |
+```
+
+```gherkin
+Scenario: C004-TS-329 — no transcript content in the gate summary
+  Given the spec fixture with "10-spec" in review and "Read session usage | yes", whose transcripts hold the marker "MARK-7Q2" in a prompt, a tool input, a tool result and an assistant text
+  When "sdd gate show 001 10-spec" runs
+  Then the output holds no "MARK-7Q2"
+```
+
 ## History
 
 | ID | Event | Change | Date | Note |
 |---|---|---|---|---|
 | C001-REQ-802 | superseded by C002-REQ-212 | CHG-002 | 2026-11-16 |  |
 | C001-REQ-806 | superseded by C005-REQ-121 | CHG-005 | 2026-11-22 |  |
+| C001-REQ-812 | superseded by C004-REQ-310 | CHG-004 | 2026-12-29 |  |
+| C001-REQ-813 | superseded by C004-REQ-311 | CHG-004 | 2026-12-29 |  |
+| C001-REQ-805 | superseded by C004-REQ-312 | CHG-004 | 2026-12-29 |  |

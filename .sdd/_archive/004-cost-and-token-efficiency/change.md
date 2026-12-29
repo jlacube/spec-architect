@@ -3,7 +3,7 @@ id: "CHG-004"
 title: "Cost and token efficiency"
 kind: "brownfield"
 profile: full
-status: active
+status: archived
 phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:4cd9cc5e5c6376111e2a13e223e164e64a4c5ba349ea0be75de81fcfa0537afb", approved_at: 2026-11-25, approved_by: "Jerome LACUBE" }

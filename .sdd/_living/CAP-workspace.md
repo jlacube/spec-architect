@@ -1,7 +1,7 @@
 ---
 capability: workspace
 inventory_only: false
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 # Workspace, registry, identifiers (`C001-CAP-01`)
@@ -251,23 +251,58 @@ Scenario Outline: C001-TS-113 — slug rules
     | A very long title that keeps going well beyond forty chars | a-very-long-title-that-keeps-going-well |
 ```
 
-### C001-REQ-109 — ID allocation
-- **Source:** CHG-001, archived 2026-11-16
+### C004-REQ-401 — ID allocation
+- **Source:** CHG-004, archived 2026-12-29
 - **Pattern:** event-driven
-- **Statement:** WHEN `sdd id next <TYPE>` runs inside a change, THE sdd CLI SHALL persist the allocation in that change's `ids.json` before printing the allocated full-form ID on standard output.
-- **Rationale:** crash-safe allocation; OA-08
-- **Stories:** C001-US-104
+- **Statement:** WHEN `sdd id next <TYPE>` runs inside a change with a count n, n being 1 when no count is given, THE sdd CLI SHALL persist the n allocations in that change's `ids.json` before printing the n allocated full-form IDs on standard output, one per line in ascending order.
+- **Rationale:** DEC-002 (batched allocation). Today one ID per call (E-99). C001-REQ-110 (no reuse) binds the batch unchanged. The call keeps its read-modify-write without a lock (E-99), so authors do not allocate in parallel calls.
+- **Stories:** C004-US-401
 - **Priority:** Must
-- **Acceptance:** C001-AC-109.1
+- **Acceptance:** C004-AC-401.1
+- **Evidence:** E-76 — `.sdd/_living/CAP-workspace.md:254` › `C001-REQ-109` (one ID per call, persisted first; layer: grep); E-99 — `src/workspace/ledger.ts:125` › `nextId` (one ID per call, no lock, callers; layer: serena)
 
-#### C001-AC-109.1 — Allocation persisted before output
+#### C004-AC-401.1 — The n allocations are persisted, then printed one per line in ascending order
+
 ```gherkin
-Scenario: C001-TS-114 — id next persists first
-  Given change "004" whose "ids.json" records REQ sequence up to 11
-  When the user runs "$SDD id next REQ --change 004"
-  Then standard output is "C004-REQ-012"
-  And "ids.json" records "C004-REQ-012" as allocated
-  And a second run prints "C004-REQ-013"
+Scenario: C004-TS-401 — id next persists first
+  Given change 001 whose "ids.json" records the REQ sequence up to 11
+  When "sdd id next REQ --change 001" runs
+  Then standard output is "C001-REQ-012"
+  And "ids.json" records "C001-REQ-012" as allocated
+  And a second run prints "C001-REQ-013"
+```
+
+```gherkin
+Scenario Outline: C004-TS-402 — batch of n IDs
+  Given change 001 whose "ids.json" records the REQ sequence up to 11
+  When "sdd id next REQ --change 001 --count <n>" runs
+  Then standard output is the lines <lines>, in that order
+  And "ids.json" records each of them as allocated
+  And a following "sdd id next REQ --change 001" prints "<next>"
+  Examples:
+    | n | lines                                            | next         |
+    | 3 | "C001-REQ-012", "C001-REQ-013", "C001-REQ-014"   | C001-REQ-015 |
+    | 1 | "C001-REQ-012"                                   | C001-REQ-013 |
+```
+
+```gherkin
+Scenario: C004-TS-403 — batch skips a tombstoned number
+  Given change 001 whose "ids.json" records the REQ sequence up to 11 and "C001-REQ-013" as tombstoned
+  When "sdd id next REQ --change 001 --count 3" runs
+  Then standard output is the lines "C001-REQ-012", "C001-REQ-014", "C001-REQ-015"
+```
+
+```gherkin
+Scenario Outline: C004-TS-404 — invalid count refused
+  Given change 001 whose "ids.json" records the REQ sequence up to 11
+  When "sdd id next REQ --change 001 --count <count>" runs
+  Then the command fails with an error naming "--count"
+  And standard output holds no ID and "ids.json" is byte-identical to its content before the command
+  Examples:
+    | count |
+    | 0     |
+    | -2    |
+    | abc   |
 ```
 
 ### C001-REQ-110 — No ID reuse
@@ -869,6 +904,219 @@ Scenario: C007-TS-315 — upgrade gives no way around the demo of a milestone
   Then the output holds two error-severity LINT-DEMO-001 findings, one naming "C001-M-01" and one naming "C001-M-02"
 ```
 
+### C004-REQ-402 — Changed IDs since a baseline
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the changed-IDs verb runs for a phase against a baseline, THE sdd CLI SHALL print the IDs added, modified and removed in that phase since the baseline, each with its linked IDs.
+- **Rationale:** DEC-002 consequences. Baselines: the phase's last approval (E-91), a git commit, or its review baseline (C004-REQ-403). Linked IDs come from the graph with the edge context, which `trace.json` lacks (E-101); reverse and forward edges both count (E-93 lists reverse edges only). Read-only.
+- **Stories:** C004-US-402
+- **Priority:** Must
+- **Acceptance:** C004-AC-402.1
+
+#### C004-AC-402.1 — The changed-IDs verb lists added, modified and removed IDs with their linked IDs
+
+```gherkin
+Scenario: C004-TS-405 — changes since the last approval
+  Given the spec fixture with "10-spec" approved, then the fix-round edits
+  When the changed-IDs verb runs for "10-spec" against its last approval
+  Then it lists modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102"
+  And for "C001-REQ-101" the linked IDs include "C001-US-101", "C001-NFR-101" and "C001-DOD-001"
+  And for "C001-AC-101.1" the linked IDs include "C001-TS-101"
+  And no linked ID list holds "C001-AC-101.1", which is itself changed
+  And for "C001-REQ-102" the linked IDs include "C001-DOD-002"
+  And no linked ID list holds "C001-NFR-102"
+```
+
+```gherkin
+Scenario Outline: C004-TS-406 — other baselines
+  Given the spec fixture with "10-spec" approved and the approval committed, then <setup>, then the fix-round edits
+  When the changed-IDs verb runs for "10-spec" against <baseline>
+  Then it lists modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102"
+  Examples:
+    | setup                                         | baseline                      |
+    | no further step                               | the commit of the approval    |
+    | "sdd review-baseline 001 10-spec" run         | its review baseline           |
+```
+
+```gherkin
+Scenario: C004-TS-407 — linked IDs in another phase
+  Given the approved fixture, then the statement of "C001-REQ-101" reworded
+  When the changed-IDs verb runs for "10-spec" against its last approval
+  Then for "C001-REQ-101" the linked IDs include "C001-T-001"
+  And they do not include "C001-T-002"
+```
+
+```gherkin
+Scenario: C004-TS-408 — nothing changed
+  Given the spec fixture with "10-spec" approved and no edit since
+  When the changed-IDs verb runs for "10-spec" against its last approval
+  Then the exit code is 0 and it lists no added, modified or removed ID
+```
+
+```gherkin
+Scenario: C004-TS-409 — read-only and repeatable
+  Given the spec fixture with "10-spec" approved, then the fix-round edits, then one run of the changed-IDs verb for "10-spec" against its last approval
+  When the changed-IDs verb runs again with the same arguments
+  Then it prints the same output as the first run
+  And every file under ".sdd/" is byte-identical to its content before the first run
+```
+
+### C004-REQ-403 — Review baseline
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the review-baseline verb runs for a phase, THE sdd CLI SHALL store the content hash of every ID defined in that phase as its review baseline, in place of any earlier one.
+- **Rationale:** a first-pass re-review needs the state at its critique (DEC-001); agents cannot commit (C001-REQ-816 rationale). Hash as for approvals (E-92).
+- **Stories:** C004-US-402
+- **Priority:** Must
+- **Acceptance:** C004-AC-403.1
+
+#### C004-AC-403.1 — `sdd review-baseline` stores the hash of every ID of the phase, replacing an earlier one
+
+```gherkin
+Scenario: C004-TS-410 — review baseline of a draft phase
+  Given the spec fixture, never approved, after "sdd review-baseline 001 10-spec" ran
+  And then the fix-round edits
+  When the changed-IDs verb runs for "10-spec" against its review baseline
+  Then it lists modified "C001-AC-101.1" and "C001-REQ-101", added "C001-TS-103" and removed "C001-REQ-102", and no other ID
+```
+
+```gherkin
+Scenario: C004-TS-411 — a new review baseline replaces the earlier one
+  Given the spec fixture after "sdd review-baseline 001 10-spec" ran, the statement of "C001-REQ-101" reworded, the command ran again, and the statement of "C001-REQ-102" reworded
+  When the changed-IDs verb runs for "10-spec" against its review baseline
+  Then it lists modified "C001-REQ-102" and no other ID
+```
+
+```gherkin
+Scenario: C004-TS-412 — review baseline leaves the approval baseline alone
+  Given the spec fixture with "10-spec" approved, the statement of "C001-REQ-101" reworded, then "sdd review-baseline 001 10-spec" run
+  When the changed-IDs verb runs for "10-spec" against its last approval
+  Then it lists modified "C001-REQ-101"
+  And "approvals.json" is byte-identical to its content before "sdd review-baseline 001 10-spec" ran
+```
+
+### C004-REQ-404 — Missing baseline
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** unwanted-behaviour
+- **Statement:** IF the baseline named to the changed-IDs verb or the input-pack verb does not exist, THEN THE sdd CLI SHALL refuse with an error that names the missing baseline.
+- **Rationale:** a phase never approved, an unknown commit or no review baseline; today `gate show` prints "unknown" for a missing baseline (E-94), which a pack cannot use.
+- **Stories:** C004-US-402
+- **Priority:** Must
+- **Acceptance:** C004-AC-404.1
+
+#### C004-AC-404.1 — A missing baseline is refused with an error that names it
+
+```gherkin
+Scenario Outline: C004-TS-413 — missing baseline
+  Given the spec fixture with "10-spec" never approved and no review baseline recorded
+  When the <verb> runs for "10-spec" against <baseline>
+  Then the command fails with an error naming <name>
+  And standard output holds no ID and no input pack file of "10-spec" exists
+  Examples:
+    | verb            | baseline                    | name                              |
+    | changed-IDs verb | its last approval          | the approval of "10-spec"         |
+    | changed-IDs verb | the commit "0123abc"       | "0123abc"                         |
+    | changed-IDs verb | its review baseline        | the review baseline of "10-spec"  |
+    | input-pack verb  | its last approval          | the approval of "10-spec"         |
+    | input-pack verb  | the commit "0123abc"       | "0123abc"                         |
+    | input-pack verb  | its review baseline        | the review baseline of "10-spec"  |
+```
+
+```gherkin
+Scenario: C004-TS-414 — baseline text shaped like a git option
+  Given the spec fixture
+  When the changed-IDs verb runs for "10-spec" against the commit "--output=x.txt"
+  Then the command fails with an error naming "--output=x.txt"
+  And no file "x.txt" exists and no file under ".sdd/" changed
+```
+
+### C004-REQ-405 — Input pack
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** event-driven
+- **Statement:** WHEN the input-pack verb runs for a phase against a baseline, THE sdd CLI SHALL write one input pack that holds the text, file and line of every added or modified ID and of every ID linked to them, the removed IDs without their linked IDs, and the open findings of the phase's critic report.
+- **Rationale:** DEC-002 ("changed or affected IDs, their text, linked IDs by trace, findings"). A removed ID has no text, and the IDs linked only to it are not packed (C004-IF-004 §3, §4); the changed-IDs verb lists them. The pack is named by path in a brief (C004-REQ-501), so C001-REQ-215 stays unchanged.
+- **Stories:** C004-US-403
+- **Priority:** Must
+- **Acceptance:** C004-AC-405.1
+
+#### C004-AC-405.1 — One input pack holds the changed and linked IDs with file and line, the removed IDs and the open findings
+
+```gherkin
+Scenario: C004-TS-415 — pack of a first-pass fix round
+  Given the spec fixture with the critic report, after "sdd review-baseline 001 10-spec" ran, then the fix-round edits
+  When the input-pack verb runs for "10-spec" against its review baseline
+  Then it writes one input pack
+  And the pack holds the text, the file and the line of the changed IDs "C001-AC-101.1", "C001-REQ-101" and "C001-TS-103"
+  And the text, the file and the line of the linked IDs "C001-US-101", "C001-TS-101", "C001-NFR-101" and "C001-DOD-001"
+  And the removed ID "C001-REQ-102"
+  And the findings "CR-1" and "CR-2", and not "CR-3"
+  And not the text of "C001-NFR-102"
+  And not the text of "C001-DOD-002", which is linked only to the removed "C001-REQ-102"
+```
+
+```gherkin
+Scenario: C004-TS-416 — pack of a revision holds a linked task
+  Given the approved fixture with "10-spec" in revision, then the statement of "C001-REQ-101" reworded
+  When the input-pack verb runs for "10-spec" against its last approval
+  Then the pack holds the text of "C001-T-001" with its file under "20-plan/50-tasks/" and its line
+  And not the text of "C001-T-002"
+```
+
+```gherkin
+Scenario Outline: C004-TS-417 — pack with nothing changed or no critic report
+  Given the spec fixture <report>, after "sdd review-baseline 001 10-spec" ran, then <edits>
+  When the input-pack verb runs for "10-spec" against its review baseline
+  Then it writes one input pack that holds <content>
+  Examples:
+    | report                  | edits                 | content                                                     |
+    | with the critic report  | no edit               | no ID text, and the findings "CR-1" and "CR-2"              |
+    | without a critic report | the fix-round edits   | the IDs of C004-TS-415 and no finding                       |
+```
+
+### C004-REQ-406 — Input packs outside the approval hash, lint and trace
+- **Source:** CHG-004, archived 2026-12-29
+- **Pattern:** ubiquitous
+- **Statement:** THE sdd CLI SHALL treat input packs as generated files, outside every phase approval hash, every stale check, the lint and the trace.
+- **Rationale:** the phase hash covers every file of the phase folder except generated files (E-96; C005-REQ-121, unchanged); the list of generated files in C001-IF-13 §2 is extended in `50-interfaces/`. A pack copies ID definitions; the workspace model does not read it (C004-IF-004 §4), so the lint finds no duplicate definition and the trace no node in it.
+- **Stories:** C004-US-403
+- **Priority:** Must
+- **Acceptance:** C004-AC-406.1
+
+#### C004-AC-406.1 — Input packs stay outside approval hashes, stale checks, the lint and the trace
+
+```gherkin
+Scenario: C004-TS-418 — pack after the approval
+  Given the approved fixture with no edit since the approvals, then an input pack written for "10-spec" against its last approval
+  When "sdd stale check 001" runs
+  Then it reports no stale phase
+  And "10-spec" and "20-plan" keep the status "approved"
+```
+
+```gherkin
+Scenario: C004-TS-419 — pack present at the approval
+  Given the spec fixture in review, with an input pack written for "10-spec" against its review baseline
+  And "sdd gate approve 001 10-spec" succeeded, then the pack file was deleted
+  When "sdd stale check 001" runs
+  Then it reports no stale phase and "10-spec" keeps the status "approved"
+```
+
+```gherkin
+Scenario: C004-TS-420 — hand-edited pack
+  Given the approved fixture with an input pack written for "10-spec" against its last approval
+  And the line "edited by hand" appended to the pack file
+  When "sdd stale check 001" runs
+  Then it reports no stale phase
+```
+
+```gherkin
+Scenario: C004-TS-421 — a pack adds no lint finding and no trace node
+  Given the spec fixture after "sdd review-baseline 001 10-spec" ran, then the statement of "C001-REQ-101" reworded
+  And an input pack written for "10-spec" against its review baseline, which holds the defining blocks of "C001-REQ-101" and its linked IDs
+  When "sdd lint 001" runs
+  Then it reports no duplicate-definition finding and no finding that names the pack file
+  And after "sdd trace 001 --write", "trace.json" holds no node or edge from the pack file
+```
+
 ## History
 
 | ID | Event | Change | Date | Note |
@@ -876,3 +1124,4 @@ Scenario: C007-TS-315 — upgrade gives no way around the demo of a milestone
 | C001-REQ-116 | superseded by C002-REQ-213 | CHG-002 | 2026-11-16 |  |
 | C001-REQ-115 | superseded by C002-REQ-507 | CHG-002 | 2026-11-16 |  |
 | C002-REQ-213 | superseded by C005-REQ-101 | CHG-005 | 2026-11-22 |  |
+| C001-REQ-109 | superseded by C004-REQ-401 | CHG-004 | 2026-12-29 |  |
