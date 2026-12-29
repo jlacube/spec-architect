@@ -3,7 +3,7 @@ id: "CHG-020"
 title: "Scheduling tools in the conductor's tool list"
 kind: "brownfield"
 profile: "lite"
-status: active
+status: archived
 phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:eeb99bd82b23a99928b6811ae4c2432bc49f5fb4b440e7640a225d19df093cf5", approved_at: 2026-12-12, approved_by: "Jerome LACUBE" }

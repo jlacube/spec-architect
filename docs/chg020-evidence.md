@@ -356,7 +356,7 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
 | Item | Evidence at X | Result |
 |---|---|---|
 | C020-DOD-001 | C020-TS-101, 102, 105 to 108 pass, every Examples row. The row of C020-TS-102 is case (a), as the record of C020-DOD-011 states (`Case: a`). The fixture tables `tests/fixtures/targets/{copilot-copilot-hooks,copilot-sdd-mcp-server,opencode-gap-no-lsp,opencode-native-permissions,opencode-sdd-mcp-server}.json` hold `CronCreate`, `CronList`, `CronDelete` and `mcp__ccd_session_mgmt__get_usage` | pass |
-| C020-DOD-002 | C020-TS-111 to 115 pass. `tests/guards/bash-corpus.json` holds BG-794 to BG-799 (six cases of C020-TS-115), each with a note naming C020-REQ-104; `bash-corpus.test.ts`, `corpus-format.test.ts` and `frontend.test.ts` (row `now`) pass; `tests/guards/writing-commands.test.ts` has no diff from B to X | pass |
+| C020-DOD-002 | C020-TS-111 to 115 pass. `tests/guards/bash-corpus.json` holds BG-842 to BG-847 (six cases of C020-TS-115, `411f7ff3`), each with a note naming C020-REQ-104 (corrected at C020-T-016: BG-794 to BG-799 named here before are cases of CHG-018); `bash-corpus.test.ts`, `corpus-format.test.ts` and `frontend.test.ts` (row `now`) pass; `tests/guards/writing-commands.test.ts` has no diff from B to X | pass |
 | C020-DOD-003 | C020-TS-118 to 121 pass, run on the bundle `plugins/architect/scripts/sdd.mjs` of X | pass |
 | C020-DOD-004 | C020-TS-122 to 126 pass; the tests of `--note` and `--reason` pass with no change of their expectations; the row ERR-CLI-037 of `src/cli/errors.ts` equals the four cells of C020-IF-005 word for word (compared by script) | pass |
 | C020-DOD-005 | C020-TS-109, 116, 129, 130, 132, 134 and 137 pass for each package of their Examples. Of the pinned tests, only `tests/integration/cap01/wiring.test.ts` changed from B to X (`ca8a02e5`, C020-T-009): five lines, each a line number that moved (136 → 137, 99 → 103); `constructs.test.ts` and `question-variants.test.ts` unchanged | pass |
@@ -372,7 +372,8 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
   copilot-hooks 1091 replayed, 26 n/a, **0 differing**; sdd-mcp-server (Copilot) 1091/26/**0**; sdd-mcp-server (OpenCode) 1091/26/**0**;
   opencode-permissions 1117 replayed, 0 n/a, 352 differing (exit 1), the same 352 as the report committed at X
 - The `actual` decision of every case compared with the four reports committed at X: 0 differences, 0 missing. Each committed report
-  holds all 1117 case IDs, every case of `tests/guards/bash-corpus.json` among them, BG-794 to BG-799 included
+  holds all 1117 case IDs, every case of `tests/guards/bash-corpus.json` among them, BG-842 to BG-847 included (corrected at C020-T-016 from BG-794 to BG-799, cases of CHG-018; each of
+  the four reports holds each of BG-842 to BG-847 once)
 - Replay part of the release check (`cap06/release-check`, `scripts/release/replay.ts`): 90 pass, 0 fail, exit 0, so no finding for
   `opencode-permissions` outside the rows of `GLOB_GAPS`. `git checkout -- docs/releases` afterwards: no change left
 - **Result: pass**
@@ -449,6 +450,46 @@ the DOD-G-03 baseline and the review record of C020-DOD-011; later tasks complet
 - `sdd status --brief` (2026-12-19): `CHG-020 20-plan approved · tasks 14/16 · 0 open defects`. D-001 to D-006 are closed (`change.md`)
 - **Result: pass**
 
-## Items not evidenced here
+## C020-DOD-019 — Tests of C020-TS-140 to C020-TS-145 at the archive (C020-T-016 step 2)
 
-- C020-DOD-016 (glossary), DOD-G-03 (lint after the archive) and DOD-G-06 (living files): at the archive, C020-T-016, after `C004-T-052`
+- **Commit:** `5b35b96d`, the change folder state that `sdd archive 020` starts from (after CHG-004's archive `1d875898`); date
+  2026-12-29, REF-WIN, Node v22.22.3
+- **Command:** `node scripts/test.mjs integration/cap08/TS-814 integration/chg004/C004-TS-315 … C004-TS-319 integration/chg004/C004-TS-332`;
+  test files unchanged, headers included
+- **Result:** 17 tests, 17 pass, 0 fail: TS-814 (C020-TS-139) 6 of 6; C004-TS-315 to C004-TS-319 and C004-TS-332 (C020-TS-140 to
+  C020-TS-145) 11 of 11
+- After the archive, the entry C020-REQ-113 of `.sdd/_living/CAP-gates.md` (line 342) holds the statement with the revision kind
+  (`correction` or `revision`, `revision` where none is given), the keep-in-revision clause ("or keep it there when it already is"), the
+  confirmation through the question tool for an approved or stale phase on a scheduling host, and the scenarios C020-TS-139 to C020-TS-145
+- **Result: pass**
+
+## DOD-G-06 — `_living/` updated via archive (C020-T-016 step 3)
+
+- `node plugins/architect/scripts/sdd.mjs archive 020 --dry-run`: exit 0, 16 operations, the same as the conductor's preview; then
+  `archive 020`: exit 0
+- Operations: C020-REQ-101 to C020-REQ-109 and C020-REQ-112 added to `CAP-conductor.md`; C001-REQ-222 superseded by C020-REQ-110 and
+  C001-REQ-223 by C020-REQ-111 in `CAP-conductor.md`; C004-REQ-310 superseded by C020-REQ-113 in `CAP-gates.md`; status set to archived,
+  the folder moved to `.sdd/_archive/020-scheduling-tools-in-the-conductor-s-tool/`, registry and `SDD.md` regenerated
+- `sdd status --json` lists CHG-020 as archived
+- **Result: pass**
+
+## DOD-G-03 — Workspace lint after the archive (C020-T-016 step 6)
+
+- **Command:** `node plugins/architect/scripts/sdd.mjs lint --json` after the archive and the glossary rows, compared by code, path and
+  ID with the lint before the archive (26 errors, 2 warn, 2 info)
+- **Result:** 26 errors, 2 warn, 2 info; none new, none gone. The errors are the 26 of the baseline table above, all in CHG-003 and
+  CHG-014, with the same counts per code, path and ID. No finding in a file of CHG-020 or one the archive wrote; the LINT-DELTA-001 of
+  C020-REQ-113, waived in CHG-004's DOD-G-03, is gone
+- **Result: pass**
+
+## C020-DOD-016 — Glossary rows (C020-T-016 steps 5 and 7)
+
+- `sdd archive 020` merged no glossary row (lite change, no `glossary-delta.md`). The 15 rows of "Domain terms" and the row of "System
+  names" of the archived spec's Domain notes were written into `.sdd/_constitution/glossary.md` after the archive, copied line for
+  line: the domain terms at the end of "Domain terms", the `CronCreate` hook at the end of "System names"; no existing row changed
+- **Review:** role: independent review agent (a fresh agent that wrote neither the archive, the rows nor any part of CHG-020, briefed
+  with paths and IDs only); date: 2026-12-29; method: each source row matched against the glossary as a whole line, table placement,
+  column count of all table lines, and name clashes with existing rows. Result: 16 of 16 present once, in the right table, identical
+  character for character; no other line changed; no fault. Observations without fault: "Usage tool" sits close to "Usage verb" and
+  "Usage reading"; "Prefix" is a generic name that no other row defines
+- **Result: pass**

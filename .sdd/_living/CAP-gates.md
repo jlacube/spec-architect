@@ -339,20 +339,32 @@ Scenario: C001-TS-813 — plan blocked by stale spec
   And its reply names "10-spec" with status "stale" and suggests "/architect:revise spec" or re-approval
 ```
 
-### C004-REQ-310 — Revise command
-- **Source:** CHG-004, archived 2026-12-29
+### C020-REQ-113 — Revise command, confirmed through the question tool on a scheduling host
+- **Source:** CHG-020, archived 2026-12-29
 - **Pattern:** event-driven
-- **Statement:** WHEN `/architect:revise <phase> --reason "<text>"` runs, THE sdd CLI SHALL set that phase to `in-revision`, or keep it there when it already is, set every downstream approved phase to `stale`, and log the reason and the revision kind, `correction` or `revision`, in the Gate log, `revision` where no kind is given.
-- **Rationale:** the kind selects the path (C004-REQ-301, C004-REQ-302), the gate (C004-REQ-308) and the revision kind of the window (C004-REQ-109). Today the row holds the reason only (E-95). The default `revision` (C004-IF-001) matches the reading of Revise rows written before this change (C004-IF-005 §2). A revise of a phase already in revision keeps its status and appends its row; when it is the switch of an open correction (C004-REQ-302), its entry, with usage reading on, closes the correction window and opens a `revision` window (C004-REQ-104; critic CR-2). A phase in review keeps its status, as when a correction is ordered at its gate (C004-REQ-309).
-- **Stories:** C004-US-303
+- **Statement:** WHEN `/architect:revise <phase> --reason "<text>"` runs and, for an approved or stale phase on a scheduling host, P-01 has chosen `Revise` through the question tool in the confirmation of C020-IF-006 §4, THE sdd CLI SHALL set that phase to `in-revision`, or keep it there when it already is, set every downstream approved phase to `stale`, and log in the Gate log the reason, where that confirmation was asked as C020-IF-006 §4 point 3 sets it, and the revision kind, `correction` or `revision`, `revision` where no kind is given.
+- **Rationale:** CR-16 of `90-critic-report.md`; Q-size-03 of this phase (`questions-log.md`, round 5), which follows Q-scope-02 of this phase (round 3). This entry first replaced C001-REQ-812; the archive of CHG-004 has replaced that one by C004-REQ-310, whose content this entry carries (Q-archive-01, `../20-plan/questions-log.md`). **From C004-REQ-310, unchanged:** a phase already in revision keeps its status and gets its row; the kind selects the path (C004-REQ-301, C004-REQ-302), the gate (C004-REQ-308) and the revision kind of the window (C004-REQ-109); the default `revision` matches the reading of the Revise rows written before the kind existed; the switch of an open correction (C004-REQ-302), with usage reading on, closes the correction window and opens a `revision` window (C004-REQ-104); a phase in review keeps its status, as when a correction is ordered at its gate (C004-REQ-309). **Added:** on a scheduling host the revise command reopens an approved or stale phase, through `sdd change revise`, only after P-01's confirmation; a phase already in revision, the switch of an open correction included, needs none (C020-IF-006 §4 point 1). The confirmation goes through the question tool (C020-REQ-108; C020-IF-006 §4); without it in the trigger, the living entry would promise a reopened phase where the rows "Keep approved" and "dismisses" of C020-TS-138 show none; on OpenCode, which is no scheduling host, the command runs on P-01's request as before (C020-IF-006 §2, row OpenCode; C020-TS-137). The reason is the one that the confirmation can give (C020-IF-006 §4 point 3); `sdd change revise` itself does not change. What counts as the confirmation and what happens without it stand in C020-REQ-108 and C020-REQ-110. The archive replaces the whole living entry, its scenarios included, by this one in `.sdd/_living/CAP-gates.md` (`src/archive/plan.ts:329-335`), so C020-AC-113.1 carries every scenario of C004-AC-310.1, and C020-TS-139 carries C001-TS-814; the confirmation is checked by C020-TS-137 and C020-TS-138.
+- **Stories:** C020-US-102
 - **Priority:** Must
-- **Acceptance:** C004-AC-310.1
-- **Evidence:** E-72 — `.sdd/_living/CAP-gates.md:304` › `C001-REQ-812` (no condition on the content of the revision; layer: grep); E-95 — `src/gate/gate.ts:184` › `record` (revise sets later approved phases stale, appends a row with Usage `unavailable`; layer: grep)
+- **Acceptance:** C020-AC-113.1
+- **Evidence:** `.sdd/_living/CAP-gates.md:342` › `C004-REQ-310` (the revise command running reopens the phase, on every host, and logs reason and kind; read after the archive of CHG-004, `1d875898`; layer: grep); `.sdd/_living/CAP-gates.md:352` › `C004-AC-310.1` (its six scenarios C004-TS-315 to C004-TS-319 and C004-TS-332; layer: grep); `plugins/architect/commands/revise.md:11` › `sdd change revise` (before this change, step 2 ran it on the request alone; layer: grep); `tests/integration/cap08/TS-814.test.ts:16` › `runBundled` (the test runs `sdd change revise 004 10-spec` itself; layer: grep)
 
-#### C004-AC-310.1 — Revise sets the statuses and logs reason and kind
+#### C020-AC-113.1 — The command that the revise command runs puts the phase in revision, the later phase stale, and logs reason and kind
+```gherkin
+Scenario: C020-TS-139 — revise spec: 10-spec in revision, 20-plan stale, and a Gate log row with the reason
+  Given the change "004" of the fixture of "tests/integration/cap08/gate-fixture.ts" with phases 00-ideation, 10-spec and 20-plan approved
+  When "sdd change revise 004 10-spec --reason \"defect D-001\"" runs, the command that "/architect:revise spec 004 --reason \"defect D-001\"" runs, on a scheduling host after P-01 has chosen "Revise" through the question tool
+  Then the command ends with exit code 0
+  And "10-spec" has status "in-revision", "20-plan" has status "stale" and "00-ideation" has status "approved"
+  And the Gate log of change "004" holds exactly one row with decision "Revise", for G2 (spec), whose reason is "defect D-001"
+```
+Note: integration scenario. It carries C001-TS-814 forward ("Scenarios replaced"); `tests/integration/cap08/TS-814.test.ts` runs it, and
+its header names C020-TS-139, C020-AC-113.1 and C020-REQ-113 in place of the C001 IDs (C020-DOD-018). The step before the command, P-01's
+confirmation through the question tool, is checked by C020-TS-137 (the texts) and C020-TS-138 (live); `sdd change revise` itself does not
+change, so the scenario runs it as C001-TS-814 did.
 
 ```gherkin
-Scenario Outline: C004-TS-315 — revise with a kind
+Scenario Outline: C020-TS-140 — revise with a kind
   Given the approved fixture
   When "sdd change revise 001 10-spec --kind <kind> --reason \"defect D-001\"" runs
   Then "10-spec" has the status "in-revision" and "20-plan" the status "stale"
@@ -364,38 +376,37 @@ Scenario Outline: C004-TS-315 — revise with a kind
 ```
 
 ```gherkin
-@text
-Scenario: C004-TS-316 — the revise command passes the kind
+Scenario: C020-TS-141 — the revise command passes the kind
   Given the conductor text
   When the text check reads "/architect:revise"
   Then its revise step runs "sdd change revise" with "--kind correction" or "--kind revision", as the correction criteria decide
 ```
 
 ```gherkin
-Scenario Outline: C004-TS-317 — only downstream approved phases become stale
+Scenario Outline: C020-TS-142 — only downstream approved phases become stale
   Given the spec fixture with "10-spec" approved and "20-plan" <plan>
   When "sdd change revise 001 <phase> --kind revision --reason \"defect D-002\"" runs
   Then "<phase>" has the status "in-revision"
   And <other>
   Examples:
-    | plan     | phase   | other                                     |
-    | draft    | 10-spec | "20-plan" keeps the status "draft"        |
-    | approved | 20-plan | "10-spec" keeps the status "approved"     |
+    | plan     | phase   | other                                 |
+    | draft    | 10-spec | "20-plan" keeps the status "draft"    |
+    | approved | 20-plan | "10-spec" keeps the status "approved" |
 ```
 
 ```gherkin
-Scenario Outline: C004-TS-318 — kind option: <case>
+Scenario Outline: C020-TS-143 — kind option: <case>
   Given the approved fixture
   When "sdd change revise 001 10-spec <option> --reason \"defect D-001\"" runs
   Then <outcome>
   Examples:
-    | case                   | option     | outcome                                                                                                                       |
+    | case                   | option     | outcome |
     | unknown kind refused   | --kind fix | the command fails with an error naming "--kind" and "fix", and "change.md" is byte-identical to its content before the command |
-    | missing kind, revision |            | "10-spec" has the status "in-revision" and the new Gate log row has the decision "revise" and the kind "revision"               |
+    | missing kind, revision |            | "10-spec" has the status "in-revision" and the new Gate log row has the decision "revise" and the kind "revision" |
 ```
 
 ```gherkin
-Scenario: C004-TS-319 — reason with a pipe and a line break
+Scenario: C020-TS-144 — reason with a pipe and a line break
   Given the approved fixture
   When "sdd change revise 001 10-spec --kind revision" runs with the reason "a | b" followed by a line break and "c"
   Then the new Gate log row holds the reason "a \| b c"
@@ -403,13 +414,17 @@ Scenario: C004-TS-319 — reason with a pipe and a line break
 ```
 
 ```gherkin
-Scenario: C004-TS-332 — switch from the correction path to the full revision path
+Scenario: C020-TS-145 — switch from the correction path to the full revision path
   Given the open correction with the transcript fixture, "Read session usage | yes", and requests of 300,000 tokens after the revise command
   When "sdd change revise 001 10-spec --kind revision --reason \"check failed: C001-TS-103 added\"" runs
   Then the exit code is 0, "10-spec" keeps the status "in-revision" and "20-plan" keeps the status "stale"
   And the Gate log gains one row with the decision "revise", the reason "check failed: C001-TS-103 added" and the kind "revision"
   And ".sdd/usage.jsonl" gains one entry with event "revise", phase "10-spec", kind "correction", opens "revision" and total 300,000
 ```
+Note: C020-TS-140 to C020-TS-145 are integration scenarios that carry C004-TS-315 to C004-TS-319 and C004-TS-332 forward, in this order
+and word for word but for their IDs. The tests of those six, `tests/integration/chg004/C004-TS-315.test.ts` to `C004-TS-319.test.ts` and
+`C004-TS-332.test.ts`, run them unchanged and keep their file names and titles (C020-DOD-019). They run `sdd change revise` itself, the
+step after the confirmation, as C020-TS-139 does.
 
 ### C004-REQ-311 — Revision impact list
 - **Source:** CHG-004, archived 2026-12-29
@@ -849,3 +864,4 @@ Scenario: C004-TS-329 — no transcript content in the gate summary
 | C001-REQ-812 | superseded by C004-REQ-310 | CHG-004 | 2026-12-29 |  |
 | C001-REQ-813 | superseded by C004-REQ-311 | CHG-004 | 2026-12-29 |  |
 | C001-REQ-805 | superseded by C004-REQ-312 | CHG-004 | 2026-12-29 |  |
+| C004-REQ-310 | superseded by C020-REQ-113 | CHG-020 | 2026-12-29 |  |
