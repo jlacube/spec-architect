@@ -1912,3 +1912,81 @@ The bullets "during the implementation" and "at the archive" are process, not re
 
 - **Passed:** all 37 items of the three sources stand in the entry, and none is named or described wrongly. No fix, so no
   re-review
+
+## DOD-G-04 — Public interfaces against their contracts (C004-T-052 step 1, conductor's order of 2026-12-29)
+
+- **Reviewer:** an independent review agent (Claude Opus 5.5), started by the implementer for this review only, named by the
+  conductor (2026-12-29), which worked on no part of CHG-004, briefed with paths and IDs only
+- **Date:** 2026-12-29. **Read only:** the clean checkout `C:\Sandbox\runs\c4` at X `b3d065af` (HEAD confirmed, tree clean)
+  against every file of `10-spec/50-interfaces/`, the DOD-G-04 scope of `10-spec/70-dod.md` and C002-IF-008 §1.2. No test,
+  CLI command, build or eval run; one read-only in-memory parse of `.sdd/usage.jsonl`
+- **X to the release commit:** `git diff --stat b3d065af 5cc22db9 -- src scripts plugins` changes three files, each only the
+  version string 0.1.1 → 0.2.0: `plugins/architect/.claude-plugin/plugin.json`, the install line of
+  `plugins/architect/README.md`, and the header comment and `VERSION` of `plugins/architect/scripts/sdd.mjs`. No contract is
+  touched, so the result at X holds for the published 0.2.0
+
+| Contract | Result | Evidence (file and line at X) |
+|---|---|---|
+| `sdd-cli-delta.md` Synopsis: the verbs and options | pass | `src/cli/commands.ts:744-758, 780` |
+| `sdd-cli-delta.md` rules for `<phase>`, `--since`, `--count`, `--kind` (ERR-CLI-003) | **deviation D1** for `--phase` of `pack` and `changes`; the rest pass | `commands.ts:440-444, 570, 212-216, 250, 482`; `--phase` checked for `lint` only (`:807-811`) |
+| `sdd check` | pass | `src/cli/check.ts:40-80`; `commands.ts:431-437` |
+| `sdd changes` (`input-pack.md` §2-§3) | pass, apart from D1 | `src/gate/revise.ts:29-53, 73-170` |
+| `sdd pack` (`input-pack.md` §4) | layout passes; **deviation D1** on where the file is written | `src/gate/pack.ts:20-26, 74-155`; `commands.ts:460-474` |
+| `sdd review-baseline` (`input-pack.md` §1) | pass | `src/gate/review-baseline.ts:178-183`; `commands.ts:492-499, 292-301` |
+| `sdd id next --count` | pass | `src/workspace/ledger.ts:137-187`; `commands.ts:565-575` |
+| `sdd usage` (`usage-reading.md` §9) | pass; wording W1 | `src/usage/index.ts:288-344, 438-453`; `commands.ts:298, 723-735` |
+| `sdd estimate` (`usage-reading.md` §10) | pass for the active window; **deviation D2**; wording W2 | `src/usage/estimate.ts:68-132`; `commands.ts:477-489` |
+| `change revise` / `gate record --kind` (`gate-delta.md` §2) | pass; **D4** (pre-existing) | `src/gate/gate.ts:274-291`; `commands.ts:224-258` |
+| Gate events (`usage-reading.md` §7) | pass; **deviation D3** | `gate.ts:182-195, 238-263, 274-291`; `src/usage/index.ts:367-387, 417-425` |
+| Exit codes | pass | `check.ts:63`; `src/cli/run.ts` |
+| `.sdd/usage.jsonl` against `usage-entry.schema.json` | pass | reader `src/usage/record.ts:229-254` matches every schema rule; atomic append `:295-302`; the 15 lines at X match the schema, totals hold |
+| `## Usage` setting and constitution template (`usage-reading.md` §1) | pass | `src/usage/setting.ts:37-62`; `plugins/architect/templates/constitution/constitution.md:56-68` |
+| Transcript folder (`usage-reading.md` §2) | pass | `src/io/paths.ts:360-370` |
+| Entry line and figure forms (`usage-reading.md` §8) | pass; wording W1 | `src/usage/index.ts:24-61, 431-435` |
+| Gate summary lines (`gate-delta.md` §1) | pass, apart from D2; wording W3 | `gate.ts:61-158`; `estimate.ts:158-227` |
+| Gate log cells (`gate-delta.md` §2) | pass | `gate.ts:256-259, 288`; `index.ts:431-435`; `src/usage/history.ts:41-43` |
+| Error and warning texts (`errors.md`) | pass, word for word | `src/cli/errors.ts:39, 42-44` |
+| Hooks delta: the four rows `check`, `pack`, `review-baseline`, `usage` | pass | `src/cli/writing-commands.ts:49-56`; `src/hooks/guard-bash.ts:214-231`; `tests/guards/bash-corpus.json:4129-4167, 7679-7717` |
+| `WRITING_COMMANDS` against C002-IF-008 §1.2, both directions (C004-CON-05) | pass: every §1.2 row (with C018 `serena-launch`) and the four CHG-004 rows, nothing else; `changes`, `estimate`, `lint`, `gate show`, `hash`, `template`, `now`, `version`, `host-version` have no row | `writing-commands.ts:25-57`; `commands.ts:786` |
+| Layout delta (`input-pack.md` §5) | pass | `src/workspace/layout.ts:2`; `src/gate/hash.ts:91-95`; `pack.ts:121` |
+| Eval-runner delta | pass | `evals/harness/caps.mjs:229-232, 256-276`; `tests/integration/cap06/cap-exceptions.test.ts:318-343`; `evals/cap07/C004-pair.eval.mjs:190` |
+
+**Deviations** (open; not fixed, for P-01 and the conductor to decide, since 0.2.0 is published):
+
+| # | Severity | Contract | Code | Effect |
+|---|---|---|---|---|
+| D1 | major (`pack`), minor (`changes`) | `<phase>` is one of the three phases (`sdd-cli-delta.md:36`); the pack goes to `<change>/packs/<label>.md` (`input-pack.md` §4); the CLI writes nothing outside `.sdd/` (`sdd-cli-delta.md:12-13`) | `--phase` is not checked for `pack` and `changes` (`commands.ts:807-811` checks it for `lint` only; the positional `<phase>` is checked at `:791`); the default label is built from it (`pack.ts:23-26`) and joined into the path (`pack.ts:149-151`) | Traced, not run: `sdd pack <NNN> --phase ../../../x --since HEAD` writes a near-empty `x-commit-<timestamp>.md` outside `packs/`, at the repository root or beyond, through a command the bash guard allows (it checks only `--cwd`). No existing file can be targeted, since the name always ends in `-commit-<timestamp>.md`. For `changes`, an invalid phase gives a misleading "no change", exit 0, instead of ERR-CLI-003; nothing is written. The implementer confirmed the code path by reading on 2026-12-29 |
+| D2 | minor | The Measured line appears while the phase has an open window (`gate-delta.md:23`, example `:27-38`); a later phase's window stays open and suspended during a correction (`usage-reading.md` §5.2) | `openWindow` returns only the active window (`index.ts:277-279, 406-413`); `estimate` measures only when it is the requested phase (`estimate.ts:100-105`) | During a correction of an earlier phase, `sdd estimate`/`gate show` of the later phase print no Measured line, and the Target lines leave out its figures, so they can read `within` on a lower value; the usage record itself is written correctly. No test covers it |
+| D3 | minor | For a Stop the entry's phase is the change's current phase (`usage-reading.md:214-217`) | `gate record … --decision stop` passes the named phase (`commands.ts:252` → `gate.ts:275`); `change stop` reads `change.md` (`:236-238`) | Only when the named phase differs from the current one: the entry closes no window and the open window's requests land in no entry |
+| D4 | minor, pre-existing | A stopped change accepts no gate event (`usage-reading.md:216`) | Only `gate approve` refuses a stopped change (`gate.ts:216`), as before CHG-004 ("refusal checks as today", `sdd-cli-delta.md:61`) | The two contract texts disagree; the code follows "as today". With usage reading on, a revise of a stopped change now also appends an entry |
+
+**Wording differences, no effect on behaviour:** W1 — `sdd usage` prints `open window: not measured` and leaves out the
+`unreadable:` line when the transcript folder is missing, and a stop entry with no window prints `stop: closes no window`;
+none is in the contract's Output list (`index.ts:442, 444, 57`). W2 — `estimate --json` gives `measured: {since, total: null}`
+for an unmeasured window where the contract lists the object or null (`estimate.ts:103`). W3 — the `gate-delta.md` example
+(`:27-39`) lacks the `Compare:` line that the code prints as `sdd-cli-delta.md:100-102` requires; the example is out of date.
+
+**Not checked:** nothing was executed, so D1 to D3 are traced from the code; the transcript assignment of
+`usage-reading.md` §3-§6 only at the level of fields, entry shape, setting and folder; the schema by a hand-written check, not a
+JSON-Schema library; the sdd MCP server and Copilot guard paths (assumed to share the bash guard core, as the contract states);
+the guard corpora for the presence of the new rows' `--cwd` cases only.
+
+**Observation outside X (reviewer's inference, not verified):** the working tree's constitution sets `Read session usage |
+yes`, yet the CHG-004 Gate log rows of 2026-12-29 have Usage `unavailable`, `.sdd/usage.jsonl` still holds the 15 lines of X
+with no CHG-004 entry, and those Revise rows carry no kind; consistent with those gate commands run by a CLI older than 0.2.0.
+
+- **Result: deviations found** (D1 behavioural, major for `sdd pack`; D2 and D3 behavioural, minor; D4 pre-existing, minor;
+  W1 to W3 wording only)
+
+## DOD-G-05 — NFR methods and results
+
+- **In full** (`10-spec/70-dod.md`, DOD-G-05): C004-NFR-104 by C004-DOD-010, C004-NFR-201 and no network by C004-DOD-011,
+  C004-NFR-302 by C004-DOD-012, skill and agent size by C004-DOD-015, lint and hook times by C004-DOD-016, the usage cell of
+  C001-NFR-701 by C004-DOD-005, the eval cap of C002-NFR-105 by C004-DOD-010; each has its evidence above ("DoD evidence on
+  the final implementation commit")
+- **Method only:** C004-NFR-101 to C004-NFR-103 and C004-NFR-301 by C004-DOD-008 and C004-DOD-009; their recorded result
+  belongs to the next full and lite change (DEC-004)
+- **Waivers:** P-01 approved G2 with waivers on 2026-12-29 (`c56350a7`) for C004-NFR-101, C004-NFR-102, C004-NFR-103 and
+  C004-NFR-301, for the recorded result only (Q-waiver-01); `change.md` lists the four waivers and the Gate log row reads
+  "Approved with waivers"
+- **Result: met**, with the four waivers
