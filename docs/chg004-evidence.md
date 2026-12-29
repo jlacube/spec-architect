@@ -1977,6 +1977,9 @@ with no CHG-004 entry, and those Revise rows carry no kind; consistent with thos
 
 - **Result: deviations found** (D1 behavioural, major for `sdd pack`; D2 and D3 behavioural, minor; D4 pre-existing, minor;
   W1 to W3 wording only)
+- **Closed:** waived by P-01 at G2 on 2026-12-29 (`8a58e81b`, "Approve with waivers: DOD-G-04"), for D1 to D4 of this review
+  only. The result stays "deviations found"; D1 to D4 are to be fixed after the archive in a small new change shipped as 0.2.1.
+  No code was changed in CHG-004
 
 ## DOD-G-05 — NFR methods and results
 
