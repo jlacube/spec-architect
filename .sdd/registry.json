@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-29T03:42:24Z",
+  "generated_at": "2026-12-29T09:22:33Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3620,9 +3620,9 @@
           "summary": "sdd archive 004 replaces C001-REQ-812 in _living/ by C004-REQ-310, but the active change CHG-020 (three phases approved) also has C020-REQ-113 as MODIFIED C001-REQ-812, so the workspace lint after the archive reports a new error LINT-DELTA-001 (C020-REQ-113 cites C001-REQ-812, not in _living/); the plan of C004-T-052 does not cover two active changes modifying the same requirement; archive undone by git on the paths it wrote",
           "reporter": "Jerome LACUBE",
           "date": "2026-12-29",
-          "status": "open",
-          "resolution": null,
-          "closed_at": null
+          "status": "closed",
+          "resolution": "Plan revision approved at G3 2026-12-29 (8b58e3eb): C004-T-052 accepts the one expected finding LINT-DELTA-001 of C020-REQ-113 on C001-REQ-812, with P-01's waiver of DOD-G-03 at G3 for it; CHG-020 archives last (Q-archive-01) and its spec revision before C020-T-016 re-cites C004-REQ-310 and removes the finding",
+          "closed_at": "2026-12-29"
         }
       ],
       "waivers": [
@@ -3655,6 +3655,12 @@
           "gate": "10-spec",
           "date": "2026-12-29",
           "note": "Approve with waivers: DOD-G-04"
+        },
+        {
+          "item": "DOD-G-03",
+          "gate": "20-plan",
+          "date": "2026-12-29",
+          "note": "Approve with waivers: DOD-G-03"
         }
       ]
     },
