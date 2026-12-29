@@ -2,7 +2,7 @@
 artifact: critic-report
 change: CHG-004
 phase: 20-plan
-reviewed_ids: [C004-T-050, C004-TC-179, C004-M-09, C004-T-049, C004-T-051, C004-TC-180, C004-TC-195, C004-REQ-122, C004-REQ-213, C004-AC-122.1, C004-AC-213.1, C004-TS-148, C004-TS-222, C004-COMP-014, C004-COMP-016, C004-DOD-017, C004-DOD-018, C004-RISK-010, C004-RISK-025, C004-RISK-026, C004-RB-010, C004-OA-004]
+reviewed_ids: [C004-T-052, C004-TC-196, C004-M-10, C004-REQ-310, C004-RISK-028, C004-RISK-031, C004-RISK-034, C004-RB-010]
 ---
 # Critic report — CHG-004 20-plan
 
@@ -35,7 +35,7 @@ Result: CR-1 to CR-14 resolved; one new minor finding, CR-15, which groups three
 
 **Focused re-review of the D-008 revision, 2026-12-27** (working tree on `016a877e`). Scope: the text changed by the revision, read
 as `git diff` of `20-plan/` (C004-T-050, C004-TC-179, the C004-M-09 row, the totals of `40-work-breakdown.md`, migration step 6 of
-`75-rollout.md`, round 15 of the questions log), and the IDs linked to it (frontmatter `reviewed_ids`). Earlier findings, CR-15
+`75-rollout.md`, round 15 of the questions log), and the IDs linked to it (frontmatter `reviewed_ids` of this file at `c7755be0`). Earlier findings, CR-15
 included, were not reviewed again and keep their status. Read outside the plan: `scripts/release/check.ts`, `evidence.ts` and
 `replay.ts`, `scripts/package.mjs`, `tests/replay/main.ts` and `tests/replay/adapters/sdd-mcp-server.ts`,
 `evals/harness/runners/copilot-cli.mjs`, `evals/harness/run.mjs`, C005-T-016 to C005-T-024 of the archived plan, the 0.1.1 run
@@ -53,9 +53,24 @@ warnings, 0 infos. `sdd trace 004`: TR-01 to TR-08 at 100 %, TR-11 acyclic. Noth
 
 **Verification of the fixes of CR-16 and CR-17, 2026-12-27** (no new review of the phase; the three answers above are the state before the fixes): both are resolved, the changed lines contradict nothing around them, and no new finding results; lint of the phase 0 / 0 / 0.
 
+**Focused re-review of the D-009 revision, 2026-12-29** (working tree on `4e5e09af`). Scope: the text of C004-T-052 changed by the
+revision, read as `git diff` of the task file (its precondition and steps 4 and 5), and the plan statements on the archive that
+depend on it (frontmatter `reviewed_ids`). The other requirements and criteria that the task lists are not touched by the changed
+text and were not reviewed; earlier findings were not reviewed again and keep their status. Read outside the phase: D-009 in
+`change.md`, DOD-G-03 of the constitution, `10-spec/70-dod.md` (inherited items), Q-archive-01, "Archive last" and C020-T-016 of
+CHG-020, `src/lint/rules/delta-001.ts`, `src/lint/engine.ts`, `src/archive/plan.ts` and `src/gate/gate.ts`. P-01's waiver of
+DOD-G-03 is asked at G3; its absence is no finding. `sdd lint 004 --phase 20-plan --json`: 0 errors, 0 warnings, 0 infos.
+`sdd trace 004`: TR-01 to TR-08 at 100 %, TR-11 acyclic. No archive, no dry run and no test was run.
+
+- **Can the changed steps be carried out as written?** Yes.
+- **Is the exception wider than intended?** No. It names one rule, one requirement and one cited ID, and every other new finding
+  still undoes the archive.
+- **Do the plan files agree?** Not all: the rollback step and the risk of the archive still ask to undo it on any new finding
+  (CR-22).
+
 ## Summary
 
-Open findings after the verification of CR-16 and CR-17:
+Open findings after the focused re-review of the D-009 revision:
 
 | blocker | major | minor |
 |---|---|---|
@@ -63,6 +78,7 @@ Open findings after the verification of CR-16 and CR-17:
 
 First review: 0 blocker, 5 major (CR-1 to CR-5), 9 minor (CR-6 to CR-14), all resolved. New in re-review 1: CR-15 (minor, open).
 New in the re-review of the D-008 revision: 2 major (CR-16, CR-17), both resolved, and 4 minor (CR-18 to CR-21), open.
+New in the re-review of the D-009 revision: 1 major (CR-22), resolved.
 
 ## Findings
 
@@ -234,9 +250,29 @@ New in the re-review of the D-008 revision: 2 major (CR-16, CR-17), both resolve
 - **Suggested fix:** Build once in C004-T-050 (CR-16) and let C004-T-051 publish those files after it has compared the recorded SHA-256 and integrity, with a rebuild only as a stop that sends the task back to C004-T-050. Move the `release.json` target row to C004-T-051, whose step 2 writes it.
 - **Status:** open
 
+### CR-22 — C004-RB-010 and C004-RISK-031 still undo the archive on any new lint finding, the one that C004-T-052 now accepts included
+- **Severity:** major
+- **Refs:** C004-T-052, C004-RB-010, C004-RISK-031
+- **Evidence:** "5. With the expected finding and no other new one, write the DOD-G entries and commit the archive and the evidence in one" — `20-plan/50-tasks/T-052-archive-chg004.md:51`; against the trigger "The release fails before or after the publish, or the lint after the archive has a new error-severity finding" with the step "Archive: undo by git before any commit and any other `sdd` command, as C004-T-052 says" — `20-plan/75-rollout.md:59`; and against "compares the lint after the archive and undoes the archive before any commit on a new finding (C004-RB-009)" with the trigger "or the comparison shows a new finding" — `20-plan/70-risks.md:66`. The hand-off sends the implementer to both files: "its risks in `20-plan/70-risks.md`" — `20-plan/handoff.md:25`, and "`20-plan/75-rollout.md` before a revert, before the release and before the archive." — `20-plan/handoff.md:28`
+- **Why it matters:** The expected finding is an error-severity finding, so it fires both triggers every time the archive succeeds as planned. The task then says commit, the risk row says undo before any commit, and the rollback row says undo with a pointer to the task. The task is the more specific text, so a careful reader can settle it, but an implementer who follows the rollback row or the risk row undoes a correct archive a second time and blocks the task, which is the outcome of D-009 again. After G3 the two rows cannot be corrected without one more plan revision.
+- **Suggested fix:** In the trigger of C004-RB-010 write "a new error-severity finding other than the one that C004-T-052 step 4 expects (D-009)". In C004-RISK-031 add the same exception to the risk, the mitigation and the trigger, and correct its rollback reference: C004-RB-009 covers eval cases, the archive is C004-RB-010.
+- **Status:** resolved — the suggested wording is in the trigger of C004-RB-010 and in the risk, mitigation, trigger and rollback reference of C004-RISK-031 (applied and recorded by the conductor on 2026-12-29; not re-reviewed by the critic).
+
 ## Rubric
 
-Re-review of the D-008 revision, applied to the reviewed set only (frontmatter `reviewed_ids`):
+Focused re-review of the D-009 revision, applied to the reviewed set only (frontmatter `reviewed_ids`):
+
+| Rubric | Item | Result |
+|---|---|---|
+| plan | P1 Every requirement covered by a task | pass |
+| plan | P2 Each task has targets, verification and done-checks | pass |
+| plan | P3 The dependency graph is acyclic and milestones are coherent | pass |
+| plan | P4 Every scenario maps to a planned test | pass |
+| plan | P5 Risks cover the hotspots touched | CR-22 |
+| plan | P6 Rollout and rollback stated | CR-22 |
+| plan | P7 ADRs for every remaining technical decision | n/a: the order of the two archives is P-01's answer to Q-archive-01, and the accepted finding is a waiver at G3; no technical decision is left |
+
+Re-review of the D-008 revision, applied to its reviewed set only (frontmatter `reviewed_ids` of this file at `c7755be0`):
 
 | Rubric | Item | Result |
 |---|---|---|
@@ -270,6 +306,32 @@ the 75 USD stop of Q-release-02. The release tasks matched P-01's answers to Q-r
 measured pair's token stops matched Q-pair-01, and C004-T-010 carried Q-idblock-01. CR-4 was the one place where a planned
 session conflicted with C004-NFR-104.
 
+## What holds in the D-009 revision
+
+**The finding is exactly one.** LINT-DELTA-001 gives one finding per cited ID that is not in `_living/`
+(`src/lint/rules/delta-001.ts:31-33`). C020-REQ-113 cites one ID, C001-REQ-812 (`10-spec/spec.md:289` of CHG-020). Of the
+MODIFIED entries of the other active changes, no second one cites any of the six requirements that this archive replaces: the
+other two of CHG-020 cite C001-REQ-222 and C001-REQ-223, and the twelve of CHG-010 cite none of the six. This agrees with the one
+new finding that the undone archive showed.
+
+**The exception is bounded.** Step 4 names the rule, the requirement and the cited ID; step 5 undoes the archive on "any other new
+finding". The CLI records the waiver as the item DOD-G-03 without a limit (`src/gate/gate.ts:246`), so the limit to this one
+finding stands in the task, in the DOD-G-03 entry that step 5 asks for, and in what P-01 is told at G3.
+
+**The finding goes away.** C020-T-016 has the revision as a precondition: it makes C020-REQ-113 modify `C004-REQ-310` "instead of
+`C001-REQ-812`" (`20-plan/plan.md:1006` of CHG-020), which is in `_living/` after this archive. CHG-020 cannot close without it:
+`sdd archive 020` is refused while the cited entry is absent (`src/archive/plan.ts:318-324`), and step 6 of C020-T-016 counts any
+error in a file of CHG-020. The revision cannot come first either: until this archive has run, `C004-REQ-310` is not in
+`_living/`, and the same rule would report it. So the order that Q-archive-01 chose needs an accepted finding in between.
+
+**The steps can be carried out.** The archive is refused while a defect is open or G3 is not approved
+(`src/archive/plan.ts:121-131`); the preconditions ask for both, so D-009 is closed before step 4. The lint of step 4 is the only
+`sdd` command between the archive and the decision of step 5. The path to the questions log resolves from the task file as it
+stands; after the archive it points into `_archive/`, where CHG-020 follows later. No lint rule reads it.
+
+**Other statements on the archive agree.** C004-TC-196, the C004-M-10 row, migration step 7, `handoff.md:96`, `:184-191` and
+`:199-201`, C004-RISK-028 and C004-RISK-034 say nothing about new lint findings that the changed steps contradict.
+
 ## What holds in the D-008 revision
 
 **Inputs of the release check.** For `sdd-mcp-server` enforcement the check reads the regenerated package, the S-08 record, the
@@ -300,7 +362,15 @@ checklist does not mention that answer (`docs/checklists/vscode-copilot.md:739-7
 
 ## Why no further findings
 
-This section is that of re-review 1 (2026-11-27).
+**Focused re-review of the D-009 revision, 2026-12-29** (plan rubric, one finding). P1 and P4: the revision adds or drops no
+requirement, scenario or test case. P2: targets, verification and done-checks still fit the changed steps; the DOD-G-03 entry that
+step 5 describes has its target row and its done-check. P3: no dependency changed; the wait of CHG-020 for this task is stated on
+the side of CHG-020. P5 and P6: CR-22 is the one disagreement; a search of the change folder for statements on a new lint finding
+gave no other place than C004-T-052, C004-RISK-031, C004-RB-010 and D-009. P7: no open technical decision. Considered and not a
+finding: step 5 names no action for an archive that brings no new finding at all; that needs the CHG-020 revision before this
+archive, which the order of Q-archive-01 excludes.
+
+The rest of this section is that of re-review 1 (2026-11-27).
 
 **P1.** C004-REQ-107 (C004-IF-003 §4 items 2 and 3) is now implemented by C004-T-005 (`implements`, the `stateAt()` and
 creation-time targets) and C004-T-006; TR-06 stays 58 / 58. The steps of C004-T-005 match the three rows of C004-TS-166 (change

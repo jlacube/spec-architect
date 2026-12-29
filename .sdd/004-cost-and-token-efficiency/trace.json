@@ -1,6 +1,6 @@
 {
   "change": "CHG-004",
-  "generated_at": "2026-12-27T00:46:15.481Z",
+  "generated_at": "2026-12-29T01:31:03.904Z",
   "nodes": [
     {
       "id": "C004-AC-101.1",
@@ -1579,8 +1579,8 @@
       "type": "RB",
       "file": "20-plan/75-rollout.md",
       "line": 59,
-      "title": "The release fails before or after the publish, or the lint after the archive has a new error-severity finding",
-      "content_hash": "sha256:b1629eec1e9ee6f60c14a0db6a92b4ebc55a39b8e07c26ce691090453db3e6e3"
+      "title": "The release fails before or after the publish, or the lint after the archive has a new error-severity finding other than the one that C004-T-052 step 4 expects (D-009)",
+      "content_hash": "sha256:79b1ce80b46039cf970a6ab60fe5324a77cf8cd41c7e366e03e82a720d7025b6"
     },
     {
       "id": "C004-REQ-101",
@@ -2291,8 +2291,8 @@
       "type": "RISK",
       "file": "20-plan/70-risks.md",
       "line": 66,
-      "title": "The archive brings in a new error-severity finding, replaces other living requirements than C001-REQ-109, C001-REQ-714, C001-REQ-715, C001-REQ-805, C001-REQ-812 and C001-REQ-813, or is mixed with a gate commit of CHG-003",
-      "content_hash": "sha256:7d343cf659f9df04e31475d9f946f7690fe2bc1687c3e425589a51d4c92ca1da"
+      "title": "The archive brings in a new error-severity finding other than the one that C004-T-052 step 4 expects (D-009), replaces other living requirements than C001-REQ-109, C001-REQ-714, C001-REQ-715, C001-REQ-805, C001-REQ-812 and C001-REQ-813, or is mixed with a gate commit of CHG-003",
+      "content_hash": "sha256:9ab72759c22c414953cde461bd090c08a08522df497dcdfeb1cbf9488a151ac6"
     },
     {
       "id": "C004-RISK-032",
@@ -2774,7 +2774,7 @@
       "line": 1,
       "title": "Copilot injection suite on the 0.2.0 package and the Copilot release check",
       "content_hash": "sha256:c789e5e4cf4fd48248acc5493c22ea14d935a5e177c049f18749539ca3d7e2b0",
-      "status": "in-progress"
+      "status": "done"
     },
     {
       "id": "C004-T-051",
@@ -2783,7 +2783,7 @@
       "line": 1,
       "title": "Publish 0.2.0: npm, host packages, tag and GitHub release with P-01",
       "content_hash": "sha256:6875b196eb7e0cde249cebd3e49f1fe0250303dc48c561e9c4820ff5bf84ebf9",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C004-T-052",
@@ -2791,8 +2791,8 @@
       "file": "20-plan/50-tasks/T-052-archive-chg004.md",
       "line": 1,
       "title": "Archive CHG-004 into the living specs",
-      "content_hash": "sha256:824c407127f74b0d4a774a4cae072eeba614823c9a9893bfa6113dad0ac4649d",
-      "status": "todo"
+      "content_hash": "sha256:dc5a7d009fa0914a3c81bc76d1c8c0d72a90061cc3f362a66f10201693d27360",
+      "status": "blocked"
     },
     {
       "id": "C004-T-053",
@@ -13625,7 +13625,7 @@
     },
     {
       "from": "C004-RISK-031",
-      "to": "C004-RB-009",
+      "to": "C004-RB-010",
       "relation": "references"
     },
     {
@@ -19732,6 +19732,11 @@
       "from": "C004-T-052",
       "to": "C004-REQ-310",
       "relation": "implements"
+    },
+    {
+      "from": "C004-T-052",
+      "to": "C004-REQ-310",
+      "relation": "references"
     },
     {
       "from": "C004-T-052",

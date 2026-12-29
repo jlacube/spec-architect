@@ -35,7 +35,8 @@ keeps this task's own status from blocking the archive.
 
 ## Preconditions
 
-- C004-T-051 done; no open defect; P-01's go-ahead for the archive.
+- C004-T-051 done; no open defect; P-01's go-ahead for the archive; P-01's waiver of DOD-G-03 at G3 for the one expected
+  finding of step 4 (D-009).
 
 ## Step outline (no production code)
 
@@ -44,8 +45,12 @@ keeps this task's own status from blocking the archive.
    preview.
 3. Commit the uncommitted state of the change folder with a message that starts with this task's ID.
 4. Run `sdd archive 004`, then the lint of the workspace; compare its error findings with those before the archive.
-5. With no new finding, write the DOD-G entries and commit the archive and the evidence in one commit. With one, undo the
-   archive by git before any other `sdd` command, open a defect, set this task `blocked`.
+   One new finding is expected (D-009): `LINT-DELTA-001` of C020-REQ-113, which cites C001-REQ-812, replaced by this archive.
+   CHG-020 archives last (Q-archive-01 in `../../../020-scheduling-tools-in-the-conductor-s-tool/20-plan/questions-log.md`);
+   the revision of its spec that C020-T-016 requires cites C004-REQ-310 instead and removes the finding.
+5. With the expected finding and no other new one, write the DOD-G entries and commit the archive and the evidence in one
+   commit; the DOD-G-03 entry names the finding, P-01's waiver at G3 and the CHG-020 revision that removes it. With any other
+   new finding, undo the archive by git before any other `sdd` command, open a defect, set this task `blocked`.
 
 ## Verification
 
