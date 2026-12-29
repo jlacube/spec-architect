@@ -988,7 +988,7 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
 - **Commit:** 48969ef6
 
 ### C020-T-016 — Archive CHG-020 after CHG-004, with the glossary rows
-- **Status:** todo
+- **Status:** in-progress
 - **Archive task:** true
 - **Milestone:** M5
 - **Depends on:** C020-T-015
@@ -1023,6 +1023,8 @@ p95 of `bench/guards.mjs` over the inputs of C020-TS-118 (C020-DOD-013), produce
   - [ ] The living entry that replaces `C004-REQ-310` still names the revision kind (`correction` or `revision`, `revision` where none is given) and the keep-in-revision clause, and the behaviours of `C004-AC-310.1` stand in its scenarios C020-TS-140 to C020-TS-145
   - [ ] The glossary holds every row of "Domain terms" and "System names" with its definition, and the reviewer found no fault
   - [ ] C020-DOD-016, C020-DOD-019, DOD-G-03 and DOD-G-06 have their evidence
+- **Notes:** Archive of CHG-020 started after CHG-004 archived and G2 and G3 approved for the Q-archive-01 revision
+- **Completed at:** —
 
 ## Test mapping
 This section is the test plan of the lite profile. C020-TC-001 to C020-TC-039 test C020-TS-101 to C020-TS-139 in order (C020-TC-0nn tests
