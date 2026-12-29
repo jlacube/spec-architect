@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-29T01:06:17Z",
+  "generated_at": "2026-12-29T01:11:07Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -3524,12 +3524,12 @@
         }
       },
       "implementation": {
-        "status": "in-progress",
+        "status": "blocked",
         "tasks": {
           "total": 53,
           "done": 52,
-          "blocked": 0,
-          "in_progress": 1
+          "blocked": 1,
+          "in_progress": 0
         },
         "last_report": "2026-12-29T00:00:00Z"
       },
@@ -3613,6 +3613,16 @@
           "status": "closed",
           "resolution": "Plan revision G3 2026-12-27 (c7755be0): C004-T-050 builds the 0.2.0 files first, runs the Copilot sessions on a side copy of Copilot CLI 1.0.98 (Q-copilotcli-01), and produces the replay reports and the VS Code checklist record of 0.2.0 (Q-vscheck-01) with a stop when less than 10 EUR of the allowance remain",
           "closed_at": "2026-12-27"
+        },
+        {
+          "id": "D-009",
+          "ref": "C004-T-052",
+          "summary": "sdd archive 004 replaces C001-REQ-812 in _living/ by C004-REQ-310, but the active change CHG-020 (three phases approved) also has C020-REQ-113 as MODIFIED C001-REQ-812, so the workspace lint after the archive reports a new error LINT-DELTA-001 (C020-REQ-113 cites C001-REQ-812, not in _living/); the plan of C004-T-052 does not cover two active changes modifying the same requirement; archive undone by git on the paths it wrote",
+          "reporter": "Jerome LACUBE",
+          "date": "2026-12-29",
+          "status": "open",
+          "resolution": null,
+          "closed_at": null
         }
       ],
       "waivers": [

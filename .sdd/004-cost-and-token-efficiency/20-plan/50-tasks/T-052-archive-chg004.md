@@ -6,7 +6,7 @@ phase: 20-plan
 artifact: plan/task
 archive_task: true
 milestone: C004-M-10
-status: in-progress
+status: blocked
 depends_on: [C004-T-051]
 implements: [C004-REQ-401, C004-REQ-206, C004-REQ-213, C004-REQ-312, C004-REQ-310, C004-REQ-311]
 satisfies_ac: [C004-AC-401.1, C004-AC-206.1, C004-AC-213.1, C004-AC-312.1, C004-AC-310.1, C004-AC-311.1]
@@ -14,7 +14,7 @@ verified_by: [C004-TC-196]
 components: [C004-COMP-008]
 risk_refs: []
 estimate: S
-report: { commit: null, completed_at: null, notes: "Archive of CHG-004 on P-01's go-ahead of 2026-12-29; stale check, lint baseline, dry run against the confirmed preview" }
+report: { commit: null, completed_at: null, notes: "blocked: Archive undone: it added the lint error LINT-DELTA-001 for C020-REQ-113, which modifies C001-REQ-812 that the archive replaces by C004-REQ-310; defect D-009 open, decision of P-01 and the conductor needed" }
 ---
 
 # C004-T-052 — Archive CHG-004 into the living specs
