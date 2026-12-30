@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-29T12:41:45Z",
+  "generated_at": "2026-12-30T11:13:01Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4537,6 +4537,47 @@
           "closed_at": "2026-12-19"
         }
       ],
+      "waivers": []
+    },
+    {
+      "id": "CHG-021",
+      "slug": "021-0-2-1-fixes-from-the-0-2-0-interface-rev",
+      "title": "0.2.1: fixes from the 0.2.0 interface review",
+      "kind": "brownfield",
+      "profile": "full",
+      "status": "active",
+      "phase": "00-ideation",
+      "phases": {
+        "00-ideation": {
+          "status": "approved",
+          "approved_hash": "sha256:6bb94debe122f1050d41c16619a45c3b86c98b9608eec709faeae4742a54b6a9",
+          "approved_at": "2026-12-30",
+          "approved_by": "Jerome LACUBE"
+        },
+        "10-spec": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "20-plan": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        }
+      },
+      "implementation": {
+        "status": "not-started",
+        "tasks": {
+          "total": 0,
+          "done": 0,
+          "blocked": 0,
+          "in_progress": 0
+        },
+        "last_report": null
+      },
+      "defects": [],
       "waivers": []
     }
   ]
