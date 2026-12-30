@@ -4,11 +4,11 @@ title: "0.2.1: fixes from the 0.2.0 interface review"
 kind: "brownfield"
 profile: "full"
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:6bb94debe122f1050d41c16619a45c3b86c98b9608eec709faeae4742a54b6a9", approved_at: 2026-12-30, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:37687eb4400cd00ac17eb8afa41f68cc0faefa20a38acadde31b43589ef013a6", approved_at: 2026-12-30, approved_by: "Jerome LACUBE" }
-  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  20-plan: { status: approved, approved_hash: "sha256:3b399074d6d3eebb6762dbbdafb1738af9df6a121560249eaba7120a7e8db9d4", approved_at: 2026-12-30, approved_by: "Jerome LACUBE" }
 implementation: { status: not-started }
 stopped: null
 owners: []
@@ -27,3 +27,4 @@ waivers: []
 |---|---|---|---|---|---|
 | 2026-12-30 | G1 (ideation) | **Approved** | "Approve" | none | total 2,124,557 · cache reads 21,066,989 · output 234,691 · working time 1 h 24 min |
 | 2026-12-30 | G2 (spec) | **Approved** | "Approve" | none | total 4,350,052 · cache reads 34,162,073 · output 524,013 · working time 1 h 26 min |
+| 2026-12-30 | G3 (plan) | **Approved** | "Approve" | none | total 4,975,203 · cache reads 48,792,217 · output 583,187 · working time 1 h 42 min |

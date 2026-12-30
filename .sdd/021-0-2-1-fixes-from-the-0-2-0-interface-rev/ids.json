@@ -1,6 +1,6 @@
 {
   "change": "CHG-021",
-  "allocated": { "OA": 2, "R": 1, "DEC": 3, "GOAL": 7, "NG": 6, "AS": 3, "CAP": 4, "US CAP-01": 103, "US CAP-02": 201, "US CAP-03": 301, "US CAP-04": 402, "CON": 9, "REQ CAP-01": 106, "REQ CAP-02": 202, "REQ CAP-03": 302, "REQ CAP-04": 406, "NFR": 2, "TS CAP-02": 207, "TS CAP-03": 306, "TS CAP-01": 132, "TS CAP-04": 408, "DOD": 12, "IF": 2, "COMP": 7, "INV": 3 },
+  "allocated": { "OA": 3, "R": 1, "DEC": 3, "GOAL": 7, "NG": 6, "AS": 3, "CAP": 4, "US CAP-01": 103, "US CAP-02": 201, "US CAP-03": 301, "US CAP-04": 402, "CON": 9, "REQ CAP-01": 106, "REQ CAP-02": 202, "REQ CAP-03": 302, "REQ CAP-04": 406, "NFR": 2, "TS CAP-02": 207, "TS CAP-03": 306, "TS CAP-01": 132, "TS CAP-04": 408, "DOD": 12, "IF": 2, "COMP": 7, "INV": 3, "ADR": 4, "M": 7, "T": 13, "RISK": 15, "RB": 5, "TC": 79 },
   "blocks": [],
   "tombstones": [
     { "id": "C021-NFR-002", "reason": "Removed in fix round 1 of 10-spec: the ideation names no time risk for the overlap check (critic CR-12)", "date": "2026-12-30" },
