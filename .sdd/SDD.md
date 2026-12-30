@@ -39,5 +39,5 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 016 | Code review and smallest blast radius | 00-ideation | not-started | 0/0 | 0 | — |
 | 017 | User-driven ideation and spec | 00-ideation | not-started | 0/0 | 0 | — |
 | 019 | Lessons learned at archive | 00-ideation | approved | 0/0 | 0 | 2026-12-13 |
-| 021 | 0.2.1: fixes from the 0.2.0 interface review | 00-ideation | approved | 0/0 | 0 | 2026-12-30 |
+| 021 | 0.2.1: fixes from the 0.2.0 interface review | 10-spec | approved | 0/0 | 0 | 2026-12-30 |
 <!-- sdd:status:end -->

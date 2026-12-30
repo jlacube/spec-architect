@@ -1,7 +1,323 @@
 {
   "change": "CHG-021",
-  "generated_at": "2026-12-30T05:31:19.183Z",
+  "generated_at": "2026-12-30T12:59:57.505Z",
   "nodes": [
+    {
+      "id": "C021-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 21,
+      "title": "While an earlier phase is corrected, the figures of a later phase count its suspended window",
+      "content_hash": "sha256:f9d6e0acf39d4b1d1d871e5f7b4d8199b47171b124aeb2d511e32a8b2b85e782"
+    },
+    {
+      "id": "C021-AC-102.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 152,
+      "title": "A Stop is recorded under the change's current phase, whichever phase the command names",
+      "content_hash": "sha256:c6ac51077353ad124c158ebd21a011fab03b140e514e3008975934b098bbabee"
+    },
+    {
+      "id": "C021-AC-103.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 210,
+      "title": "For an active change, the command that the revise command runs puts the phase in revision, the later phase stale, and logs reason and kind",
+      "content_hash": "sha256:9b684ba01f42cb5e352cc7e75f893cace32f4554da9dcdf2b3ee25d378117ce0"
+    },
+    {
+      "id": "C021-AC-104.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 296,
+      "title": "A revise of a stopped or archived change and a Stop of an archived one are refused and write no file",
+      "content_hash": "sha256:6abeeaa0e5edbfc90559569392bddea215ff655dec66cbd7551b2ab31d2d4ca6"
+    },
+    {
+      "id": "C021-AC-105.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 355,
+      "title": "A Stop of a stopped change says that it is already stopped, writes no file and ends with exit code 0",
+      "content_hash": "sha256:abdfd3fee60a012f04214d7e06d7464f269499880e15a55249151d9862242758"
+    },
+    {
+      "id": "C021-AC-106.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 408,
+      "title": "The gate summary of the spec and of the plan has an overlap line for each overlap with another active change, and only then",
+      "content_hash": "sha256:66fa6b5de8039e8f0f0ab6556fc1eeb9e0cca511d3bf68ec61a2a6b19c57ddbb"
+    },
+    {
+      "id": "C021-AC-201.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 23,
+      "title": "One warning per overlap, in the dry run and in the real run, and the archive does what it does without an overlap",
+      "content_hash": "sha256:f8228e8f3f841b051980cbcd2ffa9d8a5ab9dd5a99c64137ebb6341cee3b7c09"
+    },
+    {
+      "id": "C021-AC-202.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 106,
+      "title": "The archive command tells the conductor to show each overlap warning before the confirmation",
+      "content_hash": "sha256:1a0a2098cd32924eff877435113e3f1cea65394ca15353c4c69836044d9f2adf"
+    },
+    {
+      "id": "C021-AC-301.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 27,
+      "title": "Every command refuses a phase that is not exactly one of the three, names it and writes no file",
+      "content_hash": "sha256:d7dc7d6f0f3edecc9ade03141967c38cd99f22ec852ca9bd7f5f619f615b91d7"
+    },
+    {
+      "id": "C021-AC-302.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 89,
+      "title": "A pack is written in `packs/` of the named change and nowhere else",
+      "content_hash": "sha256:152a0d0a05e4607a49d2f11279ebe9e9fef1a3a313e629b496cfc92de53c5491"
+    },
+    {
+      "id": "C021-AC-401.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 17,
+      "title": "The 0.2.0 entry holds the release notes of CHG-004, CHG-006 and CHG-007",
+      "content_hash": "sha256:0a83d3e7b096c23832e557e6316e25793ba83bffa6cd586cf5db9e1b4f08d2bb"
+    },
+    {
+      "id": "C021-AC-402.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 40,
+      "title": "No version heading says \"not yet tagged\"",
+      "content_hash": "sha256:bbf09d85b977960c5ee7e50a0df0aeeca47aa955cbd1ff3f584d33ac9a6221f6"
+    },
+    {
+      "id": "C021-AC-403.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 51,
+      "title": "The 0.2.0 entry says what is opt-in and what applies at once in an existing workspace",
+      "content_hash": "sha256:ec6c2f10c97f9f2a02c9c1f19a90f73c9c2ca5bc78f572cf2b8dff12cd8e3601"
+    },
+    {
+      "id": "C021-AC-404.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 64,
+      "title": "The Copilot install notes give the typed and the displayed command name together",
+      "content_hash": "sha256:2424504158ef2cece34f13ce936f68a2e43eec90dd55f41c3b46c79f69264d04"
+    },
+    {
+      "id": "C021-AC-405.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 75,
+      "title": "The 0.2.1 entry describes each fix, both overlap notices and the corrected texts",
+      "content_hash": "sha256:fa68f3df5eb390610d27ca652aac138977f8431196a645897f24d3b4c520f00a"
+    },
+    {
+      "id": "C021-AC-406.1",
+      "type": "AC",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 105,
+      "title": "The packages of 0.2.0 are published at version 0.2.1",
+      "content_hash": "sha256:d83b633553c46eefc2c1ab2afb4df3f58a17d0da823f1e8a682505043e040379"
+    },
+    {
+      "id": "C021-AS-01",
+      "type": "AS",
+      "file": "10-spec/10-context/scope.md",
+      "line": 49,
+      "title": "D1 to D3 behave as read from the code; nothing was executed (ideation §10, item 1)",
+      "content_hash": "sha256:3e8d1f0742cc3fe51e4041fcecd123e6f47026ab6b729eb1f99832dd17e5da57"
+    },
+    {
+      "id": "C021-AS-02",
+      "type": "AS",
+      "file": "10-spec/10-context/scope.md",
+      "line": 50,
+      "title": "The VS Code list shows the commands as the manual check of 0.2.0 saw them (ideation §10, item 2; survey E-37)",
+      "content_hash": "sha256:941d38db1b27845b4116b27f78b949daaac2569d406cc2afd7eaa2b6ddcbd1e8"
+    },
+    {
+      "id": "C021-AS-03",
+      "type": "AS",
+      "file": "10-spec/10-context/scope.md",
+      "line": 51,
+      "title": "The Deltas of every active change can be read without the lint engine (ideation §10, item 3; survey E-32)",
+      "content_hash": "sha256:1a6699c8e762a7c334e1be31b85800535a581ba2e29ff3fd78e023c5c0a46744"
+    },
+    {
+      "id": "C021-CAP-01",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-01-gates/stories.md",
+      "line": 1,
+      "title": "gates",
+      "content_hash": "sha256:a80e5deb8a01c62c6eb0a55fd7814631a5dcc77cd5a2ec798c0bfb9a3279ea36",
+      "status": "draft"
+    },
+    {
+      "id": "C021-CAP-02",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/stories.md",
+      "line": 1,
+      "title": "tracking-archive",
+      "content_hash": "sha256:eb6a41f0c87e221daa916d5f2c92c2d827321586962f2516f608c3fecb9fe812",
+      "status": "draft"
+    },
+    {
+      "id": "C021-CAP-03",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/stories.md",
+      "line": 1,
+      "title": "workspace",
+      "content_hash": "sha256:5f19c3d1a4064c03517edc442e2c3986159ec32fbdf6559f11687d72306c837a",
+      "status": "draft"
+    },
+    {
+      "id": "C021-CAP-04",
+      "type": "CAP",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/stories.md",
+      "line": 1,
+      "title": "packaging-safety",
+      "content_hash": "sha256:b621d235eb2fe2804259ca6121505594dfb471bb4171ee07e4950ad64e7676b7",
+      "status": "draft"
+    },
+    {
+      "id": "C021-COMP-001",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 20,
+      "title": "CLI front-end",
+      "content_hash": "sha256:8481d95c43513e6f84da43824f883aead12ace0edf4106d2a35932ed27c273d2"
+    },
+    {
+      "id": "C021-COMP-002",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 30,
+      "title": "Gate engine",
+      "content_hash": "sha256:831fa2c88e5ecf21d83b356e0ff6d1dafaf33862153dc543a58f573ffd41cebc"
+    },
+    {
+      "id": "C021-COMP-003",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 40,
+      "title": "Usage engine and estimator",
+      "content_hash": "sha256:da1ecee6d33b5fd771e814c5f8de117a7f503e4a173d2571f1a7954b01ba591f"
+    },
+    {
+      "id": "C021-COMP-004",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 50,
+      "title": "Overlap check",
+      "content_hash": "sha256:528b22e4bb2a3f7052e40d23c7163501885ae4489cad4510250244eefe6a3908"
+    },
+    {
+      "id": "C021-COMP-005",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 59,
+      "title": "Input pack writer",
+      "content_hash": "sha256:d0b815c530b862403b0de1bea5fdaa4e56ca548e3a8e15e1a4e40859887a22e4"
+    },
+    {
+      "id": "C021-COMP-006",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 69,
+      "title": "Archive command text",
+      "content_hash": "sha256:0374c15544a90666ec776daa594e597582adc1a008193c7ec37651efb3536617"
+    },
+    {
+      "id": "C021-COMP-007",
+      "type": "COMP",
+      "file": "10-spec/60-architecture/architecture.md",
+      "line": 79,
+      "title": "Release texts and version",
+      "content_hash": "sha256:0cdd90824874d2fd7825f49cbbaaf93c3813ea3cd24a9118fd296c47e9b7503e"
+    },
+    {
+      "id": "C021-CON-01",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 56,
+      "title": "The archived files of CHG-004 are not edited; the corrected contract texts are interface files of this change",
+      "content_hash": "sha256:1ceb4f8e659ac8cb4d5725abd6ec8063251411b1e7b36a4b7bfb71517a5fe792"
+    },
+    {
+      "id": "C021-CON-02",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 57,
+      "title": "0.2.1 works in existing 0.2.0 workspaces; the usage record and its schema do not change",
+      "content_hash": "sha256:2b7e855bd1d42442b482c0b8fa510e008516b5b2f542f0425c6d6451b43a3b26"
+    },
+    {
+      "id": "C021-CON-03",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 58,
+      "title": "The fixes of D3 and D4 ship together, and the shipped Stop procedure of two commands goes on working",
+      "content_hash": "sha256:44ad08e3d9ad0781d5dd73d7d7bd3d50e742ef5ec76cc8677d80978871e64489"
+    },
+    {
+      "id": "C021-CON-04",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 59,
+      "title": "A new warning code is the first one that no catalogue holds, those of CHG-010 included",
+      "content_hash": "sha256:ad677a6e27ee787c37dbe50e057dedd2a19077a4d9f75f26218ebef943805308"
+    },
+    {
+      "id": "C021-CON-05",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 60,
+      "title": "The overlap line at the gates is an added requirement; C001-REQ-801 is not modified, since C010-REQ-208 already modifies it",
+      "content_hash": "sha256:cea61d3aac07fc61af99dab240b37accf39de452733ec984a86f18eea21ea666"
+    },
+    {
+      "id": "C021-CON-06",
+      "type": "CON",
+      "file": "10-spec/10-context/scope.md",
+      "line": 61,
+      "title": "Publishing is P-01's own step, with a go-ahead each time",
+      "content_hash": "sha256:d825b54c20618a3d9a61aa15dd02c3ccec42fbc62bd684fb7d295aace2059cfd"
+    },
+    {
+      "id": "C021-CON-07",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 15,
+      "title": "One rule checks every phase value, in the CLI front-end and before any lookup; no command body has a phase check of its own that differs from it. The pack writer checks the whole label itself and does not rely on its caller",
+      "content_hash": "sha256:8687f806e416b3cf9224fa07cea3a3ff6bc900b684dc9413be79e0eff818c6ae"
+    },
+    {
+      "id": "C021-CON-08",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 16,
+      "title": "The overlap rule exists once and serves both sides. It reads the `Delta` fields of the change folders, not the archive plan, and changes nothing in the lint engine",
+      "content_hash": "sha256:270ef0892c41bc33a736140b2c5b497a5f82a0f70db3e94ae23433a9b8a8057d"
+    },
+    {
+      "id": "C021-CON-09",
+      "type": "CON",
+      "file": "10-spec/60-architecture/constraints.md",
+      "line": 17,
+      "title": "The status check of a revise and of a Stop stands in the gate engine, so that `gate record`, `change revise` and `change stop` share it, and it runs before the usage reading and before every write, `registry.json` and `SDD.md` included",
+      "content_hash": "sha256:7cc9c795e34b9f2373af95a4712171cef54db92e89a9671748977689bcfd20cc"
+    },
     {
       "id": "C021-DEC-001",
       "type": "DEC",
@@ -30,6 +346,246 @@
       "status": "accepted"
     },
     {
+      "id": "C021-DOD-001",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 18,
+      "title": "Every scenario of C021-CAP-01 passes in the `npm run check` run on REF-WIN, in a test that carries its TS ID (C021-TS-115 to C021-TS-120 excepted), with each Examples row a case of its own; C021-TS-115 to C021-TS-120 are run by the unchanged tests that `20-capabilities/CAP-01-gates/acceptance.md` names; the report maps each of them to its test",
+      "content_hash": "sha256:d4d49f6f0c5fec2e6bbfe23e1972abffc2c1fa7ee8c4ef52eae7b1f7a182adee"
+    },
+    {
+      "id": "C021-DOD-002",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 19,
+      "title": "Every scenario of C021-CAP-02 passes in the run and in the form of C021-DOD-001",
+      "content_hash": "sha256:65911c4287fcab89db57531a3db758a1198c6b93fba6556e6d09a5a0932f3836"
+    },
+    {
+      "id": "C021-DOD-003",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 20,
+      "title": "Every scenario of C021-CAP-03 passes in the run and in the form of C021-DOD-001, and its tests follow the containment rule of that `acceptance.md`",
+      "content_hash": "sha256:ac33a0124fb200c4de76feda5fac56c85e8f09308de14e2333d4f24553a69222"
+    },
+    {
+      "id": "C021-DOD-004",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 21,
+      "title": "Every untagged scenario of C021-CAP-04 passes in the run and in the form of C021-DOD-001",
+      "content_hash": "sha256:5a2012d36225569d6e9513b694cfdbcfa96045a5836b6e860ccb85b5dd42d93b"
+    },
+    {
+      "id": "C021-DOD-005",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 22,
+      "title": "A record for each of C021-TS-402 and C021-TS-407 names the reviewer, who did not write the text, the date and the commit, and gives the result per item; every result is `passed`",
+      "content_hash": "sha256:1b33f65b0eb9d80f78a6eb4cb7b36ae1beeeb36df076193618dba61312c5725a"
+    },
+    {
+      "id": "C021-DOD-006",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 23,
+      "title": "For each of D1 to D4 (ideation §1), the output of its first test against the code before the fix is on record and shows the failure that the survey read from the code (C021-AS-01); the D1 run left no file outside its temporary folder",
+      "content_hash": "sha256:c18aa0629f6350275974dfaf937b0918d6722fd1a2c8832be765d52a4f9a7e12"
+    },
+    {
+      "id": "C021-DOD-007",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 24,
+      "title": "The benchmark of C021-NFR-001, run on REF-WIN, meets its threshold for `sdd estimate` and for `sdd gate show`; the result file under `bench/results/` holds both series of times",
+      "content_hash": "sha256:82ab25051ffe78904d51a6460e730d2cc9ef4a66501a2f3b48faa5ccd4eb9521"
+    },
+    {
+      "id": "C021-DOD-009",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 25,
+      "title": "After `npm run build`, `git status --porcelain plugins/architect/scripts` prints nothing, and `sdd --version` of the tracked bundle prints `0.2.1`",
+      "content_hash": "sha256:87c4da0ff3af709a886eb233d3eed87bf28ccb3e88e88f26ef7cf00f0620ff4c"
+    },
+    {
+      "id": "C021-DOD-010",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 26,
+      "title": "The release checks that the plan sets for each package of C021-REQ-406 are recorded as passed on the files to be published, before P-01 is asked for a go-ahead",
+      "content_hash": "sha256:6b02c01cee723d3ffc9309ccc9a4d202adfc7f3d3d001d0bc4b6a522878b69ab"
+    },
+    {
+      "id": "C021-DOD-011",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 27,
+      "title": "P-01 has published 0.2.1: the release evidence links the tag `v0.2.1`, the GitHub release and the npm version, quotes P-01's go-ahead for each publication, and holds the record of C021-TS-408 with the result `passed`",
+      "content_hash": "sha256:da0173b9a1c502c5bde7fe72e126950b132e8f56c3500f855da123744eb9b8d7"
+    },
+    {
+      "id": "C021-DOD-012",
+      "type": "DOD",
+      "file": "10-spec/70-dod.md",
+      "line": 28,
+      "title": "A review record confirms that `50-interfaces/README.md` §3 is complete and has been handed to the revision of CHG-010",
+      "content_hash": "sha256:a41c6249055c9ca510da1605c6bafb752be9f4265a6d9f3cbee2ea95668279b1"
+    },
+    {
+      "id": "C021-GOAL-01",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 27,
+      "title": "No unchecked phase (G-1)",
+      "content_hash": "sha256:495cb01df6f5a6a4b85539835c98d175c01c7398a615e4d07077e037eca3d157"
+    },
+    {
+      "id": "C021-GOAL-02",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 28,
+      "title": "Figures during a correction (G-2)",
+      "content_hash": "sha256:0fac9c43728046317f00b039094a3efcdd75137fb9b5aa4aad47d88c199f9851"
+    },
+    {
+      "id": "C021-GOAL-03",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 29,
+      "title": "The right phase for a Stop (G-3)",
+      "content_hash": "sha256:704983f8d6e4feeb559c50add62c38ae429fae3956042ee0e8b551ace74afc0f"
+    },
+    {
+      "id": "C021-GOAL-04",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 30,
+      "title": "A stopped change stays stopped (G-4)",
+      "content_hash": "sha256:9c58c15ef1d10702f23aa4dba3f1862ab3ccba9fe87f6ad4c3c879ca3f60361f"
+    },
+    {
+      "id": "C021-GOAL-05",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 31,
+      "title": "Overlaps are shown (G-5)",
+      "content_hash": "sha256:d3731797eb57104b98886778779d23c63435ece92142a59771a7e6b4b346b42d"
+    },
+    {
+      "id": "C021-GOAL-06",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 32,
+      "title": "Contracts match the output (G-6)",
+      "content_hash": "sha256:f90966907ccb1d793bd2c9e384ca68a6a616cb859c079ad59a2db6a04b52c400"
+    },
+    {
+      "id": "C021-GOAL-07",
+      "type": "GOAL",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 33,
+      "title": "Correct release texts and a 0.2.1 release (G-7)",
+      "content_hash": "sha256:8a088e221510209390d0830bc530778e80ff2871eb07e94334ecfeae9298fccd"
+    },
+    {
+      "id": "C021-IF-001",
+      "type": "IF",
+      "file": "10-spec/50-interfaces/README.md",
+      "line": 14,
+      "title": "sdd CLI changes of 0.2.1",
+      "content_hash": "sha256:5000cdcf47077c0a17f032f834f75211afa0917b9715871f5fd73a6d23f77aad"
+    },
+    {
+      "id": "C021-IF-002",
+      "type": "IF",
+      "file": "10-spec/50-interfaces/README.md",
+      "line": 15,
+      "title": "Overlap rule, gate summary and usage entries",
+      "content_hash": "sha256:173494ee4007ac2e8892b6986401c66b2fecc85fe78f02371b812819f46942f5"
+    },
+    {
+      "id": "C021-INV-01",
+      "type": "INV",
+      "file": "10-spec/40-domain/state-machines.md",
+      "line": 28,
+      "title": "A change is stopped once: its reason and date, its one Stop row in the Gate log and its one usage entry with the event",
+      "content_hash": "sha256:6e5738d6f5766fa797c4f293f407b92e8ab914157a5a5e624394110b88ed88fc"
+    },
+    {
+      "id": "C021-INV-02",
+      "type": "INV",
+      "file": "10-spec/40-domain/state-machines.md",
+      "line": 30,
+      "title": "A gate event is recorded only while the change has the status `active`. A refused command and a repeated Stop are no gate",
+      "content_hash": "sha256:deab45c7c08a1e0de60ce3f61de8b7f9aafb75a17a9e11c165997b3815dacca1"
+    },
+    {
+      "id": "C021-INV-03",
+      "type": "INV",
+      "file": "10-spec/40-domain/state-machines.md",
+      "line": 32,
+      "title": "A Stop closes the open window of the current phase or none. The suspended window of a later phase gets no closing entry and",
+      "content_hash": "sha256:65333f36a68ef96f012b953f911f0887a2e4e1a4b3d4de6f8e756f0873c115fe"
+    },
+    {
+      "id": "C021-NFR-001",
+      "type": "NFR",
+      "file": "10-spec/30-nfr/nfr.md",
+      "line": 24,
+      "title": "Time to show the figures of a suspended window",
+      "content_hash": "sha256:d7197ea303b3ef711b0221a9ae01eff19079824fcdc550dc181b7b7e15015315"
+    },
+    {
+      "id": "C021-NG-01",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 44,
+      "title": "A command to resume a stopped change (C021-DEC-002).",
+      "content_hash": "sha256:8a1e4a3f33a2c5c124b59e84375f91f1e3504e57876a8d268cf24197d20ca103"
+    },
+    {
+      "id": "C021-NG-02",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 45,
+      "title": "Refusing an archive because of an overlap, and merging two versions of a requirement automatically (C021-DEC-001).",
+      "content_hash": "sha256:08438f577cafe4d0f4c24b26077b37d79fca569815e95f5bbd20c25a8ae5b534"
+    },
+    {
+      "id": "C021-NG-03",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 46,
+      "title": "A change to the lint engine, `C004-RISK-034` included (Q-scope-01).",
+      "content_hash": "sha256:3b13946b9335bf9166c076e8b70b3dff0fda770c7b48eb32c1413e91632f7df6"
+    },
+    {
+      "id": "C021-NG-04",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 47,
+      "title": "Work on the flaky tests or on the coverage check (C021-DEC-003).",
+      "content_hash": "sha256:7f9d86c3db490f05a5eed63c3c3a36a26bf88a7417a7f2920e950647e98ef0d9"
+    },
+    {
+      "id": "C021-NG-05",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 48,
+      "title": "A stopped-change check in the other writing commands of survey §4, such as `task set` and the defect commands.",
+      "content_hash": "sha256:77ce0d50629cd77b3a6302a157d53560c9957cedf3b3b7b61afb570837d93322"
+    },
+    {
+      "id": "C021-NG-06",
+      "type": "NG",
+      "file": "10-spec/10-context/problem-and-goals.md",
+      "line": 49,
+      "title": "Suspended windows in the output of `sdd usage`, which keeps showing the active window only (survey E-14).",
+      "content_hash": "sha256:58c727bcf44133a7844ee63bb203a7de18d8b6940a5a27ed2537b0295f3c9138"
+    },
+    {
       "id": "C021-OA-001",
       "type": "OA",
       "file": "00-ideation/options/OA-001-overlap-at-archive.md",
@@ -55,9 +611,1272 @@
       "title": "",
       "content_hash": "sha256:772ccf3e68beebd7d9a89055618a447e44850656d2dca6a41b2cea8f57cee0b1",
       "status": "draft"
+    },
+    {
+      "id": "C021-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-gates/requirements.md",
+      "line": 14,
+      "title": "Figures of a suspended window",
+      "content_hash": "sha256:b2c9529073c835cae685cd053626f818fca88e6de763aab5d47a646b31098186"
+    },
+    {
+      "id": "C021-REQ-102",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-gates/requirements.md",
+      "line": 23,
+      "title": "Phase of a Stop",
+      "content_hash": "sha256:18dcefd4708c4d043b17197c18153d3a6cf12c0b0477fce2a631378be20dc1db"
+    },
+    {
+      "id": "C021-REQ-103",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-gates/requirements.md",
+      "line": 32,
+      "title": "Revise command of an active change, confirmed through the question tool on a scheduling host",
+      "content_hash": "sha256:a098b07b4e223838c7cb1e76d7772b8260bd8d78bb7189df164f900d08555b25"
+    },
+    {
+      "id": "C021-REQ-104",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-gates/requirements.md",
+      "line": 41,
+      "title": "Revise or Stop refused on a change that has ended",
+      "content_hash": "sha256:b9297537da4042593281bd9d6e5b9c7a04a490caceeaa7e291fe9be37898f4f7"
+    },
+    {
+      "id": "C021-REQ-105",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-gates/requirements.md",
+      "line": 50,
+      "title": "Repeated Stop",
+      "content_hash": "sha256:fe77986cf452cc352d9a9b0ac57f0fe771e6bee532f40e94898f13b978d0ad1e"
+    },
+    {
+      "id": "C021-REQ-106",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-01-gates/requirements.md",
+      "line": 59,
+      "title": "Overlap line in the gate summary",
+      "content_hash": "sha256:ba462959a897946e333d3fe5af6b811bb4f76b8fb5ba33f39caa2dc20c804ec0"
+    },
+    {
+      "id": "C021-REQ-201",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/requirements.md",
+      "line": 15,
+      "title": "Overlap warning at archive",
+      "content_hash": "sha256:830cecf2b3ff46e8d31eb0a9e75e2f724725c0b86c95da843402082b5b2168f1"
+    },
+    {
+      "id": "C021-REQ-202",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/requirements.md",
+      "line": 24,
+      "title": "Overlap warning shown before the confirmation",
+      "content_hash": "sha256:f3b99c9e4aaea9b94d3c9678da34d8267fda9cf5a3c4618a37ac78496420f52a"
+    },
+    {
+      "id": "C021-REQ-301",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/requirements.md",
+      "line": 14,
+      "title": "Unknown phase refused",
+      "content_hash": "sha256:ef74033e7a8ff0572f3f8b44a8c1c93fb48bd4fb3de02782da1cdec5424d0fbb"
+    },
+    {
+      "id": "C021-REQ-302",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/requirements.md",
+      "line": 23,
+      "title": "Place of an input pack",
+      "content_hash": "sha256:eb3c50390b51ae27e49e74bcb6833a488b45fcdc932d628ae6de3d501bf63752"
+    },
+    {
+      "id": "C021-REQ-401",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/requirements.md",
+      "line": 13,
+      "title": "Release notes of three changes in the 0.2.0 entry",
+      "content_hash": "sha256:125afa8511348f3433b336fef1a28157b533cb80caa58024061965c5b9a9d353"
+    },
+    {
+      "id": "C021-REQ-402",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/requirements.md",
+      "line": 22,
+      "title": "Changelog headings without the words `not yet tagged`",
+      "content_hash": "sha256:c01511bb09c7c4942d896892b31970fe9293f09913ece54804fefaeeeba53977"
+    },
+    {
+      "id": "C021-REQ-403",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/requirements.md",
+      "line": 31,
+      "title": "What 0.2.0 changes in an existing workspace",
+      "content_hash": "sha256:a3555371c152167cd7f1df23ebcfdae230df68d68f20d3ea7f2d333fd9a6369d"
+    },
+    {
+      "id": "C021-REQ-404",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/requirements.md",
+      "line": 40,
+      "title": "Displayed command names in the Copilot install notes",
+      "content_hash": "sha256:659aa925c308e8d396e7c0ff5b1739a48cfe186b75331c27562dfa772abd6ed8"
+    },
+    {
+      "id": "C021-REQ-405",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/requirements.md",
+      "line": 49,
+      "title": "Changelog entry of 0.2.1",
+      "content_hash": "sha256:4d83450d0bf84535fe88403b987f154cf838c6dbab1e6ce54abcd061c0f32a64"
+    },
+    {
+      "id": "C021-REQ-406",
+      "type": "REQ",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/requirements.md",
+      "line": 58,
+      "title": "Packages of 0.2.1",
+      "content_hash": "sha256:92701b601f918c2ee22593dc3b5e8c9551a2068b23d6a249cba7da13c5532889"
+    },
+    {
+      "id": "C021-TS-101",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 36,
+      "title": "\"sdd <command>\" prints the figures of the suspended window",
+      "content_hash": "sha256:9c3374b42b77757d2a2c6faddd72b85487a4965bff93b69f86322bda904ad548"
+    },
+    {
+      "id": "C021-TS-102",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 49,
+      "title": "the Target lines of 20-plan count the suspended window",
+      "content_hash": "sha256:45caabffca13a3a4fdab54c240d3cf6430a817465e1420b2cea39f3f504e635f"
+    },
+    {
+      "id": "C021-TS-103",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 63,
+      "title": "the notice \"above the top of the range\" for a suspended window: top <top>, \"sdd <command>\"",
+      "content_hash": "sha256:b4cf384d83ac86f5e80d0224ff713048532bfb1d6399c39e070eef949d040a77"
+    },
+    {
+      "id": "C021-TS-104",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 75,
+      "title": "two suspended windows: each phase shows its own, <phase>",
+      "content_hash": "sha256:8a58779b53d097a7af72ee54a484474ec111a04d7dc3c890f816bbce109194e2"
+    },
+    {
+      "id": "C021-TS-105",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 88,
+      "title": "a window suspended twice counts both of its active intervals",
+      "content_hash": "sha256:72d8df68080f7bcd83989585ce85fc173346a23202d9a726c5b22d654efa5250"
+    },
+    {
+      "id": "C021-TS-106",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 97,
+      "title": "no transcript folder: \"sdd <command>\" says that the suspended window is not measured",
+      "content_hash": "sha256:c268ed243eff4c75a463c45204313f3286d52ff5db2bb6c53ce9b5fd75b7fdcd"
+    },
+    {
+      "id": "C021-TS-107",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 110,
+      "title": "no \"Measured\" line without an open window of the phase or without usage reading: <case>, \"sdd <command>\"",
+      "content_hash": "sha256:750c88c18976d56cf1d5a03932ef866935f171cd300800a16bc5dfdcba6a0481"
+    },
+    {
+      "id": "C021-TS-108",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 130,
+      "title": "\"sdd usage\" still shows the active window only",
+      "content_hash": "sha256:e309f05b12ee0b6cfdc965a4fb4c3c62b8c3e1bdfd48b3deeae3e56eb27d879d"
+    },
+    {
+      "id": "C021-TS-109",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 139,
+      "title": "no transcript content of the suspended window in the output of \"sdd <command>\"",
+      "content_hash": "sha256:8338e68e6360d76591feb8bc3f00537c06efa24a6b9b01e574794fa432228817"
+    },
+    {
+      "id": "C021-TS-110",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 155,
+      "title": "\"gate record\" names <named> while the current phase is <current>",
+      "content_hash": "sha256:44662d28d27c70fe570450a4a07aa05b9834bcffd076ca829b9485b76dd12fc3"
+    },
+    {
+      "id": "C021-TS-111",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 172,
+      "title": "a Stop during a correction closes the window of the corrected phase, not the suspended one: \"sdd <command>\"",
+      "content_hash": "sha256:4e18f06450013171df7b487be6b4cb523ee562142c879325da5f89ebd8255152"
+    },
+    {
+      "id": "C021-TS-112",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 187,
+      "title": "with usage reading off, the row takes the current phase and the usage record stays as it is: <record>",
+      "content_hash": "sha256:46e91930cb609c938909f7fdb3da473fdaeeedc946ea0ca29600e4fccd68a2a5"
+    },
+    {
+      "id": "C021-TS-113",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 200,
+      "title": "no transcript folder: the Stop stands, under the current phase, with null figures",
+      "content_hash": "sha256:c90b81a70a58ed1d693ebea81b352cc2167f84ca496ac6b7abf0cf792b3662c1"
+    },
+    {
+      "id": "C021-TS-114",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 212,
+      "title": "revise spec: 10-spec in revision, 20-plan stale, and a Gate log row with the reason",
+      "content_hash": "sha256:675354988202539f034e55709ed5a8d6872b0564d3dd7ef0600fb8dcf594d6d6"
+    },
+    {
+      "id": "C021-TS-115",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 226,
+      "title": "revise with a kind",
+      "content_hash": "sha256:b3fdb84cbb4928e6f24f188a15abf31964246854e8ca11f0908926adb554ba0f"
+    },
+    {
+      "id": "C021-TS-116",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 239,
+      "title": "the revise command passes the kind",
+      "content_hash": "sha256:a7d08ad43760b0f713ea2fb4d853b7849005ce03a5ee5b7c5d2ed6b419f4d379"
+    },
+    {
+      "id": "C021-TS-117",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 247,
+      "title": "only downstream approved phases become stale",
+      "content_hash": "sha256:157cfdf0df2bd6a4a0499af08dedc0f41e787311d446a561b2f4b1d6e5227eec"
+    },
+    {
+      "id": "C021-TS-118",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 260,
+      "title": "kind option: <case>",
+      "content_hash": "sha256:8447b4d6804ea5dce17cab53462a682a11fa64f564ac00fc676255b48aa07ea7"
+    },
+    {
+      "id": "C021-TS-119",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 272,
+      "title": "reason with a pipe and a line break",
+      "content_hash": "sha256:b3d9c54ebf64870910a4370508312dea5373abb695ec61a7020d4eb0f69891eb"
+    },
+    {
+      "id": "C021-TS-120",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 281,
+      "title": "switch from the correction path to the full revision path",
+      "content_hash": "sha256:506ec716cc289901bc98111a14c1ec964fcb3ff5eaaa1c91f9de9a1f2cd228bf"
+    },
+    {
+      "id": "C021-TS-121",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 302,
+      "title": "\"sdd <command>\" is refused for a change that is <status>: <state>",
+      "content_hash": "sha256:e3c9c063b7df2aeb07043c4c2977aec6cfee36aff986756b829b1d6fa1ebb32f"
+    },
+    {
+      "id": "C021-TS-122",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 320,
+      "title": "the refusal comes before the usage reading: \"sdd <command>\" on a change that is <status>",
+      "content_hash": "sha256:e5e18e3b43068eff6876be292c8211eec9759e1e219d76d1b5d4408d6e07c1e7"
+    },
+    {
+      "id": "C021-TS-123",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 332,
+      "title": "the earlier refusals keep their place: <case>",
+      "content_hash": "sha256:df5a747f537142a93e86ef37a0a876c92e4c3611d7588492db18da3c19f3950c"
+    },
+    {
+      "id": "C021-TS-124",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 345,
+      "title": "after a refused Stop the interrupted archive can still be completed",
+      "content_hash": "sha256:0414feff0833f73622045a7d05783c8f18cf18da404bce8c99dfe76b48a3bb75"
+    },
+    {
+      "id": "C021-TS-125",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 358,
+      "title": "\"sdd <second>\" after \"sdd <first>\" leaves the first Stop as it is",
+      "content_hash": "sha256:a74c55776522f9335872e3a0754d4ccc879eca97f4aad112073a57a0d6529160"
+    },
+    {
+      "id": "C021-TS-126",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 380,
+      "title": "a repeated Stop creates no usage record, usage reading <reading> at the second command",
+      "content_hash": "sha256:f59436e8bbce83d4950f1eb1c9ebadf6f12d68d82b044ecfc4b23c2f3ab47fad"
+    },
+    {
+      "id": "C021-TS-127",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 393,
+      "title": "a marked text is refused on a stopped change too: \"sdd <command>\"",
+      "content_hash": "sha256:b872f6fa3d4d42da885f7eeb3b006d46712a37eb42cff56328b558b1ce093b08"
+    },
+    {
+      "id": "C021-TS-128",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 416,
+      "title": "<own> here and <other> in the other change give one overlap line",
+      "content_hash": "sha256:051abb81c91531f162fb71104733e2643d1e7c3a0daf8f0f6e1eba8af347f522"
+    },
+    {
+      "id": "C021-TS-129",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 435,
+      "title": "both changes show the overlap at both gates, and nothing else changes: \"sdd gate show <change> <phase>\"",
+      "content_hash": "sha256:46b7b99cda57b9df735d9965f1beec6ea62e7056cc48b2c3d29437da82176ac2"
+    },
+    {
+      "id": "C021-TS-130",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 451,
+      "title": "no overlap line: <case>",
+      "content_hash": "sha256:4aa72b5f18817e3fb8956eb43e75e668aa1acc1e9808aba6a3a6c494a24a212f"
+    },
+    {
+      "id": "C021-TS-131",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 472,
+      "title": "several overlaps give one line per living requirement, citing requirement here and citing requirement there",
+      "content_hash": "sha256:2993d9a334348ecbd260757055545f9033047ccb31e82eecfbd56eb0e90f425c"
+    },
+    {
+      "id": "C021-TS-132",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-01-gates/acceptance.md",
+      "line": 489,
+      "title": "the phase state and the profile of either change do not matter: 004 <this>, 007 <other>",
+      "content_hash": "sha256:1ac4ae708ded4871a8094aa2a5ae06036b02ea5e9923f50dccb32e5f8cf95bd0"
+    },
+    {
+      "id": "C021-TS-201",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 26,
+      "title": "the warning leaves the archive as it is",
+      "content_hash": "sha256:20a9148eeb53e85633502b2b42368365073c5136848d3e29e746bb689ffc8a37"
+    },
+    {
+      "id": "C021-TS-202",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 40,
+      "title": "what the warning says",
+      "content_hash": "sha256:30bb09ab9054a703d2c7032f4b9ca48134a6c18198698536b196f786b0586a47"
+    },
+    {
+      "id": "C021-TS-203",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 57,
+      "title": "one warning for each overlap",
+      "content_hash": "sha256:8b307656426fd02f23316c369e6f7f6abd53563f83784a1db515a47de78a6704"
+    },
+    {
+      "id": "C021-TS-204",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 67,
+      "title": "no warning without an overlap",
+      "content_hash": "sha256:68f58d8915b1ddd44bb4ae9e009c546e7304d8accdb7f059b003ac0f9fa7dfae"
+    },
+    {
+      "id": "C021-TS-205",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 82,
+      "title": "a refused archive stays refused, with the warning",
+      "content_hash": "sha256:521d34fa847c5e92f2a5be513ebd7077cf4a4519dc69a1afd696a4c687d89847"
+    },
+    {
+      "id": "C021-TS-206",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 109,
+      "title": "the shipped command text puts the warning before the confirmation",
+      "content_hash": "sha256:48848e8a36a77d0b0b0ae60c1bd83ebc8f2975d7b8fd2556a2eeb62313318bda"
+    },
+    {
+      "id": "C021-TS-207",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/acceptance.md",
+      "line": 95,
+      "title": "an interrupted archive is completed, with the warning",
+      "content_hash": "sha256:216e1888601c4fd84a707f10c156dbc2335b582a4ed035fd24b275497b647b56"
+    },
+    {
+      "id": "C021-TS-301",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 30,
+      "title": "every command with a phase refuses an unknown one",
+      "content_hash": "sha256:c8efbdf4289f4ab766b77d655656cc1ec551d67577a326d6da1d52f9ed98e52f"
+    },
+    {
+      "id": "C021-TS-302",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 52,
+      "title": "path forms and near misses are refused",
+      "content_hash": "sha256:5cc578c50093a6788803963bf1ff7a77620f893c0abe12d55ee006acde420925"
+    },
+    {
+      "id": "C021-TS-303",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 70,
+      "title": "the three phases are still accepted",
+      "content_hash": "sha256:0311280b8d4d2451cceff265559240da597da42d27b6afb03a7e03a0b9e8b654"
+    },
+    {
+      "id": "C021-TS-304",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 92,
+      "title": "place of the pack",
+      "content_hash": "sha256:658432a4cd7fa627c1ff35eab170f52f5679ae9ab9e071f54a4722535cad28d8"
+    },
+    {
+      "id": "C021-TS-305",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 106,
+      "title": "no other option moves the pack",
+      "content_hash": "sha256:b9583add0b46d0b3be731e8164dd80403fa3805e03aa63ab47e3a68fbc6c32be"
+    },
+    {
+      "id": "C021-TS-306",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/acceptance.md",
+      "line": 121,
+      "title": "the pack writer itself refuses a label that leads out of \"packs/\"",
+      "content_hash": "sha256:16f0f37e7ee9f3c90bd449215ad94def28367b03cac2fa62501b1d49167b505d"
+    },
+    {
+      "id": "C021-TS-401",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 20,
+      "title": "the 0.2.0 entry has a part for each of the three changes",
+      "content_hash": "sha256:af813f8e7910afe71a3b456b5827b839deb4dced958e3344d5989d7acce773ab"
+    },
+    {
+      "id": "C021-TS-402",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 28,
+      "title": "the 0.2.0 entry carries the planned texts",
+      "content_hash": "sha256:f1130c38aa9910efdeb7c320ef2c40d974af486f6478ee1d5bda48cd778b18b9"
+    },
+    {
+      "id": "C021-TS-403",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 43,
+      "title": "version headings without \"not yet tagged\"",
+      "content_hash": "sha256:3010244d5928e0f26b40a0514965643765437c7a9a0f10d038d008c68bd53a46"
+    },
+    {
+      "id": "C021-TS-404",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 54,
+      "title": "effect of 0.2.0 on an existing workspace",
+      "content_hash": "sha256:d96627987498fc616f2d896c2659a31d4f2786af1ebb616f64e3bae2ea3c5dcb"
+    },
+    {
+      "id": "C021-TS-405",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 67,
+      "title": "both command names in the install notes",
+      "content_hash": "sha256:31724cf649ff4f67cba5c20902ac8446711d04759fc2a87b329b6f412669ca1d"
+    },
+    {
+      "id": "C021-TS-406",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 78,
+      "title": "the 0.2.1 entry names each subject",
+      "content_hash": "sha256:f2d433eca0cf03e5013f95b62347aa910ccc04fb5c4cf47d164c0a3a30c7a935"
+    },
+    {
+      "id": "C021-TS-407",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 95,
+      "title": "a reader who knows only 0.2.0 understands the 0.2.1 entry",
+      "content_hash": "sha256:d02d1cc6d9df0941803b2fd1a9d70eca8276cecb94e46b36e0f52ec74edf1c4f"
+    },
+    {
+      "id": "C021-TS-408",
+      "type": "TS",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/acceptance.md",
+      "line": 109,
+      "title": "published packages of 0.2.1",
+      "content_hash": "sha256:8335a749e200d691c19aab2740f7745a38f2fac0b9e0788ab4c6dcfd0c47024a"
+    },
+    {
+      "id": "C021-US-101",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-gates/stories.md",
+      "line": 14,
+      "title": "Figures of a later phase during a correction",
+      "content_hash": "sha256:0506fdd96654577464e629cd6c08ba1b9ae02e4a1d5456f50851253c2d959109"
+    },
+    {
+      "id": "C021-US-102",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-gates/stories.md",
+      "line": 25,
+      "title": "A Stop counts once, for the current phase, and lasts",
+      "content_hash": "sha256:2d829dc151631771f522eb8b54a8be199dc9bb8035d5d2bc8ecd7d483b941ba9"
+    },
+    {
+      "id": "C021-US-103",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-01-gates/stories.md",
+      "line": 36,
+      "title": "An overlap is visible at the gates",
+      "content_hash": "sha256:15086e9b7d98ebdd87370e1868a893330236f07aaa2178bb16cadbfbf03a8369"
+    },
+    {
+      "id": "C021-US-201",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-02-tracking-archive/stories.md",
+      "line": 14,
+      "title": "An overlap is reported at archive",
+      "content_hash": "sha256:f609f8df6bd245a03f933a2d895824a9fed255380e9cbbf91c063fd9bbce3e46"
+    },
+    {
+      "id": "C021-US-301",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-03-workspace/stories.md",
+      "line": 12,
+      "title": "A phase that does not exist is refused",
+      "content_hash": "sha256:28f71dda3a02a8eab0a56ee9e3893ddd3bc0496cfef04e807b2615778e3a8deb"
+    },
+    {
+      "id": "C021-US-401",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/stories.md",
+      "line": 12,
+      "title": "Release texts that are true",
+      "content_hash": "sha256:709040866fccaef9c872eedd63d646d87d25a66eb4b83a2d433005b9d038daa6"
+    },
+    {
+      "id": "C021-US-402",
+      "type": "US",
+      "file": "10-spec/20-capabilities/CAP-04-packaging-safety/stories.md",
+      "line": 23,
+      "title": "The fixes in every package of 0.2.0",
+      "content_hash": "sha256:83358af3726acd1986c523a46e8fb1090b07a6cfd50e305d790db59f815856ba"
     }
   ],
   "edges": [
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-102",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-103",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-104",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-105",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-106",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-107",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-108",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-101.1",
+      "to": "C021-TS-109",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-102.1",
+      "to": "C021-TS-110",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-102.1",
+      "to": "C021-TS-111",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-102.1",
+      "to": "C021-TS-112",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-102.1",
+      "to": "C021-TS-113",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-114",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-114",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-115",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-116",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-117",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-118",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-119",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-103.1",
+      "to": "C021-TS-120",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-104.1",
+      "to": "C021-TS-121",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-104.1",
+      "to": "C021-TS-122",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-104.1",
+      "to": "C021-TS-123",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-104.1",
+      "to": "C021-TS-124",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-105.1",
+      "to": "C021-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-105.1",
+      "to": "C021-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-105.1",
+      "to": "C021-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-105.1",
+      "to": "C021-TS-125",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-105.1",
+      "to": "C021-TS-126",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-105.1",
+      "to": "C021-TS-127",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-106.1",
+      "to": "C021-AC-105.1",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-106.1",
+      "to": "C021-TS-128",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-106.1",
+      "to": "C021-TS-129",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-106.1",
+      "to": "C021-TS-130",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-106.1",
+      "to": "C021-TS-131",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-106.1",
+      "to": "C021-TS-132",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-201.1",
+      "to": "C021-TS-201",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-201.1",
+      "to": "C021-TS-202",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-201.1",
+      "to": "C021-TS-203",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-201.1",
+      "to": "C021-TS-204",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-201.1",
+      "to": "C021-TS-205",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-201.1",
+      "to": "C021-TS-207",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-202.1",
+      "to": "C021-TS-206",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-202.1",
+      "to": "C021-TS-206",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-301.1",
+      "to": "C021-TS-301",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-301.1",
+      "to": "C021-TS-302",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-301.1",
+      "to": "C021-TS-302",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-301.1",
+      "to": "C021-TS-303",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-302.1",
+      "to": "C021-TS-302",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-302.1",
+      "to": "C021-TS-304",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-302.1",
+      "to": "C021-TS-305",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-302.1",
+      "to": "C021-TS-306",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-302.1",
+      "to": "C021-TS-306",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-401.1",
+      "to": "C021-TS-401",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-401.1",
+      "to": "C021-TS-401",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-401.1",
+      "to": "C021-TS-402",
+      "relation": "references"
+    },
+    {
+      "from": "C021-AC-401.1",
+      "to": "C021-TS-402",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-402.1",
+      "to": "C021-TS-403",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-403.1",
+      "to": "C021-TS-404",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-404.1",
+      "to": "C021-TS-405",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-405.1",
+      "to": "C021-TS-406",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-405.1",
+      "to": "C021-TS-407",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AC-406.1",
+      "to": "C021-TS-408",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C021-AS-03",
+      "to": "C021-NG-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CAP-01",
+      "to": "C021-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CAP-02",
+      "to": "C021-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-COMP-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-COMP-005",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-REQ-201",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-001",
+      "to": "C021-REQ-301",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-COMP-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-002",
+      "to": "C021-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-003",
+      "to": "C021-CON-02",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-003",
+      "to": "C021-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-003",
+      "to": "C021-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-003",
+      "to": "C021-NFR-001",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-003",
+      "to": "C021-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-004",
+      "to": "C021-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-004",
+      "to": "C021-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-004",
+      "to": "C021-REQ-201",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-005",
+      "to": "C021-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-005",
+      "to": "C021-REQ-302",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-006",
+      "to": "C021-COMP-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C021-COMP-006",
+      "to": "C021-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-COMP-006",
+      "to": "C021-REQ-202",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-007",
+      "to": "C021-REQ-401",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-007",
+      "to": "C021-REQ-402",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-007",
+      "to": "C021-REQ-403",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-007",
+      "to": "C021-REQ-404",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-007",
+      "to": "C021-REQ-405",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-COMP-007",
+      "to": "C021-REQ-406",
+      "relation": "realizes"
+    },
+    {
+      "from": "C021-CON-02",
+      "to": "C021-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-02",
+      "to": "C021-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-03",
+      "to": "C021-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-04",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-05",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-06",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-07",
+      "to": "C021-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-07",
+      "to": "C021-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-07",
+      "to": "C021-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-07",
+      "to": "C021-REQ-302",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-08",
+      "to": "C021-AS-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-08",
+      "to": "C021-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-08",
+      "to": "C021-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-08",
+      "to": "C021-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-08",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-08",
+      "to": "C021-NG-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-09",
+      "to": "C021-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-09",
+      "to": "C021-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-09",
+      "to": "C021-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-09",
+      "to": "C021-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C021-CON-09",
+      "to": "C021-REQ-105",
+      "relation": "references"
+    },
     {
       "from": "C021-DEC-001",
       "to": "C021-OA-001",
@@ -77,6 +1896,916 @@
       "from": "C021-DEC-003",
       "to": "C021-DEC-001",
       "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-001",
+      "to": "C021-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-002",
+      "to": "C021-CAP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-002",
+      "to": "C021-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-002",
+      "to": "C021-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-002",
+      "to": "C021-REQ-202",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-003",
+      "to": "C021-CAP-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-003",
+      "to": "C021-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-003",
+      "to": "C021-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-003",
+      "to": "C021-REQ-302",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-004",
+      "to": "C021-CAP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-004",
+      "to": "C021-DOD-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-004",
+      "to": "C021-REQ-401",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-004",
+      "to": "C021-REQ-402",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-004",
+      "to": "C021-REQ-403",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-004",
+      "to": "C021-REQ-404",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-004",
+      "to": "C021-REQ-405",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-005",
+      "to": "C021-REQ-401",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-005",
+      "to": "C021-REQ-405",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-005",
+      "to": "C021-TS-402",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-005",
+      "to": "C021-TS-407",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-006",
+      "to": "C021-AS-01",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-006",
+      "to": "C021-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-006",
+      "to": "C021-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-006",
+      "to": "C021-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-006",
+      "to": "C021-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-006",
+      "to": "C021-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-007",
+      "to": "C021-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-010",
+      "to": "C021-REQ-406",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-011",
+      "to": "C021-REQ-406",
+      "relation": "references"
+    },
+    {
+      "from": "C021-DOD-011",
+      "to": "C021-TS-408",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-01",
+      "to": "C021-US-301",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-02",
+      "to": "C021-US-101",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-03",
+      "to": "C021-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-04",
+      "to": "C021-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-05",
+      "to": "C021-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-05",
+      "to": "C021-US-201",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-07",
+      "to": "C021-US-401",
+      "relation": "references"
+    },
+    {
+      "from": "C021-GOAL-07",
+      "to": "C021-US-402",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-202",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-001",
+      "to": "C021-REQ-302",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-COMP-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C021-IF-002",
+      "to": "C021-REQ-201",
+      "relation": "references"
+    },
+    {
+      "from": "C021-NG-01",
+      "to": "C021-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-NG-02",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-NG-04",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-101",
+      "to": "C021-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-101",
+      "to": "C021-NG-06",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-101",
+      "to": "C021-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-102",
+      "to": "C021-AC-102.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-102",
+      "to": "C021-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-103",
+      "to": "C021-AC-103.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-103",
+      "to": "C021-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-103",
+      "to": "C021-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-103",
+      "to": "C021-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-104",
+      "to": "C021-AC-104.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-104",
+      "to": "C021-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-104",
+      "to": "C021-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-104",
+      "to": "C021-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-105",
+      "to": "C021-AC-105.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-105",
+      "to": "C021-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-105",
+      "to": "C021-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-105",
+      "to": "C021-TS-127",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-105",
+      "to": "C021-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-106",
+      "to": "C021-AC-106.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-106",
+      "to": "C021-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-106",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-106",
+      "to": "C021-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-106",
+      "to": "C021-TS-130",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-106",
+      "to": "C021-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-201",
+      "to": "C021-AC-201.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-201",
+      "to": "C021-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-201",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-201",
+      "to": "C021-US-201",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-202",
+      "to": "C021-AC-202.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-202",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-202",
+      "to": "C021-US-201",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-301",
+      "to": "C021-AC-301.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-301",
+      "to": "C021-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-301",
+      "to": "C021-US-301",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-302",
+      "to": "C021-AC-302.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-302",
+      "to": "C021-REQ-301",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-302",
+      "to": "C021-US-301",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-401",
+      "to": "C021-AC-401.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-401",
+      "to": "C021-US-402",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-402",
+      "to": "C021-AC-402.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-402",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-402",
+      "to": "C021-US-401",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-403",
+      "to": "C021-AC-403.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-403",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-403",
+      "to": "C021-US-401",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-404",
+      "to": "C021-AC-404.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-404",
+      "to": "C021-AS-02",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-404",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-404",
+      "to": "C021-US-401",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-405",
+      "to": "C021-AC-405.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-405",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-405",
+      "to": "C021-REQ-401",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-405",
+      "to": "C021-US-402",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-REQ-406",
+      "to": "C021-AC-406.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C021-REQ-406",
+      "to": "C021-CON-06",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-406",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-REQ-406",
+      "to": "C021-US-402",
+      "relation": "story-of"
+    },
+    {
+      "from": "C021-US-101",
+      "to": "C021-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-101",
+      "to": "C021-GOAL-02",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-101",
+      "to": "C021-NG-06",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-101",
+      "to": "C021-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-CON-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-DEC-002",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-GOAL-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-GOAL-04",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-NG-01",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-NG-05",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-REQ-102",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-REQ-103",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-102",
+      "to": "C021-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-CON-05",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-DEC-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-GOAL-05",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-NG-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-REQ-106",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-103",
+      "to": "C021-US-201",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-CAP-02",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-CON-04",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-DEC-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-GOAL-05",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-NG-02",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-REQ-201",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-201",
+      "to": "C021-REQ-202",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-301",
+      "to": "C021-CAP-03",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-301",
+      "to": "C021-GOAL-01",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-301",
+      "to": "C021-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-301",
+      "to": "C021-REQ-301",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-301",
+      "to": "C021-REQ-302",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-AS-02",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-CAP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-GOAL-07",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-REQ-402",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-REQ-403",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-401",
+      "to": "C021-REQ-404",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-402",
+      "to": "C021-CAP-04",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-402",
+      "to": "C021-CON-06",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-402",
+      "to": "C021-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-402",
+      "to": "C021-GOAL-07",
+      "relation": "references"
+    },
+    {
+      "from": "C021-US-402",
+      "to": "C021-REQ-401",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-402",
+      "to": "C021-REQ-405",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C021-US-402",
+      "to": "C021-REQ-406",
+      "relation": "traces-to"
     }
   ]
 }
