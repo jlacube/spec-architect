@@ -40,4 +40,5 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 017 | User-driven ideation and spec | 00-ideation | not-started | 0/0 | 0 | — |
 | 019 | Lessons learned at archive | 00-ideation | approved | 0/0 | 0 | 2026-12-13 |
 | 021 | 0.2.1: fixes from the 0.2.0 interface review | 20-plan | approved | 0/13 | 0 | 2026-12-30 |
+| 022 | Cheaper Copilot release checks and steadier tests | 00-ideation | approved | 0/1 | 0 | 2026-12-31 |
 <!-- sdd:status:end -->

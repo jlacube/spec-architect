@@ -1,0 +1,172 @@
+{
+  "change": "CHG-022",
+  "generated_at": "2026-12-30T23:37:55.757Z",
+  "nodes": [
+    {
+      "id": "C022-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 37,
+      "title": "Cheaper Copilot release checks and steadier tests",
+      "content_hash": "sha256:ec54d5ef3aec28bbcc1e8095f0c358043bfb32a10cf5fd3e932c592b38a8dbc5"
+    },
+    {
+      "id": "C022-DEC-001",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-001-carried-copilot-evidence.md",
+      "line": 1,
+      "title": "Copilot evidence carried over for unchanged parts, after a trial",
+      "content_hash": "sha256:9b3f4a0df0fd24f66705b6c190da0259acbb65e3cfab64aff68a5fa75b49d903",
+      "status": "superseded"
+    },
+    {
+      "id": "C022-DEC-002",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-002-full-copilot-evidence-kept.md",
+      "line": 1,
+      "title": "Full Copilot evidence kept; the change turns to the project check",
+      "content_hash": "sha256:f186434a0d66ec6dcdd1f70e77f6d010d1d7dbd5c754c23ed0b7a2aaf0863ee4",
+      "status": "accepted"
+    },
+    {
+      "id": "C022-OA-001",
+      "type": "OA",
+      "file": "00-ideation/options/OA-001-lighter-copilot-evidence.md",
+      "line": 1,
+      "title": "Lighter Copilot release evidence",
+      "content_hash": "sha256:eff4d5357af637b46b4b6ccc51f2a259da126eea98b53ac3a7473f66181aff1a",
+      "status": "draft"
+    },
+    {
+      "id": "C022-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-automating-copilot-checks.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:ae8c0578ff1fd050edf175125383cbe6c044b259779e545d1500ff273266b9e5",
+      "status": "draft"
+    },
+    {
+      "id": "C022-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 27,
+      "title": "Cheaper Copilot release checks and steadier tests",
+      "content_hash": "sha256:28949f657b6ad38380043005a2ceb2349fbdb64f64694ab3396baca0d55b397c"
+    },
+    {
+      "id": "C022-T-001",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 20,
+      "title": "Cheaper Copilot release checks and steadier tests",
+      "content_hash": "sha256:cf978fa40786f8120496ebc3def9d58fb7fbbd2ee5455063c6edf27f7f78c1fe"
+    },
+    {
+      "id": "C022-TC-001",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 35,
+      "title": "C022-TS-101",
+      "content_hash": "sha256:c255008c2e0581a30e9360c393aaa5b336a02c042b49cc0c442263d29dff0baa"
+    },
+    {
+      "id": "C022-TS-101",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 39,
+      "title": "Cheaper Copilot release checks and steadier tests",
+      "content_hash": "sha256:3b8287ea603a90a0d810652b857b9f7e2bf43a3478d8777776150a8b003fa440"
+    },
+    {
+      "id": "C022-US-101",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 16,
+      "title": "Cheaper Copilot release checks and steadier tests",
+      "content_hash": "sha256:cf1da6978882560fe3ecd40e334759f373ef447e88f0c625fb64f16adeb5494c"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C022-AC-101.1",
+      "to": "C022-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-AC-101.1",
+      "to": "C022-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-AC-101.1",
+      "to": "C022-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-DEC-001",
+      "to": "C022-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DEC-001",
+      "to": "C022-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DEC-002",
+      "to": "C022-DEC-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DEC-002",
+      "to": "C022-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DEC-002",
+      "to": "C022-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-OA-001",
+      "to": "C022-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-REQ-101",
+      "to": "C022-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-101",
+      "to": "C022-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-T-001",
+      "to": "C022-AC-101.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C022-T-001",
+      "to": "C022-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C022-T-001",
+      "to": "C022-TC-001",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C022-T-001",
+      "to": "C022-TS-101",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C022-TC-001",
+      "to": "C022-TS-101",
+      "relation": "references"
+    }
+  ]
+}

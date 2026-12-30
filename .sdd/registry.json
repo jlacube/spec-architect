@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2026-12-30T21:19:04Z",
+  "generated_at": "2026-12-30T23:50:59Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4568,9 +4568,50 @@
         }
       },
       "implementation": {
-        "status": "not-started",
+        "status": "in-progress",
         "tasks": {
           "total": 13,
+          "done": 0,
+          "blocked": 0,
+          "in_progress": 1
+        },
+        "last_report": null
+      },
+      "defects": [],
+      "waivers": []
+    },
+    {
+      "id": "CHG-022",
+      "slug": "022-cheaper-copilot-release-checks-and-stead",
+      "title": "Cheaper Copilot release checks and steadier tests",
+      "kind": "brownfield",
+      "profile": "lite",
+      "status": "active",
+      "phase": "00-ideation",
+      "phases": {
+        "00-ideation": {
+          "status": "approved",
+          "approved_hash": "sha256:a5521fa54258de31891107c7d49f1dabf474eebd7c79cd5b58a6fd44bada7f3c",
+          "approved_at": "2026-12-31",
+          "approved_by": "Jerome LACUBE"
+        },
+        "10-spec": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        },
+        "20-plan": {
+          "status": "not-started",
+          "approved_hash": null,
+          "approved_at": null,
+          "approved_by": null
+        }
+      },
+      "implementation": {
+        "status": "not-started",
+        "tasks": {
+          "total": 1,
           "done": 0,
           "blocked": 0,
           "in_progress": 0
