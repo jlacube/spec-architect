@@ -1,0 +1,106 @@
+{
+  "change": "CHG-024",
+  "generated_at": "2026-12-31T16:44:21.798Z",
+  "nodes": [
+    {
+      "id": "C024-AC-101.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 37,
+      "title": "Command and lint fixes",
+      "content_hash": "sha256:bf7426321a0b0f17f2c90c40f8707a83d63c31c53c593d5840b9155ecb4cd313"
+    },
+    {
+      "id": "C024-REQ-101",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 27,
+      "title": "Command and lint fixes",
+      "content_hash": "sha256:157c864cb2d5ba8283c6c4804b540cd21e983f9a5843fcdb6f39b49c5a044043"
+    },
+    {
+      "id": "C024-T-001",
+      "type": "T",
+      "file": "20-plan/plan.md",
+      "line": 20,
+      "title": "Command and lint fixes",
+      "content_hash": "sha256:ab1f29e4cf0e48db8537e9d95bfb285d07ab2ee818847432e4f35acd38d2b653"
+    },
+    {
+      "id": "C024-TC-001",
+      "type": "TC",
+      "file": "20-plan/plan.md",
+      "line": 35,
+      "title": "C024-TS-101",
+      "content_hash": "sha256:20ee343aa07f0094c0189d68f331e48c29234644a30529a22611a1a21d6cf150"
+    },
+    {
+      "id": "C024-TS-101",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 39,
+      "title": "Command and lint fixes",
+      "content_hash": "sha256:5bd9409a5ba402c50877768c2616fbcd51a7609aa7d83ab273887d56653deaa0"
+    },
+    {
+      "id": "C024-US-101",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 16,
+      "title": "Command and lint fixes",
+      "content_hash": "sha256:14736365f01fa1f4ef3563f355b2d21c8d9d5ec2e15d58aa8efd54fa0dda8d24"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C024-AC-101.1",
+      "to": "C024-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C024-AC-101.1",
+      "to": "C024-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C024-AC-101.1",
+      "to": "C024-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C024-REQ-101",
+      "to": "C024-AC-101.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C024-REQ-101",
+      "to": "C024-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C024-T-001",
+      "to": "C024-AC-101.1",
+      "relation": "satisfies"
+    },
+    {
+      "from": "C024-T-001",
+      "to": "C024-REQ-101",
+      "relation": "implements"
+    },
+    {
+      "from": "C024-T-001",
+      "to": "C024-TC-001",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C024-T-001",
+      "to": "C024-TS-101",
+      "relation": "verified-by"
+    },
+    {
+      "from": "C024-TC-001",
+      "to": "C024-TS-101",
+      "relation": "references"
+    }
+  ]
+}
