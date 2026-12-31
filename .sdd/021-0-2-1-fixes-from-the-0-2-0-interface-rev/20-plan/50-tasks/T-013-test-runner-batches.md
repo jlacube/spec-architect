@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-01
-status: todo
+status: done
 depends_on: []
 implements: [C021-REQ-103]
 satisfies_ac: [C021-AC-103.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TC-077, C021-TC-078]
 components: []
 risk_refs: [C021-RISK-005, C021-RISK-006, C021-RISK-015]
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: e344b6c4, completed_at: 2026-12-31, notes: "Baseline check on unchanged tree exit 0 (653 files, 4228 tests, 0 fail); changed tree check exit 0: 653 files, 2 batches (596+56) plus 1 timing file, longest command line 29950 chars, 4232 tests 0 fail, coverage 96.80% lines" }
 ---
 
 # C021-T-013 — Run the test files in batches, so that the test command stays below the Windows limit
