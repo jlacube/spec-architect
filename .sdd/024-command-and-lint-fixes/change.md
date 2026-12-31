@@ -4,10 +4,10 @@ title: "Command and lint fixes"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 00-ideation
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:648afeb7d6b7450b3e46840a24b7664f424315cc1a2b76721424e0668e063875", approved_at: 2026-12-31, approved_by: "Jerome LACUBE" }
-  10-spec: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: draft, approved_hash: null, approved_at: null, approved_by: null }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
