@@ -1,0 +1,101 @@
+{
+  "change": "CHG-023",
+  "generated_at": "2026-12-31T01:33:55.868Z",
+  "nodes": [
+    {
+      "id": "C023-DEC-001",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-001-test-files-in-groups.md",
+      "line": 1,
+      "title": "Test files run in groups, on top of R1 and R4",
+      "content_hash": "sha256:fb419887749b3484ebc1040c39ebbec32cbadf455760624907ad0d106b8e6d1e",
+      "status": "accepted"
+    },
+    {
+      "id": "C023-DEC-002",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-002-run-folder-with-owner-record.md",
+      "line": 1,
+      "title": "One temp folder per run, with an owner record",
+      "content_hash": "sha256:efb0892b813e3297aae00be413c8411b825c8cbb4da93832bf864abfa0cd3a18",
+      "status": "accepted"
+    },
+    {
+      "id": "C023-DEC-003",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-003-runner-tests-reworked.md",
+      "line": 1,
+      "title": "The runner's own tests are reworked here, and the baseline is the state after C021-T-013",
+      "content_hash": "sha256:6cbd1718093a1283690762250fcc5edcbc8ed88b0a286624dcdff52c7349886e",
+      "status": "accepted"
+    },
+    {
+      "id": "C023-OA-001",
+      "type": "OA",
+      "file": "00-ideation/options/OA-001-fewer-process-starts.md",
+      "line": 1,
+      "title": "Fewer process starts in the full check",
+      "content_hash": "sha256:9f17d908a2b537caf01bea3a7850c7d04f64eb87cc92993136be094264624876",
+      "status": "draft"
+    },
+    {
+      "id": "C023-OA-002",
+      "type": "OA",
+      "file": "00-ideation/options/OA-002-temp-folder-ownership.md",
+      "line": 1,
+      "title": "Ownership and removal of temp folders",
+      "content_hash": "sha256:a37a3bcd08a964c490412afda2bb27442bd46895f72334ed6aae7ce824d699ab",
+      "status": "draft"
+    },
+    {
+      "id": "C023-OA-003",
+      "type": "OA",
+      "file": "00-ideation/options/OA-003-nested-runner-tests.md",
+      "line": 1,
+      "title": "The tests that start the test runner itself",
+      "content_hash": "sha256:d4bf4b5dbd13c4c51c1666b7edd9b07cb98773aaa104770115975521f3a3a759",
+      "status": "draft"
+    },
+    {
+      "id": "C023-R-001",
+      "type": "R",
+      "file": "00-ideation/research/R-001-fewer-processes-and-temp-folders.md",
+      "line": 1,
+      "title": "",
+      "content_hash": "sha256:3441a3563c43ede011079b2f1ca5fb530aeaae28d58a8b9da470d49d0a0e2cc4",
+      "status": "draft"
+    }
+  ],
+  "edges": [
+    {
+      "from": "C023-DEC-001",
+      "to": "C023-OA-001",
+      "relation": "references"
+    },
+    {
+      "from": "C023-DEC-001",
+      "to": "C023-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C023-DEC-002",
+      "to": "C023-OA-002",
+      "relation": "references"
+    },
+    {
+      "from": "C023-DEC-002",
+      "to": "C023-R-001",
+      "relation": "references"
+    },
+    {
+      "from": "C023-DEC-003",
+      "to": "C023-OA-003",
+      "relation": "references"
+    },
+    {
+      "from": "C023-OA-003",
+      "to": "C023-OA-001",
+      "relation": "references"
+    }
+  ]
+}
