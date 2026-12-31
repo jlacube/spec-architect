@@ -262,7 +262,8 @@ function coverageRun(list) {
     console.log(`coverage mode: batch ${parts.length + 1} of ${count} (${batch.length} file(s))`);
     const covEnv = { ...env, NODE_V8_COVERAGE: raw, NODE_OPTIONS: [env.NODE_OPTIONS, "--enable-source-maps"].join(" ") };
     const r = spawnSync(process.execPath, ["--enable-source-maps", "--test", "--test-reporter=tap", "--test-reporter-destination=stdout", ...flags, ...batch.map(commandPath)], { stdio: "inherit", cwd: root, env: covEnv });
-    if ((r.status ?? 1) !== 0) status = r.status ?? 1;
+    const ran = batchStatus(r, `coverage mode: batch ${parts.length + 1} of ${count}`);
+    if (ran !== 0) status = ran;
     // The summariser runs without NODE_V8_COVERAGE, so it writes nothing into the folder it reads.
     const sumEnv = { ...process.env };
     delete sumEnv.NODE_V8_COVERAGE;
@@ -279,7 +280,66 @@ function coverageRun(list) {
   console.log(`coverage mode: lcov of ${count} batch(es) written to coverage/lcov.info`);
   return { status };
 }
-const res = parallel.length === 0 ? { status: 0 } : coverage ? coverageRun(parallel) : spawnSync(process.execPath, ["--test", ...flags, ...parallel.map(commandPath)], { stdio: "inherit", cwd: root, env });
+// Length of an argument on a Windows command line: quoted when it holds a blank or a quotation mark, an inner quotation mark
+// escaped with a backslash, and the backslashes before it doubled (the rules of libuv's quote_cmd_arg).
+const argLength = (a) => {
+  if (a !== "" && !/[\s"]/.test(a)) return a.length;
+  let n = 2;
+  let slashes = 0;
+  for (const ch of a) {
+    if (ch === "\\") slashes++;
+    else {
+      if (ch === '"') n += slashes + 1;
+      slashes = 0;
+    }
+    n++;
+  }
+  return n + slashes;
+};
+/** Longest command line of one batch (C021-ADR-004): below the 32,767 characters that Windows allows, with a reserve. */
+const BATCH_LIMIT = 30_000;
+/**
+ * The parallel files cut, in their order, into as few batches as the length of the whole command line allows: the path of Node,
+ * the options, the flags of the caller and the file paths, with separators and quotation marks (C021-T-013, Q-testrunner-01).
+ * A list that fits stays one batch; a file that does not fit beside the rest starts a batch of its own, even when the flags alone
+ * reach the limit.
+ */
+function cutBatches(list) {
+  const base = [process.execPath, "--test", ...flags].reduce((n, a) => n + argLength(a) + 1, -1);
+  const batches = [];
+  let current = [];
+  let length = base;
+  for (const f of list) {
+    const add = argLength(commandPath(f)) + 1;
+    if (current.length > 0 && length + add > BATCH_LIMIT) {
+      batches.push(current);
+      current = [];
+      length = base;
+    }
+    current.push(f);
+    length += add;
+  }
+  if (current.length > 0) batches.push(current);
+  return batches;
+}
+/** A batch that did not start (its error, such as ENAMETOOLONG) or ended without a status has failed. */
+function batchStatus(r, label) {
+  if (r.error) console.error(`${label} did not start: ${r.error.code ?? r.error.message}`);
+  return r.status === 0 && !r.error ? 0 : (r.status ?? 1) || 1;
+}
+/** The parallel files without coverage, one `node --test` run per batch; a failed batch does not stop the later ones. */
+function batchRun(list) {
+  const batches = cutBatches(list);
+  let status = 0;
+  batches.forEach((batch, i) => {
+    console.log(`test batch ${i + 1} of ${batches.length} (${batch.length} file(s))`);
+    const r = spawnSync(process.execPath, ["--test", ...flags, ...batch.map(commandPath)], { stdio: "inherit", cwd: root, env });
+    const s = batchStatus(r, `test batch ${i + 1} of ${batches.length}`);
+    if (s !== 0) status = s;
+  });
+  return { status };
+}
+const res = parallel.length === 0 ? { status: 0 } : coverage ? coverageRun(parallel) : batchRun(parallel);
 const timed = serial.length > 0 ? spawnSync(process.execPath, ["--test", "--test-concurrency=1", ...flags, ...serial.map(commandPath)], { stdio: "inherit", cwd: root, env }) : { status: 0 };
 const attempts = existsSync(netLog) ? readFileSync(netLog, "utf8").trim() : "";
 if (attempts) {
