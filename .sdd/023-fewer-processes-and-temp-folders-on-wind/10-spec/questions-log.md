@@ -55,3 +55,9 @@ into `measurements.md` of this folder, as the ideation says, with the count per 
 - **Temporary folders:** a complete run left 2 folders behind. The many old folders probably come from runs that were stopped or crashed.
 - **Counting:** the counter delivered events up to 154 s late, lost at least 221 starts, and Windows reuses process numbers. Starts are therefore
   attributed by their chain of parents, not by time, and the count ends 154 s after the run.
+
+## From CHG-022 — 2027-01-01
+
+This specification settles what the progress line and the limit for a hanging test file (G-6, G-7 of
+`../../022-cheaper-copilot-release-checks-and-stead/00-ideation/ideation.md`, C022-DEC-003) mean for a group of test files in one process
+(C023-DEC-001): stopping one file of a group would stop the whole group.

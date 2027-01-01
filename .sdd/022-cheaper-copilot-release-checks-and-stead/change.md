@@ -4,11 +4,11 @@ title: "Cheaper Copilot release checks and steadier tests"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 10-spec
+phase: 20-plan
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:ba1291d8b6f25464e234b6f5cfc68830cc8e48122f4c7f6a607249a629c8080b", approved_at: 2027-01-01, approved_by: "Jerome LACUBE" }
   10-spec: { status: approved, approved_hash: "sha256:bbf74468372331dae92482ed34b83ba5645cf58ff247c270c0d5edd5e6907a41", approved_at: 2027-01-01, approved_by: "Jerome LACUBE" }
-  20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
+  20-plan: { status: in-review, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
 owners: []

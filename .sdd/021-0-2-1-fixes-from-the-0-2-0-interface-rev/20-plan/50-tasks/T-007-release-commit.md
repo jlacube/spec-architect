@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-05
-status: todo
+status: done
 depends_on: [C021-T-004, C021-T-006]
 implements: [C021-REQ-401, C021-REQ-402, C021-REQ-403, C021-REQ-404, C021-REQ-405, C021-REQ-406]
 satisfies_ac: [C021-AC-401.1, C021-AC-402.1, C021-AC-403.1, C021-AC-404.1, C021-AC-405.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-401, C021-TS-402, C021-TS-403, C021-TS-404, C021-TS-405, C
 components: [C021-COMP-007]
 risk_refs: [C021-RISK-001, C021-RISK-005, C021-RISK-010, C021-RISK-011]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 30ee137d, completed_at: 2027-01-01, notes: "release commit 0.2.1; reviews TS-402, TS-407, TC-060 passed (records in 1st T-008 commit); npm run check green on its content 18:20-19:16" }
 ---
 
 # C021-T-007 — Release commit 0.2.1: changelog, Copilot install notes and version
