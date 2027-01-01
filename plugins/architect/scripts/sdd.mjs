@@ -15738,6 +15738,10 @@ function correctionCheck(ctx, s) {
   const parts = [...added.length > 0 ? [`added ${added.join(", ")}`] : [], ...removed.length > 0 ? [`removed ${removed.join(", ")}`] : []];
   return [`Correction check: ${parts.join(" · ") || "pass"}`];
 }
+function overlapLines(ctx) {
+  if (ctx.phase !== "10-spec" && ctx.phase !== "20-plan") return [];
+  return overlaps(ctx.root, ctx.changeDir, "gate").map((o) => `Overlap: ${o.living} — ${o.requirement} (${o.tag}) · ${o.other} ${o.otherRequirement} (${o.otherTag})`);
+}
 function usageLines2(ctx, hook) {
   const env = hook?.env ?? process.env;
   const nnn = basename11(ctx.changeDir).slice(0, 3);
@@ -15795,6 +15799,7 @@ function gateSummary(ctx, hook) {
     // A phase in revision or stale also shows what changed since its last approval (C001-REQ-813, C004-REQ-311).
     ...status2 === "in-revision" || status2 === "stale" ? revisionImpact(ctx) : [],
     ...correctionCheck(ctx, s),
+    ...overlapLines(ctx),
     ...usageLines2(ctx, hook)
   ].join("\n");
 }

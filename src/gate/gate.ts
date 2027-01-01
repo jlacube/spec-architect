@@ -23,6 +23,7 @@ import { changedIds, impact, impactLines } from "./revise.ts";
 import { appendUsageEntry, usageCell, usageForGateEvent, type GateEventInput } from "../usage/index.ts";
 import { estimate, estimateLines, targetLines } from "../usage/estimate.ts";
 import { usageReadingOn } from "../usage/setting.ts";
+import { overlaps } from "../workspace/overlap.ts";
 
 export interface GateContext {
   root: string;
@@ -85,6 +86,15 @@ function correctionCheck(ctx: GateContext, s: ChangeState): string[] {
   }
   const parts = [...(added.length > 0 ? [`added ${added.join(", ")}`] : []), ...(removed.length > 0 ? [`removed ${removed.join(", ")}`] : [])];
   return [`Correction check: ${parts.join(" · ") || "pass"}`];
+}
+
+/**
+ * The `Overlap` lines (C021-IF-002 §2; C021-REQ-106): at `10-spec` and `20-plan`, one per overlap of the gate side (§1), whatever the
+ * usage reading. The rule gives none for a change that is not active.
+ */
+function overlapLines(ctx: GateContext): string[] {
+  if (ctx.phase !== "10-spec" && ctx.phase !== "20-plan") return [];
+  return overlaps(ctx.root, ctx.changeDir, "gate").map((o) => `Overlap: ${o.living} — ${o.requirement} (${o.tag}) · ${o.other} ${o.otherRequirement} (${o.otherTag})`);
 }
 
 /**
@@ -153,6 +163,7 @@ export function gateSummary(ctx: GateContext, hook?: Pick<UsageHook, "env" | "wa
     // A phase in revision or stale also shows what changed since its last approval (C001-REQ-813, C004-REQ-311).
     ...(status === "in-revision" || status === "stale" ? revisionImpact(ctx) : []),
     ...correctionCheck(ctx, s),
+    ...overlapLines(ctx),
     ...usageLines(ctx, hook),
   ].join("\n");
 }

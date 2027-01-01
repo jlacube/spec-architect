@@ -1,0 +1,49 @@
+# Demo run of C021-T-006 (C021-M-04), 2027-01-01, REF-WIN, Node v22.22.3, run before the task commit
+# sdd = node <repository>/plugins/architect/scripts/sdd.mjs (bundle of the working tree). Workspace: the overlap fixture of C021-T-005
+# (tests/integration/chg021/overlap-fixture.ts) in a temporary folder: change 004 active, G3 approved, C004-REQ-101 MODIFIED C001-REQ-101;
+# change 005 active, draft spec, C005-REQ-201 MODIFIED C001-REQ-101; usage reading off. SDD_TEST_TODAY=2026-12-15.
+# The Lint and Stale lines come from the minimal fixture files and are the same without the overlap.
+
+## Step 1
+$ sdd archive 004 --dry-run
+WARN-CLI-007: `C001-REQ-101` is `replaced` by this archive, and `C005-REQ-201` of `CHG-005` cites it as `MODIFIED`. Fix: After this archive, in `CHG-005`: `cite the new requirement C004-REQ-101 in C005-REQ-201 and carry over its content`
+archive CHG-004 (dry run): 4 operation(s)
+.sdd/_living/CAP-orders.md: replace C001-REQ-101 — superseded by C004-REQ-101
+.sdd/004-x/change.md: set-status CHG-004 — archived
+.sdd/004-x: move CHG-004 — to .sdd/_archive/004-x
+.sdd/registry.json, .sdd/SDD.md: regenerate CHG-004
+[exit 0]
+
+## Step 2
+$ sdd gate show 004 10-spec
+Gate G2 — CHG-004 "Change 004" — phase 10-spec (status: approved)
+Files (2): 20-capabilities/CAP-01-orders/acceptance.md, 20-capabilities/CAP-01-orders/requirements.md
+IDs: AC 1 · REQ 1 · TS 1
+Coverage: TR-01 0/0 · TR-02 1/1 · TR-03 1/1 · TR-04 0/0 · TR-05 0/1 · TR-05 0/0
+Lint: 8 error · 1 warn · 0 info
+Critic: 0 blocker · 0 major · 0 minor
+Open markers: none
+Stale: yes · Previous approval: 2026-10-01 (sha256:aaaaaaaa…)
+Proposed waivers: (none)
+Overlap: C001-REQ-101 — C004-REQ-101 (MODIFIED) · CHG-005 C005-REQ-201 (MODIFIED)
+[exit 0]
+
+## Step 3
+$ sdd gate show 005 10-spec
+Gate G2 — CHG-005 "Change 005" — phase 10-spec (status: draft)
+Files (1): 20-capabilities/CAP-01-orders/requirements.md
+IDs: REQ 1
+Coverage: TR-01 0/0 · TR-02 0/1 · TR-03 0/0 · TR-04 0/0 · TR-05 0/1 · TR-05 0/0
+Lint: 5 error · 1 warn · 0 info
+Critic: 0 blocker · 0 major · 0 minor
+Open markers: none
+Stale: no · Previous approval: none
+Proposed waivers: (none)
+Overlap: C001-REQ-101 — C005-REQ-201 (MODIFIED) · CHG-004 C004-REQ-101 (MODIFIED)
+[exit 0]
+
+## Compared with the Expected result
+Step 1 prints first one WARN-CLI-007 that names C001-REQ-101, CHG-005 and C005-REQ-201 and says to cite the new requirement
+C004-REQ-101, then the operations: yes. Step 2 holds
+`Overlap: C001-REQ-101 — C004-REQ-101 (MODIFIED) · CHG-005 C005-REQ-201 (MODIFIED)`: yes. Step 3 holds
+`Overlap: C001-REQ-101 — C005-REQ-201 (MODIFIED) · CHG-004 C004-REQ-101 (MODIFIED)`: yes.
