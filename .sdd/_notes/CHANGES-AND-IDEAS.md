@@ -11,8 +11,8 @@ Overview for P-01, kept by the conductor at P-01's request of 2026-12-30. It is 
 
 | Change | Title | Status | Next step | Order and links |
 |---|---|---|---|---|
-| CHG-021 | 0.2.1: fixes from the 0.2.0 interface review | Plan approved 2026-12-30; 7 of 13 tasks (T-013, T-001 to T-006); D-001 closed 2027-01-01 | C021-T-007, the release commit (under way); the conductor appoints the reviewer of its texts at step 6 | first |
-| CHG-022 | Cheaper Copilot release checks and steadier tests | Specification approved 2027-01-01 (10 requirements, 27 scenarios; daily check at most 20 minutes, with almost no reserve); ideation approved again the same day, with I-15 added; measured 2027-01-01 (`C:\Sandbox\runs\c022-counting\report.md`); lite, brownfield | plan | now: faster project check (I-12), steadier tests and coverage step (I-05); the Copilot part (I-06) is dropped; supplies the lite measurements of I-08 |
+| CHG-021 | 0.2.1: fixes from the 0.2.0 interface review | Plan approved 2026-12-30; 8 of 13 tasks (T-013, T-001 to T-007); D-001 closed 2027-01-01; release commit `30ee137d` | C021-T-008, evidence on the release commit (under way: both full checks green, code review done) | first |
+| CHG-022 | Cheaper Copilot release checks and steadier tests | Plan approved 2027-01-01; 0 of 12 tasks; daily check at most 20 minutes, 18 to 21 expected, P-01 judges the real times at the end; measured 2027-01-01 (`C:\Sandbox\runs\c022-counting\report.md`); lite, brownfield | implementation, after the archive of CHG-021 (P-01) | faster project check (I-12), steadier tests and coverage step (I-05); the Copilot part (I-06) is dropped; supplies the lite measurements of I-08 |
 | CHG-023 | Fewer processes and temp folders on Windows | Ideation approved 2026-12-31; full, brownfield | specification; baseline A measured 2027-01-01 (14,983 process starts), the goal of 70% fewer is at risk and is checked per source first; implementation only on P-01's separate go | implemented after CHG-021 and CHG-022, which change `scripts/test.mjs` too; from I-13 |
 | CHG-024 | Command and lint fixes | Specification approved 2027-01-01 (11 requirements); lite, brownfield | plan; P-01 chooses the release and the place beside CHG-022 and CHG-023 | from I-03, I-14 and the command part of I-01; short phase names dropped, I-02 left to CHG-010 (P-01, 2026-12-31); implemented after CHG-021 and before CHG-010; third ideation ahead of the implementation, the agreed limit |
 | CHG-008 | Rust switch assessment | Plan approved 2026-11-28; 0 of 37 tasks | implementation | order against CHG-010 is P-01's choice |
@@ -78,6 +78,10 @@ the implementation.
 - Its new test files: the test command runs in batches since C021-T-013 changed `scripts/test.mjs`.
 - `src/cli/commands.ts`: C021-T-005 put `overlapWarning()` between `archiveCmd()` and its comment; move the comment back when the file is next
   edited. Comment only, no effect on behaviour.
+- CX-1, a minor fault in 0.2.1 that P-01 accepted on 2027-01-01 ("Yes, fix it later (Recommended)"): for a stopped change, `sdd estimate` and
+  `sdd gate show` can still print a `Measured` line when the Stop has neither a usage entry nor a time in the transcripts
+  (`src/usage/index.ts:394`, `:235-239`; contract `gate-delta.md` §2 of CHG-021). Fix: no window when `change.md` says `stopped`, or when the last
+  Gate log row is a Stop. The same gap exists for the active window (`:278-279`).
 
 ## 4. Done and archived
 

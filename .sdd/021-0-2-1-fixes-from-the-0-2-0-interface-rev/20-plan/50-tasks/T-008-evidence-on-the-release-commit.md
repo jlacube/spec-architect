@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-05
-status: in-progress
+status: done
 depends_on: [C021-T-007]
 implements: [C021-NFR-001]
 satisfies_ac: [C021-AC-103.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-115, C021-TS-116, C021-TS-117, C021-TS-118, C021-TS-119, C
 components: [C021-COMP-001, C021-COMP-002, C021-COMP-003, C021-COMP-004, C021-COMP-005]
 risk_refs: [C021-RISK-001, C021-RISK-005, C021-RISK-008, C021-RISK-012]
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: d3b5b076, completed_at: 2027-01-01, notes: "12 DoD items met on 30ee137d: clean check green, scenario map, bundle 0.2.1, benchmark pass, records; DOD-G-04 met with CX-1 (D-002) accepted by P-01, fix in CHG-010" }
 ---
 
 # C021-T-008 — Evidence of the Definition of Done on the release commit
