@@ -36,3 +36,68 @@ each `<tmp>` was removed after its case.
 
 After the fix, in `npm test -- chg021 unit/gate/C021-TS-306` (C021-T-001): the eight cases of C021-TS-302 pass, with the other 26 cases of
 C021-TS-301 to C021-TS-306 (`# tests 34`, `# pass 34`, `# fail 0`).
+
+### D3 — the phase of a Stop (C021-TC-056, C021-TS-110)
+
+- **Command:** `npm test -- chg021/C021-TS-110`, once, during C021-T-002
+- **Code:** `src/` of `b58eeb90` (C021-T-001 done), before the fix of C021-T-002, with the new test files and `correction-fixture.ts`
+  added; the bundle built from it by `npm test`. 2027-01-01, REF-WIN, Node.js 22.22.3
+- **Result:** exit code 1; `# tests 4`, `# pass 1`, `# fail 3`. `git status --short` of this repository was the same before and after
+
+| Row | Named | Current | Result on the code before the fix |
+|---|---|---|---|
+| 1 | `10-spec` | `20-plan` | fail: the output is `recorded: CHG-001 10-spec stop`, the named phase, not `recorded: CHG-001 20-plan stop` |
+| 2 | `00-ideation` | `20-plan` | fail: `recorded: CHG-001 00-ideation stop` |
+| 3 | `20-plan` | `10-spec` | fail: `recorded: CHG-001 20-plan stop` |
+| 4 | `20-plan` | `20-plan` | pass: the named phase is the current one |
+
+The failure matches test plan §5, D3: rows 1 to 3 carry the phase that the command names, and row 4 passes. Each case stopped at its first
+failing assertion, the printed line; the code writes the Gate log row and the entry with the same named phase (`record()` used `ctx.phase` for
+all three).
+
+### D4 — a revise after a Stop and the second Stop (C021-TC-057, C021-TS-121, C021-TS-125)
+
+- **Command:** `npm test -- chg021/C021-TS-121 chg021/C021-TS-125`, once, right after the run of D3, on the same code
+- **Result:** exit code 1; `# tests 12`, `# pass 0`, `# fail 12`. `git status --short` was the same before and after
+
+| Test | Row | Command on the stopped or archived change | Result on the code before the fix |
+|---|---|---|---|
+| C021-TS-121 | 1 | `change revise 001 10-spec --kind correction` (stopped) | accepted: `revised: CHG-001 10-spec in-revision`, exit 0 instead of 2 |
+| C021-TS-121 | 2 | `gate record 001 10-spec --decision revise` (stopped) | accepted: `recorded: CHG-001 10-spec revise`, exit 0 |
+| C021-TS-121 | 3 | `change revise 001 10-spec --kind revision` (stopped during a correction) | accepted: `revised: CHG-001 10-spec in-revision`, exit 0 |
+| C021-TS-121 | 4 | `change revise 001 10-spec --kind correction` (interrupted archive) | accepted: `revised: CHG-001 10-spec in-revision`, exit 0 |
+| C021-TS-121 | 5 | `gate record 001 10-spec --decision revise` (interrupted archive) | accepted: `recorded: CHG-001 10-spec revise`, exit 0 |
+| C021-TS-121 | 6 | `gate record 001 20-plan --decision stop` (interrupted archive) | accepted: `recorded: CHG-001 20-plan stop`, exit 0 |
+| C021-TS-121 | 7 | `change stop 001` (interrupted archive) | accepted: `stopped: CHG-001`, exit 0 |
+| C021-TS-125 | 1 | `change stop 001` after `gate record 001 10-spec --decision stop` | accepted as a new Stop: `stopped: CHG-001`, no `already stopped` line |
+| C021-TS-125 | 2 | `change stop 001` after `gate record 001 20-plan --decision stop` | accepted as a new Stop: `stopped: CHG-001` |
+| C021-TS-125 | 3 | `gate record 001 10-spec --decision stop` after `gate record 001 20-plan --decision stop` | accepted as a new Stop: `recorded: CHG-001 10-spec stop` |
+| C021-TS-125 | 4 | `gate record 001 20-plan --decision stop` after `change stop 001` | accepted as a new Stop: `recorded: CHG-001 20-plan stop` |
+| C021-TS-125 | 5 | `change stop 001` after `change stop 001` | accepted as a new Stop: `stopped: CHG-001` |
+
+The failure matches test plan §5, D4: the revise or the Stop is accepted (C021-TS-121, all 7 rows), and a second Stop is taken as a new Stop
+(C021-TS-125, all 5 rows). Each case stopped at its first failing assertion, the exit code or the printed line; on the code before the fix
+the accepted call goes on to write `change.md` with a new Gate log row and, for a Stop, the `stopped` field with the new reason and date, as
+`record()` did for every call.
+
+After the fix, `npm test -- chg021` (C021-T-002): `# tests 65`, `# pass 65`, `# fail 0` — the 33 integration cases of C021-T-001 and the 32
+cases of C021-TS-110 to C021-TS-113 and C021-TS-121 to C021-TS-127.
+
+## C021-TS-114 to C021-TS-120 — where they run
+
+C021-TS-114 to C021-TS-120 carry C020-TS-139 to C020-TS-145 forward (`CAP-01-gates/acceptance.md`). No new test file: existing tests run
+them, unchanged but for the header of the first.
+
+| Scenario | Test | TC |
+|---|---|---|
+| C021-TS-114 | `tests/integration/cap08/TS-814.test.ts`, its first test; header now names C021-TC-014, C021-TS-114, C021-AC-103.1, C021-REQ-103 | C021-TC-014 |
+| C021-TS-115 | `tests/integration/chg004/C004-TS-315.test.ts`, unchanged | C021-TC-015 |
+| C021-TS-116 | `tests/integration/chg004/C004-TS-316.test.ts`, unchanged | C021-TC-016 |
+| C021-TS-117 | `tests/integration/chg004/C004-TS-317.test.ts`, unchanged | C021-TC-017 |
+| C021-TS-118 | `tests/integration/chg004/C004-TS-318.test.ts`, unchanged | C021-TC-018 |
+| C021-TS-119 | `tests/integration/chg004/C004-TS-319.test.ts`, unchanged | C021-TC-019 |
+| C021-TS-120 | `tests/integration/chg004/C004-TS-332.test.ts`, unchanged | C021-TC-020 |
+
+The headers of `tests/integration/chg020/C020-TS-129.test.ts` and `C020-TS-137.test.ts` now name C021-REQ-103 (and C021-AC-103.1 where the
+C020 criterion stood). All of them pass after the fix in `npm test -- integration/gate cap08/TS-814 chg004/C004-TS-31 chg004/C004-TS-332
+chg004/C004-TS-106 chg004/revise-kind chg005/C005-TS-149 chg007/C007-TS-150 cap09 chg020 unit/usage` (81 files, `# tests 332`, `# pass 332`).

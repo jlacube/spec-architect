@@ -266,27 +266,40 @@ export function approve(ctx: GateContext, o: ApproveOptions): ApproveResult {
 export type ReviseKind = "correction" | "revision";
 export const REVISE_KINDS: readonly ReviseKind[] = ["correction", "revision"];
 
+/** What `record()` did: the event recorded with its phase, or nothing for a Stop of a stopped change (C021-IF-001, "Gate events"). */
+export type RecordOutcome = { recorded: Phase } | { alreadyStopped: true };
+
 /**
  * `sdd gate record --decision revise|stop`: revise puts the phase in revision, or keeps it there, and every later
  * approved phase to stale (C001-REQ-812, C004-REQ-310); stop sets the change to `stopped` with the reason and date
  * (C001-REQ-815). Both log a Gate log row with the note; a Revise row records its kind (C004-IF-005 §2).
+ *
+ * First the status check of C021-IF-001, "Gate events", step 3 (C021-CON-09), before the usage reading and before every
+ * write: a revise of a stopped or archived change and a Stop of an archived one are ERR-CLI-014; a Stop of a stopped change
+ * records nothing (C021-REQ-104, C021-REQ-105). A Stop takes the current phase of the change, the `phase` field of
+ * `change.md` or `00-ideation` where it is absent, whichever phase `ctx` names (C021-REQ-102; C021-IF-002 §3, §4).
  */
-export function record(ctx: GateContext, decision: "revise" | "stop", note: string, today?: string, kind: ReviseKind = "revision", reading?: UsageHook): void {
-  const entry = takeUsage(ctx, reading, decision === "revise" ? { phase: ctx.phase, event: "revise", opens: kind } : { phase: ctx.phase, event: "stop" });
-  const date = today ?? isoDate();
+export function record(ctx: GateContext, decision: "revise" | "stop", note: string, today?: string, kind: ReviseKind = "revision", reading?: UsageHook): RecordOutcome {
   const s = readChange(ctx.changeDir);
+  const status = String(s.fm["status"] ?? "active");
+  if (status === "archived" || (status === "stopped" && decision === "revise")) throw new CliError("ERR-CLI-014", { NNN: nnnOf(ctx.changeDir), "stopped|archived": status });
+  if (status === "stopped") return { alreadyStopped: true };
+  const phase = decision === "stop" ? (String(s.fm["phase"] ?? "00-ideation") as Phase) : ctx.phase;
+  const entry = takeUsage(ctx, reading, decision === "revise" ? { phase, event: "revise", opens: kind } : { phase, event: "stop" });
+  const date = today ?? isoDate();
   let text = s.text;
   if (decision === "revise") {
-    text = setPhaseStatus(text, ctx.phase, "in-revision");
+    text = setPhaseStatus(text, phase, "in-revision");
     // Work resumes in the revised phase: it becomes the change's current phase again.
-    text = setTopLevel(text, "phase", ctx.phase);
-    for (const p of PHASES.slice(PHASES.indexOf(ctx.phase as (typeof PHASES)[number]) + 1)) if (phaseStatus(s, p) === "approved") text = setPhaseStatus(text, p, "stale");
+    text = setTopLevel(text, "phase", phase);
+    for (const p of PHASES.slice(PHASES.indexOf(phase as (typeof PHASES)[number]) + 1)) if (phaseStatus(s, p) === "approved") text = setPhaseStatus(text, p, "stale");
   } else {
     text = setTopLevel(text, "status", "stopped");
     text = setTopLevel(text, "stopped", `{ reason: ${JSON.stringify(note)}, date: ${date} }`);
   }
-  text = appendGateLog(text, [date, GATES[ctx.phase]!, decision === "revise" ? `**Revise** (${kind})` : "**Stop**", `"${note}"`, "none", "unavailable"]);
+  text = appendGateLog(text, [date, GATES[phase]!, decision === "revise" ? `**Revise** (${kind})` : "**Stop**", `"${note}"`, "none", "unavailable"]);
   writeTextAtomic(join(ctx.changeDir, "change.md"), text);
   keepUsage(ctx, reading, entry);
+  return { recorded: phase };
 }
 

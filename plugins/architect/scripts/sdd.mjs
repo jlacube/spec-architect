@@ -15773,21 +15773,26 @@ function approve(ctx, o) {
 }
 var REVISE_KINDS = ["correction", "revision"];
 function record(ctx, decision, note, today, kind = "revision", reading) {
-  const entry = takeUsage(ctx, reading, decision === "revise" ? { phase: ctx.phase, event: "revise", opens: kind } : { phase: ctx.phase, event: "stop" });
-  const date = today ?? isoDate();
   const s = readChange(ctx.changeDir);
+  const status2 = String(s.fm["status"] ?? "active");
+  if (status2 === "archived" || status2 === "stopped" && decision === "revise") throw new CliError("ERR-CLI-014", { NNN: nnnOf(ctx.changeDir), "stopped|archived": status2 });
+  if (status2 === "stopped") return { alreadyStopped: true };
+  const phase = decision === "stop" ? String(s.fm["phase"] ?? "00-ideation") : ctx.phase;
+  const entry = takeUsage(ctx, reading, decision === "revise" ? { phase, event: "revise", opens: kind } : { phase, event: "stop" });
+  const date = today ?? isoDate();
   let text = s.text;
   if (decision === "revise") {
-    text = setPhaseStatus(text, ctx.phase, "in-revision");
-    text = setTopLevel(text, "phase", ctx.phase);
-    for (const p of PHASES2.slice(PHASES2.indexOf(ctx.phase) + 1)) if (phaseStatus(s, p) === "approved") text = setPhaseStatus(text, p, "stale");
+    text = setPhaseStatus(text, phase, "in-revision");
+    text = setTopLevel(text, "phase", phase);
+    for (const p of PHASES2.slice(PHASES2.indexOf(phase) + 1)) if (phaseStatus(s, p) === "approved") text = setPhaseStatus(text, p, "stale");
   } else {
     text = setTopLevel(text, "status", "stopped");
     text = setTopLevel(text, "stopped", `{ reason: ${JSON.stringify(note)}, date: ${date} }`);
   }
-  text = appendGateLog(text, [date, GATES[ctx.phase], decision === "revise" ? `**Revise** (${kind})` : "**Stop**", `"${note}"`, "none", "unavailable"]);
+  text = appendGateLog(text, [date, GATES[phase], decision === "revise" ? `**Revise** (${kind})` : "**Stop**", `"${note}"`, "none", "unavailable"]);
   writeTextAtomic(join33(ctx.changeDir, "change.md"), text);
   keepUsage(ctx, reading, entry);
+  return { recorded: phase };
 }
 
 // src/tracking/task.ts
@@ -16278,19 +16283,22 @@ function kindOf(ctx) {
   return kind;
 }
 function changeRevise(ctx) {
-  const phase = ctx.args["phase"];
   const hook = usageHook(ctx);
-  record(gateContext(ctx), "revise", ctx.values["reason"], testToday(ctx), kindOf(ctx), hook);
+  const outcome = record(gateContext(ctx), "revise", ctx.values["reason"], testToday(ctx), kindOf(ctx), hook);
   refreshRegistry(ctx);
-  ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${phase} in-revision`);
+  ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${outcome.recorded} in-revision`);
   warnUsage(ctx, hook);
   return 0;
 }
+var alreadyStopped = (ctx) => `already stopped: CHG-${ctx.args["NNN"]}, nothing recorded`;
 function changeStop(ctx) {
   const changeDir = resolveChange(ctx, ctx.args["NNN"]);
-  const current = String(splitFrontmatter(readFileSync29(join40(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
   const hook = usageHook(ctx);
-  record({ root: ctx.root, changeDir, phase: current, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"], testToday(ctx), "revision", hook);
+  const outcome = record({ root: ctx.root, changeDir, phase: "00-ideation", rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"], testToday(ctx), "revision", hook);
+  if ("alreadyStopped" in outcome) {
+    ctx.out.line(alreadyStopped(ctx));
+    return 0;
+  }
   refreshRegistry(ctx);
   ctx.out.line(`stopped: CHG-${ctx.args["NNN"]}`);
   warnUsage(ctx, hook);
@@ -16301,10 +16309,14 @@ function gateRecord(ctx) {
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
   if (decision === "stop" && ctx.values["kind"] !== void 0) throw usage(ctx.name, `--kind is for --decision revise only: ${ctx.values["kind"]}`);
   const hook = usageHook(ctx);
-  record(gateContext(ctx), decision, ctx.values["note"], testToday(ctx), kindOf(ctx), hook);
+  const outcome = record(gateContext(ctx), decision, ctx.values["note"], testToday(ctx), kindOf(ctx), hook);
+  if ("alreadyStopped" in outcome) {
+    ctx.out.line(alreadyStopped(ctx));
+    return 0;
+  }
   const sdd = join40(ctx.root, ".sdd");
   if (existsSync29(join40(sdd, "registry.json"))) writeStatus(sdd);
-  ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
+  ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${outcome.recorded} ${decision}`);
   warnUsage(ctx, hook);
   return 0;
 }

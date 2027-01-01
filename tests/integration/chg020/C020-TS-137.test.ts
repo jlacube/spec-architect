@@ -1,4 +1,4 @@
-// C020-TC-037 (C020-TS-137, C020-AC-113.1, C020-REQ-113): the revise command of each package runs `sdd change revise` only after the
+// C020-TC-037 (C020-TS-137, C021-AC-103.1, C021-REQ-103): the revise command of each package runs `sdd change revise` only after the
 // confirmation that the wiring section of gate-protocol for its host asks for, one test per Examples row (rows from the spec): the pinned
 // step (rules.ts) stands before the step that runs `sdd change revise` and names no host and no tool; the Claude Code and Copilot gate
 // wiring asks for the confirmation through its question tool (C020-TS-129); the OpenCode wiring files are those of B (C020-TS-132).

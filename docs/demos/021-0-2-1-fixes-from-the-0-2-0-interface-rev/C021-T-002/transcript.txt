@@ -1,0 +1,32 @@
+# Demo run of C021-T-002 (C021-M-02), 2027-01-01, REF-WIN, Node v22.22.3, run before the task commit
+# sdd = node <repository>/plugins/architect/scripts/sdd.mjs (bundle of the working tree). Demo workspace: a new git repository outside
+# this one, made with sdd init and sdd change new "Export to CSV" --profile full, everything committed; change 001 in the first pass of 00-ideation.
+
+## Step 1
+$ sdd gate record 001 10-spec --decision stop --note "out of budget"
+recorded: CHG-001 00-ideation stop
+[exit 0]
+
+## Step 2
+$ sdd change stop 001 --reason "second reason"
+already stopped: CHG-001, nothing recorded
+[exit 0]
+
+## Step 3
+$ sdd change revise 001 00-ideation --reason "too late"
+ERR-CLI-014: Change `001` is `stopped`. Fix: Create a new change
+[exit 2]
+
+## Step 4
+$ read the Gate log in .sdd/001-export-to-csv/change.md
+## Gate log
+| Date | Gate | Decision | Words of approver | Waivers | Usage |
+|---|---|---|---|---|---|
+| 2027-01-01 | G1 (ideation) | **Stop** | "out of budget" | none | unavailable |
+$ grep -E '^(status|stopped):' .sdd/001-export-to-csv/change.md
+status: stopped
+stopped: { reason: "out of budget", date: 2027-01-01 }
+
+Expected: step 1 prints `recorded: CHG-001 00-ideation stop`; step 2 prints `already stopped: CHG-001, nothing recorded` with exit code 0;
+step 3 fails with ERR-CLI-014 and exit code 2; step 4 shows one Stop row, for G1 (ideation), with the words "out of budget", and no Revise row
+Result: as expected

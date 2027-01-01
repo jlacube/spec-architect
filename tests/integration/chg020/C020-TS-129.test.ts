@@ -1,4 +1,4 @@
-// C020-TC-029 (C020-TS-129, C020-AC-108.2, C020-REQ-108, C020-REQ-110, C020-REQ-113): the wiring sections of gate-protocol and
+// C020-TC-029 (C020-TS-129, C020-AC-108.2, C020-REQ-108, C020-REQ-110, C021-REQ-103): the wiring sections of gate-protocol and
 // interview-protocol of each scheduling host count a gate decision, a round answer or a revision only through the question tool, one test
 // per Examples row (rows from the spec): the pinned sentences of C020-IF-006 §1 and §4 points 1 to 4 for the host (rules.ts), and none
 // of the forbidden lines (the next message after the text form as the answer, a typed number or label as a choice).

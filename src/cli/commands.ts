@@ -222,37 +222,54 @@ function kindOf(ctx: CommandContext): ReviseKind {
  * `gate record --decision revise`).
  */
 function changeRevise(ctx: CommandContext): number {
-  const phase = ctx.args["phase"] as Phase;
   const hook = usageHook(ctx);
-  record(gateContext(ctx), "revise", ctx.values["reason"] as string, testToday(ctx), kindOf(ctx), hook);
+  // A revise records or is refused (ERR-CLI-014): never "already stopped".
+  const outcome = record(gateContext(ctx), "revise", ctx.values["reason"] as string, testToday(ctx), kindOf(ctx), hook) as { recorded: Phase };
   refreshRegistry(ctx);
-  ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${phase} in-revision`);
+  ctx.out.line(`revised: CHG-${ctx.args["NNN"]} ${outcome.recorded} in-revision`);
   warnUsage(ctx, hook);
   return 0;
 }
 
-/** `sdd change stop <NNN> --reason …` (C001-REQ-815): the change is stopped with the reason and date. */
+/** The line of a repeated Stop, from `change stop` or `gate record` (C021-IF-001, "Output"). */
+const alreadyStopped = (ctx: CommandContext) => `already stopped: CHG-${ctx.args["NNN"]}, nothing recorded`;
+
+/**
+ * `sdd change stop <NNN> --reason …` (C001-REQ-815): the change is stopped with the reason and date, under its current phase,
+ * which `record()` reads (C021-REQ-102). A stopped change records nothing and nothing is rebuilt (C021-REQ-105).
+ */
 function changeStop(ctx: CommandContext): number {
   const changeDir = resolveChange(ctx, ctx.args["NNN"]);
-  const current = String(splitFrontmatter(readFileSync(join(changeDir, "change.md"), "utf8")).data?.["phase"] ?? "00-ideation");
   const hook = usageHook(ctx);
-  record({ root: ctx.root, changeDir, phase: current as Phase, rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"] as string, testToday(ctx), "revision", hook);
+  // The phase of the context is not used by a Stop: it takes the current phase of the change.
+  const outcome = record({ root: ctx.root, changeDir, phase: "00-ideation", rules: ctx.rules, tool: TOOL }, "stop", ctx.values["reason"] as string, testToday(ctx), "revision", hook);
+  if ("alreadyStopped" in outcome) {
+    ctx.out.line(alreadyStopped(ctx));
+    return 0;
+  }
   refreshRegistry(ctx);
   ctx.out.line(`stopped: CHG-${ctx.args["NNN"]}`);
   warnUsage(ctx, hook);
   return 0;
 }
 
-/** `sdd gate record <NNN> <phase> --decision revise|stop --note …` (C001-REQ-812, 815). */
+/**
+ * `sdd gate record <NNN> <phase> --decision revise|stop --note …` (C001-REQ-812, 815). Prints the phase recorded, which for a
+ * Stop is the current phase of the change (C021-REQ-102); a Stop of a stopped change records nothing (C021-REQ-105).
+ */
 function gateRecord(ctx: CommandContext): number {
   const decision = ctx.values["decision"] as string;
   if (decision !== "revise" && decision !== "stop") throw usage(ctx.name, `--decision must be revise or stop: ${decision}`);
   if (decision === "stop" && ctx.values["kind"] !== undefined) throw usage(ctx.name, `--kind is for --decision revise only: ${ctx.values["kind"] as string}`);
   const hook = usageHook(ctx);
-  record(gateContext(ctx), decision, ctx.values["note"] as string, testToday(ctx), kindOf(ctx), hook);
+  const outcome = record(gateContext(ctx), decision, ctx.values["note"] as string, testToday(ctx), kindOf(ctx), hook);
+  if ("alreadyStopped" in outcome) {
+    ctx.out.line(alreadyStopped(ctx));
+    return 0;
+  }
   const sdd = join(ctx.root, ".sdd");
   if (existsSync(join(sdd, "registry.json"))) writeStatus(sdd);
-  ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${ctx.args["phase"]} ${decision}`);
+  ctx.out.line(`recorded: CHG-${ctx.args["NNN"]} ${outcome.recorded} ${decision}`);
   warnUsage(ctx, hook);
   return 0;
 }
