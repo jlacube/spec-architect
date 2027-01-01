@@ -1,6 +1,6 @@
 {
   "change": "CHG-024",
-  "allocated": { "US CAP-01": 103, "REQ CAP-01": 110, "REQ": 111, "COMP": 7, "IF": 3, "TS": 143, "DOD": 11 },
+  "allocated": { "US CAP-01": 103, "REQ CAP-01": 110, "REQ": 111, "COMP": 7, "IF": 3, "TS": 143, "DOD": 11, "T": 8, "TC": 53, "RISK": 9 },
   "blocks": [],
   "tombstones": []
 }

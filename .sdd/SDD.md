@@ -42,5 +42,5 @@ Read `NNN-slug/20-plan/handoff.md` and report progress as described there.
 | 021 | 0.2.1: fixes from the 0.2.0 interface review | 20-plan | approved | 10/13 | 0 | 2027-01-01 |
 | 022 | Cheaper Copilot release checks and steadier tests | 20-plan | approved | 0/12 | 0 | 2027-01-01 |
 | 023 | Fewer processes and temp folders on Windows | 00-ideation | approved | 0/0 | 0 | 2026-12-31 |
-| 024 | Command and lint fixes | 10-spec | approved | 0/1 | 0 | 2027-01-01 |
+| 024 | Command and lint fixes | 20-plan | approved | 0/8 | 0 | 2027-01-01 |
 <!-- sdd:status:end -->
