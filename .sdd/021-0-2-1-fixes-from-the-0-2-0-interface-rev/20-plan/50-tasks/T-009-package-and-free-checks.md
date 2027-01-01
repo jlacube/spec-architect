@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-06
-status: todo
+status: done
 depends_on: [C021-T-008]
 implements: [C021-REQ-406]
 satisfies_ac: [C021-AC-406.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-408, C021-TC-064, C021-TC-065, C021-TC-066, C021-TC-067, C
 components: [C021-COMP-007]
 risk_refs: [C021-RISK-011, C021-RISK-012, C021-RISK-013]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 39bb5b61, completed_at: 2027-01-01, notes: "packaged once; v0.2.0 diff = the 5 ADR-002 files; host versions as tested; zips, npm smoke and tarball, replay 0 differing, phase probe ERR-CLI-003 x4: all passed; procedure and release notes written" }
 ---
 
 # C021-T-009 — Package 0.2.1 once and pass the free release checks
