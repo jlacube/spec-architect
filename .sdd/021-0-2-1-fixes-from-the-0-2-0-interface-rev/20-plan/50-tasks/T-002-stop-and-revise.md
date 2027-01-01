@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-02
-status: todo
+status: done
 depends_on: [C021-T-001]
 implements: [C021-REQ-102, C021-REQ-103, C021-REQ-104, C021-REQ-105]
 satisfies_ac: [C021-AC-102.1, C021-AC-103.1, C021-AC-104.1, C021-AC-105.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-110, C021-TS-111, C021-TS-112, C021-TS-113, C021-TS-114, C
 components: [C021-COMP-001, C021-COMP-002]
 risk_refs: [C021-RISK-001, C021-RISK-002, C021-RISK-004, C021-RISK-007]
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 4d4f901d, completed_at: 2027-01-01, notes: "TS-110 to TS-113 and TS-121 to TS-127 pass (32 cases); D3/D4 failed as expected on the unfixed code, evidence in docs/chg021-evidence.md; regression set 332/332; npm run check exit 0; demo as expected" }
 ---
 
 # C021-T-002 — Stop under the current phase, once; no revise of a stopped or archived change (D3, D4)
