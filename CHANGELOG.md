@@ -4,12 +4,57 @@ All notable changes to the Architect plugin suite (`plugins/architect`, `archite
 follow semantic versioning; `0.0.x` were development installs (C001-M-1 … M-6), `0.1.0` is the first
 release of CHG-001 (`.sdd/001-architect-agent-suite/20-plan/75-rollout.md`).
 
-## 0.2.0 — release commit (2026-12-24, not yet tagged)
+## 0.2.1 — release commit (2027-01-01)
+
+Patch release of CHG-021 "0.2.1: fixes from the 0.2.0 interface review"
+(`.sdd/021-0-2-1-fixes-from-the-0-2-0-interface-rev/`): fixes of the sdd CLI found when the commands of 0.2.0 were
+reviewed, two notices of overlapping changes, and corrected release texts of 0.2.0. No stored approval hash, file
+format or usage record format changes. Evidence: `docs/release-0.2.1-evidence.md`.
+
+### Fixed
+
+- **Phase values and the place of a pack:** every `sdd` command that takes a phase, `sdd pack` and `sdd changes`
+  with `--phase` included, accepts only `00-ideation`, `10-spec` or `20-plan` and refuses any other value with
+  ERR-CLI-003, which names the value, and writes nothing. `sdd pack` writes a pack only into the `packs/` folder of
+  the change it names. In 0.2.0 these two commands did not check the phase value, and a value with `..` could place
+  a pack outside the change folder.
+- **Figures during a correction:** with usage reading on, `sdd estimate` and `sdd gate show` of a phase whose window
+  is suspended, because an earlier phase is being corrected or revised, print the `Measured` line of that window, and
+  at `20-plan` the `Target` lines count it. 0.2.0 showed no figures for it until the correction ended.
+- **Stop under the current phase:** `sdd gate record --decision stop` and `sdd change stop` record the Stop under the
+  current phase of the change, whichever phase the command names: in the Gate log, in the usage entry and in the
+  line that `sdd gate record` prints. In 0.2.0 `sdd gate record` used the phase that the command named.
+- **No revise after the end of a change:** a revise of a stopped or archived change, and a Stop of an archived one,
+  are refused with ERR-CLI-014 and write nothing. A second Stop of a stopped change prints
+  `already stopped: CHG-<NNN>, nothing recorded`, writes nothing and succeeds.
+
+### Added
+
+- **Overlap warning at the archive:** when another active change cites a living requirement that `sdd archive`
+  replaces or removes, the archive prints one `WARN-CLI-007` per overlap, in the dry run and in the real run, before
+  its operations. The warning names the living requirement, the other change and its requirement, and says what that
+  change has to do after the archive. The archive itself does what it did before; `/architect:archive` shows the
+  warnings to P-01 before asking to apply.
+- **Overlap line at the gates:** `sdd gate show` of `10-spec` and `20-plan` prints an `Overlap:` line when this
+  change and another active change both modify, remove or rename the same living requirement, unless both only
+  rename it. The line names the living requirement, the other change and the citing requirement of each change, so
+  the overlap is seen at G2 and G3, before either change is archived.
+
+### Changed
+
+- **Release texts of 0.2.0 corrected:** no heading of this file says "not yet tagged" any more; the 0.2.0 entry now
+  says that in an existing workspace usage reading stays off until the workspace opts in and that the new checks of
+  0.2.0 apply at once, and it names CHG-013; the install notes of the Copilot package give, beside the typed
+  `/architect:<name>`, the name that the command list of VS Code shows.
+
+## 0.2.0 — release commit (2026-12-24)
 
 Minor release made by CHG-004 "Cost and token efficiency" (`.sdd/004-cost-and-token-efficiency/`), with the
-changes of CHG-006 "0.1.1 interface follow-ups" and CHG-007 "Earliest testable planning", and those of CHG-018 and
-CHG-020 below. Evidence: `docs/release-0.2.0-evidence.md`. No stored approval hash changes, and an existing workspace
-keeps 0.1.1 behaviour at every gate until it opts in to usage reading.
+changes of CHG-006 "0.1.1 interface follow-ups" and CHG-007 "Earliest testable planning", and those of CHG-013,
+CHG-018 and CHG-020 below. Evidence: `docs/release-0.2.0-evidence.md`. No stored approval hash changes. In an
+existing workspace, usage reading stays off until the workspace opts in, and the new checks of 0.2.0 apply there at
+once: the demo check on open plans at G3 (`LINT-DEMO-001`, which can be waived) and the new refusals listed under
+Changed.
 
 ### CHG-004 — Cost and token efficiency
 
@@ -25,12 +70,17 @@ keeps 0.1.1 behaviour at every gate until it opts in to usage reading.
 - **Gate summary:**
   - it shows the correction check and the impact of stale phases;
   - with usage reading on, it also shows the range, measured, target and quality lines;
-  - a Revise row of the Gate log names its kind: `**Revise** (revision)` or `**Revise** (correction)`.
+  - a Revise row of the Gate log names its kind: `**Revise** (revision)` or `**Revise** (correction)`;
+  - with usage reading on, the Usage cell of an approval in the Gate log holds the measured figures of the phase.
 - **Conductor:**
   - it keeps a round budget and re-reviews on an input pack;
   - it takes a correction through one gate for all affected phases;
   - it runs `sdd check` in place of the auditor dispatch;
-  - it lets one author do the later fix rounds.
+  - it lets one author do the later fix rounds;
+  - it states the range that `sdd estimate` prints, or `no recorded change`, at the start of each phase and revision,
+    on OpenCode and Copilot marked as measured on Claude Code; with usage reading on it runs `sdd estimate` again after
+    each step, and the `Measured` line ends with `above the top of the range` while the phase is above it;
+  - it asks the questions of one fix round together, and lists at the gate each critic finding that is still open.
 
   The auditor agent stays in every package.
 - **Token target:** C001-NFR-106 is replaced by C004-NFR-101. Its result is measured on the next full and the next lite
@@ -73,6 +123,7 @@ From the communication section of `.sdd/_archive/007-earliest-testable-planning/
 
 ### Changed
 
+- **Command filter** (CHG-013): the command filter was tightened.
 - **Folders that ripwire and the CLI may work in** (CHG-018, `.sdd/018-folders-that-ripwire-and-the-cli-may-wor/`):
   Architect agents can no longer give a folder in `.sdd/` or `.claude/agent-memory/` as `--cwd`; run any command but
   `node <path>/sdd.mjs …` in a session that starts in such a folder; give ripwire a path outside the repository, one
@@ -88,7 +139,7 @@ From the communication section of `.sdd/_archive/007-earliest-testable-planning/
   injected prompt is never P-01's word on any host; `sdd gate approve`, `gate record`, `change revise` and
   `change stop` refuse a marked note or reason (ERR-CLI-037). `SAFETY.md` states the hook and its limits.
 
-## 0.1.1 — release commit `2fec7a8` (2026-11-18, not yet tagged)
+## 0.1.1 — release commit `2fec7a8` (2026-11-18)
 
 Patch release of CHG-005 "0.1.1 fixes" (`.sdd/005-0-1-1-fixes/`): the known gaps of 0.1.0 (CHG-001 defects D-032,
 D-034, D-035) and the problems found while dogfooding it. Release notes, with the steps for workspaces made with
@@ -119,7 +170,7 @@ D-034, D-035) and the problems found while dogfooding it. Release notes, with th
 - `npm run check` on Windows 11 at the release commit; eval floor DOD-G-01 on Claude Code, every case at its
   floor, 46.43 USD notional (`docs/release-0.1.1-evidence.md`, sections "Check" and "Evals").
 
-## 0.1.0 — release candidate `b6f1509` (2026-11-07, not yet tagged)
+## 0.1.0 — release candidate `b6f1509` (2026-11-07)
 
 First release of the Architect spec-driven-development suite for Claude Code (CHG-001), from the
 release gate C001-T-072. The tag `v0.1.0` is created locally, without a push, once the clean-profile

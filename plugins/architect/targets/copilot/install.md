@@ -77,7 +77,8 @@ This puts `sdd` (the workflow CLI) and `sdd-mcp` (the sdd MCP server) on PATH. C
    that answered. The nine specialists are subagents that the conductor starts.
 5. The Architect commands are the prompt files, offered as `/architect:<name>` (for example
    `/architect:init`, `/architect:new`, `/architect:doctor`, `/architect:status`); they run in the
-   conductor. A bare `/init` runs VS Code's own built-in `/init`, which writes `AGENTS.md` or
+   conductor. The command list of VS Code shows each of them as `architect <name>.prompt` (for
+   example `architect init.prompt`). A bare `/init` runs VS Code's own built-in `/init`, which writes `AGENTS.md` or
    `.github/copilot-instructions.md`, not the Architect one: use `/architect:init`.
 
 ## Known limitation on VS Code
