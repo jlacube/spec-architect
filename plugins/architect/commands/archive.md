@@ -10,8 +10,8 @@ Arguments: `$ARGUMENTS` — the change number and an optional `--dry-run`. Load 
 1. **Preview.** Run `sdd archive <NNN> --dry-run`. On `ERR-CLI-009` (G3 not approved, tasks not done or dropped, open
    defects, a cited requirement missing from `_living/`), show the list and stop. The task marked as the archive
    task (`archive_task: true`, lite `- **Archive task:** true`) never blocks; every other item needs resolving first.
-2. Show P-01 the planned operations as returned (living file, operation, ID). With `--dry-run`,
-   stop here.
+2. Show P-01 each overlap warning (`WARN-CLI-007`) in full, then the planned operations as returned (living file,
+   operation, ID). With `--dry-run`, stop here.
 3. **Confirm** in one AskUserQuestion round: "Apply the archive of CHG-<NNN>?" with the options
    Apply (Recommended) and Cancel. Anything other than Apply ends the command without changes.
 4. **Apply.** Run `sdd archive <NNN>` and report its last line (`archived: …`) and the living files written.

@@ -25,6 +25,7 @@ import { changeLine } from "../hooks/session-start.ts";
 import { HOOK_ROWS, HOSTS_SESSION, traceActiveChanges } from "./hook-cmds.ts";
 import { installCopilot } from "./install-copilot.ts";
 import { findWorkspace } from "../workspace/find.ts";
+import { overlaps, type Overlap } from "../workspace/overlap.ts";
 import { writeSerenaConfig } from "../workspace/serena-config.ts";
 import { readOnlyModeFile, serenaLaunch, type LaunchOptions } from "../workspace/serena-launch.ts";
 import { userDataDir } from "../workspace/user-data.ts";
@@ -691,8 +692,28 @@ function now(ctx: CommandContext): number {
  * `sdd archive <NNN> [--dry-run]` (C001-REQ-913 … 921, 924): plan in memory, print every operation, then
  * apply. `SDD_TEST_TODAY=<YYYY-MM-DD>` replaces today's date (tests only; not a user-facing setting).
  */
+/**
+ * WARN-CLI-007 for one overlap of the archive side (C021 `errors.md` §1): `<effect>` and `<action>` by the tag of the archived change
+ * (MODIFIED: replaced, REMOVED: removed) and, for a replacement, the tag of the other change.
+ */
+function overlapWarning(o: Overlap): CliError {
+  const replaced = o.tag === "MODIFIED";
+  const action = !replaced
+    ? `cite ${o.living} in ${o.otherRequirement} no more`
+    : o.otherTag === "MODIFIED"
+      ? `cite the new requirement ${o.requirement} in ${o.otherRequirement} and carry over its content`
+      : o.otherTag === "REMOVED"
+        ? `cite the new requirement ${o.requirement} in ${o.otherRequirement} only if it is to be removed too`
+        : `cite the new requirement ${o.requirement} in ${o.otherRequirement}`;
+  return new CliError("WARN-CLI-007", { living: o.living, effect: replaced ? "replaced" : "removed", citing: o.otherRequirement, NNN: o.other.replace(/^CHG-/, ""), tag: o.otherTag, action });
+}
+
 function archiveCmd(ctx: CommandContext): number {
   const dir = resolveChange(ctx, ctx.args["NNN"]);
+  // C021-REQ-201: one WARN-CLI-007 per overlap, before the operations and before a refusal with ERR-CLI-009. The rule gives none for a
+  // stopped change nor for one under `.sdd/_archive/` (which, without --dry-run, resolveChange() refuses already), so their ERR-CLI-014
+  // stands alone (C021-IF-002 §1).
+  for (const o of overlaps(ctx.root, dir, "archive")) ctx.out.warn(overlapWarning(o));
   const today = ctx.env["SDD_TEST_TODAY"];
   const plan = planArchive(ctx.root, dir, today !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(today) ? today : isoDate());
   const dry = ctx.values["dry-run"] === true;

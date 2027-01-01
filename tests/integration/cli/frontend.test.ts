@@ -18,7 +18,8 @@ import { makeWorkspace, minimalChange, runBundled, runInProcess } from "./helper
 // the tests survive `sdd archive` (C002-T-006).
 const IF = "10-spec/50-interfaces/";
 // CHG-020 is a lite change: its catalogue row ERR-CLI-037 and its command rows (`now`, `guard-schedule`) are in its spec.md (C020-IF-005).
-const ERRORS_MD = [specFile("001", `${IF}errors.md`), specFile("002", `${IF}errors.md`), specFile("004", `${IF}errors.md`), specFile("020", "10-spec/spec.md")];
+// C021-TC-059: CHG-021 adds WARN-CLI-007 in its errors.md §1; its §2 names earlier codes in backticks, which define nothing.
+const ERRORS_MD = [specFile("001", `${IF}errors.md`), specFile("002", `${IF}errors.md`), specFile("004", `${IF}errors.md`), specFile("020", "10-spec/spec.md"), specFile("021", `${IF}errors.md`)];
 const SDD_CLI_MD = [specFile("001", `${IF}sdd-cli.md`), specFile("002", `${IF}sdd-cli-delta.md`), specFile("004", `${IF}sdd-cli-delta.md`), specFile("020", "10-spec/spec.md")];
 
 // Contract rows not implemented yet, with the task that implements each. That task adds the code or
