@@ -2,9 +2,51 @@
 artifact: critic-report
 change: CHG-022
 phase: 00-ideation
-reviewed_ids: [C022-DEC-002, C021-T-013, C022-DEC-001, C022-OA-001, C022-R-001]
+reviewed_ids: [C022-DEC-003, C022-DEC-002, C023-DEC-001]
 ---
 # Critic report — CHG-022 00-ideation
+
+## Re-review 4, of the fixes of CR-22 to CR-25
+
+**Result:** CR-22 to CR-25 are resolved. The edits brought in no blocker, no major fault and no false statement, so there is no new finding. No finding is open.
+
+**Set:** the changed and linked IDs of `packs/00-ideation-approval-20270101-163615.md`. C022-DEC-003 is new; C022-DEC-002 and C023-DEC-001 are linked and unchanged. Also read: the edited sections of `ideation.md`, Round 1 and the Remarks of `10-spec/questions-log.md`, `10-spec/measurements.md`, the implementer's report on the standby, and the draft questions log of CHG-023.
+
+**Limits.** Statements on code are readings; no test, build or check was run. `sdd lint 022 --phase 00-ideation` gave no finding before this report.
+
+**Checked and found right:**
+- The times of the standby match the implementer's report (`C:\Sandbox\runs\c021-t013\report-to-conductor-2027-01-01.md:19`): 05:51:31 to 09:36:31. The next full check started at 09:39 (`:20`).
+- "Its output did not show when it had stopped" (`ideation.md:31`) fits the scripts: neither `scripts/check.mjs` nor `scripts/test.mjs` prints a clock time.
+- `scripts/test.mjs` uses `spawnSync` at commit `e344b6c4`, which section 12 names, and `scripts/` has not changed in a commit since.
+- The share of the coverage step is 62 % in the timing run and 66 % in the counting run, as section 10 says (`10-spec/measurements.md:27-28`).
+- C022-DEC-003 agrees with G-6, G-7, section 7 and the answer to Q-progress-01.
+
+**For the gate and the specification, no findings:**
+- Q-progress-01 told P-01 that the addition "would have exposed the check that hung for hours" (`10-spec/questions-log.md:60`). The log rightly keeps the text as it was asked. By the corrected section 2 the laptop was in standby. No line can appear during a standby, and that time is no sign of a hanging test (`ideation.md:117-118`). So G-7 would not have ended that run, and G-6 would have shown the gap only afterwards, and only if the line carries a clock time. G-6 does not ask for one; the specification can settle it. One sentence to P-01 at the gate is enough.
+- G-3 gives "in a lite plan: at each checkpoint" together with Q-fullcheck-01 (`ideation.md:53-54`), but P-01's answer names milestones only. The brief says that P-01 is told so at the gate.
+- Section 12 names the implementer's report without its path, which lies outside the repository. The path stands above.
+- The draft `10-spec/questions-log.md` of CHG-023 does not yet mention that its specification has to settle G-6 and G-7 for a group. One line there would keep the hand-over from being missed.
+
+## Re-review 3, of the revision of 2027-01-01 (G-6, G-7 and three settled questions)
+
+**Result:** CR-20 and CR-21 are resolved. Four findings are new: CR-22 is major, CR-23 to CR-25 are minor. None needs an answer from P-01.
+
+**Set.** The input pack `packs/00-ideation-approval-20270101-162746.md` lists no changed and no linked ID, because goals have no full IDs. Reviewed instead: the text of `ideation.md` that changed since the approval of 2026-12-31, and what it touches. `reviewed_ids` names the IDs that this text and the findings depend on. Also read: Round 1 of `10-spec/questions-log.md`, `10-spec/measurements.md` with its source report, `scripts/test.mjs`, `scripts/check.mjs`, and the decisions of CHG-023.
+
+**Limits.** Statements on code are readings; no test, build or check was run. `sdd lint 022 --phase 00-ideation` gave no finding before this report.
+
+**Checked and found right:**
+- `scripts/test.mjs` starts every test run with `spawnSync` (`:264`, `:336`, `:343`), so it can print nothing of its own until the run ends. `scripts/check.mjs:23` waits in the same way, but it passes the output through, so the change in `scripts/test.mjs` is enough.
+- Neither script sets a time limit. Only single tests and calls have one, so "No limit ends a test file that hangs" is true.
+- The step `tests`, the step `coverage`, the step `fixtures` and `npm test` all go through `scripts/test.mjs`. G-6 and G-7 therefore reach both checks from one place, as section 8 says.
+- G-7 fits G-3 and NG-4: no step and no test is removed. It fits NG-3: a stopped file counts as failed, and nothing is retried.
+- G-7 fits the coverage step: a test file that leaves no coverage already fails the run (`scripts/test.mjs:242-244`), and later batches still run.
+- G-6 and G-7 can be proven with a planted test file that hangs. The interval and the limit are open on purpose, with an owner (`ideation.md:146`).
+
+**For the specification, no findings:**
+- Single tests have limits of their own of up to 900 s (`tests/unit/check/test-runner.test.ts:164`). The slowest file took 265.5 s. A file limit between the two would end such a test before its own limit does.
+- The 265.5 s are a sum of test durations, and 678 of 5355 s belong to no known file (`10-spec/measurements.md:41`).
+- The source report of the measurement (`C:\Sandbox\runs\c022-counting\report.md:105`) says that Windows reuses process IDs within minutes. Stopping a file "with the processes it started" must not hit a process of another session.
 
 ## Re-review 2, of the edits after re-review 1
 
@@ -29,10 +71,12 @@ Open findings:
 
 | blocker | major | minor |
 |---|---|---|
-| 0 | 0 | 2 |
+| 0 | 0 | 0 |
 
 Resolved in re-review 1: 1 blocker (CR-1), 6 major (CR-2 to CR-7), 4 minor (CR-8 to CR-11).
 Resolved in re-review 2: 2 major (CR-12, CR-13), 6 minor (CR-14 to CR-19).
+Resolved in re-review 3: 2 minor (CR-20, CR-21).
+Resolved in re-review 4: 1 major (CR-22), 3 minor (CR-23 to CR-25).
 
 ## Findings
 
@@ -262,7 +306,7 @@ Resolved in re-review 2: 2 major (CR-12, CR-13), 6 minor (CR-14 to CR-19).
   - "May the 800 ms limit of the test `C001-TS-705` move when the cause is load on the machine?" … "| deferred | P-01 | when the cause is known |" — `ideation.md:135`
 - **Why it matters:** The second ending joins two cases. When the cause is known and lies outside, a decision on the limit fits NG-3 and the open question. When the cause is not found, G-4 still offers that decision and NG-3 forbids a higher limit. The specification would have to pick one of the two. It is minor because P-01 decides in both cases and nothing is built on it before then. The wording comes from my suggested fix of CR-13.
 - **Suggested fix:** Separate the cases in the second ending: "its cause is outside the test and the product: P-01 decides on the limit or the way of measuring; its cause is not found: the limit stays (NG-3). In both cases the figures are recorded, and the test is reported as open until it is settled."
-- **Status:** open
+- **Status:** resolved — re-review 3. The second ending separates the two cases: P-01 decides when the cause is known and lies outside, and "When the cause is not found, the limit stays (NG-3)" (`ideation.md:55-56`).
 
 ### CR-21 — Nobody is named for the first measurement, and Architect agents may not run it
 - **Severity:** minor
@@ -274,37 +318,78 @@ Resolved in re-review 2: 2 major (CR-12, CR-13), 6 minor (CR-14 to CR-19).
   - "A coverage run that is killed leaves the shipped `sdd.mjs` modified in the working tree (survey §6)." — `ideation.md:28`
 - **Why it matters:** The measurement falls into a phase that Architect agents carry out, and the bash guard denies them `node scripts/check.mjs`. The step `coverage` also rewrites the tracked `sdd.mjs` while it runs. In the shared working tree that can meet a commit of CHG-021, which commits the bundle with its source. Without a named person or session, the specification waits at its first step.
 - **Suggested fix:** Add to section 8 who runs it (P-01, or a session outside the Architect agents) and where: a separate checkout of the commit of C021-T-013, so that the working tree of CHG-021 is not touched.
-- **Status:** open
+- **Status:** resolved — re-review 3. Section 8 names the implementer's session or P-01, and a separate clone (`ideation.md:99-101`). The measurement was taken that way, at commit `e344b6c4` (`10-spec/measurements.md:10`).
+
+### CR-22 — The decision that widens the scope has no decision record, and the accepted one gives the narrower scope
+- **Severity:** major
+- **Refs:** C022-DEC-002
+- **Evidence:**
+  - "- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4, by the conductor, without an analysis file" — `10-spec/questions-log.md:56` (Q-progress-01)
+  - "CHG-022 covers the project check: its duration in daily work, the two unsteady tests, and the coverage step." — `decisions/DEC-002-full-copilot-evidence-kept.md:20`
+  - "| C022-DEC-002 | Full Copilot evidence kept; the change turns to the project check | Accepted by P-01 on 2026-12-31 |" — `ideation.md:94`, the last row of section 7
+- **Why it matters:** Q-progress-01 is material and is the only reason for this revision. Rubric row I4 asks for a decision record for each such decision, and the earlier scope decisions of this change have one. Now the only accepted decision on the scope leaves out G-6 and G-7. A requirement on them has no decision to trace to, and a reader of C022-DEC-002 takes the progress line for work outside the scope. The severity is that of the rubric row; the options, the rejected one and P-01's words are already logged, so nothing has to be asked again.
+- **Suggested fix:** Add a short third decision record (`C022-DEC-003`): the progress line and the file limit join the scope, and it extends point 2 of C022-DEC-002. Link Q-progress-01 for the three options, and give P-01's words and the date. Add its row to section 7.
+- **Status:** resolved — re-review 4. C022-DEC-003 puts G-6 and G-7 into the scope and "extends point 2 of C022-DEC-002" (`decisions/DEC-003-progress-line-and-file-limit.md:18`). It links the three options, gives the reason for the fourth (`:22-23`), and has P-01's words and the date (`:33`). Section 7 has its row (`ideation.md:97`).
+
+### CR-23 — CHG-023 will put several test files into one process, and G-7 then no longer holds as worded
+- **Severity:** minor
+- **Refs:** C023-DEC-001, C022-DEC-002
+- **Evidence:**
+  - "A test file that runs longer than a limit is stopped with the processes it started, is named in the output and counts as failed. The" … "other test files still run." — `ideation.md:60-61`
+  - "The test runner puts several test files into one process. A named list of files stays alone, each with its reason." — `.sdd/023-fewer-processes-and-temp-folders-on-wind/00-ideation/decisions/DEC-001-test-files-in-groups.md:18`
+  - "A crash or an early exit ends its whole group" — same file, line 29
+  - "implementation starts only on a separate go from P-01, after CHG-021 and CHG-022" — `.sdd/023-fewer-processes-and-temp-folders-on-wind/00-ideation/ideation.md:103`
+- **Why it matters:** Today each test file is a process of its own, so G-7 can be met. P-01 has already accepted groups for CHG-023, which is built after this change. Stopping one file of a group then stops the other files of that group too, and the progress line needs another way to know which file is running. CHG-023 was approved before G-6 and G-7 existed, so neither ideation mentions the clash. Requirements written for single files would be built here and changed again there.
+- **Suggested fix:** Add one sentence to section 5 or 8: G-6 and G-7 hold while each test file has its own process; CHG-023 settles what they mean for a group. The specification of CHG-023 has not started and can take this over.
+- **Status:** resolved — re-review 4. Section 8 says that both goals hold "while each test file has a process of its own" and that the specification of CHG-023 settles what they mean for a group (`ideation.md:118-119`). C022-DEC-003 says the same (`decisions/DEC-003-progress-line-and-file-limit.md:29`).
+
+### CR-24 — Passages written before the measurement and Round 1 still present settled points as open
+- **Severity:** minor
+- **Refs:** C022-DEC-002, C001-NFR-502
+- **Evidence:**
+  - "The full check before archive and release (G-3); the specification settles whether it is due at other points too" — `ideation.md:122`, against "Settled by P-01 on 2027-01-01" … "the points at which the full" … "check is due (Q-fullcheck-01)" — `ideation.md:150-151`
+  - "The full check keeps every step it has today, and it passes before a change is archived and before a release." — `ideation.md:52` (G-3), against "with the full check at the end of each milestone" — `ideation.md:77`
+  - "No time per step is on record." — `ideation.md:26`, against the table of times per step in `10-spec/measurements.md:16-28`
+  - "[ASSUMPTION: the coverage step takes a large part of the 39 minutes]" — `ideation.md:133`, against "`tests` and `coverage` take 99 % of the time." — `10-spec/measurements.md:65`
+- **Why it matters:** P-01 decided that the full check is also due at the end of each milestone. The goal that holds this rule does not say so, and the risk table says that it is still open. The specification takes its requirement from G-3 and could miss the third point. The other two passages tell P-01 that figures are missing which he has already used for an answer.
+- **Suggested fix:** Add the end of each milestone to G-3, and say what counts in a lite plan, which has checkpoints. Make the risk row point to Q-fullcheck-01. In section 2 write that no time per step was on record before this change, with a link to the measurement. Mark the first assumption as confirmed.
+- **Status:** resolved — re-review 4. All four passages are corrected: G-3 has the end of each milestone and the checkpoint of a lite plan (`ideation.md:53-54`), the risk row points to G-3 (`ideation.md:126`), section 2 links the measurement (`ideation.md:26`), and the assumption is replaced by the measured share (`ideation.md:139`).
+
+### CR-25 — The incident behind G-6 and G-7 is not in the sources that section 12 names, and what hung is not said
+- **Severity:** minor
+- **Refs:** C022-DEC-002, C021-T-013
+- **Evidence:**
+  - "On 2027-01-01 a check hung for hours after the laptop had gone into standby, and nothing" … "in its output showed it." — `ideation.md:30-31`
+  - "The facts of this document come from the repository at commit bffefbbb and from P-01 (`questions-log.md`)." — `ideation.md:155`
+  - "P-01 asked on 2027-01-01 for long runs that always show progress, after a check had hung for hours." — `10-spec/questions-log.md:57`
+- **Why it matters:** The log of this phase does not hold the incident. The log of the specification tells it in the conductor's words, without the standby and without P-01's message. I found no record that says which part of the check hung: a test file, the test runner or another step. G-7 ends only a test file. P-01 may take it for the cure of that incident, and nothing that I found shows that it is. The progress line of G-6 helps in more cases, because it would stop or go on naming the same file. This is the same kind of gap as CR-17.
+- **Suggested fix:** Log P-01's message word for word, with its date, in `10-spec/questions-log.md`. Add to section 2 what is known of the part that hung, or that it is not known. Name that log and `10-spec/measurements.md` in section 12, and the commit at which the scripts were read.
+- **Status:** resolved — re-review 4. Section 2 gives the standby as what stopped the check and says that it is not known whether a test file would have hung after it (`ideation.md:30-32`); the times match the implementer's report. P-01's message is logged in quotes, with its date (`10-spec/questions-log.md:71-72`). Section 12 names the log, the measurement, the report and the commit of the scripts (`ideation.md:160-162`).
 
 ## Rubric
-Re-review 2, applied to the set in `reviewed_ids` and the edited text of `ideation.md`.
+Re-review 4, applied to the edits since re-review 3 and to what they touch.
 
 | Rubric | Item | Result |
 |---|---|---|
-| ideation readiness | I1 Problem stated and evidenced | pass (section 2 now cites the figures in `scripts/test.mjs`) |
-| ideation readiness | I2 Goals measurable | CR-20 for one case of G-4; G-1, G-2, G-3 and G-5 pass |
-| ideation readiness | I3 Non-goals and scope boundary explicit | pass (section 5 closes both open ends); NG-3 against G-4 is CR-20 |
-| ideation readiness | I4 Material decisions have a DEC with at least 2 presented options | pass (C022-DEC-002 covers both questions, three options each) |
-| ideation readiness | I5 Open questions classified, with an owner | pass (five deferred, none blocking) |
-| ideation readiness | I6 Key risks and assumptions | pass (requirements and modules are counted) |
+| ideation readiness | I1 Problem stated and evidenced | pass (the new paragraph matches the implementer's report and the scripts) |
+| ideation readiness | I2 Goals measurable | pass (G-3 names every point at which the full check is due) |
+| ideation readiness | I3 Non-goals and scope boundary explicit | pass (the boundary to CHG-023 is stated) |
+| ideation readiness | I4 Material decisions have a DEC with at least 2 presented options | pass (C022-DEC-003, three presented options) |
+| ideation readiness | I5 Open questions classified, with an owner | pass (three deferred, none blocking) |
+| ideation readiness | I6 Key risks and assumptions | pass (the first risk row is up to date; the confirmed assumption is marked as such) |
 | ideation readiness | I7 Baseline survey exists and is cited | pass |
-| ideation readiness | I8 Sources cited for external claims | pass |
-| ideation readiness | I9 Answers logged verbatim | pass (answers unchanged; P-01's remarks are now logged) |
-| ideation readiness | I10 Profile confirmed by P-01 | pass (`change.md:31`) |
+| ideation readiness | I8 Sources cited for external claims | n/a: the edits add no external claim |
+| ideation readiness | I9 Answers logged verbatim | pass (the four answers and P-01's message on progress output) |
+| ideation readiness | I10 Profile confirmed by P-01 | pass (still lite; the edits do not touch it) |
 
 ## Why no further findings
 
-**Ideation readiness.** Each edited passage was read against the finding that caused it, and then against the rest of the document.
-
-- **Goals and design:** G-1, section 8 and the first open question now describe the same order: measure, show P-01 the figures, set the target. G-2 and section 8 agree on what the daily check leaves out, and the scripts confirm it. The other effect of leaving out `coverage`, a test that fails only in coverage mode, stands in the first risk row.
-- **Scope:** section 5, C022-DEC-002 and `change.md` give the same scope. The rule of CHG-021 and CHG-010 on the full check is stated as their handoffs have it.
-- **References:** the requirement, the threshold and the global item in section 8 exist and say what the text uses them for. C022-DEC-001, C022-OA-001 and C022-R-001 did not change, and nothing in the edited text depends on the dropped rule.
-- **Not raised:** the format of the measurement record, the name of the short command and the number of runs. The specification or the plan settles them.
+**Ideation readiness.** I compared each edited passage with its source: the implementer's report for the standby, `measurements.md` for the figures, the two scripts for the statements on code, and Round 1 for P-01's answers. All agree. I then looked for contradictions between the new text and the rest of the document. G-3, section 5 and the first risk row name the same points for the full check. C022-DEC-003, G-6, G-7 and section 8 describe the same addition. NG-3 and NG-4 still hold. The four points listed under re-review 4 are remarks for the gate and the specification: none makes a statement false, and none keeps P-01 from deciding.
 
 ## Verdict
 
 **go**
 
-- No blocker and no major finding is open. CR-1 to CR-19 are resolved.
-- CR-20 and CR-21 are minor and need one or two sentences each. Neither needs an answer from P-01 before G1.
-- CR-21 is best corrected before G1, because the measurement is the first step after the gate.
+- No finding is open. CR-1 to CR-25 are resolved.
+- The scope, its decision record and the goals agree with each other and with P-01's answers.
+- No finding needs an answer from P-01. At the gate he should hear two things: that the checkpoint rule for lite plans is the conductor's reading of his answer, and that the check of 2027-01-01 stood still because of the standby, which G-7 would not have ended.

@@ -13,5 +13,5 @@ Total: 2
 
 | Type | File | Line | Reference |
 |---|---|---|---|
-| ASSUMPTION | `00-ideation/ideation.md` | 120 | the coverage step takes a large part of the 39 minutes |
-| ASSUMPTION | `00-ideation/ideation.md` | 121 | the causes can be found on the reference machine while other work runs on it |
+| ASSUMPTION | `00-ideation/ideation.md` | 133 | the coverage step takes a large part of the 39 minutes |
+| ASSUMPTION | `00-ideation/ideation.md` | 134 | the causes can be found on the reference machine while other work runs on it |
