@@ -118,3 +118,27 @@ them, unchanged but for the header of the first.
 The headers of `tests/integration/chg020/C020-TS-129.test.ts` and `C020-TS-137.test.ts` now name C021-REQ-103 (and C021-AC-103.1 where the
 C020 criterion stood). All of them pass after the fix in `npm test -- integration/gate cap08/TS-814 chg004/C004-TS-31 chg004/C004-TS-332
 chg004/C004-TS-106 chg004/revise-kind chg005/C005-TS-149 chg007/C007-TS-150 cap09 chg020 unit/usage` (81 files, `# tests 332`, `# pass 332`).
+
+## C021-DOD-005 — Review records of the release texts (C021-TS-402, C021-TS-407, C021-TC-060)
+
+- **Reviewer:** an `sdd-critic` agent appointed by the conductor, which wrote none of the texts. First and second reading on
+  2027-01-01. The last sentence changed after the second reading (0.2.0, CHG-004, "Conductor", the item on the range that
+  `sdd estimate` prints), whose wording the reviewer proposed (RT-3, RT-4), was compared word for word by the conductor on 2027-01-01.
+- **CHANGELOG commit:** `30ee137d7c154020e9472dd7e7ac8b729bb08f1d`, the release commit of C021-T-007. The conductor confirms that
+  `CHANGELOG.md` at that commit is the text that was read.
+- **C021-TS-402 (C021-TC-047): passed.**
+  - CHG-004, each passed: C004-REQ-101 to C004-REQ-121, C004-REQ-201 to C004-REQ-206, C004-REQ-208 to C004-REQ-213,
+    C004-REQ-301 to C004-REQ-313, C004-REQ-401 to C004-REQ-406, C004-REQ-501, C004-REQ-502; C001-NFR-106 replaced by C004-NFR-101.
+    Of these, C004-REQ-114, C004-REQ-116, C004-REQ-205, C004-REQ-208 and C004-REQ-312 were missing at the first reading, and
+    C004-REQ-115 at the second; all were added.
+  - Not counted, because a user does not see them: C004-REQ-122, C004-REQ-207, C004-REQ-503, C004-REQ-504.
+  - CHG-006: six items and the statement on approval hashes, each passed.
+  - CHG-007: five items, each passed.
+  - Introduction of the entry (C021-REQ-403): true.
+- **C021-TS-407 (C021-TC-052): passed** for each of C021-REQ-101, C021-REQ-102, C021-REQ-104, C021-REQ-105, C021-REQ-106,
+  C021-REQ-201, C021-REQ-301, C021-REQ-302, C021-REQ-402, C021-REQ-403 and C021-REQ-404. At the first reading C021-REQ-106 failed
+  (RT-1); corrected and passed at the second. No item needs the names "D1" to "D4".
+- **C021-TC-060: passed.** The entry names CHG-013 in its introduction and in one item, which is the one sentence; no text of the
+  release gives a detail.
+- **Check on the content of the release commit:** `npm run check`, REF-WIN, 2027-01-01 18:20:43 to 19:16:12: 10/10 PASS,
+  4,384 tests (3,450 + 933 + 1), 0 failures, line coverage 96.78 %; the step `tests` from 18:20:52 to 18:40:28.
