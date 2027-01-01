@@ -4,10 +4,10 @@ title: "Cheaper Copilot release checks and steadier tests"
 kind: "brownfield"
 profile: "lite"
 status: active
-phase: 00-ideation
+phase: 10-spec
 phases:
   00-ideation: { status: approved, approved_hash: "sha256:ba1291d8b6f25464e234b6f5cfc68830cc8e48122f4c7f6a607249a629c8080b", approved_at: 2027-01-01, approved_by: "Jerome LACUBE" }
-  10-spec: { status: draft, approved_hash: null, approved_at: null, approved_by: null }
+  10-spec: { status: approved, approved_hash: "sha256:bbf74468372331dae92482ed34b83ba5645cf58ff247c270c0d5edd5e6907a41", approved_at: 2027-01-01, approved_by: "Jerome LACUBE" }
   20-plan: { status: not-started, approved_hash: null, approved_at: null, approved_by: null }
 implementation: { status: not-started }
 stopped: null
@@ -45,3 +45,4 @@ Created on 2026-12-30 as number 1 of the order that P-01 agreed ("Order is fine.
 | 2026-12-31 | G1 (ideation) | **Approved** | "Approve" | none | total 923,636 · cache reads 10,521,157 · output 163,370 · working time 1 h 01 min |
 | 2027-01-01 | G1 (ideation) | **Revise** (revision) | "Q-progress-01: P-01 adds a progress line and a stop for hanging test files to the scope (Add it here (Recommended))" | none | unavailable |
 | 2027-01-01 | G1 (ideation) | **Approved** | "Approve" | none | total 72,453 · cache reads 2,181,362 · output 14,975 · working time 13 min |
+| 2027-01-01 | G2 (spec) | **Approved** | "Approve" | none | total 7,883,229 · cache reads 98,172,713 · output 1,112,020 · working time 6 h 14 min |

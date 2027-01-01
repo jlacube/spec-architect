@@ -66,6 +66,25 @@ Asked after the entry check of the phase, before any specialist ran. The first t
 - **Answer:** Add it here (Recommended)
 - **Extracted instructions:** none beyond the answer; it needs a revision of `00-ideation`, approved by P-01 at G1
 
+## Round 2 — 2027-01-01
+
+Asked after the first critique (`90-critic-report.md`, CR-1).
+
+### Q-load-01 — How shall the 100 runs of the speed test `C001-TS-705` be done?
+- **Blocking:** yes · **Material:** yes · **Candidates considered:** 4, by the conductor, without an analysis file
+- **Why it matters:** Q-runs-01 spoke of a processor kept busy on purpose, for both tests. Under that load this test would fail because of the load
+  itself: 900 to 1,200 ms are on record under load, 285 ms without (`scripts/test.mjs:221`), at a limit of 800 ms.
+- **Options:**
+  1. Without artificial load (Recommended) — Matches how the test really runs, alone after all others; runs under load are still made, but only to
+     help find the cause.
+  2. Keep the artificial load — Keeps your first answer, but the result is known in advance: it fails because of our own load, and the real cause
+     stays unknown.
+  3. Both, judged separately — Gives the fullest picture, but takes about twice as long and needs a rule for when the two results differ.
+- **Rejected:** A lighter load — every choice of its size would decide the result again.
+- **Sources:** critic report CR-1; changes Q-runs-01 for this test only; the number of runs stays
+- **Answer:** Without artificial load (Recommended)
+- **Extracted instructions:** none
+
 ## Remarks of P-01 outside a round
 
 - 2027-01-01, on the full check of C021-T-003 that stood still while the laptop was in standby: "ok for the 3 hours. probably for next runs, we

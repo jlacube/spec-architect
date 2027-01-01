@@ -1,14 +1,150 @@
 {
   "change": "CHG-022",
-  "generated_at": "2027-01-01T15:27:41.025Z",
+  "generated_at": "2027-01-01T17:03:49.170Z",
   "nodes": [
     {
       "id": "C022-AC-101.1",
       "type": "AC",
       "file": "10-spec/spec.md",
-      "line": 37,
-      "title": "Cheaper Copilot release checks and steadier tests",
-      "content_hash": "sha256:ec54d5ef3aec28bbcc1e8095f0c358043bfb32a10cf5fd3e932c592b38a8dbc5"
+      "line": 245,
+      "title": "Every check ends with its times, whatever the result",
+      "content_hash": "sha256:15aae7295a8344cf80967c5982fe4f04053d37f5aabec24a2ab64709d79fc90f"
+    },
+    {
+      "id": "C022-AC-102.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 272,
+      "title": "The daily check runs eight steps and fails when one of them fails",
+      "content_hash": "sha256:69df16e41d937b1ef76755429e9d0e28a9c5255d9c2a3a8834c0677c3ee61adc"
+    },
+    {
+      "id": "C022-AC-103.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 303,
+      "title": "The last line of a daily check names what is missing",
+      "content_hash": "sha256:75d7499c31fffb99cad4ba51ca60ea9f7f2bdfbd12412a95d0d92838cbc016cf"
+    },
+    {
+      "id": "C022-AC-104.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 316,
+      "title": "The README gives both commands and the rule",
+      "content_hash": "sha256:4de28660b72d3e6cb3f9673e65b0e2bc3203b5b71ffd6a59e05b43381f69f03f"
+    },
+    {
+      "id": "C022-AC-105.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 326,
+      "title": "Both unsteady tests have a complete record, and no failure is hidden",
+      "content_hash": "sha256:ec4825382db80f9dd5d9337ab913775ce9c794abfa6971be4782ce99016c84f6"
+    },
+    {
+      "id": "C022-AC-106.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 420,
+      "title": "A known failure brings its details along",
+      "content_hash": "sha256:431712dc7685d96dba128da652700be31613453311eb23e5d4a29f0737ecf25c"
+    },
+    {
+      "id": "C022-AC-107.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 450,
+      "title": "Tracked files and shipped bundles stay as they were, also after a kill",
+      "content_hash": "sha256:6ed768ef710cb5fad29d254d2a656f7f456a67366f70c8a4eadc0026b08a4879"
+    },
+    {
+      "id": "C022-AC-108.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 492,
+      "title": "A line per interval names the running test files",
+      "content_hash": "sha256:2af6021ab6169a59365b6c5b4057a3790ffa7dd53182acd06a0afcde1bbae186"
+    },
+    {
+      "id": "C022-AC-109.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 531,
+      "title": "Only processes shown to belong to the hanging file are ended",
+      "content_hash": "sha256:ac1b4d033b21b6fa9f0b9d275a5eb05eb8852e9790f384b3db0f0d3d3ac6ce8c"
+    },
+    {
+      "id": "C022-AC-110.1",
+      "type": "AC",
+      "file": "10-spec/spec.md",
+      "line": 604,
+      "title": "The rest of the run goes on, and the end names the ended file",
+      "content_hash": "sha256:854f80792e035e1c3551fe83ed9bde0fc2d2e6b47679fc1c3bda07b88420f94c"
+    },
+    {
+      "id": "C022-CAP-01",
+      "type": "CAP",
+      "file": "10-spec/spec.md",
+      "line": 18,
+      "title": "Project check",
+      "content_hash": "sha256:3a3b5632cc3f906a03a494306cd66afd57e8bb521e7d817457dbaf11df4dfcc9"
+    },
+    {
+      "id": "C022-COMP-001",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1070,
+      "title": "Project check",
+      "content_hash": "sha256:afb8e1a39b3f0ac0630eaede4528bfb86098388e3a428e5b77b404923bc2eb53"
+    },
+    {
+      "id": "C022-COMP-002",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1080,
+      "title": "Test runner",
+      "content_hash": "sha256:301849df8a83baa727f70e2db2fa6ef974006ffc7194119e5a3dedd130cb135b"
+    },
+    {
+      "id": "C022-COMP-003",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1090,
+      "title": "Process list",
+      "content_hash": "sha256:ba574b5b3ce044341ed0bf9633551245e26514661d3d2e61d755053572dea6c7"
+    },
+    {
+      "id": "C022-COMP-004",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1099,
+      "title": "Stability series",
+      "content_hash": "sha256:a7c12c044da4db8e55925c52320b053c4ab3eb45df0c6498a6ab180832119038"
+    },
+    {
+      "id": "C022-COMP-005",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1108,
+      "title": "Unsteady tests",
+      "content_hash": "sha256:26fee792a3b7dd3463146acfec7bbd13f99b267fe20356b96035e7a55907b7f4"
+    },
+    {
+      "id": "C022-COMP-006",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1118,
+      "title": "Developer texts",
+      "content_hash": "sha256:98ae4438d8f46d6b14709e49115e28bad4189f789e4bd9fc41f306d367f90ed6"
+    },
+    {
+      "id": "C022-COMP-007",
+      "type": "COMP",
+      "file": "10-spec/spec.md",
+      "line": 1128,
+      "title": "Command tool of the MCP server",
+      "content_hash": "sha256:3ca0621b4defdeaba53694dcbad88b55092656726fde67c7401cdc4455ba8a79"
     },
     {
       "id": "C022-DEC-001",
@@ -27,6 +163,151 @@
       "title": "Full Copilot evidence kept; the change turns to the project check",
       "content_hash": "sha256:f186434a0d66ec6dcdd1f70e77f6d010d1d7dbd5c754c23ed0b7a2aaf0863ee4",
       "status": "accepted"
+    },
+    {
+      "id": "C022-DEC-003",
+      "type": "DEC",
+      "file": "00-ideation/decisions/DEC-003-progress-line-and-file-limit.md",
+      "line": 1,
+      "title": "Progress line and limit for a hanging test file join the change",
+      "content_hash": "sha256:263b4dd2bd9bbce04d95e760aeea09c1e6d8ffce9ff2b65d4c8500f2d92168b3",
+      "status": "accepted"
+    },
+    {
+      "id": "C022-DOD-001",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 16,
+      "title": "C022-TS-101 to C022-TS-105 are automated and pass. The tests of C001-TS-1118, C001-TS-1120 and C002-TS-601 pass, and CHG-022 changes no expectation in them",
+      "content_hash": "sha256:b01b4c9594a231e537356f55209448783b2e81c7129a2d78a8e628c4c6e836dd"
+    },
+    {
+      "id": "C022-DOD-002",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 17,
+      "title": "C022-TS-106 is automated and passes",
+      "content_hash": "sha256:c0ae67cf56c52c87cabfce108cce001e5aa4f1daf0f1df714ee004ba0360e8fc"
+    },
+    {
+      "id": "C022-DOD-003",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 18,
+      "title": "C022-TS-107, C022-TS-108, C022-TS-111 and C022-TS-112 are automated and pass",
+      "content_hash": "sha256:185633a5562be589314ac83ad4b033574bf90c46ed145a6fdba373647ebebbdb"
+    },
+    {
+      "id": "C022-DOD-004",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 19,
+      "title": "`docs/unsteady-tests.md` holds the stability record of `output-caps` and that of `C001-TS-705`. A reviewer who wrote neither has found for each: the ending follows from its series; a stated cause is supported by its evidence; the field on P-01's decision is right for that cause, and a fault in the test or the product that is not fixed names the defect or change that tracks it; the lines on other work say what ran during each series; no private data, which means no user name, no absolute path and no process that does not belong to the run. C022-TS-110 is reviewed with the same result. Each test whose ending is open has been reported to P-01 as open",
+      "content_hash": "sha256:59b8b86bd269329a97c1e606167ce84457694a20b8f37b185f4431a6946d2cd7"
+    },
+    {
+      "id": "C022-DOD-005",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 20,
+      "title": "C022-TS-114 and C022-TS-115 are automated and pass",
+      "content_hash": "sha256:3c8c24fab83deee95f6ccb9e7769f242e1679d2d8c640a43414484cfe313f94f"
+    },
+    {
+      "id": "C022-DOD-006",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 21,
+      "title": "C022-TS-116 and C022-TS-117 are automated and pass. `tests/unit/check/coverage.test.ts` passes, and CHG-022 changes no threshold and no expectation in it",
+      "content_hash": "sha256:bc7ac2089d2ee27a99b50fea2dd85ac568a012d81b7dbea5b020e430b2c71da3"
+    },
+    {
+      "id": "C022-DOD-007",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 22,
+      "title": "C022-TS-118 is done at the final commit, both rows, and recorded with the readings of `git status --porcelain` and the hashes of both bundles",
+      "content_hash": "sha256:4a0030b23499b39c40cf41971db5c59b70e6425f3b678abf6d4f541e797c70a0"
+    },
+    {
+      "id": "C022-DOD-008",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 23,
+      "title": "C022-TS-119, C022-TS-120, C022-TS-122 to C022-TS-124 and C022-TS-126 to C022-TS-129 are automated and pass. `tests/unit/check/test-runner.test.ts` passes, and CHG-022 changes no expectation in it",
+      "content_hash": "sha256:a59ac545333ff9cfe977327953d66bf7481699ed010c9d9e454fc81a748ce20b"
+    },
+    {
+      "id": "C022-DOD-009",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 24,
+      "title": "C022-TS-113 and C022-TS-125 are done by hand on REF-WIN, every row, and recorded with the output of the commands",
+      "content_hash": "sha256:3af87e20adf795d3ff5f95ca22971165e032fec190b19e6a489dada4bbbb078e"
+    },
+    {
+      "id": "C022-DOD-010",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 25,
+      "title": "Two daily checks and one full check have run one after the other on REF-WIN with Node 22 at the final commit, with nothing else running and no standby gap, and each has passed. Their three time reports are recorded side by side, and `whole check` of each daily check is at most 20 min 0 s. If one is longer, the list of slowest test files has gone to P-01, and P-01's decision is recorded with its date. In all three outputs a progress line comes once per 60 s while test files run",
+      "content_hash": "sha256:1ee98e2899228f09cbe3544e10941a2dbdaa1bb1cfdc583069a4bc0852d92055"
+    },
+    {
+      "id": "C022-DOD-011",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 26,
+      "title": "`npm run check` passes on REF-WIN at the final commit with all ten steps, `coverage` not skipped. Its time report and result lines are recorded. The full check of C022-DOD-010 counts; a daily check does not",
+      "content_hash": "sha256:fb4eed7a68a4ad578b752334620a8c5463edcedc77870d034a3848883cdff8eb"
+    },
+    {
+      "id": "C022-DOD-012",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 27,
+      "title": "After the commit that records `sdd archive 022`, `.sdd/_constitution/glossary.md` holds every row of \"Domain terms\" and \"System names\" of `spec.md` with its definition or component. The archive of a lite change carries none of them (`spec.md`, Domain notes), so they are written in that same commit, after `sdd archive 022` has run. A reviewer has held each row against `spec.md`",
+      "content_hash": "sha256:5e7785da9b26c6165147443d2e19eea3a31c82461e64bcb6293dd117ae026421"
+    },
+    {
+      "id": "C022-DOD-013",
+      "type": "DOD",
+      "file": "10-spec/dod.md",
+      "line": 28,
+      "title": "A reviewer who did not write them has found that the comments at the head of `scripts/check.mjs` and `scripts/test.mjs` and the text of `docs/nfr-results.md` §4 that describes today's method agree with the change: no text says that a coverage run rewrites the shipped bundles or that they have to be restored after it. Results with an earlier date stay as they are",
+      "content_hash": "sha256:780c39857d9dc9dba5986230e836bc7a6b3f43a0150890dbcc40545180d6e543"
+    },
+    {
+      "id": "C022-IF-001",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 753,
+      "title": "Commands and closing output of the project check",
+      "content_hash": "sha256:5e52bb4452cce34502a44d22ed2cebe3b5ea92286543fc518201c92bcb64a039"
+    },
+    {
+      "id": "C022-IF-002",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 842,
+      "title": "Settings and output of the test runner",
+      "content_hash": "sha256:b34deccbe909a6f61a1948e2c541f2daba8fc3b345cebcd1949916ec01260106"
+    },
+    {
+      "id": "C022-IF-003",
+      "type": "IF",
+      "file": "10-spec/spec.md",
+      "line": 938,
+      "title": "Stability series, failure details and stability records",
+      "content_hash": "sha256:f1ab74e19e35d6c2427bea7c5c267a62d799a835eeaea48a74abbd606e0aedd3"
+    },
+    {
+      "id": "C022-NFR-001",
+      "type": "NFR",
+      "file": "10-spec/spec.md",
+      "line": 666,
+      "title": "Duration of the daily check",
+      "content_hash": "sha256:5c87789fe7a8ca9413ac9b06d55b771e7dbf14f5bd0dc303fe1fd22c1f468074"
     },
     {
       "id": "C022-OA-001",
@@ -50,9 +331,81 @@
       "id": "C022-REQ-101",
       "type": "REQ",
       "file": "10-spec/spec.md",
-      "line": 27,
-      "title": "Cheaper Copilot release checks and steadier tests",
-      "content_hash": "sha256:28949f657b6ad38380043005a2ceb2349fbdb64f64694ab3396baca0d55b397c"
+      "line": 113,
+      "title": "Time report at the end of a check",
+      "content_hash": "sha256:6ff06ebd000041e2c64a6b5d8eeccca5fbfec86cb95955622e27c51c6813dcf7"
+    },
+    {
+      "id": "C022-REQ-102",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 122,
+      "title": "Steps of the daily check",
+      "content_hash": "sha256:0686b00fe5384d8d1fa79aeb88680e2e60ac26574e05fbeecdff0b8759da440b"
+    },
+    {
+      "id": "C022-REQ-103",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 131,
+      "title": "The daily check says that it is not the full one",
+      "content_hash": "sha256:eea48516a73784a4012e955d42a7067889f16df3b96b798c32efd587d34a5a31"
+    },
+    {
+      "id": "C022-REQ-104",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 140,
+      "title": "README states when the full check is due",
+      "content_hash": "sha256:bd236ec56b554b38c1b022a845d1a1b4b8443bd6a14a1604713748c238ec61a2"
+    },
+    {
+      "id": "C022-REQ-105",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 149,
+      "title": "Each unsteady test reaches a recorded ending",
+      "content_hash": "sha256:154d3b1a08040d43d32021baab9580eddcdc370a047470f85236a34143466074"
+    },
+    {
+      "id": "C022-REQ-106",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 158,
+      "title": "An unsteady test prints what its cause can be found with",
+      "content_hash": "sha256:56be715f985c262499bf46541735dff8fc4a0f5335643d253716f9ffcf28e1a5"
+    },
+    {
+      "id": "C022-REQ-107",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 167,
+      "title": "A coverage run leaves the working tree as it was",
+      "content_hash": "sha256:99ad7cb6c42bc38c4e3aae7e2376f89efc78003c1a0f62d0ab9f5c46563e2723"
+    },
+    {
+      "id": "C022-REQ-108",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 176,
+      "title": "Progress line while test files run",
+      "content_hash": "sha256:e702690dec25fb43f123fb1acd1d7cf603e3f3e99a2420153e425fe94c3c2888"
+    },
+    {
+      "id": "C022-REQ-109",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 185,
+      "title": "A hanging test file is ended with its own processes only",
+      "content_hash": "sha256:314eb7fa709f8e3a34299f16b04742ebb210339e754f65d481be4a9b1658366b"
+    },
+    {
+      "id": "C022-REQ-110",
+      "type": "REQ",
+      "file": "10-spec/spec.md",
+      "line": 194,
+      "title": "An ended test file fails the run, and the others still run",
+      "content_hash": "sha256:f85f72505b2963b3f5b68bdf612c2de629484e25f35e0d3e1f0891f3256ce181"
     },
     {
       "id": "C022-T-001",
@@ -74,34 +427,628 @@
       "id": "C022-TS-101",
       "type": "TS",
       "file": "10-spec/spec.md",
-      "line": 39,
-      "title": "Cheaper Copilot release checks and steadier tests",
-      "content_hash": "sha256:3b8287ea603a90a0d810652b857b9f7e2bf43a3478d8777776150a8b003fa440"
+      "line": 247,
+      "title": "end of \"<command>\" when <state>",
+      "content_hash": "sha256:d45113d1b9a8343be2e4ea351a9bf3beaefe86971cdfe412f566b7f9f8eced1c"
+    },
+    {
+      "id": "C022-TS-102",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 265,
+      "title": "the ten slowest test files, the longest running time first",
+      "content_hash": "sha256:d1444a7e5af3a9282d38a8bfa894dfdad154529f0f7f21766348434e899414d4"
+    },
+    {
+      "id": "C022-TS-103",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 274,
+      "title": "daily check when <state>",
+      "content_hash": "sha256:430427d36c1963b925ac51cdde8b057bd42b889fa0f42940a2442e0b2c3904a6"
+    },
+    {
+      "id": "C022-TS-104",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 291,
+      "title": "refused call with \"<arguments>\"",
+      "content_hash": "sha256:98aa8364e0519451ae8af916be442314f15119d33adaa8bfb4583fee3fcac661"
+    },
+    {
+      "id": "C022-TS-105",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 305,
+      "title": "notice of a daily check when <state>",
+      "content_hash": "sha256:7ecd150cd4d05f1b45bb13c5807ab9969359fc558933c10ee91b3a74844336d6"
+    },
+    {
+      "id": "C022-TS-106",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 318,
+      "title": "both checks in the section \"Developing\"",
+      "content_hash": "sha256:e50086fd923d62397b6c0eef895be512a3b0f53da29355e4b6977423e89fb085"
+    },
+    {
+      "id": "C022-TS-107",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 328,
+      "title": "the two stability records of the repository",
+      "content_hash": "sha256:ad2122b1814e8131091557bc73be76e489b526d3bb6c4bd8363f45e2efbc231b"
+    },
+    {
+      "id": "C022-TS-108",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 336,
+      "title": "a record with the ending \"<ending>\" and <content> is <judgement>",
+      "content_hash": "sha256:4c0ea3f34c564d7dbc9808a85e4534ac5e696a3126bc932ed8c49dfbf7660147"
+    },
+    {
+      "id": "C022-TS-110",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 368,
+      "title": "no unsteady test passes by a retry, a skip or a higher limit (reviewed)",
+      "content_hash": "sha256:31b1af0fc60fab0a6ab1b555bce7ff623a992bbaef185ed95d1ea4aa2c3ae68a"
+    },
+    {
+      "id": "C022-TS-111",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 377,
+      "title": "result of a trial of \"<test>\"",
+      "content_hash": "sha256:9734ab824c90c7f18563760606084063090b31243ca170d8af7733b2824f92d2"
+    },
+    {
+      "id": "C022-TS-112",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 394,
+      "title": "refused call of the stability command with \"<arguments>\"",
+      "content_hash": "sha256:9cf84e1247d22b91d3550801559cd378ae71ca935f067ecfe110fff4e163669f"
+    },
+    {
+      "id": "C022-TS-113",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 410,
+      "title": "the load ends with the command that <end> (by hand)",
+      "content_hash": "sha256:9166907e39d6eccdaafbc6e753aaf78c872199452e8d0ec80d0cf6e2590540df"
+    },
+    {
+      "id": "C022-TS-114",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 422,
+      "title": "\"C001-TS-705\" with the times <times> ms",
+      "content_hash": "sha256:22c19fdc4fd1d9d046969568d38f796242b579ad85000dce4f28057cb10acf73"
+    },
+    {
+      "id": "C022-TS-115",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 434,
+      "title": "\"output caps and timeout\" when its folder is held and <state> (Windows)",
+      "content_hash": "sha256:2e3d54b2d23ba46cd4c8808b56600ed33482c424a9484ab24aa212d8e74c2eb1"
+    },
+    {
+      "id": "C022-TS-116",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 452,
+      "title": "coverage by \"<way>\" when <state>",
+      "content_hash": "sha256:6a07160b6b1b742c66d24d73817ee8e30123cc46bfc01af0f2c7c0db4b71aa32"
+    },
+    {
+      "id": "C022-TS-117",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 469,
+      "title": "a coverage run killed when <moment>",
+      "content_hash": "sha256:3ae3ad648e79f5a263b03f5f197d9acb1b3c0a03afca4a820af9ad6769351e5a"
+    },
+    {
+      "id": "C022-TS-118",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 481,
+      "title": "the real coverage run <end> (by hand)",
+      "content_hash": "sha256:9a401ab4c26e36499b9e555dd522a4b87dfb9f955930cc40620291e3f4043a94"
+    },
+    {
+      "id": "C022-TS-119",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 494,
+      "title": "progress lines <mode>",
+      "content_hash": "sha256:7ae318f949921d12b94c5605793d1f9275b01ca21278f1b31ec3ec66f2958f00"
+    },
+    {
+      "id": "C022-TS-120",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 512,
+      "title": "settings: progress \"<progress>\", limit \"<limit>\"",
+      "content_hash": "sha256:de7be20a7227fc1f71ce45f1d9dc6120e293e0170cba44304c6266fc7ef9547a"
+    },
+    {
+      "id": "C022-TS-122",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 533,
+      "title": "a hanging test file with its processes, beside a process of somebody else",
+      "content_hash": "sha256:10db97dd70292784ac0fb2075e9399157c8e9bc5b9c4ec2ec69f3df24db97182"
+    },
+    {
+      "id": "C022-TS-123",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 546,
+      "title": "choice from a planted process list: <process>",
+      "content_hash": "sha256:c150a4f4d7d927ba29384f02ff5a299a7d64d58559ee36aafa962aebf7cfd7c1"
+    },
+    {
+      "id": "C022-TS-124",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 564,
+      "title": "the processes cannot be listed",
+      "content_hash": "sha256:8c1c1abd78c64ef7122e0d7a2f6382bb331c331f57480fdcca75237ae5de80e5"
+    },
+    {
+      "id": "C022-TS-125",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 593,
+      "title": "a standby of 10 minutes during <run> (by hand)",
+      "content_hash": "sha256:b56d53963dd60da3678ea136487a89b5bfcaacbcb3d1e6a0a41d27707df1f176"
+    },
+    {
+      "id": "C022-TS-126",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 606,
+      "title": "<hanging> among other test files, <mode>",
+      "content_hash": "sha256:54929d853bdc24527cfeb73e676aa5c612e1dd4f1127628513d6006b85798443"
+    },
+    {
+      "id": "C022-TS-127",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 620,
+      "title": "the project check repeats the ended files",
+      "content_hash": "sha256:74e3974bdf587aefdb8cd65696d8212623dc1b0fde04346898baee4b846e5cab"
+    },
+    {
+      "id": "C022-TS-128",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 629,
+      "title": "a process that holds the output of a test file open does not stop the run, at most <n> files side by side",
+      "content_hash": "sha256:3605cd21e61719f511a3397e998ebd2c2b9f85f1413da50477c73cf937f9c5a9"
+    },
+    {
+      "id": "C022-TS-129",
+      "type": "TS",
+      "file": "10-spec/spec.md",
+      "line": 573,
+      "title": "limits with planted values: <situation>",
+      "content_hash": "sha256:af13d9d428479a8c03eb88be5a1540a0cfe03d1d1372c918271819dbb16981e6"
     },
     {
       "id": "C022-US-101",
       "type": "US",
       "file": "10-spec/spec.md",
-      "line": 16,
-      "title": "Cheaper Copilot release checks and steadier tests",
-      "content_hash": "sha256:cf1da6978882560fe3ecd40e334759f373ef447e88f0c625fb64f16adeb5494c"
+      "line": 66,
+      "title": "A shorter check for daily work that shows where its time goes",
+      "content_hash": "sha256:1ff319005fca2a6faf2de1b0eef3f0a4a884eb3ccaeed2bbfcfb1d48645390a8"
+    },
+    {
+      "id": "C022-US-102",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 77,
+      "title": "Results and a working tree that can be trusted",
+      "content_hash": "sha256:c0fca1815b0f50c2d0d3488268a0e522aab8a085620cbfbd48db2f6042e822b4"
+    },
+    {
+      "id": "C022-US-103",
+      "type": "US",
+      "file": "10-spec/spec.md",
+      "line": 88,
+      "title": "A test run that shows it is alive and comes to an end",
+      "content_hash": "sha256:096e331edb170383d332f8a868845ec983b6642a70b18c9ed8a0ef10972a6f33"
     }
   ],
   "edges": [
     {
       "from": "C022-AC-101.1",
+      "to": "C022-TS-101",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-101.1",
+      "to": "C022-TS-102",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-102.1",
+      "to": "C022-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-AC-102.1",
+      "to": "C022-TS-103",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-102.1",
+      "to": "C022-TS-104",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-103.1",
+      "to": "C022-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-AC-103.1",
+      "to": "C022-TS-105",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-104.1",
+      "to": "C022-TS-106",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-105.1",
+      "to": "C022-TS-107",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-105.1",
+      "to": "C022-TS-108",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-105.1",
+      "to": "C022-TS-110",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-105.1",
+      "to": "C022-TS-111",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-105.1",
+      "to": "C022-TS-112",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-105.1",
+      "to": "C022-TS-113",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-106.1",
+      "to": "C022-TS-114",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-106.1",
+      "to": "C022-TS-115",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-107.1",
+      "to": "C022-TS-116",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-107.1",
+      "to": "C022-TS-117",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-107.1",
+      "to": "C022-TS-118",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-108.1",
+      "to": "C022-TS-119",
+      "relation": "references"
+    },
+    {
+      "from": "C022-AC-108.1",
+      "to": "C022-TS-119",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-108.1",
+      "to": "C022-TS-120",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-109.1",
+      "to": "C022-TS-122",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-109.1",
+      "to": "C022-TS-123",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-109.1",
+      "to": "C022-TS-124",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-109.1",
+      "to": "C022-TS-125",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-109.1",
+      "to": "C022-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C022-AC-109.1",
+      "to": "C022-TS-129",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-110.1",
+      "to": "C022-TS-126",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-110.1",
+      "to": "C022-TS-127",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-AC-110.1",
+      "to": "C022-TS-128",
+      "relation": "scenario-of"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
       "to": "C022-REQ-101",
       "relation": "references"
     },
     {
-      "from": "C022-AC-101.1",
-      "to": "C022-TS-101",
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-102",
       "relation": "references"
     },
     {
-      "from": "C022-AC-101.1",
-      "to": "C022-TS-101",
-      "relation": "scenario-of"
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-US-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-US-102",
+      "relation": "references"
+    },
+    {
+      "from": "C022-CAP-01",
+      "to": "C022-US-103",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-001",
+      "to": "C022-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-001",
+      "to": "C022-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-001",
+      "to": "C022-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-001",
+      "to": "C022-NFR-001",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-001",
+      "to": "C022-REQ-101",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-001",
+      "to": "C022-REQ-102",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-001",
+      "to": "C022-REQ-103",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-002",
+      "to": "C022-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-002",
+      "to": "C022-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-002",
+      "to": "C022-REQ-107",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-002",
+      "to": "C022-REQ-108",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-002",
+      "to": "C022-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-002",
+      "to": "C022-REQ-110",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-003",
+      "to": "C022-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-003",
+      "to": "C022-REQ-109",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-004",
+      "to": "C022-COMP-002",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-004",
+      "to": "C022-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-004",
+      "to": "C022-COMP-005",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-004",
+      "to": "C022-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-004",
+      "to": "C022-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-004",
+      "to": "C022-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-005",
+      "to": "C022-COMP-003",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-005",
+      "to": "C022-COMP-007",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-005",
+      "to": "C022-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-005",
+      "to": "C022-REQ-106",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-006",
+      "to": "C022-COMP-001",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-006",
+      "to": "C022-COMP-004",
+      "relation": "depends-on"
+    },
+    {
+      "from": "C022-COMP-006",
+      "to": "C022-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-006",
+      "to": "C022-IF-003",
+      "relation": "references"
+    },
+    {
+      "from": "C022-COMP-006",
+      "to": "C022-REQ-104",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-006",
+      "to": "C022-REQ-105",
+      "relation": "realizes"
+    },
+    {
+      "from": "C022-COMP-007",
+      "to": "C022-REQ-105",
+      "relation": "realizes"
     },
     {
       "from": "C022-DEC-001",
@@ -129,6 +1076,326 @@
       "relation": "references"
     },
     {
+      "from": "C022-DEC-003",
+      "to": "C022-DEC-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-001",
+      "to": "C022-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-001",
+      "to": "C022-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-001",
+      "to": "C022-REQ-103",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-001",
+      "to": "C022-TS-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-001",
+      "to": "C022-TS-105",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-002",
+      "to": "C022-REQ-104",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-002",
+      "to": "C022-TS-106",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-003",
+      "to": "C022-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-003",
+      "to": "C022-TS-107",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-003",
+      "to": "C022-TS-108",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-003",
+      "to": "C022-TS-111",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-003",
+      "to": "C022-TS-112",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-004",
+      "to": "C022-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-004",
+      "to": "C022-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-004",
+      "to": "C022-TS-110",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-005",
+      "to": "C022-REQ-106",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-005",
+      "to": "C022-TS-114",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-005",
+      "to": "C022-TS-115",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-006",
+      "to": "C022-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-006",
+      "to": "C022-TS-116",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-006",
+      "to": "C022-TS-117",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-007",
+      "to": "C022-REQ-107",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-007",
+      "to": "C022-TS-118",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-REQ-110",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-TS-119",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-TS-120",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-TS-122",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-TS-124",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-TS-126",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-008",
+      "to": "C022-TS-129",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-009",
+      "to": "C022-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-009",
+      "to": "C022-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-009",
+      "to": "C022-REQ-109",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-009",
+      "to": "C022-TS-113",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-009",
+      "to": "C022-TS-125",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-010",
+      "to": "C022-NFR-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-010",
+      "to": "C022-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-010",
+      "to": "C022-REQ-102",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-010",
+      "to": "C022-REQ-108",
+      "relation": "references"
+    },
+    {
+      "from": "C022-DOD-011",
+      "to": "C022-DOD-010",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-001",
+      "to": "C022-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-001",
+      "to": "C022-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-001",
+      "to": "C022-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-001",
+      "to": "C022-NFR-001",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-001",
+      "to": "C022-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-001",
+      "to": "C022-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-001",
+      "to": "C022-REQ-110",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-002",
+      "to": "C022-COMP-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-002",
+      "to": "C022-COMP-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-002",
+      "to": "C022-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-002",
+      "to": "C022-IF-001",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-002",
+      "to": "C022-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-002",
+      "to": "C022-REQ-107",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-002",
+      "to": "C022-REQ-110",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-003",
+      "to": "C022-COMP-004",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-003",
+      "to": "C022-COMP-005",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-003",
+      "to": "C022-COMP-006",
+      "relation": "references"
+    },
+    {
+      "from": "C022-IF-003",
+      "to": "C022-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-IF-003",
+      "to": "C022-REQ-106",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-NFR-001",
+      "to": "C022-REQ-101",
+      "relation": "references"
+    },
+    {
+      "from": "C022-NFR-001",
+      "to": "C022-US-101",
+      "relation": "references"
+    },
+    {
       "from": "C022-OA-001",
       "to": "C022-R-001",
       "relation": "references"
@@ -141,6 +1408,121 @@
     {
       "from": "C022-REQ-101",
       "to": "C022-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-102",
+      "to": "C022-AC-102.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-102",
+      "to": "C022-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-103",
+      "to": "C022-AC-103.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-103",
+      "to": "C022-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-104",
+      "to": "C022-AC-104.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-104",
+      "to": "C022-US-101",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-105",
+      "to": "C022-AC-105.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-105",
+      "to": "C022-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-106",
+      "to": "C022-AC-106.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-106",
+      "to": "C022-REQ-105",
+      "relation": "references"
+    },
+    {
+      "from": "C022-REQ-106",
+      "to": "C022-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-107",
+      "to": "C022-AC-107.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-107",
+      "to": "C022-US-102",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-108",
+      "to": "C022-AC-108.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-108",
+      "to": "C022-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C022-REQ-108",
+      "to": "C022-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-109",
+      "to": "C022-AC-109.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-109",
+      "to": "C022-DEC-003",
+      "relation": "references"
+    },
+    {
+      "from": "C022-REQ-109",
+      "to": "C022-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-REQ-109",
+      "to": "C022-US-103",
+      "relation": "story-of"
+    },
+    {
+      "from": "C022-REQ-110",
+      "to": "C022-AC-110.1",
+      "relation": "acceptance-of"
+    },
+    {
+      "from": "C022-REQ-110",
+      "to": "C022-IF-002",
+      "relation": "references"
+    },
+    {
+      "from": "C022-REQ-110",
+      "to": "C022-US-103",
       "relation": "story-of"
     },
     {
@@ -167,6 +1549,76 @@
       "from": "C022-TC-001",
       "to": "C022-TS-101",
       "relation": "references"
+    },
+    {
+      "from": "C022-US-101",
+      "to": "C022-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C022-US-101",
+      "to": "C022-REQ-101",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-101",
+      "to": "C022-REQ-102",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-101",
+      "to": "C022-REQ-103",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-101",
+      "to": "C022-REQ-104",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-102",
+      "to": "C022-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C022-US-102",
+      "to": "C022-REQ-105",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-102",
+      "to": "C022-REQ-106",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-102",
+      "to": "C022-REQ-107",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-103",
+      "to": "C022-CAP-01",
+      "relation": "references"
+    },
+    {
+      "from": "C022-US-103",
+      "to": "C022-DEC-003",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-103",
+      "to": "C022-REQ-108",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-103",
+      "to": "C022-REQ-109",
+      "relation": "traces-to"
+    },
+    {
+      "from": "C022-US-103",
+      "to": "C022-REQ-110",
+      "relation": "traces-to"
     }
   ]
 }
