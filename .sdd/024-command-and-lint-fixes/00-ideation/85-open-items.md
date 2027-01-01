@@ -13,6 +13,6 @@ Total: 3
 
 | Type | File | Line | Reference |
 |---|---|---|---|
-| ASSUMPTION | `00-ideation/ideation.md` | 140 | the narrow exception keeps          and               passing |
-| ASSUMPTION | `00-ideation/ideation.md` | 141 | no script relies on writing to a stopped change |
-| ASSUMPTION | `00-ideation/ideation.md` | 142 | one capability can hold these fixes in the living specification, as with the 0.1.1 fixes |
+| ASSUMPTION | `00-ideation/ideation.md` | 148 | the narrow exception keeps          and               passing |
+| ASSUMPTION | `00-ideation/ideation.md` | 149 | no script relies on writing to a stopped change |
+| ASSUMPTION | `00-ideation/ideation.md` | 150 | one capability can hold these fixes in the living specification, as with the 0.1.1 fixes |
