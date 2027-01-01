@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-04
-status: todo
+status: done
 depends_on: [C021-T-003]
 implements: [C021-REQ-201, C021-REQ-202]
 satisfies_ac: [C021-AC-201.1, C021-AC-202.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-201, C021-TS-202, C021-TS-203, C021-TS-204, C021-TS-205, C
 components: [C021-COMP-001, C021-COMP-004, C021-COMP-006]
 risk_refs: [C021-RISK-001, C021-RISK-002, C021-RISK-003, C021-RISK-004, C021-RISK-009]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 8a4ab974, completed_at: 2027-01-01, notes: "overlap module for both sides; sdd archive prints WARN-CLI-007 per overlap before operations and ERR-CLI-009; archive.md step 2; TS-201..207 and TC-079 pass; full check green" }
 ---
 
 # C021-T-005 — Overlap check, its warning at the archive and the archive command text
