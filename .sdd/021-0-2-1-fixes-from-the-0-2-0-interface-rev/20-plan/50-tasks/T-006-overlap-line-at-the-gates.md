@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-04
-status: todo
+status: done
 depends_on: [C021-T-005]
 implements: [C021-REQ-106]
 satisfies_ac: [C021-AC-106.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-128, C021-TS-129, C021-TS-130, C021-TS-131, C021-TS-132]
 components: [C021-COMP-002, C021-COMP-004]
 risk_refs: [C021-RISK-001, C021-RISK-002, C021-RISK-004, C021-RISK-009]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 9f245aaf, completed_at: 2027-01-01, notes: "gate show prints one Overlap line per gate-side overlap at 10-spec and 20-plan; TS-128..132 pass; summary unchanged without an overlap; demo as expected; full check green" }
 ---
 
 # C021-T-006 — Overlap line in the gate summary of the spec and of the plan
