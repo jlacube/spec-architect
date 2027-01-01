@@ -15,7 +15,7 @@ import { type ChangeState, createdAt, folderBirth, gateLogRows, type GateRow, ty
 import { measure } from "./measures.ts";
 import { namedChange, takesByState } from "./naming.ts";
 import { type MainSessionFacts, type PromptFact, type ReadFacts, readTrace, readTranscripts, type Unreadable } from "./reader.ts";
-import { appendEntries, type Figures, readRecord, type UsageEntry } from "./record.ts";
+import { appendEntries, type Figures, readRecord, type UsageEntry, type UsagePhase } from "./record.ts";
 import { usageReadingOn } from "./setting.ts";
 import { activeIntervals, eventsOfEntries, eventsOfRows, type GateEvent, type PhaseWindow, windowsAt, windowsOf } from "./windows.ts";
 const group = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -387,11 +387,23 @@ export function usageForGateEvent(root: string, input: GateEventInput, env: Read
 }
 
 /**
- * The open window of a change measured at `now` (C004-ADR-003 item 2, for the estimator and `gate show`), or null while
- * usage reading is off. Reads only the transcripts of that window's period; `window` is null when no window is open or
- * that cannot be told. A missing transcript folder gives the window with null totals and WARN-CLI-002.
+ * The open window of `phase` at `now`, the active one or one that an earlier phase suspends (C021-REQ-101; C021-IF-002 §2);
+ * none after a Stop, which no event follows (C021-IF-002 §4).
  */
-export function openWindowFigures(root: string, nnn: string, env: Readonly<Record<string, string | undefined>>, now: number = Date.now()): { window: OpenWindow | null; warnings: CliError[] } | null {
+const openWindowOf = (events: readonly GateEvent[] | null, windows: readonly PhaseWindow[], phase: UsagePhase, now: number): PhaseWindow | null => {
+  if (events?.at(-1)?.event === "stop") return null;
+  const { active, suspended } = windowsAt(windows, now);
+  return [active, ...suspended].find((x) => x?.phase === phase) ?? null;
+};
+
+/**
+ * The open window of `phase` of a change measured at `now` (C004-ADR-003 item 2, for the estimator and `gate show`), or null
+ * while usage reading is off. The window is the active one or a suspended one (C021-REQ-101); its figures are those of its
+ * own active intervals. Reads only the transcripts of that window's period; `window` is null when the phase has no open
+ * window or that cannot be told. A missing transcript folder gives the window with null totals and WARN-CLI-002. `sdd usage`
+ * and the gate events keep the active window (`openWindow`).
+ */
+export function openWindowFigures(root: string, nnn: string, phase: UsagePhase, env: Readonly<Record<string, string | undefined>>, now: number = Date.now()): { window: OpenWindow | null; warnings: CliError[] } | null {
   if (!usageReadingOn(root)) return null;
   const { entries: record } = readRecord(root);
   const folder = transcriptFolder(env, findRepositoryRoot(root));
@@ -399,15 +411,15 @@ export function openWindowFigures(root: string, nnn: string, env: Readonly<Recor
   const w = new Workspace(root, present ? folder : null, record);
   const shape = (o: PhaseWindow, totals: Figures | null): OpenWindow => ({ phase: o.phase, kind: o.kind, since: isoTime(o.opened), totals });
   if (!present) {
-    const o = openWindow(w.events(nnn), w.windows(nnn), now);
+    const o = openWindowOf(w.events(nnn), w.windows(nnn), phase, now);
     return { window: o && shape(o, null), warnings: [new CliError("WARN-CLI-002", { folder })] };
   }
   if (w.needsEveryMain(nnn, now)) w.readEveryMain();
-  const first = openWindow(w.events(nnn), w.windows(nnn), now);
+  const first = openWindowOf(w.events(nnn), w.windows(nnn), phase, now);
   if (!first) return { window: null, warnings: [] };
   w.readPeriod(first.opened);
   const windows = w.windows(nnn);
-  const o = openWindow(w.events(nnn), windows, now);
+  const o = openWindowOf(w.events(nnn), windows, phase, now);
   if (!o) return { window: null, warnings: [] };
   const assignment = w.assign(nnn, windows);
   return { window: shape(o, measure(assignment.requests.filter((r) => r.window === o), assignment.activity, activeIntervals(o, windows, now)).totals), warnings: [] };

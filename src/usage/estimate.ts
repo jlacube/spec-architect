@@ -97,7 +97,7 @@ export function estimate(root: string, changeDir: string, nnn: string, phase: Us
   const k = kind ?? openKind(changeMd, phase);
   const { changes, range } = rangeOf(readRecord(root).entries, profiles(root), `CHG-${nnn}`, profile, phase, k);
   const e: Estimate = { phase, profile, kind: k, changes, label: changes === 0 ? "no recorded change" : changes <= 2 ? "few data" : null, range, measured: null, above_top: false };
-  const open = openWindowFigures(root, nnn, env);
+  const open = openWindowFigures(root, nnn, phase, env);
   if (open?.window && open.window.phase === phase) {
     const t = open.window.totals;
     e.measured = t ? { total: t.total, cache_reads: t.cache_reads, output: t.output, working_time: t.working_time, since: open.window.since } : { since: open.window.since, total: null };
@@ -199,7 +199,8 @@ export function targetLines(root: string, changeDir: string, nnn: string, env: R
   if (b.counting.length === 0) return { lines: [], warnings: [] };
   const lines: string[] = [];
   const warnings: CliError[] = [];
-  const open = openWindowFigures(root, nnn, env);
+  // The open window of 20-plan, active or suspended by a correction of an earlier phase (C021-REQ-101).
+  const open = openWindowFigures(root, nnn, "20-plan", env);
   if (open) {
     warnings.push(...open.warnings);
     const own = sumOf(entries.filter((e) => e.change === `CHG-${nnn}`));

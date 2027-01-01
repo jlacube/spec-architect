@@ -83,6 +83,23 @@ the accepted call goes on to write `change.md` with a new Gate log row and, for 
 After the fix, `npm test -- chg021` (C021-T-002): `# tests 65`, `# pass 65`, `# fail 0` — the 33 integration cases of C021-T-001 and the 32
 cases of C021-TS-110 to C021-TS-113 and C021-TS-121 to C021-TS-127.
 
+### D2 — the figures of a suspended window (C021-TC-055, C021-TS-101)
+
+- **Command:** `npm test -- chg021/C021-TS-101`, once, during C021-T-003
+- **Code:** `src/` of `33691004` (C021-T-002 done), before the fix of C021-T-003, with the new test file added; the bundle built from it by
+  `npm test`. 2027-01-01, REF-WIN, Node.js 22.22.3
+- **Result:** exit code 1; `# tests 2`, `# pass 0`, `# fail 2`. `git status --short` of this repository was the same before and after
+
+| Row | Command | Result on the code before the fix |
+|---|---|---|
+| 1 | `sdd estimate 001 20-plan` | fail: the output holds no `Measured` line (the lines printed: `Range 20-plan (full, first pass): no recorded change` and the `Compare` line) |
+| 2 | `sdd gate show 001 20-plan` | fail: the gate summary holds no `Measured` line |
+
+The failure matches test plan §5, D2: both commands print no `Measured` line while the `20-plan` window is suspended by the correction
+of `10-spec`, because the open-window figures were those of the active window only.
+
+After the fix, `npm test -- chg021` (C021-T-003): `# tests 87`, `# pass 87`, `# fail 0`, with the 22 cases of C021-TS-101 to C021-TS-109.
+
 ## C021-TS-114 to C021-TS-120 — where they run
 
 C021-TS-114 to C021-TS-120 carry C020-TS-139 to C020-TS-145 forward (`CAP-01-gates/acceptance.md`). No new test file: existing tests run

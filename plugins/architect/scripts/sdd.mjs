@@ -15409,7 +15409,12 @@ function usageForGateEvent(root, input, env, now2 = Date.now()) {
   const entry = buildEntry({ change: nnn, event, baseline: false, windows, assignment: w.assign(nnn, windows), earlier: record2, unreadable: w.unreadable });
   return { entry, warnings: [], read: readTrace(w.passes, performance.now() - started2) };
 }
-function openWindowFigures(root, nnn, env, now2 = Date.now()) {
+var openWindowOf = (events, windows, phase, now2) => {
+  if (events?.at(-1)?.event === "stop") return null;
+  const { active, suspended } = windowsAt(windows, now2);
+  return [active, ...suspended].find((x) => x?.phase === phase) ?? null;
+};
+function openWindowFigures(root, nnn, phase, env, now2 = Date.now()) {
   if (!usageReadingOn(root)) return null;
   const { entries: record2 } = readRecord2(root);
   const folder = transcriptFolder(env, findRepositoryRoot(root));
@@ -15417,15 +15422,15 @@ function openWindowFigures(root, nnn, env, now2 = Date.now()) {
   const w = new Workspace(root, present ? folder : null, record2);
   const shape = (o2, totals) => ({ phase: o2.phase, kind: o2.kind, since: isoTime(o2.opened), totals });
   if (!present) {
-    const o2 = openWindow(w.events(nnn), w.windows(nnn), now2);
+    const o2 = openWindowOf(w.events(nnn), w.windows(nnn), phase, now2);
     return { window: o2 && shape(o2, null), warnings: [new CliError("WARN-CLI-002", { folder })] };
   }
   if (w.needsEveryMain(nnn, now2)) w.readEveryMain();
-  const first = openWindow(w.events(nnn), w.windows(nnn), now2);
+  const first = openWindowOf(w.events(nnn), w.windows(nnn), phase, now2);
   if (!first) return { window: null, warnings: [] };
   w.readPeriod(first.opened);
   const windows = w.windows(nnn);
-  const o = openWindow(w.events(nnn), windows, now2);
+  const o = openWindowOf(w.events(nnn), windows, phase, now2);
   if (!o) return { window: null, warnings: [] };
   const assignment = w.assign(nnn, windows);
   return { window: shape(o, measure(assignment.requests.filter((r) => r.window === o), assignment.activity, activeIntervals(o, windows, now2)).totals), warnings: [] };
@@ -15505,7 +15510,7 @@ function estimate(root, changeDir, nnn, phase, kind, env) {
   const k = kind ?? openKind(changeMd, phase);
   const { changes, range } = rangeOf(readRecord2(root).entries, profiles(root), `CHG-${nnn}`, profile, phase, k);
   const e = { phase, profile, kind: k, changes, label: changes === 0 ? "no recorded change" : changes <= 2 ? "few data" : null, range, measured: null, above_top: false };
-  const open2 = openWindowFigures(root, nnn, env);
+  const open2 = openWindowFigures(root, nnn, phase, env);
   if (open2?.window && open2.window.phase === phase) {
     const t = open2.window.totals;
     e.measured = t ? { total: t.total, cache_reads: t.cache_reads, output: t.output, working_time: t.working_time, since: open2.window.since } : { since: open2.window.since, total: null };
@@ -15573,7 +15578,7 @@ function targetLines(root, changeDir, nnn, env) {
   if (b.counting.length === 0) return { lines: [], warnings: [] };
   const lines2 = [];
   const warnings = [];
-  const open2 = openWindowFigures(root, nnn, env);
+  const open2 = openWindowFigures(root, nnn, "20-plan", env);
   if (open2) {
     warnings.push(...open2.warnings);
     const own = sumOf(entries2.filter((e) => e.change === `CHG-${nnn}`));
