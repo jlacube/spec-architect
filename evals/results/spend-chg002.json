@@ -12280,6 +12280,50 @@
       "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
       "pass": true,
       "result": "evals/results/c021-t010-TS-359-2027-01-01T20-08-29-161Z.json"
+    },
+    {
+      "date": "2027-01-01",
+      "task": "C021-T-010",
+      "step": 3,
+      "case": "ROUTE-auditor-copilot-cli",
+      "row": null,
+      "host": "copilot-cli",
+      "provider": "copilot",
+      "pool": "copilot",
+      "auth": "subscription",
+      "api_key_source": "copilot-credential-store",
+      "models": [
+        "claude-sonnet-5.5",
+        "claude-haiku-5.5"
+      ],
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "turns": 2,
+      "ai_credits": 9.9259785,
+      "premium_requests": 1,
+      "tokens": {
+        "claude-sonnet-5.5": {
+          "input": 89949,
+          "output": 394,
+          "cache_read": 54462,
+          "cache_write": 35319,
+          "ai_credits": 9.80197
+        },
+        "claude-haiku-5.5": {
+          "input": 15095,
+          "output": 393,
+          "cache_read": 7296,
+          "cache_write": 7629,
+          "ai_credits": 0.1240085
+        }
+      },
+      "cost_usd": 0.09926,
+      "caps_usd": 0.5,
+      "cost_source": "estimate: AI Credits measured by Copilot CLI (--usage-output-file totalNanoAiu / 1e9) × 0.01 USD (test plan §4.4); GitHub's billing view is the authority",
+      "pass": true,
+      "result": "evals/results/c021-t010-ROUTE-auditor-copilot-cli-2027-01-01T20-10-21-037Z.json"
     }
   ]
 }

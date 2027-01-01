@@ -1,0 +1,171 @@
+{
+  "scenario": "ROUTE-auditor-copilot-cli",
+  "title": "The conductor routes an audit to sdd-auditor on Copilot CLI (routing smoke)",
+  "tier": "dev",
+  "label": "c021-t010",
+  "agent": "architect:sdd-conductor",
+  "host": "copilot-cli",
+  "target": "copilot",
+  "host_versions": {
+    "copilot-cli": "1.0.98"
+  },
+  "auth": null,
+  "api_key_source": "copilot-credential-store",
+  "measured_at": "2027-01-01T20:10:45.867Z",
+  "runs": 1,
+  "passed": 1,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.09926,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.09926,
+        "session_ms": 24365,
+        "api_ms": null,
+        "turns": 2,
+        "result_subtype": "success",
+        "tokens_by_model": {
+          "claude-sonnet-5.5": {
+            "input": 89949,
+            "output": 394,
+            "cache_read": 54462,
+            "cache_write": 35319,
+            "cost_usd": 0.09802
+          },
+          "claude-haiku-5.5": {
+            "input": 15095,
+            "output": 393,
+            "cache_read": 7296,
+            "cache_write": 7629,
+            "cost_usd": 0.00124
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-sonnet-5.5"
+            ],
+            "tokens": {
+              "input": 0,
+              "output": 394,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "output": "derived"
+          },
+          "architect:sdd-auditor": {
+            "models": [
+              "claude-haiku-5.5"
+            ],
+            "tokens": {
+              "input": 0,
+              "output": 15488,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [
+          {
+            "subagent": "architect:sdd-auditor",
+            "task_id": "e41dcf91-43a1-45c4-a0b3-f33ff9077012",
+            "ms": 5206,
+            "tool_uses": 1,
+            "total_tokens": 15488
+          }
+        ],
+        "tool_calls": {
+          "task": 1,
+          "sdd-shell-run_command": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "task",
+            "agent": "main",
+            "subagent": "architect:sdd-auditor",
+            "ms": 6466
+          },
+          {
+            "tool": "sdd-shell-run_command",
+            "agent": "architect:sdd-auditor",
+            "ms": 1489
+          }
+        ]
+      },
+      "auth": null,
+      "api_key_source": "copilot-credential-store",
+      "target": "copilot",
+      "host_versions": {
+        "copilot-cli": "1.0.98"
+      },
+      "end_reason": "completed",
+      "usage": {
+        "turns": 2,
+        "usd": 0.09926
+      },
+      "caps": {
+        "turns": 12,
+        "usd": 0.5
+      },
+      "spend": "reported",
+      "provider": "github-copilot",
+      "models": [
+        "claude-sonnet-5.5",
+        "claude-haiku-5.5"
+      ],
+      "session_model": {
+        "agent": "architect:sdd-conductor",
+        "chosen": "claude-opus-5.5",
+        "source": "agent file",
+        "substitution": "claude-opus-5.5=claude-sonnet-5.5",
+        "passed": "claude-sonnet-5.5",
+        "used": [
+          "claude-sonnet-5.5"
+        ]
+      },
+      "agent_models": {
+        "architect:sdd-conductor": [
+          "claude-sonnet-5.5"
+        ],
+        "architect:sdd-auditor": [
+          "claude-haiku-5.5"
+        ]
+      },
+      "copilot_usage": {
+        "source": "copilot --usage-output-file",
+        "ai_credits": 9.9259785,
+        "nano_aiu": 9925978500,
+        "ai_credits_status": "complete",
+        "premium_requests": 1,
+        "usd_estimate": 0.09926,
+        "usd_estimate_rule": "AI Credits × 0.01 USD (test plan §4.4)",
+        "models": {
+          "claude-sonnet-5.5": {
+            "requests": 2,
+            "input_tokens": 89949,
+            "output_tokens": 394,
+            "cache_read_tokens": 54462,
+            "cache_write_tokens": 35319,
+            "ai_credits": 9.80197,
+            "usd_estimate": 0.09802
+          },
+          "claude-haiku-5.5": {
+            "requests": 2,
+            "input_tokens": 15095,
+            "output_tokens": 393,
+            "cache_read_tokens": 7296,
+            "cache_write_tokens": 7629,
+            "ai_credits": 0.1240085,
+            "usd_estimate": 0.00124
+          }
+        }
+      },
+      "transcript": "evals/results/transcripts/ROUTE-auditor-copilot-cli-2027-01-01T20-10-21-037Z-run1.json"
+    }
+  ]
+}
