@@ -1,0 +1,29 @@
+# Demo run of C021-T-001 (C021-M-01), 2027-01-01, REF-WIN, Node v22.22.3, run before the task commit
+# sdd = node <repository>/plugins/architect/scripts/sdd.mjs (bundle of the working tree). Demo workspace: a new git repository outside
+# this one (<demo>), made with sdd init and sdd change new "Export to CSV" --profile full, everything committed.
+
+## Step 1
+$ sdd pack 001 --phase ../../../x --since HEAD
+ERR-CLI-003: Usage error: `--phase must be one of 00-ideation, 10-spec, 20-plan: ../../../x`. Fix: See `sdd pack --help`
+[exit 2]
+
+## Step 2
+$ sdd changes 001 --phase 30-build --since HEAD
+ERR-CLI-003: Usage error: `--phase must be one of 00-ideation, 10-spec, 20-plan: 30-build`. Fix: See `sdd changes --help`
+[exit 2]
+
+## Step 3
+$ git status --short
+[exit 0]
+
+## Step 4
+$ sdd pack 001 --phase 00-ideation --since HEAD, then list .sdd/001-export-to-csv/packs/
+.sdd/001-export-to-csv/packs/00-ideation-commit-20270101-033821.md
+[exit 0]
+$ ls -A .sdd/001-export-to-csv/packs/
+.gitignore
+00-ideation-commit-20270101-033821.md
+
+Expected: steps 1 and 2 fail with exit code 2 and ERR-CLI-003, whose message names ../../../x and 30-build; step 3 prints nothing;
+step 4 ends with exit code 0 and the folder holds .gitignore and one pack whose name starts with 00-ideation-commit-
+Result: as expected

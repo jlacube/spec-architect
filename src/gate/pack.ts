@@ -69,9 +69,11 @@ function block(file: string, from: number, to: number): string {
 /**
  * Writes the input pack of `phase` against the baseline `since` as `<change>/packs/<label>.md`, replacing a pack of the same
  * label, and `packs/.gitignore` with the first pack. Throws ERR-CLI-023 when the phase lacks the baseline; nothing is
- * written then.
+ * written then. The writer checks the whole label itself, the default one included, before it creates a folder or a file, and
+ * throws ERR-CLI-016 for one outside `[a-z0-9-]{1,40}` (C021-ADR-001; C021 architecture §6.1): no command line reaches it.
  */
 export function writePack(changeDir: string, phase: string, since: string, named: readonly string[], label: string, now: Date = new Date()): PackResult {
+  if (!LABEL.test(label)) throw new CliError("ERR-CLI-016", { detail: `pack label ${label} does not match [a-z0-9-]{1,40}` });
   const base = phaseBaseline(changeDir, phase, since);
   if ("missing" in base) throw new CliError("ERR-CLI-023", { baseline: since, phase, reason: base.missing });
   const graph = buildChangeGraph(changeDir);

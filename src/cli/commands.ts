@@ -476,8 +476,8 @@ function packCmd(ctx: CommandContext): number {
 /** `sdd estimate <NNN> <phase> [--kind first-pass|correction|revision] [--json]` (C004-REQ-112, C004-REQ-116). Read-only. */
 function estimateCmd(ctx: CommandContext): number {
   const dir = resolveChange(ctx, ctx.args["NNN"]);
+  // `<phase>` was checked with every positional (checkPositional).
   const phase = ctx.args["phase"]!;
-  if (!(PHASES as readonly string[]).includes(phase)) throw usage(ctx.name, `the phase must be 00-ideation, 10-spec or 20-plan: ${phase}`);
   const given = ctx.values["kind"] as string | undefined;
   if (given !== undefined && ESTIMATE_KINDS[given] === undefined) throw usage(ctx.name, `--kind must be first-pass, correction or revision: ${given}`);
   const r = estimate(ctx.root, dir, ctx.args["NNN"]!, phase as (typeof PHASES)[number], given === undefined ? null : ESTIMATE_KINDS[given]!, ctx.env);
@@ -805,11 +805,13 @@ export function checkOptions(spec: CommandSpec, values: CommandContext["values"]
     const host = values["host"];
     if (host !== undefined && !(HOSTS_SESSION as readonly string[]).includes(host as string)) throw usage(spec.name, `--host must be one of ${HOSTS_SESSION.join(", ")}`);
   }
-  if (spec.name === "lint") {
+  // One check of every `--phase` option (C021-IF-001, "Phase values"; C021-CON-07): the value as given, one of the three phases,
+  // before the workspace, the change and a baseline are looked up. The empty value is no phase.
+  if ("phase" in spec.options) {
     const phase = values["phase"];
-    if (phase !== undefined && !(PHASES as readonly string[]).includes(phase as string)) throw usage(spec.name, `--phase must be one of ${PHASES.join(", ")}`);
-    if (values["quick"] && values["file"] === undefined) throw usage(spec.name, "--quick requires --file");
+    if (phase !== undefined && !(PHASES as readonly string[]).includes(phase as string)) throw usage(spec.name, `--phase must be one of ${PHASES.join(", ")}: ${String(phase)}`);
   }
+  if (spec.name === "lint" && values["quick"] && values["file"] === undefined) throw usage(spec.name, "--quick requires --file");
   // The text check of C020-IF-005 (C020-REQ-107): a note or reason that starts, after its leading invisible characters, with the prefix
   // of a scheduled prompt or a known host marker is refused before the workspace lookup and anything read or written (C020-CON-05).
   if (MARKED_TEXT_COMMANDS.includes(spec.name)) {

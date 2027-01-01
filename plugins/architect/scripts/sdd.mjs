@@ -14524,6 +14524,7 @@ function block(file, from, to) {
   return lines2.join("\n");
 }
 function writePack(changeDir, phase, since, named, label, now2 = /* @__PURE__ */ new Date()) {
+  if (!LABEL.test(label)) throw new CliError("ERR-CLI-016", { detail: `pack label ${label} does not match [a-z0-9-]{1,40}` });
   const base = phaseBaseline(changeDir, phase, since);
   if ("missing" in base) throw new CliError("ERR-CLI-023", { baseline: since, phase, reason: base.missing });
   const graph = buildChangeGraph(changeDir);
@@ -16464,7 +16465,6 @@ function packCmd(ctx) {
 function estimateCmd(ctx) {
   const dir2 = resolveChange(ctx, ctx.args["NNN"]);
   const phase = ctx.args["phase"];
-  if (!PHASES.includes(phase)) throw usage(ctx.name, `the phase must be 00-ideation, 10-spec or 20-plan: ${phase}`);
   const given = ctx.values["kind"];
   if (given !== void 0 && ESTIMATE_KINDS[given] === void 0) throw usage(ctx.name, `--kind must be first-pass, correction or revision: ${given}`);
   const r = estimate(ctx.root, dir2, ctx.args["NNN"], phase, given === void 0 ? null : ESTIMATE_KINDS[given], ctx.env);
@@ -16725,11 +16725,11 @@ function checkOptions(spec, values) {
     const host = values["host"];
     if (host !== void 0 && !HOSTS_SESSION.includes(host)) throw usage(spec.name, `--host must be one of ${HOSTS_SESSION.join(", ")}`);
   }
-  if (spec.name === "lint") {
+  if ("phase" in spec.options) {
     const phase = values["phase"];
-    if (phase !== void 0 && !PHASES.includes(phase)) throw usage(spec.name, `--phase must be one of ${PHASES.join(", ")}`);
-    if (values["quick"] && values["file"] === void 0) throw usage(spec.name, "--quick requires --file");
+    if (phase !== void 0 && !PHASES.includes(phase)) throw usage(spec.name, `--phase must be one of ${PHASES.join(", ")}: ${String(phase)}`);
   }
+  if (spec.name === "lint" && values["quick"] && values["file"] === void 0) throw usage(spec.name, "--quick requires --file");
   if (MARKED_TEXT_COMMANDS.includes(spec.name)) {
     for (const option of MARKED_TEXT_OPTIONS) {
       const text = values[option];
