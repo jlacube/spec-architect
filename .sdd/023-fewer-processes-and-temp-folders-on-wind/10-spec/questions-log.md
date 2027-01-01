@@ -36,3 +36,22 @@ P-01. No answer below was checked by the conductor.
 - The target of 70 % fewer starts stands. How much Defender load that saves is open: the cost per start is an average with other work in it. The
   measurement therefore also records Defender's processor time over the whole check.
 - Section 2 of `../00-ideation/ideation.md` calls the check the largest source P-01 found. The measurement confirms or corrects this.
+
+## Baseline A measured — 2027-01-01
+
+These are measured facts, not decisions of P-01. The figures per step stand in `../../022-cheaper-copilot-release-checks-and-stead/10-spec/measurements.md`;
+the complete report with its section "Corrections" is `C:\Sandbox\runs\c022-counting\report.md`. When the specification starts, baseline A goes
+into `measurements.md` of this folder, as the ideation says, with the count per source.
+
+- **The check is the largest source found.** During the counting run about 79 % of all process starts on the laptop belonged to it (14,983, against
+  3,962 outside).
+- **The 70 % is at risk.** The ideation needs all other starts to stay below about 570 per suite run. The `tests` step alone has about 2,600 starts
+  that are not Node: git 1,431, `conhost.exe` 920, `cmd.exe` 116, esbuild 95 and a few others. So the goal depends on far fewer git starts. The
+  specification shows the sum per source to P-01 before it fixes the goal.
+- **The nested runner tests** start about 790 test-file copies per suite run (C021-TC-077, C021-TC-078, C007-TC-138). C023-DEC-003 covers them.
+- **Largest callers:** `tests/integration/cli/helpers.ts` (2,012 calls in both suite runs), `evals/harness/workspaces.mjs` (926), the tests of the hook
+  adapter (880).
+- **Duration:** the `tests` step took 946.0 s in one run and 796.5 s in the other. One run before and one after do not prove G-3.
+- **Temporary folders:** a complete run left 2 folders behind. The many old folders probably come from runs that were stopped or crashed.
+- **Counting:** the counter delivered events up to 154 s late, lost at least 221 starts, and Windows reuses process numbers. Starts are therefore
+  attributed by their chain of parents, not by time, and the count ends 154 s after the run.
