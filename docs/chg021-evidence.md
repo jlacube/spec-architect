@@ -124,8 +124,8 @@ chg004/C004-TS-106 chg004/revise-kind chg005/C005-TS-149 chg007/C007-TS-150 cap0
 - **Reviewer:** an `sdd-critic` agent appointed by the conductor, which wrote none of the texts. First and second reading on
   2027-01-01. The last sentence changed after the second reading (0.2.0, CHG-004, "Conductor", the item on the range that
   `sdd estimate` prints), whose wording the reviewer proposed (RT-3, RT-4), was compared word for word by the conductor on 2027-01-01.
-- **CHANGELOG commit:** `30ee137d7c154020e9472dd7e7ac8b729bb08f1d`, the release commit of C021-T-007. The conductor confirms that
-  `CHANGELOG.md` at that commit is the text that was read.
+- **CHANGELOG commit:** `30ee137d7c154020e9472dd7e7ac8b729bb08f1d`, the release commit of C021-T-007. The conductor confirmed on
+  2027-01-01 that `CHANGELOG.md` at that commit is the text that was read (mailbox message cnd-0003).
 - **C021-TS-402 (C021-TC-047): passed.**
   - CHG-004, each passed: C004-REQ-101 to C004-REQ-121, C004-REQ-201 to C004-REQ-206, C004-REQ-208 to C004-REQ-213,
     C004-REQ-301 to C004-REQ-313, C004-REQ-401 to C004-REQ-406, C004-REQ-501, C004-REQ-502; C001-NFR-106 replaced by C004-NFR-101.
@@ -142,3 +142,94 @@ chg004/C004-TS-106 chg004/revise-kind chg005/C005-TS-149 chg007/C007-TS-150 cap0
   release gives a detail.
 - **Check on the content of the release commit:** `npm run check`, REF-WIN, 2027-01-01 18:20:43 to 19:16:12: 10/10 PASS,
   4,384 tests (3,450 + 933 + 1), 0 failures, line coverage 96.78 %; the step `tests` from 18:20:52 to 18:40:28.
+
+## C021-T-008 — Evidence of the Definition of Done on the release commit `30ee137d`
+
+### C021-DOD-001 to C021-DOD-004, DOD-G-02 — `npm run check` in a clean checkout
+
+- **Checkout:** `git clone` of this repository into `C:\Sandbox\runs\c21`, `git checkout 30ee137d7c154020e9472dd7e7ac8b729bb08f1d`;
+  Node.js 22.22.3 first in `PATH`; `npm ci`, then `npm ci --prefix evals --omit=optional` (handoff, Rules, "Set-up").
+- **Command, date, environment:** `npm run check`, 2027-01-01 19:19:13 to 20:10:02, REF-WIN (Windows 11). power-check before
+  `2027-01-01 19:19 GOOD | mains: Online`, after `2027-01-01 20:10 GOOD | mains: Online`; no Kernel-Power 506/507 during the run.
+- **Result:** exit code 0, every step `PASS`, none skipped. Tests added up over all batches and the timing file: batch 1 of 2
+  (593 files) 3,450 tests, 3,450 pass; batch 2 of 2 (103 files) 933 tests, 928 pass, 5 skipped; timing file 1 test, 1 pass.
+  In all 4,384 tests, 4,379 pass, 0 fail, 5 skipped. Line coverage 96.78 % (threshold 85 %). The step `tests` ran from 19:19:23
+  to 19:36:23.
+- **The five skipped tests** belong to no scenario of CHG-021: a symbolic link to the VS Code launcher (needs a privilege on
+  Windows), a POSIX-only lookup, and three checks of recorded transcripts that are not in the repository.
+- **Map of the scenarios** (count of `ok` and `not ok` lines of the step `tests` whose test name holds the scenario ID; each
+  Examples row is a case of its own):
+
+| Capability | Scenario | Test | ok | not ok |
+|---|---|---|---|---|
+| CAP-01 | C021-TS-101 to C021-TS-113 | `tests/integration/chg021/C021-TS-101.test.ts` … `C021-TS-113.test.ts` | 2, 1, 3, 3, 1, 2, 7, 1, 2, 4, 3, 2, 1 | 0 |
+| CAP-01 | C021-TS-114 | `tests/integration/cap08/TS-814.test.ts` (map of C021-T-002) | 6 | 0 |
+| CAP-01 | C021-TS-115 to C021-TS-119 | `tests/integration/chg004/C004-TS-315.test.ts` … `C004-TS-319.test.ts`, unchanged | 2, 3, 2, 2, 1 | 0 |
+| CAP-01 | C021-TS-120 | `tests/integration/chg004/C004-TS-332.test.ts`, unchanged | 1 | 0 |
+| CAP-01 | C021-TS-121 to C021-TS-132 | `tests/integration/chg021/C021-TS-121.test.ts` … `C021-TS-132.test.ts` | 7, 2, 3, 1, 5, 2, 2, 8, 4, 11, 1, 6 | 0 |
+| CAP-02 | C021-TS-201 to C021-TS-207 | `tests/integration/chg021/C021-TS-201.test.ts` … `C021-TS-207.test.ts` | 2, 7, 1, 5, 2, 3, 1 | 0 |
+| CAP-03 | C021-TS-301 to C021-TS-305 | `tests/integration/chg021/C021-TS-301.test.ts` … `C021-TS-305.test.ts` | 12, 8, 7, 3, 3 | 0 |
+| CAP-03 | C021-TS-306 | `tests/unit/gate/C021-TS-306.test.ts` | 1 | 0 |
+| CAP-04 | C021-TS-401, C021-TS-403 to C021-TS-406 | `tests/integration/chg021/C021-TS-401.test.ts`, `C021-TS-403.test.ts` … `C021-TS-406.test.ts` | 1, 1, 1, 1, 7 | 0 |
+| CAP-04 | C021-TS-402, C021-TS-407 | review records, C021-DOD-005 above | — | — |
+| CAP-04 | C021-TS-408 | review record after publication (C021-T-011) | — | — |
+
+  C021-TS-114 to C021-TS-120 carry no C021 ID in their test names; their `ok` lines were counted by the test titles of the
+  named files. The tests of C021-CAP-03 run in the contained fixture (`tests/integration/chg021/contained-fixture.ts`).
+- **Result:** C021-DOD-001 to C021-DOD-004 met; DOD-G-02 met.
+
+### C021-DOD-009 — the tracked bundle
+
+- In the same checkout, 2027-01-01 20:10: `npm run build` built `plugins/architect/scripts/sdd.mjs (architect-plugin@0.2.1)`;
+  then `git status --porcelain plugins/architect/scripts` printed nothing; `node plugins/architect/scripts/sdd.mjs --version`
+  printed `0.2.1`. **Met.**
+
+### C021-DOD-007, DOD-G-05 — benchmark of C021-NFR-001
+
+- **Command:** `node bench/suspended-window.mjs` in this working tree, HEAD `c9e28b0b`, whose `src scripts plugins tests bench`
+  equal `30ee137d` (`git diff --stat 30ee137d HEAD -- src scripts plugins tests CHANGELOG.md bench` printed nothing), one counted
+  run, 2027-01-01 20:14:31 to 20:14:49, REF-WIN, no other agent running (conductor's go, cnd-0004).
+- **Start condition:** the minute before, average load 8.7 %, highest sample 15.8 %; no Defender scan; power-check `2027-01-01
+  20:14 GOOD | mains: Online`; keep-awake for the run. After: power-check `2027-01-01 20:16 GOOD`; no 506/507.
+- **Result file:** `bench/results/suspended-window-2027-01-01T19-14-48-172Z.json` (ten runs of each CLI, in turn, after one warm-up each).
+
+| Command | 0.2.1, suspended window, median | 0.2.0, active window, p95 | 0.2.0 median | Verdict |
+|---|---|---|---|---|
+| `estimate` | 204.5 ms | 354 ms | 199 ms | pass |
+| `gate show` | 225.5 ms | 236 ms | 215.5 ms | pass |
+
+  Diagnostic series (not in the verdict): `estimate` on the active workspace, 0.2.1 median 180.5 ms, 0.2.0 median 178.5 ms.
+  The 0.2.0 p95 of `estimate` rests on one slow run (354 ms); without it the highest is 256 ms, still above 204.5 ms.
+  **Met.** The first runs of C021-T-004 (result files of 09-44-36, which does not count, and 11-16-13) stay as they are.
+
+### C021-DOD-005, C021-DOD-006 — records on file
+
+- **C021-DOD-005:** the records of C021-TS-402 and C021-TS-407 above name the reviewer, the date, the release commit `30ee137d`
+  and a result per item; every result is `passed`. **Met.**
+- **C021-DOD-006:** the first runs of D1 to D4 against the code before the fix are recorded above (sections D1, D2, D3, D4), each
+  with the failure that the survey read; the D1 run wrote only inside its temporary folder and left `git status` unchanged. **Met.**
+
+### DOD-G-04 — review of the code against the interface files
+
+- **Reviewer:** an `sdd-critic` agent appointed by the conductor, which wrote no part of the change; 2027-01-01; the code of
+  `30ee137d` read against the contracts, no run (mailbox message cnd-0004).
+- `sdd-cli-delta.md`: phase values 1 to 4, `lint`, `changes`, `pack`, `gate record`, `change revise`, `change stop`, gate events
+  1 to 4, phase of a Stop, repeated Stop, `archive` with its output order, exit codes, output of `usage` (W1), text of the
+  archive command: each matches. `estimate` (W2) and `gate show`: match except CX-1.
+- `gate-delta.md`: §1, §3, §4 and the lines, order and example of §2 (W3) match; the definitions of §2 match except CX-1.
+- `errors.md`: WARN-CLI-007 with its four forms, ERR-CLI-003, ERR-CLI-014, ERR-CLI-016 and ERR-CLI-023 match. The built
+  `sdd.mjs`: a spot check matches.
+- **CX-1, minor:** `gate-delta.md:78` says that a change whose last gate event is a Stop has no open window. The code asks only
+  the last event that has a time (`src/usage/index.ts:394`, `:235-239`). A Stop without a usage entry and without a time in the
+  transcripts is dropped, so `sdd estimate` and `sdd gate show` can still print a `Measured` line for a stopped change. Only the
+  display is wrong; 0.2.0 has the same for the active window. Confirmed by reading the code, not reproduced.
+- **Result:** met, with one minor deviation, CX-1, recorded as defect **D-002** on C021-IF-002 and accepted for 0.2.1 by P-01 on
+  2027-01-01 ("Yes, fix it later (Recommended)", conductor's ruling cnd-0005); the fix moves to CHG-010. D-002 is closed with
+  that resolution. No code changed.
+
+### DOD-G-01 — scenario results by capability
+
+- C021-CAP-01: 32 scenarios, each passed (C021-TS-101 to C021-TS-113 and C021-TS-121 to C021-TS-132 in their own tests,
+  C021-TS-114 to C021-TS-120 in the tests of the map). C021-CAP-02: 7 of 7 passed. C021-CAP-03: 6 of 6 passed. C021-CAP-04:
+  5 automated scenarios passed; C021-TS-402 and C021-TS-407 passed as review records; C021-TS-408 follows the publication.
+- No scenario of this change is at level `eval`, so no eval runs count for DOD-G-01 here.

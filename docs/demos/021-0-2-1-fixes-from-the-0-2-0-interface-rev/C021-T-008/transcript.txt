@@ -1,0 +1,58 @@
+# Demo run of C021-T-008 (C021-M-05), 2027-01-01 about 20:20, REF-WIN, Node v22.22.3
+# In the clean checkout of the release commit named in docs/chg021-evidence.md (30ee137d), at <runs>/c21, after its npm run check.
+
+## Step 1
+$ git show --stat 30ee137d7c154020e9472dd7e7ac8b729bb08f1d
+commit 30ee137d7c154020e9472dd7e7ac8b729bb08f1d
+C021-T-007: release commit 0.2.1
+
+ CHANGELOG.md                                 | 67 ++++++++++++++++++++++++----
+ package-lock.json                            |  4 +-
+ package.json                                 |  2 +-
+ plugins/architect/.claude-plugin/plugin.json |  2 +-
+ plugins/architect/README.md                  |  2 +-
+ plugins/architect/scripts/sdd.mjs            |  4 +-
+ plugins/architect/targets/copilot/install.md |  3 +-
+ tests/integration/chg004/C004-TS-148.test.ts | 17 ++-----
+ tests/integration/chg021/C021-TS-401.test.ts | 13 ++++++
+ tests/integration/chg021/C021-TS-403.test.ts | 12 +++++
+ tests/integration/chg021/C021-TS-404.test.ts | 14 ++++++
+ tests/integration/chg021/C021-TS-405.test.ts | 35 +++++++++++++++
+ tests/integration/chg021/C021-TS-406.test.ts | 24 ++++++++++
+ tests/integration/chg021/changelog.ts        | 46 +++++++++++++++++++
+ 14 files changed, 215 insertions(+), 30 deletions(-)
+
+## Step 2
+$ npm run build
+built plugins/architect/scripts/sdd.mjs (architect-plugin@0.2.1)
+built build/npm/sdd-mcp.mjs (architect-plugin@0.2.1)
+$ git status --porcelain plugins/architect/scripts
+(no output)
+
+## Step 3
+$ node plugins/architect/scripts/sdd.mjs --version
+0.2.1
+
+## Step 4
+$ grep "^## " CHANGELOG.md
+## 0.2.1 — release commit (2027-01-01)
+## 0.2.0 — release commit (2026-12-24)
+## 0.1.1 — release commit `2fec7a8` (2026-11-18)
+## 0.1.0 — release candidate `b6f1509` (2026-11-07)
+
+The 0.2.1 entry, its parts and item titles:
+### Fixed
+- **Phase values and the place of a pack:**
+- **Figures during a correction:**
+- **Stop under the current phase:**
+- **No revise after the end of a change:**
+### Added
+- **Overlap warning at the archive:**
+- **Overlap line at the gates:**
+### Changed
+- **Release texts of 0.2.0 corrected:**
+
+## Compared with the Expected result
+Step 1 shows the version places (plugin.json, package.json, package-lock.json, README), the release texts (CHANGELOG.md,
+install.md) and the bundle: yes. Step 2 prints nothing for the status: yes. Step 3 prints 0.2.1: yes. Step 4: no heading
+says "not yet tagged", and the 0.2.1 entry describes the fixes and both overlap notices: yes.
