@@ -1,0 +1,92 @@
+{
+  "benchmark": "suspended-window",
+  "measured_at": "2027-01-01T09:44:36.064Z",
+  "machine": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "cores": 8,
+    "memory_gb": 16,
+    "node": "v22.22.3"
+  },
+  "nfr": "C021-NFR-001",
+  "runs": 10,
+  "warm_up": 1,
+  "threshold": "median of this change <= p95 of 0.2.0, per command",
+  "commands": {
+    "estimate": {
+      "current": {
+        "version": "0.2.0 (working tree at e98c1d0d)",
+        "window": "suspended",
+        "times_ms": [
+          216,
+          215,
+          216,
+          226,
+          212,
+          223,
+          226,
+          238,
+          225,
+          209
+        ],
+        "median_ms": 219.5
+      },
+      "v020": {
+        "version": "0.2.0",
+        "window": "active",
+        "times_ms": [
+          193,
+          197,
+          196,
+          199,
+          217,
+          199,
+          201,
+          190,
+          197,
+          215
+        ],
+        "p95_ms": 217
+      },
+      "pass": false
+    },
+    "gate show": {
+      "current": {
+        "version": "0.2.0 (working tree at e98c1d0d)",
+        "window": "suspended",
+        "times_ms": [
+          240,
+          265,
+          255,
+          238,
+          237,
+          246,
+          250,
+          235,
+          268,
+          323
+        ],
+        "median_ms": 248
+      },
+      "v020": {
+        "version": "0.2.0",
+        "window": "active",
+        "times_ms": [
+          267,
+          248,
+          311,
+          265,
+          229,
+          231,
+          234,
+          251,
+          258,
+          317
+        ],
+        "p95_ms": 317
+      },
+      "pass": true
+    }
+  },
+  "pass": false
+}

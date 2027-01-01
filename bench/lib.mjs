@@ -10,10 +10,10 @@ import { generateLarge } from "../tests/fixtures/gen-large.mjs";
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SDD = join(ROOT, "plugins", "architect", "scripts", "sdd.mjs");
 
-/** Runs `node sdd.mjs <args>` and returns the wall-clock time in ms (process start to exit). */
-export function timeCli(args, cwd, env = {}) {
+/** Runs `node <cli> <args>` and returns the wall-clock time in ms (process start to exit); the CLI is the bundle of the working tree unless another path is given. */
+export function timeCli(args, cwd, env = {}, cli = SDD) {
   const t0 = process.hrtime.bigint();
-  const r = spawnSync(process.execPath, [SDD, ...args], { cwd, encoding: "utf8", env: { ...process.env, ...env } });
+  const r = spawnSync(process.execPath, [cli, ...args], { cwd, encoding: "utf8", env: { ...process.env, ...env } });
   const ms = Number(process.hrtime.bigint() - t0) / 1e6;
   if (r.status !== 0 && r.status !== 1) throw new Error(`sdd ${args.join(" ")} exited ${r.status}: ${r.stderr}`);
   return ms;
@@ -53,9 +53,9 @@ export function record(name, result) {
   return doc;
 }
 
-/** N timed runs after one warm-up run (warm file cache). */
-export function measure(args, cwd, runs) {
-  timeCli(args, cwd);
-  const times = Array.from({ length: runs }, () => timeCli(args, cwd));
+/** N timed runs after one warm-up run (warm file cache); `o.cli` and `o.env` as in timeCli(). */
+export function measure(args, cwd, runs, o = {}) {
+  timeCli(args, cwd, o.env, o.cli);
+  const times = Array.from({ length: runs }, () => timeCli(args, cwd, o.env, o.cli));
   return { runs, times_ms: times.map((t) => Math.round(t)), p95_ms: p95(times) };
 }

@@ -1,0 +1,134 @@
+{
+  "benchmark": "suspended-window",
+  "measured_at": "2027-01-01T11:16:13.841Z",
+  "machine": {
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "cores": 8,
+    "memory_gb": 16,
+    "node": "v22.22.3"
+  },
+  "nfr": "C021-NFR-001",
+  "runs": 10,
+  "warm_up": 1,
+  "order": "alternate: this change, 0.2.0, this change, …",
+  "threshold": "median of this change <= p95 of 0.2.0, per command",
+  "commands": {
+    "estimate": {
+      "current": {
+        "version": "0.2.0 (working tree at 55444d6c)",
+        "window": "suspended",
+        "times_ms": [
+          275,
+          215,
+          177,
+          175,
+          204,
+          182,
+          174,
+          178,
+          173,
+          168
+        ],
+        "median_ms": 177.5
+      },
+      "v020": {
+        "version": "0.2.0",
+        "window": "active",
+        "times_ms": [
+          269,
+          192,
+          177,
+          207,
+          178,
+          176,
+          174,
+          171,
+          175,
+          172
+        ],
+        "median_ms": 176.5,
+        "p95_ms": 269
+      },
+      "pass": true
+    },
+    "gate show": {
+      "current": {
+        "version": "0.2.0 (working tree at 55444d6c)",
+        "window": "suspended",
+        "times_ms": [
+          207,
+          200,
+          218,
+          212,
+          209,
+          210,
+          233,
+          204,
+          207,
+          204
+        ],
+        "median_ms": 208
+      },
+      "v020": {
+        "version": "0.2.0",
+        "window": "active",
+        "times_ms": [
+          214,
+          200,
+          224,
+          213,
+          200,
+          214,
+          243,
+          212,
+          204,
+          206
+        ],
+        "median_ms": 212.5,
+        "p95_ms": 243
+      },
+      "pass": true
+    }
+  },
+  "pass": true,
+  "diagnostic": {
+    "note": "for information only, not part of the verdict: estimate, both CLIs on the active workspace, after the counted series, no warm-up of its own",
+    "current": {
+      "version": "0.2.0 (working tree at 55444d6c)",
+      "window": "active",
+      "times_ms": [
+        175,
+        172,
+        170,
+        178,
+        174,
+        173,
+        181,
+        170,
+        165,
+        174
+      ],
+      "median_ms": 173.5,
+      "p95_ms": 181
+    },
+    "v020": {
+      "version": "0.2.0",
+      "window": "active",
+      "times_ms": [
+        174,
+        169,
+        171,
+        174,
+        171,
+        180,
+        182,
+        173,
+        166,
+        169
+      ],
+      "median_ms": 172,
+      "p95_ms": 182
+    }
+  }
+}

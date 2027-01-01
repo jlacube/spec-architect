@@ -1,0 +1,33 @@
+# Demo run of C021-T-004 (C021-M-03), 2027-01-01, REF-WIN, Node v22.22.3, run before the task commit
+# sdd = node <repository>/plugins/architect/scripts/sdd.mjs (bundle of the working tree). Steps 1 and 2 run in the correction fixture of
+# C021-T-003 (tests/integration/chg021/correction-fixture.ts: 10-spec corrected, the 20-plan window suspended), with CLAUDE_CONFIG_DIR set
+# to the fixture's transcript folder; step 2 uses plugins/architect/ of the tag v0.2.0, written into a temporary folder.
+
+## Step 1
+$ sdd estimate 001 20-plan   (this change, CLAUDE_CONFIG_DIR = the fixture's folder)
+Range 20-plan (full, first pass): no recorded change
+Compare: README, section "Architect compared with a plain session"
+Measured (open window since 2026-12-01 09:00): total 1,200,000 · cache reads 9,000,000 · output 80,000 · working time 2 h 10 min
+[exit 0]
+
+## Step 2 (CLI of the tag v0.2.0, --version 0.2.0)
+$ sdd estimate 001 20-plan   (0.2.0, same CLAUDE_CONFIG_DIR)
+Range 20-plan (full, first pass): no recorded change
+Compare: README, section "Architect compared with a plain session"
+[exit 0]
+
+## Step 3
+newest result file: bench/results/suspended-window-2027-01-01T11-16-13-841Z.json
+estimate: this change (suspended) 275 215 177 175 204 182 174 178 173 168 → median 177.5 ms
+estimate: 0.2.0 (active) 269 192 177 207 178 176 174 171 175 172 → p95 269 ms, median 176.5 ms
+estimate: pass
+gate show: this change (suspended) 207 200 218 212 209 210 233 204 207 204 → median 208 ms
+gate show: 0.2.0 (active) 214 200 224 213 200 214 243 212 204 206 → p95 243 ms, median 212.5 ms
+gate show: pass
+overall: pass
+
+## Compared with the Expected result
+Step 1 prints one Measured line since the opening of the 20-plan window with total 1,200,000, cache reads 9,000,000, output 80,000 and
+working time 2 h 10 min: yes. Step 2 prints no Measured line: yes. Step 3 shows both series of 10 times for estimate and gate show, each
+median of this change at or under the p95 of 0.2.0: yes. The version number of the working tree still reads 0.2.0 until the release
+commit (C021-T-007); the result file names it "0.2.0 (working tree at 55444d6c)".
