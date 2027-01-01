@@ -13,7 +13,7 @@ implementation: { status: not-started }
 stopped: null
 owners: []
 defects:
-  - { id: D-001, ref: C021-NFR-001, summary: "C021-T-004 first run on REF-WIN 2027-01-01 10:44: estimate of the suspended 20-plan window median 219.5 ms > p95 217 ms of 0.2.0 on the active window (FAIL); gate show median 248 ms <= p95 317 ms (pass); result file bench/results/suspended-window-2027-01-01T09-44-36-064Z.json", reporter: implementer, date: 2027-01-01, status: open, resolution: null, closed_at: null }
+  - { id: D-001, ref: C021-NFR-001, summary: "C021-T-004 first run on REF-WIN 2027-01-01 10:44: estimate of the suspended 20-plan window median 219.5 ms > p95 217 ms of 0.2.0 on the active window (FAIL); gate show median 248 ms <= p95 317 ms (pass); result file bench/results/suspended-window-2027-01-01T09-44-36-064Z.json", reporter: implementer, date: 2027-01-01, status: closed, resolution: "The first run did not follow C021-NFR-001: the suspended workspace held one transcript more than the 0.2.0 workspace, and the two CLIs were not timed in turn. After correction, one counted run on 2027-01-01 (bench/results/suspended-window-2027-01-01T11-16-13-841Z.json, commit ead30585): estimate median 177.5 ms against p95 269 ms, gate show median 208 ms against p95 243 ms; both pass, also without the slow first run of 0.2.0 (next highest 207 and 224 ms). Requirement and limit unchanged. The run for C021-DOD-007 is still made on the release commit.", closed_at: 2027-01-01 }
 waivers: []
 ---
 # CHG-021 — 0.2.1: fixes from the 0.2.0 interface review

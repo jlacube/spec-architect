@@ -2,7 +2,7 @@
 
 Overview for P-01, kept by the conductor at P-01's request of 2026-12-30. It is no artifact of any change: no artifact cites it.
 
-- **Updated:** 2026-12-31
+- **Updated:** 2027-01-01
 - **When it is updated:** after every status change of a change (created, gate decision, revision, task progress reported, stopped, archived),
   and when an idea is noted, becomes a change or is dropped.
 - **On a contradiction,** `sdd status` and the `change.md` of the change are right. Tasks done are those of the last update.
@@ -11,9 +11,9 @@ Overview for P-01, kept by the conductor at P-01's request of 2026-12-30. It is 
 
 | Change | Title | Status | Next step | Order and links |
 |---|---|---|---|---|
-| CHG-021 | 0.2.1: fixes from the 0.2.0 interface review | Plan approved 2026-12-30; 0 of 13 tasks | implementation, from C021-T-013 | first |
-| CHG-022 | Cheaper Copilot release checks and steadier tests | Ideation approved 2026-12-31; specification open as a draft since 2026-12-31 (see I-14), nothing written yet; lite, brownfield | specification, which starts with a measurement after C021-T-013 | now: faster project check (I-12), steadier tests and coverage step (I-05); the Copilot part (I-06) is dropped; supplies the lite measurements of I-08 |
-| CHG-023 | Fewer processes and temp folders on Windows | Ideation approved 2026-12-31; full, brownfield | specification, once the baseline is measured after C021-T-013; implementation only on P-01's separate go | implemented after CHG-021 and CHG-022, which change `scripts/test.mjs` too; from I-13 |
+| CHG-021 | 0.2.1: fixes from the 0.2.0 interface review | Plan approved 2026-12-30; 5 of 13 tasks (T-013, T-001 to T-004); D-001 closed 2027-01-01 | C021-T-005 and T-006, then a stop before T-007 | first |
+| CHG-022 | Cheaper Copilot release checks and steadier tests | Ideation approved 2026-12-31; specification open as a draft since 2026-12-31 (see I-14), nothing written yet; measured 2027-01-01 (`C:\Sandbox\runs\c022-counting\report.md`); lite, brownfield | specification, after that of CHG-024 | now: faster project check (I-12), steadier tests and coverage step (I-05); the Copilot part (I-06) is dropped; supplies the lite measurements of I-08 |
+| CHG-023 | Fewer processes and temp folders on Windows | Ideation approved 2026-12-31; full, brownfield | specification; baseline A measured 2027-01-01 (14,983 process starts), the goal of 70% fewer is at risk and is checked per source first; implementation only on P-01's separate go | implemented after CHG-021 and CHG-022, which change `scripts/test.mjs` too; from I-13 |
 | CHG-024 | Command and lint fixes | Ideation approved 2026-12-31; specification open as a draft (see I-14), nothing written yet; lite, brownfield | specification | from I-03, I-14 and the command part of I-01; short phase names dropped, I-02 left to CHG-010 (P-01, 2026-12-31); implemented after CHG-021 and before CHG-010; third ideation ahead of the implementation, the agreed limit |
 | CHG-008 | Rust switch assessment | Plan approved 2026-11-28; 0 of 37 tasks | implementation | order against CHG-010 is P-01's choice |
 | CHG-010 | Reliable records and role tools | Plan approved 2026-12-14; 0 of 65 tasks | revision, for what 0.2.0 and 0.2.1 changed | inputs in section 3 |
@@ -46,7 +46,8 @@ What each change that is not started takes with it: its `change.md`, section "In
 | I-11 | Run ideations in parallel on P-01's second machine (Geekom A7, 32 GB, Linux). Open: Architect on Linux is prepared but untested; two machines need a rule for who writes `.sdd/` and how it is synchronised. P-01 on 2026-12-31: the A7 will soon run Windows workloads in a VM, and gets 64 GB later in 2027. So Windows-only tests could move there too; REF-WIN, the reference machine of the timing limits, is the laptop | P-01, conversation | 2026-12-30 |
 | I-12 | General speed without skipping checks: (a) `npm run check` (39 min on P-01's laptop) runs the whole test suite twice, in the step `tests` and in the step `coverage`: one full run for daily work, both before a release; (b) time per step and per test file, then the slowest first; (c) checks on the second machine (I-11), Windows-only tests stay on the laptop; (d) virus scanner exclusions: done by P-01 for most, if not all, folders | P-01, conversation: "not skipping steps but improving general speed"; **(a) and the time per step now in CHG-022** (Q-speed-01) | 2026-12-31 |
 | I-13 | Fewer processes and temp folders on Windows: tests in-process, shared git fixtures, one temp helper, clean-up, eval profiles without credentials; target 70% fewer process starts in `npm run check` | P-01's request; inventory and draft plan in `2026-12-31-process-and-temp-inventory.md`; **now CHG-023** | 2026-12-31 |
-| I-14 | Lint judges the unfilled `spec.md` template of a lite change whose specification has not started. So `npm run check` fails (`frontend.test.ts:207`) between G1 and the start of the specification of every lite change. Found with CHG-022; worked around by opening its specification as a draft. Real fix: lint skips phases that are `not-started`, or the template files come only when the phase starts. Proposed for the change "command and lint fixes" | implementer's report | 2026-12-31 |
+| I-14 | Lint judges the unfilled `spec.md` template of a lite change whose specification has not started. So `npm run check` fails (`frontend.test.ts:207`) between G1 and the start of the specification of every lite change. Found with CHG-022; worked around by opening its specification as a draft. Real fix: lint skips phases that are `not-started`, or the template files come only when the phase starts. **Now CHG-024** | implementer's report | 2026-12-31 |
+| I-15 | Long runs show progress: `npm run check` prints a regular line that names the running test files, and a test file without output for too long is stopped and reported. Found when a check hung for hours after the laptop went into standby. Proposed for CHG-022; whether it fits the approved scope is checked before its specification | P-01, conversation: "we always try to have progress output" | 2027-01-01 |
 
 ### Order of the ideations, agreed by P-01 on 2026-12-30 ("Order is fine. Let's get going")
 
