@@ -1,6 +1,6 @@
 {
   "change": "CHG-022",
-  "allocated": { "DEC": 3, "US": 104, "REQ": 110, "NFR": 2, "IF": 3, "COMP": 7, "TS": 27, "DOD": 13, "TS CAP-01": 129 },
+  "allocated": { "DEC": 3, "US": 104, "REQ": 110, "NFR": 2, "IF": 3, "COMP": 7, "TS": 27, "DOD": 13, "TS CAP-01": 129, "ADR": 3, "OA": 4, "T": 13, "TC": 44, "RISK": 13 },
   "blocks": [],
   "tombstones": [
     { "id": "C022-TS-109", "reason": "joined into C022-TS-126 in fix round 1 of 10-spec", "date": "2027-01-01" },

@@ -1,6 +1,6 @@
 {
   "sdd_version": 1,
-  "generated_at": "2027-01-01T17:14:55Z",
+  "generated_at": "2027-01-01T19:33:19Z",
   "changes": [
     {
       "id": "CHG-001",
@@ -4587,6 +4587,16 @@
           "status": "closed",
           "resolution": "The first run did not follow C021-NFR-001: the suspended workspace held one transcript more than the 0.2.0 workspace, and the two CLIs were not timed in turn. After correction, one counted run on 2027-01-01 (bench/results/suspended-window-2027-01-01T11-16-13-841Z.json, commit ead30585): estimate median 177.5 ms against p95 269 ms, gate show median 208 ms against p95 243 ms; both pass, also without the slow first run of 0.2.0 (next highest 207 and 224 ms). Requirement and limit unchanged. The run for C021-DOD-007 is still made on the release commit.",
           "closed_at": "2027-01-01"
+        },
+        {
+          "id": "D-002",
+          "ref": "C021-IF-002",
+          "summary": "CX-1 (DOD-G-04 review of 30ee137d): gate-delta.md:78 says a change whose last gate event is a Stop has no open window; the code asks only the last event with a time (src/usage/index.ts:394, :235-239), so a Stop without a usage entry and without a time is dropped and estimate and gate show can still print a Measured line for a stopped change; display only; 0.2.0 has the same for the active window",
+          "reporter": "implementer",
+          "date": "2027-01-01",
+          "status": "closed",
+          "resolution": "accepted for 0.2.1 by P-01 on 2027-01-01 (Yes, fix it later; ruling cnd-0005); fix moved to CHG-010",
+          "closed_at": "2027-01-01"
         }
       ],
       "waivers": []
@@ -4598,7 +4608,7 @@
       "kind": "brownfield",
       "profile": "lite",
       "status": "active",
-      "phase": "10-spec",
+      "phase": "20-plan",
       "phases": {
         "00-ideation": {
           "status": "approved",
@@ -4613,16 +4623,16 @@
           "approved_by": "Jerome LACUBE"
         },
         "20-plan": {
-          "status": "not-started",
-          "approved_hash": null,
-          "approved_at": null,
-          "approved_by": null
+          "status": "approved",
+          "approved_hash": "sha256:ac6538819e85c59c78bbebd830e08f68894349cdf82bfb3b55303f26aeb3d5db",
+          "approved_at": "2027-01-01",
+          "approved_by": "Jerome LACUBE"
         }
       },
       "implementation": {
         "status": "not-started",
         "tasks": {
-          "total": 1,
+          "total": 12,
           "done": 0,
           "blocked": 0,
           "in_progress": 0
