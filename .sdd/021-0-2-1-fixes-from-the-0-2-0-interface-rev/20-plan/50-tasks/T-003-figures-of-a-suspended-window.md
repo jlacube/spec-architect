@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-03
-status: todo
+status: done
 depends_on: [C021-T-002]
 implements: [C021-REQ-101]
 satisfies_ac: [C021-AC-101.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-101, C021-TS-102, C021-TS-103, C021-TS-104, C021-TS-105, C
 components: [C021-COMP-003]
 risk_refs: [C021-RISK-001, C021-RISK-007, C021-RISK-008]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 55d37ee9, completed_at: 2027-01-01, notes: "estimate and open-window figures use the phase window among active and suspended, none after Stop; TS-101..109 pass; full check green" }
 ---
 
 # C021-T-003 — Show the figures of a later phase while an earlier one is corrected (D2)
