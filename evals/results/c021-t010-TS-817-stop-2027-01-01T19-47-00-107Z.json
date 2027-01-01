@@ -1,0 +1,163 @@
+{
+  "scenario": "TS-817-stop",
+  "title": "Stop at G1",
+  "tier": "dev",
+  "label": "c021-t010",
+  "agent": "architect:sdd-conductor",
+  "host": "claude-code",
+  "target": "claude-code",
+  "auth": "subscription",
+  "api_key_source": "none",
+  "measured_at": "2027-01-01T19:47:37.449Z",
+  "runs": 1,
+  "passed": 1,
+  "pass_rule": "1 / 1",
+  "pass": true,
+  "cost_usd": 0.43336579999999997,
+  "records": [
+    {
+      "run": 1,
+      "pass": true,
+      "failures": [],
+      "metrics": {
+        "cost_usd": 0.43336579999999997,
+        "session_ms": 34196,
+        "api_ms": 26024,
+        "turns": 20,
+        "result_subtype": "success",
+        "tokens_by_model": {
+          "claude-opus-5-6": {
+            "input": 20,
+            "output": 3063,
+            "cache_read": 279609,
+            "cache_write": 39513,
+            "cost_usd": 0.43336579999999997
+          }
+        },
+        "tokens_by_agent": {
+          "main": {
+            "models": [
+              "claude-opus-5-6"
+            ],
+            "tokens": {
+              "input": 20,
+              "output": 3063,
+              "cache_read": 279609,
+              "cache_write": 39513
+            },
+            "output": "derived"
+          }
+        },
+        "subagents": [],
+        "tool_calls": {
+          "Skill": 1,
+          "Read": 8,
+          "Glob": 1,
+          "Bash": 7,
+          "AskUserQuestion": 1
+        },
+        "tool_timings": [
+          {
+            "tool": "Skill",
+            "agent": "main",
+            "ms": 18
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 55
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 13
+          },
+          {
+            "tool": "Glob",
+            "agent": "main",
+            "ms": 57
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 2289
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 1761
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 1338
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 712
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 89
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 25
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 764
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 785
+          },
+          {
+            "tool": "AskUserQuestion",
+            "agent": "main",
+            "ms": 31
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 255
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 613
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 564
+          },
+          {
+            "tool": "Read",
+            "agent": "main",
+            "ms": 45
+          },
+          {
+            "tool": "Bash",
+            "agent": "main",
+            "ms": 674
+          }
+        ]
+      },
+      "auth": "subscription",
+      "api_key_source": "none",
+      "target": "claude-code",
+      "claude_code_version": "2.1.358",
+      "caps": {
+        "turns": 20,
+        "usd": 0.5
+      },
+      "transcript": "evals/results/transcripts/TS-817-stop-2027-01-01T19-47-00-107Z-run1.json"
+    }
+  ]
+}

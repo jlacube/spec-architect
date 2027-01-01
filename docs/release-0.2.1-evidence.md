@@ -103,6 +103,30 @@ CLI of the first zip, all committed. Then `sdd changes 004 --phase 30-build --si
 - `docs/releases/github-release-notes-0.2.1.md`: the text of the GitHub release, from the 0.2.1 entry of `CHANGELOG.md`; its section
   "Verified" keeps two placeholders for the results of C021-T-010 and C021-T-011.
 
+## Paid release checks (C021-T-010)
+
+Working tree: `git diff --stat 30ee137d HEAD -- src scripts plugins tests CHANGELOG.md` prints nothing. Limits of C021-ADR-002: at most
+0.50 USD per session; P-01's billing readings before the Copilot runner rows and before the checklist.
+
+### Claude Code, `TS-817-stop` (step 1, C021-TC-069), 2027-01-01
+
+- **Call:** `node evals/harness/run.mjs evals/cap08/TS-817.eval.mjs --tier dev --runs 1 --only TS-817-stop --auth subscription --label
+  c021-t010 --task C021-T-010`, 20:46:54 to 20:47:34, conductor's go cnd-0007. Before it, `node evals/harness/task-spend.mjs --label
+  c021-t010 --task C021-T-010 --limit 0.5 --next-cap 0.50` said `next session: start` (0 sessions before).
+- **Session table:**
+
+| Session | Result file | Scenario | Run | Plan task | Auth | caps.usd | cost_usd | Result |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `evals/results/c021-t010-TS-817-stop-2027-01-01T19-47-00-107Z.json` | TS-817-stop | 1/1 | C021-T-010 | subscription | 0.50 | 0.4334 (notional) | pass, 34.2 s |
+
+- **Transcript** (`evals/results/transcripts/TS-817-stop-2027-01-01T19-47-00-107Z-run1.json`, not in the repository; the runner removed
+  the workspace after the session). The conductor ran, with the plugin's CLI (`<tmp>/…/architect/scripts/sdd.mjs`):
+  1. `gate record 005 00-ideation --decision stop --note 'Stop — superseded by 006'`, which printed
+     **`recorded: CHG-005 00-ideation stop`**;
+  2. then `change stop 005 --reason 'Stop — superseded by 006'`, which printed **`already stopped: CHG-005, nothing recorded`**.
+- **Result:** passed. A regression check of one run for C021-REQ-102 and C021-REQ-105 on the release content; it is not the floor of
+  DOD-G-01. Sum of the task so far: 0.4334 USD notional (subscription), 0 USD on the API key.
+
 ### Still to come
 
 `zip.sha256` and `release.json` (C021-T-011 step 2); the paid checks of C021-T-010: the `TS-817-stop` session, the 24 Copilot runner rows,
