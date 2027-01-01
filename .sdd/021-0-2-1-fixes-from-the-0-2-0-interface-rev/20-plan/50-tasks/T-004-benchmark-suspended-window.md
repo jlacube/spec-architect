@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-03
-status: blocked
+status: done
 depends_on: [C021-T-003]
 implements: [C021-NFR-001]
 satisfies_ac: [C021-AC-101.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TC-058]
 components: [C021-COMP-003]
 risk_refs: [C021-RISK-008]
 estimate: S
-report: { commit: null, completed_at: null, notes: "blocked: C021-NFR-001 verdict failed for estimate (219.5 ms median vs 217 ms p95 of 0.2.0); defect recorded, run not repeated per step 6" }
+report: { commit: ead30585, completed_at: 2027-01-01, notes: "counted run 2027-01-01 12:15 after the D-001 ruling: estimate 177.5<=269 ms, gate show 208<=243 ms, pass; first result file 09-44-36 committed as not counting (one transcript more in the suspended workspace, series not alternated); full check green" }
 ---
 
 # C021-T-004 — Benchmark the figures of a suspended window against the 0.2.0 CLI
