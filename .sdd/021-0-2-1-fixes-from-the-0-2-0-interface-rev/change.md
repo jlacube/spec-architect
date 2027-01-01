@@ -12,7 +12,8 @@ phases:
 implementation: { status: not-started }
 stopped: null
 owners: []
-defects: []
+defects:
+  - { id: D-001, ref: C021-NFR-001, summary: "C021-T-004 first run on REF-WIN 2027-01-01 10:44: estimate of the suspended 20-plan window median 219.5 ms > p95 217 ms of 0.2.0 on the active window (FAIL); gate show median 248 ms <= p95 317 ms (pass); result file bench/results/suspended-window-2027-01-01T09-44-36-064Z.json", reporter: implementer, date: 2027-01-01, status: open, resolution: null, closed_at: null }
 waivers: []
 ---
 # CHG-021 — 0.2.1: fixes from the 0.2.0 interface review
