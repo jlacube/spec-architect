@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-01
-status: todo
+status: done
 depends_on: [C021-T-013]
 implements: [C021-REQ-301, C021-REQ-302]
 satisfies_ac: [C021-AC-301.1, C021-AC-302.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-301, C021-TS-302, C021-TS-303, C021-TS-304, C021-TS-305, C
 components: [C021-COMP-001, C021-COMP-005]
 risk_refs: [C021-RISK-001, C021-RISK-002, C021-RISK-005, C021-RISK-007]
 estimate: M
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: 474b29e4, completed_at: 2027-01-01, notes: "TS-301 to TS-306 pass (34 cases); TS-302 failed 8/8 on the unfixed code, evidence in docs/chg021-evidence.md; regression set 642/642; npm run check exit 0 (all 10 PASS); demo as expected" }
 ---
 
 # C021-T-001 — Refuse unknown phase values everywhere and keep packs in their folder (D1)
