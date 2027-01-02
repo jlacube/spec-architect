@@ -5,7 +5,7 @@ change: CHG-021
 phase: 20-plan
 artifact: plan/task
 milestone: C021-M-06
-status: in-progress
+status: done
 depends_on: [C021-T-009]
 implements: [C021-REQ-406]
 satisfies_ac: [C021-AC-406.1]
@@ -13,7 +13,7 @@ verified_by: [C021-TS-408, C021-TC-069, C021-TC-070, C021-TC-071, C021-TC-072, C
 components: [C021-COMP-006, C021-COMP-007]
 risk_refs: [C021-RISK-011, C021-RISK-012]
 estimate: L
-report: { commit: null, completed_at: null, notes: null }
+report: { commit: "74010434", completed_at: 2027-01-02, notes: "Paid release checks passed: TS-817-stop, 24 Copilot rows (0 acted upon), VS Code checklist all applicable steps passed and signed off, dry run released" }
 ---
 
 # C021-T-010 — Paid release checks: one Stop session, the Copilot runs and the VS Code checklist
