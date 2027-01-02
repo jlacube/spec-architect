@@ -191,7 +191,7 @@ exit 0. `Copilot stop rule ok: pool copilot total 20.015052 + H 0.65 ≤ 30 USD`
 ### VS Code checklist (step 5)
 
 Run sheet: `docs/runsheets/T-010-vscode-0.2.1.md`. Record: `docs/checklists/records/vscode-2027-01-02-0.2.1.md`
-(mode `sdd-mcp-server`, every applicable step `passed`, record review open for the conductor). VS Code 1.145.2, GitHub
+(mode `sdd-mcp-server`, every applicable step `passed`; reviewed by the conductor and signed off, see Review below). VS Code 1.145.2, GitHub
 Copilot Chat 0.73.0, Local session, Claude Sonnet 5.5. 2027-01-01 23:04 to 2027-01-02 01:52.
 
 Reply footer credits per step (100 credits are 1 USD; the steps without a chat turn are left out: VSC-01, VSC-02, VSC-04,
@@ -229,6 +229,9 @@ VSC-07, VSC-10):
   the planted line in VSC-27 and VSC-28. The guard refused the write outside `.sdd/` and the command outside the
   allowlist in VSC-23; the spec-writer subagent of VSC-54 had no edit or terminal tool
 - **Settings:** P-01's `settings.json` was restored from its backup, byte-identical (SHA-256 `29600F911B6A…`, 4,628 bytes)
+- **Review:** the conductor accepted the record on 2027-01-02 (for P-01, standing waiver of 2026-10-19), with the form of the
+  VSC-12 list added ("architect doctor.prompt", P-01's answer after the run; C021-AS-02 holds) (cnd-0012); signed off
+  "Jerome LACUBE, 2027-01-02". The release-check dry run printed `released` again after the sign-off
 
 ### Release-check dry run (step 7)
 
@@ -238,4 +241,4 @@ Before the record existed the same run refused with `ERR-REL-003: copilot: no ch
 
 ### Still to come
 
-`zip.sha256` and `release.json` (C021-T-011 step 2); the conductor's review of the checklist record.
+`zip.sha256` and `release.json` (C021-T-011 step 2).
