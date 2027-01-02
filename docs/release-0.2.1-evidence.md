@@ -239,6 +239,47 @@ VSC-07, VSC-10):
 0.2.1 (sdd-mcp-server): released; release record not written (--dry-run; would be docs/releases/copilot/0.2.1/release.json)`.
 Before the record existed the same run refused with `ERR-REL-003: copilot: no checklist record for version 0.2.1`.
 
+## Publication (C021-T-011)
+
+### Preparation, 2027-01-02
+
+Sections 1 and 2 of `docs/release-procedure-0.2.1.md` passed: `git diff --stat 30ee137d HEAD -- src scripts plugins tests
+CHANGELOG.md` empty at `8a5b0d53`; the five `dist/` files with the recorded sizes and hashes; dry run `released`,
+`npm run smoke:npm` PASS 14/14, tarball check 0 errors, integrity equal to "Packages (step 3)". Section 6 step 1 over
+`origin/main` `f0f22341`..`8a5b0d53` (45 commits, 311 files, every added line and commit message): no secret, credential
+or token; P-01's usual author address and name as on origin; the Windows user folder in temp paths of the two replay
+reports, as in the 0.2.0 reports on origin (impl-0014).
+
+### P-01's answers and go-aheads
+
+- Cnd-0014, P-01 in the conductor's session, 2027-01-02: the user folder in the replay reports, "Yes, push as is
+  (Recommended)"; `_mailbox/` and `_notes/CHANGES-AND-IDEAS.md` public for the first time, "Yes, push as is
+  (Recommended)"; when to publish, "Now".
+- **npm:** P-01 in the implementer's session, 2027-01-02, after the instructions for step 1: "npm is done".
+
+### npm (step 1), 2027-01-02
+
+P-01 published with `npm publish ./dist/architect-sdd-0.2.1.tgz` from P-01's npm account. Record:
+`docs/releases/architect-sdd/0.2.1.md`.
+
+```
+npm view architect-sdd@0.2.1 dist.integrity       sha512-a5nDcLoGpeiK6/opKWXGyY1Wfn8ZRdOIyUMuh50X+I5JRBpoYyT+D47lmNbz2g3RQShJSM1g95ZCOjwjnElHIw==
+npm view architect-sdd@0.2.1 dist.shasum          0e3d31f9979ec4f5d622c8887318cef532750168
+npm view architect-sdd versions                   0.0.0-stage, 0.1.0, 0.1.1, 0.2.0, 0.2.1
+npm view architect-sdd dist-tags                  latest: 0.2.1
+npm view architect-sdd time                       "0.2.1": "2027-01-02T01:18:30.201Z"
+```
+
+The registry integrity equals the local file's; the registry shasum equals the file's SHA-1.
+
+### Copilot release check and `zip.sha256` (step 2), 2027-01-02
+
+- `node scripts/release-check.mjs --target copilot`, exit 0: `release-check: copilot 0.2.1 (sdd-mcp-server): released; release
+  record docs/releases/copilot/0.2.1/release.json`. The record reads `released sdd-mcp-server
+  {"vscode":"1.145.2","copilot-chat":"0.73.0"} exception: null refusals: 0`.
+- `docs/releases/copilot/0.2.1/zip.sha256`: `df144eb9cea497a376c73f4c5faec402ca60b743f630885b0e7555bc334c390e  architect-copilot-0.2.1.zip`
+  with a Unix line ending; `sha256sum -c` in `dist/` prints `architect-copilot-0.2.1.zip: OK`.
+
 ### Still to come
 
-`zip.sha256` and `release.json` (C021-T-011 step 2).
+The push of `main`, the tag `v0.2.1` and the GitHub release (P-01), the review of C021-TS-408, and the links.
